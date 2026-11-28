@@ -433,14 +433,15 @@ recs, solout, figs = [], {}, {}
 TYPEOF = lambda q, o: 'Numerical' if not q['opts'] and re.fullmatch(r'-?\d+(\.\d+)?( to -?\d+(\.\d+)?)?', str(q['ans'] or '')) else (o.get('type') if o.get('type') in ('MSQ',) and q['opts'] else 'MCQ')
 for n in sorted(qs):
     q = qs[n]; i, sc = match[n]; o = old[i]; r = dict(o)
-    typ = 'Matching' if q['cells'] and q['opts'] else TYPEOF(q, o); opts = [opt_text(x) for x in q['opts']] if typ != 'Numerical' else []
+    typ = 'Matching' if q['cells'] and q['opts'] else TYPEOF(q, o)
+    if q['dual'] and typ == 'MSQ': typ = 'MCQ'
+    opts = [opt_text(x) for x in q['opts']] if typ != 'Numerical' else []
     ans = q['ans']
     if q['dual'] and ans:   # two answers in the document: keep the bank's own both-correct form (MSQ "B,C") if it has one, else the first listed
-        if o.get('type') == 'MSQ' and set(str(o.get('answer')).split(',')) == set(ans.split(',')): typ, ans = 'MSQ', o['answer']
-        else: ans = ans.split(',')[0]
+        ans = ans.split(',')[0]   # owner's order: the first option listed is the answer
     if ans is None: report.append(f'WARNING doc Q{n}: no answer found')
     q['ans_used'] = ans
-    r.update({'type': typ, 'question': qtext_of(q), 'options': opts, 'answer': ans})
+    r.update({'type': typ, 'question': qtext_of(q), 'options': opts, 'answer': ans, 'qno': n})   # the question number is the document's (owner's order)
     r.pop('section_note', None)
     recs.append(r)
     sol = strip_notes(clean_math('\n'.join(sols.get(n, q['sol'])))).strip()
@@ -455,10 +456,11 @@ for n in sorted(qs):
     if len(o.get('options') or []) != len(opts) or [norm(x) for x in o.get('options') or []] != [norm(x) for x in opts]: diffs.append('options changed')
     flag = ('  <<< LOW MATCH' if sc < 0.8 else '') + ('  <<< TWO ANSWERS in the document (first stored)' if q['dual'] else '') + ('  <<< NO ANSWER' if ans is None else '')
     if typ != 'Numerical' and len(opts) not in (4, 5): flag += f'  <<< {len(opts)} OPTIONS'
-    report.append(f'doc Q{n} -> qno {o["qno"]} {o["id"]} {typ} {ans} (match {sc:.2f})' + ('  | ' + '; '.join(diffs) if diffs else '  | same') + flag)
+    report.append(f'doc Q{n} -> (was qno {o["qno"]}) {o["id"]} {typ} {ans} (match {sc:.2f})' + ('  | ' + '; '.join(diffs) if diffs else '  | same') + flag)
 missing = sorted(set(old) - used)
 if missing: report.append('WARNING: in the bank but NOT matched by any document question: ' + ', '.join(old[i]['qno'] for i in missing))
 recs.sort(key=lambda r: int(r['qno']))
+if len({r['qno'] for r in recs}) != len(recs): report.append('WARNING: two questions got the same number')
 
 # ---- marking scheme stated in the document
 alltext = ' '.join(plain(b) for b in BLOCKS if b['t'] in ('Para', 'Plain', 'Header')) + ' ' + ' '.join(plain(x[1]) for x in units if x[0] == 'p')
