@@ -18,7 +18,14 @@
       "Practice: a numerical answer can be checked once (like the options); BONUS questions with options give full marks.",
       "Premium renewal shows 'confirmed' only when the payment really went through.",
       "Teacher results: CSV files are safe to open in Excel; the maximum score is right for tests with per-question marks.",
-      "Options never go on 3 lines in PDF / Word exports (3 or 5 options go one per line)."
+      "Options never go on 3 lines in PDF / Word exports (3 or 5 options go one per line).",
+      "Other students' solutions and comments are part of Premium (as listed on the Membership page): Free accounts see their own and a note.",
+      "Tests: answers not yet saved are also kept in this browser, so refreshing while offline loses nothing.",
+      "Tests: answers cannot be saved during the CBSE reading time; the time taken (used for ties in ranks) can no longer be made to look shorter.",
+      "Device limit: a login must claim its place before private files open.",
+      "Solution images: the 20-a-day limit can no longer be reset by deleting images; unused uploads are removed after a day; deleting a solution also deletes its images.",
+      "Membership: all Premium buttons wait together during a payment, and the message is shown on screen.",
+      "Login pop-up closed without signing in no longer remembers the question link for later."
     ]
   },
   {

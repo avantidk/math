@@ -1078,7 +1078,7 @@ create or replace function public.grade_attempt(p_attempt uuid) returns void
 language plpgsql security definer set search_path = public as $$
 declare
   a public.attempts; t public.tests; q jsonb; i integer; r jsonb; v_resp text; v_key text; v_type text;
-  v_status text; v_marks numeric; v_t integer; lo numeric; hi numeric; v numeric; m text[];
+  v_status text; v_marks numeric; v_t integer; s_t bigint := 0; lo numeric; hi numeric; v numeric; m text[];
   v_c numeric; v_w numeric; v_p boolean; v_pp boolean; v_alt text; v_qid text; chosen text[]; keys text[];
   s_score numeric := 0; s_max numeric := 0; s_c integer := 0; s_w integer := 0; s_s integer := 0;
   v_ps jsonb; v_pexam text; mm jsonb;
@@ -1167,12 +1167,16 @@ begin
     end if;
     insert into public.attempt_items (attempt_id, pos, qid, qtype, response, correct_answer, status, marks, time_sec, chapter, topic, alt)
     values (a.id, i, v_qid, v_type, v_resp, case when v_alt = 'B' then q->'alt'->>'a' else q->>'a' end, v_status, v_marks, v_t, q->>'chn', q->>'tp', v_alt);
-    s_score := s_score + v_marks;
+    s_score := s_score + v_marks; s_t := s_t + coalesce(v_t, 0);
     if v_status in ('correct', 'partial') then s_c := s_c + 1; elsif v_status = 'wrong' then s_w := s_w + 1; else s_s := s_s + 1; end if;
   end loop;
   update public.attempts set status = 'submitted', submitted_at = coalesce(submitted_at, now()),
     score = s_score, max_score = s_max, correct = s_c, wrong = s_w, skipped = s_s,
-    time_taken_sec = least(greatest(a.elapsed_sec - t.reading_min * 60, 0), t.duration_min * 60)
+    -- the time taken (it breaks ties in the ranks): the server's clock, but never less than the time the page itself counted on the questions
+    -- (capped by the real time since the start), so blocking the heartbeats does not make a test look fast
+    time_taken_sec = least(greatest(a.elapsed_sec - t.reading_min * 60,
+                                    least(s_t, greatest(extract(epoch from (coalesce(a.submitted_at, now()) - a.started_at))::bigint - t.reading_min * 60, 0)), 0),
+                           t.duration_min * 60)
   where id = a.id;
 end $$;
 
@@ -1266,6 +1270,8 @@ begin
     return json_build_object('status', 'time_up');
   end if;
   if jsonb_typeof(p_answers) <> 'object' or length(p_answers::text) > 200000 then raise exception 'Answers are not valid'; end if;
+  -- reading time (CBSE): nothing can be answered yet, so the saved answers stay as they are (the warnings still count)
+  if t.reading_min > 0 and a.elapsed_sec < t.reading_min * 60 - 5 then p_answers := a.answers; end if;
   update public.attempts set answers = p_answers, tab_switches = greatest(tab_switches, least(coalesce(p_tab_switches, 0), 100)), saved_at = now()
    where id = a.id returning * into a;
   if a.tab_switches >= 5 then   -- 5 violations: the test is submitted automatically
@@ -1288,7 +1294,8 @@ begin
   -- answers sent after the time (plus 2 minutes) are ignored: the last autosave counts
   if p_answers is not null and jsonb_typeof(p_answers) = 'object' and length(p_answers::text) <= 200000
      and a.elapsed_sec <= (t.duration_min + t.reading_min) * 60 + 120
-     and now() <= a.started_at + make_interval(mins => 2 * (t.duration_min + t.reading_min)) + interval '2 minutes' then
+     and now() <= a.started_at + make_interval(mins => 2 * (t.duration_min + t.reading_min)) + interval '2 minutes'
+     and not (t.reading_min > 0 and a.elapsed_sec < t.reading_min * 60 - 5) then   -- nothing is answered during the reading time
     update public.attempts set answers = p_answers, saved_at = now() where id = a.id;
   end if;
   update public.attempts set tab_switches = greatest(tab_switches, least(coalesce(p_tab_switches, 0), 100)) where id = a.id returning * into a;
@@ -2678,10 +2685,16 @@ language sql stable security definer set search_path = public as $$
   select coalesce(json_agg(b.qid order by b.created_at desc), '[]'::json) from public.bookmarks b where b.user_id = auth.uid()
 $$;
 
+-- other students' solutions and comments are part of Premium (owner's rule); a Free account sees only its own
+create or replace function public.sees_others() returns boolean
+language sql stable security definer set search_path = public as $$
+  select public.my_plan() in ('premium', 'staff') or public.is_admin()
+$$;
 create or replace function public.qb_comments_for(p_qid text) returns json
 language sql stable security definer set search_path = public as $$
   select coalesce(json_agg(json_build_object('id', c.id, 'body', c.body, 'at', c.created_at, 'author', public.qb_author(c.user_id), 'mine', c.user_id = auth.uid()) order by c.created_at), '[]'::json)
-  from (select * from public.qb_comments where qid = p_qid and auth.uid() is not null and not public.in_test() order by created_at desc limit 200) c   -- closed while a test is running (they can give answers away)
+  from (select * from public.qb_comments where qid = p_qid and auth.uid() is not null and not public.in_test()
+          and (user_id = auth.uid() or public.sees_others()) order by created_at desc limit 200) c   -- closed while a test is running (they can give answers away)
 $$;
 create or replace function public.add_qb_comment(p_qid text, p_body text) returns json
 language plpgsql security definer set search_path = public as $$
@@ -2703,7 +2716,8 @@ end $$;
 create or replace function public.qb_solutions_for(p_qid text) returns json
 language sql stable security definer set search_path = public as $$
   select coalesce(json_agg(json_build_object('id', c.id, 'note', c.note, 'images', c.images, 'at', c.created_at, 'author', public.qb_author(c.user_id), 'mine', c.user_id = auth.uid()) order by c.created_at desc), '[]'::json)
-  from (select * from public.qb_solutions where qid = p_qid and auth.uid() is not null and not public.in_test() order by created_at desc limit 50) c   -- closed while a test is running
+  from (select * from public.qb_solutions where qid = p_qid and auth.uid() is not null and not public.in_test()
+          and (user_id = auth.uid() or public.sees_others()) order by created_at desc limit 50) c   -- closed while a test is running
 $$;
 create or replace function public.add_qb_solution(p_qid text, p_images text[], p_note text default null) returns json
 language plpgsql security definer set search_path = public as $$
@@ -2712,12 +2726,14 @@ begin
   select * into me from public.profiles where id = auth.uid();
   if me.id is null or (me.role is null and not me.is_staff) then raise exception 'Please finish your profile first'; end if;
   if p_images is null or array_length(p_images, 1) is null or array_length(p_images, 1) > 2 then raise exception 'Add 1 or 2 images'; end if;
+  perform pg_advisory_xact_lock(hashtext('qbsol|' || me.id::text || '|' || left(p_qid, 80)));   -- two saves at the same moment cannot both pass the 2-image check
   if (select coalesce(sum(cardinality(s2.images)), 0) from public.qb_solutions s2 where s2.user_id = me.id and s2.qid = left(p_qid, 80))
      + array_length(p_images, 1) > 2 then
     raise exception 'You can add at most 2 images for one question. Delete an earlier solution to add new images.';
   end if;
   foreach img in array p_images loop
     if img not like me.id::text || '/%' or img like '%..%' or char_length(img) > 200 then raise exception 'Invalid image'; end if;
+    if exists (select 1 from public.qb_solutions s3 where img = any(s3.images)) then raise exception 'Invalid image'; end if;   -- one image, one solution
   end loop;
   if (select count(*) from public.qb_solutions where user_id = me.id and created_at > now() - interval '1 day') >= 15 then raise exception 'Too many solutions today. Please try again tomorrow.'; end if;
   insert into public.qb_solutions (qid, user_id, note, images) values (left(p_qid, 80), me.id, nullif(left(trim(coalesce(p_note, '')), 500), ''), p_images) returning * into r;
@@ -2730,7 +2746,12 @@ begin
   select * into r from public.qb_solutions where id = p_id and (user_id = auth.uid() or public.is_admin());
   if r.id is null then return; end if;
   delete from public.qb_solutions where id = r.id;
-  if to_regclass('storage.objects') is not null then delete from storage.objects where bucket_id = 'user-solutions' and name = any(r.images); end if;
+  -- newer Supabase projects refuse direct deletes from storage tables: the solution is gone anyway, the page removes its own images through
+  -- the storage API, and usol_cleanup removes what is left
+  begin
+    if to_regclass('storage.objects') is not null then delete from storage.objects where bucket_id = 'user-solutions' and name = any(r.images); end if;
+  exception when others then null;
+  end;
 end $$;
 
 -- a report about a question: any signed-in person; one open report per person per question (a new text replaces the old one)
@@ -2758,12 +2779,58 @@ begin
   update public.qb_reports set status = 'done', resolved_at = now() where id = p_id;
 end $$;
 
--- how many images this person uploaded in the last 24 hours (the upload rule below allows 20 a day)
+-- every upload is written down (a trigger on storage.objects), so deleting an image does not give the upload back
+create table if not exists public.usol_log (user_id uuid not null, at timestamptz not null default now());
+create index if not exists usol_log_user on public.usol_log (user_id, at);
+alter table public.usol_log enable row level security;
+revoke all on public.usol_log from anon, authenticated;
+create or replace function public.usol_log_insert() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  if new.bucket_id = 'user-solutions' then
+    insert into public.usol_log (user_id, at) values (coalesce(auth.uid(), nullif((storage.foldername(new.name))[1], '')::uuid), now());
+    delete from public.usol_log where at < now() - interval '3 days';
+  end if;
+  return new;
+exception when others then return new;   -- the log must never block an upload
+end $$;
+do $$
+begin
+  if to_regclass('storage.objects') is not null then
+    begin
+      execute 'drop trigger if exists usol_log_ins on storage.objects';
+      execute 'create trigger usol_log_ins after insert on storage.objects for each row execute function public.usol_log_insert()';
+    exception when others then raise notice 'usol_log trigger not created (%): the upload count falls back to the files that exist', sqlerrm;
+    end;
+  end if;
+end $$;
+-- how many images this person uploaded in the last 24 hours (the upload rule below allows 20 a day): the log, or the files if the log is not there
 create or replace function public.usol_uploads_today() returns integer
 language sql stable security definer set search_path = public, storage as $$
-  select count(*)::integer from storage.objects o
-   where o.bucket_id = 'user-solutions' and (storage.foldername(o.name))[1] = auth.uid()::text and o.created_at > now() - interval '1 day'
+  select greatest(
+    (select count(*) from storage.objects o
+      where o.bucket_id = 'user-solutions' and (storage.foldername(o.name))[1] = auth.uid()::text and o.created_at > now() - interval '1 day'),
+    (select count(*) from public.usol_log l where l.user_id = auth.uid() and l.at > now() - interval '1 day'))::integer
 $$;
+-- images uploaded but never attached to a solution (left behind): removed after a day
+create or replace function public.usol_cleanup() returns integer
+language plpgsql security definer set search_path = public, storage as $$
+declare n integer := 0;
+begin
+  if to_regclass('storage.objects') is null then return 0; end if;
+  delete from storage.objects o where o.bucket_id = 'user-solutions' and o.created_at < now() - interval '1 day'
+     and not exists (select 1 from public.qb_solutions s where o.name = any(s.images));
+  get diagnostics n = row_count;
+  return n;
+exception when others then return 0;
+end $$;
+do $$
+begin
+  if to_regnamespace('cron') is not null then
+    begin perform cron.unschedule('avanti-usol-cleanup'); exception when others then null; end;
+    begin perform cron.schedule('avanti-usol-cleanup', '17 3 * * *', 'select public.usol_cleanup()'); exception when others then null; end;
+  end if;
+end $$;
 
 -- private storage for the images of own solutions: every signed-in account can look, each person writes only into their own folder
 do $$
@@ -2773,7 +2840,7 @@ begin
       values ('user-solutions', 'user-solutions', false, 3145728, array['image/jpeg', 'image/png', 'image/webp'])
       on conflict (id) do update set public = false, file_size_limit = 3145728, allowed_mime_types = array['image/jpeg', 'image/png', 'image/webp'];
     execute 'drop policy if exists usol_read on storage.objects';
-    execute $p$create policy usol_read on storage.objects for select to authenticated using (bucket_id = 'user-solutions' and not public.in_test())$p$;
+    execute $p$create policy usol_read on storage.objects for select to authenticated using (bucket_id = 'user-solutions' and not public.in_test() and ((storage.foldername(name))[1] = auth.uid()::text or public.sees_others()))$p$;
     execute 'drop policy if exists usol_insert on storage.objects';
     execute $p$create policy usol_insert on storage.objects for insert to authenticated
              with check (bucket_id = 'user-solutions' and (storage.foldername(name))[1] = auth.uid()::text and public.usol_uploads_today() < 20)$p$;
@@ -2936,7 +3003,7 @@ create or replace function public.session_ok() returns boolean
 language sql stable security definer set search_path = public as $$
   select case when public.jwt_session() is null or auth.uid() is null or public.is_admin() then true
               when exists (select 1 from public.revoked_sessions r where r.session_id = public.jwt_session()) then false
-              when not exists (select 1 from public.active_sessions a where a.user_id = auth.uid()) then true
+              -- a login that never claimed its place (claim_session) gets no private files: the device limit cannot be skipped by not asking
               else exists (select 1 from public.active_sessions a where a.user_id = auth.uid() and a.session_id = public.jwt_session()) end
 $$;
 
@@ -2987,7 +3054,7 @@ grant execute on function public.plan_of(public.profiles), public.my_plan(), pub
   public.admin_set_teacher_school(uuid, text, text, text), public.admin_update_teacher(uuid, text, text), public.admin_pending_students(),
   public.admin_schools(), public.admin_rename_school(text, text), public.admin_delete_school(text),
   public.qb_flags_list(), public.qb_flag_set(text, text, jsonb),
-  public.content_allowed(text), public.in_test(), public.approved_school(public.profiles), public.admin_set_plan(uuid, text, text, date), public.admin_set_account(uuid, text, text, date), public.premium_years(text), public.admin_add_teacher(text, text, text, text, date), public.admin_teacher_invites(), public.admin_cancel_teacher_invite(text), public.plan_label(public.profiles), public.school_teachers(text), public.menu_counts(), public.attempt_report(uuid), public.test_results(uuid), public.new_test_code()
+  public.content_allowed(text), public.in_test(), public.sees_others(), public.approved_school(public.profiles), public.admin_set_plan(uuid, text, text, date), public.admin_set_account(uuid, text, text, date), public.premium_years(text), public.admin_add_teacher(text, text, text, text, date), public.admin_teacher_invites(), public.admin_cancel_teacher_invite(text), public.plan_label(public.profiles), public.school_teachers(text), public.menu_counts(), public.attempt_report(uuid), public.test_results(uuid), public.new_test_code()
   to authenticated;
 -- (There are no PDF limits. An earlier test version made these two; they are removed if present.)
 drop function if exists public.claim_pdf_quota(integer);

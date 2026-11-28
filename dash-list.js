@@ -407,7 +407,7 @@ function others(env, id, pane, count) {
   const left = () => Math.max(0, MAX_IMG - used), hint = () => (left() ? 'Up to ' + left() + ' image' + (left() === 1 ? '' : 's') + ', handwritten or typed (2 per question in all).' : 'You have already added 2 images for this question, the most allowed. Delete one of your solutions to add another.');
   const form = h('div', { class: 'dl-form', hidden: true }), msg = h('span', { class: 'dl-soft', text: hint() });
   const pick = h('input', { type: 'file', accept: 'image/*', multiple: true, 'aria-label': 'Choose up to 2 images' }), prev = h('div', { class: 'dl-prev' }), note = h('textarea', { rows: 2, maxlength: 500, placeholder: 'Optional note (for example: shorter method)' });
-  let files = []; const drawPrev = () => { prev.textContent = ''; files.forEach((f, i) => prev.append(h('span', {}, h('img', { src: URL.createObjectURL(f), alt: 'Image ' + (i + 1) }), h('button', { type: 'button', 'aria-label': 'Remove image', text: '×', onclick: () => { files.splice(i, 1); drawPrev(); } })))); };
+  let files = []; const drawPrev = () => { prev.querySelectorAll('img').forEach(im => URL.revokeObjectURL(im.src)); prev.textContent = ''; files.forEach((f, i) => prev.append(h('span', {}, h('img', { src: URL.createObjectURL(f), alt: 'Image ' + (i + 1) }), h('button', { type: 'button', 'aria-label': 'Remove image', text: '×', onclick: () => { files.splice(i, 1); drawPrev(); } })))); };
   pick.addEventListener('change', () => { const add = Array.from(pick.files || []); let over = false; add.forEach(f => { if (files.length < left()) files.push(f); else over = true; }); pick.value = ''; msg.textContent = over ? 'Only ' + left() + ' image' + (left() === 1 ? '' : 's') + ' can be added for this question (2 in all).' : hint(); drawPrev(); });
   const send = h('button', { type: 'button', class: 'btn pri', text: 'Post solution', onclick: async () => {
     if (!left()) { msg.textContent = hint(); return; }
@@ -423,18 +423,24 @@ function others(env, id, pane, count) {
   } });
   form.append(pick, prev, note, h('div', { class: 'dl-row2' }, send, msg));
   const list = h('div', {}, 'Loading…');
-  pane.append(h('button', { type: 'button', class: 'btn pri', text: 'Add your solution', onclick: () => { form.hidden = !form.hidden; } }), form, list);
+  pane.append(h('button', { type: 'button', class: 'btn pri', text: 'Add your solution', onclick: () => { form.hidden = !form.hidden; } }), form, freeNote(env, 'solutions'), list);
   A().sb.rpc('qb_solutions_for', { p_qid: id }).then(async r => {
     if (r.error) throw new Error(r.error.message); const rows = r.data || []; count(rows.length);
     used = rows.filter(x => x.mine).reduce((a, x) => a + (x.images || []).length, 0); msg.textContent = hint(); pick.disabled = !left();
     const paths = rows.flatMap(x => x.images || []); let urls = {};
     if (paths.length) { const s = await A().sb.storage.from('user-solutions').createSignedUrls(paths, 3600); ((s && s.data) || []).forEach(z => { if (z.signedUrl) urls[z.path] = z.signedUrl; }); }
-    list.textContent = ''; if (!rows.length) { list.append(h('p', { class: 'dl-soft', text: 'No one has added a solution yet. Be the first.' })); return; }
+    list.textContent = ''; if (!rows.length) { list.append(h('p', { class: 'dl-soft', text: freeNote(env, '') ? 'You have not added a solution yet.' : 'No one has added a solution yet. Be the first.' })); return; }
     rows.forEach(x => { const it = h('div', { class: 'dl-item' }), w = who(x.author, x.at);
-      if (x.mine || A().perm.isAdmin) w.append(h('button', { type: 'button', class: 'dl-del', text: 'Delete', onclick: () => { if (window.confirm('Delete this solution?')) A().sb.rpc('delete_qb_solution', { p_id: x.id }).then(() => others(env, id, pane, count)); } }));
+      if (x.mine || A().perm.isAdmin) w.append(h('button', { type: 'button', class: 'dl-del', text: 'Delete', onclick: () => { if (window.confirm('Delete this solution?')) A().sb.rpc('delete_qb_solution', { p_id: x.id }).then(r => { if (r && r.error) { if (env.toast) env.toast(r.error.message || 'Could not delete.'); return; } if (x.mine && (x.images || []).length) A().sb.storage.from('user-solutions').remove(x.images).catch(() => {}); others(env, id, pane, count); }); } }));
       it.append(w); if (x.note) it.append(h('p', { class: 'dl-text', text: x.note }));
       const imgs = h('div', { class: 'dl-imgs' }); (x.images || []).forEach((p, i) => { const u = urls[p]; if (u) imgs.append(h('img', { src: u, alt: 'Solution image ' + (i + 1), loading: 'lazy', onclick: () => window.open(u, '_blank', 'noopener') })); }); it.append(imgs); list.append(it); });
   }).catch(() => { list.textContent = ''; list.append(h('p', { class: 'dl-soft bad', text: 'Could not load solutions. Check your connection.' })); });
+}
+/* Free accounts: other students' solutions and comments are part of Premium (the server sends a Free account only its own) */
+function freeNote(env, what) {
+  const p = (env.A && env.A() && env.A().perm) || {};
+  if (p.premium || p.staff || p.isAdmin) return null;
+  return h('p', { class: 'dl-soft' }, 'Other students’ ' + what + ' are part of Premium. You see only your own. ', h('a', { href: '#/membership', text: 'Get Premium' }));
 }
 /* ---------- comments (post at once) ---------- */
 function comments(env, id, pane, count) {
@@ -446,7 +452,7 @@ function comments(env, id, pane, count) {
     const r = await A().sb.rpc('add_qb_comment', { p_qid: id, p_body: t }); post.disabled = false;
     if (r.error) { msg.textContent = r.error.message + '.'; return; } ta.value = ''; msg.textContent = ''; if (!n) list.textContent = ''; n++; count(n); list.insertBefore(draw(r.data), list.firstChild);
   } });
-  pane.append(h('div', { class: 'dl-form' }, ta, h('div', { class: 'dl-row2' }, post, msg)), list);
+  pane.append(h('div', { class: 'dl-form' }, ta, h('div', { class: 'dl-row2' }, post, msg)), freeNote(env, 'comments'), list);
   A().sb.rpc('qb_comments_for', { p_qid: id }).then(r => { if (r.error) throw new Error(r.error.message); const rows = (r.data || []).slice().reverse(); n = rows.length; count(n); list.textContent = ''; if (!rows.length) { list.append(h('p', { class: 'dl-soft', text: 'No comments yet.' })); return; } rows.forEach(x => list.append(draw(x))); })
     .catch(() => { list.textContent = ''; list.append(h('p', { class: 'dl-soft bad', text: 'Could not load comments. Check your connection.' })); });
 }

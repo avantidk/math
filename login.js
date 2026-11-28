@@ -42,7 +42,9 @@
   function rememberNext() { if (/^#\/t\//.test(location.hash)) store.set(NEXT_KEY, location.hash); }
 
   var root = null, api = { after: null }, lastFocus = null;
-  function close() { if (root) root.hidden = true; document.body.classList.remove('lm-open'); if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) { /* the page may have changed */ } } lastFocus = null; }
+  function close(signedIn) {
+    if (signedIn !== true && /^#d\/q\//.test(store.get(NEXT_KEY) || '')) store.set(NEXT_KEY, null);   /* closed without signing in: the question link is not kept for a later sign-in */
+    if (root) root.hidden = true; document.body.classList.remove('lm-open'); if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) { /* the page may have changed */ } } lastFocus = null; }
   /* keep Tab inside the pop-up while it is open */
   function trap(e) {
     if (e.key !== 'Tab' || !root || root.hidden) return;
@@ -115,7 +117,7 @@
           var v = await sb.auth.verifyOtp({ token_hash: body.token_hash, type: 'magiclink' });
           if (v.error) throw new Error('Sign-in failed: ' + v.error.message);
           store.set(ROLE_KEY, 'student');
-          close();
+          close(true);
           if (opts.after || api.after) await (opts.after || api.after)(); else location.href = base + 'dashboard';
         } catch (x) { avErr.textContent = x.message || String(x); avErr.hidden = false; avBtn.disabled = false; avBtn.textContent = 'Login with Avanti ID'; }
       } },

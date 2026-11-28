@@ -125,7 +125,10 @@ async function checkSession() {
 async function ensureSession() {
   const sid = jwtSid(); if (!sid) return true;
   if (store.get(SID_KEY) !== sid) {
-    let r = null, done = false; try { r = await rpc('claim_session', { p_device: DEVICE }); done = true; } catch (e) { /* offline, or the database step is not done yet: carry on */ }
+    let r = null, done = false;
+    for (let k = 0; k < 3 && !done; k++) {   /* the private files need a claimed login: a network blip gets two more tries */
+      try { r = await rpc('claim_session', { p_device: DEVICE }); done = true; } catch (e) { if (k < 2) await new Promise(res => setTimeout(res, 1200 * (k + 1))); }
+    }
     if (r && r.ok === false) { kicked(); return false; }   /* a newer sign-in on the same kind of device has replaced this one */
     if (done) store.set(SID_KEY, sid);
   }
@@ -150,7 +153,7 @@ A.signOut = async function () {
 };
 A.signInWithGoogle = async function (role) {
   store.set(ROLE_KEY, role); rememberNext();
-  const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname, queryParams: { prompt: 'select_account' } } });
+  const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + '/',   /* only the home page is an allowed return address in Supabase; it forwards ?code= to the dashboard */ queryParams: { prompt: 'select_account' } } });
   if (error) throw error;
 };
 A.signInWithAvantiId = async function (avantiId, dob) {

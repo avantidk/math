@@ -471,7 +471,7 @@ function membershipContent(teacher) {
       ['copy', 'Saved worksheets', 'Keep the question sets you build and reuse them for tests or downloads whenever you need them.']
     ],
     rows: [['All previous year questions with answers and solutions', 1, 1], ['PDF download of previous year questions', 1, 1], ['Past papers, mocks and your own tests', 1, 1], ['First Class 11 and Class 12 handouts to view', 1, 1], ['Create online tests for your school (one test link as a trial)', 1, 1], ['Results of your own tests', 1, 1],
-      ['Non-PYQ practice questions (books and sheets)', 0, 1], ['DPPs and the Own DPP Maker', 0, 1], ['All handouts to view and download', 0, 1], ['Download and print every PDF', 0, 1], ['Saved worksheets', 0, 1], ['Students/Teachers with performance', 0, 1],
+      ['Non-PYQ practice questions (books and sheets)', 0, 1], ['DPPs and the Own DPP Maker', 0, 1], ['Other students’ solutions and comments under each question', 0, 1], ['All handouts to view and download', 0, 1], ['Download and print every PDF', 0, 1], ['Saved worksheets', 0, 1], ['Students/Teachers with performance', 0, 1],
       ['Unlimited test links for your school', 0, 1], ['Student-wise test history', 0, 1], ['Export results to CSV', 0, 1]],
     faq: [['Do my students need Premium to take my tests?', 'Yes. Only Premium students of your school, class and batch can take tests made by teachers. Free students can take past papers and mocks from the Tests page.'], ['Can I use it on my phone?', 'Yes. Everything works on phones, and PDFs open in any PDF app.'], ['Is the payment refundable?', 'No. A payment is final once it goes through, so try the Free plan first.']]
   } : {
@@ -486,7 +486,7 @@ function membershipContent(teacher) {
       ['chart', 'Compare with the top', 'See the average and the top score of all students on every test you take.']
     ],
     rows: [['All previous year questions with answers and solutions', 1, 1], ['Every test: past papers, chapter-wise and full-length mocks, must-solve tests (from PYQs)', 1, 1], ['Your own tests from previous year questions', 1, 1], ['Question-wise review and topic analysis', 1, 1], ['Rank in your school', 1, 1], ['PDF download of previous year questions', 1, 1], ['First Class 11 and Class 12 handouts to view', 1, 1],
-      ['Non-PYQ practice questions (books and sheets)', 0, 1], ['DPPs and the Own DPP Maker', 0, 1], ['Non-PYQ or Mix questions in any test (Free: PYQ only)', 0, 1], ['All handouts to view and download', 0, 1], ['Take your school\'s tests', 0, 1], ['Download and print every PDF', 0, 1],
+      ['Non-PYQ practice questions (books and sheets)', 0, 1], ['DPPs and the Own DPP Maker', 0, 1], ['Other students’ solutions and comments under each question', 0, 1], ['Non-PYQ or Mix questions in any test (Free: PYQ only)', 0, 1], ['All handouts to view and download', 0, 1], ['Take your school\'s tests', 0, 1], ['Download and print every PDF', 0, 1],
       ['Rank among all students', 0, 1], ['Average and top score of all students', 0, 1]],
     faq: [['I am on the Avanti list. Do I need to pay?', 'No. Students on the Avanti list get Premium free. Sign in with your Avanti ID.'], ['Can I use it on my phone?', 'Yes. Everything works on phones, and PDFs open in any PDF app.'], ['Is the payment refundable?', 'No. A payment is final once it goes through, so try the Free plan first.']]
   };
@@ -540,7 +540,9 @@ async function callPay(body) {
   return j;
 }
 async function pay(btn, msg) {
-  msg.className = 'pt-msg'; msg.textContent = 'Starting payment…'; btn.disabled = true;
+  /* every Premium button of the page waits together (no second payment), and the message is brought into view */
+  const busy = on => document.querySelectorAll('.mb-cta').forEach(b => { b.disabled = on; });
+  msg.className = 'pt-msg'; msg.textContent = 'Starting payment…'; busy(true); try { msg.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { /* optional */ }
   try {
     if (!rzpP) rzpP = new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'https://checkout.razorpay.com/v1/checkout.js'; s.onload = res; s.onerror = () => { rzpP = null; rej(new Error('Could not load Razorpay. Check your internet connection.')); }; document.head.append(s); });
     await rzpP;
@@ -553,13 +555,13 @@ async function pay(btn, msg) {
       handler: async resp => {
         msg.textContent = 'Confirming your payment with the server…';
         try { const v = await callPay(Object.assign({ action: 'verify' }, resp)); if (v.status === 'failed') throw new Error('the payment failed'); await waitPremium(v.status === 'paid', before); msg.textContent = 'Payment confirmed. Premium is now active.'; msg.classList.add('ok'); toast('Premium is active. Thank you!'); setTimeout(() => location.reload(), 1200); }
-        catch (e) { msg.textContent = 'We could not confirm the payment yet: ' + e.message + '. If money was taken, Premium starts automatically within a few minutes.'; msg.classList.add('bad'); btn.disabled = false; }
+        catch (e) { msg.textContent = 'We could not confirm the payment yet: ' + e.message + '. If money was taken, Premium starts automatically within a few minutes.'; msg.classList.add('bad'); busy(false); }
       },
-      modal: { ondismiss: () => { msg.textContent = 'Payment was not completed. You are still on the Free plan.'; btn.disabled = false; } }
+      modal: { ondismiss: () => { msg.textContent = 'Payment was not completed. You are still on the Free plan.'; busy(false); } }
     });
-    rz.on('payment.failed', r => { msg.textContent = 'Payment failed: ' + ((r && r.error && r.error.description) || 'please try again') + '. You are still on the Free plan.'; msg.classList.add('bad'); btn.disabled = false; });
+    rz.on('payment.failed', r => { msg.textContent = 'Payment failed: ' + ((r && r.error && r.error.description) || 'please try again') + '. You are still on the Free plan.'; msg.classList.add('bad'); busy(false); });
     rz.open();
-  } catch (e) { msg.textContent = e.message; msg.classList.add('bad'); btn.disabled = false; }
+  } catch (e) { msg.textContent = e.message; msg.classList.add('bad'); busy(false); }
 }
 async function waitPremium(sure, before) {
   for (let i = 0; i < (sure ? 2 : 10); i++) {
@@ -1948,7 +1950,7 @@ function rvOthers(id, pane, count) {
     } catch (e) { send.disabled = false; msg.textContent = 'Could not post: ' + (e.message || 'try again') + '.'; }
   } });
   form.append(pick, note, h('div', { class: 'pt-rv-row' }, send, msg));
-  pane.append(h('button', { type: 'button', class: 'btn', text: '+ Add your solution', onclick: () => { form.hidden = !form.hidden; } }), form, list);
+  pane.append(h('button', { type: 'button', class: 'btn', text: '+ Add your solution', onclick: () => { form.hidden = !form.hidden; } }), form, rvFree('solutions'), list);
   rpcData('qb_solutions_for', { p_qid: id }).then(async rows => {
     rows = rows || []; count(rows.length);
     used = rows.filter(x => x.mine).reduce((s, x) => s + (x.images || []).length, 0); msg.textContent = left() ? 'Up to ' + left() + ' image' + (left() === 1 ? '' : 's') + ', handwritten or typed (2 per question in all).' : 'You have added the 2 images allowed for this question.'; pick.disabled = !left();
@@ -1957,7 +1959,7 @@ function rvOthers(id, pane, count) {
     list.textContent = '';
     if (!rows.length) { list.append(rvSoft('No one has added a solution yet. Be the first.')); return; }
     rows.forEach(x => { const w = rvWho(x.author, x.at);
-      if (x.mine || can('isAdmin')) w.append(h('button', { type: 'button', class: 'pt-rv-del', text: 'Delete', onclick: () => { if (window.confirm('Delete this solution?')) rpcData('delete_qb_solution', { p_id: x.id }).then(() => rvOthers(id, pane, count)).catch(e => toast(e.message)); } }));
+      if (x.mine || can('isAdmin')) w.append(h('button', { type: 'button', class: 'pt-rv-del', text: 'Delete', onclick: () => { if (window.confirm('Delete this solution?')) rpcData('delete_qb_solution', { p_id: x.id }).then(() => { if (x.mine && (x.images || []).length) sb().storage.from('user-solutions').remove(x.images).catch(() => {}); rvOthers(id, pane, count); }).catch(e => toast(e.message)); } }));
       list.append(h('div', { class: 'pt-rv-item' }, w, x.note ? h('p', { class: 'pt-rv-text', text: x.note }) : null,
         h('div', { class: 'pt-rv-imgs' }, (x.images || []).map((p, i) => (urls[p] ? h('img', { src: urls[p], alt: 'Solution image ' + (i + 1), loading: 'lazy', onclick: () => window.open(urls[p], '_blank', 'noopener') }) : null))))); });
   }).catch(() => { list.textContent = ''; list.append(rvSoft('Could not load solutions. Check your connection.', true)); });
@@ -1974,10 +1976,12 @@ function rvComments(id, pane, count) {
     catch (e) { msg.textContent = e.message + '.'; }
     post.disabled = false;
   } });
-  pane.append(h('div', { class: 'pt-rv-form' }, ta, h('div', { class: 'pt-rv-row' }, post, msg)), list);
+  pane.append(h('div', { class: 'pt-rv-form' }, ta, h('div', { class: 'pt-rv-row' }, post, msg)), rvFree('comments'), list);
   rpcData('qb_comments_for', { p_qid: id }).then(rows => { rows = (rows || []).slice().reverse(); n = rows.length; count(n); list.textContent = ''; if (!rows.length) { list.append(rvSoft('No comments yet.')); return; } rows.forEach(x => list.append(draw(x))); })
     .catch(() => { list.textContent = ''; list.append(rvSoft('Could not load comments. Check your connection.', true)); });
 }
+/* Free accounts: other students' solutions and comments are part of Premium (the server sends a Free account only its own) */
+function rvFree(what) { const p = AU().perm || {}; if (p.premium || p.staff || p.isAdmin) return null; return h('p', { class: 'pt-hint' }, 'Other students’ ' + what + ' are part of Premium. You see only your own. ', h('a', { href: '#/membership', text: 'Get Premium' })); }
 function rvTools(id, isP) {
   const pane = h('div', { class: 'pt-rv-pane', hidden: true }), cnt = {}; let cur = '';
   const DL = dashList();
@@ -2213,12 +2217,18 @@ function runExam(d) {
   const qs = d.questions, ans = {};
   const msqArr = r => (Array.isArray(r) ? r : String(r == null ? '' : r).split(/[^A-Ha-h]+/)).map(x => String(x).trim().toUpperCase()).filter(x => /^[A-H]$/.test(x));   /* an MSQ answer is always a list of letters: any number of options, all four (or five) included */
   qs.forEach(q => { const a = (d.answers || {})[q.id] || {}; ans[q.id] = { r: a.r == null ? (q.type === 'MSQ' ? [] : '') : q.type === 'MSQ' || (q.alt && q.alt.type === 'MSQ' && a.alt === 'B') ? msqArr(a.r) : a.r, t: +a.t || 0, m: !!a.m, v: !!a.v, alt: q.alt ? (a.alt === 'B' ? 'B' : 'A') : null }; });
+  /* answers not yet saved on the server are kept in this browser too (a refresh while offline loses nothing); they are put back when the test is resumed */
+  const BK = 'avanti-exam-' + d.attempt_id; let restored = false;
+  try { const b = JSON.parse(localStorage.getItem(BK) || 'null'); if (b && b.pending && b.ans) qs.forEach(q => { const x = b.ans[q.id]; if (!x) return; const a = ans[q.id];
+    if (x.r != null) a.r = q.type === 'MSQ' || (q.alt && q.alt.type === 'MSQ' && x.alt === 'B') ? msqArr(x.r) : x.r; a.m = !!x.m; a.v = a.v || !!x.v; a.t = Math.max(a.t, +x.t || 0); if (q.alt) a.alt = x.alt === 'B' ? 'B' : 'A'; restored = true; }); } catch (e) { /* no copy */ }
+  const keep = pending => { try { if (pending) localStorage.setItem(BK, JSON.stringify({ pending: true, ans: payload() })); else localStorage.removeItem(BK); } catch (e) { /* storage full or blocked */ } };
   /* section headings: the numbered names (Section 1 to 4) only when the sections come in that order; a past paper whose sections were in another order shows the question type alone */
   const secNums = qs.map(q => +q.sec).filter(n => n >= 1 && n <= 4), secOrdered = secNums.every((n, i) => !i || n >= secNums[i - 1]);
   const secLabel = q => { const t = secName(q); return secOrdered ? t : t.replace(/^Section [1-4] · /, ''); };
   /* the clock counts the time the page is open and online: the server says how many seconds are left, this page counts down from there, and waits while the power or the internet is gone (then carries on from where it stopped).
      X.tabs is the number of warnings (tab or app switch, leaving full screen); the server submits the test at 5. */
   const X = EX = { d, qs, ans, cur: 0, tabs: d.tab_switches || 0, dirty: false, saving: false, enter: Date.now(), done: false, left: d.remaining_sec != null ? d.remaining_sec : Math.max(0, d.duration_min * 60 - (Date.parse(d.server_now) - Date.parse(d.started_at)) / 1000), sync: Date.now(), lastViol: 0, wasFull: !!document.fullscreenElement };
+  if (restored) X.dirty = true;
   const root = X.root = h('div', { class: 'ex', role: 'application', 'aria-label': 'Test: ' + d.title });
   document.body.classList.add('ex-on'); document.body.append(root);
   const timer = h('span', { class: 'ex-timer', role: 'timer', 'aria-live': 'off' });
@@ -2252,6 +2262,7 @@ function runExam(d) {
       if (r && r.status === 'submitted') { X.saving = false; closed(r.reason === 'violations' ? 'The test was submitted after 5 warnings.' : 'This test is already submitted.'); return; }
       if (r && r.status === 'time_up') { X.saving = false; finish(true); return; }
       if (r && r.remaining_sec != null) { X.left = r.remaining_sec; X.sync = Date.now(); X.pauseAt = 0; }
+      if (!X.dirty) keep(false);
       pauseBar.hidden = true; saved.textContent = 'Saved ' + new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
     }
     catch (e) { X.dirty = true; saved.textContent = 'Not saved: offline? Retrying…'; saved.className = 'ex-saved bad'; setPaused(true); }
@@ -2338,11 +2349,11 @@ function runExam(d) {
   window.addEventListener('offline', X.onOffline); window.addEventListener('online', X.onOnline);
   /* the server has already submitted the test (5 warnings, or submitted elsewhere): straight to the report */
   function closed(why) {
-    if (X.done) return; X.done = true; clearInterval(X.tick); clearInterval(X.auto);
+    if (X.done) return; X.done = true; clearInterval(X.tick); clearInterval(X.auto); keep(false);
     exitExam(); location.replace('#/report/' + d.attempt_id); toast(why);
   }
   function tickTimer() {
-    tickQ();
+    tickQ(); if (X.dirty && !X.done) keep(true);
     const left = (X.left - ((X.pauseAt || Date.now()) - X.sync) / 1000) * 1000;
     if (left <= 0) {
       timer.textContent = '0:00';
@@ -2369,7 +2380,7 @@ function runExam(d) {
     document.querySelectorAll('.pt-modal-back').forEach(m => m.remove());   /* a "Submit the test?" or reading-time box left open */
     main.textContent = ''; main.append(loading(why === 'violations' ? '5 warnings: the test is being submitted automatically…' : timeUp ? 'Time is up. Submitting your answers…' : 'Submitting your answers…'));
     for (let i = 0; i < 5; i++) {
-      try { const r = await rpc('submit_attempt', { p_attempt: d.attempt_id, p_answers: payload(), p_tab_switches: X.tabs }); exitExam(); location.replace('#/report/' + ((r && r.attempt_id) || d.attempt_id)); toast(why === 'violations' || (r && r.reason === 'violations') ? 'The test was submitted automatically after 5 warnings. Here is your report.' : 'Submitted. Here is your report.'); return; }
+      try { keep(true); const r = await rpc('submit_attempt', { p_attempt: d.attempt_id, p_answers: payload(), p_tab_switches: X.tabs }); keep(false); exitExam(); location.replace('#/report/' + ((r && r.attempt_id) || d.attempt_id)); toast(why === 'violations' || (r && r.reason === 'violations') ? 'The test was submitted automatically after 5 warnings. Here is your report.' : 'Submitted. Here is your report.'); return; }
       catch (e) { main.textContent = ''; main.append(errorBox('Could not submit yet (' + e.message + '). Trying again…')); await new Promise(r => setTimeout(r, 3000)); }
     }
     main.textContent = ''; X.submitFailed = true; main.append(errorBox('The test could not be submitted yet. Your answers are kept on this page: do not close or refresh it. Check your internet and press Try again.', () => { X.done = false; X.submitFailed = false; finish(timeUp, why); }));
