@@ -79,10 +79,10 @@ function load() {
     (tops || []).forEach(t => { (D.topics[t.chapter_code] = D.topics[t.chapter_code] || []).push(t); });
     (must || []).forEach(m => { D.must[m.c] = (m.i || []).map(x => x.r); (m.i || []).forEach(x => { D.mustK[x.r] = x.k;
       (x.m || []).forEach(o => { (D.mustM[x.r] = D.mustM[x.r] || []).push(o); (D.mustM[o] = D.mustM[o] || []).push(x.r); }); }); });   /* "repeated in": both ways */
-    const prem = !!A().perm.premium;   /* practice questions are listed for Premium only (as before) */
+    /* every account gets the practice rows of the index (counts, chapters, topics: no text); the questions themselves stay Premium on the server */
     D.rows = []; D.ix = ix; const srcAt = new Map();
     ix.rows.forEach((x, at) => {
-      const isP = x.s === 'P'; if (!isP && !prem) return;
+      const isP = x.s === 'P';
       const bk = isP ? '' : x.bk, sh = isP ? null : sheetOf(bk, x.i, x.p), sk = x.cc + '|' + bk + '|' + (sh ? sh.src : ''); if (!isP && !srcAt.has(sk)) srcAt.set(sk, at);
       D.rows.push({ id: x.i, P: isP, ex: isP ? (EXAM_OF_BANK[x.ex] || null) : null, y: isP ? x.y || null : null, ch: x.cc, tp: x.tp || '', tc: x.tc || '', d: x.d, ok: !!x.g && !!TESTABLE[x.t], bk, shl: sh ? sh.label : '', src: sh ? sh.src || '' : '', shn: sh ? sh.no : 0,
         ty: x.t || 'MCQ', qn: +x.n || 0, pa: !!x.pa, mx: !!x.mx, ps: isP ? x.ps || '' : '', sec: x.sec || '', dk: isP ? dateKey(x) : 0, so: isP ? 0 : srcAt.get(sk) });
