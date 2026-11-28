@@ -1686,7 +1686,7 @@ async function doExport(kind, p0) {
 function loadSolsT(ids) { return window.AvantiContent.sols(ids).catch(() => ({})); }
 async function explItems(pages) {
   const m = await loadSolsT([].concat(...pages.map(p => p.qs.map(q => q.i)))), out = [];
-  pages.forEach(p => { const lab = String(p.badge || p.title).replace(/\s*\u00b7\s*Page \d+ of \d+$/, ''); p.qs.forEach((q, i) => { const sv = m[q.i]; if (!sv) return; const t = typeof sv === 'string' ? sv : sv.t; if (!t || !String(t).trim()) return; out.push({ n: q._no || i + 1 + (p.start || 0), lab, text: String(t), f: typeof sv === 'string' ? null : (sv.f || null) }); }); });
+  pages.forEach(p => { const lab = String(p.badge || p.title).replace(/\s*\u00b7\s*Page \d+ of \d+$/, ''); p.qs.forEach((q, i) => { const sv = m[q.i]; if (!sv) return; const t = typeof sv === 'string' ? sv : sv.t; if (!t || !String(t).trim()) return; out.push({ n: q._lab || q._no || i + 1 + (p.start || 0), lab, text: String(t), f: typeof sv === 'string' ? null : (sv.f || null) }); }); });
   return out;
 }
 async function explForQs(qs) {
@@ -1709,7 +1709,7 @@ async function figPng(f) {
   return { w, h: hh, data, dataUrl };
 }
 async function buildEditable(kind, pages) {
-  const ep0 = pages.filter(p => p.exp), eItems = ep0.length ? await explItems(ep0) : [], eLab = new Set(eItems.map(x => x.lab)).size > 1;
+  const ep0 = pages.filter(p => p.exp), eItems = ep0.length ? (await explItems(ep0)).map(e => Object.assign(e, { lab: String(e.lab).replace(/\s*(?:\u00b7\s*)?Page \d+ of \d+$/, '') })) : [], eLab = new Set(eItems.map(x => x.lab)).size > 1;   /* Word / PowerPoint: the PDF's page numbers ("Page 1 of 3") are not headings there */
   for (const e of eItems) { e.lab = eLab ? e.lab : ''; e.fig = null; if (hasFig(e.f)) { try { e.fig = await figPng(e.f); } catch (x) { /* skip the picture */ } } }
   if (pages.length > 1 && pages[0].kind === 'test') pages = [Object.assign({}, pages[0], { qs: [].concat(...pages.map(p => p.qs)), start: 0, pageOf: '' })];
   await Promise.all([officeCode(), loadScript(CDN.zip), kind === 'docx' ? loadScript(CDN.docx) : loadScript(CDN.pptx)]);
