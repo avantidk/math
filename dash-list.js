@@ -302,7 +302,11 @@ function buildQuestion(env, x, o) {
   o = o || {}; x = x || {};
   if (x.question == null && x.q != null) x = { id: x.id || x.i, question: x.q, options: x.o, answer: x.a, type: x.type || x.t, figure: x.f || x.figure };
   const id = String(o.id || x.id || ''), box = h('div', { class: 'dl-d' }), type = x.type || 'MCQ', onAnswer = typeof o.onAnswer === 'function' ? o.onAnswer : () => {};
-  const opts = (Array.isArray(x.options) ? x.options : []).slice(0, 8), raw = String(x.answer == null ? '' : x.answer).trim(), isKey = /^[A-H](\s*,\s*[A-H])*$/i.test(raw), keys = isKey ? raw.toUpperCase().split(/[^A-H]+/).filter(Boolean) : [];
+  /* SUBJECTIVE questions (proofs, expressions, written answers): no answer box. A CBSE written question (Sections B to E) keeps its made-up options only in the online test (a report keeps them
+     too, it shows what the student ticked); in the lists it is shown without options. Nothing here changes the test screen. */
+  const cbseWritten = x.exam === 'CBSE' || /^CBSE/i.test(String(x.exam || '')) ? /^[B-E]$/i.test(String(x.section || '')) : false;
+  const hideOpts = !o.reveal && cbseWritten, noBox = (x.type || x.t) === 'Subjective' || (x.type || x.t) === 'Comprehension' && cbseWritten || hideOpts;
+  const opts = (hideOpts ? [] : Array.isArray(x.options) ? x.options : []).slice(0, 8), raw = String(x.answer == null ? '' : x.answer).trim(), isKey = /^[A-H](\s*,\s*[A-H])*$/i.test(raw), keys = isKey ? raw.toUpperCase().split(/[^A-H]+/).filter(Boolean) : [];
   const fig = h('div', { class: 'dl-fig' });
   if (x.figure && x.figure.svg) fig.innerHTML = x.figure.svg; else if (env.content) figures(env).then(f => { const v = f[id]; if (v && v.svg) fig.innerHTML = v.svg; });
   const multi = keys.length > 1, tried = new Set(); let wrongTapped = false;
@@ -327,7 +331,8 @@ function buildQuestion(env, x, o) {
     if (mine) el.classList.add('mine'); el.setAttribute('aria-label', 'Option ' + L + (key ? ', correct answer' : '') + (mine ? ', your answer' : '')); });
   /* numerical: type the value and check it */
   let numBox = null;
-  if (!opts.length && o.reveal) {
+  if (noBox && !opts.length) numBox = null;
+  else if (!opts.length && o.reveal) {
     numBox = h('div', { class: 'dl-num' }, h('div', { class: 'dl-numres ok', html: ICON.chk + '<b>Answer:</b> ' + (raw ? rich(raw) : '—') }),
       o.chosen != null && String(o.chosen).trim() !== '' ? h('div', { class: 'dl-numres', html: '<b>Your answer:</b> ' + esc(String(o.chosen)) }) : null);
   } else if (!opts.length) {
