@@ -27,7 +27,7 @@ boot.js (light()); keep both in step if one changes."""
 import argparse, collections, hashlib, json, os, re, ssl, sys, time, urllib.error, urllib.parse, urllib.request
 
 BUCKET = 'content'
-QB_EXAM = {'JEE Main': 'Main', 'AIEEE': 'Main', 'JEE Advanced': 'Adv', 'IIT': 'Adv', 'KCET': 'KCET', 'IAT': 'IAT', 'NDA': 'NDA', 'CBSE': 'CBSE', 'CBSE 12': 'CBSE', 'CUET UG': 'CUET', 'CUET': 'CUET'}
+QB_EXAM = {'JEE Main': 'Main', 'AIEEE': 'Main', 'JEE Advanced': 'Adv', 'IIT': 'Adv', 'KCET': 'KCET', 'IAT': 'IAT', 'NDA': 'NDA', 'CBSE': 'CBSE', 'CBSE 12': 'CBSE', 'CUET-UG': 'CUET', 'CUET UG': 'CUET', 'CUET': 'CUET'}
 COLS = ['i', 'f', 'c', 'tt', 'd', 't', 'n', 'k', 'b', 'sec', 'pg', 'pq']
 A = re.ASCII
 NUM = r'-?\d+(?:\.\d+)?'

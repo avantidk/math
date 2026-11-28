@@ -1,9 +1,21 @@
 [
   {
+    "v": "1085",
+    "date": "28 Nov 2026",
+    "items": [
+      "CUET-UG now appears in every test page: Previous Year Papers, Chapter Wise Mock, Full Length Mock and Create Your Practice Test. Its questions were being left out of the tests pages before. A CUET-UG mock asks which section you will attempt (B1 or B2), then gives Section A (15) plus that section (35).",
+      "Create Your Practice Test: the exam list now also has AIEEE and IIT-JEE (old papers), and CUET-UG.",
+      "A test never contains the same question twice (the same question is in CBSE Set 1 and Set 2); a repeat is replaced by another question.",
+      "Questions with a matrix or determinant written over several lines now show properly instead of the raw formula text.",
+      "The test summary no longer shows the word 'null'; it shows the sections of the exam's paper.",
+      "Home page countdown cards: the accessibility warning (invalid role on the card) is fixed; the Login links no longer point to a separate address that search engines listed as a redirect."
+    ]
+  },
+  {
     "v": "1084",
     "date": "28 Nov 2026",
     "items": [
-      "CUET UG: two new papers (12 May 2026 Slot 1 and 14 May 2026 Slot 2). Before the test starts you choose Section B1 (Mathematics) or Section B2 (Applied Mathematics); the test is Section A (15 questions) plus the section you chose (35 questions), +5 / \u22121.",
+      "CUET-UG: two new papers (12 May 2026 Slot 1 and 14 May 2026 Slot 2). Before the test starts you choose Section B1 (Mathematics) or Section B2 (Applied Mathematics); the test is Section A (15 questions) plus the section you chose (35 questions), +5 / \u22121.",
       "New Applied Mathematics chapters for CUET: Numbers, Quantification and Numerical Applications; Index Numbers and Time Based Data; Inferential Statistics; Financial Mathematics.",
       "CBSE Class 12: the Set 2 paper (65/1/2) is added as its own paper, with step marking for sections B to E.",
       "NDA I (12 Apr 2026) and NDA II (13 Sep 2026): every question, option, answer and solution updated from the corrected files (NDA I Q67 and Q68 now have answer C); marking +2.5 / \u22125/6."
@@ -149,7 +161,7 @@
       "Tests: 5 warnings (not 3) before a test is submitted automatically. The clock waits while you are offline; a test not finished within twice its time after the start is submitted automatically.",
       "Multiple-correct questions: tick as many options as you like. Each past paper is graded by its own year's official marking scheme; personal tests use the latest one. Wrong answers lose no marks only in CBSE.",
       "Past papers keep their real question order and sections everywhere. Created tests shuffle only inside a section.",
-      "Choose a paper: one row per paper with Attempt Now and Share; exam chips are the same size with logos. New logos for JEE Advanced, CBSE and CUET UG (CUET is now called CUET UG everywhere).",
+      "Choose a paper: one row per paper with Attempt Now and Share; exam chips are the same size with logos. New logos for JEE Advanced, CBSE and CUET-UG (CUET is now called CUET-UG everywhere).",
       "Create Your Practice Test: Mix by default for Premium; CBSE added; JEE Advanced Paper 1 / Paper 2 and CBSE schemes fix the question count and follow the official sections. Chapter-wise tests have fixed sizes and times per exam (JEE Main 25 in 70 min, JEE Advanced 18 in 70, CBSE 20 in 40, KCET 20 in 30, NDA 30 in 40, IAT 15 in 50).",
       "Past-paper downloads: a Solutions / explanations switch (also for teachers' School Tests).",
       "DPPs/Exercises: new PYQ and Non-PYQ chapter-wise DPP buttons, exercises grouped by chapter. Special picks: taller cards with icons, sorted by year, month and chapter, with chapter filters on Repeated and Must Do.",

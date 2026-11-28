@@ -42,7 +42,7 @@
   const ROM = '(?:viii|vii|vi|iv|v|iii|ii|i|ix)';
   function prose(raw, stem) {
     const s = String(raw == null ? '' : raw); if (!s) return s;
-    const parts = s.split(/(\\\(.+?\\\)|\\\[[\s\S]+?\\\])/), many = stem && (s.match(new RegExp('(?:^|\\s)\\(' + ROM + '\\)(?=[\\s,.;:]|$)', 'g')) || []).length >= 2;
+    const parts = s.split(/(\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\])/), many = stem && (s.match(new RegExp('(?:^|\\s)\\(' + ROM + '\\)(?=[\\s,.;:]|$)', 'g')) || []).length >= 2;
     return parts.map((p, n) => {
       if (n % 2) return p;
       p = p.replace(/\b(Assertion|Reason)\s*\((A|R)\)\s*:/g, '**$1 ($2):**');

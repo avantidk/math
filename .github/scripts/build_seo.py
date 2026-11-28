@@ -92,9 +92,9 @@ EXAMS = [   # (key in the stats, name shown, url slug, short line, about)
   'The IISER Aptitude Test (IAT) is the entrance test for the BS-MS programmes of the Indian Institutes of Science Education and Research (IISERs). Mathematics is one of its sections.'),
 ]
 
-# CUET UG has a guide and score tables but no questions in the bank yet, so it is kept apart from EXAMS (which need question counts).
-CUET = ('CUET', 'CUET UG', 'cuet', 'The Common University Entrance Test for DU, BHU and other central universities.',
-  'CUET UG, the Common University Entrance Test (UG), is conducted by the National Testing Agency (NTA) for admission to undergraduate programmes of the University of Delhi, BHU, JNU, Allahabad University and many other central, state and private universities. Mathematics is one of its domain subjects.')
+# CUET-UG has a guide and score tables but no questions in the bank yet, so it is kept apart from EXAMS (which need question counts).
+CUET = ('CUET', 'CUET-UG', 'cuet', 'The Common University Entrance Test for DU, BHU and other central universities.',
+  'CUET-UG, the Common University Entrance Test (UG), is conducted by the National Testing Agency (NTA) for admission to undergraduate programmes of the University of Delhi, BHU, JNU, Allahabad University and many other central, state and private universities. Mathematics is one of its domain subjects.')
 ALL_EXAMS = EXAMS + [CUET]
 COMP = GUIDES.get('compendium'); IMPORTANT = GUIDES.get('important')
 COMP_SEC = {'jee-main': 0, 'jee-advanced': 1, 'kcet': 2, 'iat': 3, 'nda': 4, 'cuet': 5}   # which section of the cutoff compendium belongs to which exam
@@ -312,7 +312,7 @@ def header(depth, up=None):
     nav = (f'<a class="sh-dash" href="{up}dashboard">{grid_ico}<span>Dashboard</span></a>'
            + dd('Exams', f'{up}exams/', exams_panel) + dd('Resources', f'{up}resources/questions-analysis/', res_panel, 'rel')
            + f'<a href="{up}#plans">Plans</a><a href="{up}contact/">Help</a>')
-    login = f'<a class="sb sb-pri when-out" data-login href="{up}?login=1" rel="nofollow">Login</a>'
+    login = f'<a class="sb sb-pri when-out" data-login href="#login" rel="nofollow">Login</a>'
     user = (f'<div class="sh-user when-in"><div class="sh-pf"><a class="sh-av" data-av data-profile href="{up}dashboard#/profile" aria-label="Your account" aria-haspopup="true" aria-expanded="false">&nbsp;</a><div class="pfm" role="menu"></div></div></div>')
     burger = svg('<path d="M4 7h16M4 12h16M4 17h16"/>', 22)
     return f"""<a class="skip" href="#main">Skip to content</a>
@@ -333,17 +333,17 @@ def footer(depth, up=None, share=False):
 <div><p class="sf-h">Explore</p><ul><li><a href="{up}maths/">Math chapters</a></li><li><a href="{up}syllabus-priority/">Syllabus priority</a></li><li><a href="{up}exams/">All exams</a></li><li><a href="{up}resources/questions-analysis/">Questions analysis</a></li><li><a href="{up}resources/paper-wise-analysis/">Paper wise analysis</a></li><li><a href="{up}resources/important-exams/">Important exams after Class 12</a></li><li><a href="{a("#features")}">Feature overview</a></li><li><a href="{a("#plans")}">Plans and pricing</a></li><li><a href="{a("#faq")}">Common questions</a></li></ul></div>
 <div><p class="sf-h">Company</p><ul><li><a href="{up}about/">About us</a></li><li><a href="{up}contact/">Contact us</a></li><li><a href="{up}privacy/">Privacy policy</a></li><li><a href="{up}terms/">Terms of use</a></li><li><a href="{up}refund-policy/">Refund policy</a></li></ul></div>
 </div>
-<div class="sf-base"><span>&copy; 2026 अंक-IT Mathematics Dashboard</span><span>JEE Main · JEE Advanced · KCET · NDA · IAT · CUET UG</span></div>
+<div class="sf-base"><span>&copy; 2026 अंक-IT Mathematics Dashboard</span><span>JEE Main · JEE Advanced · KCET · NDA · IAT · CUET-UG</span></div>
 </div></footer>"""
 
 def aside(depth, current=None, up=None):
     up = '../' * depth if up is None else up
     cur = ' aria-current="page"'
-    ex = ''.join(f'<li><a href="{up}exams/{e[2]}/"{cur if e[2] == current else ""}>{exlogo(e, up, 34)}<span><b>{E(e[1])}</b><small>{STATS[e[0]]["questions"]:,} questions</small></span></a></li>' for e in EXAMS) + f'<li><a href="{up}exams/cuet/"{cur if current == "cuet" else ""}>{exlogo(CUET, up, 34)}<span><b>CUET UG</b><small>Guide and safe scores</small></span></a></li>'
+    ex = ''.join(f'<li><a href="{up}exams/{e[2]}/"{cur if e[2] == current else ""}>{exlogo(e, up, 34)}<span><b>{E(e[1])}</b><small>{STATS[e[0]]["questions"]:,} questions</small></span></a></li>' for e in EXAMS) + f'<li><a href="{up}exams/cuet/"{cur if current == "cuet" else ""}>{exlogo(CUET, up, 34)}<span><b>CUET-UG</b><small>Guide and safe scores</small></span></a></li>'
     pop = sorted(CH, key=lambda c: -c['m'])[:8]
     chs = ''.join(f'<li><a href="{up}maths/{slug(c)}/"><span>{E(short(c))}</span><small>{c["m"]} Main</small></a></li>' for c in pop)
     return (f'<aside class="pg-side" aria-label="Sidebar"><div class="side-box side-share"><p class="side-title">Share this page</p><div class="share" data-share></div></div><div class="side-cta"><p class="side-title">Practise free</p><p>Question bank, DPPs, past papers and tests, with full solutions.</p>'
-            f'<a class="sb sb-gold when-out" data-login href="{up}?login=1" rel="nofollow">Login or register</a><a class="sb sb-gold when-in" href="{up}dashboard">Open your dashboard</a></div>'
+            f'<a class="sb sb-gold when-out" data-login href="#login" rel="nofollow">Login or register</a><a class="sb sb-gold when-in" href="{up}dashboard">Open your dashboard</a></div>'
             f'<div class="side-box"><p class="side-title">Exams</p><ul class="side-list">{ex}</ul></div>'
             f'<div class="side-box"><p class="side-title">Popular chapters</p><ul class="side-list side-ch">{chs}</ul><a class="side-more" href="{up}maths/">All chapters &rarr;</a></div>'
             f'<div class="side-box side-help"><p class="side-title">Need help?</p><p>Questions about signing in, plans or a question in the bank?</p><a href="{up}contact/">Contact us &rarr;</a></div></aside>')
@@ -513,8 +513,8 @@ NEXT_DATE = {'jee-main': ('2027-01-20', 'JEE Main 2027 · Session 1', 'Wednesday
              'jee-advanced': ('2027-05-23', 'JEE Advanced 2027', 'Sunday, 23 May 2027')}   # exam day (Indian time)
 BULLETIN = {'jee-main': ('NTA JEE Main', 'https://jeemain.nta.nic.in/'), 'jee-advanced': ('JEE Advanced', 'https://jeeadv.ac.in/'),
             'kcet': ('Karnataka Examinations Authority', 'https://cetonline.karnataka.gov.in/kea/'), 'nda': ('UPSC', 'https://upsc.gov.in/'),
-            'iat': ('IISER admissions', 'https://iiseradmission.in/'), 'cuet': ('NTA CUET UG', 'https://cuet.nta.nic.in/')}
-OFFICIAL['cuet'] = [('NTA CUET UG (official site)', 'https://cuet.nta.nic.in/')]
+            'iat': ('IISER admissions', 'https://iiseradmission.in/'), 'cuet': ('NTA CUET-UG', 'https://cuet.nta.nic.in/')}
+OFFICIAL['cuet'] = [('NTA CUET-UG (official site)', 'https://cuet.nta.nic.in/')]
 PDF_ICO = svg('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 14h6M9 17h4"/>', 20)
 
 def countdown(e):
@@ -586,7 +586,7 @@ def safe_block(e, h2=True, hid=True, lead=True):
 
 ANA = 'resources/questions-analysis'
 
-EXAM_LINKS = [('JEE Advanced', 'jee-advanced'), ('JEE Main', 'jee-main'), ('KCET', 'kcet'), ('NDA', 'nda'), ('IAT', 'iat'), ('CUET UG', 'cuet')]
+EXAM_LINKS = [('JEE Advanced', 'jee-advanced'), ('JEE Main', 'jee-main'), ('KCET', 'kcet'), ('NDA', 'nda'), ('IAT', 'iat'), ('CUET-UG', 'cuet')]
 def autolink(html_, up, skip=''):
     """Link the first mention of each exam name in running text to that exam's page (never inside links, headings, buttons or table headers)."""
     done = {skip}; out = []; blocked = 0
@@ -969,8 +969,8 @@ def redirect_page(to, depth, name, alt=None):
 
 def exams_hub():
     total = sum(STATS[e[0]]['questions'] for e in EXAMS)
-    title = pick_title('Exams: JEE Main, JEE Advanced, KCET, NDA, IAT, CUET UG', 'Exams: JEE Main, Advanced, KCET, NDA, IAT, CUET UG')
-    desc = compose('Compare JEE Main, JEE Advanced, IIT-JEE, AIEEE, KCET, NDA, IAT and CUET UG: who conducts each exam, what it is for and the mode.',
+    title = pick_title('Exams: JEE Main, JEE Advanced, KCET, NDA, IAT, CUET-UG', 'Exams: JEE Main, Advanced, KCET, NDA, IAT, CUET-UG')
+    desc = compose('Compare JEE Main, JEE Advanced, IIT-JEE, AIEEE, KCET, NDA, IAT and CUET-UG: who conducts each exam, what it is for and the mode.',
                    f'{total:,} past math questions.', 'Free on अंक-IT.')
     rows = ''.join(f'<tr><td class="exn">{exlogo(e, "../", 38)}<a href="{e[2]}/">{E(e[1])}</a></td><td>{E(SHORT[e[0]][0])}</td><td>{E(SHORT[e[0]][1])}</td><td>{E(SHORT[e[0]][2])}</td>'
                    f'<td class="num">{STATS[e[0]]["questions"]:,}</td><td>{STATS[e[0]]["first"]}–{STATS[e[0]]["last"]}</td></tr>' for e in EXAMS)
@@ -1182,10 +1182,10 @@ def clock_strip():
     cards = ''
     for sl in ('jee-main', 'jee-advanced'):
         e = next(x for x in EXAMS if x[2] == sl); iso, label, nice = NEXT_DATE[sl]
-        cards += (f'<article class="clk clk-{sl}" data-cd="{iso}" role="timer" aria-label="Countdown to {E(label)}"><div class="clk-top">{exlogo(e, "", 52).replace(' loading="lazy"', '')}'
+        cards += (f'<div class="clk clk-{sl}" data-cd="{iso}"><div class="clk-top">{exlogo(e, "", 52).replace(' loading="lazy"', '')}'
                   f'<div><p class="clk-n">{E(label)}</p><p class="clk-d">{E(nice)}</p></div></div>'
-                  '<div class="cd-n clk-t"><div><b data-u="d">&ndash;</b><span>days</span></div><div><b data-u="h">&ndash;</b><span>hours</span></div><div><b data-u="m">&ndash;</b><span>minutes</span></div><div><b data-u="s">&ndash;</b><span>seconds</span></div></div>'
-                  f'<a class="clk-go" href="exams/{sl}/">Dates, safe scores and pattern &rarr;</a></article>')
+                  f'<div class="cd-n clk-t" role="timer" aria-label="Countdown to {E(label)}"><div><b data-u="d">&ndash;</b><span>days</span></div><div><b data-u="h">&ndash;</b><span>hours</span></div><div><b data-u="m">&ndash;</b><span>minutes</span></div><div><b data-u="s">&ndash;</b><span>seconds</span></div></div>'
+                  f'<a class="clk-go" href="exams/{sl}/">Dates, safe scores and pattern &rarr;</a></div>')
     return ('<section class="clock" aria-label="Countdown to JEE Main and JEE Advanced"><div class="swrap"><div class="clock-head">'
             '<p class="clock-kick">Want to explore IIT (GTA campus), Practice More, Work Hard.</p>'
             '<p class="clock-h">Your exams are coming. Make every day count.</p></div>'
@@ -1244,7 +1244,7 @@ def home_block():
             btn_cls = 'sb sb-gold' if hot else 'sb sb-line'
             tagh = '<span class="ptag">Most popular</span>' if hot else ''
             return (f'<div class="plan{" hot" if hot else ""}">{tagh}<p class="plan-name">{E(p["name"])}</p><div class="price">{p["price"]}</div><p class="for">{E(p["for"])}</p>'
-                    f'<ul>{tick(p["items"])}</ul><a class="{btn_cls}" data-login href="?login=1" rel="nofollow">{E(p["cta"])}</a></div>')
+                    f'<ul>{tick(p["items"])}</ul><a class="{btn_cls}" data-login href="#login" rel="nofollow">{E(p["cta"])}</a></div>')
         return f'<div class="plans {cls_}">{card(free)}{card(prem, True)}{card(av)}</div>'
     stu = plan_set('plans-s',
         {'name': 'Free', 'price': '&#8377;0', 'for': 'For every student', 'cta': 'Start free as a student', 'items': ['All previous year questions (JEE Main, JEE Advanced, KCET, NDA, IAT) with answers and solutions', 'Past papers, chapter-wise and full-length mocks from PYQs, and your own tests', 'Reports with your school rank and topic analysis', 'PDF download of previous year questions', 'First Class 11 and Class 12 handouts to view']},
@@ -1266,7 +1266,7 @@ def home_block():
 <div><span class="eyebrow"><i></i>JEE · KCET · NDA · IAT Mathematics</span>
 <h1>Math question bank, PYQs and DPPs <em>with full solutions</em></h1>
 <p class="lead">Practise math with a question bank, PYQs (previous-year papers), DPPs, handouts and NTA-style online tests, all with full solutions, for Class 11 and 12 and for exams such as JEE, KCET, NDA and IAT.</p>
-<div class="hero-cta"><a class="sb sb-gold sb-lg when-out" data-login href="?login=1" rel="nofollow">Start practising free</a><a class="sb sb-gold sb-lg when-in" href="dashboard">Open your dashboard</a><a class="sb sb-white-line sb-lg" href="#dashboard">See the dashboard</a></div>
+<div class="hero-cta"><a class="sb sb-gold sb-lg when-out" data-login href="#login" rel="nofollow">Start practising free</a><a class="sb sb-gold sb-lg when-in" href="dashboard">Open your dashboard</a><a class="sb sb-white-line sb-lg" href="#dashboard">See the dashboard</a></div>
 <ul class="hero-pts">{pts}</ul></div>
 {hero_shot}
 </div></section>
@@ -1282,14 +1282,14 @@ def home_block():
 <h3 class="chc-h">Class 12 <small>{sum(1 for c in CH if cls(c) == "12")} chapters</small></h3><div class="chc-grid">{c12}</div>
 <h3 class="chc-h">Out of syllabus <small>no longer in the current JEE syllabus, but still in the question bank</small></h3><div class="chc-grid">{oos}</div>
 <p class="chp-note"><a class="sb sb-line" href="maths/">See all chapters with question counts</a></p></div></section>
-<section class="sec" id="exams"><div class="swrap"><div class="sec-head"><span class="kick">Exams</span><h2>Built for the exams you are preparing for</h2><p>{sum(STATS[e[0]]["questions"] for e in EXAMS):,} previous-year math questions, paper by paper. Open an exam to see its questions by chapter and year.</p></div><div class="exc-grid">{exam_cards}</div><p class="home-more"><a href="exams/#dates">All exam dates and countdowns</a> &middot; <a href="resources/questions-analysis/">Questions analysis</a> &middot; <a href="resources/important-exams/">Important exams after Class 12</a> &middot; <a href="exams/cuet/">CUET UG guide</a></p></div></section>
+<section class="sec" id="exams"><div class="swrap"><div class="sec-head"><span class="kick">Exams</span><h2>Built for the exams you are preparing for</h2><p>{sum(STATS[e[0]]["questions"] for e in EXAMS):,} previous-year math questions, paper by paper. Open an exam to see its questions by chapter and year.</p></div><div class="exc-grid">{exam_cards}</div><p class="home-more"><a href="exams/#dates">All exam dates and countdowns</a> &middot; <a href="resources/questions-analysis/">Questions analysis</a> &middot; <a href="resources/important-exams/">Important exams after Class 12</a> &middot; <a href="exams/cuet/">CUET-UG guide</a></p></div></section>
 <section class="sec sec-alt" id="teachers"><div class="swrap split"><div><span class="kick">For teachers</span><h2>Set a test in minutes. See every result.</h2><p>Build an online test from the question bank, share one link with your class and get a ranked report the moment students finish.</p>
 <ul class="ticks">{tick(['Create tests from DPPs, PYQs or your own selection', 'One link for the whole class, with an exam window', 'Ranks, averages and question-wise analysis', 'Students register themselves and choose your school'])}</ul>
-<a class="sb sb-pri when-out" data-login href="?login=1" rel="nofollow">Login as a teacher</a><a class="sb sb-pri when-in" href="dashboard">Go to my dashboard</a></div>
+<a class="sb sb-pri when-out" data-login href="#login" rel="nofollow">Login as a teacher</a><a class="sb sb-pri when-in" href="dashboard">Go to my dashboard</a></div>
 <div class="report" aria-hidden="true"><p class="report-h">Class result · Mock Test 3</p><small>Top scorers · example</small>{rep}</div></div></section>
 <section class="sec" id="plans"><div class="swrap"><div class="sec-head"><span class="kick">Plans</span><h2>Start free. Upgrade when you are ready.</h2><p>Premium is a one-year membership. Avanti students and teachers get it free.</p></div>{plans}</div></section>
 <section class="sec sec-alt" id="faq"><div class="swrap"><div class="sec-head"><span class="kick">FAQ</span><h2>Frequently asked questions</h2></div><div class="faq">{faq_html}</div></div></section>
-<section class="cta"><h2>Ready to practise smarter?</h2><p>Create your free account and start with any chapter today.</p><a class="sb sb-gold sb-lg when-out" data-login href="?login=1" rel="nofollow">Login or register</a><a class="sb sb-gold sb-lg when-in" href="dashboard">Continue to the dashboard</a></section>
+<section class="cta"><h2>Ready to practise smarter?</h2><p>Create your free account and start with any chapter today.</p><a class="sb sb-gold sb-lg when-out" data-login href="#login" rel="nofollow">Login or register</a><a class="sb sb-gold sb-lg when-in" href="dashboard">Continue to the dashboard</a></section>
 </main>
 {footer(0, share=True)}"""
 
@@ -1305,7 +1305,7 @@ def num(n): return f'{int(n):,}'
 def upgrade_block():
     return ('<section class="upg"><div><h2>Want to know more, in depth?</h2><p>Get a one-year Premium membership: PDF downloads and printing, all handouts and all-India ranks, on top of the free question bank, DPPs and past papers. '
             'Students pay &#8377;299 a year and teachers &#8377;599 a year. Avanti students and teachers get Premium free.</p></div>'
-            '<div class="upg-go"><a class="upg-btn when-in" href="../dashboard#/membership">Purchase Premium</a><a class="upg-btn when-out" data-login href="../?login=1" rel="nofollow">Purchase Premium</a>'
+            '<div class="upg-go"><a class="upg-btn when-in" href="../dashboard#/membership">Purchase Premium</a><a class="upg-btn when-out" data-login href="#login" rel="nofollow">Purchase Premium</a>'
             '<small>Login or register first, then choose Premium in your profile menu.</small></div></section>')
 
 def stat_shell(slug_, title, h1, desc, lead, inner, crumb):
@@ -1416,7 +1416,7 @@ def main():
     for e in EXAMS: write(f'resources/paper-wise-analysis/{e[2]}/index.html', paper_wise_page(e))
     write(f'{ANA}/index.html', analysis_hub())
     write('exams/important-exams/index.html', redirect_page('resources/important-exams/', 2, 'Important Exams After Class 12')); write('exams/safe-scores/index.html', redirect_page('exams/', 2, 'Exams We Cover'))   # old addresses keep working
-    write('exams/cuet/index.html', exam_page(CUET)); write('exams/cuet/about/index.html', redirect_page('exams/cuet/', 3, 'CUET UG: Everything You Should Know'))
+    write('exams/cuet/index.html', exam_page(CUET)); write('exams/cuet/about/index.html', redirect_page('exams/cuet/', 3, 'CUET-UG: Everything You Should Know'))
     for e in EXAMS:
         write(f'exams/{e[2]}/index.html', exam_page(e)); write(f'{ANA}/{e[2]}/index.html', analysis_page(e))
         if e[2] in GUIDES: write(f'exams/{e[2]}/about/index.html', redirect_page(f'exams/{e[2]}/', 3, f'{e[1]}: Everything You Should Know'))

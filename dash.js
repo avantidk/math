@@ -16,7 +16,7 @@ const EXAMS = [
   { slug: 'kcet', name: 'KCET', short: 'KCET', tone: '#059669', banks: ['KCET'], logo: 'img/exams/kcet.webp' },
   { slug: 'nda', name: 'NDA', short: 'NDA', tone: '#b45309', banks: ['NDA'], logo: 'img/exams/nda.webp' },
   { slug: 'iat', name: 'IAT', short: 'IAT', tone: '#db2777', banks: ['IAT'], logo: 'img/exams/iat.webp' },
-  { slug: 'cuet', name: 'CUET UG', short: 'CUET UG', tone: '#0891b2', banks: ['CUET', 'CUET UG'], logo: 'img/exams/cuet-ug.webp' },
+  { slug: 'cuet', name: 'CUET-UG', short: 'CUET-UG', tone: '#0891b2', banks: ['CUET', 'CUET-UG', 'CUET UG'], logo: 'img/exams/cuet-ug.webp' },
   { slug: 'cbse-12', name: 'CBSE Class 12 Boards', short: 'CBSE', tone: '#dc2626', banks: ['CBSE', 'CBSE 12'], logo: 'img/exams/cbse.webp', note: 'Code 041' }
 ];
 const EX = Object.fromEntries(EXAMS.map(e => [e.slug, e]));
@@ -773,7 +773,7 @@ async function route() {
 }
 /* The Tests pages (portal.js) ask the Question Bank engine for the questions. On the dashboard that engine is not loaded, so the same list is built here from
    the dashboard's own data. Downloads (PDF of a paper or an answer sheet) are made by the Question Bank, so those open there. */
-const QB_EXAM = { 'JEE Main': 'Main', 'AIEEE': 'Main', 'JEE Advanced': 'Adv', 'IIT': 'Adv', 'KCET': 'KCET', 'IAT': 'IAT', 'NDA': 'NDA', 'CBSE': 'CBSE', 'CBSE 12': 'CBSE' };
+const QB_EXAM = { 'JEE Main': 'Main', 'AIEEE': 'Main', 'JEE Advanced': 'Adv', 'IIT': 'Adv', 'KCET': 'KCET', 'IAT': 'IAT', 'NDA': 'NDA', 'CBSE': 'CBSE', 'CBSE 12': 'CBSE', 'CUET-UG': 'CUET', 'CUET UG': 'CUET', 'CUET': 'CUET' };
 const TE_EXAMS = { Main: 1, Adv: 1, KCET: 1, IAT: 1, NDA: 1 };   /* the exams of the Question Bank engine (teacher.b870.js) */
 /* one question of the test pages, from its index entry: no text yet (q, o, a, f are filled in by AvantiContent.fill when needed) */
 function qbLight(x) {
@@ -797,7 +797,7 @@ const dashBank = () => BANKP || (BANKP = (async () => {
   BANKQ = qs;
   /* the Question Bank engine (Own DPP Maker, PDF / Word / PowerPoint) uses the same light questions */
   window.__BANK = { chapters: meta.chapters, syl: meta.syl, qs: qs.filter(q => TE_EXAMS[q.e]) };
-  window.__BANK.extra = qs.filter(q => q.e === 'CBSE');   /* board-paper questions: not in the engine's own lists, but exports (PDF, Word, PowerPoint) must find them */
+  window.__BANK.extra = qs.filter(q => q.e === 'CBSE' || q.e === 'CUET');   /* board-paper questions: not in the engine's own lists, but exports (PDF, Word, PowerPoint) must find them */
   return { qs, byId, chapters };
 })().catch(e => { BANKP = null; throw e; }));
 /* PDF / Word / PowerPoint exports are made by the Question Bank engine: it is loaded here, in the background, the first time a download is asked for */

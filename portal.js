@@ -124,13 +124,13 @@ function modal(title, body, buttons) {
   const f = back.querySelector('input,select,textarea,button.pri'); if (f) f.focus();
   return close;
 }
-/* CUET UG: a student does Section A (15 questions, compulsory) and EITHER Section B1 (Mathematics) OR Section B2 (Applied Mathematics): ask first */
+/* CUET-UG: a student does Section A (15 questions, compulsory) and EITHER Section B1 (Mathematics) OR Section B2 (Applied Mathematics): ask first */
 function askCuetSection() {
   return new Promise(res => { let done = false; const pick = (k, close) => { done = true; res(k); close(); return false; };
     modal('Which section will you attempt?', h('p', { text: 'Section A (15 questions) is compulsory. Then choose ONE of the two sections below (35 questions each): you attempt either Section B1 or Section B2, never both.' }),
       [{ text: 'Section B1 · Mathematics', pri: true, onclick: close => pick('B1', close) }, { text: 'Section B2 · Applied Mathematics', pri: true, onclick: close => pick('B2', close) }, { text: 'Cancel', onclick: () => { if (!done) res(null); } }]); });
 }
-const isCuetPaper = pp => pp.exam === 'CUET UG' || pp.exam === 'CUET' || /^CUET/i.test(String(pp.key || ''));
+const isCuetPaper = pp => pp.exam === 'CUET-UG' || pp.exam === 'CUET UG' || pp.exam === 'CUET' || /^CUET/i.test(String(pp.key || ''));
 function confirmBox(title, text, okText, bad) { return new Promise(res => modal(title, h('p', { text }), [{ text: 'Cancel', onclick: () => res(false) }, { text: okText, pri: !bad, bad, onclick: () => res(true) }])); }
 function promptBox(title, label, value) {
   return new Promise(res => {
@@ -1088,11 +1088,11 @@ async function pageMyTests() {
 }
 
 /* ---------- My Performance: every account takes past papers for itself ---------- */
-const PAPER_EXAMS = ['JEE Main', 'JEE Advanced', 'IIT-JEE', 'AIEEE', 'KCET', 'NDA', 'IAT', 'CBSE 12', 'CUET UG'];
-const PAPER_LABEL = { 'JEE Main': 'JEE Main', 'JEE Advanced': 'JEE Advanced', 'IIT-JEE': 'IIT-JEE (2000–2012)', 'AIEEE': 'AIEEE (2002–2012)', 'KCET': 'KCET', 'NDA': 'NDA', 'IAT': 'IAT', 'CBSE 12': 'CBSE Class 12', 'CUET UG': 'CUET UG' };
+const PAPER_EXAMS = ['JEE Main', 'JEE Advanced', 'IIT-JEE', 'AIEEE', 'KCET', 'NDA', 'IAT', 'CBSE 12', 'CUET-UG'];
+const PAPER_LABEL = { 'JEE Main': 'JEE Main', 'JEE Advanced': 'JEE Advanced', 'IIT-JEE': 'IIT-JEE (2000–2012)', 'AIEEE': 'AIEEE (2002–2012)', 'KCET': 'KCET', 'NDA': 'NDA', 'IAT': 'IAT', 'CBSE 12': 'CBSE Class 12', 'CUET-UG': 'CUET-UG' };
 /* the exam logos of the paper picker (img/exams/<name>.webp); a missing logo falls back to the exam's initials */
-const PAPER_LOGO = { 'JEE Main': 'jee-main', 'JEE Advanced': 'jee-advanced', 'IIT-JEE': 'iit-jee', 'AIEEE': 'aieee', 'KCET': 'kcet', 'NDA': 'nda', 'IAT': 'iat', 'CBSE 12': 'cbse', 'CUET UG': 'cuet-ug' };
-const examOfQ = x => x.e === 'CBSE' ? 'CBSE 12' : /^CUET/.test(x.e || '') ? 'CUET UG' : x.e === 'KCET' ? 'KCET' : x.e === 'IAT' ? 'IAT' : x.e === 'NDA' ? 'NDA' : x.e === 'Adv' ? (x.y < 2013 ? 'IIT-JEE' : 'JEE Advanced') : (x.y < 2013 ? 'AIEEE' : 'JEE Main');
+const PAPER_LOGO = { 'JEE Main': 'jee-main', 'JEE Advanced': 'jee-advanced', 'IIT-JEE': 'iit-jee', 'AIEEE': 'aieee', 'KCET': 'kcet', 'NDA': 'nda', 'IAT': 'iat', 'CBSE 12': 'cbse', 'CUET-UG': 'cuet-ug' };
+const examOfQ = x => x.e === 'CBSE' ? 'CBSE 12' : /^CUET/.test(x.e || '') ? 'CUET-UG' : x.e === 'KCET' ? 'KCET' : x.e === 'IAT' ? 'IAT' : x.e === 'NDA' ? 'NDA' : x.e === 'Adv' ? (x.y < 2013 ? 'IIT-JEE' : 'JEE Advanced') : (x.y < 2013 ? 'AIEEE' : 'JEE Main');
 /* a past paper in its real order: by the printed question number when every question has one (the bank order otherwise). Never shuffled. */
 const qnoOf = q => { const m = /^\s*(\d+)/.exec(String(q && q.n != null ? q.n : '')); return m ? +m[1] : null; };
 const paperOrder = list => { const l = (list || []).map((q, i) => [q, i, qnoOf(q)]); return (l.every(x => x[2] != null) ? l.sort((a, b) => a[2] - b[2] || a[1] - b[1]) : l).map(x => x[0]); };
@@ -1113,7 +1113,7 @@ async function schemes() {
   try { (await rpc('marking_schemes') || []).forEach(r => { if (!SCHEMES[r.exam] || SCHEMES[r.exam].fb !== false || r.effective_year >= (SCHEMES[r.exam].effective_year || 0)) SCHEMES[r.exam] = Object.assign({ fb: false }, r); }); } catch (e) { /* the built-in values stay */ }
   return SCHEMES;
 }
-const schemeExam = e => ({ 'IIT-JEE': 'JEE Advanced', 'AIEEE': 'JEE Main', 'CUET UG': 'CUET' }[e] || e);
+const schemeExam = e => ({ 'IIT-JEE': 'JEE Advanced', 'AIEEE': 'JEE Main', 'CUET-UG': 'CUET' }[e] || e);
 const mcqRule = sc => (sc.rules && sc.rules.types && sc.rules.types.MCQ) || { c: 4, w: 1 };
 const markText = sc => {
   const t = (sc.rules && sc.rules.types) || {}, ks = Object.keys(t), sig = k => (t[k].c || 0) + '/' + (t[k].w || 0) + '/' + (t[k].p ? 1 : 0);
@@ -1269,9 +1269,26 @@ async function pagePersonal(arg) {
    Every test is made for the person alone and starts at once. The marks and the time come from the exam's official scheme (table
    marking_schemes); the server stamps them on each question, so they cannot be changed from the browser. */
 const isFree = () => { const p = AU().perm; return !(p.premium || p.staff || p.isAdmin); };
+/* the sections of each exam's latest paper, shown in the summary of a test */
+const PAPER_SHAPE = { 'JEE Main': 'Section A: 20 MCQ \u00b7 Section B: 5 numerical value questions, all compulsory', 'KCET': '60 MCQ, no negative marking', 'NDA': '120 MCQ', 'IAT': '15 MCQ',
+  'CUET': 'Section A: 15 compulsory questions \u00b7 then Section B1 (Mathematics) or Section B2 (Applied Mathematics): 35 questions, your choice', 'CBSE 12': 'Section A: 20 MCQ \u00b7 B: 2-mark \u00b7 C: 3-mark \u00b7 D: 5-mark \u00b7 E: 4-mark case studies',
+  'JEE Advanced': 'Section 1: MCQ \u00b7 Section 2: one or more correct \u00b7 Section 3: numerical \u00b7 Section 4: matching / para' };
+/* the same question must not appear twice in one test (the same question can be in two papers, e.g. CBSE Set 1 and Set 2): drop repeats once the text is loaded, and fill up from the spare pool */
+const dupKey = q => String(q.q || '').replace(/\\text\{([^{}]*)\}/g, '$1').replace(/[^0-9a-zA-Z]+/g, '').toLowerCase() + '|' + (q.o || []).map(x => String(x).replace(/[^0-9a-zA-Z]+/g, '').toLowerCase()).join('|');
+async function noRepeats(o) {
+  await fillQs(o.qs);
+  const seen = new Set(), keep = [];
+  o.qs.forEach(q => { if (q.q == null) { keep.push(q); return; } const k = dupKey(q); if (!seen.has(k)) { seen.add(k); keep.push(q); } });
+  const want = o.qs.length; let spare = shuffled((o.pool || []).filter(q => !o.qs.includes(q))), tries = 0;
+  while (keep.length < want && spare.length && tries++ < 5) {
+    const take = spare.splice(0, (want - keep.length) * 2 + 2); await fillQs(take);
+    take.forEach(q => { if (keep.length >= want || q.q == null) return; const k = dupKey(q); if (!seen.has(k)) { seen.add(k); keep.push(q); } });
+  }
+  o.qs = keep;
+}
 async function launchTest(o) {
   const SC = await schemes(), sc = SC[o.exam] || SC['JEE Main'], rule = mcqRule(sc);
-  await fillQs(o.qs);   /* the questions were picked from the index: now only the chapters that hold them are fetched */
+  if (o.pairs || /^full-(cbse|Adv)/.test(String(o.key || ''))) await fillQs(o.qs); else await noRepeats(o);   /* the questions were picked from the index: now only the chapters that hold them are fetched (and a question that is twice in the pick is kept once) */
   const r = await rpc('create_personal_test', { p_title: o.title, p_duration_min: o.mins == null ? null : o.mins, p_marks_correct: rule.c, p_marks_wrong: rule.w,
     p_questions: o.pairs ? orUnits(o.qs).map(u => tq(u.a, o.exam, u.b, o.secs && o.secs[u.a.i] ? { sec: o.secs[u.a.i] } : null)) : o.qs.map(q => tq(q, o.exam, null, o.secs && o.secs[q.i] ? { sec: o.secs[q.i] } : null)), p_paper_key: o.key || null, p_audience: 'self', p_exam: o.exam });
   location.hash = '#/t/' + r.code;   /* the instructions come first; the test starts when you press Start */
@@ -1429,8 +1446,10 @@ async function modeCustom() {
   const [B, SC] = await Promise.all([fresh(TE().bank()), schemes()]); CHN = B.chapters;
   let done = {}; try { const d = await rpc('dash_summary'); done = (d && d.results) || {}; } catch (e) { done = {}; }
   const free = isFree(), all = B.qs.filter(gradable);
-  const EXN = { Main: 'JEE Main', Adv: 'JEE Advanced', KCET: 'KCET', NDA: 'NDA', IAT: 'IAT', CBSE: 'CBSE Class 12' };
-  const exOf = q => q.s === 'P' ? q.e : null, bookOf = q => q.s === 'N' ? (q.pb || 'Practice') : null;
+  const EXN = { Main: 'JEE Main', AIEEE: 'AIEEE (2002\u20132012)', Adv: 'JEE Advanced', IIT: 'IIT-JEE (2000\u20132012)', KCET: 'KCET', NDA: 'NDA', IAT: 'IAT', CBSE: 'CBSE Class 12', CUET: 'CUET-UG' };
+  /* the exam of a question as the picker lists it: AIEEE and IIT-JEE are the pre-2013 papers kept under the JEE Main / JEE Advanced codes */
+  const exKey = q => q.e === 'Main' ? (q.y && q.y < 2013 ? 'AIEEE' : 'Main') : q.e === 'Adv' ? (q.y && q.y < 2013 ? 'IIT' : 'Adv') : q.e;
+  const exOf = q => q.s === 'P' ? exKey(q) : null, bookOf = q => q.s === 'N' ? (q.pb || 'Practice') : null;
   const years = all.filter(q => q.y).map(q => q.y), yMin = Math.min(...years), yMax = Math.max(...years);
   const count = (f) => all.filter(f).length;
   const exams = Object.keys(EXN).filter(k => k === 'CBSE' || count(q => exOf(q) === k)), books = [...new Set(all.map(bookOf).filter(Boolean))].sort();
@@ -1440,7 +1459,7 @@ async function modeCustom() {
   const S = { src: src0, ex: new Set(['Main']), bk: new Set(src0 === 'P' ? [] : books), ch: new Set(), lv: new Set(['L1', 'L2', 'L3']), tough: 2, ty: new Set(types), y1: yMin, y2: yMax, skip: true, order: 'random', n: 25, mins: 75, auto: true, per: 3, scheme: 'JEE Main', st: '', title: '' };
   const schemeNames = Object.keys(SC).filter(k => SC[k] && SC[k].rules && k !== 'JEE Advanced' && k !== 'CBSE 12');
   const struct = () => STRUCTS[S.st] || null;
-  const pool = () => all.filter(q => (q.s === 'P' ? S.src !== 'N' && S.ex.has(q.e) && (!q.y || (q.y >= S.y1 && q.y <= S.y2)) : S.src !== 'P' && S.bk.has(bookOf(q)) && !free) && (!S.ch.size || S.ch.has(q.cc)) && (diff.st.tough === 0 ? q.d === 'L1' : diff.st.tough === 4 ? q.d === 'L3' : true) && (S.st || S.ty.has(q.t)) && (!S.skip || done[q.i] !== 'c'));
+  const pool = () => all.filter(q => (q.s === 'P' ? S.src !== 'N' && S.ex.has(exKey(q)) && (!q.y || (q.y >= S.y1 && q.y <= S.y2)) : S.src !== 'P' && S.bk.has(bookOf(q)) && !free) && (!S.ch.size || S.ch.has(q.cc)) && (diff.st.tough === 0 ? q.d === 'L1' : diff.st.tough === 4 ? q.d === 'L3' : true) && (S.st || S.ty.has(q.t)) && (!S.skip || done[q.i] !== 'c'));
   /* CBSE Class 12: Sections B to E come from the board questions of that section (an OR pair is one question); Section A also takes one-mark MCQs of Class 12 */
   const cbseSec = (pl, k) => orUnits(pl.filter(q => q.e === 'CBSE' && String(q.sec || '').toUpperCase() === k));
   const cbseFillA = pl => pl.filter(q => q.e !== 'CBSE' && q.t === 'MCQ' && String(q.cc).startsWith('12'));
@@ -1506,7 +1525,7 @@ async function modeCustom() {
       await fillQs(qs0);
       if (S.order === 'easy') qs = byLevel(qs);
       if (S.scheme === 'NDA') qs = ndaOrder(qs);   /* chapter wise, 4 to 5 questions of a chapter in a row */
-      await launchTest({ title: S.title || 'Practice test: ' + chName + mockTag({ src: S.src, tough: diff.st.tough }), qs, exam: S.scheme, mins: S.mins, key: 'custom' });
+      await launchTest({ title: S.title || 'Practice test: ' + chName + mockTag({ src: S.src, tough: diff.st.tough }), qs, exam: S.scheme, mins: S.mins, key: 'custom', pool: pool() });
     } catch (e) { toast(e.message); go.disabled = false; } } });
   function draw(light) {
     const pl = pool(), avail = pl.length, sh = structHave(pl), n = sh ? sh.reduce((a, x) => a + Math.min(x.have, x.need), 0) : Math.min(S.n, avail);
@@ -1515,7 +1534,7 @@ async function modeCustom() {
     sumBox.append(h('h3', { text: 'Your test' }),
       h('div', { class: 'cp-big' }, h('strong', { text: String(n) }), h('span', { text: sh ? ' of ' + S.n + ' questions (' + struct().label + ')' : ' of ' + avail + ' matching questions' })),
       h('ul', { class: 'cp-facts' }, [['Questions', String(n)], ['Time', S.mins + ' min'], ['Marking', sh ? 'marks differ by question type' : markText(sc)], ['Chapters', S.ch.size ? S.ch.size + ' chosen' : 'All'], ['Difficulty', TOUGH_NAME[diff.st.tough]], ['Sources', [...(S.src === 'N' ? [] : [...S.ex].map(k => EXN[k])), ...(S.src === 'P' ? [] : [...S.bk])].join(', ') || '—']].map(([a, b]) => h('li', {}, h('span', { text: a }), h('b', { text: b })))),
-      sh ? h('ul', { class: 'cp-secs' }, sh.map(x => h('li', { class: x.have < x.need ? 'short' : '' }, h('span', { text: x.name }), h('b', { text: Math.min(x.have, x.need) + ' / ' + x.need })))) : null,
+      sh ? h('ul', { class: 'cp-secs' }, sh.map(x => h('li', { class: x.have < x.need ? 'short' : '' }, h('span', { text: x.name }), h('b', { text: Math.min(x.have, x.need) + ' / ' + x.need })))) : (PAPER_SHAPE[S.scheme] ? h('p', { class: 'pt-hint', text: 'Paper: ' + PAPER_SHAPE[S.scheme] }) : ''),
       sh ? (n < S.n ? h('p', { class: 'pt-hint', text: 'Some sections have too few matching questions, so the test will have ' + n + '. Widen the exams, years or chapters to get the full paper.' }) : '')
         : avail < S.n ? h('p', { class: 'pt-hint', text: 'Only ' + avail + ' questions match, so the test will have ' + avail + '. Widen the choices to get more.' }) : '', go);
     go.disabled = n < 3;
@@ -1537,7 +1556,8 @@ const CH_EXAMS = [
   { k: 'CBSE 12', label: 'CBSE', e: 'CBSE', n: 20, m: 40, tough: 1, mix: { MCQ: 20 } },
   { k: 'KCET', e: 'KCET', n: 20, m: 30, tough: 1, mix: { MCQ: 20 } },
   { k: 'NDA', e: 'NDA', n: 30, m: 40, tough: 1, mix: { MCQ: 30 } },
-  { k: 'IAT', e: 'IAT', n: 15, m: 50, tough: null, mix: { MCQ: 15 } }];
+  { k: 'IAT', e: 'IAT', n: 15, m: 50, tough: null, mix: { MCQ: 15 } },
+  { k: 'CUET', label: 'CUET-UG', e: 'CUET', n: 15, m: 18, tough: null, mix: { MCQ: 15 } }];
 async function modeChapter() {
   show(modeHead('Chapter Wise Mock', 'Choose the source and the exam, then a chapter.'), loading('Loading the question bank…'));
   const [B, SC] = await Promise.all([fresh(TE().bank()), schemes()]); CHN = B.chapters;
@@ -1571,7 +1591,7 @@ async function modeChapter() {
         try {
           const qs = pick(x.match), n = qs.length;
           if (n < need) throw new Error('Not enough questions for this choice. Try another source or exam.');
-          await launchTest({ title: 'Chapter test (' + (E.label || E.k) + '): ' + x.c.n + mockTag(st), qs, exam: E.k, mins: E.m, key: 'chapter-' + x.c.c });
+          await launchTest({ title: 'Chapter test (' + (E.label || E.k) + '): ' + x.c.n + mockTag(st), qs, exam: E.k, mins: E.m, key: 'chapter-' + x.c.c, pool: x.match });
         } catch (err) { toast(err.message); b.disabled = false; } } },
         h('b', { text: x.c.n }), h('small', { text: off ? 'Too few questions for this choice' : Math.min(x.match.length, E.n) + ' of ' + E.n + ' questions · ' + E.m + ' min' }), h('span', { class: 'pp-go', text: off ? '' : 'Start ›' }))); });
   }
@@ -1600,7 +1620,7 @@ async function modeSure() {
   }
   draw(); show(modeHead('Must Solve / Repeated Questions', 'Choose a chapter, or all of them.'), card(chips, info, go));
 }
-const FULL_EXAMS = [['JEE Main', 'Main'], ['JEE Advanced', 'Adv', 1], ['JEE Advanced', 'Adv', 2], ['KCET', 'KCET'], ['NDA', 'NDA'], ['IAT', 'IAT'], ['CUET', null]];
+const FULL_EXAMS = [['JEE Main', 'Main'], ['JEE Advanced', 'Adv', 1], ['JEE Advanced', 'Adv', 2], ['KCET', 'KCET'], ['NDA', 'NDA'], ['IAT', 'IAT'], ['CUET', 'CUET']];
 async function modeFull() {
   show(modeHead('Full Length Mock', 'Choose the source and the difficulty, then an exam.'), loading('Loading the question bank…'));
   const [B, SC] = await Promise.all([fresh(TE().bank()), schemes()]); CHN = B.chapters;
@@ -1612,13 +1632,18 @@ async function modeFull() {
     FULL_EXAMS.forEach(([ex, code, pp]) => { const sc = SC[ex]; if (!sc) return;
       const advReady = !!(sc.rules.sections && sc.rules.sections['4:Matching']);   /* the 2026 two-paper rule is in the database */
       if (pp && !advReady && pp === 1) return;   /* old rule: one Advanced card only (the Paper 2 card) */
-      const pmix = pp && advReady ? ADV_MIX[pp] : null, nq = pmix ? Object.values(pmix).reduce((a, x) => a + x, 0) : sc.n_questions, label = pp && advReady ? ex + ' · Paper ' + pp : ex;
+      const pmix = pp && advReady ? ADV_MIX[pp] : null, nq = pmix ? Object.values(pmix).reduce((a, x) => a + x, 0) : sc.n_questions, label = pp && advReady ? ex + ' · Paper ' + pp : ex === 'CUET' ? 'CUET-UG' : ex;
       const pyq = all.filter(q => q.s === 'P' && (code ? q.e === code : q.cc.startsWith('12'))), np = all.filter(q => q.s === 'N' && (code ? true : q.cc.startsWith('12'))), have = mockPool(pyq.concat(np), st).length, off = have < 5;
       grid.append(h('button', { type: 'button', class: 'pp-card' + (off ? ' is-off' : ''), disabled: off, onclick: async e => {
         const b = e.currentTarget; b.disabled = true;
         try {
           const ratio = st.src === 'P' ? 1 : st.src === 'N' ? 0 : 0.6, mix = Object.assign({}, pmix || sc.rules.mix); if (!pmix && !(sc.rules.sections && sc.rules.sections['4'])) delete mix.Comprehension;   /* until the 2026 Section 4 rule is in the database */
-          const qs = compose(mockPool(pyq, st), mockPool(np, st), mix, ratio, true, st.tough, ex);
+          let qs;
+          if (ex === 'CUET') {   /* Section A (15) + the one B section the student chooses (35) */
+            const pick = await askCuetSection(); if (!pick) { b.disabled = false; return; }
+            const pl = mockPool(pyq, st), secOf = q => String(q.sec || '').toUpperCase(), used0 = new Set();
+            qs = pickN(pl.filter(q => secOf(q) === 'A'), 15, false, used0, st.tough).concat(pickN(pl.filter(q => secOf(q) === pick), 35, false, used0, st.tough));
+          } else qs = compose(mockPool(pyq, st), mockPool(np, st), mix, ratio, true, st.tough, ex);
           if (qs.length < 5) throw new Error('Not enough questions for this choice. Widen the difficulty or the source.');
           await launchTest({ title: label + ' full length mock' + mockTag(st), qs, exam: ex, mins: null, key: 'full-' + ex + (pmix ? '-p' + pp : '') });
         } catch (err) { toast(err.message); b.disabled = false; } } },
