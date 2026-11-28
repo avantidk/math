@@ -1,0 +1,469 @@
+#!/usr/bin/env python3
+"""Like paper_from_docx.py, for the owner's NEWER paper documents where every question carries its own answer and solution
+(there is no "VERIFIED ANSWER KEY" table and no "SECTION n (Maximum Marks: m)" heading). Layouts understood:
+  * "1." / "Q1." + stem + options (a table, a quote, a list or plain "(A)" lines) + "Answer: (X)" / "Ans: (X)" + "Sol: ..."
+  * "Question n [..]" + stem + a quote holding the options and "Sol: Correct Answer: Option (X)" + steps (IAT)
+  * the questions first, then "Q1. Answer: (X)" + "Sol: ..." blocks (JEE Main)
+The numbering in the document may be SHUFFLED (AIEEE files have an "Orig" column): every document question is matched to the
+existing record by its TEXT (never by its number), so the bank keeps the paper's real order. Read report.txt: low matches are listed.
+
+    python3 -I .github/scripts/paper_from_docx_inline.py <paper.docx> <existing papers/<slug>.json> <ABSOLUTE out folder>
+
+Output (same as paper_from_docx.py): records.json, sol.json, figs.json, scheme.json, report.txt. The marking scheme is read from the
+document when it states one ("+4 ... -1", "+1 ... No negative marking"); otherwise scheme.json has "scheme": null and the report says so."""
+import base64, json, os, re, struct, subprocess, sys
+
+DOC, OLD, OUT = sys.argv[1], sys.argv[2], os.path.abspath(sys.argv[3])
+os.makedirs(OUT, exist_ok=True)
+MEDIA = os.path.join(OUT, 'media')
+
+
+def pandoc(args, data=None):
+    r = subprocess.run(['pandoc'] + args, input=data, capture_output=True, text=True)
+    if r.returncode: raise SystemExit('pandoc: ' + r.stderr[:300])
+    return r.stdout
+
+
+AST = json.loads(pandoc([DOC, '-t', 'json', '--extract-media=' + MEDIA]))
+BLOCKS, API = AST['blocks'], AST['pandoc-api-version']
+
+
+def md(blocks):
+    return pandoc(['-f', 'json', '-t', 'markdown-smart+tex_math_dollars', '--wrap=none'], json.dumps({'pandoc-api-version': API, 'meta': {}, 'blocks': blocks}))
+
+
+UNESC = re.compile(r'\\([\\`*_{}\[\]()#+\-.!|<>~$&%^"\'@])')
+
+
+def site(md_text):
+    """pandoc markdown -> the bank's text: $..$ -> \\( \\), $$..$$ -> \\[ \\], unescaped plain text, **bold** kept, italics dropped."""
+    out, i, s = [], 0, md_text
+    while i < len(s):
+        if s.startswith('$$', i):
+            j = s.find('$$', i + 2); out.append('\\[' + s[i + 2:j].strip() + '\\]'); i = j + 2; continue
+        if s[i] == '$' and (i == 0 or s[i - 1] != '\\'):
+            j = i + 1
+            while j < len(s) and not (s[j] == '$' and s[j - 1] != '\\'): j += 1
+            out.append('\\(' + s[i + 1:j].strip() + '\\)'); i = j + 1; continue
+        j = i
+        while j < len(s) and not (s[j] == '$' and (j == 0 or s[j - 1] != '\\')): j += 1
+        seg = s[i:j]
+        seg = re.sub(r'\\\n', '\n', seg)
+        seg = UNESC.sub(r'\1', seg)
+        out.append(seg); i = j
+    t = ''.join(out)
+    t = re.sub(r'(?<!\*)\*(?!\*)([^*\n]+?)(?<!\*)\*(?!\*)', r'\1', t)          # italics off
+    t = re.sub(r'\{width=[^}]*\}', '', t)
+    return t
+
+
+def plain(b): return ''.join(plain_i(x) for x in (b if isinstance(b, list) else [b]))
+
+
+def plain_i(x):
+    t = x.get('t'); c = x.get('c')
+    if t == 'Str': return c
+    if t in ('Space', 'SoftBreak'): return ' '
+    if t == 'LineBreak': return '\n'
+    if t == 'Math': return c[1]
+    if t in ('Para', 'Plain', 'Strong', 'Emph', 'BlockQuote'): return plain(c)
+    if isinstance(c, list):
+        return ''.join(plain_i(y) for y in c if isinstance(y, dict))
+    return ''
+
+
+def has_image(b):
+    return 'Image' in json.dumps(b)
+
+
+def images_of(b):
+    out = []
+    def walk(x):
+        if isinstance(x, dict):
+            if x.get('t') == 'Image': out.append(x['c'][2][0])
+            for v in x.values(): walk(v)
+        elif isinstance(x, list):
+            for v in x: walk(v)
+    walk(b); return out
+
+
+def png_size(path):
+    with open(path, 'rb') as f: h = f.read(24)
+    return struct.unpack('>II', h[16:24]) if h[:8] == b'\x89PNG\r\n\x1a\n' else (400, 300)
+
+
+def img_info(path):
+    """(mime, width, height) for PNG and JPEG; other formats (EMF, WMF...) are refused so they never go in as a broken 'png'."""
+    b = open(path, 'rb').read()
+    if b[:8] == b'\x89PNG\r\n\x1a\n': return 'image/png', *struct.unpack('>II', b[16:24])
+    if b[:2] == b'\xff\xd8':
+        i = 2
+        while i < len(b) - 9:
+            if b[i] != 0xFF: i += 1; continue
+            mk = b[i + 1]
+            if mk in (0xC0, 0xC1, 0xC2):
+                hh, ww = struct.unpack('>HH', b[i + 5:i + 9]); return 'image/jpeg', ww, hh
+            i += 2 + struct.unpack('>H', b[i + 2:i + 4])[0]
+        return 'image/jpeg', 400, 300
+    raise SystemExit(f'{path}: only PNG or JPEG figures can be used (convert EMF/WMF images to PNG in Word first)')
+
+
+def fig_of(path):
+    mime, w, h = img_info(path); data = base64.b64encode(open(path, 'rb').read()).decode()
+    k = min(1.0, 300.0 / w); dw, dh = round(w * k), round(h * k)
+    return {'svg': f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{dw}" height="{dh}" viewBox="0 0 {w} {h}"><image width="{w}" height="{h}" href="data:{mime};base64,{data}"/></svg>', 'w': dw, 'h': dh}
+
+
+def text_of(blocks):
+    """paragraphs -> text; a paragraph that is only a formula becomes a display formula on its own line."""
+    parts = []
+    for b in blocks:
+        if b['t'] not in ('Para', 'Plain'): continue
+        c = b['c']
+        if len(c) == 1 and c[0]['t'] == 'Math' and c[0]['c'][0]['t'] == 'DisplayMath':
+            parts.append('\\[' + c[0]['c'][1].strip() + '\\]'); continue
+        if len(c) == 1 and c[0]['t'] == 'Math':   # an equation typed alone on its line
+            parts.append('\\[' + c[0]['c'][1].strip() + '\\]'); continue
+        parts.append(site(md([b])).strip())
+    return '\n'.join(p for p in parts if p)
+
+
+def table_lists(tb):
+    """a List-I / List-II table -> 'List-I:\\n(P) ...\\nList-II:\\n(1) ...'"""
+    bodies = tb['c'][4]; cells = []
+    for body in bodies:
+        for row in body[3]:
+            cells.append([cell[4] for cell in row[1]])
+    # the first row holds the headings, the next one the two cells with one paragraph per entry
+    lines = {0: [], 1: []}
+    for ri, row in enumerate(cells):
+        for ci, cell_blocks in enumerate(row[:2]):
+            for b in cell_blocks:
+                t = site(md([b])).strip()
+                t = re.sub(r'^\*\*\(([A-Za-z0-9]+)\)\*\*\s*', r'(\1) ', t)
+                if t and not re.fullmatch(r'\*{0,2}List-I{1,2}\*{0,2}', t): lines[ci].append(t)
+    head = tb['c'][3]
+    for row in (head[1] if head and len(head) > 1 else []):
+        pass
+    return 'List-I:\n' + '\n'.join(lines[0]) + '\nList-II:\n' + '\n'.join(lines[1])
+
+
+def option_list(bq):
+    opts = []
+    for p in bq['c']:
+        if p['t'] not in ('Para', 'Plain'): continue
+        c = p['c']
+        # the label is the leading strong "(A)"; everything after it is the option
+        if c and c[0]['t'] == 'Strong' and re.fullmatch(r'\([A-E]\)', plain(c[0]['c']).strip()):
+            rest = c[1:]
+            while rest and rest[0]['t'] in ('Space', 'SoftBreak'): rest = rest[1:]
+            opts.append(site(md([{'t': 'Plain', 'c': rest}])).strip())
+        elif opts:
+            opts[-1] += '\n' + site(md([p])).strip()
+    return opts
+
+
+
+from difflib import SequenceMatcher
+
+
+
+def flat(blocks, out=None):
+    """top-level blocks -> a flat list of units: ('p', para) | ('cell', [units]) | ('li', [units]) | ('t', table)"""
+    out = [] if out is None else out
+    for b in blocks:
+        t = b['t']
+        if t in ('Para', 'Plain', 'Header'): out.append(('p', b))
+        elif t in ('BlockQuote',): flat(b['c'], out)
+        elif t == 'Div': flat(b['c'][1], out)
+        elif t in ('OrderedList', 'BulletList'):
+            items = b['c'][1] if t == 'OrderedList' else b['c']
+            for it in items: out.append(('li', flat(it)))
+        elif t == 'Table':
+            rows = []
+            tb = b['c']
+            for r in (tb[3][1] if tb[3] else []): rows.append(r)
+            for body in tb[4]:
+                for r in body[2]: rows.append(r)
+                for r in body[3]: rows.append(r)
+            for r in (tb[5][1] if len(tb) > 5 and tb[5] else []): rows.append(r)
+            for r in rows:
+                for cell in r[1]: out.append(('cell', flat(cell[4])))
+    return out
+
+
+OPT_RE = re.compile(r'^\(?([A-E])\)\s*')
+
+
+def head_inlines(b):
+    c = list(b['c'])
+    while c and c[0]['t'] in ('Space', 'SoftBreak'): c = c[1:]
+    return c
+
+
+def strip_label(b, rx):
+    """drop the leading label (Strong or plain text) that matches rx from a paragraph"""
+    c = head_inlines(b)
+    if c and c[0]['t'] == 'Strong' and rx.match(plain(c[0]['c']).strip() + ' '):
+        c = c[1:]
+    else:
+        txt = plain(c); m = rx.match(txt)
+        if m:   # plain-text label: remove the leading Str pieces covering it
+            n = len(m.group(0)); acc = ''; k = 0
+            while k < len(c) and len(acc) < n:
+                acc += plain_i(c[k]); k += 1
+            c = c[k:]
+    while c and c[0]['t'] in ('Space', 'SoftBreak'): c = c[1:]
+    return {'t': 'Para', 'c': c}
+
+
+def strip_images(b):
+    return {'t': b['t'], 'c': [x for x in b['c'] if x['t'] != 'Image']}
+
+
+def blocks_text(blocks):
+    parts = []
+    for b in blocks:
+        if b['t'] not in ('Para', 'Plain'): continue
+        parts.append(b)
+    return text_of([strip_images(p) if has_image(p) else p for p in parts])
+
+
+def units_blocks(units):
+    out = []
+    for k, u in units:
+        if k == 'p': out.append(u)
+        else: out += units_blocks(u)
+    return out
+
+
+QS_RE = re.compile(r'^(?:Q\.?\s*)?(\d+)\.\s+\S')
+QS2_RE = re.compile(r'^Question\s+(\d+)\b')
+SOLHDR_RE = re.compile(r'^Q(\d+)\.\s*Answer:\s*(.+)$')
+ANS_RE = re.compile(r'^(?:Answer|Ans)\s*[:.]\s*(.*)$', re.I)
+SOLSTART_RE = re.compile(r'^Sol\s*[:.]', re.I)
+
+
+def parse_answer(s):
+    s = s.strip()
+    s = re.sub(r'\*', '', s)
+    m = re.search(r'Option\s*\(([A-E])\)', s)
+    if m: return m.group(1), False
+    letters = re.findall(r'\(([A-E])\)', s)
+    if letters:
+        return (letters[0] if len(set(letters)) == 1 else ','.join(letters)), len(set(letters)) > 1
+    s = re.sub(r'\\\(|\\\)|\$', '', s).strip()
+    return s, False
+
+
+
+SYM = {'\u2212': '-', '\u2264': '\\le ', '\u2265': '\\ge ', '\u21d2': '\\Rightarrow ', '\u22c5': '\\cdot ', '\u00b0': '^\\circ ', '\u00b1': '\\pm ',
+       '\u00d7': '\\times ', '\u2260': '\\ne ', '\u2208': '\\in ', '\u2192': '\\to ', '\u221e': '\\infty ', '\u2248': '\\approx ', '\u00f7': '\\div ',
+       '\u2282': '\\subset ', '\u2286': '\\subseteq ', '\u222a': '\\cup ', '\u2229': '\\cap ', '\u2200': '\\forall ', '\u2203': '\\exists ', '\u221a': '\\sqrt '}
+FUN = re.compile(r'\\text\{(sin|cos|tan|cot|sec|csc|log|ln|lim|max|min|exp|det)\}')
+
+
+def clean_math(t):
+    """inside \\( \\) and \\[ \\]: \\text{3} -> 3, \\text{tan} -> \\tan, unicode symbols -> LaTeX (KaTeX-safe); text outside maths is untouched"""
+    def fix(m):
+        body = m.group(2)
+        body = FUN.sub(lambda x: '\\' + x.group(1) + ' ', body)
+        body = re.sub(r'\\text\{([^{}A-Za-z]*)\}', lambda x: x.group(1), body)
+        body = ''.join(SYM.get(ch, ch) for ch in body)
+        return m.group(1) + body + m.group(3)
+    return re.sub(r'(\\\(|\\\[)(.*?)(\\\)|\\\])', fix, t, flags=re.S)
+
+
+def opt_text(blocks):
+    parts = [site(md([strip_images(p)])).strip() for p in blocks if p['t'] in ('Para', 'Plain')]
+    t = '\n'.join(x for x in parts if x).strip()
+    m = re.fullmatch(r'\\\[(.*)\\\]', t, re.S)
+    if m and '\\[' not in m.group(1): t = '\\(' + m.group(1).strip() + '\\)'   # an option is never a display formula
+    return clean_math(t)
+
+
+def take_note(first):
+    """an editorial italic "(Note: ...)" at the start of a stem (it may be split into several italic / formula pieces):
+    returns (the paragraph without it, the note text without 'Question N in the original uploaded file')"""
+    c = head_inlines(first)
+    if c and c[0]['t'] == 'Emph' and plain(c[0]['c']).strip().startswith('(Note:'):
+        depth, k = 0, 0
+        while k < len(c):
+            tx = plain_i(c[k]) if c[k]['t'] != 'Math' else ''
+            depth += tx.count('(') - tx.count(')'); k += 1
+            if depth <= 0: break
+        note = site(md([{'t': 'Para', 'c': c[:k]}])).strip()
+        note = re.sub(r'^\(Note:\s*', '', note); note = re.sub(r'\)\s*$', '', note).strip()
+        note = re.sub(r'^Question \d+ in the original uploaded file;?\s*', '', note).strip()
+        rest = c[k:]
+        while rest and rest[0]['t'] in ('Space', 'SoftBreak'): rest = rest[1:]
+        return {'t': first['t'], 'c': rest}, note
+    return first, ''
+
+
+qs, sols, solimgs, solpart = {}, {}, {}, {}
+units = flat(BLOCKS)
+expected, cur, mode, cur_sol = 1, None, 'pre', None
+for kind, u in units:
+    txt = plain(u).strip() if kind == 'p' else ''
+    if kind == 'p':
+        mh = SOLHDR_RE.match(txt)
+        if mh and int(mh.group(1)) in qs and qs[int(mh.group(1))].get('ans') is None:
+            cur_sol = int(mh.group(1)); mode = 'sol-section'
+            qs[cur_sol]['ans'], qs[cur_sol]['dual'] = parse_answer(mh.group(2)); sols[cur_sol] = []; solimgs[cur_sol] = []; continue
+        ms = QS_RE.match(txt) or QS2_RE.match(txt)
+        if ms and int(ms.group(1)) == expected and mode != 'sol-section' and (kind == 'p') and not ANS_RE.match(txt):
+            n = expected; expected += 1
+            first = u if QS2_RE.match(txt) else strip_label(u, re.compile(r'^(?:Q\.?\s*)?\d+\.\s*'))
+            first, qnote = (first, '') if QS2_RE.match(txt) else take_note(first)
+            cur = {'n': n, 'qnote': qnote, 'cells': [], 'q': [] if QS2_RE.match(txt) else [first], 'opts': [], 'qimgs': [], 'ans': None, 'dual': False, 'sol': [], 'solimgs': [], 'meta': txt if QS2_RE.match(txt) else ''}
+            qs[n] = cur; mode = 'q'; continue
+    if cur is None: continue
+    if kind == 'p' and re.match(r'^(Answer Key|Detailed Step-by-Step|STEP-BY-STEP|VERIFIED ANSWER)', txt): mode = 'skip'; continue
+    if mode == 'skip': continue
+    if mode == 'sol-section':
+        if kind == 'p':
+            if SOLSTART_RE.match(txt): u = strip_label(u, re.compile(r'^Sol\s*[:.]\s*', re.I)); txt = plain(u).strip()
+            if has_image(u): solimgs[cur_sol] += images_of(u); sols[cur_sol].append('{{solfig}}'); u = strip_images(u)
+            sols[cur_sol] += [x for x in [blocks_text([u])] if x]
+        continue
+    # ---- inside a question
+    if kind == 'p':
+        am = ANS_RE.match(txt)
+        if am and mode in ('q', 'opts'):
+            cur['ans'], cur['dual'] = parse_answer(am.group(1)); mode = 'sol'; continue
+        if SOLSTART_RE.match(txt) and mode in ('q', 'opts', 'sol'):
+            rest = strip_label(u, re.compile(r'^Sol\s*[:.]\s*', re.I)); rt = plain(rest).strip()
+            mode = 'sol'
+            ca = re.match(r'^Sol\s*[:.]\s*Correct Answer\s*[:.]\s*(.*)$', txt, re.I) or re.match(r'^Correct Answer\s*[:.]\s*(.*)$', rt, re.I)
+            if ca: cur['ans'], cur['dual'] = parse_answer(ca.group(1)); continue
+            if rt or has_image(rest): u = rest; txt = rt
+            else: continue
+        if mode == 'q' or mode == 'opts':
+            om = OPT_RE.match(txt)
+            if om and (mode == 'opts' or True) and (len(cur['opts']) == ord(om.group(1)) - 65):
+                cur['opts'].append([strip_label(u, OPT_RE)]); mode = 'opts'; continue
+            if mode == 'opts' and cur['opts']:   # continuation of the last option (or the end of the options)
+                cur['opts'][-1].append(u); continue
+            if has_image(u): cur['qimgs'] += images_of(u); u = strip_images(u)
+            if plain(u).strip(): cur['q'].append(u)
+            continue
+        if mode == 'sol':
+            if has_image(u): cur['solimgs'] += images_of(u); cur['sol'].append('{{solfig}}'); u = strip_images(u)
+            t2 = blocks_text([u]) if plain(u).strip() else ''
+            if t2: cur['sol'].append(t2)
+            continue
+    elif kind == 'cell':
+        ub = units_blocks(u); t0 = plain(ub[0]).strip() if ub else ''
+        om = OPT_RE.match(t0)
+        if om and mode in ('q', 'opts') and len(cur['opts']) == ord(om.group(1)) - 65:
+            cur['opts'].append([strip_label(ub[0], OPT_RE)] + ub[1:]); mode = 'opts'
+        elif mode == 'q' and not om and ub:
+            cur['cells'].append(ub)
+        continue
+    elif kind == 'li':
+        ub = units_blocks(u)
+        if mode in ('q', 'opts') and len(cur['opts']) < 5:
+            cur['opts'].append([x for x in ub]); mode = 'opts'
+        continue
+
+if not qs: raise SystemExit('No question was read from the document. Nothing was written.')
+
+# ---- normalise text for matching
+def norm(s):
+    s = re.sub(r'\\text\{([^{}]*)\}', r'\1', s)
+    s = re.sub(r'\\(left|right|displaystyle|quad|,|;|!)', '', s)
+    return re.sub(r'[^0-9a-zA-Z]+', '', s).lower()
+
+
+def qtext_of(q):
+    t = blocks_text(q['q'])
+    if q['cells']:   # a List-I / List-II table: the bank's matching format
+        L = {0: [], 1: []}
+        for k, cb in enumerate(q['cells']):
+            tx = ' '.join(x for x in (site(md([strip_images(p)])).strip() for p in cb if p['t'] in ('Para', 'Plain')) if x)
+            if re.fullmatch(r'\*{0,2}List-I{1,2}\*{0,2}', tx): continue
+            L[len(L[0]) > len(L[1])].append(tx) if False else None
+        cols = {0: [], 1: []}
+        rows = [q['cells'][k:k + 2] for k in range(0, len(q['cells']), 2)]
+        for r in rows:
+            for ci, cb in enumerate(r):
+                tx = ' '.join(x for x in (site(md([strip_images(p)])).strip() for p in cb if p['t'] in ('Para', 'Plain')) if x)
+                if re.fullmatch(r'\*{0,2}List-I{1,2}\*{0,2}', tx): continue
+                cols[ci].append(tx)
+        t = t.rstrip(':').rstrip() + '\nList-I:\n' + '\n'.join(cols[0]) + '\nList-II:\n' + '\n'.join(cols[1])
+    if q['qimgs']: t += '\n{{figure}}'
+    return clean_math(t)
+
+
+old = {r['id']: r for r in json.load(open(OLD, encoding='utf-8'))}
+newt = {n: norm(qtext_of(q) + ' ' + ' '.join(opt_text(o) for o in q['opts'])) for n, q in qs.items()}
+oldt = {i: norm(r['question'] + ' ' + ' '.join(r.get('options') or [])) for i, r in old.items()}
+pairs = sorted(((SequenceMatcher(None, newt[n], oldt[i], autojunk=False).ratio() + (0.02 if str(qs[n]['n']) == str(old[i]['qno']) else 0), n, i) for n in qs for i in old), reverse=True)
+match, used = {}, set()
+for sc, n, i in pairs:
+    if n in match or i in used: continue
+    match[n] = (i, sc); used.add(i)
+
+report = []
+recs, solout, figs = [], {}, {}
+TYPEOF = lambda q, o: 'Numerical' if not q['opts'] and re.fullmatch(r'-?\d+(\.\d+)?( to -?\d+(\.\d+)?)?', str(q['ans'] or '')) else (o.get('type') if o.get('type') in ('MSQ',) and q['opts'] else 'MCQ')
+for n in sorted(qs):
+    q = qs[n]; i, sc = match[n]; o = old[i]; r = dict(o)
+    typ = 'Matching' if q['cells'] and q['opts'] else TYPEOF(q, o); opts = [opt_text(x) for x in q['opts']] if typ != 'Numerical' else []
+    ans = q['ans']
+    if q['dual'] and ans:   # two answers in the document: keep the bank's own both-correct form (MSQ "B,C") if it has one, else the first listed
+        if o.get('type') == 'MSQ' and set(str(o.get('answer')).split(',')) == set(ans.split(',')): typ, ans = 'MSQ', o['answer']
+        else: ans = ans.split(',')[0]
+    if ans is None: report.append(f'WARNING doc Q{n}: no answer found')
+    q['ans_used'] = ans
+    r.update({'type': typ, 'question': qtext_of(q), 'options': opts, 'answer': ans})
+    r.pop('section_note', None)
+    recs.append(r)
+    sol = clean_math('\n'.join(sols.get(n, q['sol']))).strip()
+    if q.get('qnote'): sol = ('Note: ' + clean_math(q['qnote']) + '\n' + sol).strip()
+    if sol: solout[o['id']] = sol
+    si = solimgs.get(n) or q['solimgs']
+    if q['qimgs']: figs[o['id']] = fig_of(q['qimgs'][0])
+    if si: figs[o['id'] + '#sol'] = fig_of(si[0])
+    diffs = []
+    for f in ('type', 'answer'):
+        if o.get(f) != r[f]: diffs.append(f'{f}: {o.get(f)!r} -> {r[f]!r}')
+    if norm(o['question']) != norm(r['question']): diffs.append('question text changed')
+    if len(o.get('options') or []) != len(opts) or [norm(x) for x in o.get('options') or []] != [norm(x) for x in opts]: diffs.append('options changed')
+    flag = ('  <<< LOW MATCH' if sc < 0.8 else '') + ('  <<< TWO ANSWERS in the document (first stored)' if q['dual'] else '') + ('  <<< NO ANSWER' if ans is None else '')
+    if typ != 'Numerical' and len(opts) not in (4, 5): flag += f'  <<< {len(opts)} OPTIONS'
+    report.append(f'doc Q{n} -> qno {o["qno"]} {o["id"]} {typ} {ans} (match {sc:.2f})' + ('  | ' + '; '.join(diffs) if diffs else '  | same') + flag)
+missing = sorted(set(old) - used)
+if missing: report.append('WARNING: in the bank but NOT matched by any document question: ' + ', '.join(old[i]['qno'] for i in missing))
+recs.sort(key=lambda r: int(r['qno']))
+
+# ---- marking scheme stated in the document
+alltext = ' '.join(plain(b) for b in BLOCKS if b['t'] in ('Para', 'Plain', 'Header')) + ' ' + ' '.join(plain(x[1]) for x in units if x[0] == 'p')
+ms = re.search(r'(Marking Scheme[^\n]*?Maximum Marks:\s*\d+|Marking Scheme:[^\n]{0,200})', ' '.join(plain(x[1]) + '\n' for x in units if x[0] == 'p'))
+note = ''
+for b in BLOCKS:
+    t = re.sub(r'\s+', ' ', md([b]).replace('\\', ' ')) if b['t'] in ('Table', 'Para', 'Plain', 'Header') else ''
+    t = re.sub(r'[|*+\-]{3,}', ' ', t); t = re.sub(r'[|]', ' ', t)
+    m = re.search(r'(Marking Scheme:?.{0,260}?(?:Maximum Marks:\s*\d+|Duration:[^|]{0,20}|$))', t)
+    if m: note = re.sub(r'\s+', ' ', m.group(1).replace('*', '')).strip(); break
+    if re.search(r'\(\+\d+,\s*-\d+\)', t) and not note: note = re.sub(r'\s+', ' ', re.search(r'\(\+\d+,\s*-\d+\)', t).group(0))
+corr = re.search(r'\+\s*(\d+(?:\.\d+)?)', note); wr = re.search(r'(?:[-\u2212\u2013])\s*(\d+(?:\.\d+)?)', note)
+rule = None
+if corr:
+    rule = {'c': float(corr.group(1)) if '.' in corr.group(1) else int(corr.group(1)), 'w': 0}
+    if wr and not re.search(r'no negative', note, re.I): rule['w'] = float(wr.group(1)) if '.' in wr.group(1) else int(wr.group(1))
+oldrecs = list(old.values())
+scheme = {'paper_key': os.path.splitext(os.path.basename(OLD))[0], 'exam': oldrecs[0]['exam'], 'year': oldrecs[0].get('year'),
+          'scheme': ({'types': {'MCQ': rule, **({'Numerical': rule} if any(r['type'] == 'Numerical' for r in recs) else {})}} if rule else None)}
+report.append('marking note in the document: ' + (note[:240] or '(none)'))
+report.append('marking scheme: ' + json.dumps(scheme['scheme']))
+if note.startswith('Marking Scheme') and recs: recs[0]['paper_note'] = note[:400]
+elif recs: recs[0].pop('paper_note', None)
+for r in recs[1:]: r.pop('paper_note', None)
+json.dump(scheme, open(os.path.join(OUT, 'scheme.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+json.dump(recs, open(os.path.join(OUT, 'records.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+json.dump(solout, open(os.path.join(OUT, 'sol.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+json.dump(figs, open(os.path.join(OUT, 'figs.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+open(os.path.join(OUT, 'report.txt'), 'w', encoding='utf-8').write('\n'.join(report) + '\n')
+print('\n'.join(report))
