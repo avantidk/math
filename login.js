@@ -132,7 +132,7 @@
       } }));
     var dialog = h('div', { class: 'lm-dialog' },
       h('button', { type: 'button', class: 'lm-x', 'aria-label': 'Close', text: '×', onclick: close }),
-      h('img', { class: 'lm-logo', src: base + 'img/ankit-logo-light.png?v=1081', alt: 'अंक-IT Mathematics', width: 220, height: 81 }),
+      h('img', { class: 'lm-logo', src: base + 'img/ankit-logo-light.png?v=1082', alt: 'अंक-IT Mathematics', width: 220, height: 81 }),
       h('h2', { id: 'lmTitle', text: 'Log in or register' }),
       h('p', { class: 'lm-sub', text: 'New here? Continue with Google and your account is created for you.' }),
       h('div', { class: 'lm-free', role: 'note' }, h('b', { text: 'Free when you sign up' }), h('span', { text: 'Practise chapter-wise JEE, KCET, NDA and IAT PYQs, attempt Previous Year Papers, bookmark key problems and track your accuracy. No payment needed.' })),
@@ -147,7 +147,9 @@
 
   /* sign out from a public page (the dashboard page uses AvantiAuth.signOut, which does the same) */
   api.signOut = async function () {
-    try { var sb = await getSb(); await sb.auth.signOut(); } catch (e) { /* the page reloads anyway */ }
+    var gone = false;
+    try { var sb = await getSb(); var r = await sb.auth.signOut({ scope: 'local' }); gone = !(r && r.error); } catch (e) { /* removed below */ }
+    if (!gone) { try { Object.keys(window.localStorage).filter(function (k) { return /^sb-.*-auth-token/.test(k); }).forEach(function (k) { window.localStorage.removeItem(k); }); } catch (e) { /* storage blocked */ } }
     try { if (window.caches) { var ks = await window.caches.keys(); await Promise.all(ks.filter(function (k) { return k.indexOf('avanti-c-') === 0 || k.indexOf('avanti-teacher-') === 0; }).map(function (k) { return window.caches.delete(k); })); } } catch (e) { /* nothing cached */ }
     store.set('avanti-md-menu', null);
     location.href = base;

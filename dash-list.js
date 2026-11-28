@@ -290,7 +290,7 @@ function render(env, o) {
     ul, pager);
   if (o.head) o.head.querySelectorAll('.d-crumb').forEach(c => c.classList.add('d-crumb-sr'));   /* kept in the page, not shown */
   main(o.head || null, wrap);
-  env.mathReady().then(() => { apply(); }); apply();
+  apply(); if (!window.katex) env.mathReady().then(() => { if (!openId) draw(); });   /* redraw once with the maths (same page, filters kept), unless a question is open */
 }
 
 /* ---------- one question, opened: full text, figure, options (tap to check), numerical answer box, error report and the tabs
@@ -314,6 +314,7 @@ function buildQuestion(env, x, o) {
   const optEls = opts.map((t, k) => {
     const L = LETTERS[k], el = h('button', { type: 'button', class: 'dl-opt', 'aria-label': 'Option ' + L }, h('b', { text: L }), h('span', { class: 'dl-ot', html: rich(t) }), h('span', { class: 'dl-mk', 'aria-hidden': 'true' }));
     el.addEventListener('click', () => {
+      if (/^BONUS$/i.test(raw)) { if (locked) return; locked = true; onAnswer(true); if (env.toast) env.toast('Bonus question: full marks to every student.'); return; }
       if (!keys.length) { if (env.toast) env.toast('The answer for this question is not available yet.'); return; }
       if (locked || tried.has(L)) return; tried.add(L);
       const good = keys.includes(L); if (!multi) onAnswer(good); else if (!good) { if (!wrongTapped) onAnswer(false); wrongTapped = true; } else if (!wrongTapped && [...tried].filter(z => keys.includes(z)).length === keys.length) onAnswer(true);
@@ -337,12 +338,15 @@ function buildQuestion(env, x, o) {
       o.chosen != null && String(o.chosen).trim() !== '' ? h('div', { class: 'dl-numres', html: '<b>Your answer:</b> ' + esc(String(o.chosen)) }) : null);
   } else if (!opts.length) {
     const inp = h('input', { type: 'text', inputmode: 'decimal', class: 'dl-numin', placeholder: 'Type your answer', 'aria-label': 'Your answer', autocomplete: 'off' }), res = h('div', { class: 'dl-numres', role: 'status' });
+    let checked = false;   /* one try, like the options: the answer is shown after it */
     const check = () => {
+      if (checked) return;
       const v = inp.value.trim(); if (!v) { inp.focus(); return; } if (/^BONUS$/i.test(raw)) { onAnswer(true); res.className = 'dl-numres ok'; res.innerHTML = ICON.chk + '<b>Bonus question</b> · full marks to every student'; return; } if (!raw) { if (env.toast) env.toast('The answer for this question is not available yet.'); return; }
       /* the key is a number, a range "a to b", or several accepted numbers "a or b" */
       const range = /^(-?\d+(?:\.\d+)?)\s*to\s*(-?\d+(?:\.\d+)?)$/i.exec(raw), n = parseFloat(v.replace(/[^0-9eE+\-.]/g, '')), alts = raw.split(/\s+or\s+/i).map(z => z.trim()); let good = false;
       const same = k => Math.abs(n - parseFloat(k)) < 1e-6 || Math.abs(n - parseFloat(k)) <= Math.abs(parseFloat(k)) * 1e-9;
       if (range) good = n >= Math.min(+range[1], +range[2]) - 1e-9 && n <= Math.max(+range[1], +range[2]) + 1e-9; else if (alts.every(k => /^-?\d+(\.\d+)?$/.test(k))) good = !isNaN(n) && alts.some(same); else good = v.replace(/\s/g, '').toLowerCase() === raw.replace(/\s/g, '').toLowerCase();
+      checked = true; inp.readOnly = true; const cb = numBox && numBox.querySelector('.dl-numrow .btn'); if (cb) cb.disabled = true;
       onAnswer(good); res.className = 'dl-numres ' + (good ? 'ok' : 'bad'); res.innerHTML = (good ? ICON.chk + '<b>Correct</b>' : ICON.x + '<b>Wrong</b> · correct answer: ') + (good ? '' : rich(raw));
     };
     inp.addEventListener('keydown', e => { if (e.key === 'Enter') check(); });
@@ -436,7 +440,7 @@ function others(env, id, pane, count) {
 function comments(env, id, pane, count) {
   const A = env.A; pane.textContent = '';
   const ta = h('textarea', { rows: 2, maxlength: 1000, placeholder: 'Write a comment, a doubt or a shorter method', 'aria-label': 'Your comment' }), msg = h('span', { class: 'dl-soft' }), list = h('div', {}, 'Loading…'); let n = 0;
-  const draw = r => { const it = h('div', { class: 'dl-item' }), w = who(r.author, r.at); if (r.mine || A().perm.isAdmin) w.append(h('button', { type: 'button', class: 'dl-del', text: 'Delete', onclick: () => A().sb.rpc('delete_qb_comment', { p_id: r.id }).then(() => { it.remove(); n--; count(n); }) })); it.append(w, h('p', { class: 'dl-text', text: r.body })); return it; };
+  const draw = r => { const it = h('div', { class: 'dl-item' }), w = who(r.author, r.at); if (r.mine || A().perm.isAdmin) w.append(h('button', { type: 'button', class: 'dl-del', text: 'Delete', onclick: () => A().sb.rpc('delete_qb_comment', { p_id: r.id }).then(res => { if (res && res.error) { if (env.toast) env.toast(res.error.message || 'Could not delete the comment.'); return; } it.remove(); n--; count(n); }, () => { if (env.toast) env.toast('Could not delete the comment. Check your connection.'); }) })); it.append(w, h('p', { class: 'dl-text', text: r.body })); return it; };
   const post = h('button', { type: 'button', class: 'btn pri', text: 'Post comment', onclick: async () => {
     const t = ta.value.trim(); if (!t) { msg.textContent = 'Write something first.'; return; } post.disabled = true; msg.textContent = 'Posting…';
     const r = await A().sb.rpc('add_qb_comment', { p_qid: id, p_body: t }); post.disabled = false;

@@ -21,7 +21,7 @@ function QBP(k) { var p = window.AvantiAuth && window.AvantiAuth.perm; return !!
     var bbHtml = function (rows, esc, other) {
       if (!rows || !rows.length) return '';
       var tot = 0, sol = 0, flg = 0; rows.forEach(function (r) { tot += r[2]; sol += r[3]; flg += r[4]; });
-      var pill = function (r, txt) { return '<a href="#" class="qb-sstat-bb" data-bb="' + r[0] + '" title="Show these questions in the Question Bank" style="border:1px solid var(--color-border-line,#ccc);border-radius:999px;padding:2px 9px;font-size:12px;color:inherit;text-decoration:underline;cursor:pointer">' + esc(txt) + '</a>'; };
+      var pill = function (r, txt) { return '<a href="#" class="qb-sstat-bb" data-bb="' + r[0] + '" title="Show these questions in the Question Bank" style="border:1px solid var(--color-border-line,#ccc);border-radius:999px;padding:2px 9px;font-size:12px;color:inherit;text-decoration:none;cursor:pointer">' + esc(txt) + '</a>'; };
       var blk = function (title, sub, arr, fmt) {
         if (!arr.length) return '';
         return '<div style="margin:12px 0 4px;font-weight:600">' + title + ' <span style="font-weight:400;color:var(--color-fg-muted)">(' + arr.length + ')</span></div><div style="color:var(--color-fg-muted);font-size:12px;margin-bottom:4px">' + sub + '</div><div style="display:flex;flex-wrap:wrap;gap:5px">' + arr.map(function (r) { return pill(r, fmt(r)); }).join('') + '</div>';
@@ -39,7 +39,7 @@ function QBP(k) { var p = window.AvantiAuth && window.AvantiAuth.perm; return !!
       if (bl2 && !document.querySelector('.qb-sstat-link')) {
         var lk = document.createElement('a'); lk.href = '#'; lk.className = 'qb-sstat-link'; lk.textContent = 'Solutions status \u203a';
         var fl = document.getElementById('appFootLink');
-        if (fl) { lk.textContent = 'Solutions status'; fl.appendChild(lk); } else { lk.style.cssText = 'display:block;font-size:11px;text-align:right;padding:2px 4px;color:var(--color-fg-muted);text-decoration:underline;cursor:pointer'; bl2.insertAdjacentElement('afterend', lk); }
+        if (fl) { lk.textContent = 'Solutions status'; fl.appendChild(lk); } else { lk.style.cssText = 'display:block;font-size:11px;text-align:right;padding:2px 4px;color:var(--color-fg-muted);text-decoration:none;cursor:pointer'; bl2.insertAdjacentElement('afterend', lk); }
         lk.addEventListener('click', function (ev) {
           ev.preventDefault();
           var ov = document.createElement('div');
@@ -76,7 +76,7 @@ function QBP(k) { var p = window.AvantiAuth && window.AvantiAuth.perm; return !!
               if (!arr.length) return '';
               return '<div style="margin:12px 0 4px;font-weight:600">' + title + ' <span style="font-weight:400;color:var(--color-fg-muted)">(' + arr.length + ')</span></div>' +
                 '<div style="color:var(--color-fg-muted);font-size:12px;margin-bottom:4px">' + sub + '</div>' +
-                '<div style="display:flex;flex-wrap:wrap;gap:5px">' + arr.map(function (o) { return '<a href="#" class="qb-sstat-pill" data-ex="' + esc(o.ex) + '" data-yr="' + esc(o.yr) + '" title="Show these questions in the Question Bank" style="border:1px solid var(--color-border-line,#ccc);border-radius:999px;padding:2px 9px;font-size:12px;color:inherit;text-decoration:underline;cursor:pointer">' + esc(fmt(o)) + '</a>'; }).join('') + '</div>';
+                '<div style="display:flex;flex-wrap:wrap;gap:5px">' + arr.map(function (o) { return '<a href="#" class="qb-sstat-pill" data-ex="' + esc(o.ex) + '" data-yr="' + esc(o.yr) + '" title="Show these questions in the Question Bank" style="border:1px solid var(--color-border-line,#ccc);border-radius:999px;padding:2px 9px;font-size:12px;color:inherit;text-decoration:none;cursor:pointer">' + esc(fmt(o)) + '</a>'; }).join('') + '</div>';
             };
             var ys = function (o) { return o.ex + ' ' + o.yr; };
             var flagged = L.filter(function (o) { return o.f > 0; });
@@ -213,6 +213,7 @@ window.__mh=function(tex,display){tex=window.QBX&&window.QBX.spaceCases?window.Q
     if (!opts || !opts.length) return 0;
     if (opts.some(function (o) { return /\\\[|\n|\\begin\{(b|p|v|V)?matrix|\\begin\{array/.test(o); })) return 1;
     var m = Math.max.apply(null, opts.map(function (o) { return vlen(o) + 6 * ((String(o).match(/\\frac/g) || []).length); }));
+    if (opts.length !== 4) return opts.length === 2 && m <= 30 ? 2 : 1;   /* a grid of 3 or 5 options would leave one alone on a line */
     return m <= 20 ? 4 : m <= 30 ? 2 : 1;
   }
 
@@ -1381,7 +1382,7 @@ window.__mh=function(tex,display){tex=window.QBX&&window.QBX.spaceCases?window.Q
         var lastW = -1;
         var layOpts = function () {
           if (!og.isConnected || !og.offsetWidth || og.offsetWidth === lastW) return; lastW = og.offsetWidth;
-          var n = opts.length, modes = [n <= 4 ? n : 4, 2, 1].filter(function (m, k, a) { return m >= 1 && a.indexOf(m) === k && m <= Math.max(n, 1); });
+          var n = opts.length, modes = n === 4 ? [4, 2, 1] : n === 2 ? [2, 1] : [1];   /* never 3 lines: 3 or 5+ options go one per line */
           var spans = og.querySelectorAll('.qb-opt>span');
           for (var k = 0; k < modes.length; k++) {
             var m = modes[k]; og.className = 'qb-opts m' + m + (m > 1 ? ' nw' : '');

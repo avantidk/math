@@ -1118,7 +1118,7 @@ begin
     if coalesce(v_pexam, '') ilike 'CBSE%' then v_w := 0; end if;   -- CBSE: a wrong answer never loses marks
     s_max := s_max + v_c;
     v_resp := case jsonb_typeof(r)
-                when 'array'  then (select string_agg(upper(trim(x)), ',' order by upper(trim(x))) from jsonb_array_elements_text(r) x where trim(x) <> '')
+                when 'array'  then (select string_agg(distinct upper(trim(x)), ',' order by upper(trim(x))) from jsonb_array_elements_text(r) x where trim(x) <> '')   -- an option ticked twice counts once
                 when 'string' then nullif(upper(trim(r #>> '{}')), '')
                 when 'number' then r::text
                 else null end;
@@ -1141,8 +1141,11 @@ begin
           v_status := 'correct'; v_marks := v_c; else v_status := 'wrong'; v_marks := -coalesce(v_w, 0); end if;
       else v_status := 'wrong'; v_marks := -coalesce(v_w, 0); end if;
     elsif v_type = 'MSQ' then
-      keys := string_to_array(replace(v_key, ' ', ''), ','); chosen := string_to_array(v_resp, ',');
-      if v_pp then
+      -- each option counts once (a repeated letter sent by hand must never add marks)
+      keys := array(select distinct k from unnest(string_to_array(replace(v_key, ' ', ''), ',')) k where k <> '');
+      chosen := array(select distinct c from unnest(string_to_array(replace(v_resp, ' ', ''), ',')) c where c <> '');
+      if cardinality(chosen) = 0 or cardinality(keys) = 0 then v_status := 'skipped'; v_marks := 0;
+      elsif v_pp then
         -- step marking: ticking any wrong option = 0; all correct options = full marks; otherwise an equal share for each correct option ticked
         if exists (select 1 from unnest(chosen) c where c <> all (keys)) then v_status := 'wrong'; v_marks := 0;
         elsif chosen @> keys and keys @> chosen then v_status := 'correct'; v_marks := v_c;
@@ -1153,7 +1156,7 @@ begin
         if exists (select 1 from unnest(chosen) c where c <> all (keys)) then v_status := 'wrong'; v_marks := -coalesce(v_w, 0);
         elsif chosen @> keys and keys @> chosen then v_status := 'correct'; v_marks := v_c;
         else v_status := 'partial'; v_marks := least(array_length(chosen, 1), v_c); end if;
-      elsif v_resp = (select string_agg(x, ',' order by x) from unnest(keys) x) then
+      elsif chosen @> keys and keys @> chosen then
         v_status := 'correct'; v_marks := v_c;
       else v_status := 'wrong'; v_marks := -coalesce(v_w, 0); end if;
     elsif v_type = 'SUBJ' then  -- board-paper written questions: the student picks the matching final answer (A to H); no negative marking
@@ -1258,7 +1261,8 @@ begin
   if a.status <> 'in_progress' then return json_build_object('status', a.status); end if;
   select * into t from public.tests where id = a.test_id;
   a := public.attempt_beat(a.id);   -- every save is also a heartbeat: the clock runs only while the page is open
-  if a.elapsed_sec > (t.duration_min + t.reading_min) * 60 + 120 then
+  if a.elapsed_sec > (t.duration_min + t.reading_min) * 60 + 120
+     or now() > a.started_at + make_interval(mins => 2 * (t.duration_min + t.reading_min)) + interval '2 minutes' then   -- also the hard limit (twice the time after the start), not only at the next sweep
     return json_build_object('status', 'time_up');
   end if;
   if jsonb_typeof(p_answers) <> 'object' or length(p_answers::text) > 200000 then raise exception 'Answers are not valid'; end if;
@@ -1283,7 +1287,8 @@ begin
   a := public.attempt_beat(a.id);
   -- answers sent after the time (plus 2 minutes) are ignored: the last autosave counts
   if p_answers is not null and jsonb_typeof(p_answers) = 'object' and length(p_answers::text) <= 200000
-     and a.elapsed_sec <= (t.duration_min + t.reading_min) * 60 + 120 then
+     and a.elapsed_sec <= (t.duration_min + t.reading_min) * 60 + 120
+     and now() <= a.started_at + make_interval(mins => 2 * (t.duration_min + t.reading_min)) + interval '2 minutes' then
     update public.attempts set answers = p_answers, saved_at = now() where id = a.id;
   end if;
   update public.attempts set tab_switches = greatest(tab_switches, least(coalesce(p_tab_switches, 0), 100)) where id = a.id returning * into a;
@@ -1343,8 +1348,10 @@ begin
     'stats', case when v_full then (select json_build_object('average', round(avg(score), 2), 'top', max(score)) from public.attempts where test_id = t.id and status = 'submitted') end,
     'school_stats', (select json_build_object('average', round(avg(score), 2), 'top', max(score)) from public.attempts
                       where test_id = t.id and status = 'submitted' and lower(coalesce(school, '')) = lower(coalesce(a.school, ''))),
-    'items', (select json_agg(json_build_object('pos', it.pos, 'qid', it.qid, 'max', coalesce((q.e->'m'->>'c')::numeric, t.marks_correct), 'sec', q.e->>'sec', 'sj', q.e->>'sj', 'type', it.qtype, 'response', it.response,
-                 'correct_answer', case when v_keys then it.correct_answer end, 'status', it.status, 'marks', it.marks, 'time_sec', it.time_sec,
+    -- before the answers open, nothing per question can give an answer away: no bank id (it leads to the answer in the bank), no right/wrong, no marks
+    'items', (select json_agg(json_build_object('pos', it.pos, 'qid', case when v_keys then it.qid end, 'max', coalesce((q.e->'m'->>'c')::numeric, t.marks_correct), 'sec', q.e->>'sec', 'sj', q.e->>'sj', 'type', it.qtype, 'response', it.response,
+                 'correct_answer', case when v_keys then it.correct_answer end,
+                 'status', case when v_keys or it.status = 'skipped' then it.status else 'answered' end, 'marks', case when v_keys then it.marks end, 'time_sec', it.time_sec,
                  'chapter', it.chapter, 'topic', it.topic, 'alt', it.alt,
                  'q', case when it.alt = 'B' then q.e->'alt'->'q' else q.e->'q' end, 'o', case when it.alt = 'B' then q.e->'alt'->'o' else q.e->'o' end,
                  'f', case when it.alt = 'B' then q.e->'alt'->'f' else q.e->'f' end) order by it.pos)
@@ -1392,7 +1399,7 @@ begin
   items as (select it.* from public.attempt_items it join sub on sub.id = it.attempt_id)
   select json_build_object(
     'test', json_build_object('id', t.id, 'title', t.title, 'code', t.code, 'duration_min', t.duration_min, 'n_questions', t.n_questions,
-              'marks_correct', t.marks_correct, 'marks_wrong', t.marks_wrong, 'max_score', t.marks_correct * t.n_questions,
+              'marks_correct', t.marks_correct, 'marks_wrong', t.marks_wrong, 'max_score', coalesce((select max(x.max_score) from public.attempts x where x.test_id = t.id and x.status = 'submitted'), t.marks_correct * t.n_questions),   -- per-question / per-paper marks: the graded maximum
               'is_active', t.is_active, 'created_at', t.created_at),
     'summary', (select json_build_object('submitted', count(*), 'average', round(avg(score), 2), 'top', max(score), 'lowest', min(score),
               'median', percentile_cont(0.5) within group (order by score),
@@ -2198,7 +2205,7 @@ end $$;
 --   handouts/index.json                         the list of handouts (titles only): any signed-in account
 --   handouts/...                                handout PDFs: Premium (and Avanti / Staff) only
 --   admin/...                                   Word / PowerPoint export code: the admin only
--- Files are uploaded by the GitHub Action "Upload content to Supabase" (service role). Browsers can never write.
+-- Files are uploaded straight to the bucket (Supabase > Storage, or the scripts with the service role). Browsers can never write.
 -- -------------------------------------------------------------------------------------
 create or replace function public.content_allowed(p_name text) returns boolean
 language plpgsql stable security definer set search_path = public as $$
@@ -2209,6 +2216,7 @@ begin
   if me.id is null or me.role is null and not me.is_staff then return false; end if;
   if not public.session_ok() then return false; end if;   -- this device was signed out because the account signed in somewhere else
   if public.admin_of(me) then return true; end if;
+  if n like 'admin/backup/%' then return false; end if;   -- copies of live files (may hold the whole bank): the admin only (allowed above)
   if n like 'admin/%' then return me.is_staff and me.role = 'teacher'; end if;   -- Word / PowerPoint export code: Avanti teachers (the admin is allowed above)
   if n = 'handouts/index.json' then return true; end if;
   if n ~ '^handouts/(11M1|12M13)(_|/)' then return true; end if;   -- the first Class 11 and the first Class 12 handout are free for every signed-in account
@@ -2611,7 +2619,9 @@ create or replace function public.dash_tests() returns json
 language sql stable security definer set search_path = public as $$
   select coalesce(json_agg(x order by x.submitted_at desc), '[]'::json) from (
     select a.id as attempt_id, t.title, a.submitted_at, a.score, a.max_score, a.correct, a.wrong, a.skipped, a.time_taken_sec,
-      coalesce((select json_agg(i.qid) from public.attempt_items i where i.attempt_id = a.id), '[]'::json) as qids
+      -- the bank ids only once the answers are open (start + full time), like attempt_report
+      case when now() >= a.started_at + make_interval(mins => coalesce(t.duration_min, 180) + t.reading_min)
+           then coalesce((select json_agg(i.qid) from public.attempt_items i where i.attempt_id = a.id), '[]'::json) else '[]'::json end as qids
     from public.attempts a join public.tests t on t.id = a.test_id
     where a.user_id = auth.uid() and a.status = 'submitted'
     order by a.submitted_at desc limit 100) x;
@@ -2671,7 +2681,7 @@ $$;
 create or replace function public.qb_comments_for(p_qid text) returns json
 language sql stable security definer set search_path = public as $$
   select coalesce(json_agg(json_build_object('id', c.id, 'body', c.body, 'at', c.created_at, 'author', public.qb_author(c.user_id), 'mine', c.user_id = auth.uid()) order by c.created_at), '[]'::json)
-  from (select * from public.qb_comments where qid = p_qid and auth.uid() is not null order by created_at desc limit 200) c
+  from (select * from public.qb_comments where qid = p_qid and auth.uid() is not null and not public.in_test() order by created_at desc limit 200) c   -- closed while a test is running (they can give answers away)
 $$;
 create or replace function public.add_qb_comment(p_qid text, p_body text) returns json
 language plpgsql security definer set search_path = public as $$
@@ -2693,7 +2703,7 @@ end $$;
 create or replace function public.qb_solutions_for(p_qid text) returns json
 language sql stable security definer set search_path = public as $$
   select coalesce(json_agg(json_build_object('id', c.id, 'note', c.note, 'images', c.images, 'at', c.created_at, 'author', public.qb_author(c.user_id), 'mine', c.user_id = auth.uid()) order by c.created_at desc), '[]'::json)
-  from (select * from public.qb_solutions where qid = p_qid and auth.uid() is not null order by created_at desc limit 50) c
+  from (select * from public.qb_solutions where qid = p_qid and auth.uid() is not null and not public.in_test() order by created_at desc limit 50) c   -- closed while a test is running
 $$;
 create or replace function public.add_qb_solution(p_qid text, p_images text[], p_note text default null) returns json
 language plpgsql security definer set search_path = public as $$
@@ -2763,7 +2773,7 @@ begin
       values ('user-solutions', 'user-solutions', false, 3145728, array['image/jpeg', 'image/png', 'image/webp'])
       on conflict (id) do update set public = false, file_size_limit = 3145728, allowed_mime_types = array['image/jpeg', 'image/png', 'image/webp'];
     execute 'drop policy if exists usol_read on storage.objects';
-    execute $p$create policy usol_read on storage.objects for select to authenticated using (bucket_id = 'user-solutions')$p$;
+    execute $p$create policy usol_read on storage.objects for select to authenticated using (bucket_id = 'user-solutions' and not public.in_test())$p$;
     execute 'drop policy if exists usol_insert on storage.objects';
     execute $p$create policy usol_insert on storage.objects for insert to authenticated
              with check (bucket_id = 'user-solutions' and (storage.foldername(name))[1] = auth.uid()::text and public.usol_uploads_today() < 20)$p$;

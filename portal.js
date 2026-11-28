@@ -148,10 +148,10 @@ function route(force) {
   if (!AU() || !AU().profile || !view()) return;
   if (force !== true && document.documentElement.getAttribute('data-page') === 'dash') return;   /* on /dashboard the dashboard draws the Tests pages and calls route(true) */
   const m = location.hash.match(/^#\/([a-z-]+)(?:\/([^?]+))?/);
-  if (!m) { if (curRoute) { curRoute = ''; leave(true); } return; }
+  if (!m) { if (guardExam()) return; if (curRoute) { curRoute = ''; leave(true); } return; }
   const r = m[1], arg = m[2] ? decodeURIComponent(m[2]) : '';
   if (r === 'home') return;   /* the public home page: auth.js switches the view, nothing to draw here */
-  if (r !== 't') exitExam();
+  if (r !== 't') { if (guardExam()) return; exitExam(); }
   curRoute = location.hash;
   const pages = { profile: pageProfile, membership: pageMembership, tests: pageAvailable, reports: pageReports, report: pageReport, t: pageTake,
     create: pageCreate, edit: pageCreate, students: pageStudents, student: pageStudent, personal: pagePersonal, modes: pageModes, dpps: () => tabRoute('lib'), pyps: () => tabRoute('pyq'), handouts: () => tabRoute('ho'), qb: () => tabRoute('qb'), school: pageSchool, 'add-student': pageAddStudent, help: pageHelp, approvals: pageApprovals, 'my-tests': pageMyTests, results: pageResults, worksheets: pageWorksheets, 'ws-edit': pageWsEdit };
@@ -544,6 +544,7 @@ async function pay(btn, msg) {
   try {
     if (!rzpP) rzpP = new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'https://checkout.razorpay.com/v1/checkout.js'; s.onload = res; s.onerror = () => { rzpP = null; rej(new Error('Could not load Razorpay. Check your internet connection.')); }; document.head.append(s); });
     await rzpP;
+    const before = String((AU().profile || {}).premium_until || '');   /* a renewal: Premium is already on, so the end date must move */
     const o = await callPay({ action: 'create-order' });
     msg.textContent = 'Complete the payment in the Razorpay window.';
     const rz = new window.Razorpay({
@@ -551,7 +552,7 @@ async function pay(btn, msg) {
       prefill: { name: o.name || '', email: o.email || '' }, theme: { color: '#1f3f95' },
       handler: async resp => {
         msg.textContent = 'Confirming your payment with the server…';
-        try { const v = await callPay(Object.assign({ action: 'verify' }, resp)); await waitPremium(v.status === 'paid'); msg.textContent = 'Payment confirmed. Premium is now active.'; msg.classList.add('ok'); toast('Premium is active. Thank you!'); setTimeout(() => location.reload(), 1200); }
+        try { const v = await callPay(Object.assign({ action: 'verify' }, resp)); if (v.status === 'failed') throw new Error('the payment failed'); await waitPremium(v.status === 'paid', before); msg.textContent = 'Payment confirmed. Premium is now active.'; msg.classList.add('ok'); toast('Premium is active. Thank you!'); setTimeout(() => location.reload(), 1200); }
         catch (e) { msg.textContent = 'We could not confirm the payment yet: ' + e.message + '. If money was taken, Premium starts automatically within a few minutes.'; msg.classList.add('bad'); btn.disabled = false; }
       },
       modal: { ondismiss: () => { msg.textContent = 'Payment was not completed. You are still on the Free plan.'; btn.disabled = false; } }
@@ -560,10 +561,10 @@ async function pay(btn, msg) {
     rz.open();
   } catch (e) { msg.textContent = e.message; msg.classList.add('bad'); btn.disabled = false; }
 }
-async function waitPremium(sure) {
+async function waitPremium(sure, before) {
   for (let i = 0; i < (sure ? 2 : 10); i++) {
     const p = await AU().refresh();
-    if (p.plan === 'premium' || p.plan === 'staff') return;
+    if (p.plan === 'staff' || p.plan === 'premium' && (sure || !before || String(p.premium_until || '') !== before)) return;
     await new Promise(r => setTimeout(r, 2000));
   }
   throw new Error('the server has not confirmed it yet');
@@ -1190,7 +1191,7 @@ async function pagePersonal(arg) {
     try {
       await fillQs(paper.qs, { paper: (paper.qs.find(q => q.ps) || {}).ps });   /* only this paper's file */
       qs = orUnits(paperOrder(paper.qs)).map(u => tq(u.a, ex, u.b, { paper: true }));
-      const r = await rpc('create_personal_test', { p_title: ex === 'CBSE 12' ? 'Class 12 CBSE Math Exam ' + (paper.qs[0].y || '') + ' (' + String(paper.qs[0].p).replace(/^CBSE\.12\.\d{4}\./, '') + ')' : paper.label, p_duration_min: null, p_marks_correct: rule.c, p_marks_wrong: rule.w, p_questions: qs, p_paper_key: paper.key, p_audience: 'self', p_exam: ex });
+      const r = await rpc('create_personal_test', { p_title: ex === 'CBSE 12' ? 'Class 12 CBSE Math Exam ' + (paper.qs[0].y || '') + ' (' + String(paper.qs[0].p).replace(/^CBSE\.12\.\d{4}\./, '') + ')' : paper.label, p_duration_min: null, p_marks_correct: rule.c, p_marks_wrong: rule.w, p_questions: qs, p_paper_key: (paper.qs.find(q => q.ps) || {}).ps || paper.key, p_audience: 'self', p_exam: ex });
       location.hash = '#/t/' + r.code;   /* the test opens on its instructions: it starts only when you press Start */
     } catch (e) { toast(e.message); btn.disabled = false; }
   };
@@ -1686,7 +1687,8 @@ async function pageSchool() {
 }
 
 /* ---------- Teacher results ---------- */
-function csv(rows) { return rows.map(r => r.map(v => { const s = v == null ? '' : String(v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }).join(',')).join('\r\n'); }
+function csv(rows) { return rows.map(r => r.map(v => { let s = v == null ? '' : String(v); if (typeof v === 'string' && /^[=+\-@\t\r]/.test(s) && !/^[+-]?\d+(\.\d+)?$/.test(s)) s = "'" + s;   /* a name like =HYPERLINK(...) must not run as a formula in Excel */
+  return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }).join(',')).join('\r\n'); }
 function saveCsv(name, rows) {
   const blob = new Blob(['﻿' + csv(rows)], { type: 'text/csv;charset=utf-8' });
   const a = h('a', { href: URL.createObjectURL(blob), download: name }); document.body.append(a); a.click();
@@ -1776,13 +1778,13 @@ const EXAM_RE = [[/jee\s*adv|advanced/i, 'JEE Advanced'], [/iit-?jee/i, 'IIT-JEE
 const SRC_NAME = { P: 'PYQ', PYQ: 'PYQ', N: 'Non-PYQ', 'Non-PYQ': 'Non-PYQ', Practice: 'Non-PYQ', M: 'Mixed', Mix: 'Mixed', Mixed: 'Mixed' };
 /* what kind of test a result is: the database's own fields when it sends them (test_type, source, exam, class), otherwise read from the paper key and the title */
 function resMeta(x) {
-  const k = String(x.paper_key || ''), t = String(x.title || '');
+  const k = String(x.paper_key || ''), t = String(x.title || ''), pk = /^(Main|Adv|KCET|NDA|IAT|CBSE|CUET)[|-]/.exec(k);   /* a past paper: its file name (Adv-2026-Paper-1-acebf6), or e|y|p in older tests */
   const kind = x.test_type || (/^chapter-/.test(k) || /^chapter test/i.test(t) ? 'Chapter test' : /^sure-/.test(k) || /^must solve/i.test(t) ? 'Must Solve / Repeated' : /^full-/.test(k) || /full length mock/i.test(t) ? 'Full length mock'
-    : k === 'custom' || /^practice test|paper \d practice$/i.test(t) ? 'Practice test' : k.includes('|') || (/\b(19|20)\d{2}\b/.test(t) && EXAM_RE.some(([re]) => re.test(t))) ? 'Previous year paper'
+    : k === 'custom' || /^practice test|paper \d practice$/i.test(t) ? 'Practice test' : k.includes('|') || pk || (/\b(19|20)\d{2}\b/.test(t) && EXAM_RE.some(([re]) => re.test(t))) ? 'Previous year paper'
     : ['teachers_link', 'all_teachers', 'all_students'].includes(x.audience) ? 'Shared test' : x.audience === 'school' || x.teacher ? 'School test' : 'Other');
   const src = SRC_NAME[x.source] || (kind === 'Previous year paper' ? 'PYQ' : /·\s*PYQ\b/.test(t) ? 'PYQ' : /·\s*Practice\b/.test(t) ? 'Non-PYQ' : /·\s*Mixed\b/.test(t) ? 'Mixed' : '');
   const fk = /^full-(.+?)(-p\d+)?$/.exec(k);
-  const exam = x.exam || KEY_EXAM[k.split('|')[0]] || (fk ? (fk[1] === 'cbse' ? 'CBSE 12' : fk[1]) : '') || (EXAM_RE.find(([re]) => re.test(t)) || [])[1] || '';
+  const exam = x.exam || (pk ? KEY_EXAM[pk[1]] : '') || (fk ? (fk[1] === 'cbse' ? 'CBSE 12' : fk[1]) : '') || (EXAM_RE.find(([re]) => re.test(t)) || [])[1] || '';
   const ck = /^chapter-(\d+)M/.exec(k), ct = /class\s*(11|12)\b/i.exec(t);
   const cls = x.class ? String(x.class) : ck ? ck[1] : ct ? ct[1] : exam === 'CBSE 12' ? '12' : '';
   return { kind, src, exam, cls };
@@ -2015,7 +2017,8 @@ async function pageReport(id) {
   const secOf = it => (it.sec != null && it.sec !== '' ? String(it.sec) : '');
   const stOf = it => (keysAt ? (it.status === 'skipped' || !it.response ? 'skipped' : 'answered') : it.status || 'skipped');
   const cnt = k => items.filter(it => it.status === k).length;
-  const nC = items.length ? cnt('correct') : a.correct, nP = cnt('partial'), nW = items.length ? cnt('wrong') : a.wrong, nS = items.length ? cnt('skipped') : a.skipped;
+  const per = items.length && !keysAt;   /* before the answers open the server sends no right/wrong per question: the totals come from the attempt */
+  const nC = per ? cnt('correct') : a.correct, nP = per ? cnt('partial') : 0, nW = per ? cnt('wrong') : a.wrong, nS = per ? cnt('skipped') : a.skipped;
   const sp = scorePct(a), stats = R.full && R.stats ? R.stats : null, sstats = R.school_stats || null;
   const usedSec = +a.time_taken_sec || 0, totSec = (+t.duration_min || 0) * 60;
   /* ----- actions: Print, Share, PDF ----- */
@@ -2152,14 +2155,17 @@ async function pageTake(code) {
   if (!info.is_active && !info.attempt_id) { show(card(empty(info.title, 'This test is not open right now. Ask your teacher.', link('#/tests', 'Available tests', 'btn')))); return; }
   const startBtn = h('button', { type: 'button', class: 'btn pri pt-big', text: info.attempt_status === 'in_progress' ? 'Resume test' : 'Start test', onclick: async () => {
     startBtn.disabled = true; startBtn.textContent = 'Starting…';
+    /* full screen is asked for at once, while the click still counts (after the network calls the browser may refuse it) */
+    const fs = (() => { try { const p = document.documentElement.requestFullscreen(); return p && p.catch ? p.catch(() => {}) : Promise.resolve(); } catch (e) { return Promise.resolve(); } })();
+    const unFs = () => { fs.then(() => { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); }); };
     try {
-      const d = await rpc('start_attempt', { p_code: code }); if (d.status === 'submitted') { location.replace('#/report/' + d.attempt_id); return; }
+      const d = await rpc('start_attempt', { p_code: code }); if (d.status === 'submitted') { unFs(); location.replace('#/report/' + d.attempt_id); return; }
       /* nothing with answers or solutions stays readable in this browser while the test runs: the saved copies are removed before the first question shows */
       try { if (window.AvantiContent) await window.AvantiContent.clearCaches(); } catch (e) { /* nothing cached */ }
-      try { await document.documentElement.requestFullscreen(); } catch (e) { /* not supported */ }
+      await fs;
       runExam(d);
     }
-    catch (e) { startBtn.disabled = false; startBtn.textContent = 'Start test'; toast(e.message); }
+    catch (e) { unFs(); startBtn.disabled = false; startBtn.textContent = 'Start test'; toast(e.message); }
   } });
   show(h('div', { class: 'pt-start' }, card(h('p', { class: 'pt-sub', text: info.audience === 'self' ? 'Your personal test' : 'Test by ' + info.teacher }), h('h1', { text: info.title }),
     h('div', { class: 'pt-stats' }, stat('Questions', info.n_questions), stat('Time', info.duration_min + ' min' + (+info.reading_min ? ' + ' + info.reading_min + ' min reading' : '')), stat('Maximum marks', num(info.max_marks != null ? info.max_marks : info.marks_correct * info.n_questions, 2))),
@@ -2190,8 +2196,11 @@ function schemeTable(info) {
     h('div', { class: 'pt-tw' }, h('table', { class: 'pt-t' }, h('thead', {}, h('tr', {}, ['Question type', 'Questions', 'Correct'].concat(noNeg ? [] : ['Wrong']).map(t => h('th', { text: t })))), h('tbody', {}, secs.map(row)))),
     unm ? h('p', { class: 'pt-hint', text: unm + ' question' + (unm === 1 ? ' is' : 's are') + ' not auto-marked: there is no answer key to mark them against, or they need a written answer. They are in the test for practice; the answer is shown in the review.' }) : null);
 }
+/* Back or a link while a test is running: the test page stays (the address is put back) and it counts as a warning */
+function guardExam() { return !!(EX && EX.guardLeave && EX.guardLeave()); }
 function exitExam() {
   if (!EX) return;
+  if (EX.wake) { try { EX.wake.release(); } catch (e) { /* released */ } EX.wake = null; } if (EX.onWake) document.removeEventListener('visibilitychange', EX.onWake);
   clearInterval(EX.tick); clearInterval(EX.auto);
   document.removeEventListener('visibilitychange', EX.onVis); document.removeEventListener('fullscreenchange', EX.onFull); document.removeEventListener('webkitfullscreenchange', EX.onFull);
   window.removeEventListener('beforeunload', EX.onUnload); window.removeEventListener('offline', EX.onOffline); window.removeEventListener('online', EX.onOnline);
@@ -2235,7 +2244,8 @@ function runExam(d) {
     pauseBar.hidden = !on;
   }
   async function save(force) {
-    if (X.done || X.saving || (!X.dirty && !force)) return;
+    if (X.saving) { if (force) X.again = true; return; }   /* a forced save (a warning) waits for the one in flight, then goes */
+    if (X.done || (!X.dirty && !force)) return;
     X.saving = true; track(); X.dirty = false; saved.textContent = 'Saving…'; saved.className = 'ex-saved';
     try {
       const r = await rpc('save_attempt', { p_attempt: d.attempt_id, p_answers: payload(), p_tab_switches: X.tabs });
@@ -2246,6 +2256,7 @@ function runExam(d) {
     }
     catch (e) { X.dirty = true; saved.textContent = 'Not saved: offline? Retrying…'; saved.className = 'ex-saved bad'; setPaused(true); }
     X.saving = false;
+    if (X.again && !X.done) { X.again = false; return save(true); }
   }
   function drawPal() {
     pal.textContent = '';
@@ -2262,7 +2273,8 @@ function runExam(d) {
     let input;
     if (q.type === 'Numerical') {
       input = h('div', { class: 'ex-num' }, h('label', { for: 'exNum', text: 'Your answer (a number)' }),
-        h('input', { id: 'exNum', type: 'text', inputmode: 'decimal', autocomplete: 'off', class: 'pt-in', value: cur || '', maxlength: 20, oninput: e => { const v = e.target.value.replace(/[^0-9.\-]/g, ''); if (v !== e.target.value) e.target.value = v; claim(); a.r = v; X.dirty = true; drawPal(); } }));
+        h('input', { id: 'exNum', type: 'text', inputmode: 'decimal', autocomplete: 'off', class: 'pt-in', value: cur || '', maxlength: 20, oninput: e => { let v = e.target.value.replace(/[^0-9.\-]/g, ''); v = (v[0] === '-' ? '-' : '') + v.replace(/-/g, ''); const dt = v.indexOf('.'); if (dt >= 0) v = v.slice(0, dt + 1) + v.slice(dt + 1).replace(/\./g, '');   /* one minus (at the start) and one point */
+          if (v !== e.target.value) e.target.value = v; claim(); a.r = /^-?\.?$/.test(v) ? '' : v.replace(/^(-?)\./, '$10.').replace(/\.$/, ''); X.dirty = true; drawPal(); } }));
     } else if (q.type === 'WRITTEN') {
       input = h('p', { class: 'pt-note', text: 'Solve this on paper. It is not auto-marked: compare with the answer and solution in the review after you submit.' });
     } else if (q.type === 'SUBJ') {
@@ -2303,7 +2315,7 @@ function runExam(d) {
         h('button', { type: 'button', class: 'btn', text: 'Clear response', onclick: () => { a.r = q.type === 'MSQ' ? [] : ''; X.dirty = true; draw(); } }),
         h('button', { type: 'button', class: 'btn ex-mk', text: a.m ? 'Unmark review' : 'Mark for review & next', onclick: () => { a.m = !a.m; X.dirty = true; if (a.m && X.cur < qs.length - 1) go(X.cur + 1); else { draw(); save(); } } }),
         h('button', { type: 'button', class: 'btn pri', text: X.cur < qs.length - 1 ? 'Save & next ›' : 'Save', onclick: () => { X.dirty = true; if (X.cur < qs.length - 1) go(X.cur + 1); else { save(true); toast('Saved. Press Submit when you are done.'); } } })));
-    drawPal(); mathIn(main); tickQ();
+    drawPal(); mathIn(main).then(() => { if (window.AvantiOpts && main.isConnected) main.querySelectorAll('.ex-opts').forEach(el => { try { window.AvantiOpts.layout(el); } catch (e) { /* the built-in layout stays */ } }); }); tickQ();   /* measured again once the maths is drawn */
     if (reading()) main.querySelectorAll('input, .ex-expand, .ex-mk, .ex-nav .btn:not(.pri):not(:first-child)').forEach(el => { el.disabled = true; });   /* reading time: look, but no answering */
   }
   /* reading time (CBSE: the first minutes of the test are only for reading, nothing can be answered); the writing time follows */
@@ -2332,7 +2344,11 @@ function runExam(d) {
   function tickTimer() {
     tickQ();
     const left = (X.left - ((X.pauseAt || Date.now()) - X.sync) / 1000) * 1000;
-    if (left <= 0) { timer.textContent = '0:00'; finish(true); return; }
+    if (left <= 0) {
+      timer.textContent = '0:00';
+      if (Date.now() - X.sync > 5000) { if (!X.verifying) { X.verifying = true; X.dirty = true; save(true).finally(() => { X.verifying = false; }); } return; }   /* ask the server first: it counts only the time the page was open */
+      finish(true); return;
+    }
     const rd = readSec > 0 && left / 1000 > writeSec;
     if (rd !== X.rd) { X.rd = rd; readBar.hidden = !rd; if (!rd) { toast('Reading time is over. The writing time has started: you can answer now.'); draw(); } }
     const s = Math.max(0, Math.ceil(left / 1000) - (rd ? writeSec : 0)), hh = Math.floor(s / 3600), mm = Math.floor(s % 3600 / 60), ss = s % 60;
@@ -2350,12 +2366,13 @@ function runExam(d) {
   async function finish(timeUp, why) {
     if (X.done) return; X.done = true; track();
     clearInterval(X.tick); clearInterval(X.auto); if (X.warnClose) X.warnClose();
+    document.querySelectorAll('.pt-modal-back').forEach(m => m.remove());   /* a "Submit the test?" or reading-time box left open */
     main.textContent = ''; main.append(loading(why === 'violations' ? '5 warnings: the test is being submitted automatically…' : timeUp ? 'Time is up. Submitting your answers…' : 'Submitting your answers…'));
     for (let i = 0; i < 5; i++) {
       try { const r = await rpc('submit_attempt', { p_attempt: d.attempt_id, p_answers: payload(), p_tab_switches: X.tabs }); exitExam(); location.replace('#/report/' + ((r && r.attempt_id) || d.attempt_id)); toast(why === 'violations' || (r && r.reason === 'violations') ? 'The test was submitted automatically after 5 warnings. Here is your report.' : 'Submitted. Here is your report.'); return; }
       catch (e) { main.textContent = ''; main.append(errorBox('Could not submit yet (' + e.message + '). Trying again…')); await new Promise(r => setTimeout(r, 3000)); }
     }
-    main.textContent = ''; main.append(errorBox('Your answers were saved, but the test could not be submitted. Check your internet and press Try again.', () => { X.done = false; finish(timeUp); }));
+    main.textContent = ''; X.submitFailed = true; main.append(errorBox('The test could not be submitted yet. Your answers are kept on this page: do not close or refresh it. Check your internet and press Try again.', () => { X.done = false; X.submitFailed = false; finish(timeUp, why); }));
   }
   /* Warnings: switching to another tab or app, or leaving full screen. One action counts once (a tab switch often also leaves full screen).
      Each warning is saved at once; the 5th submits the test. */
@@ -2377,7 +2394,13 @@ function runExam(d) {
     if (document.fullscreenElement || document.webkitFullscreenElement) { X.wasFull = true; return; }
     if (X.wasFull) violation('You left full screen');
   };
-  X.onUnload = e => { if (!X.done) { e.preventDefault(); e.returnValue = ''; } };
+  X.onUnload = e => { if (!X.done || X.submitFailed) { e.preventDefault(); e.returnValue = ''; } };
+  X.hash = location.hash;
+  X.guardLeave = () => { if (X.done) return false; try { history.replaceState(history.state, '', X.hash); } catch (e) { return false; } violation('You tried to leave the test page'); return true; };
+  /* keep the screen on during the test (a phone's auto-lock would otherwise count as leaving the test) */
+  const wake = () => { if (X.done || EX !== X || !navigator.wakeLock || document.visibilityState !== 'visible') return; navigator.wakeLock.request('screen').then(l => { if (EX === X) X.wake = l; else l.release(); }, () => {}); };
+  X.onWake = () => { if (document.visibilityState === 'visible') { wake(); if (!X.done) { X.dirty = true; save(true); } } };   /* back on the page: the clock is synced with the server at once */
+  document.addEventListener('visibilitychange', X.onWake); wake();
   document.addEventListener('visibilitychange', X.onVis);
   document.addEventListener('fullscreenchange', X.onFull); document.addEventListener('webkitfullscreenchange', X.onFull);
   window.addEventListener('beforeunload', X.onUnload);
@@ -3068,6 +3091,6 @@ async function showChangelog() {
       e.v === cur ? h('p', { class: 'pt-hint', text: e.date }) : null, h('ul', { class: 'pt-feats' }, e.items.map(t => h('li', { text: t }))))));
   } catch (x) { body.textContent = ''; body.append(errorBox('Could not load the list of updates. Check your internet connection.')); }
 }
-window.AvantiPortal = { dropMenu, icons: IC, showChangelog, shareReady, route, leave: () => leave(false), saveWorksheet, createTestFrom, onboard, profileMissing };
+window.AvantiPortal = { guardExam, dropMenu, icons: IC, showChangelog, shareReady, route, leave: () => leave(false), saveWorksheet, createTestFrom, onboard, profileMissing };
 if (AU() && AU().profile && TE()) route();
 })();

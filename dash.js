@@ -161,9 +161,15 @@ let COLL = false; try { COLL = localStorage.getItem('d-side-collapsed') === '1';
 const PANEL_IC = svg('<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M9.5 4.5v15"/>');
 function applyColl() { const b = $('.d-body'); if (b) b.classList.toggle('d-collapsed', COLL); document.querySelectorAll('.d-colbtn').forEach(x => { x.setAttribute('aria-pressed', String(COLL)); x.title = COLL ? 'Show the menu' : 'Hide the menu'; x.setAttribute('aria-label', x.title); }); }
 /* Back = exactly the previous page the visitor was on (falls back to the parent page when this page was opened directly) */
-let NAV_STEPS = 0;
-window.addEventListener('hashchange', () => { NAV_STEPS++; });
-function goBack(e) { if (NAV_STEPS > 0 && history.length > 1) { e.preventDefault(); NAV_STEPS -= 2; history.back(); } }
+/* each history entry of the dashboard carries its depth (dn): the browser's own Back/Forward restore it, so the in-app Back never leaves the site */
+let DEPTH = 0;
+try { const st = history.state; if (st && typeof st.dn === 'number') DEPTH = st.dn; else history.replaceState(Object.assign({}, st, { dn: 0 }), ''); } catch (e) { /* optional */ }
+window.addEventListener('hashchange', () => {
+  const st = history.state;
+  if (st && typeof st.dn === 'number') { DEPTH = st.dn; return; }   /* Back / Forward to a known entry */
+  DEPTH++; try { history.replaceState(Object.assign({}, st, { dn: DEPTH }), ''); } catch (e) { /* optional */ }
+});
+function goBack(e) { if (DEPTH > 0) { e.preventDefault(); history.back(); } }
 function side(o) {   /* o: { back: hash|null, title, sub, items:[{label, icon, hash|href|onclick, active, badge, off}] } */
   SIDE.textContent = '';
   const col = h('button', { type: 'button', class: 'd-colbtn', html: PANEL_IC, 'aria-pressed': String(COLL), onclick: () => { COLL = !COLL; try { localStorage.setItem('d-side-collapsed', COLL ? '1' : '0'); } catch (e) { /* optional */ } applyColl(); } });
@@ -318,7 +324,7 @@ function popPage(title, path) {
   window.addEventListener('message', ready); frame.addEventListener('load', () => { load.remove(); clearTimeout(slow); });
   let closed = false;
   const close = () => { if (closed) return; closed = true; window.removeEventListener('message', ready); window.removeEventListener('popstate', back); box.remove(); document.removeEventListener('keydown', key); document.body.classList.remove('dpop-on'); if (history.state && history.state.dpop) history.back(); };
-  const back = () => { if (!closed) { history.replaceState(null, ''); close(); } };   /* the phone's Back button closes the pop-up */
+  const back = () => { if (!closed) close(); };   /* the phone's Back button closes the pop-up */
   const key = e => { if (e.key === 'Escape') close(); };
   const box = h('div', { class: 'dpop', id: 'dPop', role: 'dialog', 'aria-modal': 'true', 'aria-label': title, onclick: e => { if (e.target === box) close(); } },
     h('div', { class: 'dpop-in' }, h('div', { class: 'dpop-h' }, h('h2', { text: title }), h('button', { type: 'button', class: 'dpop-x', 'aria-label': 'Close', html: '<span>Close</span><b>&times;</b>', onclick: close })), h('div', { class: 'dpop-b' }, load, frame)),
@@ -433,7 +439,9 @@ let HOLIST = null;
 async function viewHandouts() {
   side({ back: '', title: 'Handouts', sub: 'Handwritten revision notes', items: homeItems('ho') });
   main(loadingBox('Loading the handouts…'));
+  const tok = NAV;
   if (!HOLIST) { try { const r = await fetch('handouts/index.json'); const j = r.ok ? await r.json() : []; HOLIST = Array.isArray(j) ? j.filter(Boolean) : []; } catch (e) { HOLIST = []; } }
+  if (tok !== NAV) return;
   const perm = A().perm, canPdf = perm.pdf === true || perm.premium || perm.staff || perm.isAdmin, FREE_HO = new Set(['11M1', '12M13']);
   const ACC = ['#e0197a', '#0a86c2', '#16a06a', '#d98200', '#7a3fd1', '#e8590c', '#5a9a00'];
   const base = x => x.file.replace(/\.pdf$/, ''), path = (x, bw) => 'handouts/' + (bw ? x.dir + '/bw/' + base(x) + '_BW.pdf' : x.file);
@@ -692,7 +700,8 @@ function viewTopics(head, rows, mode, c, slug) {
 /* ---------- bookmarks ---------- */
 function plain(s) { return String(s || '').replace(/\\\(|\\\)|\\\[|\\\]/g, '').replace(/\\[a-zA-Z]+/g, ' ').replace(/[{}^_$]/g, '').replace(/\s+/g, ' ').trim(); }
 function viewBookmarks(head, rows, label) {
-  const mine = new Set(D.sum.bookmarks), list = (rows ? rows.filter(r => mine.has(r.id)) : D.sum.bookmarks.map(id => D.byId.get(id)).filter(Boolean));
+  const lk = locked();   /* Free accounts (e.g. Premium ended): practice bookmarks stay saved but are hidden, their text is Premium */
+  const mine = new Set(D.sum.bookmarks), list = (rows ? rows.filter(r => mine.has(r.id)) : D.sum.bookmarks.map(id => D.byId.get(id)).filter(Boolean)).filter(r => !lk || r.P);
   const chs = chaptersOf(list);
   /* the same list screen as every other question list: filters, export, worksheet, test, open a question to check it */
   window.DashList.render(listEnv(), { rows: list, title: label ? label + ' · Bookmarked' : 'Bookmarked Questions', head, testLabel: 'Take test',
@@ -717,13 +726,15 @@ function viewHistoryPage() { side({ back: '', title: 'Test History', sub: 'All y
 /* ---------- one exact question (the link from a public /q/<id>/ page): #d/q/<id> ---------- */
 async function viewQuestion(id) {
   const r = D.byId.get(id), pyq = r && r.P;
-  /* free accounts do not get the practice rows in their index: an id that is missing for them is a practice question behind Premium, not a missing question */
+  /* an unknown id that does not look like a PYQ may be a practice question that is not in this account's index */
   const premiumCard = () => main(h('section', { class: 'd-lockcard' }, h('span', { html: IC.lock }), h('h2', { text: 'Practice questions are part of Premium' }), h('p', { text: 'Premium gives you every practice question with solutions, other students’ solutions and comments.' }), h('a', { class: 'btn pri', href: '#/membership', text: 'Purchase Premium' })));
   side({ back: '', title: 'Question', sub: r ? (pyq ? 'Previous year question' : 'Practice question') : '', items: homeItems('') });
   if (!r && locked() && !/^(JM|JA|IIT|AIEEE|KCET|NDA|IAT|CBSE|JEE)/i.test(id)) { premiumCard(); return; }
   if (!r) { main(h('section', { class: 'd-lockcard' }, h('h2', { text: 'Question not found' }), h('p', { text: 'This question is not in the dashboard (any more).' }), h('a', { class: 'btn pri', href: '#d/', text: 'Go to dashboard' }))); return; }
   if (!pyq && locked()) { premiumCard(); return; }
-  try { await need([r]); } catch (e) { main(h('div', { class: 'pt-state' }, h('p', { class: 'pt-st-t', text: 'Could not load the question' }), h('p', { text: e.message || 'Check your connection and try again.' }))); return; }
+  const tok = NAV;
+  try { await need([r]); } catch (e) { if (tok !== NAV) return; main(h('div', { class: 'pt-state' }, h('p', { class: 'pt-st-t', text: 'Could not load the question' }), h('p', { text: e.message || 'Check your connection and try again.' }))); return; }
+  if (tok !== NAV) return;
   const x = D.raw.get(id); if (!x) { main(h('div', { class: 'pt-state' }, h('p', { class: 'pt-st-t', text: 'Could not load the question' }))); return; }
   const c = D.chByCode[r.ch], card = window.AvantiList.renderQuestion(x, { id, env: listEnv() });
   main(h('div', { class: 'd-head d-head-sr' }, crumb(pyq ? 'PYQs' : 'Non-PYQs', c && c.chapter, 'Question')), h('section', { class: 'd-qone' }, card));
@@ -733,16 +744,17 @@ async function viewQuestion(id) {
 let NAV = 0;
 async function route() {
   const hs = location.hash || '';
+  if (!/^#\/t\//.test(hs) && window.AvantiPortal && window.AvantiPortal.guardExam && window.AvantiPortal.guardExam()) return;   /* a test is running: it stays on screen */
   const pr = /^#\/([a-z-]+)/.exec(hs);
+  const tok = ++NAV;   /* every navigation (portal pages too) makes an older, still-loading view stale */
   if (pr && pr[1] !== 'home') {   /* an account or test page of portal.js, drawn inside the dashboard */
     const to = { dpps: '#d/dpp', pyps: '#d/pyq', handouts: '#d/handouts' }[pr[1]];
-    if (to) { location.replace(to); return; }
+    if (to) { try { history.replaceState(history.state, '', to); } catch (e) { location.replace(to); return; } return route(); }   /* same entry, same depth */
     if (pr[1] === 'qb') { location.replace(A().perm.isAdmin ? 'qbank#/qb' : 'dashboard'); return; }
     return viewPortalPage(hs, pr[1]);
   }
-  const tok = ++NAV;
   const navK = /^#d\/dpp/.test(hs) ? 'lib' : /^#d\/(pyq|ch\/pyq)/.test(hs) ? 'pyq' : /^#d\/handouts/.test(hs) ? 'ho' : 'dash'; document.querySelectorAll('.tb-menu .tb').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.k === navK)));
-  const parts = hs.replace(/^#d\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
+  const parts = hs.replace(/^#d\/?/, '').split('/').filter(Boolean).map(x => { try { return decodeURIComponent(x); } catch (e) { return x; } });
   main(loadingBox('Loading your dashboard…'));
   try { await Promise.all([load(), loadMine(false)]); } catch (e) { main(h('div', { class: 'pt-state' }, h('p', { class: 'pt-st-t', text: 'Could not load the questions' }), h('p', { text: e.message || 'Check your connection and try again.' }), h('button', { type: 'button', class: 'btn', text: 'Try again', onclick: () => { D.ready = null; route(); } }))); return; }
   if (tok !== NAV) return;
@@ -769,7 +781,7 @@ function qbLight(x) {
   const P = x.s === 'P';
   const q = { i: x.i, s: P ? 'P' : 'N', e, y: P ? x.y : null, p: x.p, t: x.t, cc: x.cc, tc: String(x.tc || '').replace(/^JM-/, ''), tp: x.tp || '', d: x.d, g: x.g ? 1 : 0, pa: x.pa ? 1 : 0 };
   if (x.pg) q.pg = x.pg; if (x.ps) q.ps = x.ps;
-  if (!P) { q.pb = x.bk || 'Practice'; q.sec = x.sec || ''; if (x.pq) q.pq = x.pq; } else if (x.sec) q.sec = x.sec;
+  if (!P) { q.pb = x.bk || 'Practice'; q.sec = x.sec || ''; if (x.pq) q.pq = x.pq; } else { if (x.sec) q.sec = x.sec; if (+x.n) q.qn = +x.n; }   /* qn: a paper's own order */
   if (x.oo) q.oo = 1;
   return q;
 }
@@ -778,7 +790,8 @@ const dashBank = () => BANKP || (BANKP = (async () => {
   await load();
   const C = window.AvantiContent, meta = await fetch('bank-meta.json').then(r => { if (!r.ok) throw new Error('bank-meta'); return r.json(); });
   const qs = [], byId = new Map(), chapters = new Map();
-  D.rows.forEach(r => { const x = D.ix.byId.get(r.id), q = x && qbLight(x); if (q) { qs.push(q); byId.set(q.i, q); } });
+  const lk = locked();   /* Free accounts: practice questions are Premium (their text never reaches them), so the engine never offers them */
+  D.rows.forEach(r => { if (lk && !r.P) return; const x = D.ix.byId.get(r.id), q = x && qbLight(x); if (q) { qs.push(q); byId.set(q.i, q); } });
   meta.chapters.forEach(c => chapters.set(c.c, c));
   if (C.mode() === 'full') await C.fill(qs);   /* the admin has the whole bank already: everything is filled in at once, as before */
   BANKQ = qs;

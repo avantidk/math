@@ -20,7 +20,9 @@ CHAPTERS = {c['code']: c for c in B.CH} if 'code' in B.CH[0] else None
 
 def chapter_of(code):
     no = int(re.sub(r'^\d+M', '', code))
-    return next(c for c in B.CH if int(c['no']) == no)
+    c = next((c for c in B.CH if int(c['no']) == no), None)
+    if c is None: raise SystemExit(f'Chapter {code} is not in syllabus.json (out of the syllabus?): no /q/ page is made for it.')
+    return c
 
 
 def load(work, qid):
@@ -79,7 +81,8 @@ def plain(t):
 
 def opt_mode(opts):
     """Same rule as opts.js (which refines it in the browser): 4 short = 1 row, any very long = 4 rows, else 2x2. Never 3 rows."""
-    n = [len(plain(o)) for o in opts]
+    if not opts: return ''   # numerical / subjective: no options
+    n = [len(plain(str(o))) for o in opts]
     if len(opts) == 4 and max(n) <= 14: return 'opts-1row'
     if max(n) > 48 or len(opts) != 4: return 'opts-4row'
     return 'opts-2x2'
@@ -98,7 +101,8 @@ def build(work, qid):
     exam_h, where = paper_label(r)
     opts = r.get('options') or []
     slug = make_slug(qid, r)
-    qh, sh, *oh = katex([r['question'], sol] + opts)
+    opts = [str(o) for o in opts]
+    qh, sh, *oh = katex([r['question'], sol or ''] + opts)
     # figures: the question's own figure goes where the text says {{figure}} (else under the text); a solution figure where it says {{solfig}}
     figs = {}
     for key, tag in ((qid, 'fig'), (qid + '#sol', 'solfig')):
@@ -112,7 +116,7 @@ def build(work, qid):
     sh = sh.replace('{{solfig}}', figs.get('solfig', ''))
     letters = 'ABCDE'
     opt_html = ''.join(f'<div class="qp-opt"><b>{letters[i]}</b><span>{oh[i]}</span></div>' for i in range(len(opts)))
-    ans = (r.get('answer') or '').strip()
+    ans = str(r.get('answer') if r.get('answer') is not None else '').strip()   # answers can be numbers
     topic = r.get('topic') or ''
     short = B.CH_SHORT.get(c['code'], c['name'])
     h1 = f"{exam_h} {c['name']} question" if is_pyq else f"{c['name']} practice question"
@@ -137,7 +141,7 @@ def build(work, qid):
 <p class="qp-meta">{E(exam_h)} &middot; {E(where)} &middot; {E(topic or c["name"])} &middot; Level {E(r.get("difficulty", ""))}</p></div></section>
 <div class="swrap qp-wrap"><main id="main" class="qp-main">
 <article class="qp-card"><h2 class="qp-h">Question</h2><div class="qp-q">{qh}</div>
-<div class="qp-opts {opt_mode(opts)}" data-opts style="--opts-n:{len(opts)}">{opt_html}</div></article>
+{f'<div class="qp-opts {opt_mode(opts)}" data-opts style="--opts-n:{len(opts)}">{opt_html}</div>' if opts else ''}</article>
 <article class="qp-card qp-sol"><h2 class="qp-h">Answer and solution</h2><p class="qp-ans">Correct answer: <b>{E(ans)}</b></p><div class="qp-s">{sh}</div></article>
 <section class="qp-cta"><h2>Want more questions like this?</h2><p>Practise this chapter with full solutions, DPPs and online tests. Your progress is saved when you sign in.</p>
 <p><a class="sb sb-gold sb-lg when-out" data-login href="../../?login=1" rel="nofollow">Login to practise more</a><a class="sb sb-gold sb-lg when-in" href="../../dashboard">Open your dashboard</a>
@@ -156,6 +160,15 @@ def build(work, qid):
 
 
 def sitemap(slugs):
+    # every /q/ page already on disk stays listed (one run builds only the ids it is given); the old redirect addresses are left out
+    slugs = set(slugs)
+    qdir = 'q'   # paths are relative to the repository root, like B.write
+    if os.path.isdir(qdir):
+        for d in os.listdir(qdir):
+            f = os.path.join(qdir, d, 'index.html')
+            if os.path.isfile(f):
+                t = open(f, encoding='utf-8').read()
+                if 'http-equiv="refresh"' not in t and 'noindex' not in t: slugs.add(d)
     body = ''.join(f'<url><loc>{B.SITE}/q/{x}/</loc><priority>0.5</priority></url>\n' for x in sorted(slugs))
     B.write('sitemap-q.xml', f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}</urlset>\n')
 

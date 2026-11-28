@@ -24,7 +24,7 @@
   /* The question-bank app lives at /qbank. Old links and sign-in returns that still land on the home page are sent there:
      /#/t/<code> test links, /#/profile, ?code= (Google sign-in coming back) and ?login=1 when someone is already signed in. */
   var pg = de.getAttribute('data-page'), q = window.location.search, hs = window.location.hash;
-  if (pg === 'index' && (/^#\/(?!home)/.test(hs) || /[?&](code|error_description)=/.test(q) || (user && /[?&]login=1/.test(q)))) {
+  if (pg === 'index' && (/^#\/(?!home)/.test(hs) || /[?&](code|error_description)=/.test(q) || (user && /[?&]login=1/.test(q) && !/[?&]nofwd=1/.test(q)))) {
     window.location.replace(ROOT + 'dashboard' + q.replace(/([?&])login=1&?/, '$1').replace(/[?&]$/, '') + hs);
   }
   /* safety net: if the host shows the "page not found" page for /qbank, open the file directly */

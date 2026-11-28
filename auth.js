@@ -48,27 +48,27 @@ function applyGuards(perm) {
   root.classList.toggle('role-student', perm.role === 'student');
   root.classList.toggle('role-teacher', perm.role === 'teacher');
   root.classList.toggle('is-admin', !!perm.isAdmin);
-  if (perm.copy && perm.print && perm.share) return;
-  const stop = e => { if (e.target && e.target.closest && e.target.closest('input,textarea,[contenteditable]')) return; e.preventDefault(); };
-  if (!perm.copy) {
-    ['copy', 'cut', 'dragstart'].forEach(t => document.addEventListener(t, stop, true));
-    document.addEventListener('contextmenu', stop, true);
-    try {
-      if (navigator.clipboard) {
-        const no = () => Promise.reject(new Error('Copying is not part of your plan'));
-        Object.defineProperty(navigator.clipboard, 'writeText', { value: no, configurable: false });
-        Object.defineProperty(navigator.clipboard, 'write', { value: no, configurable: false });
-      }
-    } catch (e) { /* the copy events above still block copying */ }
-    const ec = document.execCommand.bind(document);
-    document.execCommand = function (cmd) { if (/^(copy|cut)$/i.test(String(cmd))) return false; return ec.apply(document, arguments); };
-  }
-  if (!perm.print) {
-    window.print = function () { if (window.AvantiTeacher) window.AvantiTeacher.toast('Printing needs a Premium membership.'); };
-    document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && /^[ps]$/i.test(e.key)) { e.preventDefault(); if (window.AvantiTeacher) window.AvantiTeacher.toast('Printing and saving need a Premium membership.'); } }, true);
-  }
-  if (!perm.share) { try { Object.defineProperty(navigator, 'share', { value: () => Promise.reject(new Error('Sharing is not part of your plan')), configurable: false }); } catch (e) { /* share buttons are hidden and gated */ } }
+  if (GUARDS) return;   /* installed once; every check reads the CURRENT plan (PERM), so a refresh or an upgrade never piles them up */
+  GUARDS = true;
+  const P = () => PERM || {};
+  const stop = e => { if (P().copy) return; if (e.target && e.target.closest && e.target.closest('input,textarea,[contenteditable]')) return; e.preventDefault(); };
+  ['copy', 'cut', 'dragstart', 'contextmenu'].forEach(t => document.addEventListener(t, stop, true));
+  try {
+    if (navigator.clipboard) {
+      const wt = navigator.clipboard.writeText && navigator.clipboard.writeText.bind(navigator.clipboard), w = navigator.clipboard.write && navigator.clipboard.write.bind(navigator.clipboard);
+      const no = () => Promise.reject(new Error('Copying is not part of your plan'));
+      Object.defineProperty(navigator.clipboard, 'writeText', { value: function () { return P().copy && wt ? wt.apply(null, arguments) : no(); }, configurable: true });
+      Object.defineProperty(navigator.clipboard, 'write', { value: function () { return P().copy && w ? w.apply(null, arguments) : no(); }, configurable: true });
+    }
+  } catch (e) { /* the copy events above still block copying */ }
+  const ec = document.execCommand.bind(document);
+  document.execCommand = function (cmd) { if (!P().copy && /^(copy|cut)$/i.test(String(cmd))) return false; return ec.apply(document, arguments); };
+  const pr = window.print.bind(window);
+  window.print = function () { if (P().print) return pr(); if (window.AvantiTeacher) window.AvantiTeacher.toast('Printing needs a Premium membership.'); };
+  document.addEventListener('keydown', e => { if (P().print) return; if ((e.ctrlKey || e.metaKey) && /^[ps]$/i.test(e.key)) { e.preventDefault(); if (window.AvantiTeacher) window.AvantiTeacher.toast('Printing and saving need a Premium membership.'); } }, true);
+  if (navigator.share) try { const sh = navigator.share.bind(navigator); Object.defineProperty(navigator, 'share', { value: function () { return P().share && sh ? sh.apply(null, arguments) : Promise.reject(new Error('Sharing is not part of your plan')); }, configurable: true }); } catch (e) { /* share buttons are hidden and gated */ }
 }
+let GUARDS = false;
 
 /* ---------- state ---------- */
 /* profile and perm can only be changed by this file (read-only from outside) */
@@ -116,7 +116,12 @@ function kicked() {
       h('button', { type: 'button', style: 'font:600 15px system-ui;padding:11px 18px;border:0;border-radius:11px;background:#1f3f95;color:#fff;cursor:pointer', text: 'Sign in again here', onclick: out })));
   document.body.append(box);
 }
-async function checkSession() { if (kickedShown) return; try { if (!(await rpc('session_ok'))) kicked(); } catch (e) { /* offline, or the database step is not done yet */ } }
+async function checkSession() {
+  if (kickedShown) return;
+  const sid = jwtSid();
+  if (sid && store.get(SID_KEY) !== sid) { await ensureSession(); return; }   /* the first claim failed (offline): claim now instead of asking session_ok, which would wrongly say "replaced" */
+  try { if (!(await rpc('session_ok'))) kicked(); } catch (e) { /* offline, or the database step is not done yet */ }
+}
 async function ensureSession() {
   const sid = jwtSid(); if (!sid) return true;
   if (store.get(SID_KEY) !== sid) {
@@ -138,7 +143,9 @@ A.refresh = async function () {
 A.signOut = async function () {
   store.set('avanti-md-menu', null); store.set(SID_KEY, null);
   try { if (window.AvantiContent) await window.AvantiContent.clearCaches(); } catch (e) { /* nothing cached */ }
-  try { await sb.auth.signOut(); } catch (e) { /* the page reloads anyway */ }
+  /* this device only (the other devices of the account stay signed in); if the server cannot be reached, the saved session is removed here anyway */
+  let gone = false; try { const r = await sb.auth.signOut({ scope: 'local' }); gone = !(r && r.error); } catch (e) { /* removed below */ }
+  if (!gone) { try { Object.keys(localStorage).filter(k => /^sb-.*-auth-token/.test(k)).forEach(k => localStorage.removeItem(k)); } catch (e) { /* storage blocked */ } }
   location.replace(ROOT);
 };
 A.signInWithGoogle = async function (role) {
@@ -165,7 +172,9 @@ function rememberNext() { if (/^#\/t\//.test(location.hash)) store.set(NEXT_KEY,
 const ROOT = location.origin + '/';
 function loginPage(msg) {   /* called when there is no sign-in */
   rememberNext();
-  location.replace(ROOT + '?login=1' + (msg ? '&loginmsg=' + encodeURIComponent(msg) : ''));
+  /* a saved sign-in that could not be renewed (offline, server down): nofwd stops the home page from sending the visitor straight back here (endless loop) */
+  const stale = !!store.get('sb-usehxhvzhdbcmnmqaxoo-auth-token');
+  location.replace(ROOT + '?login=1' + (stale ? '&nofwd=1' : '') + (msg ? '&loginmsg=' + encodeURIComponent(msg) : ''));
 }
 
 /* Asked only when the role was never chosen (for example, the very first sign-in came from another tab). */

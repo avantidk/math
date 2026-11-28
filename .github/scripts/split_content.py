@@ -239,15 +239,25 @@ def main():
           f"{sum(1 for p in out if p.startswith('papers/'))} papers; index {len(out['index/questions.json']) // 1024} KB; largest {big} {len(out[big]) // 1024} KB")
     if not a.upload:
         return
-    bad = 0
-    for p, b in sorted(out.items()):
-        st, body = call('POST', f'/storage/v1/object/{BUCKET}/{quote(p)}', b,
-                        {'Content-Type': 'application/json', 'x-upsert': 'true', 'cache-control': 'no-cache'})
+    # the index goes LAST, and only when every chapter and paper file went up: a new index must never point at old or missing records
+    def put(p):
+        try:
+            st, body = call('POST', f'/storage/v1/object/{BUCKET}/{quote(p)}', out[p],
+                            {'Content-Type': 'application/json', 'x-upsert': 'true', 'cache-control': 'no-cache'})
+        except Exception as e:   # network error after the retries
+            st, body = 0, str(e).encode()
         if st not in (200, 201):
-            bad += 1
             print(f'  FAILED {p}: HTTP {st} {body[:160]!r}')
-    print('Uploaded.' if not bad else f'{bad} file(s) failed.')
-    sys.exit(1 if bad else 0)
+            return False
+        return True
+    bad = sum(1 for p in sorted(out) if p != 'index/questions.json' and not put(p))
+    if bad:
+        print(f'{bad} file(s) failed. index/questions.json was NOT uploaded (the live index still matches the live files). Run again.')
+        sys.exit(1)
+    if not put('index/questions.json'):
+        print('All data files went up, but index/questions.json failed. Run again.')
+        sys.exit(1)
+    print('Uploaded.')
 
 
 if __name__ == '__main__':

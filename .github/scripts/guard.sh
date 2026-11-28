@@ -17,11 +17,15 @@ if [ -f qbank.html ]; then
   done
   grep -q 'startup-patch\|tests-data' qbank.html index.html && bad "index.html or qbank.html is the old artifact page (startup-patch / tests-data)."
 fi
-grep -q 'dash.js' dashboard.html 2>/dev/null || bad "dashboard.html does not load dash.js (the new dashboard)."
-grep -q 'auth.js' index.html 2>/dev/null && bad "index.html (the public home page) must not load the dashboard code (auth.js). The question-bank app is qbank.html."
+for s in 'dash.js' 'auth.js' 'portal.js' 'boot.js' 'vendor/supabase-js'; do
+  grep -q "$s" dashboard.html 2>/dev/null || bad "dashboard.html does not load $s (the dashboard needs it for sign-in, plans and tests)."
+done
+grep -q 'startup-patch\|tests-data' dashboard.html 2>/dev/null && bad "dashboard.html is the old artifact page (startup-patch / tests-data)."
+grep -q 'Content-Security-Policy' dashboard.html 2>/dev/null || bad "dashboard.html lost its Content-Security-Policy."
+grep -q -E '(auth|boot|portal|dash)\.js' index.html 2>/dev/null && bad "index.html (the public home page) must not load the dashboard code (auth.js, boot.js, portal.js, dash.js)."
 [ -f site.js ] && [ -f site.css ] && [ -f login.js ] || bad "site.js / site.css / login.js are missing: the public home page and the Login pop-up need them."
 grep -q 'id="features"' index.html 2>/dev/null || bad "index.html lost the public home page. Run python3 .github/scripts/build_seo.py."
-LIVE="qbank.html dashboard.html dash.js dash-list.js chrome.js boot.js auth.js portal.js teacher.b870.js qb/qb-all.b870.js qb/qb.b525.html"
+LIVE="qbank.html dashboard.html dash.js dash-list.js chrome.js boot.js auth.js portal.js teacher.b870.js qb/qb-all.b870.js qb/qb.b525.html login.js site.js pwa.js sw.js opts.js mathfit.js match.js index.html"
 for s in 'JrF7haaQnwBT8Jh5QPCMcF' 'STUDENT_URL' 'teacher_login' 'student_login' 'renderGod' 'renderResults' 'syncStudents' "claude.use('artifact')"; do
   grep -l -F "$s" $LIVE 2>/dev/null | while read -r f; do echo "::error::$f contains '$s' from the old Tests / Results / student-dashboard code."; done
   grep -q -F "$s" $LIVE 2>/dev/null && fail=1
@@ -42,6 +46,18 @@ grep -q -E 'https://(cdnjs\.cloudflare\.com|cdn\.jsdelivr\.net|unpkg\.com)' $LIV
 for s in 'function public.content_allowed' 'function public.approved_school' "v_keys := not v_mine or now() >= a.started_at + make_interval(mins" "source = 'avanti'"; do
   grep -q -F "$s" supabase/schema.sql || bad "supabase/schema.sql lost a security rule ($s)."
 done
+
+# Secrets never go in the repository (service role key, database password, Razorpay secret): a JWT whose payload says service_role, or a secret key
+if git grep -I -n -E 'sb_secret_[A-Za-z0-9_-]{10,}|eyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]*c2VydmljZV9yb2xl|rzp_live_[A-Za-z0-9]{8,}[^"]*secret|postgres(ql)?://[^ "]*:[^@ "]{6,}@' -- . ':!*.md' >/dev/null 2>&1; then
+  bad "A secret key (service role, sb_secret_, Razorpay secret or a database password) is in the repository. Remove it and rotate it in Supabase / Razorpay."
+fi
+
+# One release number everywhere: boot.js BUILD, the ?v= of qbank.html / dashboard.html / login.js, and the newest changelog entry
+B=$(grep -o -E "BUILD *= *'?[0-9]+" boot.js | grep -o -E '[0-9]+$' | head -1)
+if [ -n "$B" ]; then
+  for f in qbank.html dashboard.html login.js; do grep -q "v=$B" "$f" || bad "$f does not use ?v=$B (boot.js BUILD is $B). Bump the version numbers together."; done
+  head -c 400 changelog.json | grep -q "$B" || bad "changelog.json has no entry for build $B at the top."
+fi
 
 # Single-question pages (/q/<slug>/): one question only. They must never link to another question or list questions.
 for f in q/*/index.html; do

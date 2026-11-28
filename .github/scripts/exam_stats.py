@@ -4,7 +4,11 @@
    Usage:  python3 .github/scripts/exam_stats.py <folder holding qb/data/pyq.json>"""
 import json, sys, collections
 root = sys.argv[1].rstrip('/')
+import os, re
 rows = json.load(open(root + '/qb/data/pyq.json', encoding='utf-8'))
+_ny = [r for r in rows if not re.fullmatch(r'\d{4}', str(r.get('year') or '').strip())]
+if _ny: print(f'warning: {len(_ny)} PYQ(s) without a year are left out of the counts, e.g. {[r.get("id") for r in _ny[:5]]}', file=sys.stderr)
+rows = [r for r in rows if r not in _ny]
 nonpyq = json.load(open(root + '/qb/data/nonpyq.json', encoding='utf-8'))
 LV = ('L1', 'L2', 'L3')
 def ylv(rows):   # per year: questions and L1/L2/L3
@@ -60,5 +64,5 @@ out['_all']['chapter_table'] = {c: {'exams': cnt([r for r in rows if r.get('chap
                                     'oos': sum(1 for r in rows if r.get('chapter_code') == c and r.get('oos'))} for c in codes}
 GRP = {'JEE Main': 'main', 'AIEEE': 'main', 'JEE Advanced': 'adv', 'IIT': 'adv'}
 out['_all']['wchart'] = {c: {g: cnt([r for r in rows if r.get('chapter_code') == c and GRP.get(r['exam']) == g and r.get('year')], lambda r: str(r['year'])) for g in ('main', 'adv')} for c in codes}
-json.dump(out, open('.github/scripts/exam-stats.json', 'w', encoding='utf-8'), indent=1, ensure_ascii=False, sort_keys=True)
+json.dump(out, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'exam-stats.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False, sort_keys=True)
 print({k: (v['questions'], v['first'], v['last'], v['papers']) for k, v in out.items() if k != '_all'})
