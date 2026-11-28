@@ -1,5 +1,13 @@
 [
   {
+    "v": "1079",
+    "date": "28 Nov 2026",
+    "items": [
+      "Non-PYQs: Free students can now open the Non-PYQs chapters, see how many practice questions each chapter has, its levels and topics. The Premium message appears only when they open the actual questions (or start a practice test).",
+      "Queued emails (welcome, school changes, receipts) are now checked every 8 hours instead of every 15 minutes; emails triggered by sign-ups and changes still go out within seconds."
+    ]
+  },
+  {
     "v": "1078",
     "date": "28 Nov 2026",
     "items": [

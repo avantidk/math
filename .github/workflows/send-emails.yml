@@ -1,11 +1,11 @@
-# Sends the emails waiting in the database (welcome, school changes, Premium receipts) every 15 minutes.
+# Sends the emails waiting in the database (welcome, school changes, Premium receipts) every 8 hours.
 # The website also starts a run right after a sign-up or a change, so most emails go out within seconds.
 # Needs the repository secret SUPABASE_SERVICE_ROLE_KEY (already used by the deploy) and the Edge Function "send-emails".
 name: Send queued emails
 
 on:
   schedule:
-    - cron: '*/15 * * * *'
+    - cron: '0 */8 * * *'
   workflow_dispatch:
 
 permissions:

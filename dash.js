@@ -504,7 +504,6 @@ function chapterCards(mode, slug) {
 function viewChapters(mode, slug) {
   const e = EX[slug];
   if (mode === 'pyq' && !e) return go('d/pyq');
-  if (mode === 'np' && locked()) { side({ back: '', title: 'Non-PYQs', items: homeItems('np') }); main(h('section', { class: 'd-lockcard' }, h('span', { html: IC.lock }), h('h2', { text: 'Non-PYQs are part of Premium' }), h('p', { text: 'Book and DPP practice questions open with a Premium plan. PYQs stay free.' }), h('a', { class: 'btn pri', href: '#/membership', text: '★ Get Premium' }))); return; }
   side(mode === 'pyq' ? { back: 'd/pyq', title: e.name, sub: '2027 · choose a chapter', items: [{ label: 'All chapters', icon: IC.grid, active: true, hash: 'd/pyq/' + slug }, { label: 'Other exams', icon: IC.clock, hash: 'd/pyq' }, { label: 'Bookmarked Qs', icon: IC.mark, hash: 'd/bookmarks' }, { label: 'Test History', icon: IC.test, hash: 'd/history' }] }
     : { back: '', title: 'Non-PYQs', sub: 'Choose a chapter', items: homeItems('np') });
   main(h('div', { class: 'd-head d-head-sr' }, crumb(mode === 'pyq' ? 'PYQs' : 'Non-PYQs', e && e.name)), chapterCards(mode, slug));
@@ -571,6 +570,11 @@ function viewList(mode, slug, ch, kind, arg) {
     else if (kind === 'must5') { pool = rows.filter(r => mustSet.has(r.id) && last5.has(r.id)); title = 'Must Do Qs of last 5 years'; }
     else { const L = kind.toUpperCase(); pool = rows.filter(r => r.d === L); title = ({ L1: 'Confidence Booster · Level 1 (Easy)', L2: 'Balanced · Level 2 (Moderate)', L3: 'Rank Booster · Level 3 (Tough)' })[L]; }
   }
+  if (mode === 'np' && locked()) {   /* Free accounts may look around the Non-PYQ chapters, topics and counts; the questions themselves are the Premium part */
+    main(h('div', { class: 'd-head d-head-sr' }, crumb('Non-PYQs', c ? c.chapter : ch)), h('section', { class: 'd-lockcard' }, h('span', { html: IC.lock }), h('h2', { text: 'These practice questions are part of Premium' }),
+      h('p', { text: (pool.length ? num(pool.length) + ' question' + (pool.length === 1 ? '' : 's') + ' wait here' : 'Practice questions wait here') + ' with levels, topics and solutions. Book and DPP practice opens with a Premium plan. PYQs stay free.' }), h('a', { class: 'btn pri', href: '#/membership', text: '★ Get Premium' })));
+    return;
+  }
   const sub = [c ? c.chapter : ch, mode === 'pyq' && e ? e.name : 'Practice questions'].join(' · ');   /* the breadcrumb stays in the page for navigation and search, but is not shown on list pages */
   window.DashList.render(listEnv(),
     { rows: pool, title, sub, seqOrder: mode !== 'pyq', ...(/^must/.test(kind) ? { tone: '#d9961a', icon: IC.star, kicker: 'Must Do · high-yield and repeated', pickOrder: true, groupBy: r => (r.y ? String(r.y) : 'Year not known') } : {}), filters: mode === 'pyq' ? [] : [{ key: 'bk', label: 'Source', values: [...new Set(pool.map(r => r.bk).filter(Boolean))].sort().map(b => [b, b]), get: r => r.bk }],   /* practice questions: in the order of the book (source, exercise, question), with a Source filter */
@@ -579,7 +583,6 @@ function viewList(mode, slug, ch, kind, arg) {
 }
 function viewChapter(mode, slug, ch, section, extra) {
   const c = D.chByCode[ch]; if (!c) return go(mode === 'pyq' ? 'd/pyq' : 'd/np');
-  if (mode === 'np' && locked()) return go('d/np');
   if (LIST_KINDS.includes(section)) return viewList(mode, slug, ch, section, extra);
   const rows = scope(mode, slug, ch); chapterSide(mode, slug, ch, section, rows);
   const e = EX[slug], tag = mode === 'pyq' ? (e ? e.name + ' PYQs' : 'PYQs') : 'Non-PYQs';
@@ -593,7 +596,7 @@ function viewChapter(mode, slug, ch, section, extra) {
   const yrs = {}; rows.forEach(r => { if (r.y) yrs[r.y] = (yrs[r.y] || 0) + 1; });
   const base = 'd/ch/' + mode + '/' + (slug || '-') + '/' + ch + '/', ys = Object.keys(yrs).map(Number), pool = rows.filter(r => r.ok);
   const fact = (n, l) => h('div', { class: 'ov-fact' }, h('b', { text: n }), h('span', { text: l }));
-  const startBtn = h('button', { type: 'button', class: 'btn ov-ghost', disabled: pool.length < 3, onclick: async ev => { const b = ev.currentTarget; b.disabled = true; try { await launchTestFrom(pool, c, mode, e, 25, 'chapter test'); } catch (x) { toast(x.message || 'Could not start the test.'); b.disabled = false; } } }, h('span', { html: IC.bolt }), 'Take chapter test');
+  const startBtn = h('button', { type: 'button', class: 'btn ov-ghost', disabled: pool.length < 3, onclick: async ev => { if (mode === 'np' && locked()) { toast('Practice tests are part of Premium.'); go('/membership'); return; } const b = ev.currentTarget; b.disabled = true; try { await launchTestFrom(pool, c, mode, e, 25, 'chapter test'); } catch (x) { toast(x.message || 'Could not start the test.'); b.disabled = false; } } }, h('span', { html: IC.bolt }), 'Take chapter test');
   const hero = h('section', { class: 'ov-hero' },
     h('div', { class: 'ov-hero-t' },
       h('div', { class: 'ov-chip' }, h('span', { class: 'ov-code', text: c.chapter_code }), mode === 'pyq' && e ? h('span', { class: 'ov-ex' }, logo(e), e.name + ' · Previous year questions') : h('span', { class: 'ov-ex', text: 'Practice questions' })),
