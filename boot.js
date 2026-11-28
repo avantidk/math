@@ -32,7 +32,7 @@ function h(tag, props, ...kids) {
 }
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 window.AvantiUtil = Object.freeze({ h, esc });
-const BUILD = '1074';
+const BUILD = '1075';
 const RELEASED = '28 Nov 2026';   /* date of this release, shown in the footer */
 const SB_URL = 'https://usehxhvzhdbcmnmqaxoo.supabase.co';
 const SB_KEY = 'sb_publishable_QQ_N_B6kl416kbGMF0DQtw_9Jg58PoN';
@@ -171,6 +171,7 @@ const optsOf = r => { let o = r.options || []; if (typeof o === 'string') { try 
 const NUMA = /^(-?\d+(?:\.\d+)?(\s+or\s+-?\d+(?:\.\d+)?)*|-?\d+(?:\.\d+)?\s*to\s*-?\d+(?:\.\d+)?)$/i;
 function keyOk(r) {
   const a = String(r.answer == null ? '' : r.answer).trim(); if (!a) return false;
+  if (/^BONUS$/i.test(a)) return true;   /* a bonus question: every student gets the full marks (supabase/schema.sql) */
   if (r.type === 'Numerical') return NUMA.test(a);
   const n = optsOf(r).length; return n > 0 && (n >= 5 ? /^[A-E](,[A-E])*$/ : /^[A-D](,[A-D])*$/).test(a.replace(/\s+/g, ''));
 }

@@ -10,6 +10,8 @@ Output (in <out folder>, never committed - it holds private content):
     records.json   the merged records of the paper (same fields as pyq.json)
     sol.json       { id: solution text }         -> goes into sol/<chapter>.json
     figs.json      { id: {svg,w,h}, "<id>#sol": {svg,w,h} }  -> goes into qb/data/figures.json
+    scheme.json    the paper's MARKING SCHEME read from the section instructions: { paper_key, exam, year, scheme } -> store it in public.paper_marking
+                   (upsert, key = the paper's full key, e.g. Adv-2026-Paper-1-acebf6; see CLAUDE.md). Check it against the paper before storing.
     report.txt     what changed against the existing records (read it before uploading)
 
 Formats follow the existing bank: maths as \\( \\) and \\[ \\]; Matching = "stem\\nList-I:\\n(P) ...\\nList-II:\\n(1) ..."; a question stem shared
@@ -211,7 +213,9 @@ TYPE = lambda s: 'MSQ' if 'One or More' in s else 'Matching' if 'Matching' in s 
 
 
 def answer_of(row):
-    a = row['ans_txt']; rng = re.search(r'Key:\s*([0-9.\-]+\s*to\s*[0-9.\-]+)', a)
+    a = row['ans_txt']
+    if re.search(r'\bbonus\b', a, re.I): return 'BONUS'   # a bonus question: every student gets the full marks
+    rng = re.search(r'Key:\s*([0-9.\-]+\s*to\s*[0-9.\-]+)', a)
     if rng: return re.sub(r'\s+', ' ', rng.group(1)).strip()
     a = re.sub(r'\*|\(Key.*', '', a).strip()
     return re.sub(r'\s*,\s*', ',', a) if re.fullmatch(r'[A-E](\s*,\s*[A-E])*', a) else a
@@ -269,6 +273,29 @@ for n in sorted(questions):
 missing = sorted(set(old) - set(questions))
 if missing: report.append('In the bank but NOT in the document: Q' + ', Q'.join(map(str, missing)))
 report.append('sections: ' + json.dumps({k: {'marks': v['marks'], 'note': v['note'][:60] + '...'} for k, v in sections.items()}))
+def parse_marking(note):
+    """'Marking: +3 for correct answer, 0 if unanswered, -1 in all other cases.' -> {c, w[, p]}"""
+    m = note.split('Marking:')[-1]
+    c = re.search(r'\\\(\+\s*(\d+(?:\.\d+)?)\\\)\s*(?:for|if)', m)
+    w = re.search(r'\\\((?:-|\u2212)\s*(\d+(?:\.\d+)?)\\\)\s*in all other cases', m)
+    rule = {}
+    if c: rule['c'] = float(c.group(1)) if '.' in c.group(1) else int(c.group(1))
+    rule['w'] = 0 if re.search(r'no negative marking', m, re.I) or not w else (float(w.group(1)) if '.' in w.group(1) else int(w.group(1)))
+    if re.search(r'partial marks', m, re.I): rule['p'] = True
+    return rule
+
+
+sec_rules = {k: parse_marking(v['note']) for k, v in sections.items()}
+types_rules = {}
+for n in sorted(questions):
+    t = TYPE(keyrows[n]['type_txt']); sr = sec_rules.get(questions[n]['section'])
+    if sr and t not in types_rules: types_rules[t] = sr
+oldrecs = list(old.values())
+scheme = {'paper_key': os.path.splitext(os.path.basename(OLD))[0], 'exam': oldrecs[0]['exam'], 'year': oldrecs[0].get('year'),
+          'scheme': {'types': types_rules, 'sections': sec_rules}}
+json.dump(scheme, open(os.path.join(OUT, 'scheme.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+report.append('marking scheme: ' + json.dumps(scheme['scheme']))
+
 json.dump(recs, open(os.path.join(OUT, 'records.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 json.dump(solout, open(os.path.join(OUT, 'sol.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 json.dump(figs, open(os.path.join(OUT, 'figs.json'), 'w', encoding='utf-8'), ensure_ascii=False)

@@ -68,6 +68,8 @@ def gradable(r):
     a = js_str(r.get('answer')).strip()
     if not a:
         return 0
+    if a.upper() == 'BONUS':   # a bonus question: every student gets the full marks (see mark_attempt in supabase/schema.sql)
+        return 1
     if r.get('type') == 'Numerical':
         return 1 if NUM_ANS.fullmatch(a) else 0
     n = len(options(r))

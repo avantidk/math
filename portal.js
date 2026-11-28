@@ -792,7 +792,7 @@ const NUM_ANS = /^(-?\d+(?:\.\d+)?(\s+or\s+-?\d+(?:\.\d+)?)*|-?\d+(?:\.\d+)?\s*t
 const GRADE_T = ['MCQ', 'MSQ', 'Matching', 'Comprehension', 'Subjective'];
 const subjNoQuiz = q => !!q && q.t === 'Subjective' && !/^CBSE/i.test(String(q.ex || q.exam || q.e || ''));   /* owner's rule: only CBSE gets made-up options, so only CBSE subjective questions can be marked */
 const gradable = q => { if (subjNoQuiz(q)) return false; if (q && q.g != null) return !!q.g && (q.t === 'Numerical' || GRADE_T.includes(q.t));   /* from the index: g = the answer key can be marked (same rule) */
-  if (!q || !q.a) return false; const a = String(q.a).trim(), n = (q.o || []).length; if (q.t === 'Numerical') return NUM_ANS.test(a);
+  if (!q || !q.a) return false; const a = String(q.a).trim(), n = (q.o || []).length; if (/^BONUS$/i.test(a)) return true; if (q.t === 'Numerical') return NUM_ANS.test(a);
   return (q.t === 'MCQ' || q.t === 'MSQ' || q.t === 'Matching' || q.t === 'Comprehension' || q.t === 'Subjective') && n > 0 && (n >= 5 ? /^[A-E](,[A-E])*$/ : /^[A-D](,[A-D])*$/).test(a.replace(/\s+/g, '')); };
 let CHN = new Map();
 function snap(q) { const ch = CHN.get(q.cc); return { id: q.i, type: q.t, q: q.q, o: q.o || [], a: q.a, ch: q.cc, chn: ch ? ch.n : q.cc, tp: q.tp || '', f: q.f && q.f.svg ? { svg: q.f.svg } : null, d: q.d, src: q.s === 'P' ? (q.e === 'Main' ? 'JEE Main' : q.e === 'Adv' ? 'JEE Advanced' : q.e) + (q.y ? ' ' + q.y : '') : 'Practice' }; }

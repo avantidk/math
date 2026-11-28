@@ -1123,7 +1123,9 @@ begin
                 when 'number' then r::text
                 else null end;
     v_marks := 0;
-    if v_resp is null or v_key = '' or coalesce((q ->> 'nk')::boolean, false) or v_type = 'WRITTEN' then
+    if v_key = 'BONUS' and not coalesce((q ->> 'nk')::boolean, false) then
+      v_status := 'correct'; v_marks := v_c;   -- a BONUS question: every student gets the full marks, answered or not (owner's rule)
+    elsif v_resp is null or v_key = '' or coalesce((q ->> 'nk')::boolean, false) or v_type = 'WRITTEN' then
       v_status := 'skipped';   -- not answered, or no answer key available (c = 0 for these): never marked right or wrong
     elsif v_type = 'Numerical' then
       m := regexp_match(v_key, '^(-?\d+(?:\.\d+)?)\s*TO\s*(-?\d+(?:\.\d+)?)$');
