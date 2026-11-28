@@ -520,6 +520,8 @@ for key in order:
                 if re.match(r'^\*{0,2}List-I{1,2}\b', tx): heads[ci] = re.sub(r'\*', '', tx).strip().rstrip(':'); continue
                 cols[ci].append(tx)
         lines = stem.split('\n'); tail = [l for l in lines if l.startswith('Choose the correct')]; stem = '\n'.join(l for l in lines if not l.startswith('Choose the correct'))
+        if any(re.match(r'^\(([A-D])\)', x) for x in cols[0]):   # owner's order: the lettered rows of List-I are numbered (1) to (4); only the four options use A to D
+            cols[0] = [re.sub(r'^\(([A-D])\)', lambda m: '(' + str(ord(m.group(1)) - 64) + ')', x) for x in cols[0]]; q['relabel'] = True
         stem = stem.rstrip(':').rstrip() + '\n' + heads[0] + ':\n' + '\n'.join(cols[0]) + '\n' + heads[1] + ':\n' + '\n'.join(cols[1]) + ('\n' + '\n'.join(tail) if tail else '')
     opts = [opt_text(x) for x in q['opts']]
     if q.get('relabel'): opts = [relabel_text(o) for o in opts]
