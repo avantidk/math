@@ -1647,7 +1647,7 @@ async function doExport(kind, p0) {
         try { blob = await window.__qbCwPptx([...new Set([].concat(...pages.map(p => (p.qs || []).map(q => q && q.i))).filter(Boolean))], pages.some(p => p.exp), { title: (p0.pages && p0.title) || '', paper: !!(p0.pages && p0.title) }); }
         catch (e) { if (e && e.code === 'declined') throw e; blob = null; }
       }
-      if (!blob) blob = await buildEditable(kind, pages.map(p => Object.assign({}, p, { key: p.key }, kind === 'docx' ? { cols: 2 } : {})));
+      if (!blob) blob = await buildEditable(kind, pages.map(p => Object.assign({}, p, { key: p.key }, kind === 'docx' ? { cols: p.cols === 1 ? 1 : 2 } : {})));   /* Word keeps the page's own layout: one column for JEE Main, JEE Advanced, IIT-JEE and CBSE (see EXPORT_COLS), two for the rest */
       await downloads.save({ filename: file, data: blob });
       toast('Saved ' + file);
     } catch (e) {
