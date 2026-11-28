@@ -229,7 +229,7 @@ function buildQ(q, n, p) {
   if (hasFig(q.f)) { const fd = figDim(q); kids.push(h('img', { class: 'fig', alt: 'Figure', src: figSrc(q.f), width: fd ? fd.w : null, height: fd ? fd.h : null })); }
   if (after) { const st2 = h('div', { class: 'stem' }, ...tags); st2.insertAdjacentHTML('afterbegin', boldHtml(tallToDisplay(after))); kids.push(st2); }
   if (q.o.length) kids.push(h('div', { class: 'opts ' + cls, style: q.o.some(o => /\\d?frac/.test(o)) ? 'row-gap:.8em' : '' }, q.o.map((o, i) => h('div', { class: 'opt' }, h('b', { text: '(' + 'ABCD'[i] + ')' }), h('span', { text: scriptFrac(o) })))));
-  const node = h('div', { class: 'sq' }, q.head ? h('div', { class: 'qhead', text: q.head }) : null, q._or ? h('div', { class: 'qor', text: 'OR', style: 'flex:0 0 100%;text-align:center;font-weight:800;letter-spacing:.08em;margin:-.15em 0 -.1em' }) : null, h('div', { class: 'qn', text: (q._lab || q._no || n) + '.' }), h('div', { class: 'qb' }, kids));
+  const node = h('div', { class: 'sq' }, q.pnote ? h('div', { class: 'qpnote', text: q.pnote }) : null, q.head ? h('div', { class: 'qhead', text: q.head }) : null, q.note ? h('div', { class: 'qnote', text: q.note }) : null, q._or ? h('div', { class: 'qor', text: 'OR', style: 'flex:0 0 100%;text-align:center;font-weight:800;letter-spacing:.08em;margin:-.15em 0 -.1em' }) : null, h('div', { class: 'qn', text: (q._lab || q._no || n) + '.' }), h('div', { class: 'qb' }, kids));
   math(node);
   return node;
 }
@@ -584,7 +584,7 @@ function paginate(qs, base) {
    - one whole past paper keeps its own question numbers (an internal choice repeats a number: printed with "OR" between)
    The question objects of the bank are never changed: the exports get copies. */
 const arBold = s => String(s == null ? '' : s).replace(/(^|[^*])\b((?:Assertion|Reason)\s*\((?:A|R)\)\s*:)/g, '$1**$2**');
-const secLabel = sc => /^[A-Z]$/.test(String(sc).trim()) ? 'Section ' + String(sc).trim() : String(sc).trim();
+const secLabel = sc => /^([A-Z]|\d{1,2})$/.test(String(sc).trim()) ? 'Section ' + String(sc).trim() : String(sc).trim();   /* CBSE: A to E; JEE Advanced: 1 to 4 */
 const recOf = id => (window.AvantiContent && window.AvantiContent.record ? window.AvantiContent.record(id) : null) || null;
 function paperQs(list, noPara) {
   const qs = list.filter(Boolean), paperSec = qs.some(q => q.s === 'P' && q.sec);
@@ -594,6 +594,9 @@ function paperQs(list, noPara) {
   return qs.map((q, k) => {
     const c = Object.assign({}, q, { q: fixMath(arBold(q.q)), o: (q.o || []).map(fixMath) });
     if (paperSec && q.s === 'P' && q.sec) { if (q.sec !== lastSec) c.head = secLabel(q.sec); lastSec = q.sec; }
+    /* INSTRUCTIONS (owner's order): a JEE Advanced paper shows each section's instructions under that section's heading (section_note, on the first question of the section);
+       every other paper shows its instructions once, at the very start (paper_note, on its first question). Both come from the paper's records. */
+    { const rec = recOf(q.i); if (rec) { if (c.head && rec.section_note) c.note = String(rec.section_note); if (rec.paper_note && !k) c.pnote = String(rec.paper_note); } }
     if (q.e === 'CBSE' && /^[B-E]$/.test(String(q.sec || '').trim())) { c.o = []; c.a = ''; }   /* their "answers" are letters of those steps */
     if (own) { c._no = nos[k]; if (k && nos[k] === nos[k - 1]) c._or = 1; }
     return c;

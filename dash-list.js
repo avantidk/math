@@ -85,7 +85,7 @@ function menu(label, build) {   /* build(panel, refreshLabel) fills the panel; r
 /* ---------- the list ---------- */
 function render(env, o) {
   const { D, A, main } = env, pool = o.rows, res = () => D.sum.results;
-  const F = { hide: false, rep: false, years: new Set(), status: '', lv: new Set(), types: new Set(), sort: o.seqOrder ? 'seq' : o.pickOrder ? 'pick' : 'new', extra: {} };
+  const F = { hide: false, rep: '', years: new Set(), status: '', lv: new Set(), types: new Set(), sort: o.seqOrder ? 'seq' : o.pickOrder ? 'pick' : 'new', extra: {} };
   (o.filters || []).forEach(f => { F.extra[f.key] = new Set(); });
   const TYPE_ORD = ['MCQ', 'MSQ', 'Numerical', 'Matching', 'Para', 'Subjective'];
   const typeOf = r => { const t = r.ty || 'MCQ'; return t === 'Comprehension' || r.pa ? 'Para' : t; };   /* from the index (pa: a "Para:" question) */
@@ -99,7 +99,7 @@ function render(env, o) {
   const isRep = r => (env.links ? env.links(r.id).length > 0 : false) || repeatsOf(r.id).length > 0;
   /* what is shown: filters, then the order */
   const apply = () => {
-    list = pool.filter(r => (!F.hide || !att(res()[r.id])) && (!F.rep || isRep(r)) && (!F.years.size || F.years.has(r.y)) && (!F.lv.size || F.lv.has(r.d)) && (!F.types.size || F.types.has(typeOf(r)))
+    list = pool.filter(r => (!F.hide || !att(res()[r.id])) && (!F.rep || (F.rep === 'only' ? isRep(r) : !isRep(r))) && (!F.years.size || F.years.has(r.y)) && (!F.lv.size || F.lv.has(r.d)) && (!F.types.size || F.types.has(typeOf(r)))
       && (!F.status || (F.status === 'u' ? !res()[r.id] : res()[r.id] === F.status)) && (o.filters || []).every(f => !F.extra[f.key].size || F.extra[f.key].has(f.get(r))));
     const key = r => (r.y || 0) * 1e3;
     const chOrd = c => ((env.D.chByCode[c] || {}).order || 999), qn = r => r.qn || 0, idn = r => { const m = /(\d+)$/.exec(String(r.id)); return m ? +m[1] : 0; };   /* the number at the end of the id follows the book's order, also where two chapters of the book share one list (their question numbers start again at 1) */
@@ -218,7 +218,10 @@ function render(env, o) {
 
   /* controls */
   const tog = h('label', { class: 'dl-switch' }, h('input', { type: 'checkbox', role: 'switch', onchange: e => { F.hide = e.target.checked; apply(); } }), h('span', { class: 'dl-track', 'aria-hidden': 'true' }), h('span', { text: 'Hide attempted' }));
-  const togRep = h('label', { class: 'dl-switch' }, h('input', { type: 'checkbox', role: 'switch', onchange: e => { F.rep = e.target.checked; apply(); } }), h('span', { class: 'dl-track', 'aria-hidden': 'true' }), h('span', { text: 'Show repeated questions' }));
+  /* Repeated questions: ONE choice (owner's order): Show all questions (default) / Show repeated / Hide repeated */
+  const REP_OPTS = [['', 'Show all questions'], ['only', 'Show repeated'], ['hide', 'Hide repeated']];
+  const togRep = h('label', { class: 'dl-fsel' }, h('span', { class: 'dl-fl', text: 'Repeated' }),
+    h('select', { class: 'dl-sort', 'aria-label': 'Repeated questions', onchange: e => { F.rep = e.target.value; apply(); } }, REP_OPTS.map(([v, t]) => h('option', { value: v, text: t }))));
   const multi = (label, vals, set, nice, cnt) => menu(label, (panel, api) => {
     const sync = () => api.setLabel(set.size ? label + ' (' + set.size + ')' : label, set.size);
     api.box.__sync = () => { const ins = panel.querySelectorAll('input[type=checkbox]'); vals.forEach((v, i) => { if (ins[i]) ins[i].checked = set.has(v); }); sync(); };
