@@ -274,12 +274,35 @@ def clean_math(t):
     return re.sub(r'(\\\(|\\\[)(.*?)(\\\)|\\\])', fix, t, flags=re.S)
 
 
+
+def strip_notes(t):
+    """remove every editorial "(Note: ...)" (owner's order: such lines never go into the bank); formulas inside are skipped when matching the closing bracket"""
+    out, i = [], 0
+    while True:
+        mm = re.compile(r'\((?:Audit )?Note:').search(t, i); j = mm.start() if mm else -1
+        if j < 0: out.append(t[i:]); break
+        out.append(t[i:j].rstrip(' \t')); k, depth = j, 0
+        while k < len(t):
+            if t.startswith('\\(', k) or t.startswith('\\[', k):
+                close = '\\)' if t[k + 1] == '(' else '\\]'; e = t.find(close, k + 2); k = (e + 2) if e >= 0 else len(t); continue
+            if t[k] == '(': depth += 1
+            elif t[k] == ')':
+                depth -= 1
+                if depth == 0: k += 1; break
+            k += 1
+        while k < len(t) and t[k] in ' \t': k += 1
+        if k < len(t) and t[k] != '\n' and out and out[-1] and not out[-1].endswith('\n'): out.append(' ')
+        i = k
+    t = ''.join(out)
+    t = re.sub(r'[ \t]+\n', '\n', t); t = re.sub(r'\n{2,}', '\n', t)
+    return t.strip()
+
 def opt_text(blocks):
     parts = [site(md([strip_images(p)])).strip() for p in blocks if p['t'] in ('Para', 'Plain')]
     t = '\n'.join(x for x in parts if x).strip()
     m = re.fullmatch(r'\\\[(.*)\\\]', t, re.S)
     if m and '\\[' not in m.group(1): t = '\\(' + m.group(1).strip() + '\\)'   # an option is never a display formula
-    return clean_math(t)
+    return clean_math(strip_notes(t))
 
 
 def take_note(first):
@@ -393,7 +416,7 @@ def qtext_of(q):
                 cols[ci].append(tx)
         t = t.rstrip(':').rstrip() + '\nList-I:\n' + '\n'.join(cols[0]) + '\nList-II:\n' + '\n'.join(cols[1])
     if q['qimgs']: t += '\n{{figure}}'
-    return clean_math(t)
+    return clean_math(strip_notes(t))
 
 
 old = {r['id']: r for r in json.load(open(OLD, encoding='utf-8'))}
@@ -420,8 +443,7 @@ for n in sorted(qs):
     r.update({'type': typ, 'question': qtext_of(q), 'options': opts, 'answer': ans})
     r.pop('section_note', None)
     recs.append(r)
-    sol = clean_math('\n'.join(sols.get(n, q['sol']))).strip()
-    if q.get('qnote'): sol = ('Note: ' + clean_math(q['qnote']) + '\n' + sol).strip()
+    sol = strip_notes(clean_math('\n'.join(sols.get(n, q['sol'])))).strip()
     if sol: solout[o['id']] = sol
     si = solimgs.get(n) or q['solimgs']
     if q['qimgs']: figs[o['id']] = fig_of(q['qimgs'][0])
