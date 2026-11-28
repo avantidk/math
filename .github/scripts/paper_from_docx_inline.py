@@ -299,7 +299,7 @@ FUN = re.compile(r'\\text\{(sin|cos|tan|cot|sec|csc|log|ln|lim|max|min|exp|det)\
 def clean_math(t):
     """inside \\( \\) and \\[ \\]: \\text{3} -> 3, \\text{tan} -> \\tan, unicode symbols -> LaTeX (KaTeX-safe); text outside maths is untouched"""
     def fix(m):
-        body = m.group(2)
+        body = re.sub(r'\s*\n\s*', ' ', m.group(2))   # a formula is one line (a matrix over several lines is shown raw otherwise)
         body = FUN.sub(lambda x: '\\' + x.group(1) + ' ', body)
         body = re.sub(r'\\text\{([^{}A-Za-z]*)\}', lambda x: x.group(1), body)
         body = ''.join(SYM.get(ch, ch) for ch in body)

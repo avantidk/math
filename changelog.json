@@ -1,5 +1,13 @@
 [
   {
+    "v": "1086",
+    "date": "28 Nov 2026",
+    "items": [
+      "Questions with a matrix or determinant over several lines (and options like that) now always show as a proper formula in tests, reports and the dashboard lists.",
+      "CUET-UG questions that list statements (A) to (D) and then offer the choices (1) to (4) now show the statements in the question and the choices as the four options (A to D), in both CUET-UG papers and the CBSE Set 2 paper."
+    ]
+  },
+  {
     "v": "1085",
     "date": "28 Nov 2026",
     "items": [

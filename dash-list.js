@@ -18,7 +18,7 @@ const plainTxt = x => esc(x).replace(/\n/g, '<br>');
 const prose = (t, stem) => window.AvantiMathFit && window.AvantiMathFit.prose ? window.AvantiMathFit.prose(t, stem) : t;
 function richBase(t, stem) {
   /* a display formula stands on its own line: no extra empty line before or after it */
-  const K = window.katex, s = prose(String(t == null ? '' : t), stem).replace(/[ \t]*\{\{figure\}\}[ \t]*/g, ' ').replace(/[ \t]*\n[ \t]*(\\\[)/g, '$1').replace(/(\\\])[ \t]*\n[ \t]*/g, '$1'), re = /\\\((.+?)\\\)|\\\[([\s\S]+?)\\\]/g; let out = '', last = 0, m;
+  const K = window.katex, s = prose(String(t == null ? '' : t), stem).replace(/[ \t]*\{\{figure\}\}[ \t]*/g, ' ').replace(/[ \t]*\n[ \t]*(\\\[)/g, '$1').replace(/(\\\])[ \t]*\n[ \t]*/g, '$1'), re = /\\\(([\s\S]+?)\\\)|\\\[([\s\S]+?)\\\]/g; let out = '', last = 0, m;
   while ((m = re.exec(s))) {
     out += plainTxt(s.slice(last, m.index));
     const tex = m[1] != null ? m[1] : m[2];

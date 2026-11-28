@@ -298,7 +298,7 @@ FUN = re.compile(r'\\text\{(sin|cos|tan|cot|sec|csc|log|ln|lim|max|min|exp|det)\
 def clean_math(t):
     """inside \\( \\) and \\[ \\]: \\text{3} -> 3, \\text{tan} -> \\tan, unicode symbols -> LaTeX (KaTeX-safe); text outside maths is untouched"""
     def fix(m):
-        body = m.group(2)
+        body = re.sub(r'\s*\n\s*', ' ', m.group(2))   # a formula is one line (a matrix over several lines is shown raw otherwise)
         body = FUN.sub(lambda x: '\\' + x.group(1) + ' ', body)
         body = re.sub(r'\\text\{([^{}A-Za-z]*)\}', lambda x: x.group(1), body)
         body = ''.join(SYM.get(ch, ch) for ch in body)
@@ -390,11 +390,47 @@ def array_block(rows):
     tex = '\\begin{array}{|' + 'c|' * n + '}\\hline ' + body + ' \\\\ \\hline\\end{array}'
     return {'t': 'Para', 'c': [{'t': 'Math', 'c': [{'t': 'DisplayMath'}, tex]}]}
 
+
+def labelled(letter, blocks):
+    """a lettered line "(A) text" as paragraphs of the stem"""
+    out = []
+    for k, b in enumerate(blocks):
+        if k == 0 and b['t'] in ('Para', 'Plain'): out.append({'t': 'Para', 'c': [{'t': 'Str', 'c': '(' + letter + ')'}, {'t': 'Space'}] + b['c']})
+        else: out.append(b)
+    return out
+
+
+def restart_options(cur, label):
+    """statements (A) to (D) came first and the real choices are (1) to (4): the lettered lines go back into the stem and the numbered ones become the options A to D"""
+    if label == '1' and cur.get('letter') and len(cur['opts']) >= 2:
+        for k, ob in enumerate(cur['opts']): cur['stem'] += labelled(chr(65 + k), ob)
+        cur['opts'] = []; cur['letter'] = False
+
 qs, order = {}, []
 skip_cells = 0
 list_cells = 0
 cur, mode = None, 'pre'
-units = flat(BLOCKS)
+units0 = flat(BLOCKS)
+
+
+def split_at_breaks(u):
+    """an option line that goes on after a line break ("(D) text", line break, "Choose the correct answer...", line break, "(1) ...") is several lines"""
+    t = plain(u).strip()
+    if not (NUMOPT.match(t) or t.startswith('Choose the correct')) or not any(x['t'] == 'LineBreak' for x in u['c']): return [u]
+    parts, curp = [], []
+    for x in u['c']:
+        if x['t'] == 'LineBreak':
+            if curp: parts.append(curp)
+            curp = []
+        else: curp.append(x)
+    if curp: parts.append(curp)
+    return [{'t': u['t'], 'c': c} for c in parts]
+
+
+units = []
+for kind, u in units0:
+    if kind == 'p': units += [('p', x) for x in split_at_breaks(u)]
+    else: units.append((kind, u))
 for kind, u in units:
     txt = plain(u).strip() if kind == 'p' else ''
     if kind == 'p':
@@ -423,8 +459,10 @@ for kind, u in units:
         if mode in ('q', 'opts'):
             if SEL_RE.match(txt): continue
             om = NUMOPT.match(txt)
+            if om: restart_options(cur, om.group(1))
             want = len(cur['opts'])
             if om and (LET.get(om.group(1), om.group(1)) == chr(65 + want)):
+                if want == 0: cur['letter'] = not om.group(1).isdigit()
                 cur['opts'].append([strip_label(u, NUMOPT)]); mode = 'opts'; continue
             if mode == 'opts' and cur['opts']:
                 cur['opts'][-1].append(u); continue
@@ -448,7 +486,9 @@ for kind, u in units:
         ub = units_blocks(u); t0 = plain(ub[0]).strip() if ub else ''
         if list_cells > 0: list_cells -= 1; cur['items'].append(ub); continue
         om = NUMOPT.match(t0)
+        if om and mode in ('q', 'opts'): restart_options(cur, om.group(1))
         if om and mode in ('q', 'opts') and LET.get(om.group(1), om.group(1)) == chr(65 + len(cur['opts'])):
+            if not cur['opts']: cur['letter'] = not om.group(1).isdigit()
             cur['opts'].append([strip_label(ub[0], NUMOPT)] + ub[1:]); mode = 'opts'
         elif mode == 'q' and not om and ub: cur['items'].append(ub)
         continue
