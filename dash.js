@@ -378,7 +378,7 @@ function viewHome() {
     h('span', { class: 'dh-cm' }, o && o.lock ? h('span', { class: 'dh-lock', html: IC.lock + ' Premium' }) : h('span', { text: meta }), h('i', { html: IC.chev })));
   const cards = h('div', { class: 'dh-grid' },
     card('#2450c8', IC.clock, 'PYQs', 'Real papers, chapter by chapter', num(pyq.length) + ' questions', { go: 'd/pyq' }),
-    card('#d9961a', IC.list, 'Non-PYQs', 'Practice from books and sheets', num(np.length) + ' questions', { go: 'd/np', lock }),
+    card('#d9961a', IC.list, 'Non-PYQs', 'Practice from books and sheets', num(np.length) + ' questions', { go: 'd/np' }),
     card('#7c3aed', IC.test, 'DPPs/Exercises', 'BB Ex, Ln DY, Ln Ex and more', 'Daily practice', { go: 'd/dpp', lock }),
     card('#e11d48', IC.grid, 'Tests', 'Mock tests and your own tests', '5 test types', { href: '#/modes' }),
     card('#16a06a', IC.mark, 'Handouts', 'Handwritten revision notes', 'Class 11 and 12', { go: 'd/handouts' }),
