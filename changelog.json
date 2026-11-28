@@ -1,5 +1,15 @@
 [
   {
+    "v": "1073",
+    "date": "28 Nov 2026",
+    "items": [
+      "Every paper in the lists now starts with its exam (for example JEE Main 8 Apr 2026 Shift 2, AIEEE 29 Apr 2012 (Offline), CBSE Class 12 2026 (65/1/1)).",
+      "JEE Main 5 Apr 2026 Shift 1, Question 25 is a number-answer question (it was tagged Subjective by mistake), so that paper can be attempted again. That question has no auto-marking because its key is the text 'Any Non-Negative Integer'.",
+      "Downloads (PDF and Word): brackets around fractions, sums and integrals now grow with their content; a full stop after a formula stays with the formula; a long equation or set definition goes on its own line instead of breaking in the middle; an internal choice (OR) is numbered 27A and 27B.",
+      "PDF: section headings (Section A, B, C ...) are centred; CBSE papers show a passage without the word PARA; the thin line beside the CBSE logo is gone."
+    ]
+  },
+  {
     "v": "1072",
     "date": "28 Nov 2026",
     "items": [

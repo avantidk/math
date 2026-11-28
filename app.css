@@ -195,7 +195,7 @@ a.btn{color:var(--ink)}
 .pgbtn{min-width:40px;min-height:40px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);border-radius:8px;font:700 14px Figtree,system-ui,sans-serif;cursor:pointer}
 .pgbtn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 
-.sq .qhead{flex:0 0 100%;font-weight:800;color:var(--sheet-accent);font-size:1.02em;border-bottom:1.5px solid var(--sheet-accent);padding-bottom:.15em;margin-top:.1em}
+.sq .qhead{flex:0 0 100%;text-align:center;font-weight:800;color:var(--sheet-accent);font-size:1.02em;border-bottom:1.5px solid var(--sheet-accent);padding-bottom:.15em;margin-top:.1em}
 .sq .qb{flex:1 1 0}
 .warnt{color:var(--bad)}
 

@@ -179,12 +179,34 @@ const braceEnd = (s, i) => { let d = 0; for (let k = i; k < s.length; k++) { if 
 const scriptFrac = s => { s = String(s); let out = '', i = 0; while (i < s.length) { const c = s[i]; if (c === '\\') { out += s.substr(i, 2); i += 2; continue; } if ((c === '^' || c === '_') && s[i + 1] === '{') { const e = braceEnd(s, i + 1); if (e > 0) { out += c + '{' + s.slice(i + 2, e).replace(/\\frac(?![a-zA-Z])/g, '\\genfrac{}{}{0.4pt}{}') + '}'; i = e + 1; continue; } } out += c; i++; } return out; };
 /* short fractions inside a line of text (1/a, 1/a^2) stay text size so they do not blow up the line */
 const smallFrac = x => x.replace(/\\frac\{([^{}\\]{1,3})\}\{([^{}\\]{1,3}|[^{}\\]{1,2}\^\{[^{}]{1,2}\})\}/g, '\\tfrac{$1}{$2}');
-function tallToDisplay(s) {
+/* BIG BRACKETS (owner's rule): a ( ) or [ ] pair that holds something tall (a fraction, a sum, an integral, a root of a fraction...) is drawn with \left \right so it grows with its content.
+   Pairs that already use \left \right \big..., mismatched pairs such as intervals [a, b), and anything in a matrix / array / aligned (no & or \\) are left alone. */
+const TALLX = /\\(?:d?frac|tfrac|sum|prod|int|oint|binom|lim|overset|underset)(?![a-zA-Z])|\\sqrt\[|\^\{[^{}]*\\d?frac|_\{[^{}]*\\d?frac/;
+function bigBr(x) {
+  x = String(x); const st = [], pairs = [];
+  for (let i = 0; i < x.length; i++) {
+    const c = x[i];
+    if (c === '\\') { const m = /^\\(?:left|right|bigl|bigr|Bigl|Bigr|biggl|biggr|Biggl|Biggr|big|Big|bigg|Bigg)(?![a-zA-Z])\s*(?:[()\[\]{}|.]|\\[{}|])?/.exec(x.slice(i)); i += m ? m[0].length - 1 : 1; continue; }
+    if (c === '(' || c === '[') st.push({ c, i });
+    else if (c === ')' || c === ']') { const o = st.pop(); if (o && ((o.c === '(' && c === ')') || (o.c === '[' && c === ']'))) pairs.push([o.i, i]); else st.length = 0; }
+  }
+  const open = new Set(), close = new Set();
+  pairs.forEach(([a, b]) => { const inner = x.slice(a + 1, b); if (TALLX.test(inner) && !/&|\\\\|\\begin|\\end/.test(inner)) { open.add(a); close.add(b); } });
+  if (!open.size) return x;
+  let out = ''; for (let i = 0; i < x.length; i++) out += open.has(i) ? '\\left' + x[i] : close.has(i) ? '\\right' + x[i] : x[i];
+  return out;
+}
+/* a full stop, comma or colon that follows a display formula goes INSIDE it, so it never lands alone on the next line */
+const absorbPunct = s => String(s).replace(/\\\[([\s\S]*?)\\\][ \t]*([.,;:])(?![A-Za-z0-9])/g, (m, a, pc) => '\\[' + a.replace(/[ \t]+$/, '') + '\\,' + pc + '\\]');
+/* every formula of a question text or an option: big brackets, and the punctuation after a display formula */
+const fixMath = t => absorbPunct(String(t == null ? '' : t).replace(/\\\(([\s\S]+?)\\\)|\\\[([\s\S]+?)\\\]/g, (m, a, b) => a !== undefined ? '\\(' + bigBr(a) + '\\)' : '\\[' + bigBr(b) + '\\]'));
+function tallToDisplay(s) { return absorbPunct(tallToDisplay0(s)); }
+function tallToDisplay0(s) {
   /* a line break next to a display formula (\[ ... \]) only adds an empty line: the formula already stands on its own line */
   s = String(s).replace(/\{\{solfig\}\}/g, '').replace(/[ \t]*\n[ \t]*(\\\[)/g, '$1').replace(/(\\\])[ \t]*\n[ \t]*/g, '$1');
   return spaceCases(scriptFrac(s)).replace(/\\\(([\s\S]+?)\\\)/g, (m, x0, off, whole) => {
     /* a lettered part such as "(ii) formula" keeps its formula on the same line as its label (like parts (i) and (iii)) */
-    const part = /^[ \t]*\(([ivxlcdm]{1,5}|[a-z]|\d{1,2})\)[ \t]*$/i.test(whole.slice(whole.lastIndexOf('\n', off - 1) + 1, off)) && !/\\begin\{/.test(x0); const x = x0.replace(/\\begin\{([bp])matrix\}([\s\S]*?)\\end\{\1matrix\}/g, (mm, k, body) => { const r = body.split('\\\\').length, big = r >= 3 ? '\\Bigg' : r === 2 ? '\\Big' : ''; return big ? big + 'l' + (k === 'b' ? '[' : '(') + '\\begin{matrix}' + body + '\\end{matrix}' + big + 'r' + (k === 'b' ? ']' : ')') : mm; }); const tall = (x.match(/\\d?frac/g) || []).length >= 2 && x.length > 24;
+    const part = /^[ \t]*\(([ivxlcdm]{1,5}|[a-z]|\d{1,2})\)[ \t]*$/i.test(whole.slice(whole.lastIndexOf('\n', off - 1) + 1, off)) && !/\\begin\{/.test(x0); const x = x0.replace(/\\begin\{([bp])matrix\}([\s\S]*?)\\end\{\1matrix\}/g, (mm, k, body) => { const r = body.split('\\\\').length, big = r >= 3 ? '\\Bigg' : r === 2 ? '\\Big' : ''; return big ? big + 'l' + (k === 'b' ? '[' : '(') + '\\begin{matrix}' + body + '\\end{matrix}' + big + 'r' + (k === 'b' ? ']' : ')') : mm; }); const tall = ((x.match(/\\d?frac/g) || []).length >= 2 && x.length > 24) || (x.length > 44 && /=/.test(x) && /\\(?:in|text|mid|subset|subseteq|le|ge|neq?)(?![a-zA-Z])/.test(x));   /* a long equation or set definition goes on its own line: it must not break in the middle */
       if (part && (tall || ((x.match(/\\d?frac/g) || []).length >= 1 && x.length > 24))) return '\\(\\rule[-1.1em]{0pt}{2.7em}' + smallFrac(x) + '\\)';   /* room above and below, so the lines do not touch */
       return ((/\\begin\{/.test(x) || (!part && tall)) ? '\\[' + x + '\\]' : (smallFrac(x) !== x0 ? '\\(' + smallFrac(x) + '\\)' : m)); });
 }
@@ -207,7 +229,7 @@ function buildQ(q, n, p) {
   if (hasFig(q.f)) { const fd = figDim(q); kids.push(h('img', { class: 'fig', alt: 'Figure', src: figSrc(q.f), width: fd ? fd.w : null, height: fd ? fd.h : null })); }
   if (after) { const st2 = h('div', { class: 'stem' }, ...tags); st2.insertAdjacentHTML('afterbegin', boldHtml(tallToDisplay(after))); kids.push(st2); }
   if (q.o.length) kids.push(h('div', { class: 'opts ' + cls, style: q.o.some(o => /\\d?frac/.test(o)) ? 'row-gap:.8em' : '' }, q.o.map((o, i) => h('div', { class: 'opt' }, h('b', { text: '(' + 'ABCD'[i] + ')' }), h('span', { text: scriptFrac(o) })))));
-  const node = h('div', { class: 'sq' }, q.head ? h('div', { class: 'qhead', text: q.head }) : null, q._or ? h('div', { class: 'qor', text: 'OR', style: 'flex:0 0 100%;text-align:center;font-weight:800;letter-spacing:.08em;margin:-.15em 0 -.1em' }) : null, h('div', { class: 'qn', text: (q._no || n) + '.' }), h('div', { class: 'qb' }, kids));
+  const node = h('div', { class: 'sq' }, q.head ? h('div', { class: 'qhead', text: q.head }) : null, q._or ? h('div', { class: 'qor', text: 'OR', style: 'flex:0 0 100%;text-align:center;font-weight:800;letter-spacing:.08em;margin:-.15em 0 -.1em' }) : null, h('div', { class: 'qn', text: (q._lab || q._no || n) + '.' }), h('div', { class: 'qb' }, kids));
   math(node);
   return node;
 }
@@ -570,12 +592,20 @@ function paperQs(list, noPara) {
   const own = qs.length > 1 && ps.size === 1 && !ps.has('') && nos.every((v, k) => v > 0 && (!k || v >= nos[k - 1]));
   let lastSec = null;
   return qs.map((q, k) => {
-    const c = Object.assign({}, q, { q: arBold(q.q) });
+    const c = Object.assign({}, q, { q: fixMath(arBold(q.q)), o: (q.o || []).map(fixMath) });
     if (paperSec && q.s === 'P' && q.sec) { if (q.sec !== lastSec) c.head = secLabel(q.sec); lastSec = q.sec; }
     if (q.e === 'CBSE' && /^[B-E]$/.test(String(q.sec || '').trim())) { c.o = []; c.a = ''; }   /* their "answers" are letters of those steps */
     if (own) { c._no = nos[k]; if (k && nos[k] === nos[k - 1]) c._or = 1; }
     return c;
-  }).map(noPara ? (c => c) : paraOnce);   /* PowerPoint shows one question per slide, so each slide keeps its own para */
+  }).map(noPara ? (c => c) : paraOnce).map(orLabels);   /* PowerPoint shows one question per slide, so each slide keeps its own para */
+}
+/* an internal choice (OR) shares one question number in the paper: print it as 27A and 27B */
+function orLabels(c, k, all) {
+  if (!c._no) return c;
+  const prev = all[k - 1], next = all[k + 1], inGroup = (prev && prev._no === c._no) || (next && next._no === c._no);
+  if (!inGroup) return c;
+  let i = 0; for (let j = k - 1; j >= 0 && all[j]._no === c._no; j--) i++;
+  c._lab = c._no + String.fromCharCode(65 + i); return c;
 }
 /* PARA questions in an exported paper (owner's rule): the website repeats the para above every one of its questions, but a question paper shows it ONCE, as
    "PARA" followed by all its questions together, exactly as the paper was uploaded. The first question of a group carries "PARA" + the para; the next ones of the
@@ -588,7 +618,7 @@ function paraOnce(c, k) {
   if (!PARA_HEAD.test(t) || cut < 0) { PARA_PREV = null; return c; }
   const para = t.slice(0, cut).replace(PARA_HEAD, '').trim(), tail = t.slice(cut + 1).trim();
   if (PARA_PREV === para) { c.q = tail; c._pcont = 1; return c; }
-  PARA_PREV = para; c.q = '**PARA**\n' + para + '\n' + tail; return c;
+  PARA_PREV = para; c.q = (c.e === 'CBSE' ? '' : '**PARA**\n') + para + '\n' + tail; return c;   /* CBSE: the case / passage is shown without the word PARA */
 }
 /* the exam's logo for the paper header, when every question is from one exam (img/exams/<exam>.webp) */
 function examLogoOf(qs) {

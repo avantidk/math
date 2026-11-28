@@ -774,7 +774,9 @@ function paperInfo(x) {
   const p = String(x.p || ''), m = /(\d{1,2})\s+([A-Za-z]{3})[a-z]*\.?,?\s+(\d{4})/.exec(p), y = (/\b(19|20)\d{2}\b/.exec(p) || [])[0] || x.y;
   const t = m && MON[m[2].toLowerCase()] != null ? Date.UTC(+m[3], MON[m[2].toLowerCase()], +m[1]) : y ? Date.UTC(+y, 4, 15) : 0;
   const sh = +((/shift\s*(\d)/i.exec(p) || /paper\s*(\d)/i.exec(p) || [])[1] || 0);
-  const label = (/\b(19|20)\d{2}\b/.test(p) ? p : (EXN[x.e] || x.e) + ' ' + (x.y || '') + ' · ' + p).trim();
+  /* the paper's name in every list: the exam first, then the date ("JEE Main 8 Apr 2026 Shift 2", like "JEE Advanced 2025 Paper 1") */
+  const exL = examOfQ(x) === 'CBSE 12' ? 'CBSE Class 12' : (examOfQ(x) || EXN[x.e] || x.e), hasEx = new RegExp('^' + exL.replace(/[-.\s]/g, '.?'), 'i').test(p) || /^(JEE|IIT|AIEEE|KCET|IAT|NDA|CBSE)/i.test(p);
+  const label = (exL === 'CBSE Class 12' && /^CBSE\.12\.\d{4}\./.test(p) ? 'CBSE Class 12 ' + (x.y || '') + ' (' + p.replace(/^CBSE\.12\.\d{4}\./, '') + ')' : /\b(19|20)\d{2}\b/.test(p) ? (hasEx ? p : exL + ' ' + p) : exL + ' ' + (x.y || '') + ' · ' + p).trim();
   /* the heading of an export: the NAME of the paper (exam + year, e.g. "JEE Main 2024") and below it the date line (e.g. "9 Apr 2024 · Shift 2"); never the words "Question paper" */
   const ex = examOfQ(x), exName = ex === 'CBSE 12' ? 'CBSE Class 12' : (ex || EXN[x.e] || x.e), yr = y || '';
   const dateTxt = m ? (+m[1] + ' ' + m[2].charAt(0).toUpperCase() + m[2].slice(1, 3).toLowerCase() + ' ' + m[3]) : '';
