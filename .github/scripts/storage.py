@@ -80,6 +80,9 @@ def upload(folder):
                 print(f'::error::{rel} was not uploaded (HTTP {st}): {body[:300]!r}')
     if bad:
         sys.exit(f'{bad} file(s) failed; nothing was deleted.')
+    if '--delete-missing' not in sys.argv:   # deleting is opt-in: the bucket also holds split files, sol/, handouts/ and admin/ that a folder may not have
+        print(f'{len(local)} uploaded; nothing deleted (add --delete-missing to remove bucket files that are not in the folder)')
+        return
     stale = sorted(set(listing()) - set(local))
     for i in range(0, len(stale), 100):
         part = stale[i:i + 100]
@@ -94,7 +97,7 @@ def upload(folder):
 def check(path):
     st, _ = call('GET', f'/storage/v1/object/authenticated/{BUCKET}/{quote(path)}', None, {'Range': 'bytes=0-0'})
     if st not in (200, 206):
-        sys.exit(f'{path} is not in the Supabase bucket "{BUCKET}" (HTTP {st}). Run the "Upload content to Supabase" workflow first.')
+        sys.exit(f'{path} is not in the Supabase bucket "{BUCKET}" (HTTP {st}). Upload it to the bucket first (Supabase > Storage).')
     print(path, 'is in the bucket')
 
 

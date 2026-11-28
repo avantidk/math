@@ -20,7 +20,7 @@
   ],
   "shortcuts": [
     { "name": "Dashboard", "url": "/dashboard", "icons": [{ "src": "/img/icon/pwa-192.png", "sizes": "192x192" }] },
-    { "name": "Tests", "url": "/qbank#/modes", "icons": [{ "src": "/img/icon/pwa-192.png", "sizes": "192x192" }] },
-    { "name": "Question Bank", "url": "/qbank", "icons": [{ "src": "/img/icon/pwa-192.png", "sizes": "192x192" }] }
+    { "name": "Tests", "url": "/dashboard#/modes", "icons": [{ "src": "/img/icon/pwa-192.png", "sizes": "192x192" }] },
+    { "name": "Question Bank", "url": "/dashboard#d/pyq", "icons": [{ "src": "/img/icon/pwa-192.png", "sizes": "192x192" }] }
   ]
 }

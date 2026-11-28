@@ -290,7 +290,7 @@ function render(env, o) {
     ul, pager);
   if (o.head) o.head.querySelectorAll('.d-crumb').forEach(c => c.classList.add('d-crumb-sr'));   /* kept in the page, not shown */
   main(o.head || null, wrap);
-  env.mathReady().then(() => { apply(); }); apply();
+  apply(); if (!window.katex) env.mathReady().then(() => { if (!openId) draw(); });   /* redraw once with the maths (same page, filters kept), unless a question is open */
 }
 
 /* ---------- one question, opened: full text, figure, options (tap to check), numerical answer box, error report and the tabs
@@ -314,6 +314,7 @@ function buildQuestion(env, x, o) {
   const optEls = opts.map((t, k) => {
     const L = LETTERS[k], el = h('button', { type: 'button', class: 'dl-opt', 'aria-label': 'Option ' + L }, h('b', { text: L }), h('span', { class: 'dl-ot', html: rich(t) }), h('span', { class: 'dl-mk', 'aria-hidden': 'true' }));
     el.addEventListener('click', () => {
+      if (/^BONUS$/i.test(raw)) { if (locked) return; locked = true; onAnswer(true); if (env.toast) env.toast('Bonus question: full marks to every student.'); return; }
       if (!keys.length) { if (env.toast) env.toast('The answer for this question is not available yet.'); return; }
       if (locked || tried.has(L)) return; tried.add(L);
       const good = keys.includes(L); if (!multi) onAnswer(good); else if (!good) { if (!wrongTapped) onAnswer(false); wrongTapped = true; } else if (!wrongTapped && [...tried].filter(z => keys.includes(z)).length === keys.length) onAnswer(true);
@@ -337,12 +338,15 @@ function buildQuestion(env, x, o) {
       o.chosen != null && String(o.chosen).trim() !== '' ? h('div', { class: 'dl-numres', html: '<b>Your answer:</b> ' + esc(String(o.chosen)) }) : null);
   } else if (!opts.length) {
     const inp = h('input', { type: 'text', inputmode: 'decimal', class: 'dl-numin', placeholder: 'Type your answer', 'aria-label': 'Your answer', autocomplete: 'off' }), res = h('div', { class: 'dl-numres', role: 'status' });
+    let checked = false;   /* one try, like the options: the answer is shown after it */
     const check = () => {
+      if (checked) return;
       const v = inp.value.trim(); if (!v) { inp.focus(); return; } if (/^BONUS$/i.test(raw)) { onAnswer(true); res.className = 'dl-numres ok'; res.innerHTML = ICON.chk + '<b>Bonus question</b> · full marks to every student'; return; } if (!raw) { if (env.toast) env.toast('The answer for this question is not available yet.'); return; }
       /* the key is a number, a range "a to b", or several accepted numbers "a or b" */
       const range = /^(-?\d+(?:\.\d+)?)\s*to\s*(-?\d+(?:\.\d+)?)$/i.exec(raw), n = parseFloat(v.replace(/[^0-9eE+\-.]/g, '')), alts = raw.split(/\s+or\s+/i).map(z => z.trim()); let good = false;
       const same = k => Math.abs(n - parseFloat(k)) < 1e-6 || Math.abs(n - parseFloat(k)) <= Math.abs(parseFloat(k)) * 1e-9;
       if (range) good = n >= Math.min(+range[1], +range[2]) - 1e-9 && n <= Math.max(+range[1], +range[2]) + 1e-9; else if (alts.every(k => /^-?\d+(\.\d+)?$/.test(k))) good = !isNaN(n) && alts.some(same); else good = v.replace(/\s/g, '').toLowerCase() === raw.replace(/\s/g, '').toLowerCase();
+      checked = true; inp.readOnly = true; const cb = numBox && numBox.querySelector('.dl-numrow .btn'); if (cb) cb.disabled = true;
       onAnswer(good); res.className = 'dl-numres ' + (good ? 'ok' : 'bad'); res.innerHTML = (good ? ICON.chk + '<b>Correct</b>' : ICON.x + '<b>Wrong</b> · correct answer: ') + (good ? '' : rich(raw));
     };
     inp.addEventListener('keydown', e => { if (e.key === 'Enter') check(); });
@@ -403,7 +407,7 @@ function others(env, id, pane, count) {
   const left = () => Math.max(0, MAX_IMG - used), hint = () => (left() ? 'Up to ' + left() + ' image' + (left() === 1 ? '' : 's') + ', handwritten or typed (2 per question in all).' : 'You have already added 2 images for this question, the most allowed. Delete one of your solutions to add another.');
   const form = h('div', { class: 'dl-form', hidden: true }), msg = h('span', { class: 'dl-soft', text: hint() });
   const pick = h('input', { type: 'file', accept: 'image/*', multiple: true, 'aria-label': 'Choose up to 2 images' }), prev = h('div', { class: 'dl-prev' }), note = h('textarea', { rows: 2, maxlength: 500, placeholder: 'Optional note (for example: shorter method)' });
-  let files = []; const drawPrev = () => { prev.textContent = ''; files.forEach((f, i) => prev.append(h('span', {}, h('img', { src: URL.createObjectURL(f), alt: 'Image ' + (i + 1) }), h('button', { type: 'button', 'aria-label': 'Remove image', text: '×', onclick: () => { files.splice(i, 1); drawPrev(); } })))); };
+  let files = []; const drawPrev = () => { prev.querySelectorAll('img').forEach(im => URL.revokeObjectURL(im.src)); prev.textContent = ''; files.forEach((f, i) => prev.append(h('span', {}, h('img', { src: URL.createObjectURL(f), alt: 'Image ' + (i + 1) }), h('button', { type: 'button', 'aria-label': 'Remove image', text: '×', onclick: () => { files.splice(i, 1); drawPrev(); } })))); };
   pick.addEventListener('change', () => { const add = Array.from(pick.files || []); let over = false; add.forEach(f => { if (files.length < left()) files.push(f); else over = true; }); pick.value = ''; msg.textContent = over ? 'Only ' + left() + ' image' + (left() === 1 ? '' : 's') + ' can be added for this question (2 in all).' : hint(); drawPrev(); });
   const send = h('button', { type: 'button', class: 'btn pri', text: 'Post solution', onclick: async () => {
     if (!left()) { msg.textContent = hint(); return; }
@@ -419,30 +423,36 @@ function others(env, id, pane, count) {
   } });
   form.append(pick, prev, note, h('div', { class: 'dl-row2' }, send, msg));
   const list = h('div', {}, 'Loading…');
-  pane.append(h('button', { type: 'button', class: 'btn pri', text: 'Add your solution', onclick: () => { form.hidden = !form.hidden; } }), form, list);
+  pane.append(h('button', { type: 'button', class: 'btn pri', text: 'Add your solution', onclick: () => { form.hidden = !form.hidden; } }), form, freeNote(env, 'solutions'), list);
   A().sb.rpc('qb_solutions_for', { p_qid: id }).then(async r => {
     if (r.error) throw new Error(r.error.message); const rows = r.data || []; count(rows.length);
     used = rows.filter(x => x.mine).reduce((a, x) => a + (x.images || []).length, 0); msg.textContent = hint(); pick.disabled = !left();
     const paths = rows.flatMap(x => x.images || []); let urls = {};
     if (paths.length) { const s = await A().sb.storage.from('user-solutions').createSignedUrls(paths, 3600); ((s && s.data) || []).forEach(z => { if (z.signedUrl) urls[z.path] = z.signedUrl; }); }
-    list.textContent = ''; if (!rows.length) { list.append(h('p', { class: 'dl-soft', text: 'No one has added a solution yet. Be the first.' })); return; }
+    list.textContent = ''; if (!rows.length) { list.append(h('p', { class: 'dl-soft', text: freeNote(env, '') ? 'You have not added a solution yet.' : 'No one has added a solution yet. Be the first.' })); return; }
     rows.forEach(x => { const it = h('div', { class: 'dl-item' }), w = who(x.author, x.at);
-      if (x.mine || A().perm.isAdmin) w.append(h('button', { type: 'button', class: 'dl-del', text: 'Delete', onclick: () => { if (window.confirm('Delete this solution?')) A().sb.rpc('delete_qb_solution', { p_id: x.id }).then(() => others(env, id, pane, count)); } }));
+      if (x.mine || A().perm.isAdmin) w.append(h('button', { type: 'button', class: 'dl-del', text: 'Delete', onclick: () => { if (window.confirm('Delete this solution?')) A().sb.rpc('delete_qb_solution', { p_id: x.id }).then(r => { if (r && r.error) { if (env.toast) env.toast(r.error.message || 'Could not delete.'); return; } if (x.mine && (x.images || []).length) A().sb.storage.from('user-solutions').remove(x.images).catch(() => {}); others(env, id, pane, count); }); } }));
       it.append(w); if (x.note) it.append(h('p', { class: 'dl-text', text: x.note }));
       const imgs = h('div', { class: 'dl-imgs' }); (x.images || []).forEach((p, i) => { const u = urls[p]; if (u) imgs.append(h('img', { src: u, alt: 'Solution image ' + (i + 1), loading: 'lazy', onclick: () => window.open(u, '_blank', 'noopener') })); }); it.append(imgs); list.append(it); });
   }).catch(() => { list.textContent = ''; list.append(h('p', { class: 'dl-soft bad', text: 'Could not load solutions. Check your connection.' })); });
+}
+/* Free accounts: other students' solutions and comments are part of Premium (the server sends a Free account only its own) */
+function freeNote(env, what) {
+  const p = (env.A && env.A() && env.A().perm) || {};
+  if (p.premium || p.staff || p.isAdmin) return null;
+  return h('p', { class: 'dl-soft' }, 'Other students’ ' + what + ' are part of Premium. You see only your own. ', h('a', { href: '#/membership', text: 'Get Premium' }));
 }
 /* ---------- comments (post at once) ---------- */
 function comments(env, id, pane, count) {
   const A = env.A; pane.textContent = '';
   const ta = h('textarea', { rows: 2, maxlength: 1000, placeholder: 'Write a comment, a doubt or a shorter method', 'aria-label': 'Your comment' }), msg = h('span', { class: 'dl-soft' }), list = h('div', {}, 'Loading…'); let n = 0;
-  const draw = r => { const it = h('div', { class: 'dl-item' }), w = who(r.author, r.at); if (r.mine || A().perm.isAdmin) w.append(h('button', { type: 'button', class: 'dl-del', text: 'Delete', onclick: () => A().sb.rpc('delete_qb_comment', { p_id: r.id }).then(() => { it.remove(); n--; count(n); }) })); it.append(w, h('p', { class: 'dl-text', text: r.body })); return it; };
+  const draw = r => { const it = h('div', { class: 'dl-item' }), w = who(r.author, r.at); if (r.mine || A().perm.isAdmin) w.append(h('button', { type: 'button', class: 'dl-del', text: 'Delete', onclick: () => A().sb.rpc('delete_qb_comment', { p_id: r.id }).then(res => { if (res && res.error) { if (env.toast) env.toast(res.error.message || 'Could not delete the comment.'); return; } it.remove(); n--; count(n); }, () => { if (env.toast) env.toast('Could not delete the comment. Check your connection.'); }) })); it.append(w, h('p', { class: 'dl-text', text: r.body })); return it; };
   const post = h('button', { type: 'button', class: 'btn pri', text: 'Post comment', onclick: async () => {
     const t = ta.value.trim(); if (!t) { msg.textContent = 'Write something first.'; return; } post.disabled = true; msg.textContent = 'Posting…';
     const r = await A().sb.rpc('add_qb_comment', { p_qid: id, p_body: t }); post.disabled = false;
     if (r.error) { msg.textContent = r.error.message + '.'; return; } ta.value = ''; msg.textContent = ''; if (!n) list.textContent = ''; n++; count(n); list.insertBefore(draw(r.data), list.firstChild);
   } });
-  pane.append(h('div', { class: 'dl-form' }, ta, h('div', { class: 'dl-row2' }, post, msg)), list);
+  pane.append(h('div', { class: 'dl-form' }, ta, h('div', { class: 'dl-row2' }, post, msg)), freeNote(env, 'comments'), list);
   A().sb.rpc('qb_comments_for', { p_qid: id }).then(r => { if (r.error) throw new Error(r.error.message); const rows = (r.data || []).slice().reverse(); n = rows.length; count(n); list.textContent = ''; if (!rows.length) { list.append(h('p', { class: 'dl-soft', text: 'No comments yet.' })); return; } rows.forEach(x => list.append(draw(x))); })
     .catch(() => { list.textContent = ''; list.append(h('p', { class: 'dl-soft bad', text: 'Could not load comments. Check your connection.' })); });
 }

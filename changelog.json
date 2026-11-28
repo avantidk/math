@@ -1,5 +1,34 @@
 [
   {
+    "v": "1082",
+    "date": "28 Nov 2026",
+    "items": [
+      "Tests: past papers are now graded by their own year's marking scheme (the paper's scheme was not being found, so the exam's general scheme was used).",
+      "Tests: ticking the same option more than once in a multi-correct question no longer adds marks.",
+      "Tests: pressing Back or a link during a test keeps you on the test and counts as a warning (it used to leave the test quietly).",
+      "Tests: after a phone sleeps or the screen locks, the timer checks with the server before submitting, so no time is lost; the screen stays on during a test.",
+      "Tests: answers can no longer be saved after the hard time limit (twice the test time after the start).",
+      "Tests: numerical answers like .5 or 5. are saved as 0.5 and 5 (they were marked wrong).",
+      "Reports: question codes and right/wrong per question open together with the correct answers (when the full exam time is over).",
+      "Other students' solutions and comments are closed while you are writing a test.",
+      "Question Paper PDF keeps the paper's own order and numbering (it was sorted by chapter).",
+      "Logout now signs out only this device, and always works even with a weak connection.",
+      "Fixed: a device could be signed out by mistake after a network blip; an endless redirect when the saved sign-in could not be renewed.",
+      "Dashboard: the in-app Back arrow no longer leaves the site; an old page no longer draws over a newer one; Free accounts no longer see practice books in the DPP Maker or empty practice bookmarks.",
+      "Practice: a numerical answer can be checked once (like the options); BONUS questions with options give full marks.",
+      "Premium renewal shows 'confirmed' only when the payment really went through.",
+      "Teacher results: CSV files are safe to open in Excel; the maximum score is right for tests with per-question marks.",
+      "Options never go on 3 lines in PDF / Word exports (3 or 5 options go one per line).",
+      "Other students' solutions and comments are part of Premium (as listed on the Membership page): Free accounts see their own and a note.",
+      "Tests: answers not yet saved are also kept in this browser, so refreshing while offline loses nothing.",
+      "Tests: answers cannot be saved during the CBSE reading time; the time taken (used for ties in ranks) can no longer be made to look shorter.",
+      "Device limit: a login must claim its place before private files open.",
+      "Solution images: the 20-a-day limit can no longer be reset by deleting images; unused uploads are removed after a day; deleting a solution also deletes its images.",
+      "Membership: all Premium buttons wait together during a payment, and the message is shown on screen.",
+      "Login pop-up closed without signing in no longer remembers the question link for later."
+    ]
+  },
+  {
     "v": "1081",
     "date": "28 Nov 2026",
     "items": [

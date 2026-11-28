@@ -44,7 +44,7 @@ let BANK = null, BYID = new Map(), CHMAP = new Map(), downloads = { save: o => n
    The plan (Free, Premium, Staff) and role come from the user's Supabase profile, read by auth.js.
    Free: view only. Premium (and Avanti teachers): PDF download and print. The admin: everything, including Word / PowerPoint,
    share and copy. Every download, print, share and copy path below checks G() / need() as well as hiding its button, and the
-   Word / PowerPoint code itself is sent by the server only to the admin. */
+   Word / PowerPoint code itself (admin/ in the bucket) is sent by the server only to the admin and Avanti staff teachers (content_allowed). */
 const PERM = () => (window.AvantiAuth && window.AvantiAuth.perm) || {};
 function G(what) { return PERM()[what] === true || (what === 'pdf' && PYQ_PDF_OK); }
 /* Free accounts may download PDFs of past-year questions (PYQs) only: allowed while an export made of PYQs alone is running. */
@@ -214,7 +214,10 @@ function buildQ(q, n, p) {
   const plainW = o => String(o).replace(/\\[()]/g, '').replace(/\\[a-zA-Z]+/g, 'x').replace(/[{}\\^_]/g, '');
   const maxOpt = Math.max(0, ...q.o.map(o => plainW(o).length));
   const longF = q.o.some(o => /\\(cdots|ldots|dots)\b/.test(o)) || maxOpt > 18 && q.o.some(o => /\\(sum|prod|int|binom)\b/.test(o));
-  const cls = !q.o.length ? '' : (maxOpt <= 10 && p.cols === 1) ? 'c4' : (maxOpt <= 20 && !longF) ? 'c2' : 'c1';
+  /* the options rule (as opts.js): 4 short = one line (a narrow two-column page fits only very short ones), two medium pairs = 2x2, else one per line; never 3 lines.
+     Other counts: 2 options = one line or two; 3 or 5+ = one per line (a grid would leave a lone option on its own line) */
+  const no = q.o.length;
+  const cls = !no ? '' : no === 4 && maxOpt <= (p.cols === 1 ? 10 : 5) ? 'c4' : (no === 4 || no === 2) && maxOpt <= 20 && !longF ? 'c2' : 'c1';
   const hint = q.t === 'MSQ' ? '(one or more options correct)' : '';
   const t = p.tag ? tagText(q) : '';
   const mt = matchParts(q.q);
@@ -228,7 +231,7 @@ function buildQ(q, n, p) {
   if (mt) kids.push(matchTable(mt));
   if (hasFig(q.f)) { const fd = figDim(q); kids.push(h('img', { class: 'fig', alt: 'Figure', src: figSrc(q.f), width: fd ? fd.w : null, height: fd ? fd.h : null })); }
   if (after) { const st2 = h('div', { class: 'stem' }, ...tags); st2.insertAdjacentHTML('afterbegin', boldHtml(tallToDisplay(after))); kids.push(st2); }
-  if (q.o.length) kids.push(h('div', { class: 'opts ' + cls, style: q.o.some(o => /\\d?frac/.test(o)) ? 'row-gap:.8em' : '' }, q.o.map((o, i) => h('div', { class: 'opt' }, h('b', { text: '(' + 'ABCD'[i] + ')' }), h('span', { text: scriptFrac(o) })))));
+  if (q.o.length) kids.push(h('div', { class: 'opts ' + cls, style: q.o.some(o => /\\d?frac/.test(o)) ? 'row-gap:.8em' : '' }, q.o.map((o, i) => h('div', { class: 'opt' }, h('b', { text: '(' + 'ABCDEFGH'[i] + ')' }), h('span', { text: scriptFrac(o) })))));
   const node = h('div', { class: 'sq' }, q.pnote ? h('div', { class: 'qpnote', text: q.pnote }) : null, q.head ? h('div', { class: 'qhead', text: q.head }) : null, q.note ? h('div', { class: 'qnote', text: q.note }) : null, q._or ? h('div', { class: 'qor', text: 'OR', style: 'flex:0 0 100%;text-align:center;font-weight:800;letter-spacing:.08em;margin:-.15em 0 -.1em' }) : null, h('div', { class: 'qn', text: (q._lab || q._no || n) + '.' }), h('div', { class: 'qb' }, kids));
   math(node);
   return node;
@@ -1044,7 +1047,7 @@ function pdfRows(T) {
   }
   return (BK[key] = rows);
 }
-/* one page set per row; chapter wise = topic wise inside the chapter, shift wise = chapter order */
+/* one page set per row; chapter wise = topic wise inside the chapter, shift wise = the paper's own order */
 function pdfPages(T, r) {
   const key = 'pg|' + T + '|' + PDFT[T].bucket + '|' + (T === 'cw' ? cwYrKey() + '|' : '') + r.k; if (BK[key]) return BK[key];
   const bucket = PDFT[T].bucket, sub = (T !== 'cw' && bucket === 'Adv' && r.qs[0] && r.qs[0].y && r.qs[0].y < 2013 ? 'IIT-JEE' : BUCKET_NAME[bucket]) + (T === 'cw' ? ' \u00b7 all topics' : '');
@@ -1053,7 +1056,9 @@ function pdfPages(T, r) {
     const c = PYQT[r.k], topics = c ? c.topics.map(t => ({ label: t.code || ('Topic ' + t.no), name: t.name, qs: t.qs.filter(q => q.e === bucket && cwYearOk(q)) })).concat([{ label: 'Other', name: 'Other topics', qs: c.other.filter(q => q.e === bucket && cwYearOk(q)) }]) : [{ label: '', name: 'All topics', qs: r.qs }];
     topics.forEach(t => t.qs.forEach((q, i) => flat.push(Object.assign({}, q, { _pf: 1, _t: (t.label ? t.label + ' \u00b7 ' : '') + t.name, head: i === 0 ? (t.label ? t.label + ' \u00b7 ' : '') + t.name : '' }))));
   } else {
-    r.qs.slice().sort((a, b) => chOrder(a.cc) - chOrder(b.cc)).forEach(q => flat.push(Object.assign({}, q, { _pf: 1, _lvOnly: 1, _t: '', head: '' }))); /* question paper: no chapter names, like a real paper */
+    /* a real paper keeps its own order, numbering and sections (owner's rule): section, then the question number, else the order it came in */
+    const pos = new Map(r.qs.map((q, k) => [q, k])), secN = q => String(q.sec || '');
+    r.qs.slice().sort((a, b) => secN(a).localeCompare(secN(b), undefined, { numeric: true }) || (a.qn && b.qn ? a.qn - b.qn : 0) || pos.get(a) - pos.get(b)).forEach(q => flat.push(Object.assign({}, q, { _pf: 1, _lvOnly: 1, _t: '', head: '' }))); /* question paper: no chapter names, like a real paper */
   }
   const pages = packPages(flat, (g, i, n) => ({ title: r.name, sub, pyq: true, pg: n > 1 ? (i + 1) + ' of ' + n : '' }));
   if (T === 'cw') pages.forEach(pg => { if (pg.qs.length && !pg.qs[0].head) pg.qs = [Object.assign({}, pg.qs[0], { head: pg.qs[0]._t + ' (continued)' })].concat(pg.qs.slice(1)); });
@@ -1107,6 +1112,7 @@ function qbCompact(r, withKcet) {
   let o = r.options || []; if (typeof o === 'string') { try { o = JSON.parse(o); } catch (x) { o = []; } }
   const q = { i: String(r.id), s: P ? 'P' : 'N', e, y: P && r.year != null && r.year !== '' ? Number(r.year) : null, p: r.paper, t: r.type, cc: r.chapter_code, tc: String(r.topic_code || '').replace(/^JM-/, ''), tp: r.topic || '', d: r.difficulty, q: r.question || '', o, a: r.answer == null ? '' : String(r.answer) };
   if (!P) { q.pb = r.publisher || 'Practice'; q.sec = r.section || ''; if (r.pyq) q.pq = r.pyq_ref || ''; }
+  else { if (r.section) q.sec = r.section; if (/^\d{1,3}$/.test(String(r.qno == null ? '' : r.qno).trim())) q.qn = +String(r.qno).trim(); }   /* a paper's own order */
   if (r.oos) q.oo = 1;
   if (r.figure && r.figure.svg) q.f = r.figure;
   return q;
@@ -1628,12 +1634,14 @@ function toggleMax(btn) {
   setTimeout(rescale, 0); setTimeout(rescale, 150);
 }
 function closeMax() { const st = document.querySelector('.stage.maxed'); if (!st) return; const b = st.querySelector('[data-act="max"]'); if (b) toggleMax(b); }
-async function doExport(kind, p0) {
+/* a Free account's PYQ-only PDF opens the PDF check (G('pdf')) for that one export only, never for other downloads */
+async function doExport(kind, p0) { try { return await doExport1(kind, p0); } finally { PYQ_PDF_OK = false; } }
+async function doExport1(kind, p0) {
   if (!p0) return;
   const pages = p0.pages ? p0.pages : [p0], pk = p0 && p0.pages ? p0 : pages[0];
   const freePyq = kind === 'pdf' && !PERM().pdf && PERM().pdfPyq && pyqOnly(pages);
   if (!freePyq && !need(kind)) return;
-  if (freePyq) { PYQ_PDF_OK = true; setTimeout(() => { PYQ_PDF_OK = false; }, 120000); }
+  if (freePyq) PYQ_PDF_OK = true;
   if (!pages.length || !pages[0].qs.length) { toast('Add some questions first'); return; }
   if (!downloads) { toast('Downloads are not available in this view'); return; }
   const btns = document.querySelectorAll('[data-act="exp"],[data-act="lexp"],[data-act="lexpall"],[data-act="pdfdl"],[data-act="xprint"],[data-act="xshare"]'); btns.forEach(b => { b.disabled = true; });

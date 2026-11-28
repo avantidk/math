@@ -98,10 +98,26 @@ def png_size(path):
     return struct.unpack('>II', h[16:24]) if h[:8] == b'\x89PNG\r\n\x1a\n' else (400, 300)
 
 
+def img_info(path):
+    """(mime, width, height) for PNG and JPEG; other formats (EMF, WMF...) are refused so they never go in as a broken 'png'."""
+    b = open(path, 'rb').read()
+    if b[:8] == b'\x89PNG\r\n\x1a\n': return 'image/png', *struct.unpack('>II', b[16:24])
+    if b[:2] == b'\xff\xd8':
+        i = 2
+        while i < len(b) - 9:
+            if b[i] != 0xFF: i += 1; continue
+            mk = b[i + 1]
+            if mk in (0xC0, 0xC1, 0xC2):
+                hh, ww = struct.unpack('>HH', b[i + 5:i + 9]); return 'image/jpeg', ww, hh
+            i += 2 + struct.unpack('>H', b[i + 2:i + 4])[0]
+        return 'image/jpeg', 400, 300
+    raise SystemExit(f'{path}: only PNG or JPEG figures can be used (convert EMF/WMF images to PNG in Word first)')
+
+
 def fig_of(path):
-    w, h = png_size(path); data = base64.b64encode(open(path, 'rb').read()).decode()
+    mime, w, h = img_info(path); data = base64.b64encode(open(path, 'rb').read()).decode()
     k = min(1.0, 300.0 / w); dw, dh = round(w * k), round(h * k)
-    return {'svg': f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{dw}" height="{dh}" viewBox="0 0 {w} {h}"><image width="{w}" height="{h}" href="data:image/png;base64,{data}"/></svg>', 'w': dw, 'h': dh}
+    return {'svg': f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{dw}" height="{dh}" viewBox="0 0 {w} {h}"><image width="{w}" height="{h}" href="data:{mime};base64,{data}"/></svg>', 'w': dw, 'h': dh}
 
 
 def text_of(blocks):
@@ -163,8 +179,9 @@ while i < len(BLOCKS):
     m = re.match(r'^SECTION (\d+) \(Maximum Marks: (\d+)\)', t)
     if m:
         cur_sec = m.group(1); note = []
-        while i < len(BLOCKS) and BLOCKS[i]['t'] == 'Para' and not Q_RE.match(plain(BLOCKS[i])) and not plain(BLOCKS[i]).startswith('Question Stem'):
-            note.append(site(md([BLOCKS[i]])).strip()); i += 1
+        # the instructions: paragraphs, or a bulleted / numbered list (a list never starts a question)
+        while i < len(BLOCKS) and (BLOCKS[i]['t'] in ('BulletList', 'OrderedList') or BLOCKS[i]['t'] == 'Para' and not Q_RE.match(plain(BLOCKS[i])) and not plain(BLOCKS[i]).startswith('Question Stem')):
+            note.append(re.sub(r'\s*\n\s*', ' ', site(md([BLOCKS[i]]))).strip()); i += 1
         sections[cur_sec] = {'title': 'Section ' + cur_sec, 'marks': int(m.group(2)), 'note': ' '.join(note)}
         stem = None; continue
     ms = re.match(r'^Question Stem for Question Nos?\. ([\d, and]+)', t)
@@ -249,6 +266,8 @@ while j < len(BLOCKS):
 
 # ---- merge with the existing records
 old = {r['qno']: r for r in json.load(open(OLD, encoding='utf-8'))}
+ADV = any(re.search(r'advanced|iit', str(r.get('exam', '')), re.I) for r in old.values())
+if not questions: raise SystemExit('No question was read from the document: it needs "SECTION n (Maximum Marks: m)" headings and "Qn." questions. Nothing was written.')
 recs, solout, figs, report = [], {}, {}, []
 for n in sorted(questions):
     q, k = questions[n], keyrows[n]; o = old.get(n)
@@ -257,8 +276,14 @@ for n in sorted(questions):
     r = dict(o)
     r.update({'type': typ, 'question': q['question'], 'options': q['options'] if typ in ('MCQ', 'MSQ', 'Matching') else [], 'answer': ans, 'section': q['section']})
     first = n == min(x for x in questions if questions[x]['section'] == q['section'])
-    if first and sections[q['section']]['note']: r['section_note'] = sections[q['section']]['note']
-    else: r.pop('section_note', None)
+    if ADV:   # JEE Advanced: each section's instructions under its heading
+        if first and sections[q['section']]['note']: r['section_note'] = sections[q['section']]['note']
+        else: r.pop('section_note', None)
+        r.pop('paper_note', None)
+    else:     # every other exam: all the instructions once, at the start of the paper
+        r.pop('section_note', None)
+        if n == min(questions): r['paper_note'] = ' '.join(f"{v['title']}: {v['note']}" if len(sections) > 1 else v['note'] for v in sections.values() if v['note'])
+        else: r.pop('paper_note', None)
     recs.append(r)
     sol = '\n'.join(sols.get(n, [])).strip()
     if sol: solout[o['id']] = sol
@@ -271,13 +296,14 @@ for n in sorted(questions):
     if (o.get('options') or []) != r['options']: diffs.append('options changed')
     report.append(f'Q{n} {o["id"]} {typ} {ans}' + ('  | ' + '; '.join(diffs) if diffs else '  | same type/answer/text'))
 missing = sorted(set(old) - set(questions))
-if missing: report.append('In the bank but NOT in the document: Q' + ', Q'.join(map(str, missing)))
+if missing: report.append('WARNING: in the bank but NOT in the document (NOT in records.json: do not replace the paper with it as it is): Q' + ', Q'.join(map(str, missing)))
 report.append('sections: ' + json.dumps({k: {'marks': v['marks'], 'note': v['note'][:60] + '...'} for k, v in sections.items()}))
 def parse_marking(note):
     """'Marking: +3 for correct answer, 0 if unanswered, -1 in all other cases.' -> {c, w[, p]}"""
     m = note.split('Marking:')[-1]
-    c = re.search(r'\\\(\+\s*(\d+(?:\.\d+)?)\\\)\s*(?:for|if)', m)
-    w = re.search(r'\\\((?:-|\u2212)\s*(\d+(?:\.\d+)?)\\\)\s*in all other cases', m)
+    t = re.sub(r'\\\(|\\\)|\$', ' ', m)   # the same with or without maths: "\(+4\) ONLY if", "+3 for", "-1 if wrong", "–1"
+    c = re.search(r'\+\s*(\d+(?:\.\d+)?)', t)
+    w = re.search(r'(?:^|[\s(:;,])(?:-|\u2212|\u2013)\s*(\d+(?:\.\d+)?)', t)
     rule = {}
     if c: rule['c'] = float(c.group(1)) if '.' in c.group(1) else int(c.group(1))
     rule['w'] = 0 if re.search(r'no negative marking', m, re.I) or not w else (float(w.group(1)) if '.' in w.group(1) else int(w.group(1)))
@@ -286,6 +312,10 @@ def parse_marking(note):
 
 
 sec_rules = {k: parse_marking(v['note']) for k, v in sections.items()}
+for k, v in sec_rules.items():   # never store a scheme silently wrong: say what could not be read
+    if 'c' not in v: report.append(f'WARNING section {k}: no "+N" marks found in its Marking line; check scheme.json by hand')
+    if not v.get('w') and re.search(r'(?:-|\u2212|\u2013)\s*\d', sections[k]['note']) and not re.search(r'no negative marking', sections[k]['note'], re.I):
+        report.append(f'WARNING section {k}: a minus number is in the instructions but no negative mark was read; check scheme.json by hand')
 types_rules = {}
 for n in sorted(questions):
     t = TYPE(keyrows[n]['type_txt']); sr = sec_rules.get(questions[n]['section'])
