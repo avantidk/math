@@ -124,6 +124,13 @@ function modal(title, body, buttons) {
   const f = back.querySelector('input,select,textarea,button.pri'); if (f) f.focus();
   return close;
 }
+/* CUET UG: a student does Section A (15 questions, compulsory) and EITHER Section B1 (Mathematics) OR Section B2 (Applied Mathematics): ask first */
+function askCuetSection() {
+  return new Promise(res => { let done = false; const pick = (k, close) => { done = true; res(k); close(); return false; };
+    modal('Which section will you attempt?', h('p', { text: 'Section A (15 questions) is compulsory. Then choose ONE of the two sections below (35 questions each): you attempt either Section B1 or Section B2, never both.' }),
+      [{ text: 'Section B1 · Mathematics', pri: true, onclick: close => pick('B1', close) }, { text: 'Section B2 · Applied Mathematics', pri: true, onclick: close => pick('B2', close) }, { text: 'Cancel', onclick: () => { if (!done) res(null); } }]); });
+}
+const isCuetPaper = pp => pp.exam === 'CUET UG' || pp.exam === 'CUET' || /^CUET/i.test(String(pp.key || ''));
 function confirmBox(title, text, okText, bad) { return new Promise(res => modal(title, h('p', { text }), [{ text: 'Cancel', onclick: () => res(false) }, { text: okText, pri: !bad, bad, onclick: () => res(true) }])); }
 function promptBox(title, label, value) {
   return new Promise(res => {
@@ -1188,12 +1195,16 @@ async function pagePersonal(arg) {
   const SC = await schemes();
   const startPaper = async (paper, btn) => {
     const ex = schemeExam(paper.exam), sc = SC[ex] || SC['JEE Main'], rule = mcqRule(sc);
-    let qs = [];   /* the real paper: its own numbering, sections and order, never shuffled or regrouped */
+    let qs = [], list = paper.qs, label = paper.label;   /* the real paper: its own numbering, sections and order, never shuffled or regrouped */
+    if (isCuetPaper(paper)) {   /* CUET: Section A + the one B section the student chose */
+      const pick = await askCuetSection(); if (!pick) return;
+      list = paper.qs.filter(q => { const k = String(q.sec || '').toUpperCase(); return k === 'A' || k === pick; }); label = paper.label + ' · Section A + ' + pick;
+    }
     btn.disabled = true;
     try {
-      await fillQs(paper.qs, { paper: (paper.qs.find(q => q.ps) || {}).ps });   /* only this paper's file */
-      qs = orUnits(paperOrder(paper.qs)).map(u => tq(u.a, ex, u.b, { paper: true }));
-      const r = await rpc('create_personal_test', { p_title: ex === 'CBSE 12' ? 'Class 12 CBSE Math Exam ' + (paper.qs[0].y || '') + ' (' + String(paper.qs[0].p).replace(/^CBSE\.12\.\d{4}\./, '') + ')' : paper.label, p_duration_min: null, p_marks_correct: rule.c, p_marks_wrong: rule.w, p_questions: qs, p_paper_key: (paper.qs.find(q => q.ps) || {}).ps || paper.key, p_audience: 'self', p_exam: ex });
+      await fillQs(list, { paper: (paper.qs.find(q => q.ps) || {}).ps });   /* only this paper's file */
+      qs = orUnits(paperOrder(list)).map(u => tq(u.a, ex, u.b, { paper: true }));
+      const r = await rpc('create_personal_test', { p_title: ex === 'CBSE 12' ? 'Class 12 CBSE Math Exam ' + (paper.qs[0].y || '') + ' (' + String(paper.qs[0].p).replace(/^CBSE\.12\.\d{4}\./, '') + ')' : label, p_duration_min: null, p_marks_correct: rule.c, p_marks_wrong: rule.w, p_questions: qs, p_paper_key: (paper.qs.find(q => q.ps) || {}).ps || paper.key, p_audience: 'self', p_exam: ex });
       location.hash = '#/t/' + r.code;   /* the test opens on its instructions: it starts only when you press Start */
     } catch (e) { toast(e.message); btn.disabled = false; }
   };
@@ -1225,7 +1236,7 @@ async function pagePersonal(arg) {
     papersOf(B, exam).forEach(pp => { const nm = pp.qs.filter(q => !gradable(q)).length, sj = exam !== 'CBSE 12' && pp.qs.some(q => q.t === 'Subjective');   /* a paper with subjective questions (not CBSE) cannot be a quiz: download only */
       paperBox.append(h('div', { class: 'pp-row' },
         h('div', { class: 'pp-rinfo' }, h('b', { text: pp.label }),
-          h('small', { text: orUnits(pp.qs).length + ' questions · ' + sc.duration_min + ' min' + (sc.rules && +sc.rules.reading_min ? ' + ' + sc.rules.reading_min + ' min reading' : '') + ' · ' + markText(sc) }), sj ? h('small', { class: 'pp-note', text: 'This paper contains subjective questions and can\u2019t be used as a quiz test. Download this paper.' }) : nm ? h('small', { class: 'pp-note', text: nm + ' not auto-marked (no answer key to mark)' }) : null),
+          h('small', { text: (isCuetPaper(pp) ? '50 questions (Section A + B1 or B2, your choice)' : orUnits(pp.qs).length + ' questions') + ' · ' + sc.duration_min + ' min' + (sc.rules && +sc.rules.reading_min ? ' + ' + sc.rules.reading_min + ' min reading' : '') + ' · ' + markText(sc) }), sj ? h('small', { class: 'pp-note', text: 'This paper contains subjective questions and can\u2019t be used as a quiz test. Download this paper.' }) : nm ? h('small', { class: 'pp-note', text: nm + ' not auto-marked (no answer key to mark)' }) : null),
         h('div', { class: 'pp-ract' },
           h('button', { type: 'button', class: 'pp-pdf', title: 'Download or share this paper', 'aria-label': 'Download or share ' + pp.label, 'aria-haspopup': 'menu', html: IC.share, onclick: e => paperMenu(e.currentTarget, pp) }),
           sj ? null : h('button', { type: 'button', class: 'btn pri pp-att', title: 'Opens the instructions first; the timer starts when you press Start', onclick: e => startPaper(pp, e.currentTarget) }, 'Attempt Now')))); });

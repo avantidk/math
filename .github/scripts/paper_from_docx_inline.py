@@ -27,9 +27,39 @@ def pandoc(args, data=None):
 AST = json.loads(pandoc([DOC, '-t', 'json', '--extract-media=' + MEDIA]))
 BLOCKS, API = AST['blocks'], AST['pandoc-api-version']
 
+_SIMPLE = {'Str', 'Space', 'SoftBreak', 'LineBreak', 'Math', 'Strong', 'Emph'}
+
+
+def _inl_md(inl):
+    """inlines -> pandoc-markdown text, or None when something unusual needs pandoc itself"""
+    out = []
+    for x in inl:
+        t = x['t']
+        if t not in _SIMPLE: return None
+        if t == 'Str': out.append(re.sub(r'([\\\\$*])', r'\\\1', x['c']))
+        elif t in ('Space', 'SoftBreak'): out.append(' ')
+        elif t == 'LineBreak': out.append('\\\n')
+        elif t == 'Math':
+            kind, body = x['c'][0]['t'], x['c'][1]
+            if body.strip(): out.append(('$$' + body + '$$') if kind == 'DisplayMath' else ('$' + body + '$'))
+        else:
+            inner = _inl_md(x['c'])
+            if inner is None: return None
+            out.append(('**' + inner + '**') if t == 'Strong' else ('*' + inner + '*'))
+    return ''.join(out)
+
+
+_MD = {}
+
 
 def md(blocks):
-    return pandoc(['-f', 'json', '-t', 'markdown-smart+tex_math_dollars', '--wrap=none'], json.dumps({'pandoc-api-version': API, 'meta': {}, 'blocks': blocks}))
+    """blocks -> markdown (the same text pandoc gives for plain paragraphs, without starting a pandoc process for each one)"""
+    if all(b['t'] in ('Para', 'Plain') for b in blocks):
+        parts = [_inl_md(b['c']) for b in blocks]
+        if all(p is not None for p in parts): return '\n\n'.join(parts) + '\n'
+    doc = json.dumps({'pandoc-api-version': API, 'meta': {}, 'blocks': blocks})
+    if doc not in _MD: _MD[doc] = pandoc(['-f', 'json', '-t', 'markdown-smart+tex_math_dollars', '--wrap=none'], doc)
+    return _MD[doc]
 
 
 UNESC = re.compile(r'\\([\\`*_{}\[\]()#+\-.!|<>~$&%^"\'@])')
@@ -40,7 +70,9 @@ def site(md_text):
     out, i, s = [], 0, md_text
     while i < len(s):
         if s.startswith('$$', i):
-            j = s.find('$$', i + 2); out.append('\\[' + s[i + 2:j].strip() + '\\]'); i = j + 2; continue
+            j = s.find('$$', i + 2)
+            if j < 0: i += 2; continue   # an empty formula ($$ with nothing in it): drop it (this used to loop forever)
+            out.append('\\[' + s[i + 2:j].strip() + '\\]'); i = j + 2; continue
         if s[i] == '$' and (i == 0 or s[i - 1] != '\\'):
             j = i + 1
             while j < len(s) and not (s[j] == '$' and s[j - 1] != '\\'): j += 1
@@ -187,6 +219,7 @@ def flat(blocks, out=None):
                 for r in body[2]: rows.append(r)
                 for r in body[3]: rows.append(r)
             for r in (tb[5][1] if len(tb) > 5 and tb[5] else []): rows.append(r)
+            out.append(('table', [[cell[4] for cell in r[1]] for r in rows]))   # the whole table (rows of cells), then its cells one by one
             for r in rows:
                 for cell in r[1]: out.append(('cell', flat(cell[4])))
     return out
@@ -240,7 +273,7 @@ def units_blocks(units):
 QS_RE = re.compile(r'^(?:Q\.?\s*)?(\d+)\.\s+\S')
 QS2_RE = re.compile(r'^Question\s+(\d+)\b')
 SOLHDR_RE = re.compile(r'^Q(\d+)\.\s*Answer:\s*(.+)$')
-ANS_RE = re.compile(r'^(?:Answer|Ans)\s*[:.]\s*(.*)$', re.I)
+ANS_RE = re.compile(r'^(?:Answer|Ans)\s*[:.]\s*(.*)$', re.I | re.S)
 SOLSTART_RE = re.compile(r'^Sol\s*[:.]', re.I)
 
 
@@ -325,10 +358,49 @@ def take_note(first):
 
 
 qs, sols, solimgs, solpart = {}, {}, {}, {}
-units = flat(BLOCKS)
+units0 = flat(BLOCKS)
+DIR_RE = re.compile(r'^Directions? for Questions?\s+(.+?)\s*(?:\(|:|$)', re.I)
+
+
+def split_lines(u):
+    """a paragraph that starts with "Ans: (C)" or "Directions for Questions 1 and 2:" and goes on after a line break: two paragraphs"""
+    t = plain(u).strip()
+    if not (re.match(r'^(?:Answer|Ans)\s*[:.]', t, re.I) or DIR_RE.match(t)): return [u]
+    c = u['c']; k = next((i for i, x in enumerate(c) if x['t'] == 'LineBreak'), None)
+    if k is None: return [u]
+    rest = c[k + 1:]
+    while rest and rest[0]['t'] in ('Space', 'SoftBreak', 'LineBreak'): rest = rest[1:]
+    return [{'t': u['t'], 'c': c[:k]}] + ([{'t': u['t'], 'c': rest}] if rest else [])
+
+
+units = []
+for kind, u in units0:
+    if kind == 'p': units += [('p', x) for x in split_lines(u)]
+    else: units.append((kind, u))
+
+
+def dir_numbers(spec):
+    m = re.match(r'^(\d+)\s*(?:to|-|\u2013)\s*(\d+)', spec)
+    if m: return list(range(int(m.group(1)), int(m.group(2)) + 1))
+    return [int(x) for x in re.findall(r'\d+', spec)]
+
+
+stems, stem_cur = {}, None   # question number -> shared stem text ("Directions for Questions n and m")
 expected, cur, mode, cur_sol = 1, None, 'pre', None
 for kind, u in units:
     txt = plain(u).strip() if kind == 'p' else ''
+    if kind == 'p' and DIR_RE.match(txt):
+        stem_cur = {'nums': dir_numbers(DIR_RE.match(txt).group(1)), 'blocks': []}; mode = 'stem'; continue
+    if mode == 'stem':
+        if kind == 'p' and (QS_RE.match(txt) or QS2_RE.match(txt)) and int((QS_RE.match(txt) or QS2_RE.match(txt)).group(1)) == expected:
+            sx = blocks_text(stem_cur['blocks'])
+            for nn in stem_cur['nums']: stems[nn] = sx
+            mode = 'q-pending'
+        else:
+            if kind == 'p':
+                if has_image(u): stem_cur['blocks'].append(strip_images(u))
+                else: stem_cur['blocks'].append(u)
+            continue
     if kind == 'p':
         mh = SOLHDR_RE.match(txt)
         if mh and int(mh.group(1)) in qs and qs[int(mh.group(1))].get('ans') is None:
@@ -390,6 +462,7 @@ for kind, u in units:
             cur['opts'].append([x for x in ub]); mode = 'opts'
         continue
 
+print(f'parsed {len(qs)} questions', file=sys.stderr, flush=True)
 if not qs: raise SystemExit('No question was read from the document. Nothing was written.')
 
 # ---- normalise text for matching
@@ -422,12 +495,33 @@ def qtext_of(q):
 old = {r['id']: r for r in json.load(open(OLD, encoding='utf-8'))}
 newt = {n: norm(qtext_of(q) + ' ' + ' '.join(opt_text(o) for o in q['opts'])) for n, q in qs.items()}
 oldt = {i: norm(r['question'] + ' ' + ' '.join(r.get('options') or [])) for i, r in old.items()}
-pairs = sorted(((SequenceMatcher(None, newt[n], oldt[i], autojunk=False).ratio() + (0.02 if str(qs[n]['n']) == str(old[i]['qno']) else 0), n, i) for n in qs for i in old), reverse=True)
+def grams(t, k=4): return {t[i:i + k] for i in range(max(1, len(t) - k + 1))}
+oldg = {i: grams(t) for i, t in oldt.items()}
+pairs = []
+for n in qs:   # a quick n-gram overlap picks the best few candidates; only those are compared precisely (120 x 120 full comparisons are too slow)
+    g = grams(newt[n]); cand = sorted(old, key=lambda i: -len(g & oldg[i]) / (len(g | oldg[i]) or 1))[:4]
+    if any(str(qs[n]['n']) == str(old[i]['qno']) for i in old) and not any(str(qs[n]['n']) == str(old[i]['qno']) for i in cand):
+        cand += [i for i in old if str(qs[n]['n']) == str(old[i]['qno'])][:1]
+    for i in cand: pairs.append((SequenceMatcher(None, newt[n], oldt[i], autojunk=False).ratio() + (0.02 if str(qs[n]['n']) == str(old[i]['qno']) else 0), n, i))
+pairs.sort(reverse=True)
 match, used = {}, set()
 for sc, n, i in pairs:
     if n in match or i in used: continue
     match[n] = (i, sc); used.add(i)
+for n in qs:
+    if n not in match:
+        free = [i for i in old if i not in used]
+        if not free: raise SystemExit(f'document Q{n}: no free record left to match')
+        i = max(free, key=lambda i: SequenceMatcher(None, newt[n], oldt[i], autojunk=False).ratio())
+        match[n] = (i, SequenceMatcher(None, newt[n], oldt[i], autojunk=False).ratio()); used.add(i)
 
+if os.environ.get('MATCH_BY') == 'number':   # the file and the bank use the same numbers (NDA, KCET...): match by number; the text similarity is only reported as a check
+    byq = {str(r['qno']): i for i, r in old.items()}; match, used = {}, set()
+    for n in qs:
+        i = byq.get(str(n))
+        if i: match[n] = (i, SequenceMatcher(None, newt[n], oldt[i], autojunk=False).ratio()); used.add(i)
+    if len(match) != len(qs): raise SystemExit('MATCH_BY=number: some document numbers have no record with that number')
+print(f'matched {len(match)} questions', file=sys.stderr, flush=True)
 report = []
 recs, solout, figs = [], {}, {}
 TYPEOF = lambda q, o: 'Numerical' if not q['opts'] and re.fullmatch(r'-?\d+(\.\d+)?( to -?\d+(\.\d+)?)?', str(q['ans'] or '')) else (o.get('type') if o.get('type') in ('MSQ',) and q['opts'] else 'MCQ')
@@ -441,7 +535,9 @@ for n in sorted(qs):
         ans = ans.split(',')[0]   # owner's order: the first option listed is the answer
     if ans is None: report.append(f'WARNING doc Q{n}: no answer found')
     q['ans_used'] = ans
-    r.update({'type': typ, 'question': qtext_of(q), 'options': opts, 'answer': ans, 'qno': n})   # the question number is the document's (owner's order)
+    qtxt = qtext_of(q)
+    if n in stems and stems[n]: qtxt = 'Para: ' + clean_math(strip_notes(stems[n])) + '\n' + qtxt
+    r.update({'type': typ, 'question': qtxt, 'options': opts, 'answer': ans, 'qno': n})   # the question number is the document's (owner's order)
     r.pop('section_note', None)
     recs.append(r)
     sol = strip_notes(clean_math('\n'.join(sols.get(n, q['sol'])))).strip()
