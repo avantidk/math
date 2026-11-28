@@ -169,7 +169,9 @@ html.plan-free .main :not(input):not(textarea):not(select) { -webkit-user-select
 .pt-qh strong { color: var(--ink); }
 .pt-qmeta { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
 .pt-qt { color: var(--ink); line-height: 1.6; overflow-wrap: anywhere; }
-.pt-fig { display: block; max-width: min(100%, 360px); height: auto; background: #fff; border-radius: 8px; border: 1px solid var(--rule); }
+:root { --fig-max-w: 360px; --fig-max-h: 260px; --fig-min-w: 140px; }
+.pt-fig { display: block; width: auto; height: auto; max-width: min(100%, var(--fig-max-w, 360px)) !important; max-height: var(--fig-max-h, 260px) !important; min-width: min(100%, var(--fig-min-w, 140px)); object-fit: contain; margin-left: auto; margin-right: auto; }
+.pt-fig { background: #fff; border-radius: 8px; border: 1px solid var(--rule); margin-left: 0; margin-right: 0; }
 .pt-opts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 6px; }
 .pt-opt { display: flex; gap: 8px; align-items: center; padding: 7px 10px; border-radius: 9px; border: 1px solid var(--rule); color: var(--ink); overflow-x: auto; }
 .pt-opt b { color: var(--muted); }

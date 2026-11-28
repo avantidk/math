@@ -1,5 +1,12 @@
 [
   {
+    "v": "1083",
+    "date": "28 Nov 2026",
+    "items": [
+      "Figures: every picture in a question (dashboard lists, test screen, question bank) now fits one standard size: at most 360 px wide and 260 px tall, never narrower than 140 px, with its proportions kept. Large board-paper pictures no longer fill the screen."
+    ]
+  },
+  {
     "v": "1082",
     "date": "28 Nov 2026",
     "items": [

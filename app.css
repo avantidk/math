@@ -104,6 +104,7 @@ textarea{min-height:90px;resize:vertical}
 .sq .stem{white-space:pre-line;overflow-wrap:anywhere}
 .sq .tag{color:var(--sheet-muted);font-size:.82em;font-style:italic;margin-left:.3em;white-space:nowrap}
 .sq .fig{display:block;margin:.4em 0 .2em;max-width:100%;height:auto}
+.sq .fig svg,.sq .fig img{display:block;width:auto;height:auto;max-width:min(100%,360px)!important;max-height:260px!important;min-width:min(100%,140px);object-fit:contain}
 .sq .opts{display:grid;gap:.25em .8em;margin-top:.4em}
 .sq .opts.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .sq .opts.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
