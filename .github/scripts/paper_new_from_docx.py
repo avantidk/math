@@ -403,8 +403,14 @@ def labelled(letter, blocks):
 def restart_options(cur, label):
     """statements (A) to (D) came first and the real choices are (1) to (4): the lettered lines go back into the stem and the numbered ones become the options A to D"""
     if label == '1' and cur.get('letter') and len(cur['opts']) >= 2:
-        for k, ob in enumerate(cur['opts']): cur['stem'] += labelled(chr(65 + k), ob)
-        cur['opts'] = []; cur['letter'] = False
+        for k, ob in enumerate(cur['opts']): cur['stem'] += labelled(str(k + 1), ob)   # owner's order: the statements are numbered (1) to (4)
+        cur['opts'] = []; cur['letter'] = False; cur['relabel'] = True
+
+
+def relabel_text(t):
+    """(A) -> (1), (B) -> (2) ... in plain text (never inside a formula): the choices and the solution refer to the numbered statements"""
+    parts = re.split(r'(\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\])', t)
+    return ''.join(p if i % 2 else re.sub(r'\(([A-D])\)', lambda m: '(' + str(ord(m.group(1)) - 64) + ')', p) for i, p in enumerate(parts))
 
 qs, order = {}, []
 skip_cells = 0
@@ -516,6 +522,7 @@ for key in order:
         lines = stem.split('\n'); tail = [l for l in lines if l.startswith('Choose the correct')]; stem = '\n'.join(l for l in lines if not l.startswith('Choose the correct'))
         stem = stem.rstrip(':').rstrip() + '\n' + heads[0] + ':\n' + '\n'.join(cols[0]) + '\n' + heads[1] + ':\n' + '\n'.join(cols[1]) + ('\n' + '\n'.join(tail) if tail else '')
     opts = [opt_text(x) for x in q['opts']]
+    if q.get('relabel'): opts = [relabel_text(o) for o in opts]
     a = (q['ans'] or '').replace('*', '')
     letters = re.findall(r'\(([A-E1-5])\)', a.split('|')[0] if KIND == 'cbse' else a)
     letters = [LET.get(x, x) for x in letters]
@@ -549,6 +556,7 @@ for key in order:
     if q['qimgs']: pass
     recs.append(r)
     sol = strip_notes(clean_math('\n'.join(q['sol']))).strip()
+    if q.get('relabel'): sol = relabel_text(sol)
     if sol: solout[rid] = sol
     if q['qimgs']: figs[rid] = fig_of(q['qimgs'][0])
     if q['solimgs']: figs[rid + '#sol'] = fig_of(q['solimgs'][0])
