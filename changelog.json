@@ -1,5 +1,12 @@
 [
   {
+    "v": "1096",
+    "date": "29 Nov 2026",
+    "items": [
+      "Test page: written-answer (Subjective) questions and papers no longer show any \"not auto-marked\" or \"subjective questions\" message; they are not part of tests, only of downloads."
+    ]
+  },
+  {
     "v": "1095",
     "date": "29 Nov 2026",
     "items": [
