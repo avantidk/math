@@ -312,6 +312,24 @@ def clean_math(t):
 
 
 
+BOARD_RE = re.compile(r'KEA|official(?:/printed)? (?:printed |answer |KEA )?(?:key|paper)|answer key|misprint|provisional|Grace Mark|printed paper', re.I)
+
+
+def board_remarks(t):
+    """sentences and bracketed asides about the board's key, a misprint or a grace mark are editorial remarks about the source paper: removed (formulas are protected while splitting)"""
+    out = []
+    for line in t.split('\n'):
+        if not BOARD_RE.search(line): out.append(line); continue
+        maths = []
+        def hold(m): maths.append(m.group(0)); return '\u27e6%d\u27e7' % (len(maths) - 1)
+        L = re.sub(r'\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]', hold, line)
+        L = re.sub(r'\s*\([^()]*(?:KEA|official|provisional|printed)[^()]*\)', '', L)
+        L = ' '.join(sn for sn in re.split(r'(?<=[.!?])\s+', L) if not BOARD_RE.search(sn))
+        L = re.sub('\u27e6(\\d+)\u27e7', lambda m: maths[int(m.group(1))], L)
+        out.append(L)
+    return '\n'.join(x for x in out if x.strip() or x == '')
+
+
 def strip_notes(t):
     """remove every editorial "(Note: ...)" (owner's order: such lines never go into the bank); formulas inside are skipped when matching the closing bracket"""
     out, i = [], 0
@@ -331,6 +349,9 @@ def strip_notes(t):
         if k < len(t) and t[k] != '\n' and out and out[-1] and not out[-1].endswith('\n'): out.append(' ')
         i = k
     t = ''.join(out)
+    t = re.sub(r'(?m)^[ \t]*(?:\d+\.\s*)?\**Note on [^\n]*(?:\n|$)', '', t)
+    t = re.sub(r'(?mi)^[ \t]*(?:\d+\.\s*)?\**Note\b[^\n]*(?:KEA|official|answer key|typo|printed|Excluded|Grace)[^\n]*(?:\n|$)', '', t)   # a "Note: ..." line about the board's key, a misprint or an exclusion   # a whole line "Note on Official KEA Key ...": a remark about the source file or its official key, never stored
+    t = board_remarks(t)
     t = re.sub(r'[ \t]+\n', '\n', t); t = re.sub(r'\n{2,}', '\n', t)
     return t.strip()
 
@@ -410,16 +431,52 @@ for kind, u in units0:
     if kind == 'p': units += [('p', x) for x in split_multi(u)]
     else: units.append((kind, u))
 
+STEM_RE = re.compile(r'(?is)^\W*(?:directions?\b[^:]{0,80}|consider the following\b[^:]{0,80}|read the following\b[^:]{0,80}|for the next\b[^:]{0,80}|the following\b[^:]{0,40}\bitems?\b[^:]{0,60})\bitems?\b')
+WORDN = {'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6, 'seven': 7}
+
+
+def stem_count(t):
+    m = re.search(r'\(\s*0?(\d)\s*\)', t[:200])
+    if m: return int(m.group(1))
+    m = re.search(r'\b(two|three|four|five|six|seven)\b', t[:200], re.I)
+    return WORDN.get(m.group(1).lower(), 2) if m else 2
+
+
+def strip_intro(t):
+    prev = None
+    while prev != t:
+        prev = t; t = re.sub(r'(?is)^\W*(?:directions?|consider the following|read the following|for the next)[^:]{0,160}:\s*', '', t, count=1)
+    return t.strip()
+
+
+stems, stem_cur = {}, None
 qs, order = {}, []
 keytab = {}      # sec layout: n -> (answer, topic, chapter)
 sols = {}
 cur, mode, skip_cells, list_cells = None, 'pre', 0, 0
 HDR = re.compile(r'^Question\s+(\d+)\.\s*\[([^\]]*)\]\s*$')
-SOLH = re.compile(r'^(\d+)\.\s*Sol\s*:\s*Option\s*\(([a-eA-E])\)\s*is correct\.?\s*(?:\[(.*)\])?\s*$', re.S)
+SOLH = re.compile(r'^(\d+)\.\s*Sol\s*:\s*(?:Option\s*\(([a-eA-E])\)\s*is correct|(Bonus))\.?\s*(?:\[(.*)\])?\s*$', re.S | re.I)
 section = 0
 expected = 1
 for kind, u in units:
     txt = plain(u).strip() if kind == 'p' else ''
+    if kind == 'p' and re.match(r'^\W*(Master Answer Key|Answer Key|VERIFIED)', txt, re.I) and LAYOUT == 'hdr': mode = 'skip'
+    if mode == 'skip': continue
+    def is_qstart(t):
+        if LAYOUT == 'hdr': return bool(HDR.match(t))
+        mq_ = re.match(r'^(\d+)\.\s+\S', t); return bool(mq_) and int(mq_.group(1)) == expected
+    if kind == 'p' and (LAYOUT == 'hdr' or section == 1) and mode != 'stem' and STEM_RE.match(txt) and not re.match(r'^(Answer|Ans|Explanation|Sol)\b', txt, re.I):
+        stem_cur = {'blocks': [u], 'n': stem_count(txt)}; mode = 'stem'; continue
+    if mode == 'stem':
+        if kind == 'p' and is_qstart(txt):
+            first_n = (int(HDR.match(txt).group(1)) if LAYOUT == 'hdr' else expected)
+            st = strip_intro(' \n'.join(blocks_text([b]) for b in stem_cur['blocks']))
+            st = re.sub(r'(?m)^\s*\*+\s*$\n?', '', st).strip(' *\n')
+            for k_ in range(stem_cur['n']): stems[first_n + k_] = st
+            mode = 'q'
+        else:
+            if kind == 'p': stem_cur['blocks'].append(strip_images(u) if has_image(u) else u)
+            continue
     if kind == 'p' and LAYOUT == 'sec':
         ms = re.match(r'^SECTION\s*(\d)', txt)
         if ms: section = int(ms.group(1)); mode = 'pre' if section != 1 else 'pre'; cur = None; expected = 1 if section == 1 else expected; continue
@@ -440,12 +497,12 @@ for kind, u in units:
         for r in u:
             cells = [' '.join(plain(b) for b in c).strip() for c in r]
             if len(cells) >= 4 and re.fullmatch(r'\d+', re.sub(r'[*\s]', '', cells[0])):
-                keytab[int(re.sub(r'[*\s]', '', cells[0]))] = (re.sub(r'[^a-eA-E]', '', cells[1])[:1].upper(), cells[2], cells[3])
+                keytab[int(re.sub(r'[*\s]', '', cells[0]))] = (('BONUS' if re.search('bonus', cells[1], re.I) else re.sub(r'[^a-eA-E]', '', cells[1])[:1].upper()), cells[2], cells[3])
         continue
     elif section == 3 and kind == 'p':
         m3 = SOLH.match(txt)
         if m3:
-            n = int(m3.group(1)); cur_sol = n; sols[n] = {'ans': m3.group(2).upper(), 'lab': m3.group(3) or '', 'parts': [], 'imgs': []}; mode = 'sol3'; continue
+            n = int(m3.group(1)); cur_sol = n; sols[n] = {'ans': ('BONUS' if m3.group(3) else m3.group(2).upper()), 'lab': m3.group(4) or '', 'parts': [], 'imgs': []}; mode = 'sol3'; continue
     if section == 3 and mode == 'sol3' and kind == 'p':
         u2 = u
         if has_image(u2): sols[cur_sol]['imgs'] += images_of(u2); sols[cur_sol]['parts'].append('{{solfig}}'); u2 = strip_images(u2)
@@ -456,7 +513,7 @@ for kind, u in units:
     if kind == 'p':
         am = re.match(r'^(?:Answer|Ans)\s*[:.]\s*(.*)$', txt, re.I | re.S)
         if am and mode in ('q', 'opts'):
-            lt = re.findall(r'\(([A-Ea-e])\)', am.group(1)); cur['ans'] = lt[0].upper() if lt else None; mode = 'sol'; continue
+            lt = re.findall(r'\(([A-Ea-e])\)', am.group(1)); cur['ans'] = 'BONUS' if re.search(r'bonus|grace', am.group(1), re.I) else (lt[0].upper() if lt else None); mode = 'sol'; continue
         if re.match(r'^(?:Explanation|Sol)\s*[:.]', txt, re.I) and mode in ('q', 'opts', 'sol'):
             u = strip_label(u, re.compile(r'^(?:Explanation|Sol)\s*[:.]\s*', re.I)); txt = plain(u).strip(); mode = 'sol'
             if not txt and not has_image(u): continue
@@ -504,6 +561,7 @@ for n in sorted(qs):
             if s3['imgs']: q['solimgs'] += s3['imgs']
     else: solt = '\n'.join(q['sol'])
     stem = blocks_text(q['stem']); opts = [opt_text(x) for x in q['opts']]
+    if n in stems and stems[n]: stem = 'Para: ' + stems[n] + '\n' + stem
     if len(opts) != 4: report.append(f'WARNING Q{n}: {len(opts)} options')
     if not ans: report.append(f'WARNING Q{n}: no answer')
     rec = {'id': rid, 'source': 'PYQ', 'exam': META['exam'], 'year': META['year'], 'session': META['session'], 'paper': META['paper'], 'qno': n, 'type': 'MCQ', 'class': None,

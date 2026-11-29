@@ -314,6 +314,24 @@ def clean_math(t):
 
 
 
+BOARD_RE = re.compile(r'KEA|official(?:/printed)? (?:printed |answer |KEA )?(?:key|paper)|answer key|misprint|provisional|Grace Mark|printed paper', re.I)
+
+
+def board_remarks(t):
+    """sentences and bracketed asides about the board's key, a misprint or a grace mark are editorial remarks about the source paper: removed (formulas are protected while splitting)"""
+    out = []
+    for line in t.split('\n'):
+        if not BOARD_RE.search(line): out.append(line); continue
+        maths = []
+        def hold(m): maths.append(m.group(0)); return '\u27e6%d\u27e7' % (len(maths) - 1)
+        L = re.sub(r'\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]', hold, line)
+        L = re.sub(r'\s*\([^()]*(?:KEA|official|provisional|printed)[^()]*\)', '', L)
+        L = ' '.join(sn for sn in re.split(r'(?<=[.!?])\s+', L) if not BOARD_RE.search(sn))
+        L = re.sub('\u27e6(\\d+)\u27e7', lambda m: maths[int(m.group(1))], L)
+        out.append(L)
+    return '\n'.join(x for x in out if x.strip() or x == '')
+
+
 def strip_notes(t):
     """remove every editorial "(Note: ...)" (owner's order: such lines never go into the bank); formulas inside are skipped when matching the closing bracket"""
     out, i = [], 0
@@ -333,6 +351,9 @@ def strip_notes(t):
         if k < len(t) and t[k] != '\n' and out and out[-1] and not out[-1].endswith('\n'): out.append(' ')
         i = k
     t = ''.join(out)
+    t = re.sub(r'(?m)^[ \t]*(?:\d+\.\s*)?\**Note on [^\n]*(?:\n|$)', '', t)
+    t = re.sub(r'(?mi)^[ \t]*(?:\d+\.\s*)?\**Note\b[^\n]*(?:KEA|official|answer key|typo|printed|Excluded|Grace)[^\n]*(?:\n|$)', '', t)   # a "Note: ..." line about the board's key, a misprint or an exclusion   # a whole line "Note on Official KEA Key ...": a remark about the source file or its official key, never stored
+    t = board_remarks(t)
     t = re.sub(r'[ \t]+\n', '\n', t); t = re.sub(r'\n{2,}', '\n', t)
     return t.strip()
 

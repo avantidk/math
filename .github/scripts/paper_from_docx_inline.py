@@ -325,7 +325,7 @@ def clean_math(t):
 
 
 
-BOARD_RE = re.compile(r'KEA|official (?:printed |answer |KEA )?(?:key|paper)|misprint|provisional|Grace Mark|printed paper', re.I)
+BOARD_RE = re.compile(r'KEA|official(?:/printed)? (?:printed |answer |KEA )?(?:key|paper)|answer key|misprint|provisional|Grace Mark|printed paper', re.I)
 
 
 def board_remarks(t):
