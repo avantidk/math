@@ -1,5 +1,14 @@
 [
   {
+    "v": "1104",
+    "date": "29 Nov 2026",
+    "items": [
+      "Clean web addresses: every public page is now one file and opens without a slash or .html (for example /maths/circle, /exams/jee-main, /q/<question>). Links, sitemaps and canonical addresses were all updated.",
+      "Question pages (/q/): every previous-year question now has a page, also the written-answer ones and every copy of a repeated question; a repeated question carries a red \"Repeated question\" tag that says where else it was asked.",
+      "The page-not-found (404) page was redesigned."
+    ]
+  },
+  {
     "v": "1103",
     "date": "29 Nov 2026",
     "items": [

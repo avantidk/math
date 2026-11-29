@@ -1075,11 +1075,16 @@ def contact_page():
 
 def not_found_page():
     I = '/'
-    cards = [('Home', 'The home page', I), ('Exams', 'JEE Main, JEE Advanced, KCET, NDA, IAT and more', I + 'exams/'), ('Math chapters', 'All chapters with question counts', I + 'maths/'),
-             ('Syllabus priority', 'Which chapters are asked most', I + 'syllabus-priority/'), ('Contact us', 'Tell us what you were looking for', I + 'contact/')]
-    items = ''.join(f'<li><a href="{h}">{E(t)}</a><span>{E(d)}</span></li>' for t, d, h in cards)
-    main = f"""<p class="pg-lead">The page you opened does not exist, or it has moved.</p><p>Try one of these instead:</p><ul class="pg-chlist exam-list">{items}</ul>"""
-    body = band('<a href="/">Home</a> &rsaquo; <span aria-current="page">Page not found</span>', 'Page not found') + '\n' + grid(main, 0, up=I)
+    cards = [('Exams', 'JEE Main, JEE Advanced, KCET, NDA, IAT and more', I + 'exams/'), ('Math chapters', 'All chapters with question counts', I + 'maths/'),
+             ('Most important questions', 'Repeated and sure-shot JEE Main questions', I + 'most-important/jee-main/'), ('Syllabus priority', 'Which chapters are asked the most', I + 'syllabus-priority/'),
+             ('Plans', 'Free, Premium and Avanti plans', I + '#plans'), ('Contact us', 'Tell us what you were looking for', I + 'contact/')]
+    items = ''.join(f'<a class="nf-card" href="{h}"><b>{E(t)}</b><span>{E(d)}</span></a>' for t, d, h in cards)
+    body = (f'<main id="main"><section class="nf"><div class="nf-sym" aria-hidden="true"><i>&sum;</i><i>&int;</i><i>&pi;</i><i>&radic;</i><i>&infin;</i><i>&theta;</i></div>'
+            f'<div class="swrap nf-in"><p class="nf-code">404</p><h1>This page took a wrong turn</h1>'
+            f'<p class="nf-sub">The page you opened does not exist, or it has moved. Let\u2019s get you back to practising.</p>'
+            f'<p class="nf-btns"><a class="sb sb-gold sb-lg" href="{I}">Go to the home page</a><a class="sb sb-lg nf-alt when-in" href="{I}dashboard">Open your dashboard</a>'
+            f'<a class="sb sb-lg nf-alt when-out" data-login href="#login" rel="nofollow">Login</a></p></div></section>'
+            f'<div class="swrap nf-wrap"><h2 class="nf-h">Or try one of these</h2><div class="nf-grid">{items}</div></div></main>')
     return page('Page not found | अंक-IT', 'This page does not exist or has moved. Try the home page, the exams, the math chapters or the syllabus priority on अंक-IT instead.', None, body, 0, up=I, noindex=True)
 
 def privacy_page():
@@ -1399,7 +1404,39 @@ def sitemap():
     body = ''.join(f'<url><loc>{u}</loc><priority>{p}</priority></url>\n' for u, p in urls)   # no lastmod: a build date on every URL tells search engines nothing
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}</urlset>\n'
 
+def clean_url(u, basedir=''):
+    """Clean addresses (owner's order, 29 Nov 2026): a page is the file name.html and opens at /name (no .html, no folder, no trailing slash).
+    Every link is made root-absolute and loses a trailing slash / index.html; `basedir` is the folder the page used to live in (page a/b/index.html -> 'a/b')."""
+    import posixpath
+    if u.startswith(SITE): u, site = u[len(SITE):] or '/', SITE
+    else: site = ''
+    if not u or u.startswith('#') or u.startswith('//') or re.match(r'^[a-zA-Z][a-zA-Z0-9+.-]*:', u): return (site + u) if site else u
+    path, suf = re.match(r'^([^?#]*)(.*)$', u).groups()
+    if not path: return u
+    slash = path.endswith('/')
+    if not path.startswith('/'): path = posixpath.normpath(posixpath.join('/' + basedir, path)) + ('/' if slash and not path.endswith('/') else '')
+    elif path != '/': path = posixpath.normpath(path) + ('/' if slash else '')
+    if path.endswith('/index.html'): path = path[:-10]
+    if len(path) > 1 and path.endswith('/'): path = path[:-1]
+    return site + path + suf
+
+
+def clean_text(text, basedir=''):
+    text = re.sub(r'\b(href|src)="([^"]*)"', lambda m: f'{m.group(1)}="{clean_url(m.group(2), basedir)}"', text)
+    text = re.sub(r'(http-equiv="refresh" content="0;url=)([^"]*)"', lambda m: f'{m.group(1)}{clean_url(m.group(2), basedir)}"', text)
+    text = re.sub(re.escape(SITE) + r'(/[^"\s<>\']+)/(?=["<\'\s])', lambda m: SITE + m.group(1), text)   # canonical, og:url, JSON-LD, sitemap <loc>
+    return text
+
+
+def flat_path(path):
+    return path[:-len('/index.html')] + '.html' if path.endswith('/index.html') else path
+
+
 def write(path, text):
+    """a/b/index.html is written as a/b.html (no folder only to hold one index.html) and its links are made clean (see clean_url)."""
+    if path.endswith('.html') or path.endswith('.xml'):
+        text = clean_text(text, os.path.dirname(path) if path.endswith('/index.html') else '')
+        path = flat_path(path)
     os.makedirs(os.path.dirname(path) or '.', exist_ok=True)
     open(path, 'w', encoding='utf-8').write(text)
 

@@ -156,7 +156,7 @@ function shell() {
   });
 }
 /* the four chart buttons of the top bar open the matching public page (no question in them) inside a pop-up, for every plan */
-const PANELS = { heroov: ['Mathematics Bank: Question Counts', 'question-counts/'], overview: ['Chapter-wise Count', 'chapter-wise-count/'], syl: ['Syllabus Priority', 'syllabus-priority/'], wchart: ['Chapter Weightage', 'chapter-weightage/'] };
+const PANELS = { heroov: ['Mathematics Bank: Question Counts', 'question-counts'], overview: ['Chapter-wise Count', 'chapter-wise-count'], syl: ['Syllabus Priority', 'syllabus-priority'], wchart: ['Chapter Weightage', 'chapter-weightage'] };
 let COLL = false; try { COLL = localStorage.getItem('d-side-collapsed') === '1'; } catch (e) { /* default open */ }
 const PANEL_IC = svg('<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M9.5 4.5v15"/>');
 function applyColl() { const b = $('.d-body'); if (b) b.classList.toggle('d-collapsed', COLL); document.querySelectorAll('.d-colbtn').forEach(x => { x.setAttribute('aria-pressed', String(COLL)); x.title = COLL ? 'Show the menu' : 'Hide the menu'; x.setAttribute('aria-label', x.title); }); }
@@ -377,7 +377,7 @@ function viewHome() {
       h('div', { class: 'dh-cta' }, h('a', { class: 'btn dh-gold', href: '#d/pyq', text: 'Practise PYQs' }), h('a', { class: 'btn dh-ghost', href: '#/modes', text: 'Take a test' }))),
     h('div', { class: 'dh-stats' }, stat3(num(solved), 'Questions attempted'), stat3(solved ? pct(right, solved) + '%' : '—', 'Accuracy'), stat3(num(D.sum.bookmarks.length), 'Bookmarked')));
   const soon = UPCOMING.map(([n, d, sl]) => ({ n, d, sl, k: days(d) })).filter(x => x.k > 0);
-  const strip = soon.length ? h('section', { class: 'dh-soon', 'aria-label': 'Upcoming exams' }, soon.map(x => h('a', { class: 'dh-ex', href: 'exams/' + x.sl + '/', title: 'Dates, safe scores and pattern' },
+  const strip = soon.length ? h('section', { class: 'dh-soon', 'aria-label': 'Upcoming exams' }, soon.map(x => h('a', { class: 'dh-ex', href: 'exams/' + x.sl, title: 'Dates, safe scores and pattern' },
     h('span', { class: 'dh-days' }, h('b', { text: String(x.k) }), h('i', { text: 'days' })), h('span', { class: 'dh-ex-t' }, h('b', { text: x.n }), h('small', { text: new Date(x.d + 'T12:00:00+05:30').toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' }) })), h('span', { class: 'dh-go', html: IC.chev })))) : null;
   const card = (tone, icon, title, sub, meta, o) => h('a', { class: 'dh-card' + (o && o.lock ? ' is-lock' : ''), href: o && o.href ? o.href : '#' + o.go, style: '--tone:' + tone, onclick: o && o.lock ? (e => { e.preventDefault(); location.hash = '#/membership'; }) : null },
     h('span', { class: 'dh-ci', html: icon }), h('b', { class: 'dh-ct', text: title }), h('small', { class: 'dh-cs', text: sub }),

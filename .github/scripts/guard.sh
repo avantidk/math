@@ -61,11 +61,12 @@ fi
 
 # Single-question pages (/q/<slug>/): one question only. Owner's order (29 Nov 2026): the ONLY links to other questions are the "Similar questions" block
 # (at most 4 links, class qp-sim) and the sidebar widget heading (a link to /most-important/<exam>/); a page never lists questions otherwise.
-for f in q/*/index.html; do
+for f in q/*.html; do
   [ -f "$f" ] || continue
   grep -q 'http-equiv="refresh"' "$f" && continue   # a moved-address stub that only points to the new page of the same question
+  me=$(basename "$f" .html)
   rest=$(sed -e 's#<section class="qp-card qp-sim">.*</section>##' "$f")
-  printf '%s' "$rest" | grep -E -o 'href="(\.\./[a-z0-9][^"]*|[^"#]*q/[^"#]*)"' | grep -v -F "/q/$(basename "$(dirname "$f")")/" | grep -v -F 'most-important/' | grep -q . && bad "$f links to another question page outside the Similar questions block."
+  printf '%s' "$rest" | grep -E -o 'href="/q/[^"#]*"' | grep -v -F "href=\"/q/$me\"" | grep -q . && bad "$f links to another question page outside the Similar questions block."
   [ "$(grep -o 'qp-simg' "$f" | wc -l)" -le 1 ] || bad "$f has more than one Similar questions block."
   [ "$(sed -n 's#.*<ul class="qp-simg">\(.*\)</ul>.*#\1#p' "$f" | grep -o '<a ' | wc -l)" -le 4 ] || bad "$f has more than 4 Similar questions links."
   [ "$(grep -c 'class="qp-card qp-qc"\|class="qp-card"' "$f")" -le 3 ] || bad "$f shows more than one question card."

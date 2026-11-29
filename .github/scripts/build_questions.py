@@ -127,6 +127,36 @@ def save_manifest(m):
     json.dump(m, open(MANIFEST, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'), sort_keys=True)
 
 
+def short_label(r):
+    paper = re.sub(r'\s+', ' ', re.sub(r'[()]', ' ', re.sub(r'\b(19|20)\d\d\b', '', str(r.get('paper') or '')))).strip()
+    return f"{r['exam']} {r['year']}" + (f" ({paper})" if paper else '') + f" Q{r['qno']}"
+
+
+@functools.lru_cache(maxsize=None)
+def repeat_index(work):
+    """id -> labels of the other papers that asked the same question again: the same text (any copy), and the hand-made links of must.json (both ways). Plain text only: a /q/ page never links to a copy."""
+    rows = {}
+    d = os.path.join(work, 'pyq')
+    for fn in sorted(os.listdir(d)):
+        for r in _json(os.path.join(d, fn)):
+            if r.get('source') == 'PYQ' and r.get('year'): rows[r['id']] = r
+    norm = lambda r: re.sub(r'[^0-9a-z]+', '', (r['question'] + ' ' + ' '.join(map(str, r.get('options') or []))).lower())
+    groups = {}
+    for i, r in rows.items(): groups.setdefault(norm(r), []).append(i)
+    part = {}
+    for g in groups.values():
+        for i in g: part.setdefault(i, set()).update(x for x in g if x != i)
+    mp = os.path.join(work, 'must.json')
+    if os.path.exists(mp):
+        for ch in json.load(open(mp, encoding='utf-8')):
+            for it in ch.get('i', []):
+                for o in it.get('m', []):
+                    if it['r'] in rows and o in rows:
+                        part.setdefault(it['r'], set()).add(o); part.setdefault(o, set()).add(it['r'])
+    key = lambda i: (int(rows[i].get('year') or 9999), str(rows[i].get('sort_date') or ''), i)
+    return {i: [short_label(rows[x]) for x in sorted(v, key=key)] for i, v in part.items() if v}
+
+
 def importance(work):
     """id -> how many papers asked this question again (size of its group of hand-made links in must.json, both ways). Only questions that are in must.json (or linked from it) count."""
     p = os.path.join(work, 'must.json')
@@ -192,7 +222,7 @@ def build(work, qid, man=None):
     opts = r.get('options') or []
     slug = make_slug(qid, r)
     opts = [str(o) for o in opts]
-    qh, sh, *oh = katex([r['question'], sol or ''] + opts)
+    qh, sh, ah, *oh = katex([r['question'], sol or '', str(r.get('answer') if r.get('answer') is not None else '').strip()] + opts)
     # figures: the question's own figure goes where the text says {{figure}} (else under the text); a solution figure where it says {{solfig}}
     figs = {}
     for key, tag in ((qid, 'fig'), (qid + '#sol', 'solfig')):
@@ -232,6 +262,11 @@ def build(work, qid, man=None):
     dash_btns = (f'<a class="sb sb-gold sb-lg when-in" href="../../dashboard#d/q/{E(qid)}">{dash_label}</a>'
                  f'<a class="sb sb-gold sb-lg when-out" data-login data-next="#d/q/{E(qid)}" href="../../?login=1" rel="nofollow">{dash_label}</a>')
     man = man or {}
+    rep = repeat_index(work).get(qid, []) if is_pyq else []
+    rep_html = ''
+    if rep:
+        shown = '; '.join(E(x) for x in rep[:3]) + (f' and {len(rep) - 3} more' if len(rep) > 3 else '')
+        rep_html = f'<p class="qp-rep"><b>Repeated question</b> &middot; also asked in {shown}</p>'
     sim = similar_of(qid, man)
     sim_html = ''
     if sim:
@@ -247,9 +282,9 @@ def build(work, qid, man=None):
     body = f'''<section class="pg-hero"><div class="swrap"><nav class="pg-crumbs" aria-label="Breadcrumb">{crumbs}</nav><h1>{E(h1)}</h1>
 <p class="qp-meta">{E(exam_h)} &middot; {E(where)} &middot; {E(topic or c["name"])} &middot; Level {E(r.get("difficulty", ""))}</p></div></section>
 <div class="swrap qp-wrap"><main id="main" class="qp-main">
-<article class="qp-card qp-qc"><h2 class="qp-h">Question</h2><div class="qp-q">{qh}</div>
+<article class="qp-card qp-qc"><h2 class="qp-h">Question</h2>{rep_html}<div class="qp-q">{qh}</div>
 {f'<div class="qp-opts {opt_mode(opts)}" data-opts style="--opts-n:{len(opts)}">{opt_html}</div>' if opts else ''}</article>
-<article class="qp-card qp-sol"><h2 class="qp-h">Answer and solution</h2><p class="qp-ans">Correct answer: <b>{E(ans)}</b></p><div class="qp-s">{sh}</div></article>
+<article class="qp-card qp-sol"><h2 class="qp-h">Answer and solution</h2><p class="qp-ans">{"Correct answer" if opts else "Answer"}: {f'<b>{ah}</b>' if len(ans) <= 60 and '\n' not in ans else f'<span class="qp-av">{ah}</span>'}</p><div class="qp-s">{sh}</div></article>
 {sim_html}
 <section class="qp-cta"><h2>Want more questions like this?</h2><p>Practise this chapter with full solutions, DPPs and online tests. Your progress is saved when you sign in.</p>
 <p class="qp-btns">{dash_btns}<a class="sb sb-pri sb-lg qp-alt" href="../../maths/{B.slug(c)}/">{E(c["name"])}: chapter guide</a></p></section>
@@ -307,31 +342,24 @@ def lean_page(title, desc, canon, body, ld, noindex, widget=''):
 
 
 def sitemap(slugs):
-    # every /q/ page already on disk stays listed (one run builds only the ids it is given); the old redirect addresses are left out
+    # every /q/ page already on disk stays listed (one run builds only the ids it is given); redirect stubs and noindex pages are left out
     slugs = set(slugs)
-    qdir = 'q'   # paths are relative to the repository root, like B.write
-    if os.path.isdir(qdir):
-        for d in os.listdir(qdir):
-            f = os.path.join(qdir, d, 'index.html')
-            if os.path.isfile(f):
-                t = open(f, encoding='utf-8').read()
-                if 'http-equiv="refresh"' not in t and 'noindex' not in t: slugs.add(d)
+    if os.path.isdir('q'):
+        for fn in os.listdir('q'):
+            if fn.endswith('.html'):
+                t = open(os.path.join('q', fn), encoding='utf-8').read()
+                if 'http-equiv="refresh"' not in t and 'noindex' not in t: slugs.add(fn[:-5])
     body = ''.join(f'<url><loc>{B.SITE}/q/{x}/</loc><priority>0.5</priority></url>\n' for x in sorted(slugs))
     B.write('sitemap-q.xml', f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}</urlset>\n')
 
 
 def select_ids(work, chapter):
-    """The PYQs of one chapter that get a public page: they have an answer, are not written-answer (Subjective, no options) questions, and a question that appears in several
-    papers gets ONE page, from the oldest paper (the same rule as "Show repeated once")."""
+    """EVERY PYQ of one chapter gets a public page (owner's order, 29 Nov 2026): also the written-answer ones (no options) and every copy of a repeated question; a repeat carries the red tag "Repeated question"."""
     rows = json.load(open(os.path.join(work, 'pyq', chapter + '.json'), encoding='utf-8'))
-    norm = lambda r: re.sub(r'[^0-9a-z]+', '', (r['question'] + ' ' + ' '.join(map(str, r.get('options') or []))).lower())
-    seen, keep, skipped = {}, [], {'no answer': 0, 'written answer': 0, 'repeat': 0}
+    keep, skipped = [], {'no answer': 0}
     for r in sorted((x for x in rows if x.get('source') == 'PYQ'), key=lambda x: (int(x.get('year') or 9999), str(x.get('sort_date') or ''), str(x['paper']), int(x['qno']))):
         if r.get('answer') in (None, ''): skipped['no answer'] += 1; continue
-        if r.get('type') == 'Subjective' and not r.get('options'): skipped['written answer'] += 1; continue
-        k = norm(r)
-        if k in seen: skipped['repeat'] += 1; continue
-        seen[k] = 1; keep.append(r['id'])
+        keep.append(r['id'])
     print('chapter', chapter, ':', len(keep), 'pages;', 'skipped', skipped)
     return keep
 
@@ -342,7 +370,7 @@ def top_of(man, exam):
 
 def write_chrome():
     """q/chrome.js: the site's full top bar (Dashboard, Exams, Resources, Plans, Help, Login) and footer, shared by every /q/ and /most-important/ page; q.js puts them in place of the small static ones, so a page does not carry them (about 8 KB each)."""
-    B.write('q/chrome.js', 'window.QCH=' + json.dumps({'h': B.header(2), 'f': B.footer(2, share=True)}, ensure_ascii=False, separators=(',', ':')) + ';\n')
+    B.write('q/chrome.js', 'window.QCH=' + json.dumps({'h': B.clean_text(B.header(2), 'q/x'), 'f': B.clean_text(B.footer(2, share=True), 'q/x')}, ensure_ascii=False, separators=(',', ':')) + ';\n')
 
 
 def write_widgets(man):
