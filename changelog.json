@@ -1,5 +1,12 @@
 [
   {
+    "v": "1097",
+    "date": "29 Nov 2026",
+    "items": [
+      "Test page: papers with written-answer (Subjective) questions show \"This paper contains subjective questions and can't be used as a quiz test. Download this paper.\" again; no \"not auto-marked\" message is shown for them."
+    ]
+  },
+  {
     "v": "1096",
     "date": "29 Nov 2026",
     "items": [
