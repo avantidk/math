@@ -166,8 +166,10 @@ function render(env, o) {
 
   /* "Repeated in <other paper>": found from the question text (repeatsOf) and from the hand-made links (env.links: must.json), both ways */
   const repLine = (r, x) => {
-    const L = new Set(x.source === 'PYQ' ? repeatsOf(r.id, x) : []); (env.links ? env.links(r.id) : []).forEach(y => { if (y && paperKey(y) !== paperKey(x)) L.add(qLabel(y)); });
-    return L.size ? h('span', { class: 'dl-rep' }, h('b', { text: 'Repeated in ' }), [...L].join(' · ')) : null;
+    const R = new Set(x.source === 'PYQ' ? repeatsOf(r.id, x) : []), S = new Set();   /* same text = "Repeated in"; hand-made links (must.json) are similar questions = "Similar to" */
+    (env.links ? env.links(r.id) : []).forEach(y => { if (y && paperKey(y) !== paperKey(x)) { const t = qLabel(y); if (!R.has(t)) S.add(t); } });
+    const parts = [R.size ? h('span', { class: 'dl-rep' }, h('b', { text: 'Repeated in ' }), [...R].join(' · ')) : null, S.size ? h('span', { class: 'dl-rep' }, h('b', { text: 'Similar to ' }), [...S].join(' · ')) : null].filter(Boolean);
+    return parts.length ? (parts.length === 1 ? parts[0] : h('span', {}, parts[0], ' ', parts[1])) : null;
   };
   /* one compact row */
   function row(r, i) {

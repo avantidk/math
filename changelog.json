@@ -1,5 +1,12 @@
 [
   {
+    "v": "1116",
+    "date": "29 Nov 2026",
+    "items": [
+      "Questions linked by hand as look-alikes (same idea, different numbers) now say \"Similar to ...\" instead of \"Repeated in ...\"; the \"Repeated in\" line stays for questions with the same text."
+    ]
+  },
+  {
     "v": "1115",
     "date": "29 Nov 2026",
     "items": [
