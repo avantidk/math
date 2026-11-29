@@ -500,7 +500,7 @@ def lists_of(rows):
     return cols
 
 
-HDR0 = re.compile(r"^(?:Sec \d+ )?Q\.?(?:\s*No\.?)?(?:\s*\(Official\))?$", re.I)
+HDR0 = re.compile(r"^(?:Sec \d+ )?(?:Official\s+)?Q\.?(?:\s*No\.?)?(?:\s*\(Official\))?$", re.I)
 
 
 def add_blocks(blocks, into):
@@ -572,7 +572,8 @@ def answer_of(txt):
 
 
 keys = {}
-HDR = re.compile(r'^(?:Sec \d+ )?Q\.?(?:\s*No\.?)?(?:\s*\(Official\))?$', re.I)
+HDR = re.compile(r'^(?:Sec \d+ )?(?:Official\s+)?Q\.?(?:\s*No\.?)?(?:\s*\(Official\))?$', re.I)
+keys_f = {}   # label ("11(a)", "7") -> the final answer as formatted text (written-answer papers)
 for rows in keytabs:
     k = width = None
     for r in rows:
@@ -588,6 +589,11 @@ for rows in keytabs:
             grp = cells[g * width:(g + 1) * width]
             if len(grp) >= 2 and grp[0] and re.match(r'^(?:Q\.?\s*)?\d+', grp[0]) and grp[-1]:
                 keys[int(re.search(r'\d+', grp[0]).group(0))] = grp[-1]
+                lab = re.sub(r'^Q\.?\s*', '', grp[0]).strip().lower().replace(' ', ''); lab = re.match(r'\d+(?:\([a-z]\))?', lab)
+                if lab:
+                    at = blocks_text([b for b in tops_of(r[g * width + len(grp) - 1]) if b['t'] in ('Para', 'Plain')])
+                    mm_ = re.fullmatch(r'\\\[(.*)\\\]', at.strip(), re.S)
+                    keys_f[lab.group(0)] = ('\\(' + mm_.group(1).strip() + '\\)') if mm_ and '\\[' not in mm_.group(1) else at
 print('key rows:', len(keys), file=sys.stderr)
 
 def drop_sol(b):
@@ -669,18 +675,21 @@ for kind, b in stream:
             mode = 'sechead'; cur = None; stem_nums = None; continue
         mq = None
         if sec or last_n == 0:
-            for rx in QSTART:
-                m = rx.match(t)
-                if m and int(m.group(1)) == last_n + 1: mq = (int(m.group(1)), rx, m); break
-            msb = SUBQ.match(t) if not mq else None
+            msb = SUBQ.match(t)
             if msb and ((int(msb.group(1)) == last_n + 1 and msb.group(2) == 'a') or (int(msb.group(1)) == last_n and msb.group(2) != 'a')):   # "1. (a)", "1. (b)": the parts of one numbered question are questions of their own
                 mq = (int(msb.group(1)), SUBQ, msb)
+            if not mq:
+                for rx in QSTART:
+                    m = rx.match(t)
+                    if m and int(m.group(1)) == last_n + 1: mq = (int(m.group(1)), rx, m); break
         if mq:
             n_, rx, m = mq
             if sec is None:   # a paper without a SECTION heading: its opening lines (marking scheme) become the paper's note
                 sec = '_'; sections['_'] = {'head': '', 'lines': [x for x in pre if not re.match(r'^Name:', plain(x))], 'marks': None}
             rest = strip_label(b, re.compile(rx.pattern.replace('(?=\\S)', '').replace('(\\d+)', '\\d+', 1))) if m.end() < len(t) else None
-            start_q(n_, rest, sec); continue
+            start_q(n_, rest, sec)
+            if rx is SUBQ: cur['sub'] = m.group(2)
+            continue
         if sec is None:
             pre.append(b); continue
         if STEMHDR.match(t) and sec:
@@ -881,7 +890,11 @@ for n in sorted(qs):
     elif sec_type.get(q['sec']) == 'MSQ' or (ans and ',' in ans): typ = 'MSQ'
     else: typ = 'MCQ'
     if typ == 'Numerical' and ans and re.fullmatch(r'[A-E](,[A-E])*', ans): typ = 'MSQ' if ',' in ans else 'MCQ'
-    if not opts and o.get('type') == 'Subjective': typ = 'Subjective'; opts = list(o.get('options') or []); ans = o.get('answer')   # a written-answer question: the file has no options or letter, the bank's final-answer options stay
+    if not opts and o.get('type') == 'Subjective':   # a written-answer question: the file has no options (owner's order: none are stored): its final answer / result is the answer, from the key
+        typ = 'Subjective'; opts = []
+        lab = (str(q['n']) + '(' + q['sub'] + ')') if q.get('sub') else str(q['n'])
+        fa = keys_f.get(lab) or (clean_math(strip_tags(strip_notes(q['ans']))) if q.get('ans') else None)
+        ans = clean_math(strip_tags(strip_notes(fa))).replace('**', '').strip() if fa else None
     qtxt = qtext_of(q); st = stem_of(n)
     if st: qtxt = 'Para: ' + st + '\n' + qtxt
     r.update({'type': typ, 'question': qtxt, 'options': opts if typ != 'Numerical' else [], 'answer': ans, 'qno': q['n'], 'section': q['sec']})
