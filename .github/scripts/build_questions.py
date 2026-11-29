@@ -266,7 +266,7 @@ def build(work, qid, man=None):
     rep_html = ''
     if rep:
         shown = '; '.join(E(x) for x in rep[:3]) + (f' and {len(rep) - 3} more' if len(rep) > 3 else '')
-        rep_html = f'<p class="qp-rep"><b>Repeated question</b> &middot; also asked in {shown}</p>'
+        rep_html = f'<p class="qp-rep"><b>Similar question</b> &middot; similar to {shown}</p>'
     sim = similar_of(qid, man)
     sim_html = ''
     if sim:
@@ -354,7 +354,7 @@ def sitemap(slugs):
 
 
 def select_ids(work, chapter):
-    """EVERY PYQ of one chapter gets a public page (owner's order, 29 Nov 2026): also the written-answer ones (no options) and every copy of a repeated question; a repeat carries the red tag "Repeated question"."""
+    """EVERY PYQ of one chapter gets a public page (owner's order, 29 Nov 2026): also the written-answer ones (no options) and every copy of a repeated question; a repeat carries the red tag "Similar question"."""
     rows = json.load(open(os.path.join(work, 'pyq', chapter + '.json'), encoding='utf-8'))
     keep, skipped = [], {'no answer': 0}
     for r in sorted((x for x in rows if x.get('source') == 'PYQ'), key=lambda x: (int(x.get('year') or 9999), str(x.get('sort_date') or ''), str(x['paper']), int(x['qno']))):
@@ -399,7 +399,7 @@ def write_hubs(man):
         if len(desc) < B.DESC_MIN: B.ERRORS.append(f'hub description too short: {desc!r}')
         cu = f'{B.SITE}/most-important/{xs}/'
         body = (f'<section class="pg-hero"><div class="swrap"><nav class="pg-crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> &rsaquo; <a href="../../exams/">Exams</a></nav>'
-                f'<h1>Most Important {E(xh)} Maths Questions</h1><p class="qp-meta">Repeated and sure-shot questions &middot; {xh} only &middot; {len(ids)} questions</p></div></section>\n'
+                f'<h1>Most Important {E(xh)} Maths Questions</h1><p class="qp-meta">Similar and sure-shot questions &middot; {xh} only &middot; {len(ids)} questions</p></div></section>\n'
                 f'<div class="swrap qp-hubwrap"><main id="main">{secs}</main></div>')
         ld = [{'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': title, 'url': cu, 'description': desc, 'inLanguage': B.LANG, 'isPartOf': {'@type': 'WebSite', 'name': 'अंक-IT Mathematics Dashboard', 'url': B.SITE + '/'}},
               {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u} for i, (n, u) in enumerate(

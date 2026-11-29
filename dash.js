@@ -352,7 +352,7 @@ const PK_IC = {
   easy: svg('<path d="M7 20.5V10"/><path d="M3.5 11h3.5v9.5H3.5z"/><path d="M7 10.5 11.2 3.8a1.7 1.7 0 0 1 3.1 1.2L13.5 9h5.3a2 2 0 0 1 2 2.4l-1.4 7.2a2.4 2.4 0 0 1-2.4 1.9H7"/>'),
   hard: svg('<path d="m3 20 6.5-11 4 6.5 2.5-4L21 20z"/><path d="m8 11.5 1.5 1.5 1.5-1.5"/>') };
 const PICKS = [
-  { k: 'repeated', t: 'Repeated questions', s: 'Asked again and again in JEE', tone: '#e11d48', icon: PK_IC.repeated, title: 'Repeated Questions', note: 'Questions that came back in a later paper: the most reliable ones to master.', pool: () => D.rows.filter(r => r.P && (D.mustK[r.id] === 'i' || D.mustK[r.id] === 'e')) },
+  { k: 'repeated', t: 'Similar questions', s: 'Same idea, asked again and again in JEE', tone: '#e11d48', icon: PK_IC.repeated, title: 'Similar Questions', note: 'Questions whose look-alikes came back in later papers: the most reliable ones to master.', pool: () => D.rows.filter(r => r.P && (D.mustK[r.id] === 'i' || D.mustK[r.id] === 'e')) },
   { k: 'sure', t: 'Sure-shot questions', s: 'Hand-picked for the next exam', tone: '#d9961a', icon: PK_IC.sure, title: 'Sure-shot Questions', note: 'Hand-picked, high-yield questions: solve every one before the exam.', pool: () => D.rows.filter(r => r.P && D.mustK[r.id] === 'u') },
   { k: 'mix', t: 'Mix-breed questions', s: 'Concepts of 3 or more chapters', tone: '#7c3aed', icon: PK_IC.mix, title: 'Mix-breed Questions', note: 'Each question joins ideas from three or more chapters.', pool: () => D.rows.filter(r => mixIds().has(r.id)) },
   { k: 'adv-easy', t: 'Easiest JEE Advanced', s: 'Level 1 questions of Advanced', tone: '#16a06a', icon: PK_IC.easy, title: 'Easiest JEE Advanced Questions', note: 'Level 1 questions of JEE Advanced: a confident start.', pool: () => D.rows.filter(r => r.ex === 'jee-advanced' && r.d === 'L1') },
@@ -567,7 +567,7 @@ async function markingOf(x) {
   const n = v => String(Number(v)), w = +t.w ? '\u2212' + n(t.w) : '0';
   return '+' + n(t.c) + ' / ' + w + (t.p ? ' (partial marks possible)' : '');
 }
-/* the questions linked as repeats in must.json, as light records (for the "Repeated in" line) */
+/* the questions linked as repeats in must.json, as light records (for the "Similar to" line) */
 const linksOf = id => [...new Set(D.mustM[id] || [])].map(o => { const x = D.ix && D.ix.byId.get(o); return x && x.s === 'P' ? { id: o, source: 'PYQ', exam: x.ex, year: x.y, paper: x.p, qno: x.n } : null; }).filter(Boolean);
 const listEnv = () => ({ D, A, h, main, stat, IC, pct, toast, need, marking: markingOf, links: linksOf, content: window.AvantiContent, mathReady: () => window.AvantiBoot.katex().catch(() => {}) });
 /* a question list inside the dashboard (dash-list.js draws it) */
@@ -591,7 +591,7 @@ function viewList(mode, slug, ch, kind, arg) {
   }
   const sub = [c ? c.chapter : ch, mode === 'pyq' && e ? e.name : 'Practice questions'].join(' · ');   /* the breadcrumb stays in the page for navigation and search, but is not shown on list pages */
   window.DashList.render(listEnv(),
-    { rows: pool, title, sub, seqOrder: mode !== 'pyq', ...(/^must/.test(kind) ? { tone: '#d9961a', icon: IC.star, kicker: 'Must Do · high-yield and repeated', pickOrder: true, groupBy: r => (r.y ? String(r.y) : 'Year not known') } : {}), filters: mode === 'pyq' ? [] : [{ key: 'bk', label: 'Source', values: [...new Set(pool.map(r => r.bk).filter(Boolean))].sort().map(b => [b, b]), get: r => r.bk }],   /* practice questions: in the order of the book (source, exercise, question), with a Source filter */
+    { rows: pool, title, sub, seqOrder: mode !== 'pyq', ...(/^must/.test(kind) ? { tone: '#d9961a', icon: IC.star, kicker: 'Must Do · high-yield and similar', pickOrder: true, groupBy: r => (r.y ? String(r.y) : 'Year not known') } : {}), filters: mode === 'pyq' ? [] : [{ key: 'bk', label: 'Source', values: [...new Set(pool.map(r => r.bk).filter(Boolean))].sort().map(b => [b, b]), get: r => r.bk }],   /* practice questions: in the order of the book (source, exercise, question), with a Source filter */
       head: h('div', { class: 'd-head' }, crumb(mode === 'pyq' ? 'PYQs' : 'Non-PYQs', e && e.name, c ? c.chapter : ch)), practiceLabel: 'Practice ' + what, testLabel: 'Take ' + what + ' Test', emptyText: kind === 'bookmarked' ? 'Tap the bookmark on any question to keep it here.' : 'No questions here yet.',
       startTest: list => launchTestFrom(list, c, mode, e, 20, what.toLowerCase() + ' test', kind === 'all' ? null : title) });
 }
@@ -632,7 +632,7 @@ function viewChapter(mode, slug, ch, section, extra) {
   const ways = h('div', { class: 'ov-ways' },
     way({ title: mode === 'pyq' ? 'All previous year questions' : 'All questions', sub: num(total) + ' questions', icon: IC.clock, go: base + 'all', extra: bar(solved, total) }),
     way({ title: 'Topic-wise', sub: tops.length + ' topics', icon: IC.list, go: base + 'topics' }),
-    mode === 'pyq' ? way({ cls: 'ov-way ov-way-gold', badge: 'Recommended', badgeCls: 'rec', title: 'Must Do', sub: must.length ? num(must.length) + ' high-yield, repeated questions' : 'Not marked for this chapter yet', icon: IC.star, off: !must.length, go: must.length ? base + 'must' : null }) : null,
+    mode === 'pyq' ? way({ cls: 'ov-way ov-way-gold', badge: 'Recommended', badgeCls: 'rec', title: 'Must Do', sub: must.length ? num(must.length) + ' high-yield, similar questions' : 'Not marked for this chapter yet', icon: IC.star, off: !must.length, go: must.length ? base + 'must' : null }) : null,
     way({ title: 'Bookmarked', sub: num(rows.filter(r => D.sum.bookmarks.includes(r.id)).length) + ' saved', icon: IC.mark, go: base + 'bookmarked' }));
   /* difficulty: the split, then the three levels */
   const lvN = LEVELS.map(([L]) => lvl(L).length), lvT = lvN.reduce((x, y) => x + y, 0) || 1;

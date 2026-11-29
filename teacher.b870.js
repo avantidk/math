@@ -1947,7 +1947,7 @@ const GUIDE_HTML = () => `
 </tbody></table></div>
 <p>Upgrade from the profile menu &rarr; Membership. The Help &amp; Support page compares the plans for you.</p>
 <h3 id="gd-home">Dashboard</h3>
-<p>Your home screen: a greeting with your numbers, the exam countdowns, <b>Special picks</b> (repeated questions, sure-shot questions, mix-breed questions), cards for PYQs, Non-PYQs, DPPs, Tests, Handouts and Bookmarks, <b>Your progress</b> (PYQs and Non-PYQs attempted, correct answers) and your recent tests. The left menu always takes you to the same places, plus Bookmarked Qs and Test History.</p>
+<p>Your home screen: a greeting with your numbers, the exam countdowns, <b>Special picks</b> (similar questions, sure-shot questions, mix-breed questions), cards for PYQs, Non-PYQs, DPPs, Tests, Handouts and Bookmarks, <b>Your progress</b> (PYQs and Non-PYQs attempted, correct answers) and your recent tests. The left menu always takes you to the same places, plus Bookmarked Qs and Test History.</p>
 <h3 id="gd-pyq">PYQs</h3>
 <ul>
 <li><b>Path:</b> PYQs &rarr; choose an exam &rarr; choose a chapter. The chapter page has an <b>Overview</b> (your progress, difficulty split, year-wise graph for the last 5 years, table from 2013 and the 5 most important subtopics), <b>All PYQs</b>, <b>Topic-wise Qs</b>, <b>Must Do</b> (high-yield repeated questions), <b>Bookmarked</b> and Test History.</li>
@@ -1969,7 +1969,7 @@ const GUIDE_HTML = () => `
 <ul>
 <li><b>Previous Year Papers:</b> sit a real paper, shift by shift (JEE Main, JEE Advanced, KCET, NDA, IAT), with the real time and real marking.</li>
 <li><b>Chapter Wise Mock:</b> pick a chapter for a mixed test.</li>
-<li><b>Must Solve / Repeated Questions:</b> only the high-yield repeated questions.</li>
+<li><b>Must Solve / Similar Questions:</b> only the high-yield similar questions.</li>
 <li><b>Full Length Mock:</b> a whole exam with its official duration, question count and marking, chapters mixed. <b>JEE Advanced</b> has Paper 1 (Sections 1 to 4: MCQ, MSQ, Numerical, Matching; Match the following is +4 for correct and −1 for incorrect) and Paper 2 (MCQ, MSQ, Numerical and Section 4 with 2 Para questions of 2 parts each), 65 minutes each. <b>NDA</b> questions come chapter by chapter (4 to 5 of a chapter in a row). Sections stay in order and questions are shuffled only inside a section. <b>CBSE Class 12</b> (the 2026 board paper): Sections A to E, 38 questions, 80 marks, 3 hours, no negative marking. In Sections B to E tick every correct step: each correct tick earns an equal share of the marks, all correct ticks earn the full marks, and ticking a wrong step gives 0. Questions with an OR choice are one question: pick (A) or (B) and answer that one.</li>
 <li><b>Create Your Practice Test:</b> choose the source (PYQ, Non-PYQ or Mix), exam, years, chapters, difficulty slider, question types, number of questions and your own time in minutes, and the marking scheme (also JEE Advanced Paper 1 or 2).</li>
 <li><b>Source and difficulty:</b> at the top of the mocks, PYQ / Non-PYQ / Mix and a difficulty slider from Easy to Tough. Free accounts can use PYQ only.</li>

@@ -1,5 +1,12 @@
 [
   {
+    "v": "1117",
+    "date": "29 Nov 2026",
+    "items": [
+      "\"Repeated questions\" is now \"Similar Questions\" everywhere: the dashboard picks and filter (Show similar / Show similar once / Hide similar), the Must Solve test, the question rows (\"Similar to ...\"), the public question pages and the home page text."
+    ]
+  },
+  {
     "v": "1116",
     "date": "29 Nov 2026",
     "items": [

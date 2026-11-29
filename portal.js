@@ -1267,7 +1267,7 @@ async function pagePersonal(arg) {
     ov.taken.length ? card(h('h2', { text: 'Tests I took by link' }), resTable(ov.taken, ['Test', 'Status', 'Score', ''], takenRow, { label: 'Tests I took by link' })) : null);
 }
 /* ---------- Tests: five ways to start a test (v975) ----------
-   1 Create Your Personal Test · 2 Previous Year Actual Exam · 3 Chapterwise Mock Test · 4 Repeated & Sure-Shot Questions · 5 Full-Length Mock.
+   1 Create Your Personal Test · 2 Previous Year Actual Exam · 3 Chapterwise Mock Test · 4 Similar & Sure-Shot Questions · 5 Full-Length Mock.
    Every test is made for the person alone and starts at once. The marks and the time come from the exam's official scheme (table
    marking_schemes); the server stamps them on each question, so they cannot be changed from the browser. */
 const isFree = () => { const p = AU().perm; return !(p.premium || p.staff || p.isAdmin); };
@@ -1382,7 +1382,7 @@ const TXI = {
 const MODES = [
   { k: 'pyq', t: 'Previous Year Papers', d: 'Sit a real paper, shift by shift: every question in its real order, the real time and the real marking.', tags: ['JEE · KCET · NDA · IAT · CBSE', 'Real marking'], tone: 'blue' },
   { k: 'chapter', t: 'Chapter Wise Mock', d: 'Pick one chapter and get a timed test of its questions, sized for the exam you aim at.', tags: ['JEE · CBSE · KCET · NDA · IAT', 'Any chapter'], tone: 'green' },
-  { k: 'sure', t: 'Must Solve / Repeated Questions', d: 'Only the questions that came again and again in JEE, plus the sure-shot ones.', tags: ['High yield', 'All chapters or one'], tone: 'gold' },
+  { k: 'sure', t: 'Must Solve / Similar Questions', d: 'Only the questions that came again and again in JEE, plus the sure-shot ones.', tags: ['High yield', 'All chapters or one'], tone: 'gold' },
   { k: 'custom', t: 'Create Your Practice Test', d: 'You decide the chapters, the source, the difficulty, the number of questions and the time.', tags: ['Your own mix', 'Any chapter'], tone: 'violet' },
   { k: 'full', t: 'Full Length Mock', d: 'A whole exam: chapters mixed, with the official duration, question count and marking.', tags: ['Official timing', 'All chapters'], tone: 'rose' }];
 const modeBanner = (kick, title, sub, ...actions) => h('section', { class: 'tx-banner' }, h('div', { class: 'tx-b-in' }, h('span', { class: 'tx-kick', text: kick }), h('h1', { text: title }), sub ? h('p', { text: sub }) : null), h('div', { class: 'tx-b-act' }, link('#/modes', '‹ All tests', 'btn tx-ghost'), actions));
@@ -1601,26 +1601,26 @@ async function modeChapter() {
   show(modeHead('Chapter Wise Mock', 'Choose the source and the exam, then a chapter.'), bar.el, info, grid);
 }
 async function modeSure() {
-  show(modeHead('Must Solve / Repeated Questions', 'Only the questions that came again and again, and the ones sure to come.'), loading('Loading…'));
+  show(modeHead('Must Solve / Similar Questions', 'Only the questions that came again and again, and the ones sure to come.'), loading('Loading…'));
   const [B, SC] = await Promise.all([fresh(TE().bank()), schemes()]); CHN = B.chapters;
   let must = []; try { must = await window.AvantiContent.get('must.json'); } catch (e) { must = []; }
   const sc = SC['JEE Main'], byCh = new Map();
   (must || []).forEach(m => { const qs = (m.i || []).map(it => B.byId.get(it.r)).filter(q => q && gradable(q)); if (qs.length) byCh.set(m.c, qs); });
-  if (!byCh.size) { show(modeHead('Must Solve / Repeated Questions', ''), card(empty('Not available yet', 'The repeated-question list could not be loaded.'))); return; }
+  if (!byCh.size) { show(modeHead('Must Solve / Similar Questions', ''), card(empty('Not available yet', 'The similar-question list could not be loaded.'))); return; }
   let cur = '';   /* '' = all chapters */
   const chips = h('div', { class: 'pp-exams' }), info = h('p', { class: 'pt-hint', role: 'status' });
   const pool = () => (cur ? byCh.get(cur) || [] : [...byCh.values()].flat());
   const go = h('button', { type: 'button', class: 'btn pri pt-big', text: 'Start test', onclick: async () => {
     go.disabled = true;
     try { const p = pool(), n = Math.min(sc.n_questions, p.length), qs = compose(p, [], { MCQ: Math.min(20, p.filter(q => q.t === 'MCQ').length), Numerical: Math.min(5, p.filter(q => q.t === 'Numerical').length) }, 1, !cur);
-      const more = pickN(p, n - qs.length, !cur, new Set(qs.map(q => q.i))); await launchTest({ title: 'Must Solve / Repeated · ' + (cur ? (CHN.get(cur) || {}).n : 'all chapters'), qs: qs.concat(more), exam: 'JEE Main', mins: Math.max(10, Math.round(sc.duration_min * n / sc.n_questions)), key: 'sure-' + (cur || 'all') }); }
+      const more = pickN(p, n - qs.length, !cur, new Set(qs.map(q => q.i))); await launchTest({ title: 'Must Solve / Similar · ' + (cur ? (CHN.get(cur) || {}).n : 'all chapters'), qs: qs.concat(more), exam: 'JEE Main', mins: Math.max(10, Math.round(sc.duration_min * n / sc.n_questions)), key: 'sure-' + (cur || 'all') }); }
     catch (e) { toast(e.message); go.disabled = false; } } });
   function draw() {
     chips.textContent = ''; chips.append(chip('All chapters', cur === '', () => { cur = ''; draw(); }));
     [...byCh.keys()].forEach(c => chips.append(chip(c + ' ' + ((CHN.get(c) || {}).n || ''), cur === c, () => { cur = c; draw(); })));
-    const n = pool().length; info.textContent = n + ' repeated and sure-shot questions here. The test has up to ' + sc.n_questions + ' of them (' + sc.duration_min + ' min, ' + markText(sc) + ').'; go.disabled = n < 3;
+    const n = pool().length; info.textContent = n + ' similar and sure-shot questions here. The test has up to ' + sc.n_questions + ' of them (' + sc.duration_min + ' min, ' + markText(sc) + ').'; go.disabled = n < 3;
   }
-  draw(); show(modeHead('Must Solve / Repeated Questions', 'Choose a chapter, or all of them.'), card(chips, info, go));
+  draw(); show(modeHead('Must Solve / Similar Questions', 'Choose a chapter, or all of them.'), card(chips, info, go));
 }
 const FULL_EXAMS = [['JEE Main', 'Main'], ['JEE Advanced', 'Adv', 1], ['JEE Advanced', 'Adv', 2], ['KCET', 'KCET'], ['NDA', 'NDA'], ['IAT', 'IAT'], ['CUET', 'CUET']];
 async function modeFull() {
@@ -1819,7 +1819,7 @@ const SRC_NAME = { P: 'PYQ', PYQ: 'PYQ', N: 'Non-PYQ', 'Non-PYQ': 'Non-PYQ', Pra
 /* what kind of test a result is: the database's own fields when it sends them (test_type, source, exam, class), otherwise read from the paper key and the title */
 function resMeta(x) {
   const k = String(x.paper_key || ''), t = String(x.title || ''), pk = /^(Main|Adv|KCET|NDA|IAT|CBSE|CUET)[|-]/.exec(k);   /* a past paper: its file name (Adv-2026-Paper-1-acebf6), or e|y|p in older tests */
-  const kind = x.test_type || (/^chapter-/.test(k) || /^chapter test/i.test(t) ? 'Chapter test' : /^sure-/.test(k) || /^must solve/i.test(t) ? 'Must Solve / Repeated' : /^full-/.test(k) || /full length mock/i.test(t) ? 'Full length mock'
+  const kind = x.test_type || (/^chapter-/.test(k) || /^chapter test/i.test(t) ? 'Chapter test' : /^sure-/.test(k) || /^must solve/i.test(t) ? 'Must Solve / Similar' : /^full-/.test(k) || /full length mock/i.test(t) ? 'Full length mock'
     : k === 'custom' || /^practice test|paper \d practice$/i.test(t) ? 'Practice test' : k.includes('|') || pk || (/\b(19|20)\d{2}\b/.test(t) && EXAM_RE.some(([re]) => re.test(t))) ? 'Previous year paper'
     : ['teachers_link', 'all_teachers', 'all_students'].includes(x.audience) ? 'Shared test' : x.audience === 'school' || x.teacher ? 'School test' : 'Other');
   const src = SRC_NAME[x.source] || (kind === 'Previous year paper' ? 'PYQ' : /·\s*PYQ\b/.test(t) ? 'PYQ' : /·\s*Practice\b/.test(t) ? 'Non-PYQ' : /·\s*Mixed\b/.test(t) ? 'Mixed' : '');

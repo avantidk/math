@@ -166,10 +166,9 @@ function render(env, o) {
 
   /* "Repeated in <other paper>": found from the question text (repeatsOf) and from the hand-made links (env.links: must.json), both ways */
   const repLine = (r, x) => {
-    const R = new Set(x.source === 'PYQ' ? repeatsOf(r.id, x) : []), S = new Set();   /* same text = "Repeated in"; hand-made links (must.json) are similar questions = "Similar to" */
-    (env.links ? env.links(r.id) : []).forEach(y => { if (y && paperKey(y) !== paperKey(x)) { const t = qLabel(y); if (!R.has(t)) S.add(t); } });
-    const parts = [R.size ? h('span', { class: 'dl-rep' }, h('b', { text: 'Repeated in ' }), [...R].join(' · ')) : null, S.size ? h('span', { class: 'dl-rep' }, h('b', { text: 'Similar to ' }), [...S].join(' · ')) : null].filter(Boolean);
-    return parts.length ? (parts.length === 1 ? parts[0] : h('span', {}, parts[0], ' ', parts[1])) : null;
+    const L = new Set(x.source === 'PYQ' ? repeatsOf(r.id, x) : []);   /* same text and hand-made links (must.json) are all shown as "Similar to" */
+    (env.links ? env.links(r.id) : []).forEach(y => { if (y && paperKey(y) !== paperKey(x)) L.add(qLabel(y)); });
+    return L.size ? h('span', { class: 'dl-rep' }, h('b', { text: 'Similar to ' }), [...L].join(' · ')) : null;
   };
   /* one compact row */
   function row(r, i) {
@@ -235,7 +234,7 @@ function render(env, o) {
   /* controls */
   const tog = h('label', { class: 'dl-switch' }, h('input', { type: 'checkbox', role: 'switch', onchange: e => { F.hide = e.target.checked; apply(); } }), h('span', { class: 'dl-track', 'aria-hidden': 'true' }), h('span', { text: 'Hide attempted' }));
   /* Repeated questions: ONE choice (owner's order): Show all questions (default) / Show repeated / Show repeated once (the oldest copy only) / Hide repeated */
-  const REP_OPTS = [['', 'Show all questions'], ['only', 'Show repeated'], ['once', 'Show repeated once'], ['hide', 'Hide repeated']];
+  const REP_OPTS = [['', 'Show all questions'], ['only', 'Show similar'], ['once', 'Show similar once'], ['hide', 'Hide similar']];
   const togRep = menu(REP_OPTS[0][1], (panel, api) => {
     REP_OPTS.forEach(([k, t]) => panel.append(h('label', { class: 'dl-opt-i' }, h('input', { type: 'radio', name: 'dl-rep', checked: k === '', onchange: () => { F.rep = k; api.setLabel(t, k); api.close(); apply(); } }), h('span', { class: 'dl-ot2', text: t }))));
   });
