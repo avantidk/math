@@ -51,14 +51,19 @@ const D = { ready: null, rows: [], raw: new Map(), byId: new Map(), chapters: []
 const SOURCES = [
   { k: 'bb', name: 'BB Ex', sub: 'Exercise sheets, chapter by chapter', tone: '#2563eb' }, { k: 'dy', name: 'Ln DY', sub: 'Do Yourself sheets after every class', tone: '#059669' },
   { k: 'lx', name: 'Ln Ex', sub: 'Exercise sheets, level by level', tone: '#7c3aed' }, { k: 'ci', name: 'Cg ill', sub: 'Worked illustrations', tone: '#b45309' },
-  { k: 'ce', name: 'Cg Ex', sub: 'Exercise sheets', tone: '#db2777' }, { k: 'cd', name: 'Cg DPPs', sub: 'Daily practice problems', tone: '#0891b2' }];
+  { k: 'ce', name: 'Cg Ex', sub: 'Exercise sheets', tone: '#db2777' }, { k: 'cc', name: 'Cg Concept App Ex', sub: 'Concept application exercises', tone: '#65a30d' }, { k: 'cd', name: 'Cg DPPs', sub: 'Daily practice problems', tone: '#0891b2' }];
 const SRC = Object.fromEntries(SOURCES.map(x => [x.k, x]));
+/* Cengage sheets: Cg ill = one sheet; Cg Concept App Ex = one sheet per exercise (CAE-1 ...); Cg Ex = one sheet per question type; Cg DPPs = one sheet per DPP */
+const CG_EX = { SC: [1, 'Single Correct'], MC: [2, 'Multiple Correct'], LC: [3, 'Linked Comprehension'], MM: [4, 'Matrix Match'], NV: [5, 'Numerical Value'] };
 function sheetOf(book, id, paper) {
+  if (book === 'Cg ill') return /^CG-/.test(id) ? { no: 1, src: '', label: 'Illustrations' } : null;
+  if (book === 'Cg Concept App Ex' || book === 'Cg DPPs') { const m = (book === 'Cg DPPs' ? /-DPP(\d+)-/ : /-CAE(\d+)-/).exec(id); return m ? { no: +m[1], src: '', label: (book === 'Cg DPPs' ? 'DPP-' : 'CAE-') + (+m[1]) } : null; }
+  if (book === 'Cg Ex') { const m = /-EX(SC|MC|LC|MM|NV)-/.exec(id); return m ? { no: CG_EX[m[1]][0], src: '', label: CG_EX[m[1]][1] } : null; }
   const m = book === 'Ln DY' ? /-DY(\d+)-/.exec(id) : book === 'Ln Ex' ? /-O(\d+)-/.exec(id) : book === 'BB Ex' ? /^BB-\d+-(\d+)-/.exec(id) : null;
   if (!m) return null;
   /* Ln Ex keeps its own names (O-1 to O-4). Where one list holds two chapters of the book (for example Integration and Area Under the Curve), each chapter is its own sheet, so a sheet starts at its own Q1 */
-  const src = book === 'Ln Ex' ? (String(paper || '').split(' · ')[1] || '') : '';
-  return { no: +m[1], src, label: (src ? src + ' · ' : '') + (book === 'Ln DY' ? 'DY-' : book === 'Ln Ex' ? 'O-' : 'Ex-') + (+m[1]) };
+  const src = book === 'Ln Ex' ? (String(paper || '').split(' \u00b7 ')[1] || '') : '';
+  return { no: +m[1], src, label: (src ? src + ' \u00b7 ' : '') + (book === 'Ln DY' ? 'DY-' : book === 'Ln Ex' ? 'O-' : 'Ex-') + (+m[1]) };
 }
 /* the date of a past paper as yyyymmdd (from the question id, else from the paper name "9 Apr 2024 Shift 1"): papers sort newest first */
 const MON = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };

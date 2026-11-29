@@ -1460,8 +1460,11 @@ let DPPMIX = false, DPP_IDX = null;
 const DPP_BOOKS = [
   { k: 'BB Ex', sub: 'Exercise sheets, chapter by chapter', tone: '#2563eb' }, { k: 'Ln DY', sub: 'Do Yourself sheets after every class', tone: '#059669' },
   { k: 'Ln Ex', sub: 'Exercise sheets, level by level', tone: '#7c3aed' }, { k: 'Cg ill', sub: 'Worked illustrations', tone: '#b45309' },
-  { k: 'Cg Ex', sub: 'Exercise sheets', tone: '#db2777' }, { k: 'Cg DPPs', sub: 'Daily practice problems', tone: '#0891b2' }];
-function sheetOf(q) {
+  { k: 'Cg Ex', sub: 'Exercise sheets', tone: '#db2777' }, { k: 'Cg Concept App Ex', sub: 'Concept application exercises', tone: '#65a30d' }, { k: 'Cg DPPs', sub: 'Daily practice problems', tone: '#0891b2' }];
+function sheetOf(q) {   /* the same sheets as sheetOf() in dash.js */
+  if (q.pb === 'Cg ill') return /^CG-/.test(q.i) ? { no: 1, label: 'Illustrations' } : null;
+  if (q.pb === 'Cg Concept App Ex' || q.pb === 'Cg DPPs') { const m = (q.pb === 'Cg DPPs' ? /-DPP(\d+)-/ : /-CAE(\d+)-/).exec(q.i); return m ? { no: +m[1], label: (q.pb === 'Cg DPPs' ? 'DPP-' : 'CAE-') + (+m[1]) } : null; }
+  if (q.pb === 'Cg Ex') { const m = /-EX(SC|MC|LC|MM|NV)-/.exec(q.i), N = { SC: [1, 'Single Correct'], MC: [2, 'Multiple Correct'], LC: [3, 'Linked Comprehension'], MM: [4, 'Matrix Match'], NV: [5, 'Numerical Value'] }; return m ? { no: N[m[1]][0], label: N[m[1]][1] } : null; }
   const m = q.pb === 'Ln DY' ? /-DY(\d+)-/.exec(q.i) : q.pb === 'Ln Ex' ? /-O(\d+)-/.exec(q.i) : q.pb === 'BB Ex' ? /^BB-\d+-(\d+)-/.exec(q.i) : null;
   return m ? { no: +m[1], label: (q.pb === 'Ln DY' ? 'DY-' : 'Ex-') + (+m[1]) } : null;
 }
