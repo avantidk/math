@@ -51,12 +51,12 @@ const D = { ready: null, rows: [], raw: new Map(), byId: new Map(), chapters: []
 const SOURCES = [
   { k: 'bb', name: 'BB Ex', sub: 'Exercise sheets, chapter by chapter', tone: '#2563eb' }, { k: 'dy', name: 'Ln DY', sub: 'Do Yourself sheets after every class', tone: '#059669' },
   { k: 'lx', name: 'Ln Ex', sub: 'Exercise sheets, level by level', tone: '#7c3aed' }, { k: 'ci', name: 'Cg ill', sub: 'Worked illustrations', tone: '#b45309' },
-  { k: 'ce', name: 'Cg Ex', sub: 'Exercise sheets', tone: '#db2777' }, { k: 'cc', name: 'Cg Concept App Ex', sub: 'Concept application exercises', tone: '#65a30d' }, { k: 'cd', name: 'Cg DPPs', sub: 'Daily practice problems', tone: '#0891b2' }];
+  { k: 'ce', name: 'Cg Ex', sub: 'Exercise sheets', tone: '#db2777' }, { k: 'cc', name: 'Cg Concept App Ex', mark: 'CG-CAE', sub: 'Concept application exercises', tone: '#65a30d' }, { k: 'cd', name: 'Cg DPPs', sub: 'Daily practice problems', tone: '#0891b2' }];
 const SRC = Object.fromEntries(SOURCES.map(x => [x.k, x]));
-/* Cengage sheets: Cg ill = one sheet; Cg Concept App Ex = one sheet per exercise (CAE-1 ...); Cg Ex = one sheet per question type; Cg DPPs = one sheet per DPP */
+/* Cengage sheets: Cg ill = no sheets (chapter, then the questions); Cg Concept App Ex = one sheet per exercise (CAE-1 ...); Cg Ex = one sheet per question type; Cg DPPs = one sheet per DPP */
 const CG_EX = { SC: [1, 'Single Correct'], MC: [2, 'Multiple Correct'], LC: [3, 'Linked Comprehension'], MM: [4, 'Matrix Match'], NV: [5, 'Numerical Value'] };
 function sheetOf(book, id, paper) {
-  if (book === 'Cg ill') return /^CG-/.test(id) ? { no: 1, src: '', label: 'Illustrations' } : null;
+  if (book === 'Cg ill') return null;   /* the illustrations have no exercises: chapter, then straight to the questions */
   if (book === 'Cg Concept App Ex' || book === 'Cg DPPs') { const m = (book === 'Cg DPPs' ? /-DPP(\d+)-/ : /-CAE(\d+)-/).exec(id); return m ? { no: +m[1], src: '', label: (book === 'Cg DPPs' ? 'DPP-' : 'CAE-') + (+m[1]) } : null; }
   if (book === 'Cg Ex') { const m = /-EX(SC|MC|LC|MM|NV)-/.exec(id); return m ? { no: CG_EX[m[1]][0], src: '', label: CG_EX[m[1]][1] } : null; }
   const m = book === 'Ln DY' ? /-DY(\d+)-/.exec(id) : book === 'Ln Ex' ? /-O(\d+)-/.exec(id) : book === 'BB Ex' ? /^BB-\d+-(\d+)-/.exec(id) : null;
@@ -210,7 +210,7 @@ function viewDpp() {
   const cards = SOURCES.map(x => {
     const n = dppCount(x.name), sheets = new Set(D.rows.filter(r => !r.P && r.bk === x.name && r.shl).map(r => r.ch + r.shl)).size, none = !n, off = free || none;
     return h('a', { class: 'dpp-card' + (off ? ' is-off' : ''), href: free ? '#/membership' : none ? '#d/dpp' : '#d/dpp/' + x.k, style: '--tone:' + x.tone, onclick: e => { if (none && !free) { e.preventDefault(); toast(x.name + ' is coming soon.'); } } },
-      h('span', { class: 'dpp-mark', text: x.name.toUpperCase().replace(' ', '-') }), h('b', { text: x.name }), h('small', { text: x.sub }),
+      h('span', { class: 'dpp-mark', text: x.mark || x.name.toUpperCase().replace(' ', '-') }), h('b', { text: x.name }), h('small', { text: x.sub }),
       h('span', { class: 'dpp-n', text: none ? 'Coming soon' : (sheets ? sheets + ' sheets · ' : '') + num(n) + ' questions' }),
       free ? h('span', { class: 'dpp-lock', html: lockIc + ' Premium' }) : h('span', { class: 'dpp-go', text: none ? '' : 'Open questions ›' }));
   });
@@ -267,9 +267,10 @@ function viewDppSrc(k, ch, ex) {
     return;
   }
   const c = D.chByCode[ch], crow = rows.filter(r => r.ch === ch); if (!c || !crow.length) return go(base);
-  const exs = exercisesOf(crow);
-  const items = [{ label: 'All exercises', icon: IC.all, hash: base + '/' + ch + '/all', active: ex === 'all', badge: String(crow.length) }].concat(exs.map(o => ({ label: o.t, icon: IC.list, hash: base + '/' + ch + '/' + encodeURIComponent(o.t), active: ex === o.t, badge: String(o.c) })));
-  side({ back: base, title: c.chapter, sub: src.name + ' · choose an exercise', items });
+  const exs = exercisesOf(crow), noEx = exs.length === 1 && !crow[0].shl;   /* no exercises (Cg ill): the chapter opens its questions at once */
+  if (noEx) ex = 'all';
+  const items = noEx ? [{ label: 'All questions', icon: IC.all, hash: base + '/' + ch, active: true, badge: String(crow.length) }] : [{ label: 'All exercises', icon: IC.all, hash: base + '/' + ch + '/all', active: ex === 'all', badge: String(crow.length) }].concat(exs.map(o => ({ label: o.t, icon: IC.list, hash: base + '/' + ch + '/' + encodeURIComponent(o.t), active: ex === o.t, badge: String(o.c) })));
+  side({ back: base, title: c.chapter, sub: src.name + (noEx ? ' · questions' : ' · choose an exercise'), items });
   if (!ex) {   /* level 2: the exercises of the chapter */
     /* grouped by the chapter of the book: every exercise of one chapter (in exercise order), then the next chapter */
     const groups = []; exs.forEach(o => { const g = groups[groups.length - 1]; if (g && g.src === o.src) g.items.push(o); else groups.push({ src: o.src, items: [o] }); });
@@ -281,7 +282,7 @@ function viewDppSrc(k, ch, ex) {
     return;
   }
   const pool = ex === 'all' ? crow : crow.filter(r => (r.shl || 'Questions') === ex), title = src.name + ' · ' + c.chapter_code + (ex === 'all' ? '' : ' · ' + ex);
-  window.DashList.render(listEnv(), { rows: pool, title, head: h('div', { class: 'd-head' }, crumb('DPPs/Exercises', src.name, c.chapter, ex === 'all' ? 'All exercises' : ex)), compact: true, seqOrder: true, testLabel: 'Take test', filters: [],
+  window.DashList.render(listEnv(), { rows: pool, title, head: h('div', { class: 'd-head' }, (noEx ? crumb('DPPs/Exercises', src.name, c.chapter) : crumb('DPPs/Exercises', src.name, c.chapter, ex === 'all' ? 'All exercises' : ex))), compact: true, seqOrder: true, testLabel: 'Take test', filters: [],
     emptyText: title + ' questions are coming soon.', startTest: list => launchTestFrom(list, { chapter: title + ' DPP', chapter_code: 'dpp' }, 'np', null, 20, 'DPP test') });
 }
 
