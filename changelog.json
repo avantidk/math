@@ -1,5 +1,14 @@
 [
   {
+    "v": "1099",
+    "date": "29 Nov 2026",
+    "items": [
+      "Statistics questions: frequency data is now shown as a proper table (rows x and f, or Class and Frequency) in JEE Main, NDA and the practice questions; tables that were missing in NDA 2020, 2022, 2025 and 2026 are back.",
+      "NDA 2024 (both papers): the \"Directions ... next two items\" passages were stuck to the wrong question; each passage now sits above its two questions, and an answer-key table that had leaked into one question is removed.",
+      "Question pages (/q/): \"Similar questions\" (4 questions of the same topic, in 2 rows) and a sidebar list \"Most Important JEE Main Ques\" (also JEE Advanced, AIEEE and IIT-JEE); new pages /most-important/jee-main/ and the other three list the repeated and sure-shot questions."
+    ]
+  },
+  {
     "v": "1098",
     "date": "29 Nov 2026",
     "items": [

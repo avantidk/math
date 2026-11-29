@@ -105,7 +105,59 @@ def paper_label(r):
     return 'Practice question', f"{r.get('section') or r.get('book', '')}, Q{r['qno']}"
 
 
-def build(work, qid):
+# ---------- "Most Important" (repeated + sure-shot) and "Similar questions" -------------------------------------------------------------------
+# Owner's order (29 Nov 2026): a /q/ page may show (a) up to 4 "Similar questions" of the SAME TOPIC, written into the page (search engines read them), and (b) a
+# sidebar widget "Most Important <exam> Ques" (10 questions of that exam only), filled by q.js from the one small shared file q/w/<exam>.js. Nothing else links to
+# another question. The hub pages /most-important/<exam>/ list the most important questions of one exam (titles only, no question text, no solutions).
+MANIFEST = os.path.join(os.path.dirname(__file__), 'q-manifest.json')   # slug -> light facts of every built page (no question text)
+EXAMS = {'JEE Main': ('jee-main', 'JEE Main'), 'JEE Advanced': ('jee-advanced', 'JEE Advanced'), 'AIEEE': ('aieee', 'AIEEE'), 'IIT': ('iit-jee', 'IIT-JEE')}
+
+
+def load_manifest():
+    return json.load(open(MANIFEST, encoding='utf-8')) if os.path.exists(MANIFEST) else {}
+
+
+def save_manifest(m):
+    json.dump(m, open(MANIFEST, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'), sort_keys=True)
+
+
+def importance(work):
+    """id -> how many papers asked this question again (size of its group of hand-made links in must.json, both ways). Only questions that are in must.json (or linked from it) count."""
+    p = os.path.join(work, 'must.json')
+    if not os.path.exists(p): return {}
+    par = {}
+    def find(x):
+        while par.setdefault(x, x) != x: par[x] = par[par[x]]; x = par[x]
+        return x
+    for ch in json.load(open(p, encoding='utf-8')):
+        for it in ch.get('i', []):
+            find(it['r'])
+            for o in it.get('m', []): par[find(o)] = find(it['r'])
+    size = {}
+    for x in par: size[find(x)] = size.get(find(x), 0) + 1
+    return {x: size[find(x)] for x in par}
+
+
+def entry_of(qid, r, slug, imp):
+    c = chapter_of(r['chapter_code'])
+    exam_h, where = paper_label(r)
+    topic = r.get('topic') or ''
+    paper = re.sub(r'\s+', ' ', re.sub(r'[()]', ' ', re.sub(r'\b(19|20)\d\d\b', '', str(r.get('paper') or '')))).strip()   # "25 Jan Shift 1", "16 Apr NDA I"
+    lab = f"{exam_h}" + (f" ({paper})" if paper else '') + f" Q{r['qno']}" + (f": {topic}" if topic else '')
+    return {'id': qid, 'e': r.get('exam'), 'y': int(r.get('year') or 0), 'c': r['chapter_code'], 'tc': r.get('topic_code') or '', 'l': lab, 'n': imp.get(qid, 0), 'o': c['no']}
+
+
+def similar_of(qid, man):
+    """4 other built questions of the same topic (same exam first, then the nearest year); if the topic has fewer, the rest come from the same chapter. Always the same answer for the same data."""
+    me = next((v for v in man.values() if v['id'] == qid), None)
+    if not me: return []
+    def key(v): return (v['e'] != me['e'], abs(v['y'] - me['y']), v['id'])
+    same = sorted((s for s, v in man.items() if v['id'] != qid and v['c'] == me['c'] and v['tc'] == me['tc'] and me['tc']), key=lambda s: key(man[s]))
+    rest = sorted((s for s, v in man.items() if v['id'] != qid and v['c'] == me['c'] and s not in same), key=lambda s: key(man[s]))
+    return (same + rest)[:4]
+
+
+def build(work, qid, man=None):
     r, sol = load(work, qid)
     sol_svg = None
     if isinstance(sol, dict):   # a solution stored with its own picture: {"t": text, "f": {"svg": ...}}
@@ -155,16 +207,26 @@ def build(work, qid):
     dash_label = 'Open this exact question in your dashboard'
     dash_btns = (f'<a class="sb sb-gold sb-lg when-in" href="../../dashboard#d/q/{E(qid)}">{dash_label}</a>'
                  f'<a class="sb sb-gold sb-lg when-out" data-login data-next="#d/q/{E(qid)}" href="../../?login=1" rel="nofollow">{dash_label}</a>')
+    man = man or {}
+    sim = similar_of(qid, man)
+    sim_html = ''
+    if sim:
+        sim_html = '<section class="qp-card qp-sim"><h2 class="qp-h">Similar questions</h2><ul class="qp-simg">' + ''.join(f'<li><a href="../{x}/">{E(man[x]["l"])}</a></li>' for x in sim) + '</ul></section>'
+    ex = EXAMS.get(r.get('exam')) if is_pyq else None
+    widget = ''
+    if ex and os.environ.get('NOWIDGET') != '1':
+        widget = (f'<div class="qp-card qp-wid" data-w="{ex[0]}" data-self="{slug}"><h2 class="qp-h"><a href="../../most-important/{ex[0]}/">Most Important {ex[1]} Ques</a></h2><ol class="qp-wl"></ol></div>')
     side = f'''<aside class="qp-side" aria-label="About this question"><div class="qp-card qp-sidecard"><h2 class="qp-h">This question</h2>
 <dl class="qp-dl"><dt>{"Exam" if is_pyq else "Type"}</dt><dd>{E(exam_h)}</dd><dt>{"Paper" if is_pyq else "Source"}</dt><dd>{E(where)}</dd><dt>Chapter</dt><dd>{E(c["name"])}</dd>{f"<dt>Topic</dt><dd>{E(topic)}</dd>" if topic else ""}<dt>Level</dt><dd>{E(r.get("difficulty", ""))}</dd></dl>
 {dash_btns}
-<p class="qp-note">See other students' solutions and comments, bookmark it and practise more.</p></div></aside>'''
+<p class="qp-note">See other students' solutions and comments, bookmark it and practise more.</p></div>{widget}</aside>'''
     body = f'''<section class="pg-hero"><div class="swrap"><nav class="pg-crumbs" aria-label="Breadcrumb">{crumbs}</nav><h1>{E(h1)}</h1>
 <p class="qp-meta">{E(exam_h)} &middot; {E(where)} &middot; {E(topic or c["name"])} &middot; Level {E(r.get("difficulty", ""))}</p></div></section>
 <div class="swrap qp-wrap"><main id="main" class="qp-main">
 <article class="qp-card"><h2 class="qp-h">Question</h2><div class="qp-q">{qh}</div>
 {f'<div class="qp-opts {opt_mode(opts)}" data-opts style="--opts-n:{len(opts)}">{opt_html}</div>' if opts else ''}</article>
 <article class="qp-card qp-sol"><h2 class="qp-h">Answer and solution</h2><p class="qp-ans">Correct answer: <b>{E(ans)}</b></p><div class="qp-s">{sh}</div></article>
+{sim_html}
 <section class="qp-cta"><h2>Want more questions like this?</h2><p>Practise this chapter with full solutions, DPPs and online tests. Your progress is saved when you sign in.</p>
 <p><a class="sb sb-gold sb-lg when-out" data-login href="../../?login=1" rel="nofollow">Login to practise more</a><a class="sb sb-gold sb-lg when-in" href="../../dashboard">Open your dashboard</a>
 <a class="sb sb-pri sb-lg qp-alt" href="../../maths/{B.slug(c)}/">{E(c["name"])}: chapter guide</a></p></section>
@@ -172,13 +234,13 @@ def build(work, qid):
     ld = [{'@context': 'https://schema.org', '@type': 'WebPage', 'name': title, 'url': cu, 'description': desc, 'inLanguage': B.LANG, 'isPartOf': {'@type': 'WebSite', 'name': 'अंक-IT Mathematics Dashboard', 'url': B.SITE + '/'}},
           {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u} for i, (n, u) in enumerate(
               [('Home', B.SITE + '/'), ('Maths', B.SITE + '/maths/'), (c['name'], B.url(c)), (f'{exam_h} Q{r["qno"]}', cu)])]}]
-    out = lean_page(title, desc, cu, body, ld, not INDEX)
+    out = lean_page(title, desc, cu, body, ld, not INDEX, widget=ex[0] if widget else '')
     B.write(f'q/{slug}/index.html', out)
     print('wrote', f'q/{slug}/index.html', '|', title, '|', len(desc), 'char description', '| figures:', ', '.join(figs) or 'none')
     return slug
 
 
-def lean_page(title, desc, canon, body, ld, noindex):
+def lean_page(title, desc, canon, body, ld, noindex, widget=''):
     """A /q/ page is made small on purpose (about 5 KB): a short head, a compact top bar and footer, the question; the shared site.css, katex css, KaTeX and q.js are cached by the browser."""
     if len(title) > B.TITLE_MAX or not title.endswith(B.BRAND): B.ERRORS.append(f'title must end with "{B.BRAND}" and fit {B.TITLE_MAX} characters: {title!r}')
     if '…' in title + desc or len(desc) > B.DESC_MAX: B.ERRORS.append(f'description longer than {B.DESC_MAX} characters or cut short ({len(desc)}): {desc!r}')
@@ -208,7 +270,7 @@ def lean_page(title, desc, canon, body, ld, noindex):
 <script src="../../vendor/katex-0.16.9.min.js" defer></script>
 <script src="../../vendor/katex-auto-render-0.16.9.min.js" defer></script>
 <script src="../../opts.js?v={v}" defer></script>
-<script src="../../q.js?v={v}" defer></script>
+{f'<script src="../w/{widget}.js?v={v}" defer></script>' + chr(10) if widget else ''}<script src="../../q.js?v={v}" defer></script>
 {ldj}
 </head>
 <body class="pg">
@@ -250,8 +312,54 @@ def select_ids(work, chapter):
     return keep
 
 
+def top_of(man, exam):
+    return sorted((s for s, v in man.items() if v['e'] == exam and v['n'] > 0), key=lambda s: (-man[s]['n'], -man[s]['y'], man[s]['id']))
+
+
+def write_widgets(man):
+    """q/w/<exam>.js: the 10 (+1 spare, in case the page itself is one of them) most important questions of one exam, for the sidebar widget (q.js). Always written for the four exams."""
+    os.makedirs('q/w', exist_ok=True)
+    for exam, (xs, xh) in EXAMS.items():
+        items = [[s, man[s]['l']] for s in top_of(man, exam)[:11]]
+        B.write(f'q/w/{xs}.js', 'window.QW=' + json.dumps({'t': f'Most Important {xh} Ques', 'i': items}, ensure_ascii=False, separators=(',', ':')) + ';\n')
+
+
+def write_hubs(man):
+    """/most-important/<exam>/: every built question of one exam that was asked again or is a sure-shot, by chapter (titles only: no question text, no solutions)."""
+    for exam, (xs, xh) in EXAMS.items():
+        ids = top_of(man, exam)
+        by = {}
+        for s in ids: by.setdefault(man[s]['o'], []).append(s)
+        secs = ''
+        for no in sorted(by, key=int):
+            c = next(c for c in B.CH if int(c['no']) == int(no))
+            secs += f'<section class="qp-card qp-hub"><h2 class="qp-h">{E(c["name"])}</h2><ul class="qp-hubl">' + ''.join(
+                f'<li><a href="../../q/{x}/">{E(man[x]["l"])}</a>' + (f' <span class="qp-times">asked {man[x]["n"]} times</span>' if man[x]['n'] > 1 else '') + '</li>' for x in by[no]) + '</ul></section>\n'
+        if not secs: secs = '<section class="qp-card"><p>These questions are being added chapter by chapter. Please check again soon.</p></section>'
+        title = B.pick_title(f'Most Important {xh} Maths Questions', f'Most Important {xh} Questions')
+        desc = B.compose(f'The most important {xh} maths questions: questions that came again and again and hand-picked sure-shot ones, chapter by chapter.',
+                         f'Open any question for the answer and a step-by-step solution, free on अंक-IT.')
+        if len(desc) < B.DESC_MIN: B.ERRORS.append(f'hub description too short: {desc!r}')
+        cu = f'{B.SITE}/most-important/{xs}/'
+        body = (f'<section class="pg-hero"><div class="swrap"><nav class="pg-crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> &rsaquo; <a href="../../exams/">Exams</a></nav>'
+                f'<h1>Most Important {E(xh)} Maths Questions</h1><p class="qp-meta">Repeated and sure-shot questions &middot; {xh} only &middot; {len(ids)} questions</p></div></section>\n'
+                f'<div class="swrap qp-hubwrap"><main id="main">{secs}</main></div>')
+        ld = [{'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': title, 'url': cu, 'description': desc, 'inLanguage': B.LANG, 'isPartOf': {'@type': 'WebSite', 'name': 'अंक-IT Mathematics Dashboard', 'url': B.SITE + '/'}},
+              {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u} for i, (n, u) in enumerate(
+                  [('Home', B.SITE + '/'), ('Exams', B.SITE + '/exams/'), (f'Most Important {xh} Questions', cu)])]}]
+        B.write(f'most-important/{xs}/index.html', lean_page(title, desc, cu, body, ld, not INDEX))
+        print('hub', xs, len(ids), 'questions')
+
+
 if __name__ == '__main__':
     work, ids = sys.argv[1], sys.argv[2:]
     if ids and ids[0] == '--chapter': ids = select_ids(work, ids[1])
-    sitemap([build(work, i) for i in ids])
+    man = load_manifest(); imp = importance(work)
+    for i in ids:   # first the facts of every page of this run (so "similar questions" can point to pages built later in the same run)
+        r, _ = load(work, i); man[make_slug(i, r)] = entry_of(i, r, make_slug(i, r), imp)
+    for v in man.values(): v['n'] = imp.get(v['id'], v['n'])   # the importance can change when must.json changes
+    slugs = [build(work, i, man) for i in ids]
+    save_manifest(man); write_widgets(man); write_hubs(man)
+    sitemap(slugs + [])
+    B.write('sitemap-q.xml', open('sitemap-q.xml', encoding='utf-8').read().replace('</urlset>', ''.join(f'<url><loc>{B.SITE}/most-important/{xs}/</loc><priority>0.6</priority></url>\n' for xs, _ in EXAMS.values()) + '</urlset>'))
     if B.ERRORS: raise SystemExit('\n'.join(B.ERRORS))

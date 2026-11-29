@@ -820,3 +820,9 @@ a,a:hover,a:focus,button,.lm-link,a.xl,.ct-mail a{text-decoration:none!important
 .qp-cta{background:#0c1a3d;color:#fff;border-radius:14px;padding:22px}.qp-cta h2{color:#fff}.qp-cta p{margin-top:8px;color:#d6def5}
 .qp-cta p:last-child{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .qp-cta .qp-alt{background:transparent;border:2px solid #fff;color:#fff}
+/* /q/ pages: "Similar questions" (4 links, 2 rows), the sidebar widget "Most Important <exam> Ques" and the /most-important/ pages */
+.qp-sim{margin-top:18px}.qp-simg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.qp-simg a,.qp-wl a,.qp-hubl a{text-decoration:none}.qp-simg li{border:1px solid #dfe5f2;border-radius:10px;padding:10px 12px;font-size:.92rem;line-height:1.35;overflow-wrap:anywhere}
+.qp-wid{margin-top:16px}.qp-wid .qp-h a{color:inherit}.qp-wl{margin:0;padding-left:1.25rem;font-size:.9rem;line-height:1.35}.qp-wl li{padding:5px 0;border-top:1px solid #eef1f8;overflow-wrap:anywhere}.qp-wl li:first-child{border-top:0}
+.qp-hubwrap{max-width:860px;padding-bottom:40px}.qp-hub{margin-top:16px}.qp-hubl{margin:0;padding-left:1.1rem;line-height:1.5}.qp-hubl li{padding:3px 0;overflow-wrap:anywhere}.qp-times{color:#5b6785;font-size:.85rem}
+@media(max-width:600px){.qp-simg{grid-template-columns:minmax(0,1fr)}}
