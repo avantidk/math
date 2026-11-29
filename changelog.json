@@ -1,5 +1,15 @@
 [
   {
+    "v": "1088",
+    "date": "29 Nov 2026",
+    "items": [
+      "Downloaded papers (PDF and Word): a PARA is now written once in a box above the questions that share it, then the questions follow (before, it was written inside the first question).",
+      "Downloaded papers: options that are matrices or fractions (for example intervals) now fit two to a line instead of one under the other, and short formulas such as AU1 = ..., AU2 = ..., AU3 = ... are set on one line.",
+      "CBSE papers: every section heading now shows the number of questions and the marks of each, for example Section A (20 × 1 = 20).",
+      "JEE Advanced 2013 to 2023 (all papers) are updated from the corrected files: questions, options, answers, solutions, figures and marking schemes, numbered as in the paper."
+    ]
+  },
+  {
     "v": "1087",
     "date": "29 Nov 2026",
     "items": [
@@ -32,10 +42,10 @@
     "v": "1084",
     "date": "28 Nov 2026",
     "items": [
-      "CUET-UG: two new papers (12 May 2026 Slot 1 and 14 May 2026 Slot 2). Before the test starts you choose Section B1 (Mathematics) or Section B2 (Applied Mathematics); the test is Section A (15 questions) plus the section you chose (35 questions), +5 / \u22121.",
+      "CUET-UG: two new papers (12 May 2026 Slot 1 and 14 May 2026 Slot 2). Before the test starts you choose Section B1 (Mathematics) or Section B2 (Applied Mathematics); the test is Section A (15 questions) plus the section you chose (35 questions), +5 / −1.",
       "New Applied Mathematics chapters for CUET: Numbers, Quantification and Numerical Applications; Index Numbers and Time Based Data; Inferential Statistics; Financial Mathematics.",
       "CBSE Class 12: the Set 2 paper (65/1/2) is added as its own paper, with step marking for sections B to E.",
-      "NDA I (12 Apr 2026) and NDA II (13 Sep 2026): every question, option, answer and solution updated from the corrected files (NDA I Q67 and Q68 now have answer C); marking +2.5 / \u22125/6."
+      "NDA I (12 Apr 2026) and NDA II (13 Sep 2026): every question, option, answer and solution updated from the corrected files (NDA I Q67 and Q68 now have answer C); marking +2.5 / −5/6."
     ]
   },
   {

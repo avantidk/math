@@ -210,9 +210,35 @@ function tallToDisplay0(s) {
       if (part && (tall || ((x.match(/\\d?frac/g) || []).length >= 1 && x.length > 24))) return '\\(\\rule[-1.1em]{0pt}{2.7em}' + smallFrac(x) + '\\)';   /* room above and below, so the lines do not touch */
       return ((/\\begin\{/.test(x) || (!part && tall)) ? '\\[' + x + '\\]' : (smallFrac(x) !== x0 ? '\\(' + smallFrac(x) + '\\)' : m)); });
 }
+/* the width an option or formula really takes (in characters): a fraction is as wide as its longer part, a matrix as wide as its widest row, a command such as \pi is one
+   character. The old count (every character of the TeX source) made a 3 x 3 matrix or an interval with fractions look far too long, so they were set one per line. */
+function visW(tex) {
+  let t = String(tex == null ? '' : tex).replace(/\\[()]/g, '').replace(/\\(?:left|right|displaystyle)\b/g, '').replace(/\\[,;:! ]/g, ' ');
+  t = t.replace(/\\begin\{([a-zA-Z]*matrix|array|cases)\}(?:\{[^}]*\})?([\s\S]*?)\\end\{\1\}/g, (m, k, body) => {
+    const rows = body.split('\\\\').map(r => r.split('&').map(c => visW(c)));
+    return 'x'.repeat(Math.ceil(Math.max(1, ...rows.map(r => r.reduce((a, b) => a + b, 0) + 1.2 * Math.max(0, r.length - 1)))) + 2);
+  });
+  for (let i = 0; i < 6; i++) t = t.replace(/\\[dt]?frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, (m, a, b) => 'x'.repeat(Math.max(visW(a), visW(b))));
+  t = t.replace(/\\sqrt\s*\{([^{}]*)\}/g, (m, a) => 'x' + a).replace(/\\[a-zA-Z]+/g, 'x').replace(/[{}\\^_\s]/g, '');
+  return t.length;
+}
+/* consecutive short display formulas (AU_1 = ..., AU_2 = ..., AU_3 = ...) are set on ONE line instead of one under the other */
+function mergeDisp(s, cols) {
+  const max = cols === 1 ? 64 : 34;
+  return String(s).replace(/(?:\\\[[\s\S]+?\\\][ \t]*\n?){2,}/g, run => {
+    const fs = run.match(/\\\[([\s\S]+?)\\\]/g).map(x => x.slice(2, -2).trim());
+    if (fs.some(f => /\\begin\{(?:array|cases|aligned|align|gathered)\}|\\\\(?![a-zA-Z])\s*[^&]*\\\\\s*\\text/.test(f))) return run;
+    const w = fs.reduce((a, f) => a + visW(f) + 2, 0);
+    return w <= max ? '\\[' + fs.join('\\qquad ') + '\\]\n' : run;
+  });
+}
+function paraBox(q, p) {
+  const pb = h('div', { class: 'parabox' }, q._paraLab ? h('b', { class: 'parahd', text: q._paraLab }) : null, h('div', { class: 'paratx' }));
+  $('.paratx', pb).insertAdjacentHTML('afterbegin', boldHtml(tallToDisplay(mergeDisp(String(q._para).replace(/\s*\{\{figure\}\}\s*/g, '\n'), p.cols))));
+  return pb;
+}
 function buildQ(q, n, p) {
-  const plainW = o => String(o).replace(/\\[()]/g, '').replace(/\\[a-zA-Z]+/g, 'x').replace(/[{}\\^_]/g, '');
-  const maxOpt = Math.max(0, ...q.o.map(o => plainW(o).length));
+  const maxOpt = Math.max(0, ...q.o.map(o => visW(o)));
   const longF = q.o.some(o => /\\(cdots|ldots|dots)\b/.test(o)) || maxOpt > 18 && q.o.some(o => /\\(sum|prod|int|binom)\b/.test(o));
   /* the options rule (as opts.js): 4 short = one line (a narrow two-column page fits only very short ones), two medium pairs = 2x2, else one per line; never 3 lines.
      Other counts: 2 options = one line or two; 3 or 5+ = one per line (a grid would leave a lone option on its own line) */
@@ -221,7 +247,7 @@ function buildQ(q, n, p) {
   const hint = q.t === 'MSQ' ? '(one or more options correct)' : '';
   const t = p.tag ? tagText(q) : '';
   const mt = matchParts(q.q);
-  let txt = String(mt ? mt.pre : q.q), after = '';
+  let txt = mergeDisp(String(mt ? mt.pre : q.q), p.cols), after = '';
   const fx = txt.indexOf('{{figure}}');
   if (fx > -1) { after = txt.slice(fx + 10).trim(); txt = txt.slice(0, fx).trim(); }
   const tags = [hint ? h('span', { class: 'tag', text: hint }) : null, t ? h('span', { class: 'tag', text: t }) : null];
@@ -232,7 +258,7 @@ function buildQ(q, n, p) {
   if (hasFig(q.f)) { const fd = figDim(q); kids.push(h('img', { class: 'fig', alt: 'Figure', src: figSrc(q.f), width: fd ? fd.w : null, height: fd ? fd.h : null })); }
   if (after) { const st2 = h('div', { class: 'stem' }, ...tags); st2.insertAdjacentHTML('afterbegin', boldHtml(tallToDisplay(after))); kids.push(st2); }
   if (q.o.length) kids.push(h('div', { class: 'opts ' + cls, style: q.o.some(o => /\\d?frac/.test(o)) ? 'row-gap:.8em' : '' }, q.o.map((o, i) => h('div', { class: 'opt' }, h('b', { text: '(' + 'ABCDEFGH'[i] + ')' }), h('span', { text: scriptFrac(o) })))));
-  const node = h('div', { class: 'sq' }, q.pnote ? h('div', { class: 'qpnote', text: q.pnote }) : null, q.head ? h('div', { class: 'qhead', text: q.head }) : null, q.note ? h('div', { class: 'qnote', text: q.note }) : null, q._or ? h('div', { class: 'qor', text: 'OR', style: 'flex:0 0 100%;text-align:center;font-weight:800;letter-spacing:.08em;margin:-.15em 0 -.1em' }) : null, h('div', { class: 'qn', text: (q._lab || q._no || n) + '.' }), h('div', { class: 'qb' }, kids));
+  const node = h('div', { class: 'sq' }, q.pnote ? h('div', { class: 'qpnote', text: q.pnote }) : null, q.head ? h('div', { class: 'qhead', text: q.head }) : null, q.note ? h('div', { class: 'qnote', text: q.note }) : null, q._para ? paraBox(q, p) : null, q._or ? h('div', { class: 'qor', text: 'OR', style: 'flex:0 0 100%;text-align:center;font-weight:800;letter-spacing:.08em;margin:-.15em 0 -.1em' }) : null, h('div', { class: 'qn', text: (q._lab || q._no || n) + '.' }), h('div', { class: 'qb' }, kids));
   math(node);
   return node;
 }
@@ -594,16 +620,19 @@ function paperQs(list, noPara) {
   const ps = new Set(qs.map(q => q.ps || '')), nos = qs.map(q => { const r = recOf(q.i); const v = r && r.qno != null ? String(r.qno).trim() : ''; return /^\d{1,3}$/.test(v) ? +v : NaN; });
   const own = qs.length > 1 && ps.size === 1 && !ps.has('') && nos.every((v, k) => v > 0 && (!k || v >= nos[k - 1]));
   let lastSec = null;
-  return qs.map((q, k) => {
-    const c = Object.assign({}, q, { q: fixMath(arBold(q.q)), o: (q.o || []).map(fixMath) });
-    if (paperSec && q.s === 'P' && q.sec) { if (q.sec !== lastSec) c.head = secLabel(q.sec); lastSec = q.sec; }
+  const CBSE_M = { A: 1, B: 2, C: 3, D: 5, E: 4 };   /* CBSE Class 12 Mathematics: marks of one question in each section */
+  const secCount = sc => { const m = qs.filter(x => x.sec === sc); return own ? new Set(m.map(x => { const r = recOf(x.i); return r && r.qno != null ? String(r.qno).trim() : x.i; })).size : m.length; };
+  const out = qs.map((q, k) => {
+    const c = Object.assign({}, q, { q: mergeDisp(fixMath(arBold(q.q)), 2), o: (q.o || []).map(fixMath) });
+    if (paperSec && q.s === 'P' && q.sec) { if (q.sec !== lastSec) { c.head = secLabel(q.sec); const sc = String(q.sec).trim(); if (q.e === 'CBSE' && CBSE_M[sc]) { const nq = secCount(q.sec); c.head += ' (' + nq + ' \u00d7 ' + CBSE_M[sc] + ' = ' + nq * CBSE_M[sc] + ')'; } } lastSec = q.sec; }
     /* INSTRUCTIONS (owner's order): a JEE Advanced paper shows each section's instructions under that section's heading (section_note, on the first question of the section);
        every other paper shows its instructions once, at the very start (paper_note, on its first question). Both come from the paper's records. */
     { const rec = recOf(q.i); if (rec) { if (c.head && rec.section_note) c.note = String(rec.section_note); if (rec.paper_note && !k) c.pnote = String(rec.paper_note); } }
     if (q.e === 'CBSE' && /^[B-E]$/.test(String(q.sec || '').trim())) { c.o = []; c.a = ''; }   /* their "answers" are letters of those steps */
     if (own) { c._no = nos[k]; if (k && nos[k] === nos[k - 1]) c._or = 1; }
     return c;
-  }).map(noPara ? (c => c) : paraOnce).map(orLabels);   /* PowerPoint shows one question per slide, so each slide keeps its own para */
+  });
+  return (noPara ? out : paraGroups(out)).map(orLabels);   /* PowerPoint shows one question per slide, so each slide keeps its own para */
 }
 /* an internal choice (OR) shares one question number in the paper: print it as 27A and 27B */
 function orLabels(c, k, all) {
@@ -617,14 +646,27 @@ function orLabels(c, k, all) {
    "PARA" followed by all its questions together, exactly as the paper was uploaded. The first question of a group carries "PARA" + the para; the next ones of the
    same para (the same text before the last line, next to each other) carry only their own line and are marked _pcont so the pages never split the group. */
 const PARA_HEAD = /^\s*Para(?:graph)?\s*:\s*/i;
-let PARA_PREV = null;
-function paraOnce(c, k) {
-  if (k === 0) PARA_PREV = null;
-  const t = String(c.q == null ? '' : c.q), cut = t.lastIndexOf('\n');
-  if (!PARA_HEAD.test(t) || cut < 0) { PARA_PREV = null; return c; }
-  const para = t.slice(0, cut).replace(PARA_HEAD, '').trim(), tail = t.slice(cut + 1).trim();
-  if (PARA_PREV === para) { c.q = tail; c._pcont = 1; return c; }
-  PARA_PREV = para; c.q = (c.e === 'CBSE' ? '' : '**PARA**\n') + para + '\n' + tail; return c;   /* CBSE: the case / passage is shown without the word PARA */
+/* The shared para of consecutive questions = the lines they all begin with (the stem may be several lines, the question itself too). The first question of a group
+   carries _para (shown in a box above it), the next ones are _pcont and keep only their own lines. One question alone: everything but its last line is the para. */
+function paraGroups(all) {
+  let k = 0;
+  while (k < all.length) {
+    const c = all[k], t = String(c.q == null ? '' : c.q);
+    if (!PARA_HEAD.test(t)) { k++; continue; }
+    const L = t.replace(PARA_HEAD, '').split('\n').map(x => x.trim());
+    let e = k + 1;
+    while (e < all.length) { const t2 = String(all[e].q == null ? '' : all[e].q); if (!PARA_HEAD.test(t2) || t2.replace(PARA_HEAD, '').split('\n')[0].trim() !== L[0]) break; e++; }
+    const rows = all.slice(k, e).map(x => String(x.q).replace(PARA_HEAD, '').split('\n').map(y => y.trim()));
+    let m = 1; if (rows.length > 1) { const lim = Math.min(...rows.map(r => r.length)) - 1; while (m < lim && rows.every(r => r[m] === rows[0][m])) m++; } else m = Math.max(0, L.length - 1);
+    rows.forEach((r, i) => {
+      const x = all[k + i];
+      if (!m || r.length <= m) { x.q = r.join('\n'); return; }
+      x.q = r.slice(m).join('\n').trim();
+      if (i === 0) { x._para = r.slice(0, m).join('\n').trim(); x._paraLab = x.e === 'CBSE' ? '' : 'PARA'; } else x._pcont = 1;   /* CBSE: the case / passage is shown without the word PARA */
+    });
+    k = e;
+  }
+  return all;
 }
 /* the exam's logo for the paper header, when every question is from one exam (img/exams/<exam>.webp) */
 function examLogoOf(qs) {

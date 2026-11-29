@@ -197,6 +197,9 @@ a.btn{color:var(--ink)}
 .pgbtn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 
 .sq .qpnote{flex:0 0 100%;font-style:italic;font-size:.9em;line-height:1.45;border:1px solid var(--sheet-accent);border-radius:6px;padding:.4em .6em;margin-bottom:.4em}
+.sq .parabox{flex:0 0 100%;border:1.2px solid var(--sheet-accent);border-radius:6px;padding:.4em .65em .45em;margin:0 0 .45em;background:rgba(0,0,0,.025)}
+.sq .parabox .parahd{display:block;font-size:.82em;letter-spacing:.12em;color:var(--sheet-accent);margin-bottom:.15em}
+.sq .parabox .paratx{line-height:1.45}
 .sq .qnote{flex:0 0 100%;font-style:italic;font-size:.9em;line-height:1.45;margin:.2em 0 .35em}
 .sq .qhead{flex:0 0 100%;text-align:center;font-weight:800;color:var(--sheet-accent);font-size:1.02em;border-bottom:1.5px solid var(--sheet-accent);padding-bottom:.15em;margin-top:.1em}
 .sq .qb{flex:1 1 0}
