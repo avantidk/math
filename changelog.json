@@ -1,5 +1,12 @@
 [
   {
+    "v": "1111",
+    "date": "29 Nov 2026",
+    "items": [
+      "Combinations are now always written the usual way, with n raised before the C (for example 14C r), even where a question was stored as C with n above and r below."
+    ]
+  },
+  {
     "v": "1110",
     "date": "29 Nov 2026",
     "items": [
