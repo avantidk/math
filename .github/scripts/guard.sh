@@ -68,7 +68,7 @@ for f in q/*/index.html; do
   printf '%s' "$rest" | grep -E -o 'href="(\.\./[a-z0-9][^"]*|[^"#]*q/[^"#]*)"' | grep -v -F "/q/$(basename "$(dirname "$f")")/" | grep -v -F 'most-important/' | grep -q . && bad "$f links to another question page outside the Similar questions block."
   [ "$(grep -o 'qp-simg' "$f" | wc -l)" -le 1 ] || bad "$f has more than one Similar questions block."
   [ "$(sed -n 's#.*<ul class="qp-simg">\(.*\)</ul>.*#\1#p' "$f" | grep -o '<a ' | wc -l)" -le 4 ] || bad "$f has more than 4 Similar questions links."
-  [ "$(grep -c 'class="qp-card"' "$f")" -le 3 ] || bad "$f shows more than one question card."
+  [ "$(grep -c 'class="qp-card qp-qc"\|class="qp-card"' "$f")" -le 3 ] || bad "$f shows more than one question card."
 done
 
 if [ "$fail" = 1 ]; then

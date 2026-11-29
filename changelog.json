@@ -1,5 +1,12 @@
 [
   {
+    "v": "1102",
+    "date": "29 Nov 2026",
+    "items": [
+      "Question pages (/q/): each box has its own colour (question blue, solution green, similar questions purple, most important list gold); the sidebar starts at the same height as the question box and shows each question in at most 3 lines."
+    ]
+  },
+  {
     "v": "1101",
     "date": "29 Nov 2026",
     "items": [

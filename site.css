@@ -830,3 +830,10 @@ a,a:hover,a:focus,button,.lm-link,a.xl,.ct-mail a{text-decoration:none!important
 
 .qp-btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.qp-btns .sb{margin:0}.qp-simg li{padding:0}.qp-simg a{display:block;padding:10px 12px;color:inherit}.qp-simg small{display:block;color:#5b6785;font-size:.78rem;margin-bottom:2px}.qp-simg .qt{font-size:.9rem;line-height:1.45}.qp-simg a:hover .qt{color:#1b4fd6}
 .lg-toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:#0c1a3d;color:#fff;padding:12px 20px;border-radius:12px;font-weight:600;box-shadow:0 8px 24px rgba(12,26,61,.3);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:9999}.lg-toast.on{opacity:1;transform:translateX(-50%)}
+
+/* /q/ pages: every box has its own colour so they are easy to tell apart (owner's order, 29 Nov 2026) */
+.qp-qc{background:#fff;border-left:6px solid #1b4fd6}.qp-qc .qp-h{color:#1b4fd6}
+.qp-sol{background:#f0faf4;border:1px solid #cfe9da;border-left:6px solid #12a150}.qp-sol .qp-h{color:#0d7a3c}
+.qp-sim{background:#f5f2ff;border:1px solid #ddd5f7;border-left:6px solid #7c5cd6}.qp-sim .qp-h{color:#5b3fb8}.qp-simg li{background:#fff;border-color:#ddd5f7}
+.qp-wid{margin-top:0;background:#fff7e6;border:1px solid #f3dca8;border-left:6px solid #f0a500}.qp-wid .qp-h{color:#8a5a00}.qp-wl li{border-top-color:#f3dca8}
+.qp-wl .qt,.qp-simg .qt{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}.qp-wl .qt{-webkit-line-clamp:3;line-clamp:3}.qp-simg .qt{-webkit-line-clamp:4;line-clamp:4}

@@ -162,7 +162,7 @@ def entry_of(qid, r, slug, imp):
     cap = f"{exam_h}" + (f" · {paper}" if paper else '') + f" · Q{r['qno']}"
     e = {'id': qid, 'e': r.get('exam'), 'y': int(r.get('year') or 0), 'c': r['chapter_code'], 'tc': r.get('topic_code') or '', 'l': lab, 'n': imp.get(qid, 0), 'o': c['no']}
     e['cp'] = cap
-    if imp.get(qid): e['x'] = snippet(r['question'])   # the widget shows the question; the "Similar questions" block takes its text from the chapter file of the same run
+    if imp.get(qid): e['x'] = snippet(r['question'], 130)   # the widget shows the question; the "Similar questions" block takes its text from the chapter file of the same run
     return e
 
 
@@ -242,7 +242,7 @@ def build(work, qid, man=None):
     body = f'''<section class="pg-hero"><div class="swrap"><nav class="pg-crumbs" aria-label="Breadcrumb">{crumbs}</nav><h1>{E(h1)}</h1>
 <p class="qp-meta">{E(exam_h)} &middot; {E(where)} &middot; {E(topic or c["name"])} &middot; Level {E(r.get("difficulty", ""))}</p></div></section>
 <div class="swrap qp-wrap"><main id="main" class="qp-main">
-<article class="qp-card"><h2 class="qp-h">Question</h2><div class="qp-q">{qh}</div>
+<article class="qp-card qp-qc"><h2 class="qp-h">Question</h2><div class="qp-q">{qh}</div>
 {f'<div class="qp-opts {opt_mode(opts)}" data-opts style="--opts-n:{len(opts)}">{opt_html}</div>' if opts else ''}</article>
 <article class="qp-card qp-sol"><h2 class="qp-h">Answer and solution</h2><p class="qp-ans">Correct answer: <b>{E(ans)}</b></p><div class="qp-s">{sh}</div></article>
 {sim_html}
