@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src https://usehxhvzhdbcmnmqaxoo.supabase.co; base-uri 'self'; form-action 'none'">
+<title>JEE Advanced 2016 Matrices &amp; Determinants Question | अंक-IT</title>
+<meta name="description" content="JEE Advanced 2016 math question (Paper 1, Q8) on Adjoint and Inverse of a Square Matrix, with the answer and a step-by-step solution.">
+<link rel="canonical" href="https://unkganit.com/q/let-where-suppose-is-matrix-such-that-where-and-of-order-if-and-then-21cdbe/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:title" content="JEE Advanced 2016 Matrices &amp; Determinants Question | अंक-IT">
+<meta property="og:description" content="JEE Advanced 2016 math question (Paper 1, Q8) on Adjoint and Inverse of a Square Matrix, with the answer and a step-by-step solution.">
+<meta property="og:url" content="https://unkganit.com/q/let-where-suppose-is-matrix-such-that-where-and-of-order-if-and-then-21cdbe/">
+<meta property="og:image" content="https://unkganit.com/img/og-share.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../../img/icon/icon-32.png?v=1103">
+<link rel="stylesheet" href="../../katex-q.css?v=1103">
+<link rel="stylesheet" href="../../site.css?v=1103">
+<script src="../../site.js?v=1103"></script>
+<script src="../../login.js?v=1103" defer></script>
+<script src="../../vendor/katex-0.16.9.min.js" defer></script>
+<script src="../../vendor/katex-auto-render-0.16.9.min.js" defer></script>
+<script src="../../opts.js?v=1103" defer></script>
+<script src="../w/jee-advanced.js?v=1103" defer></script>
+<script src="../../q/chrome.js?v=1103" defer></script>
+<script src="../../q.js?v=1103" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"JEE Advanced 2016 Matrices & Determinants Question | अंक-IT","url":"https://unkganit.com/q/let-where-suppose-is-matrix-such-that-where-and-of-order-if-and-then-21cdbe/","description":"JEE Advanced 2016 math question (Paper 1, Q8) on Adjoint and Inverse of a Square Matrix, with the answer and a step-by-step solution.","inLanguage":"en-IN","isPartOf":{"@type":"WebSite","name":"अंक-IT Mathematics Dashboard","url":"https://unkganit.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://unkganit.com/"},{"@type":"ListItem","position":2,"name":"Maths","item":"https://unkganit.com/maths/"},{"@type":"ListItem","position":3,"name":"Matrices and Determinants","item":"https://unkganit.com/maths/matrices-and-determinants/"},{"@type":"ListItem","position":4,"name":"JEE Advanced 2016 Q8","item":"https://unkganit.com/q/let-where-suppose-is-matrix-such-that-where-and-of-order-if-and-then-21cdbe/"}]}]}</script>
+</head>
+<body class="pg">
+<header class="sh"><div class="swrap sh-in"><a class="sh-logo" href="../../" aria-label="अंक-IT Mathematics Dashboard, home"><img src="../../img/ankit-logo-light.png?v=1103" alt="अंक-IT" width="220" height="81"></a><nav class="sh-nav" aria-label="Main"><a class="sh-dash" href="../../dashboard"><span>Dashboard</span></a></nav></div></header>
+<section class="pg-hero"><div class="swrap"><nav class="pg-crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> &rsaquo; <a href="../../maths/">Maths</a> &rsaquo; <a href="../../maths/matrices-and-determinants/">Matrices and Determinants</a></nav><h1>JEE Advanced 2016 Matrices and Determinants question</h1>
+<p class="qp-meta">JEE Advanced 2016 &middot; Paper 1, Q8 &middot; Adjoint and Inverse of a Square Matrix &middot; Level L3</p></div></section>
+<div class="swrap qp-wrap"><main id="main" class="qp-main">
+<article class="qp-card qp-qc"><h2 class="qp-h">Question</h2><div class="qp-q">Let \(P = \begin{bmatrix} 3 &amp; - 1 &amp; - 2 \\ 2 &amp; 0 &amp; \alpha \\ 3 &amp; - 5 &amp; 0 \end{bmatrix}\), where \(\alpha \in {\mathbb{R}}\). Suppose \(Q = \left\lbrack q_{ij} \right\rbrack\) is a matrix such that \(PQ = kI\), where \(k \in {\mathbb{R}},\ k \neq 0\) and \(I\) is the identity matrix of order \(3\). If \(q_{23} = - \frac{k}{8}\) and \(\det(Q) = \frac{k^{2}}{2}\), then</div>
+<div class="qp-opts opts-2x2" data-opts style="--opts-n:4"><div class="qp-opt"><b>A</b><span>\(\alpha = 0,\ k = 8\)</span></div><div class="qp-opt"><b>B</b><span>\(4\alpha - k + 8 = 0\)</span></div><div class="qp-opt"><b>C</b><span>\(\det\left( P\ adj(Q) \right) = 2^{9}\)</span></div><div class="qp-opt"><b>D</b><span>\(\det\left( Q\ adj(P) \right) = 2^{13}\)</span></div></div></article>
+<article class="qp-card qp-sol"><h2 class="qp-h">Answer and solution</h2><p class="qp-ans">Correct answer: <b>B,C</b></p><div class="qp-s">Expanding \(\det(P)\) gives \(\det(P) = 3(5\alpha) + 1( - 3\alpha) - 2( - 10) = 12\alpha + 20\).<br>From \(PQ = kI\), taking determinants gives \(\det(P) \cdot det(Q) = k^{3}\). Since \(\det(Q) = \frac{k^{2}}{2}\) and \(k \neq 0\), we obtain \(\det(P) = 2k \Rightarrow 12\alpha + 20 = 2k \Rightarrow 6\alpha + 10 = k\).<br>Also, \(Q = kP^{- 1} = \frac{k}{\det(P)}adj(P) = \frac{1}{2}adj(P)\). The \((2,\ 3)\)-entry of \(adj(P)\) is the cofactor \(C_{32} = - (3\alpha + 4)\), so \(q_{23} = \frac{- (3\alpha + 4)}{2} = - \frac{k}{8} \Rightarrow k = 4(3\alpha + 4) = 12\alpha + 16\).<br>Equating \(6\alpha + 10 = 12\alpha + 16\) yields \(\alpha = - 1\) and \(k = 4\), which satisfies \(4\alpha - k + 8 = - 4 - 4 + 8 = 0\) (Option B is correct, Option A is false).<br>Finally, \(\det(P) = 2k = 8 = 2^{3}\) and \(\det(Q) = \frac{k^{2}}{2} = 8 = 2^{3}\), so \(\det\left( P\ adj(Q) \right) = det(P) \cdot \left( \det(Q) \right)^{2} = 2^{3} \cdot 2^{6} = 2^{9}\) (Option C is correct) and \(\det\left( Q\ adj(P) \right) = 2^{9} \neq 2^{13}\) (Option D is false).</div></article>
+<section class="qp-card qp-sim"><h2 class="qp-h">Similar questions</h2><ul class="qp-simg"><li><a href="../let-be-symmetric-matrix-with-integer-entries-then-is-invertible-if-b4346e/"><small>JEE Advanced 2014 · Paper 1 · Q10</small><div class="qt">Let \(M\) be a \(2 \times 2\) symmetric matrix with integer entries. Then \(M\) is invertible if</div></a></li><li><a href="../let-where-and-are-real-numbers-and-is-the-then-the-value-of-is-bdf9ef/"><small>JEE Advanced 2019 · Paper 1 · Q2</small><div class="qt">Let \[M = \begin{bmatrix} \sin^{4}\theta &amp; - 1 - \sin^{2}\theta \\ 1 + \cos^{2}\theta &amp; \cos^{4}\theta \end{bmatrix} = \alpha I + \beta M^{- 1},\] where …</div></a></li><li><a href="../let-where-and-are-real-numbers-which-of-the-following-options-is-are-correct-a660b4/"><small>JEE Advanced 2019 · Paper 1 · Q6</small><div class="qt">Let …</div></a></li><li><a href="../let-be-invertible-matrix-with-real-entries-and-let-statements-is-are-always-true-a05709/"><small>JEE Advanced 2020 · Paper 1 · Q8</small><div class="qt">Let \(M\) be a \(3 \times 3\) invertible matrix with real entries and let \(I\) denote the \(3 \times 3\) identity matrix. If \(M^{-1} = adj(adj\, M)\), then which of …</div></a></li></ul></section>
+<section class="qp-cta"><h2>Want more questions like this?</h2><p>Practise this chapter with full solutions, DPPs and online tests. Your progress is saved when you sign in.</p>
+<p class="qp-btns"><a class="sb sb-gold sb-lg when-in" href="../../dashboard#d/q/JA201600001MAT40">Open this exact question in your dashboard</a><a class="sb sb-gold sb-lg when-out" data-login data-next="#d/q/JA201600001MAT40" href="../../?login=1" rel="nofollow">Open this exact question in your dashboard</a><a class="sb sb-pri sb-lg qp-alt" href="../../maths/matrices-and-determinants/">Matrices and Determinants: chapter guide</a></p></section>
+</main><aside class="qp-side" aria-label="Most important questions"><div class="qp-card qp-wid" data-w="jee-advanced" data-self="let-where-suppose-is-matrix-such-that-where-and-of-order-if-and-then-21cdbe"><h2 class="qp-h"><a href="../../most-important/jee-advanced/">Most Important JEE Advanced Ques</a></h2><ol class="qp-wl"></ol></div></aside></div>
+<footer class="sf"><div class="swrap"><p>&copy; अंक-IT Mathematics Dashboard &middot; <a href="../../maths/">Maths chapters</a> &middot; <a href="../../exams/">Exams</a> &middot; <a href="../../privacy/">Privacy</a> &middot; <a href="../../terms/">Terms</a></p></div></footer>
+</body>
+</html>

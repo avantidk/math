@@ -26,15 +26,20 @@ def chapter_of(code):
 
 
 @functools.lru_cache(maxsize=None)
+def _json(path):
+    return json.load(open(path, encoding='utf-8'))
+
+
+@functools.lru_cache(maxsize=None)
 def load(work, qid):
     for q_dir, s_dir in (('pyq', 'sol'), ('np', 'sol-np')):
         d = os.path.join(work, q_dir)
         for fn in sorted(os.listdir(d)) if os.path.isdir(d) else []:
-            rows = json.load(open(os.path.join(d, fn), encoding='utf-8'))
+            rows = _json(os.path.join(d, fn))
             for r in rows:
                 if r['id'] == qid:
                     sp = os.path.join(work, s_dir, fn)
-                    sol = json.load(open(sp, encoding='utf-8')).get(qid, '') if os.path.exists(sp) else ''
+                    sol = _json(sp).get(qid, '') if os.path.exists(sp) else ''
                     return r, sol
     raise SystemExit(f'question {qid} not found in {work}')
 
