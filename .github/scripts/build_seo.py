@@ -1085,7 +1085,9 @@ def not_found_page():
             f'<p class="nf-btns"><a class="sb sb-gold sb-lg" href="{I}">Go to the home page</a><a class="sb sb-lg nf-alt when-in" href="{I}dashboard">Open your dashboard</a>'
             f'<a class="sb sb-lg nf-alt when-out" data-login href="#login" rel="nofollow">Login</a></p></div></section>'
             f'<div class="swrap nf-wrap"><h2 class="nf-h">Or try one of these</h2><div class="nf-grid">{items}</div></div></main>')
-    return page('Page not found | अंक-IT', 'This page does not exist or has moved. Try the home page, the exams, the math chapters or the syllabus priority on अंक-IT instead.', None, body, 0, up=I, noindex=True)
+    html = page('Page not found | अंक-IT', 'This page does not exist or has moved. Try the home page, the exams, the math chapters or the syllabus priority on अंक-IT instead.', None, body, 0, up=I, noindex=True)
+    # an address that ends with a slash is sent to the one without it (GitHub Pages shows this page for any unknown address)
+    return html.replace('</head>', f'<script src="/fix-slash.js?v={VER}"></script>\n</head>', 1)
 
 def privacy_page():
     inner = f'''<p class="pg-lead">Last updated: {UPDATED}</p>

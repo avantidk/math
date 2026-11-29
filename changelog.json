@@ -1,5 +1,12 @@
 [
   {
+    "v": "1105",
+    "date": "29 Nov 2026",
+    "items": [
+      "An address typed or linked with a slash at the end (for example /maths/circle/) now sends the visitor to the same page without the slash (/maths/circle)."
+    ]
+  },
+  {
     "v": "1104",
     "date": "29 Nov 2026",
     "items": [
