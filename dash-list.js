@@ -234,7 +234,7 @@ function render(env, o) {
   const tog = h('label', { class: 'dl-switch' }, h('input', { type: 'checkbox', role: 'switch', onchange: e => { F.hide = e.target.checked; apply(); } }), h('span', { class: 'dl-track', 'aria-hidden': 'true' }), h('span', { text: 'Hide attempted' }));
   /* Repeated questions: ONE choice (owner's order): Show all questions (default) / Show repeated / Show repeated once (the oldest copy only) / Hide repeated */
   const REP_OPTS = [['', 'Show all questions'], ['only', 'Show repeated'], ['once', 'Show repeated once'], ['hide', 'Hide repeated']];
-  const togRep = h('label', { class: 'dl-fsel' }, h('span', { class: 'dl-fl', text: 'Repeated' }),
+  const togRep = h('label', { class: 'dl-fsel' },
     h('select', { class: 'dl-sort', 'aria-label': 'Repeated questions', onchange: e => { F.rep = e.target.value; apply(); } }, REP_OPTS.map(([v, t]) => h('option', { value: v, text: t }))));
   const multi = (label, vals, set, nice, cnt) => menu(label, (panel, api) => {
     const sync = () => api.setLabel(set.size ? label + ' (' + set.size + ')' : label, set.size);
@@ -264,7 +264,7 @@ function render(env, o) {
       { icon: P.icons.link, text: 'Copy link to this page', sub: 'The page link, not the PDF', onclick: () => { try { navigator.clipboard.writeText(location.href).then(() => env.toast('Page link copied')); } catch (x) { env.toast(location.href); } } }]) });
     return h('section', { class: 'dl-export', 'aria-label': 'Export these questions' },
       h('div', { class: 'dl-x-l' }, h('div', { class: 'dl-x-n' }, expCount, h('span', { text: ' questions selected' })), h('small', { text: 'Exactly the questions of this list (after your filters) are exported.' })),
-      h('div', { class: 'dl-x-sw' }, sw('Answer key', 'key'), sw('Explanation', 'exp')),
+      h('div', { class: 'dl-x-sw' }, sw('Answer key', 'key'), tog, sw('Explanation', 'exp')),
       h('div', { class: 'dl-x-b' }, exp,
         can('worksheets') ? h('button', { type: 'button', class: 'btn', text: 'Save as worksheet', onclick: () => { if (need()) P.saveWorksheet(ids(), o.title); } }) : null,
         can('createTests') ? h('button', { type: 'button', class: 'btn', text: 'Create test', onclick: () => { if (need()) P.createTestFrom(ids(), o.title); } }) : null));
@@ -291,7 +291,7 @@ function render(env, o) {
     const smallTest = h('button', { type: 'button', class: 'btn pri dl-small', text: (o.testLabel || 'Take test') + ' →', onclick: async e => { const btn = e.currentTarget; btn.disabled = true; try { await o.startTest(list.length ? list : pool); } catch (x) { env.toast(x.message || 'Could not start'); } btn.disabled = false; } });
     wrap.append(h('div', { class: 'dl-top' }, h('div', { class: 'dl-ttl' }, h('h2', { text: o.title }), o.sub ? h('small', { text: o.sub }) : ''), h('div', { class: 'dl-top-r' }, o.startTest ? smallTest : null)),
       exportPanel(),
-      h('div', { class: 'dl-filters dl-oneline' }, tog, togRep, extraMenus, years.length ? multi('Years', years, F.years, null, v => pool.filter(r => r.y === v).length) : null, levelMenu, typeMenu, statusMenu, h('label', { class: 'dl-sortw dl-sort-r' }, h('span', { html: ICON.sort }), sortSel)),
+      h('div', { class: 'dl-filters dl-oneline' }, togRep, extraMenus, years.length ? multi('Years', years, F.years, null, v => pool.filter(r => r.y === v).length) : null, levelMenu, typeMenu, statusMenu, h('label', { class: 'dl-sortw dl-sort-r' }, h('span', { html: ICON.sort }), sortSel)),
       h('div', { class: 'dl-bar' }, count, pagerTop), ul, pager);
   } else wrap.append(
     h('section', { class: 'lh' + (o.tone ? ' lh-tone' : ''), style: o.tone ? '--tone:' + o.tone : null },
@@ -299,7 +299,7 @@ function render(env, o) {
       h('div', { class: 'lh-st' }, [[String(pool.length), 'questions'], [solved + ' / ' + pool.length, 'attempted'], [String(right), 'correct'], [solved ? env.pct(right, solved) + '%' : '—', 'accuracy']].map(([n, l]) => h('div', { class: 'lh-s', 'data-k': l }, h('b', { text: n }), h('span', { text: l }))))),
     chapterChips() || '',
     exportPanel(),
-    h('div', { class: 'dl-filters' }, tog, togRep, extraMenus, years.length ? multi('Years', years, F.years, null, v => pool.filter(r => r.y === v).length) : null, statusMenu, levelMenu, types.length ? multi('Type', types, F.types, null, v => pool.filter(r => typeOf(r) === v).length) : null),
+    h('div', { class: 'dl-filters' }, togRep, extraMenus, years.length ? multi('Years', years, F.years, null, v => pool.filter(r => r.y === v).length) : null, statusMenu, levelMenu, types.length ? multi('Type', types, F.types, null, v => pool.filter(r => typeOf(r) === v).length) : null),
     h('div', { class: 'dl-bar' }, count, pagerTop, h('label', { class: 'dl-sortw' }, h('span', { html: ICON.sort }), sortSel)),
     ul, pager);
   if (o.head) o.head.querySelectorAll('.d-crumb').forEach(c => c.classList.add('d-crumb-sr'));   /* kept in the page, not shown */
