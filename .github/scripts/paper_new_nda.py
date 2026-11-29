@@ -312,7 +312,7 @@ def clean_math(t):
 
 
 
-BOARD_RE = re.compile(r'KEA|official(?:/printed)? (?:printed |answer |KEA )?(?:key|paper)|answer key|misprint|provisional|Grace Mark|printed paper', re.I)
+BOARD_RE = re.compile(r'KEA|official(?:/printed)?[^.\n]{0,40}?(?:key|paper)|answer key|misprint|provisional|Grace Mark|printed paper|uploaded (?:draft|file)', re.I)
 
 
 def board_remarks(t):
@@ -323,7 +323,7 @@ def board_remarks(t):
         maths = []
         def hold(m): maths.append(m.group(0)); return '\u27e6%d\u27e7' % (len(maths) - 1)
         L = re.sub(r'\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]', hold, line)
-        L = re.sub(r'\s*\([^()]*(?:KEA|official|provisional|printed)[^()]*\)', '', L)
+        L = re.sub(r'\s*\((?:[^()]|\([^()]*\))*(?:KEA|official|provisional|printed)(?:[^()]|\([^()]*\))*\)', '', L)
         L = ' '.join(sn for sn in re.split(r'(?<=[.!?])\s+', L) if not BOARD_RE.search(sn))
         L = re.sub('\u27e6(\\d+)\u27e7', lambda m: maths[int(m.group(1))], L)
         out.append(L)

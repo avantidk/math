@@ -325,7 +325,7 @@ def clean_math(t):
 
 
 
-BOARD_RE = re.compile(r'KEA|official(?:/printed)? (?:printed |answer |KEA )?(?:key|paper)|answer key|misprint|provisional|Grace Mark|printed paper', re.I)
+BOARD_RE = re.compile(r'KEA|official(?:/printed)?[^.\n]{0,40}?(?:key|paper)|answer key|misprint|provisional|Grace Mark|printed paper|uploaded (?:draft|file)', re.I)
 
 
 def board_remarks(t):
@@ -336,7 +336,7 @@ def board_remarks(t):
         maths = []
         def hold(m): maths.append(m.group(0)); return '\u27e6%d\u27e7' % (len(maths) - 1)
         L = re.sub(r'\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]', hold, line)
-        L = re.sub(r'\s*\([^()]*(?:KEA|official|provisional|printed)[^()]*\)', '', L)
+        L = re.sub(r'\s*\((?:[^()]|\([^()]*\))*(?:KEA|official|provisional|printed)(?:[^()]|\([^()]*\))*\)', '', L)
         L = ' '.join(sn for sn in re.split(r'(?<=[.!?])\s+', L) if not BOARD_RE.search(sn))
         L = re.sub('\u27e6(\\d+)\u27e7', lambda m: maths[int(m.group(1))], L)
         out.append(L)
@@ -549,6 +549,12 @@ for kind, u in units:
         continue
     elif kind == 'li':
         ub = units_blocks(u)
+        if mode == 'sol':   # a bulleted step of the solution: kept as a line starting with a bullet
+            for b_ in ub:
+                if b_['t'] in ('Para', 'Plain') and plain(b_).strip():
+                    t_ = blocks_text([strip_images(b_)]) if has_image(b_) else blocks_text([b_])
+                    if t_: cur['sol'].append('\u2022 ' + t_)
+            continue
         if mode in ('q', 'opts') and len(cur['opts']) < 5:
             cur['opts'].append([x for x in ub]); mode = 'opts'
         continue
