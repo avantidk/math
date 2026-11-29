@@ -1,5 +1,12 @@
 [
   {
+    "v": "1106",
+    "date": "29 Nov 2026",
+    "items": [
+      "The slash-to-clean-address redirect now has a safety stop so it can never loop."
+    ]
+  },
+  {
     "v": "1105",
     "date": "29 Nov 2026",
     "items": [
