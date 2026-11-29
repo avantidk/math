@@ -64,6 +64,13 @@ def md(blocks):
 UNESC = re.compile(r'\\([\\`*_{}\[\]()#+\-.!|<>~$&%^"\'@])')
 
 
+def mbody(b):
+    """the text of a formula without the spaces around it; a lone backslash left at the end (a "backslash-space" typed in Word) is dropped: it would swallow the closing \\)"""
+    b = b.strip()
+    while b.endswith('\\') and not b.endswith('\\\\'): b = b[:-1].rstrip()
+    return b
+
+
 def site(md_text):
     """pandoc markdown -> the bank's text: $..$ -> \\( \\), $$..$$ -> \\[ \\], unescaped plain text, **bold** kept, italics dropped."""
     out, i, s = [], 0, md_text
@@ -71,11 +78,11 @@ def site(md_text):
         if s.startswith('$$', i):
             j = s.find('$$', i + 2)
             if j < 0: i += 2; continue   # an empty formula ($$ with nothing in it): drop it (this used to loop forever)
-            out.append('\\[' + s[i + 2:j].strip() + '\\]'); i = j + 2; continue
+            out.append('\\[' + mbody(s[i + 2:j]) + '\\]'); i = j + 2; continue
         if s[i] == '$' and (i == 0 or s[i - 1] != '\\'):
             j = i + 1
             while j < len(s) and not (s[j] == '$' and s[j - 1] != '\\'): j += 1
-            out.append('\\(' + s[i + 1:j].strip() + '\\)'); i = j + 1; continue
+            out.append('\\(' + mbody(s[i + 1:j]) + '\\)'); i = j + 1; continue
         j = i
         while j < len(s) and not (s[j] == '$' and (j == 0 or s[j - 1] != '\\')): j += 1
         seg = s[i:j]
