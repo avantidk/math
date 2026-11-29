@@ -282,7 +282,7 @@ function viewDppSrc(k, ch, ex) {
     return;
   }
   const pool = ex === 'all' ? crow : crow.filter(r => (r.shl || 'Questions') === ex), title = src.name + ' · ' + c.chapter_code + (ex === 'all' ? '' : ' · ' + ex);
-  window.DashList.render(listEnv(), { rows: pool, title, head: h('div', { class: 'd-head' }, (noEx ? crumb('DPPs/Exercises', src.name, c.chapter) : crumb('DPPs/Exercises', src.name, c.chapter, ex === 'all' ? 'All exercises' : ex))), compact: true, seqOrder: true, testLabel: 'Take test', filters: [],
+  window.DashList.render(listEnv(), { rows: pool, title, expTitle: c.chapter_code + ' ' + src.name, expLabel: ex === 'all' ? 'Questions' : ex, head: h('div', { class: 'd-head' }, (noEx ? crumb('DPPs/Exercises', src.name, c.chapter) : crumb('DPPs/Exercises', src.name, c.chapter, ex === 'all' ? 'All exercises' : ex))), compact: true, seqOrder: true, testLabel: 'Take test', filters: [],
     emptyText: title + ' questions are coming soon.', startTest: list => launchTestFrom(list, { chapter: title + ' DPP', chapter_code: 'dpp' }, 'np', null, 20, 'DPP test') });
 }
 

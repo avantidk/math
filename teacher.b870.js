@@ -566,7 +566,7 @@ function dppPages(d) {
   const parts = d.fitParts || [d.qs.slice()];
   let start = 0;
   return parts.map((g, i) => {
-    const p = Object.assign({}, BASE, { title: d.chapter, sub: shortList(d.tps, 3), badge: 'DPP ' + d.num, pg: parts.length > 1 ? (i + 1) + ' of ' + parts.length : '', qs: g, start, total: n, maxFs: DPP_FS, file: d.chapter + ' DPP ' + d.num });
+    const p = Object.assign({}, BASE, { title: d.chapter, sub: shortList(d.tps, 3), badge: 'DPP ' + d.num, pg: parts.length > 1 ? (i + 1) + ' of ' + parts.length : '1', qs: g, start, total: n, maxFs: DPP_FS, file: d.chapter + ' DPP ' + d.num });
     start += g.length; return p;
   });
 }
@@ -677,6 +677,7 @@ function paraGroups(all) {
 }
 /* the exam's logo for the paper header, when every question is from one exam (img/exams/<exam>.webp) */
 function examLogoOf(qs) {
+  if (qs.some(q => q && q.s !== 'P')) return '';   /* practice sheets (Cengage, BB, Ln ...) carry no exam logo */
   const ex = new Set(qs.filter(Boolean).map(q => q.e === 'Main' ? (q.y && q.y < 2013 ? 'aieee' : 'jee-main') : q.e === 'Adv' ? (q.y && q.y < 2013 ? 'iit-jee' : 'jee-advanced') : q.e === 'CBSE' ? 'cbse' : /^CUET/i.test(q.e || '') ? 'cuet-ug' : q.e === 'KCET' ? 'kcet' : q.e === 'IAT' ? 'iat' : q.e === 'NDA' ? 'nda' : ''));
   return ex.size === 1 && !ex.has('') ? 'img/exams/' + [...ex][0] + '.webp' : '';
 }
@@ -685,7 +686,7 @@ const imgData = async src => { const rs = await fetch(src); if (!rs.ok) throw ne
 function idPages(ids, title, label, info, subLine, kind) {
   label = label || 'Worksheet';
   const qs = paperQs(ids.map(i => BYID.get(i)), kind === 'pptx'), examLogo = examLogoOf(qs);
-  return qs.length ? packPages(qs, (g, i, n) => ({ title, sub: label, tag: label === 'Worksheet' /* a test paper shows no question codes or exam names after the questions */, infoLine: info || '', subLine: subLine || '', badge: label, pg: n > 1 ? (i + 1) + ' of ' + n : '', examLogo })) : [];
+  return qs.length ? packPages(qs, (g, i, n) => ({ title, sub: label, tag: label === 'Worksheet' /* a test paper shows no question codes or exam names after the questions */, infoLine: info || '', subLine: subLine || '', badge: /^DPP-\d+$/.test(label) ? '' : label, pg: n > 1 ? (i + 1) + ' of ' + n : '1', examLogo, noInfo: qs.some(q => q && q.s !== 'P') })) : [];
 }
 /* EXPORT COLUMNS PER EXAM (owner's rule): AIEEE, KCET, NDA and IAT = 2 columns; IIT-JEE, JEE Advanced, JEE Main and CBSE = NO columns (one column, their questions are long).
    Every other exam: ASK THE OWNER which layout to use before adding it here. Until then a paper of an unlisted exam keeps the old default (2 columns). A page that mixes exams uses one column
@@ -706,7 +707,7 @@ function bookletPages(cc, part) {
   const pools = levelPools(cc), c = CHMAP.get(cc), out = [];
   (part === 'all' ? [1, 2, 3] : [+part]).forEach(l => {
     if (!pools[l].length) return;
-    packPages(sortTopicwise(pools[l]), (g, i, n) => ({ title: c.n, sub: 'Level ' + l + (LS.pubs.length < PUBS.length ? ' \u00b7 ' + LS.pubs.join(' + ') : '') + ' \u00b7 ' + shortList([...new Set(g.map(q => q.tp))], 3), badge: 'Level ' + l, pg: n > 1 ? (i + 1) + ' of ' + n : '', level: l })).forEach(x => out.push(x));
+    packPages(sortTopicwise(pools[l]), (g, i, n) => ({ title: c.n, sub: 'Level ' + l + (LS.pubs.length < PUBS.length ? ' \u00b7 ' + LS.pubs.join(' + ') : '') + ' \u00b7 ' + shortList([...new Set(g.map(q => q.tp))], 3), badge: 'Level ' + l, pg: n > 1 ? (i + 1) + ' of ' + n : '1', level: l })).forEach(x => out.push(x));
   });
   return (BK[key] = out);
 }
@@ -722,12 +723,12 @@ function pyqPages(cc, id) {
   if (id === 'all') {
     const flat = levelFlat(list.map(t => ({ label: t.label + ' \u00b7 ' + t.name, qs: t.qs })));
     if (flat.length) {
-      const pages = packPages(flat, (g, i, n) => ({ title: name, sub: 'All topics, topic wise', badge: 'All topics', pg: n > 1 ? (i + 1) + ' of ' + n : '' }));
+      const pages = packPages(flat, (g, i, n) => ({ title: name, sub: 'All topics, topic wise', badge: 'All topics', pg: n > 1 ? (i + 1) + ' of ' + n : '1' }));
       pages.forEach(pg => { if (!pg.qs[0].head) pg.qs = [Object.assign({}, pg.qs[0], { head: contHead(pg.qs[0]) })].concat(pg.qs.slice(1)); out.push(pg); });
     }
     return (BK[key] = out);
   }
-  list.forEach(t => { if (!t.qs.length) return; const flat = levelFlat([{ label: t.label + ' \u00b7 ' + t.name, qs: t.qs }]); packPages(flat, (g, i, n) => ({ title: name, sub: t.label + ' \u00b7 ' + t.name, badge: t.label, pg: n > 1 ? (i + 1) + ' of ' + n : '' })).forEach(x => { x.qs = x.qs.map((q, j) => (j === 0 && !q.head ? Object.assign({}, q, { head: contHead(q) }) : q)); out.push(x); }); });
+  list.forEach(t => { if (!t.qs.length) return; const flat = levelFlat([{ label: t.label + ' \u00b7 ' + t.name, qs: t.qs }]); packPages(flat, (g, i, n) => ({ title: name, sub: t.label + ' \u00b7 ' + t.name, badge: t.label, pg: n > 1 ? (i + 1) + ' of ' + n : '1' })).forEach(x => { x.qs = x.qs.map((q, j) => (j === 0 && !q.head ? Object.assign({}, q, { head: contHead(q) }) : q)); out.push(x); }); });
   return (BK[key] = out);
 }
 function practiceChapters() { return [...new Set(BANK.qs.filter(q => q.s === 'N' && practiceLevel(q) && LS.pubs.includes(q.pb || 'Practice')).map(q => q.cc))].sort((a, b) => CHMAP.get(a).o - CHMAP.get(b).o || CHMAP.get(a).cl - CHMAP.get(b).cl); }
@@ -828,7 +829,7 @@ function dppBuild() {
 /* lay the chosen questions out for real: one page (k = n) or two pages split after k; both pages get the same text size */
 function dppPlace(qs, k, title, file) {
   const n = qs.length, tps = [...new Set(qs.map(q => q.tp === 'Unmapped' ? 'Mixed problems' : q.tp))], sub = shortList(tps, 3);
-  const mk = (g, start, i, tot) => Object.assign({}, BASE, { title, sub, badge: 'DPP', pg: tot > 1 ? (i + 1) + ' of ' + tot : '', qs: g, start, total: n, maxFs: DPP_MAXPX, file, capGap: true });
+  const mk = (g, start, i, tot) => Object.assign({}, BASE, { title, sub, badge: 'DPP', pg: tot > 1 ? (i + 1) + ' of ' + tot : '1', qs: g, start, total: n, maxFs: DPP_MAXPX, file, capGap: true });
   const parts = k >= n ? [qs] : [qs.slice(0, k), qs.slice(k)];
   let pages = parts.map((g, i) => mk(g, i ? parts[0].length : 0, i, parts.length));
   const host = h('div', { style: 'position:absolute;left:-10000px;top:0;width:794px' }); document.body.append(host);
@@ -1110,7 +1111,7 @@ function pdfPages(T, r) {
     /* the same paper rules as every other export (paperQs): section headings with their marking notes, PARA once in a box, own numbers, OR choices */
     paperQs(r.qs.slice().sort((a, b) => secN(a).localeCompare(secN(b), undefined, { numeric: true }) || (a.qn && b.qn ? a.qn - b.qn : 0) || pos.get(a) - pos.get(b))).forEach(c => flat.push(Object.assign(c, { _pf: 1, _lvOnly: 1, _t: '' }))); /* question paper: no chapter names, like a real paper */
   }
-  const pages = packPages(flat, (g, i, n) => ({ title: r.name, sub, pyq: true, pg: n > 1 ? (i + 1) + ' of ' + n : '' }));
+  const pages = packPages(flat, (g, i, n) => ({ title: r.name, sub, pyq: true, pg: n > 1 ? (i + 1) + ' of ' + n : '1' }));
   if (T === 'cw') pages.forEach(pg => { if (pg.qs.length && !pg.qs[0].head) pg.qs = [Object.assign({}, pg.qs[0], { head: pg.qs[0]._t + ' (continued)' })].concat(pg.qs.slice(1)); });
   return (BK[key] = pages);
 }
