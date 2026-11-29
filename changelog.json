@@ -1,5 +1,15 @@
 [
   {
+    "v": "1094",
+    "date": "29 Nov 2026",
+    "items": [
+      "Downloaded papers: the header now shows only \"Mathematics\" (no paper name or date under it).",
+      "Downloaded papers: options that are long fractions or integrals now fit two to a line; the word STATEMENT-1 / STATEMENT-2 is bold like Assertion and Reason.",
+      "Downloaded CBSE case studies: the OR between part (a) and part (b) of a case study is on its own line, bold and centred, like every other OR (PDF and Word).",
+      "IIT-JEE 2008 and 2009: a formula that showed \"\\quadJ\" in red now shows correctly."
+    ]
+  },
+  {
     "v": "1093",
     "date": "29 Nov 2026",
     "items": [

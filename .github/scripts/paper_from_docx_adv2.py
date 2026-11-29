@@ -469,8 +469,8 @@ UNI = {'\u211d': '\\mathbb{R}', '\u2102': '\\mathbb{C}', '\u2115': '\\mathbb{N}'
 def clean_math(t):
     t = re.sub(r'(?<![A-Za-z\\])([ijkIJK])\\hat\{\}', r'\\hat{\1}', t)   # a unit vector typed as the letter and an empty accent: i-hat
     t = re.sub(r'\\hat\{\}\s*([A-Za-z0-9])', r'{}^{\1}', t)   # Word's "^mC_6" comes out of pandoc as \hat{}m
-    t = re.sub(r'(\\\(|\\\[)(.*?)(\\\)|\\\])', lambda m: m.group(1) + ''.join(UNI.get(c, c) for c in m.group(2)) + m.group(3), t, flags=re.S)
     t = re.sub(r'\\text\{\s*(\\[A-Za-z]+(?:\{[^{}]*\})?)\s*\}', r'\1', t)   # \text{\pi } is not valid in text mode
+    t = re.sub(r'(\\\(|\\\[)(.*?)(\\\)|\\\])', lambda m: m.group(1) + re.sub(r'(\\q?quad)(?=[A-Za-z])', r'\1 ', ''.join(UNI.get(c, c) for c in m.group(2))) + m.group(3), t, flags=re.S)   # \quadJ (no space after the command) is not valid TeX
     return _clean_math0(t)
 
 

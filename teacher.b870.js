@@ -243,17 +243,20 @@ function buildQ(q, n, p) {
   /* the options rule (as opts.js): 4 short = one line (a narrow two-column page fits only very short ones), two medium pairs = 2x2, else one per line; never 3 lines.
      Other counts: 2 options = one line or two; 3 or 5+ = one per line (a grid would leave a lone option on its own line) */
   const no = q.o.length;
-  const cls = !no ? '' : no === 4 && maxOpt <= (p.cols === 1 ? 10 : 5) ? 'c4' : (no === 4 || no === 2) && maxOpt <= 20 && !longF ? 'c2' : 'c1';
+  const cls = !no ? '' : no === 4 && maxOpt <= (p.cols === 1 ? 10 : 5) ? 'c4' : (no === 4 || no === 2) && maxOpt <= 26 && !longF ? 'c2' : 'c1';
   const hint = q.t === 'MSQ' ? '(one or more options correct)' : '';
   const t = p.tag ? tagText(q) : '';
   const mt = matchParts(q.q);
   let txt = mergeDisp(String(mt ? mt.pre : q.q), p.cols), after = '';
   const fx = txt.indexOf('{{figure}}');
   if (fx > -1) { after = txt.slice(fx + 10).trim(); txt = txt.slice(0, fx).trim(); }
+  let orBits = [txt]; if (!after && /\{\{OR\}\}/.test(txt)) { orBits = txt.split(/\s*\{\{OR\}\}\s*/); txt = orBits[0]; } else txt = txt.replace(/\s*\{\{OR\}\}\s*/g, '\n');
   const tags = [hint ? h('span', { class: 'tag', text: hint }) : null, t ? h('span', { class: 'tag', text: t }) : null];
   const stem = h('div', { class: 'stem' }, ...(after ? [] : tags));
   stem.insertAdjacentHTML('afterbegin', boldHtml(tallToDisplay(txt)));
   const kids = [stem];
+  if (orBits.length > 1) orBits.slice(1).forEach(bt => {   /* OR inside the question text: stem, OR (bold, centred), stem */
+    kids.push(h('div', { class: 'qor', text: 'OR', style: 'text-align:center;font-weight:800;letter-spacing:.08em;margin:.15em 0' })); const sx = h('div', { class: 'stem' }); sx.insertAdjacentHTML('afterbegin', boldHtml(tallToDisplay(bt))); kids.push(sx); });
   if (mt) kids.push(matchTable(mt));
   if (hasFig(q.f)) { const fd = figDim(q); kids.push(h('img', { class: 'fig', alt: 'Figure', src: figSrc(q.f), width: fd ? fd.w : null, height: fd ? fd.h : null })); }
   if (after) { const st2 = h('div', { class: 'stem' }, ...tags); st2.insertAdjacentHTML('afterbegin', boldHtml(tallToDisplay(after))); kids.push(st2); }
@@ -302,7 +305,7 @@ function skeleton(p, keyMode) {
     h('div', { class: 'sh-head' },
       h('div', { class: 'sh-brand', style: p.examLogo && !keyMode ? 'display:flex;align-items:center;gap:10px' : null }, logo, p.examLogo && !keyMode ? h('img', { class: 'sh-exam', src: p.examLogo, alt: '', style: 'height:40px;width:40px;display:block;object-fit:contain' }) : null),
       h('div', { class: 'sh-title', style: 'font-size:18px;font-weight:700;line-height:1.2' }, headTitle, !headSub ? null : h('small', { text: headSub, style: 'font-size:14px;font-weight:600;margin-top:3px;letter-spacing:0;color:var(--sheet-muted)' })),
-      h('div', { class: 'sh-meta' }, h('div', { text: 'Mathematics', style: 'font-weight:700;font-size:12px' }), p.pyq ? h('div', { class: 'sh-badge', text: 'PYQ' }) : p.badge ? h('div', { class: 'sh-badge', text: p.badge }) : (dt ? h('div', { text: dt }) : null), p.batch ? h('div', { text: p.batch }) : null)),
+      h('div', { class: 'sh-meta' }, h('div', { text: 'Mathematics', style: 'font-weight:700;font-size:12px' }), p.badge && /^(DPP|Level)\b/.test(p.badge) ? h('div', { class: 'sh-badge', text: p.badge }) : null, p.batch ? h('div', { text: p.batch }) : null)),
     p.infoLine && !keyMode ? h('div', { class: 'sh-info2' }, [].concat(p.infoLine).map(x => h('span', { text: x }))) : null,
     keyMode || !test ? null : info,
     h('div', { class: 'sh-body' }),
@@ -612,7 +615,7 @@ function paginate(qs, base) {
    - CBSE papers: Sections B to E are written answers; their "options" exist only for the online test, so they are not printed
    - one whole past paper keeps its own question numbers (an internal choice repeats a number: printed with "OR" between)
    The question objects of the bank are never changed: the exports get copies. */
-const arBold = s => String(s == null ? '' : s).replace(/(^|[^*])\b((?:Assertion|Reason)\s*\((?:A|R)\)\s*:)/g, '$1**$2**');
+const arBold = s => String(s == null ? '' : s).replace(/(^|[^*])\b((?:Assertion|Reason)\s*\((?:A|R)\)\s*:)/g, '$1**$2**').replace(/(^|[^*A-Za-z])((?:STATEMENT|Statement)[-\s]?[12])(?![*\d])/g, '$1**$2**');   /* Assertion (A): / Reason (R): and STATEMENT-1 / STATEMENT-2 in bold */
 const secLabel = sc => /^([A-Z]|\d{1,2}|[IVX]{1,4}|[A-Z]\d)$/.test(String(sc).trim()) ? 'Section ' + String(sc).trim() : String(sc).trim();   /* CBSE: A to E; JEE Advanced: 1 to 4 */
 const recOf = id => (window.AvantiContent && window.AvantiContent.record ? window.AvantiContent.record(id) : null) || null;
 function paperQs(list, noPara) {
@@ -623,7 +626,8 @@ function paperQs(list, noPara) {
   const CBSE_M = { A: 1, B: 2, C: 3, D: 5, E: 4 };   /* CBSE Class 12 Mathematics: marks of one question in each section */
   const secCount = sc => { const idx = qs.map((x, j) => x.sec === sc ? j : -1).filter(j => j >= 0), ns = idx.map(j => nos[j]); return ns.every(v => v > 0) ? new Set(ns).size : idx.length; };   /* an internal choice (OR) is ONE question */
   const out = qs.map((q, k) => {
-    const c = Object.assign({}, q, { q: mergeDisp(fixMath(arBold(q.q)), 2), o: (q.o || []).map(fixMath) });
+    const c = Object.assign({}, q, { q: mergeDisp(fixMath(arBold(q.q)), 2), o: (q.o || []).map(x => fixMath(arBold(x))) });
+    if (q.e === 'CBSE') c.q = String(c.q).replace(/[ \t]*((?:\([ivx]{1,4}\)\s*)?\([a-z]\))\s*\[OR\][ \t]*/gi, '\n{{OR}}\n$1 ').replace(/[ \t]*\[OR\][ \t]*/gi, '\n{{OR}}\n');   /* a case-study choice (a) OR (b): OR between the two, bold and centred */
     if (paperSec && q.s === 'P' && q.sec) { if (q.sec !== lastSec) { const rc = recOf(q.i); c.head = secLabel(q.sec) + (rc && rc.section_name ? ' \u2014 ' + rc.section_name : ''); const sc = String(q.sec).trim(); if (q.e === 'CBSE' && CBSE_M[sc]) { const nq = secCount(q.sec); c.head += ' (' + nq + ' \u00d7 ' + CBSE_M[sc] + ' = ' + nq * CBSE_M[sc] + ')'; } } lastSec = q.sec; }
     /* INSTRUCTIONS (owner's order): a JEE Advanced paper shows each section's instructions under that section's heading (section_note, on the first question of the section);
        every other paper shows its instructions once, at the very start (paper_note, on its first question). Both come from the paper's records. */
