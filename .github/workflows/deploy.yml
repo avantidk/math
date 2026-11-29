@@ -55,5 +55,10 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+      # GitHub needs a moment before a just-uploaded artifact (the site is about 10,000 files now) can be found: deploying at once sometimes fails with
+      # "No artifacts named github-pages were found". Never use "Re-run" on a failed deploy (a second artifact makes it fail with "Multiple artifacts"):
+      # start a new run (push, or Actions > Deploy site > Run workflow).
+      - name: Wait for GitHub to register the uploaded site
+        run: sleep 45
       - id: deployment
         uses: actions/deploy-pages@v4
