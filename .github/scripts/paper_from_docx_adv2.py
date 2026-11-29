@@ -491,6 +491,9 @@ def lists_of(rows):
     return cols
 
 
+HDR0 = re.compile(r"^(?:Sec \d+ )?Q\.?(?:\s*No\.?)?(?:\s*\(Official\))?$", re.I)
+
+
 def add_blocks(blocks, into):
     for b in tops_of(blocks):
         if b['t'] in ('Para', 'Plain', 'Header'): into.append(('p', b))
@@ -503,7 +506,7 @@ def add_blocks(blocks, into):
 def add_table(b, into):
     rows = rows_of(b); cells = [c for r in rows for c in r]
     texts = [ctext(c) for c in cells]
-    if any(re.fullmatch(r'Q\.?\s*\d+', t) for t in texts):
+    if any(re.match(r'^(?:Q\.?\s*)?\d+(?:\s*\(Q\.\s*\d+\))?$', t) for t in texts) and any(HDR0.match(t) for t in texts):
         keytabs.append(rows); return
     if len(rows) == 1 and len(rows[0]) == 1:   # a box (section instructions, PARAGRAPH, question stem): its paragraphs are part of the flow
         add_blocks(rows[0][0], into); return
@@ -532,6 +535,8 @@ for b in RAW:
 def answer_of(txt):
     t = re.sub(r'\s+', ' ', txt.replace('\u2212', '-').replace('\u2013', '-').replace('\u2014', '-')).strip()
     if re.search(r'\bbonus\b', t, re.I): return 'BONUS'
+    mo = re.match(r'^\(?([A-E])\)?\s*\((?:or|also)\b', t)
+    if mo: return mo.group(1)   # "B (or B, D)": the first option listed is the answer (owner's rule)
     if re.fullmatch(r'\(?[A-E]\)?(?:\s*(?:,|;|and)?\s*\(?[A-E]\)?)*', t):
         return ','.join(re.findall(r'[A-E]', t))
     m = re.match(r'^(-?\d+(?:\.\d+)?)\s*(?:\((.*)\))?$', t) or re.match(r'^(-?\d+(?:\.\d+)?)\b(.*)$', t)
@@ -544,16 +549,22 @@ def answer_of(txt):
 
 
 keys = {}
+HDR = re.compile(r'^(?:Sec \d+ )?Q\.?(?:\s*No\.?)?(?:\s*\(Official\))?$', re.I)
 for rows in keytabs:
+    k = width = None
     for r in rows:
         cells = [ctext(c) for c in r]
-        qi = [i for i, t in enumerate(cells) if re.fullmatch(r'Q\.?\s*\d+', t)]
-        if not qi: continue
-        step = (qi[1] - qi[0]) if len(qi) > 1 else len(cells)
-        for i in qi:
-            grp = [x for x in cells[i:i + step]]
-            n = int(re.search(r'\d+', grp[0]).group(0))
-            if len(grp) >= 2 and grp[-1]: keys[n] = grp[-1]
+        hd = [i for i, t in enumerate(cells) if HDR.match(t)]
+        if hd and not any(re.match(r'^(?:Q\.?\s*)?\d', t) for t in cells):   # a header row: how many groups of cells, how wide
+            k = len(hd); width = len(cells) // k; continue
+        if k is None:
+            qi = [i for i, t in enumerate(cells) if re.match(r'^(?:Q\.?\s*)?\d', t)]
+            if not qi: continue
+            k = len(qi); width = (qi[1] - qi[0]) if len(qi) > 1 else len(cells)
+        for g in range(k):
+            grp = cells[g * width:(g + 1) * width]
+            if len(grp) >= 2 and grp[0] and re.match(r'^(?:Q\.?\s*)?\d+', grp[0]) and grp[-1]:
+                keys[int(re.search(r'\d+', grp[0]).group(0))] = grp[-1]
 print('key rows:', len(keys), file=sys.stderr)
 
 def drop_sol(b):
@@ -570,9 +581,9 @@ def drop_sol(b):
 
 
 # ---------- 3. questions, sections, solutions
-SEC_RE = re.compile(r'^SECTION\s*(\d+)\b', re.I)
+SEC_RE = re.compile(r'^(?:PART[^\u2014\n]*\u2014\s*)?SECTION\s*(\d+)\b', re.I)
 QSTART = [re.compile(r'^Q\.?\s*(\d+)\.?\s+(?=\S)'), re.compile(r'^Q\.?\s*(\d+)\s*$'), re.compile(r'^(\d+)\.\s+(?=\S)')]
-STEMHDR = re.compile(r'^(?:PARAGRAPH\b|Paragraph for Questions?|Question Stem for Question|Common stem)', re.I)
+STEMHDR = re.compile(r'^(?:PARAGRAPH\b|Paragraph for Questions?|Question Stem for Question|Common stem|Answer Q\.?\s*\d+[^\n]*by appropriately matching)', re.I)
 ENDQ = re.compile(r'^(?:Verified|VERIFIED|OFFICIAL)\b.*(?:Answer Key|ANSWER KEY)|^Detailed Step-by-Step|^Step-by-Step Solutions', re.I)
 SOLHDR = re.compile(r'^Q\.?\s*(\d+)\s*\[')
 INSTR = re.compile(r'^\((?:only|one|multiple|more|single|numerical|integer)[^)]*\)$', re.I)
@@ -580,6 +591,11 @@ INSTR = re.compile(r'^\((?:only|one|multiple|more|single|numerical|integer)[^)]*
 sections, qs, stems = {}, {}, {}
 sec = None; cur = None; last_n = 0; mode = 'none'; stem_nums = None; stem_parts = []
 sol2 = {}; sol2imgs = {}; cur2 = None; part2 = False
+
+
+def stem_numbers(t):
+    m = re.search(r'Questions?\b(.*)', t, re.I)   # "PARAGRAPH 1 (For Questions 15 and 16)": the 1 is not a question number
+    return nums_of(m.group(1) if m and re.search(r'\d', m.group(1)) else t)
 
 
 def nums_of(s):
@@ -637,7 +653,7 @@ for kind, b in stream:
             rest = strip_label(b, re.compile(rx.pattern.replace('(?=\\S)', '').replace('(\\d+)', '\\d+', 1))) if m.end() < len(t) else None
             start_q(n_, rest, sec); continue
         if STEMHDR.match(t) and sec:
-            stem_nums = nums_of(t); stem_parts = []
+            stem_nums = stem_numbers(t); stem_parts = []
             if mode == 'sechead' or True: mode = 'stem'
             continue
         if mode == 'sechead': sections[sec]['lines'].append(b); continue
@@ -664,6 +680,8 @@ for kind, b in stream:
             if re.match(r'^The correct option is\s*:?\s*$', t, re.I): continue
             if re.match(r'^\(A\)\s', t) and re.search(r'\s\(B\)\s', t):   # all four options in one line
                 parts = re.split(r'\s*\(([A-E])\)\s+', ' ' + site(md([strip_images(b)])).replace('**', '').strip())
+                labs = parts[1::2]
+                if labs != list('ABCDE'[:len(labs)]): parts = ['', 'A', site(md([strip_images(b)])).replace('**', '').strip()[3:].strip()]   # "(A) (A) -> P; (B) -> Q ...": one option that holds more labels
                 # parts: ['', 'A', textA, 'B', textB ...]
                 for k in range(1, len(parts) - 1, 2): cur['opts'].append([{'t': 'Para', 'c': [{'t': 'Str', 'c': parts[k + 1].strip()}]}]); cur['raw_opts'] = True
                 continue
@@ -705,7 +723,7 @@ def parts_text(parts, lists=None):
 def qtext_of(q):
     t = parts_text(q['q'], q['lists'])
     if q['qimgs']: t += '\n{{figure}}'
-    return clean_math(strip_notes(t))
+    return drop_marked_brackets(clean_math(strip_notes(t)))
 
 
 def optlist(q):
@@ -713,9 +731,26 @@ def optlist(q):
     return [opt_text(o) for o in q['opts']]
 
 
+def drop_marked_brackets(t, marker='[Modified in uploaded'):
+    """remove "[Modified in uploaded .docx to: ...]" (an editorial remark about the file); formulas inside are skipped when matching the bracket"""
+    while True:
+        i = t.find(marker)
+        if i < 0: return t
+        k, depth = i, 0
+        while k < len(t):
+            if t.startswith('\\(', k) or t.startswith('\\[', k):
+                close = '\\)' if t[k + 1] == '(' else '\\]'; e = t.find(close, k + 2); k = (e + 2) if e >= 0 else len(t); continue
+            if t[k] == '[': depth += 1
+            elif t[k] == ']':
+                depth -= 1
+                if depth == 0: k += 1; break
+            k += 1
+        t = t[:i].rstrip() + t[k:]
+
+
 def stem_of(n):
     t = clean_math(strip_notes(parts_text(stems[n]))) if n in stems and stems[n] else ''
-    return re.sub(r'(?m)^Answer the following by appropriately matching the lists[^\n]*\n?', '', t).strip()
+    return re.sub(r'(?m)^Answer (?:the following|Q\.?\s*\d+[^\n]*?) by appropriately matching[^\n]*\n?', '', t).strip()
 
 
 # options given as one line were stored as plain strings: turn them into the same text a table option would have
@@ -731,7 +766,7 @@ def norm(s):
 
 
 def opts_of(q):
-    return [opt_text(o) if not q.get('raw_opts') else clean_math(plain(o[0]).strip()) for o in q['opts']]
+    return [drop_marked_brackets(opt_text(o) if not q.get('raw_opts') else clean_math(plain(o[0]).strip())) for o in q['opts']]
 
 
 old = {r['id']: r for r in json.load(open(OLD, encoding='utf-8'))}
@@ -756,8 +791,11 @@ def rule_of(k):
     i0 = re.search(r'Full Marks\s*:?\s*\+\s*(\d+(?:\.\d+)?)', t) or re.search(r'\+\s*(\d+(?:\.\d+)?)', t)
     if i0: r['c'] = num(i0.group(1))
     w = re.search(r'Negative Marks?\s*:?\s*-\s*(\d+(?:\.\d+)?)', t) or re.search(r'(?<![\w)])-\s*(\d+(?:\.\d+)?)\s*(?:\(all other|in all other|otherwise)', t)
+    if not w and not re.search(r'no negative marking', t, re.I): w = re.search(r'(?<![\w)])-\s*(\d+(?:\.\d+)?)\s*marks?', t)
     r['w'] = num(w.group(1)) if w else 0
-    if re.search(r'partial|ONE OR MORE THAN ONE', t, re.I): r['p'] = True
+    pq = re.search(r'Maximum Marks:\s*(\d+)\s*per question', t)
+    if pq: r['c'] = int(pq.group(1)); r['w'] = 0   # marks given per matched entry: a whole question is worth its maximum (per-entry negative marks cannot be modelled)
+    if re.search(r'partial|ONE OR MORE THAN ONE\s+(?:of these four\s+)?option', t, re.I): r['p'] = True
     return r
 
 
@@ -775,7 +813,7 @@ sec_rules = {k: rule_of(k) for k in sections}
 sec_type = {}
 for k in sections:
     t = sec_text(k).upper()
-    sec_type[k] = 'MSQ' if 'ONE OR MORE' in t else None
+    sec_type[k] = 'MSQ' if re.search(r'ONE OR MORE THAN ONE\s+(?:OF THESE FOUR\s+)?OPTION|ONE OR MORE\s+(?:OF THESE FOUR\s+)?OPTION', t) else None
 
 recs, solout, figs, report = [], {}, {}, []
 firsts = {}
@@ -798,7 +836,14 @@ for n in sorted(qs):
     r.pop('paper_note', None)
     recs.append(r)
     solparts = '\n'.join(x for x in ([parts_text(q['sol'])] if q['sol'] else []) + [clean_math(x) for x in sol2.get(n, [])])
+    solparts = re.sub(r'^\s*\*\*Ans(?:wer)?\.?\s*(?:\(?[A-E][^\n*]*?\)?|-?[\d.]+)?\*\*[ \t]*\n?', '', solparts, count=1)   # a bold "Ans. (D)" label
+    solparts = re.sub(r'^\s*\*\*Ans(?:wer)?\.[ \t]*\n', '', solparts, count=1)
+    solparts = re.sub(r'^\s*\*\*\(Correct (?:Options?|Answers?)(?:\(s\))?\s*:.*?\)\*\*[ \t]*', '', solparts, count=1)   # a bold "(Correct Option(s): (A), (B))" label
+    solparts = re.sub(r'^\s*(?:Answer|Ans\.?)\s*[:.]?\s*\(?[A-E]\)?(?:\s*,\s*\(?[A-E]\)?)*\s*(?:\n|$)', '', solparts)
+    solparts = re.sub(r'^\s*(?:Ans\.?\s*[:.]?\s*)?\(Correct Options?(?:\(s\))?\s*:\s*(?:\(?[A-E]\)?\s*,?\s*)+\)\s*', '', solparts)
     sl = strip_notes(clean_math(solparts)).strip()
+    sl = '\n'.join(' '.join(x for x in re.split(r'(?<=[.!?])\s+', ln) if not re.search(r'uploaded\s+`?\.?docx|Uploaded \.docx|official JEE Advanced \d{4} paper', x, re.I)) for ln in sl.split('\n'))
+    sl = re.sub(r'\n{2,}', '\n', sl).strip()
     si = list(q['solimgs']) + list(sol2imgs.get(n, []))
     if len(si) > 1:
         k_ = sl.find('{{solfig}}'); sl = sl[:k_ + 10] + sl[k_ + 10:].replace('{{solfig}}', ''); sl = re.sub(r'\n{2,}', '\n', sl)
