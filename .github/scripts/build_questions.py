@@ -9,7 +9,7 @@ another question and never lists questions; "practice more" / "next" lead to the
 <work folder> holds the private files exactly as they are in the bucket (pyq/<chapter>.json, sol/<chapter>.json, np/..., sol-np/...);
 it is never committed. Only the generated q/<slug>/index.html (+ the figure) and sitemap-q.xml are.
 The address is q/<first words>-<last words>-<6 letters of the id's hash>/ (owner's choice); NOINDEX=1 makes a page noindex."""
-import hashlib, json, os, re, subprocess, sys, html
+import base64, hashlib, json, os, re, subprocess, sys, html
 sys.path.insert(0, os.path.dirname(__file__))
 import build_seo as B
 
@@ -67,7 +67,18 @@ def figure_of(work, key):
     return None
 
 
+def raw_html(strings):
+    """LEAN pages: the formulas stay as \\( \\) / \\[ \\] text (escaped) and q.js draws them with the site's own KaTeX in the browser; a page is a few KB, not 50 KB of pre-drawn maths."""
+    out = []
+    for t in strings:
+        t = html.escape(str(t or ''), quote=False)
+        t = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', t)
+        out.append(t.replace('\n', '<br>'))
+    return out
+
+
 def katex(strings):
+    if os.environ.get('PRERENDER') != '1': return raw_html(strings)
     p = subprocess.run(['node', os.path.join(os.path.dirname(__file__), 'katex_render.js')], input=json.dumps(strings), capture_output=True, text=True, check=True)
     return json.loads(p.stdout)
 
@@ -96,6 +107,9 @@ def paper_label(r):
 
 def build(work, qid):
     r, sol = load(work, qid)
+    sol_svg = None
+    if isinstance(sol, dict):   # a solution stored with its own picture: {"t": text, "f": {"svg": ...}}
+        sol_svg = (sol.get('f') or {}).get('svg'); sol = sol.get('t') or ''
     c = chapter_of(r['chapter_code'])
     is_pyq = bool(r.get('year'))
     exam_h, where = paper_label(r)
@@ -106,14 +120,20 @@ def build(work, qid):
     # figures: the question's own figure goes where the text says {{figure}} (else under the text); a solution figure where it says {{solfig}}
     figs = {}
     for key, tag in ((qid, 'fig'), (qid + '#sol', 'solfig')):
-        svg = figure_of(work, key)
+        svg = (sol_svg if tag == 'solfig' and sol_svg else None) or figure_of(work, key)
         if svg:
-            fn = 'fig.svg' if tag == 'fig' else 'solfig.svg'
-            B.write(f'q/{slug}/{fn}', svg)
-            figs[tag] = f'<img class="qp-fig" src="{fn}" alt="Figure for this question" loading="lazy">' if tag == 'fig' else f'<img class="qp-fig" src="{fn}" alt="Figure for the solution" loading="lazy">'
+            m = re.search(r'href="data:image/(png|jpeg|webp);base64,([^"]+)"', svg); dm = re.search(r'<svg[^>]*?width="(\d+)"[^>]*?height="(\d+)"', svg)
+            if m:   # the picture is saved ONCE as a shared file (identical pictures share it) and the page only links to it
+                data = base64.b64decode(m.group(2)); ext = {'jpeg': 'jpg'}.get(m.group(1), m.group(1)); fn = hashlib.sha1(data).hexdigest()[:12] + '.' + ext
+                os.makedirs('q/f', exist_ok=True)
+                if not os.path.exists('q/f/' + fn): open('q/f/' + fn, 'wb').write(data)
+                wh = f' width="{dm.group(1)}" height="{dm.group(2)}"' if dm else ''
+                alt = 'Figure for this question' if tag == 'fig' else 'Figure for the solution'
+                figs[tag] = f'<img class="qp-fig" src="../f/{fn}"{wh} alt="{alt}" loading="lazy">'
     if '{{figure}}' in qh: qh = qh.replace('{{figure}}', figs.get('fig', ''))
     elif 'fig' in figs: qh += figs['fig']
-    sh = sh.replace('{{solfig}}', figs.get('solfig', ''))
+    if '{{solfig}}' in sh: sh = sh.replace('{{solfig}}', figs.get('solfig', ''))
+    elif 'solfig' in figs: sh += figs['solfig']
     letters = 'ABCDE'
     opt_html = ''.join(f'<div class="qp-opt"><b>{letters[i]}</b><span>{oh[i]}</span></div>' for i in range(len(opts)))
     ans = str(r.get('answer') if r.get('answer') is not None else '').strip()   # answers can be numbers
@@ -122,8 +142,10 @@ def build(work, qid):
     h1 = f"{exam_h} {c['name']} question" if is_pyq else f"{c['name']} practice question"
     if is_pyq:
         title = B.pick_title(f"{exam_h} {short} Q{r['qno']} Solution", f"{exam_h} {short} Question", f"{exam_h} {short}")
-        desc = B.compose(f"{exam_h} math question ({r['paper']}, Q{r['qno']}) on {topic or c['name']}, with the answer and a step-by-step solution.",
-                         f"Practise {c['name']} PYQs free on अंक-IT.")
+        tail = f"Practise {c['name']} PYQs free on अंक-IT."
+        desc = B.compose(f"{exam_h} math question ({r['paper']}, Q{r['qno']}) on {topic or c['name']}, with the answer and a step-by-step solution.", tail)
+        if len(desc) > B.DESC_MAX:   # a very long topic name: say the chapter instead
+            desc = B.compose(f"{exam_h} math question ({r['paper']}, Q{r['qno']}) on {c['name']}, with the answer and a step-by-step solution.", tail)
     else:
         title = B.pick_title(f"{short}: {topic} Practice Question" if topic else f"{short} Practice Question", f"{short} Practice Question Solution", f"{short} Practice Question")
         desc = B.compose(f"{c['name']} practice question on {topic or c['name']} ({r.get('difficulty', '')}) with the answer and a step-by-step solution.",
@@ -146,17 +168,56 @@ def build(work, qid):
 <section class="qp-cta"><h2>Want more questions like this?</h2><p>Practise this chapter with full solutions, DPPs and online tests. Your progress is saved when you sign in.</p>
 <p><a class="sb sb-gold sb-lg when-out" data-login href="../../?login=1" rel="nofollow">Login to practise more</a><a class="sb sb-gold sb-lg when-in" href="../../dashboard">Open your dashboard</a>
 <a class="sb sb-pri sb-lg qp-alt" href="../../maths/{B.slug(c)}/">{E(c["name"])}: chapter guide</a></p></section>
-</main>{side}</div>
-<script src="../../opts.js?v={B.VER}" defer></script>'''
+</main>{side}</div>'''
     ld = [{'@context': 'https://schema.org', '@type': 'WebPage', 'name': title, 'url': cu, 'description': desc, 'inLanguage': B.LANG, 'isPartOf': {'@type': 'WebSite', 'name': 'अंक-IT Mathematics Dashboard', 'url': B.SITE + '/'}},
           {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u} for i, (n, u) in enumerate(
               [('Home', B.SITE + '/'), ('Maths', B.SITE + '/maths/'), (c['name'], B.url(c)), (f'{exam_h} Q{r["qno"]}', cu)])]}]
-    out = B.page(title, desc, cu, body, 2, ld, noindex=not INDEX)
-    out = out.replace("style-src 'self';", "style-src 'self' 'unsafe-inline';").replace("font-src 'self';", "font-src 'self' data:;")   # KaTeX draws with inline styles
-    out = out.replace('<link rel="stylesheet" href="../../site.css', '<link rel="stylesheet" href="../../katex-q.css?v=' + B.VER + '">\n<link rel="stylesheet" href="../../site.css', 1)
+    out = lean_page(title, desc, cu, body, ld, not INDEX)
     B.write(f'q/{slug}/index.html', out)
     print('wrote', f'q/{slug}/index.html', '|', title, '|', len(desc), 'char description', '| figures:', ', '.join(figs) or 'none')
     return slug
+
+
+def lean_page(title, desc, canon, body, ld, noindex):
+    """A /q/ page is made small on purpose (about 5 KB): a short head, a compact top bar and footer, the question; the shared site.css, katex css, KaTeX and q.js are cached by the browser."""
+    if len(title) > B.TITLE_MAX or not title.endswith(B.BRAND): B.ERRORS.append(f'title must end with "{B.BRAND}" and fit {B.TITLE_MAX} characters: {title!r}')
+    if '…' in title + desc or len(desc) > B.DESC_MAX: B.ERRORS.append(f'description longer than {B.DESC_MAX} characters or cut short ({len(desc)}): {desc!r}')
+    csp = B.CSP.replace("style-src 'self';", "style-src 'self' 'unsafe-inline';").replace("font-src 'self';", "font-src 'self' data:;").replace("; manifest-src 'self'; worker-src 'self'", '')
+    ldj = '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@graph': [{k: v for k, v in j.items() if k != '@context'} for j in ld]}, ensure_ascii=False, separators=(',', ':')) + '</script>'
+    robots = 'noindex, follow' if noindex else 'index, follow, max-image-preview:large'
+    v = B.VER
+    return f'''<!doctype html>
+<html lang="{B.LANG}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="{csp}">
+<title>{E(title)}</title>
+<meta name="description" content="{E(desc)}">
+<link rel="canonical" href="{E(canon)}">
+<meta name="robots" content="{robots}">
+<meta property="og:title" content="{E(title)}">
+<meta property="og:description" content="{E(desc)}">
+<meta property="og:url" content="{E(canon)}">
+<meta property="og:image" content="{B.SITE}/img/og-share.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../../img/icon/icon-32.png?v={v}">
+<link rel="stylesheet" href="../../katex-q.css?v={v}">
+<link rel="stylesheet" href="../../site.css?v={v}">
+<script src="../../site.js?v={v}"></script>
+<script src="../../login.js?v={v}" defer></script>
+<script src="../../vendor/katex-0.16.9.min.js" defer></script>
+<script src="../../vendor/katex-auto-render-0.16.9.min.js" defer></script>
+<script src="../../opts.js?v={v}" defer></script>
+<script src="../../q.js?v={v}" defer></script>
+{ldj}
+</head>
+<body class="pg">
+<header class="sh"><div class="swrap sh-in"><a class="sh-logo" href="../../" aria-label="अंक-IT Mathematics Dashboard, home"><img src="../../img/ankit-logo-light.png?v={v}" alt="अंक-IT" width="220" height="81"></a><nav class="sh-nav" aria-label="Main"><a class="sh-dash" href="../../dashboard"><span>Dashboard</span></a></nav></div></header>
+{body}
+<footer class="sf"><div class="swrap"><p>&copy; अंक-IT Mathematics Dashboard &middot; <a href="../../maths/">Maths chapters</a> &middot; <a href="../../exams/">Exams</a> &middot; <a href="../../privacy/">Privacy</a> &middot; <a href="../../terms/">Terms</a></p></div></footer>
+</body>
+</html>
+'''
 
 
 def sitemap(slugs):
@@ -173,7 +234,24 @@ def sitemap(slugs):
     B.write('sitemap-q.xml', f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}</urlset>\n')
 
 
+def select_ids(work, chapter):
+    """The PYQs of one chapter that get a public page: they have an answer, are not written-answer (Subjective, no options) questions, and a question that appears in several
+    papers gets ONE page, from the oldest paper (the same rule as "Show repeated once")."""
+    rows = json.load(open(os.path.join(work, 'pyq', chapter + '.json'), encoding='utf-8'))
+    norm = lambda r: re.sub(r'[^0-9a-z]+', '', (r['question'] + ' ' + ' '.join(map(str, r.get('options') or []))).lower())
+    seen, keep, skipped = {}, [], {'no answer': 0, 'written answer': 0, 'repeat': 0}
+    for r in sorted((x for x in rows if x.get('source') == 'PYQ'), key=lambda x: (int(x.get('year') or 9999), str(x.get('sort_date') or ''), str(x['paper']), int(x['qno']))):
+        if r.get('answer') in (None, ''): skipped['no answer'] += 1; continue
+        if r.get('type') == 'Subjective' and not r.get('options'): skipped['written answer'] += 1; continue
+        k = norm(r)
+        if k in seen: skipped['repeat'] += 1; continue
+        seen[k] = 1; keep.append(r['id'])
+    print('chapter', chapter, ':', len(keep), 'pages;', 'skipped', skipped)
+    return keep
+
+
 if __name__ == '__main__':
     work, ids = sys.argv[1], sys.argv[2:]
+    if ids and ids[0] == '--chapter': ids = select_ids(work, ids[1])
     sitemap([build(work, i) for i in ids])
     if B.ERRORS: raise SystemExit('\n'.join(B.ERRORS))
