@@ -280,6 +280,7 @@ def units_blocks(units):
 QS_RE = re.compile(r'^(?:Q\.?\s*)?(\d+)\.\s+\S')
 QS2_RE = re.compile(r'^Question\s+(\d+)\b')
 SOLHDR_RE = re.compile(r'^Q(\d+)\.\s*Answer:\s*(.+)$')
+SOLHDR2_RE = re.compile(r'^(\d+)\.\s*\(([A-E])\)\s*Sol\s*:', re.S)   # "1. (D) Sol: ...": the answer and the solution of question 1, in a section after the questions
 ANS_RE = re.compile(r'^(?:Correct\s+)?(?:Answer|Ans)\s*[:.]\s*(.*)$', re.I | re.S)
 SOLSTART_RE = re.compile(r'^Sol\s*[:.]', re.I)
 
@@ -474,6 +475,14 @@ for kind, u in units:
             continue
     if kind == 'p':
         mh = SOLHDR_RE.match(txt)
+        m2 = SOLHDR2_RE.match(txt)
+        if m2 and int(m2.group(1)) in qs and qs[int(m2.group(1))].get('ans') is None and qs[int(m2.group(1))].get('sol') == []:
+            cur_sol = int(m2.group(1)); mode = 'sol-section'; qs[cur_sol]['ans'], qs[cur_sol]['dual'] = m2.group(2), False; sols[cur_sol] = []; solimgs[cur_sol] = []
+            rest = strip_label(u, re.compile(r'^\d+\.\s*\([A-E]\)\s*Sol\s*:\s*', re.I))
+            if has_image(rest): solimgs[cur_sol] += images_of(rest); sols[cur_sol].append('{{solfig}}'); rest = strip_images(rest)
+            t0 = blocks_text([rest]) if plain(rest).strip() else ''
+            if t0: sols[cur_sol].append(t0)
+            continue
         if mh and int(mh.group(1)) in qs and qs[int(mh.group(1))].get('ans') is None:
             cur_sol = int(mh.group(1)); mode = 'sol-section'
             qs[cur_sol]['ans'], qs[cur_sol]['dual'] = parse_answer(mh.group(2)); sols[cur_sol] = []; solimgs[cur_sol] = []; continue
@@ -505,6 +514,8 @@ for kind, u in units:
             rest = strip_label(u, re.compile(r'^Sol\s*[:.]\s*', re.I)); rt = plain(rest).strip()
             mode = 'sol'
             ca = re.match(r'^Sol\s*[:.]\s*[\u2014\u2013-]?\s*Correct Answer\s*[:.]\s*(.*)$', txt, re.I | re.S) or re.match(r'^Correct Answer\s*[:.]\s*(.*)$', rt, re.I)
+            cb = re.match(r'^Sol\s*[:.]\s*\(([A-E])\)', txt)   # "Sol: (D) ...": the answer is in the bold label
+            if cb and cur['ans'] is None: cur['ans'] = cb.group(1)
             if ca: cur['ans'], cur['dual'] = parse_answer(ca.group(1)); continue
             if rt or has_image(rest): u = rest; txt = rt
             else: continue
@@ -610,6 +621,9 @@ for n in sorted(qs):
     typ = 'Matching' if q['cells'] and q['opts'] else TYPEOF(q, o)
     if q['dual'] and typ == 'MSQ': typ = 'MCQ'
     opts = [opt_text(x) for x in q['opts']] if typ != 'Numerical' else []
+    solraw = '\n'.join(sols.get(n, q['sol']))
+    mco = re.search(r'(?mi)^[ \t]*Correct Option\s*[:.]\s*\**\(?([A-E])\)?\**[ \t]*$', solraw)
+    if mco and q['ans'] is None: q['ans'] = mco.group(1)
     ans = q['ans']
     if q['dual'] and ans:   # two answers in the document: keep the bank's own both-correct form (MSQ "B,C") if it has one, else the first listed
         ans = ans.split(',')[0]   # owner's order: the first option listed is the answer
@@ -621,7 +635,7 @@ for n in sorted(qs):
     if q.get('kea') and re.search(r'Excluded|Out of Syllabus', q['kea'], re.I): r['oos'] = True   # KEA excluded it as out of the syllabus   # the question number is the document's (owner's order)
     r.pop('section_note', None)
     recs.append(r)
-    sol = strip_notes(clean_math('\n'.join(sols.get(n, q['sol'])))).strip()
+    sol = strip_notes(clean_math(re.sub(r'(?mi)^[ \t]*Correct Option\s*[:.][^\n]*(?:\n|$)', '', '\n'.join(sols.get(n, q['sol']))))).strip()
     if sol: solout[o['id']] = sol
     si = solimgs.get(n) or q['solimgs']
     if q['qimgs']: figs[o['id']] = fig_of(q['qimgs'][0])

@@ -97,9 +97,18 @@ function render(env, o) {
 
   /* "Show repeated questions": only the questions asked again in another paper (hand-made links of must.json, and the same text found in the papers loaded so far) */
   const isRep = r => (env.links ? env.links(r.id).length > 0 : false) || repeatsOf(r.id).length > 0;
+  /* "Show repeated once": of the copies of one question only the oldest paper's copy stays (by exam date; the first one loaded if the date is the same); the other copies and nothing else are hidden */
+  const copiesOf = id => { const set = new Set([String(id)]), x = REP_REC.get(String(id)); if (x) (REP.get(normQ(x.question)) || []).forEach(o => set.add(String(o))); (env.links ? env.links(id) : []).forEach(y => { if (y && y.id != null) set.add(String(y.id)); }); return set; };
+  const ageOf = id => { const q = env.D && env.D.byId ? env.D.byId.get(String(id)) : null; return q ? (q.dk || (q.y || 0) * 1e3) || 1e12 : 1e12; };
+  const onceCache = new Map();
+  const keepOnce = r => {
+    if (!isRep(r)) return true;
+    if (!onceCache.has(r.id)) { let best = String(r.id); copiesOf(r.id).forEach(i => { const a = ageOf(i), b = ageOf(best); if (a < b || (a === b && i < best)) best = i; }); onceCache.set(r.id, best); }
+    return onceCache.get(r.id) === String(r.id);
+  };
   /* what is shown: filters, then the order */
   const apply = () => {
-    list = pool.filter(r => (!F.hide || !att(res()[r.id])) && (!F.rep || (F.rep === 'only' ? isRep(r) : !isRep(r))) && (!F.years.size || F.years.has(r.y)) && (!F.lv.size || F.lv.has(r.d)) && (!F.types.size || F.types.has(typeOf(r)))
+    list = pool.filter(r => (!F.hide || !att(res()[r.id])) && (!F.rep || (F.rep === 'only' ? isRep(r) : F.rep === 'once' ? keepOnce(r) : !isRep(r))) && (!F.years.size || F.years.has(r.y)) && (!F.lv.size || F.lv.has(r.d)) && (!F.types.size || F.types.has(typeOf(r)))
       && (!F.status || (F.status === 'u' ? !res()[r.id] : res()[r.id] === F.status)) && (o.filters || []).every(f => !F.extra[f.key].size || F.extra[f.key].has(f.get(r))));
     const key = r => (r.y || 0) * 1e3;
     const chOrd = c => ((env.D.chByCode[c] || {}).order || 999), qn = r => r.qn || 0, idn = r => { const m = /(\d+)$/.exec(String(r.id)); return m ? +m[1] : 0; };   /* the number at the end of the id follows the book's order, also where two chapters of the book share one list (their question numbers start again at 1) */
@@ -218,8 +227,8 @@ function render(env, o) {
 
   /* controls */
   const tog = h('label', { class: 'dl-switch' }, h('input', { type: 'checkbox', role: 'switch', onchange: e => { F.hide = e.target.checked; apply(); } }), h('span', { class: 'dl-track', 'aria-hidden': 'true' }), h('span', { text: 'Hide attempted' }));
-  /* Repeated questions: ONE choice (owner's order): Show all questions (default) / Show repeated / Hide repeated */
-  const REP_OPTS = [['', 'Show all questions'], ['only', 'Show repeated'], ['hide', 'Hide repeated']];
+  /* Repeated questions: ONE choice (owner's order): Show all questions (default) / Show repeated / Show repeated once (the oldest copy only) / Hide repeated */
+  const REP_OPTS = [['', 'Show all questions'], ['only', 'Show repeated'], ['once', 'Show repeated once'], ['hide', 'Hide repeated']];
   const togRep = h('label', { class: 'dl-fsel' }, h('span', { class: 'dl-fl', text: 'Repeated' }),
     h('select', { class: 'dl-sort', 'aria-label': 'Repeated questions', onchange: e => { F.rep = e.target.value; apply(); } }, REP_OPTS.map(([v, t]) => h('option', { value: v, text: t }))));
   const multi = (label, vals, set, nice, cnt) => menu(label, (panel, api) => {

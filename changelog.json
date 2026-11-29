@@ -1,5 +1,14 @@
 [
   {
+    "v": "1087",
+    "date": "29 Nov 2026",
+    "items": [
+      "Question lists: the Repeated menu has a new choice, \"Show repeated once\". A question that appears in several papers is shown only once, from the oldest paper; questions that are not repeated stay as they are.",
+      "KCET 2017 to 2025, IAT 2017 to 2025 and NDA 2023 to 2025 are updated from the corrected files (questions, options, answers, solutions, figures, marking), numbered as in the paper.",
+      "NDA 2020 to 2022 are added: NDA I & II 2020, NDA I and II 2021, NDA I and II 2022."
+    ]
+  },
+  {
     "v": "1086",
     "date": "28 Nov 2026",
     "items": [
