@@ -138,13 +138,30 @@ def importance(work):
     return {x: size[find(x)] for x in par}
 
 
+def snippet(q, limit=230):
+    """The start of a question for the sidebar widget: formulas stay as \\( \\) text (q.js draws them) and are never cut in the middle; tables and pictures are left out."""
+    t = re.sub(r'\{\{.*?\}\}', '', str(q)); t = re.sub(r'^Para:\s*', '', t)
+    t = re.sub(r'\\\[(?:(?!\\\]).)*?\\begin\{array\}.*?\\end\{array\}\s*\\\]', ' … ', t, flags=re.S)
+    t = re.sub(r'\s+', ' ', t).strip()
+    out, n = [], 0
+    for part in re.split(r'(\\\(.*?\\\)|\\\[.*?\\\])', t, flags=re.S):
+        atoms = [part] if part.startswith('\\(') or part.startswith('\\[') else re.findall(r'\s*\S+\s*', part)
+        for a in atoms:
+            if n + len(a) > limit and out: return ''.join(out).rstrip() + ' …'
+            out.append(a); n += len(a)
+    return ''.join(out).strip()
+
+
 def entry_of(qid, r, slug, imp):
     c = chapter_of(r['chapter_code'])
     exam_h, where = paper_label(r)
     topic = r.get('topic') or ''
     paper = re.sub(r'\s+', ' ', re.sub(r'[()]', ' ', re.sub(r'\b(19|20)\d\d\b', '', str(r.get('paper') or '')))).strip()   # "25 Jan Shift 1", "16 Apr NDA I"
     lab = f"{exam_h}" + (f" ({paper})" if paper else '') + f" Q{r['qno']}" + (f": {topic}" if topic else '')
-    return {'id': qid, 'e': r.get('exam'), 'y': int(r.get('year') or 0), 'c': r['chapter_code'], 'tc': r.get('topic_code') or '', 'l': lab, 'n': imp.get(qid, 0), 'o': c['no']}
+    cap = f"{exam_h}" + (f" · {paper}" if paper else '') + f" · Q{r['qno']}"
+    e = {'id': qid, 'e': r.get('exam'), 'y': int(r.get('year') or 0), 'c': r['chapter_code'], 'tc': r.get('topic_code') or '', 'l': lab, 'n': imp.get(qid, 0), 'o': c['no']}
+    if imp.get(qid): e['cp'] = cap; e['x'] = snippet(r['question'])   # only the important ones are shown in the widget
+    return e
 
 
 def similar_of(qid, man):
@@ -216,10 +233,7 @@ def build(work, qid, man=None):
     widget = ''
     if ex and os.environ.get('NOWIDGET') != '1':
         widget = (f'<div class="qp-card qp-wid" data-w="{ex[0]}" data-self="{slug}"><h2 class="qp-h"><a href="../../most-important/{ex[0]}/">Most Important {ex[1]} Ques</a></h2><ol class="qp-wl"></ol></div>')
-    side = f'''<aside class="qp-side" aria-label="About this question"><div class="qp-card qp-sidecard"><h2 class="qp-h">This question</h2>
-<dl class="qp-dl"><dt>{"Exam" if is_pyq else "Type"}</dt><dd>{E(exam_h)}</dd><dt>{"Paper" if is_pyq else "Source"}</dt><dd>{E(where)}</dd><dt>Chapter</dt><dd>{E(c["name"])}</dd>{f"<dt>Topic</dt><dd>{E(topic)}</dd>" if topic else ""}<dt>Level</dt><dd>{E(r.get("difficulty", ""))}</dd></dl>
-{dash_btns}
-<p class="qp-note">See other students' solutions and comments, bookmark it and practise more.</p></div>{widget}</aside>'''
+    side = f'''<aside class="qp-side" aria-label="Most important questions">{widget}</aside>'''
     body = f'''<section class="pg-hero"><div class="swrap"><nav class="pg-crumbs" aria-label="Breadcrumb">{crumbs}</nav><h1>{E(h1)}</h1>
 <p class="qp-meta">{E(exam_h)} &middot; {E(where)} &middot; {E(topic or c["name"])} &middot; Level {E(r.get("difficulty", ""))}</p></div></section>
 <div class="swrap qp-wrap"><main id="main" class="qp-main">
@@ -228,8 +242,7 @@ def build(work, qid, man=None):
 <article class="qp-card qp-sol"><h2 class="qp-h">Answer and solution</h2><p class="qp-ans">Correct answer: <b>{E(ans)}</b></p><div class="qp-s">{sh}</div></article>
 {sim_html}
 <section class="qp-cta"><h2>Want more questions like this?</h2><p>Practise this chapter with full solutions, DPPs and online tests. Your progress is saved when you sign in.</p>
-<p><a class="sb sb-gold sb-lg when-out" data-login href="../../?login=1" rel="nofollow">Login to practise more</a><a class="sb sb-gold sb-lg when-in" href="../../dashboard">Open your dashboard</a>
-<a class="sb sb-pri sb-lg qp-alt" href="../../maths/{B.slug(c)}/">{E(c["name"])}: chapter guide</a></p></section>
+<p>{dash_btns}<a class="sb sb-pri sb-lg qp-alt when-out" data-login href="../../?login=1" rel="nofollow">Login to practise more</a><a class="sb sb-pri sb-lg qp-alt" href="../../maths/{B.slug(c)}/">{E(c["name"])}: chapter guide</a></p></section>
 </main>{side}</div>'''
     ld = [{'@context': 'https://schema.org', '@type': 'WebPage', 'name': title, 'url': cu, 'description': desc, 'inLanguage': B.LANG, 'isPartOf': {'@type': 'WebSite', 'name': 'अंक-IT Mathematics Dashboard', 'url': B.SITE + '/'}},
           {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u} for i, (n, u) in enumerate(
@@ -320,7 +333,7 @@ def write_widgets(man):
     """q/w/<exam>.js: the 10 (+1 spare, in case the page itself is one of them) most important questions of one exam, for the sidebar widget (q.js). Always written for the four exams."""
     os.makedirs('q/w', exist_ok=True)
     for exam, (xs, xh) in EXAMS.items():
-        items = [[s, man[s]['l']] for s in top_of(man, exam)[:11]]
+        items = [[s, man[s].get('cp', man[s]['l']), man[s].get('x', '')] for s in top_of(man, exam)[:11]]
         B.write(f'q/w/{xs}.js', 'window.QW=' + json.dumps({'t': f'Most Important {xh} Ques', 'i': items}, ensure_ascii=False, separators=(',', ':')) + ';\n')
 
 

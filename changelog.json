@@ -1,5 +1,12 @@
 [
   {
+    "v": "1100",
+    "date": "29 Nov 2026",
+    "items": [
+      "Question pages (/q/): the \"This question\" box is gone and the button \"Open this exact question in your dashboard\" now sits next to \"Login to practise more\" at the bottom; the sidebar list \"Most Important ... Ques\" now shows the questions themselves (with their formulas), not just titles."
+    ]
+  },
+  {
     "v": "1099",
     "date": "29 Nov 2026",
     "items": [
