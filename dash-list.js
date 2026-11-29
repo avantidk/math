@@ -35,10 +35,14 @@ function rich(t, stem) {
   return m ? richBase(m.pre, stem) + window.AvantiMatch.table(m, richBase, ['dl-mtw', 'dl-mt', 'dl-mtk']) : richBase(t, stem);
 }
 const srcLine = x => {
-  if (x.source && x.source !== 'PYQ') {   /* practice questions: Ln.Ex.O1.Q16.Chapter name (book, exercise, question number, chapter of the book) */
-    const book = String(x.book || x.publisher || 'Practice'), id = String(x.id || ''), m = /-O(\d+)-/.exec(id) || /-DY(\d+)-/.exec(id) || /^BB-\d+-(\d+)-/.exec(id);
-    const ex = m ? (book === 'Ln Ex' ? 'O' : 'E') + (+m[1]) : '', chap = book === 'Ln DY' ? (x.chapter || '') : (String(x.paper || '').split(' · ')[1] || x.chapter || '');
-    return [book === 'BB Ex' ? 'BB' : book.replace(/\s+/g, '.'), ex, x.qno ? 'Q' + x.qno : '', chap].filter(Boolean).join('.');
+  if (x.source && x.source !== 'PYQ') {   /* practice questions (owner's coding, 29 Nov 2026): Ln.Ex.O1.Q16.Chapter name, BB.E1.Q3.Chapter name, Ln.DY3.Q1.Chapter name, Cg.Ex2.Q5.Chapter name, Cg.CAE3.Q4..., Cg.DPP4.Q13..., Cg.Ill.Q7... */
+    const book = String(x.book || x.publisher || 'Practice'), id = String(x.id || ''), q = x.qno ? 'Q' + x.qno : '', chap = String(x.paper || '').split(' \u00b7 ')[1] || x.chapter || '';
+    const CG = { 'Cg Ex': ['Cg.Ex', /-EX(SC|MC|LC|MM|NV)-/, { SC: 1, MC: 2, LC: 3, MM: 4, NV: 5 }], 'Cg Concept App Ex': ['Cg.CAE', /-CAE(\d+)-/], 'Cg DPPs': ['Cg.DPP', /-DPP(\d+)-/], 'Cg ill': ['Cg.Ill', null] };
+    if (CG[book]) { const c = CG[book], m = c[1] && c[1].exec(id); return [c[0] + (m ? (c[2] ? c[2][m[1]] : +m[1]) : ''), q, chap].filter(Boolean).join('.'); }
+    if (book === 'Ln DY') { const m = /-DY(\d+)-/.exec(id); return ['Ln.DY' + (m ? +m[1] : ''), q, x.chapter || ''].filter(Boolean).join('.'); }
+    const m = /-O(\d+)-/.exec(id) || /^BB-\d+-(\d+)-/.exec(id);
+    const ex = m ? (book === 'Ln Ex' ? 'O' : 'E') + (+m[1]) : '';
+    return [book === 'BB Ex' ? 'BB' : book.replace(/\s+/g, '.'), ex, q, chap].filter(Boolean).join('.');
   }
   if (x.exam === 'CBSE' && x.paper) return String(x.paper);   /* CBSE.12.2026.65/1/1 is the whole label */
   const name = EXAM_NAME[x.exam] || x.exam || '', p = String(x.paper || '').replace(String(x.year || ''), '').replace(/\s*\(([^)]*)\)/g, ' · $1').replace(/\s+/g, ' ').replace(/^[\s,.\-–·]+|[\s,.\-–·]+$/g, '');
