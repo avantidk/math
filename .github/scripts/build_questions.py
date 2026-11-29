@@ -9,7 +9,7 @@ another question and never lists questions; "practice more" / "next" lead to the
 <work folder> holds the private files exactly as they are in the bucket (pyq/<chapter>.json, sol/<chapter>.json, np/..., sol-np/...);
 it is never committed. Only the generated q/<slug>/index.html (+ the figure) and sitemap-q.xml are.
 The address is q/<first words>-<last words>-<6 letters of the id's hash>/ (owner's choice); NOINDEX=1 makes a page noindex."""
-import base64, hashlib, json, os, re, subprocess, sys, html
+import base64, functools, hashlib, json, os, re, subprocess, sys, html
 sys.path.insert(0, os.path.dirname(__file__))
 import build_seo as B
 
@@ -25,6 +25,7 @@ def chapter_of(code):
     return c
 
 
+@functools.lru_cache(maxsize=None)
 def load(work, qid):
     for q_dir, s_dir in (('pyq', 'sol'), ('np', 'sol-np')):
         d = os.path.join(work, q_dir)
@@ -160,7 +161,8 @@ def entry_of(qid, r, slug, imp):
     lab = f"{exam_h}" + (f" ({paper})" if paper else '') + f" Q{r['qno']}" + (f": {topic}" if topic else '')
     cap = f"{exam_h}" + (f" · {paper}" if paper else '') + f" · Q{r['qno']}"
     e = {'id': qid, 'e': r.get('exam'), 'y': int(r.get('year') or 0), 'c': r['chapter_code'], 'tc': r.get('topic_code') or '', 'l': lab, 'n': imp.get(qid, 0), 'o': c['no']}
-    if imp.get(qid): e['cp'] = cap; e['x'] = snippet(r['question'])   # only the important ones are shown in the widget
+    e['cp'] = cap
+    if imp.get(qid): e['x'] = snippet(r['question'])   # the widget shows the question; the "Similar questions" block takes its text from the chapter file of the same run
     return e
 
 
@@ -228,7 +230,10 @@ def build(work, qid, man=None):
     sim = similar_of(qid, man)
     sim_html = ''
     if sim:
-        sim_html = '<section class="qp-card qp-sim"><h2 class="qp-h">Similar questions</h2><ul class="qp-simg">' + ''.join(f'<li><a href="../{x}/">{E(man[x]["l"])}</a></li>' for x in sim) + '</ul></section>'
+        def li(x):
+            rr, _ = load(work, man[x]['id'])
+            return f'<li><a href="../{x}/"><small>{E(man[x].get("cp", man[x]["l"]))}</small><div class="qt">{E(snippet(rr["question"], 170))}</div></a></li>'
+        sim_html = '<section class="qp-card qp-sim"><h2 class="qp-h">Similar questions</h2><ul class="qp-simg">' + ''.join(li(x) for x in sim) + '</ul></section>'
     ex = EXAMS.get(r.get('exam')) if is_pyq else None
     widget = ''
     if ex and os.environ.get('NOWIDGET') != '1':
@@ -242,7 +247,7 @@ def build(work, qid, man=None):
 <article class="qp-card qp-sol"><h2 class="qp-h">Answer and solution</h2><p class="qp-ans">Correct answer: <b>{E(ans)}</b></p><div class="qp-s">{sh}</div></article>
 {sim_html}
 <section class="qp-cta"><h2>Want more questions like this?</h2><p>Practise this chapter with full solutions, DPPs and online tests. Your progress is saved when you sign in.</p>
-<p>{dash_btns}<a class="sb sb-pri sb-lg qp-alt when-out" data-login href="../../?login=1" rel="nofollow">Login to practise more</a><a class="sb sb-pri sb-lg qp-alt" href="../../maths/{B.slug(c)}/">{E(c["name"])}: chapter guide</a></p></section>
+<p class="qp-btns">{dash_btns}<a class="sb sb-pri sb-lg qp-alt" href="../../maths/{B.slug(c)}/">{E(c["name"])}: chapter guide</a></p></section>
 </main>{side}</div>'''
     ld = [{'@context': 'https://schema.org', '@type': 'WebPage', 'name': title, 'url': cu, 'description': desc, 'inLanguage': B.LANG, 'isPartOf': {'@type': 'WebSite', 'name': 'अंक-IT Mathematics Dashboard', 'url': B.SITE + '/'}},
           {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u} for i, (n, u) in enumerate(
@@ -283,7 +288,8 @@ def lean_page(title, desc, canon, body, ld, noindex, widget=''):
 <script src="../../vendor/katex-0.16.9.min.js" defer></script>
 <script src="../../vendor/katex-auto-render-0.16.9.min.js" defer></script>
 <script src="../../opts.js?v={v}" defer></script>
-{f'<script src="../w/{widget}.js?v={v}" defer></script>' + chr(10) if widget else ''}<script src="../../q.js?v={v}" defer></script>
+{f'<script src="../w/{widget}.js?v={v}" defer></script>' + chr(10) if widget else ''}<script src="../../q/chrome.js?v={v}" defer></script>
+<script src="../../q.js?v={v}" defer></script>
 {ldj}
 </head>
 <body class="pg">
@@ -329,6 +335,11 @@ def top_of(man, exam):
     return sorted((s for s, v in man.items() if v['e'] == exam and v['n'] > 0), key=lambda s: (-man[s]['n'], -man[s]['y'], man[s]['id']))
 
 
+def write_chrome():
+    """q/chrome.js: the site's full top bar (Dashboard, Exams, Resources, Plans, Help, Login) and footer, shared by every /q/ and /most-important/ page; q.js puts them in place of the small static ones, so a page does not carry them (about 8 KB each)."""
+    B.write('q/chrome.js', 'window.QCH=' + json.dumps({'h': B.header(2), 'f': B.footer(2, share=True)}, ensure_ascii=False, separators=(',', ':')) + ';\n')
+
+
 def write_widgets(man):
     """q/w/<exam>.js: the 10 (+1 spare, in case the page itself is one of them) most important questions of one exam, for the sidebar widget (q.js). Always written for the four exams."""
     os.makedirs('q/w', exist_ok=True)
@@ -372,7 +383,7 @@ if __name__ == '__main__':
         r, _ = load(work, i); man[make_slug(i, r)] = entry_of(i, r, make_slug(i, r), imp)
     for v in man.values(): v['n'] = imp.get(v['id'], v['n'])   # the importance can change when must.json changes
     slugs = [build(work, i, man) for i in ids]
-    save_manifest(man); write_widgets(man); write_hubs(man)
+    save_manifest(man); write_chrome(); write_widgets(man); write_hubs(man)
     sitemap(slugs + [])
     B.write('sitemap-q.xml', open('sitemap-q.xml', encoding='utf-8').read().replace('</urlset>', ''.join(f'<url><loc>{B.SITE}/most-important/{xs}/</loc><priority>0.6</priority></url>\n' for xs, _ in EXAMS.values()) + '</urlset>'))
     if B.ERRORS: raise SystemExit('\n'.join(B.ERRORS))

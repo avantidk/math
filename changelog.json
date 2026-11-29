@@ -1,5 +1,13 @@
 [
   {
+    "v": "1101",
+    "date": "29 Nov 2026",
+    "items": [
+      "Question pages (/q/): the same top bar and footer as the rest of the site (Dashboard, Exams, Resources, Plans, Help, Login); \"Similar questions\" now show the questions themselves; the two buttons at the bottom sit in one line; chapter 11M2 (Sets, Relations and Functions): 219 new question pages.",
+      "Plans: a signed-in student who taps Start free, Get Premium or Login with Student ID now sees \"You are already logged in.\" instead of the sign-in pop-up."
+    ]
+  },
+  {
     "v": "1100",
     "date": "29 Nov 2026",
     "items": [
