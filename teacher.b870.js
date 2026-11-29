@@ -629,7 +629,7 @@ function paperQs(list, noPara) {
        every other paper shows its instructions once, at the very start (paper_note, on its first question). Both come from the paper's records. */
     { const rec = recOf(q.i); if (rec) { if (c.head && rec.section_note) c.note = String(rec.section_note); if (rec.paper_note && !k) c.pnote = String(rec.paper_note); } }
     if (q.e === 'CBSE' && /^[B-E]$/.test(String(q.sec || '').trim())) { c.o = []; c.a = ''; }   /* their "answers" are letters of those steps */
-    if (own) { c._no = nos[k]; if (k && nos[k] === nos[k - 1]) c._or = 1; }
+    if (own) { c._no = nos[k]; if (k && nos[k] === nos[k - 1]) { if (q.e === 'CBSE') c._or = 1; else c._sub = 1; } }   /* an OR choice only in CBSE; elsewhere the same number is the parts (a), (b) of one question */
     return c;
   });
   return (noPara ? out : paraGroups(out)).map(orLabels);   /* PowerPoint shows one question per slide, so each slide keeps its own para */
@@ -640,7 +640,7 @@ function orLabels(c, k, all) {
   const prev = all[k - 1], next = all[k + 1], inGroup = (prev && prev._no === c._no) || (next && next._no === c._no);
   if (!inGroup) return c;
   let i = 0; for (let j = k - 1; j >= 0 && all[j]._no === c._no; j--) i++;
-  c._lab = c._no + String.fromCharCode(65 + i); return c;
+  c._lab = c.e === 'CBSE' ? c._no + String.fromCharCode(65 + i) : c._no + '(' + String.fromCharCode(97 + i) + ')'; return c;
 }
 /* PARA questions in an exported paper (owner's rule): the website repeats the para above every one of its questions, but a question paper shows it ONCE, as
    "PARA" followed by all its questions together, exactly as the paper was uploaded. The first question of a group carries "PARA" + the para; the next ones of the

@@ -544,13 +544,20 @@ for b in RAW:
 def answer_of(txt):
     t = re.sub(r'\s+', ' ', txt.replace('\u2212', '-').replace('\u2013', '-').replace('\u2014', '-')).strip()
     if re.search(r'\bbonus\b', t, re.I): return 'BONUS'
-    if re.match(r'^\(?[A-D]\)?\s*(?:\u2192|->|:)', t):   # a "Match the following" answer: "(A)->r, (B)->q" is stored as "A: r; B: q" (like the bank)
-        segs = [x for x in re.split(r'(?=\(?\b[A-D]\b\)?\s*(?:\u2192|->|:))', t) if x.strip()]
+    LAB = r'(?:[A-D]|iv|i{1,3})'
+    SEP = r'(?:\(?[A-D]\)?\s*(?:\u2192|->|:)|(?:iv|i{1,3})\s*(?:\u2192|->|:|-))'   # "(A) -> r", "A: r", "i-B" (a "(C) -3" is an option, not a pair)
+    if re.match(r'^' + SEP + r'\s*\(?[A-Za-z0-9]', t) and not re.match(r'^\(?[A-E]\)?\s*\((?:or|also)\b', t):   # a "Match the following" answer: stored "A: r; B: q" / "i: B; ii: D" (like the bank)
+        segs = [x for x in re.split(r'(?=(?<![A-Za-z])' + SEP + r')', t) if x.strip()]
         pairs = []
         for sg in segs:
-            mm = re.match(r'^\(?([A-D])\)?\s*(?:\u2192|->|:)\s*(.*)$', sg.strip(), re.S)
-            if mm: pairs.append(mm.group(1) + ': ' + ', '.join(re.findall(r'(?<![A-Za-z])([pqrstPQRST1-5])(?![A-Za-z])', mm.group(2))))
-        if pairs: return '; '.join(pairs)
+            mm = re.match(r'^\(?(' + LAB + r')\)?\s*(?:\u2192|->|:|-)\s*(.*)$', sg.strip(), re.S)
+            if not mm: continue
+            roman = mm.group(1) in ('i', 'ii', 'iii', 'iv')
+            vals = re.findall(r'(?<![A-Za-z])([A-Da-dp-tP-T1-5])(?![A-Za-z])' if roman else r'(?<![A-Za-z])([pqrstPQRST1-5])(?![A-Za-z])', mm.group(2))
+            pairs.append(mm.group(1) + ': ' + ', '.join(vals))
+        if pairs and all(': ' in x and not x.endswith(': ') for x in pairs): return '; '.join(pairs)
+    mo2 = re.match(r'^\(\s*([A-E](?:\s*,\s*[A-E])*)\s*\)(?:\s+\S.*)?$', t, re.S)   # "(D) {-1,0,1}": the letter, then the text of that option
+    if mo2 and not re.match(r'^\(?[A-D]\)?\s*(?:\u2192|->|:)', t): return ','.join(re.findall(r'[A-E]', mo2.group(1)))
     mo = re.match(r'^\(?([A-E])\)?\s*\((?:or|also)\b', t)
     if mo: return mo.group(1)   # "B (or B, D)": the first option listed is the answer (owner's rule)
     if re.fullmatch(r'\(?[A-E]\)?(?:\s*(?:,|;|and)?\s*\(?[A-E]\)?)*', t):
@@ -597,7 +604,7 @@ def drop_sol(b):
 
 
 # ---------- 3. questions, sections, solutions
-SEC_RE = re.compile(r'^(?:PART[^\u2014\n]*\u2014\s*)?SECTION\s*[-\u2013:]?\s*(\d+|[IVX]{1,4}|[A-Z])\b(?![a-z])')   # 1, I, II, A: a section of the paper (IIT-JEE papers use I to IV)
+SEC_RE = re.compile(r'^(?:PART[^\u2014\n]*\u2014\s*)?SECTION\s*[-\u2013:]?\s*(\d+|[IVX]{1,4}|[A-Z])\b(?![a-z])', re.I)   # 1, I, II, A: a section of the paper (IIT-JEE papers use I to IV)
 QSTART = [re.compile(r'^Q\.?\s*(\d+)\.?\s+(?=\S)'), re.compile(r'^Q\.?\s*(\d+)\s*$'), re.compile(r'^(\d+)\.\s+(?=\S)')]
 STEMHDR = re.compile(r'^(?:PARAGRAPH\b|Paragraph for Questions?|Question Stem for Question|Common stem|Answer Q\.?\s*\d+[^\n]*by appropriately matching)', re.I)
 ENDQ = re.compile(r'^(?:Verified|VERIFIED|OFFICIAL)\b.*(?:Answer Key|ANSWER KEY)|^Detailed Step-by-Step|^Step-by-Step Solutions', re.I)
@@ -605,7 +612,8 @@ SOLHDR = re.compile(r'^Q\.?\s*(\d+)\s*\[')
 INSTR = re.compile(r'^\((?:only|one|multiple|more|single|numerical|integer)[^)]*\)$', re.I)
 
 sections, qs, stems = {}, {}, {}
-sec = None; cur = None; last_n = 0; mode = 'none'; stem_nums = None; stem_parts = []
+sec = None; cur = None; last_n = 0; mode = 'none'; stem_nums = None; stem_parts = []; idx = 0; pre = []   # idx: running number of the questions (a sub-part 1(a), 1(b) shares its paper number)
+SUBQ = re.compile(r'^(\d+)(?:\.\s*|\s*)\(([a-z])\)\.?\s+')   # "1. (a) ..." and "11(a). ..."
 sol2 = {}; sol2imgs = {}; cur2 = None; part2 = False
 
 
@@ -615,19 +623,19 @@ def stem_numbers(t):
 
 
 def nums_of(s):
-    r = re.search(r'(\d+)\s*[-\u2013]\s*(?:Q\.?\s*)?(\d+)', s.replace('\u2013', '-'))
+    r = re.search(r'(\d+)\s*(?:-|to)\s*(?:Q\.?\s*)?(\d+)', s.replace('\u2013', '-'))
     if r and int(r.group(2)) > int(r.group(1)): return list(range(int(r.group(1)), int(r.group(2)) + 1))
     return [int(x) for x in re.findall(r'\d+', s)]
 
 
 def start_q(n, rest_block, sec_):
-    global cur, last_n, mode, stem_nums, stem_parts
+    global cur, last_n, mode, stem_nums, stem_parts, idx
     if stem_nums is not None:
         for k in stem_nums: stems[k] = list(stem_parts)
         stem_nums = None; stem_parts = []
     last_n = n
     cur = {'n': n, 'sec': sec_, 'q': [], 'qimgs': [], 'opts': [], 'ans': None, 'sol': [], 'solimgs': [], 'lists': None}
-    qs[n] = cur
+    idx += 1; qs[idx] = cur
     if rest_block is not None:
         if has_image(rest_block): cur['qimgs'] += images_of(rest_block); rest_block = strip_images(rest_block)
         if plain(rest_block).strip(): cur['q'].append(('p', rest_block))
@@ -660,14 +668,21 @@ for kind, b in stream:
             if mm: sections[sec]['marks'] = int(mm.group(1))
             mode = 'sechead'; cur = None; stem_nums = None; continue
         mq = None
-        if sec:
+        if sec or last_n == 0:
             for rx in QSTART:
                 m = rx.match(t)
                 if m and int(m.group(1)) == last_n + 1: mq = (int(m.group(1)), rx, m); break
+            msb = SUBQ.match(t) if not mq else None
+            if msb and ((int(msb.group(1)) == last_n + 1 and msb.group(2) == 'a') or (int(msb.group(1)) == last_n and msb.group(2) != 'a')):   # "1. (a)", "1. (b)": the parts of one numbered question are questions of their own
+                mq = (int(msb.group(1)), SUBQ, msb)
         if mq:
             n_, rx, m = mq
+            if sec is None:   # a paper without a SECTION heading: its opening lines (marking scheme) become the paper's note
+                sec = '_'; sections['_'] = {'head': '', 'lines': [x for x in pre if not re.match(r'^Name:', plain(x))], 'marks': None}
             rest = strip_label(b, re.compile(rx.pattern.replace('(?=\\S)', '').replace('(\\d+)', '\\d+', 1))) if m.end() < len(t) else None
             start_q(n_, rest, sec); continue
+        if sec is None:
+            pre.append(b); continue
         if STEMHDR.match(t) and sec:
             stem_nums = stem_numbers(t); stem_parts = []
             if mode == 'sechead' or True: mode = 'stem'
@@ -678,6 +693,12 @@ for kind, b in stream:
             if plain(b).strip(): stem_parts.append(('p', b))
             continue
         if cur is None: continue
+        msl = re.match(r'^Sol\s*\(\s*([A-E](?:\s*,\s*[A-E])*)\s*\)\s*[:.]', t)   # "Sol (B): ..." the answer is in the label
+        if msl and mode in ('q', 'sol') and cur['ans'] is None:
+            cur['ans'] = msl.group(1).replace(' ', ''); mode = 'sol'
+            b2 = strip_label(b, re.compile(r'^Sol\s*\([A-E][^)]*\)\s*[:.]\s*'))
+            if plain(b2).strip(): cur['sol'].append(('p', b2))
+            continue
         if mode == 'q':
             if INSTR.match(t): continue
             ma = re.match(r'^Ans(?:wer)?\s*[.:]\s*(.*)$', t, re.S)
@@ -707,8 +728,8 @@ for kind, b in stream:
             if has_image(b):
                 cur['solimgs'] += images_of(b); cur['sol'].append(('p', {'t': 'Para', 'c': [{'t': 'Str', 'c': '{{solfig}}'}]})); b = strip_images(b)
                 if not plain(b).strip(): continue
-            if re.match(r'^(?:Correct\s+)?Answers?\s*[:.]', t, re.I):
-                if cur['ans'] is None: cur['ans'] = re.sub(r'^(?:Correct\s+)?Answers?\s*[:.]\s*', '', t, flags=re.I)
+            if re.match(r'^(?:Correct\s+)?(?:Answers?|Ans)\s*[:.]', t, re.I):
+                if cur['ans'] is None: cur['ans'] = re.sub(r'^(?:Correct\s+)?(?:Answers?|Ans)\s*[:.]\s*', '', t, flags=re.I)
                 continue
             if re.match(r'^Sol\s*[.:]', t): b = drop_sol(b)
             if plain(b).strip(): cur['sol'].append((kind, b))
@@ -736,10 +757,18 @@ def parts_text(parts, lists=None):
     return '\n'.join(x for x in out if x)
 
 
+def strip_tags(t):
+    # editorial tags of the uploaded file in a question: [Official Q.61 . Area Under Curves], [Uploaded Q27 - Differentiability], [Sequences & Series . 5 Marks], [5 Marks | Uploaded Q10], [2 Marks] (also in bold)
+    TAG = r'\*{0,2}\[[^\]\[\\$]*(?:Uploaded|Official|Marks?|\u00b7)[^\]\[\\$]*\]\*{0,2}'
+    t = re.sub(r'^\s*' + TAG + r'\s*', '', t)
+    t = re.sub(r'[ \t]*' + TAG + r'[ \t]*(?=\n|$)', '', t)
+    return t.strip()
+
+
 def qtext_of(q):
     t = parts_text(q['q'], q['lists'])
     if q['qimgs']: t += '\n{{figure}}'
-    return drop_marked_brackets(clean_math(strip_notes(t)))
+    return strip_tags(drop_marked_brackets(clean_math(strip_notes(t))))
 
 
 def optlist(q):
@@ -787,7 +816,7 @@ def opts_of(q):
 
 old = {r['id']: r for r in json.load(open(OLD, encoding='utf-8'))}
 newt = {n: norm(stem_of(n) + ' ' + qtext_of(q) + ' ' + ' '.join(opts_of(q))) for n, q in qs.items()}
-oldt = {i: norm(r['question'] + ' ' + ' '.join(r.get('options') or [])) for i, r in old.items()}
+oldt = {i: norm(r['question'] + ('' if r.get('type') == 'Subjective' else ' ' + ' '.join(r.get('options') or []))) for i, r in old.items()}   # a written-answer question has no options in the file
 pairs = sorted(((SequenceMatcher(None, newt[n], oldt[i], autojunk=False).ratio(), n, i) for n in qs for i in old), reverse=True)
 match, used = {}, set()
 for sc, n, i in pairs:
@@ -799,19 +828,24 @@ missing_old = sorted(set(old) - used)
 def num(s): return float(s) if '.' in s else int(s)
 
 
-def sec_text(k): return re.sub(r'\s+', ' ', ' '.join(plain(b) for b in sections[k]['lines'])).replace('\u2212', '-').replace('\u2013', '-')
+def sec_text(k): return re.sub(r'\s+', ' ', sections[k]['head'] + ' ' + ' '.join(plain(b) for b in sections[k]['lines'])).replace('\u2212', '-').replace('\u2013', '-')
 
 
 def rule_of(k):
     t = sec_text(k); r = {}
     i0 = re.search(r'Full Marks\s*:?\s*\+\s*(\d+(?:\.\d+)?)', t) or re.search(r'\+\s*(\d+(?:\.\d+)?)', t)
     if i0: r['c'] = num(i0.group(1))
-    w = re.search(r'Negative Marks?\s*:?\s*-\s*(\d+(?:\.\d+)?)', t) or re.search(r'(?<![\w)])-\s*(\d+(?:\.\d+)?)\s*(?:\(all other|in all other|otherwise)', t)
-    if not w and not re.search(r'no negative marking', t, re.I): w = re.search(r'(?<![\w)])-\s*(\d+(?:\.\d+)?)\s*marks?', t)
+    w = re.search(r'Negative Marks?\s*:?\s*-\s*(\d+(?:\.\d+)?)', t) or re.search(r'(?<![\w)])-\s*(\d+(?:\.\d+)?)\s*(?:marks?\s*)?(?:\(all other|in all other|otherwise)', t, re.I)
+    if not w and not re.search(r'no negative marking', t, re.I): w = re.search(r'(?<![\w)])-\s*(\d+(?:\.\d+)?)\s*marks?', t, re.I)
+    if not w and not re.search(r'no negative marking', t, re.I): w = re.search(r'(?<![\w)])-\s*(\d+(?:\.\d+)?)\s*(?:Incorrect|wrong)', t, re.I)
     r['w'] = num(w.group(1)) if w else 0
+    if 'c' not in r:   # subjective sections: "10 Questions x 2 Marks", "carries 5 marks"
+        mc = re.search(r'[\u00d7x]\s*(\d+(?:\.\d+)?)\s*Marks', t) or re.search(r'carr(?:ies|ying)\s+(\d+)(?!\d)(?!\s*marks\s+in\s+aggregate)', t) or re.search(r'(\d+)\s*\(\w+\)\s*marks', t)
+        if mc: r['c'] = num(mc.group(1))
     pq = re.search(r'Maximum Marks:\s*(\d+)\s*per question|maximum\s+(\d+)\s+marks?\s+per\s+question|\+(\d+)\s+per\s+question', t, re.I)
     if pq: r['c'] = int(next(g for g in pq.groups() if g)); r['w'] = 0   # marks given per matched entry: a whole question is worth its maximum (per-entry negative marks cannot be modelled)
-    if re.search(r'partial|ONE OR MORE THAN ONE\s+(?:of these four\s+)?option', t, re.I): r['p'] = True
+    tl = re.sub(r'\s+', ' ', ' '.join(plain(b) for b in sections[k]['lines']))   # the instructions only (a heading such as "One or More Than One Options Correct Type" does not say partial marks are given)
+    if re.search(r'partial|ONE OR MORE THAN ONE\s+(?:of these four\s+)?option', tl, re.I): r['p'] = True
     return r
 
 
@@ -822,6 +856,7 @@ def note_of(k):
     t = ' '.join(ls[i:]) if i is not None else ' '.join(ls)
     t = re.sub(r'\\\((.*?)\\\)', lambda m: re.sub(r'\s+', '', m.group(1)), t)      # \(+ 3\) -> +3
     t = t.replace('**', '').replace('\u2022', ' ')
+    t = ' '.join(x for x in re.split(r'(?<=[.!?])\s+', re.sub(r'\s+', ' ', t)) if not re.search(r'uploaded', x, re.I))   # a remark about the uploaded file's order is not stored
     return re.sub(r'\s+', ' ', t).strip()
 
 
@@ -832,25 +867,31 @@ for k in sections:
     sec_type[k] = 'MSQ' if re.search(r'ONE OR MORE[^.]{0,80}?(?:CORRECT|OPTION)|MULTIPLE CORRECT', t) else None
 
 recs, solout, figs, report = [], {}, {}, []
-firsts = {}
+firsts = {}; rec_sec = {}
 for n_ in sorted(qs): firsts.setdefault(qs[n_]['sec'], n_)
 for n in sorted(qs):
     q = qs[n]; i, sc = match[n]; o = old[i]; r = dict(o)
     opts = opts_of(q)
+    rec_sec[o['id']] = q['sec']
     atext = keys.get(n) or q['ans']
     ans = answer_of(atext) if atext else None
-    if ans and re.match(r'^[A-D]: ', ans): typ = 'Matching'
+    if ans and re.match(r'^(?:[A-D]|iv|i{1,3}): ', ans): typ = 'Matching'
     elif not opts: typ = 'Numerical'
     elif q['lists']: typ = 'Matching'
     elif sec_type.get(q['sec']) == 'MSQ' or (ans and ',' in ans): typ = 'MSQ'
     else: typ = 'MCQ'
     if typ == 'Numerical' and ans and re.fullmatch(r'[A-E](,[A-E])*', ans): typ = 'MSQ' if ',' in ans else 'MCQ'
+    if not opts and o.get('type') == 'Subjective': typ = 'Subjective'; opts = list(o.get('options') or []); ans = o.get('answer')   # a written-answer question: the file has no options or letter, the bank's final-answer options stay
     qtxt = qtext_of(q); st = stem_of(n)
     if st: qtxt = 'Para: ' + st + '\n' + qtxt
-    r.update({'type': typ, 'question': qtxt, 'options': opts if typ != 'Numerical' else [], 'answer': ans, 'qno': n, 'section': q['sec']})
-    if firsts.get(q['sec']) == n: r['section_note'] = note_of(q['sec'])
-    else: r.pop('section_note', None)
-    r.pop('paper_note', None)
+    r.update({'type': typ, 'question': qtxt, 'options': opts if typ != 'Numerical' else [], 'answer': ans, 'qno': q['n'], 'section': q['sec']})
+    if q['sec'] == '_':   # no sections in this paper: the marking scheme goes once at the top
+        r.pop('section', None); r.pop('section_name', None); r.pop('section_note', None); r.pop('paper_note', None)
+        if firsts.get('_') == n and note_of('_'): r['paper_note'] = note_of('_')
+    else:
+        if firsts.get(q['sec']) == n: r['section_note'] = note_of(q['sec'])
+        else: r.pop('section_note', None)
+        r.pop('paper_note', None)
     recs.append(r)
     solparts = '\n'.join(x for x in ([parts_text(q['sol'])] if q['sol'] else []) + [clean_math(x) for x in sol2.get(n, [])])
     solparts = re.sub(r'^\s*\*\*Ans(?:wer)?\.?\s*(?:\(?[A-E][^\n*]*?\)?|-?[\d.]+)?\*\*[ \t]*\n?', '', solparts, count=1)   # a bold "Ans. (D)" label
@@ -882,12 +923,14 @@ if extra: report.append(f'WARNING: key rows without a question: {extra}')
 recs.sort(key=lambda r: int(r['qno']))
 types_rules = {}
 for r_ in recs:
-    if r_['type'] not in types_rules and sec_rules.get(r_['section']): types_rules[r_['type']] = sec_rules[r_['section']]
+    sr = sec_rules.get(rec_sec.get(r_['id']))
+    if r_['type'] not in types_rules and sr and 'c' in sr: types_rules[r_['type']] = sr
 oldrecs = list(old.values())
 scheme = {'paper_key': os.path.splitext(os.path.basename(OLD))[0], 'exam': oldrecs[0]['exam'], 'year': oldrecs[0].get('year'),
-          'scheme': {'types': types_rules, 'sections': sec_rules}}
+          'scheme': ({'types': types_rules, 'sections': {k: v for k, v in sec_rules.items() if k != '_' and 'c' in v}} if types_rules else None)}
 for k in sections:
     report.append(f'section {k}: marks {sections[k]["marks"]} rule {sec_rules[k]} | {note_of(k)[:150]}')
+if scheme['scheme'] and not scheme['scheme']['sections']: scheme['scheme'].pop('sections')
 report.append('marking scheme: ' + json.dumps(scheme['scheme']))
 json.dump(scheme, open(os.path.join(OUT, 'scheme.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 json.dump(recs, open(os.path.join(OUT, 'records.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
