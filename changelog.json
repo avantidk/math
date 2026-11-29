@@ -1,5 +1,13 @@
 [
   {
+    "v": "1089",
+    "date": "29 Nov 2026",
+    "items": [
+      "Downloaded CBSE papers: an OR choice is now counted as ONE question. The section heading counts the questions of the paper (for example Section B (5 × 2 = 10)), and the questions keep the paper's own numbers with OR between the two choices.",
+      "Downloaded papers (PDF and Word): \"Page 1 of 5\" is no longer in the header. It is written in the footer as normal text."
+    ]
+  },
+  {
     "v": "1088",
     "date": "29 Nov 2026",
     "items": [

@@ -617,11 +617,11 @@ const secLabel = sc => /^([A-Z]|\d{1,2})$/.test(String(sc).trim()) ? 'Section ' 
 const recOf = id => (window.AvantiContent && window.AvantiContent.record ? window.AvantiContent.record(id) : null) || null;
 function paperQs(list, noPara) {
   const qs = list.filter(Boolean), paperSec = qs.some(q => q.s === 'P' && q.sec);
-  const ps = new Set(qs.map(q => q.ps || '')), nos = qs.map(q => { const r = recOf(q.i); const v = r && r.qno != null ? String(r.qno).trim() : ''; return /^\d{1,3}$/.test(v) ? +v : NaN; });
+  const ps = new Set(qs.map(q => q.ps || q.p || '')), nos = qs.map(q => { const r = recOf(q.i); const v = r && r.qno != null ? String(r.qno).trim() : (q.qn != null ? String(q.qn) : String(q.n == null ? '' : q.n).trim());   /* the record, else the number the question list carries */ return /^\d{1,3}$/.test(v) ? +v : NaN; });
   const own = qs.length > 1 && ps.size === 1 && !ps.has('') && nos.every((v, k) => v > 0 && (!k || v >= nos[k - 1]));
   let lastSec = null;
   const CBSE_M = { A: 1, B: 2, C: 3, D: 5, E: 4 };   /* CBSE Class 12 Mathematics: marks of one question in each section */
-  const secCount = sc => { const m = qs.filter(x => x.sec === sc); return own ? new Set(m.map(x => { const r = recOf(x.i); return r && r.qno != null ? String(r.qno).trim() : x.i; })).size : m.length; };
+  const secCount = sc => { const idx = qs.map((x, j) => x.sec === sc ? j : -1).filter(j => j >= 0), ns = idx.map(j => nos[j]); return ns.every(v => v > 0) ? new Set(ns).size : idx.length; };   /* an internal choice (OR) is ONE question */
   const out = qs.map((q, k) => {
     const c = Object.assign({}, q, { q: mergeDisp(fixMath(arBold(q.q)), 2), o: (q.o || []).map(fixMath) });
     if (paperSec && q.s === 'P' && q.sec) { if (q.sec !== lastSec) { c.head = secLabel(q.sec); const sc = String(q.sec).trim(); if (q.e === 'CBSE' && CBSE_M[sc]) { const nq = secCount(q.sec); c.head += ' (' + nq + ' \u00d7 ' + CBSE_M[sc] + ' = ' + nq * CBSE_M[sc] + ')'; } } lastSec = q.sec; }
@@ -678,7 +678,7 @@ const imgData = async src => { const rs = await fetch(src); if (!rs.ok) throw ne
 function idPages(ids, title, label, info, subLine, kind) {
   label = label || 'Worksheet';
   const qs = paperQs(ids.map(i => BYID.get(i)), kind === 'pptx'), examLogo = examLogoOf(qs);
-  return qs.length ? packPages(qs, (g, i, n) => ({ title, sub: label, tag: label === 'Worksheet' /* a test paper shows no question codes or exam names after the questions */, infoLine: info || '', subLine: subLine || '', badge: n > 1 ? 'Page ' + (i + 1) + ' of ' + n : label, examLogo })) : [];
+  return qs.length ? packPages(qs, (g, i, n) => ({ title, sub: label, tag: label === 'Worksheet' /* a test paper shows no question codes or exam names after the questions */, infoLine: info || '', subLine: subLine || '', badge: label, pg: n > 1 ? (i + 1) + ' of ' + n : '', examLogo })) : [];
 }
 /* EXPORT COLUMNS PER EXAM (owner's rule): AIEEE, KCET, NDA and IAT = 2 columns; IIT-JEE, JEE Advanced, JEE Main and CBSE = NO columns (one column, their questions are long).
    Every other exam: ASK THE OWNER which layout to use before adding it here. Until then a paper of an unlisted exam keeps the old default (2 columns). A page that mixes exams uses one column
@@ -699,7 +699,7 @@ function bookletPages(cc, part) {
   const pools = levelPools(cc), c = CHMAP.get(cc), out = [];
   (part === 'all' ? [1, 2, 3] : [+part]).forEach(l => {
     if (!pools[l].length) return;
-    packPages(sortTopicwise(pools[l]), (g, i, n) => ({ title: c.n, sub: 'Level ' + l + (LS.pubs.length < PUBS.length ? ' \u00b7 ' + LS.pubs.join(' + ') : '') + ' \u00b7 ' + shortList([...new Set(g.map(q => q.tp))], 3), badge: 'Level ' + l + ' \u00b7 Page ' + (i + 1) + ' of ' + n, level: l })).forEach(x => out.push(x));
+    packPages(sortTopicwise(pools[l]), (g, i, n) => ({ title: c.n, sub: 'Level ' + l + (LS.pubs.length < PUBS.length ? ' \u00b7 ' + LS.pubs.join(' + ') : '') + ' \u00b7 ' + shortList([...new Set(g.map(q => q.tp))], 3), badge: 'Level ' + l, pg: n > 1 ? (i + 1) + ' of ' + n : '', level: l })).forEach(x => out.push(x));
   });
   return (BK[key] = out);
 }
@@ -715,12 +715,12 @@ function pyqPages(cc, id) {
   if (id === 'all') {
     const flat = levelFlat(list.map(t => ({ label: t.label + ' \u00b7 ' + t.name, qs: t.qs })));
     if (flat.length) {
-      const pages = packPages(flat, (g, i, n) => ({ title: name, sub: 'All topics, topic wise', badge: n > 1 ? 'Page ' + (i + 1) + ' of ' + n : 'All topics' }));
+      const pages = packPages(flat, (g, i, n) => ({ title: name, sub: 'All topics, topic wise', badge: 'All topics', pg: n > 1 ? (i + 1) + ' of ' + n : '' }));
       pages.forEach(pg => { if (!pg.qs[0].head) pg.qs = [Object.assign({}, pg.qs[0], { head: contHead(pg.qs[0]) })].concat(pg.qs.slice(1)); out.push(pg); });
     }
     return (BK[key] = out);
   }
-  list.forEach(t => { if (!t.qs.length) return; const flat = levelFlat([{ label: t.label + ' \u00b7 ' + t.name, qs: t.qs }]); packPages(flat, (g, i, n) => ({ title: name, sub: t.label + ' \u00b7 ' + t.name, badge: t.label + (n > 1 ? ' \u00b7 Page ' + (i + 1) + ' of ' + n : '') })).forEach(x => { x.qs = x.qs.map((q, j) => (j === 0 && !q.head ? Object.assign({}, q, { head: contHead(q) }) : q)); out.push(x); }); });
+  list.forEach(t => { if (!t.qs.length) return; const flat = levelFlat([{ label: t.label + ' \u00b7 ' + t.name, qs: t.qs }]); packPages(flat, (g, i, n) => ({ title: name, sub: t.label + ' \u00b7 ' + t.name, badge: t.label, pg: n > 1 ? (i + 1) + ' of ' + n : '' })).forEach(x => { x.qs = x.qs.map((q, j) => (j === 0 && !q.head ? Object.assign({}, q, { head: contHead(q) }) : q)); out.push(x); }); });
   return (BK[key] = out);
 }
 function practiceChapters() { return [...new Set(BANK.qs.filter(q => q.s === 'N' && practiceLevel(q) && LS.pubs.includes(q.pb || 'Practice')).map(q => q.cc))].sort((a, b) => CHMAP.get(a).o - CHMAP.get(b).o || CHMAP.get(a).cl - CHMAP.get(b).cl); }
