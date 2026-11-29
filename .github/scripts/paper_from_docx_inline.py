@@ -365,6 +365,32 @@ def take_note(first):
 
 
 qs, sols, solimgs, solpart = {}, {}, {}, {}
+def cell_tex(blocks):
+    """a table cell -> LaTeX: words in \\text{}, formulas as they are"""
+    out, txt = [], []
+    def flush():
+        t = ''.join(txt).strip()
+        if t: out.append('\\text{' + re.sub(r'([%&#_{}~^\\$])', r'\\\1', re.sub(r'\s+', ' ', t)) + '}')
+        txt.clear()
+    for b in blocks:
+        if b['t'] not in ('Para', 'Plain'): continue
+        for x in b['c']:
+            while x['t'] in ('Strong', 'Emph') and len(x['c']) == 1: x = x['c'][0]
+            if x['t'] == 'Math': flush(); out.append(x['c'][1].strip())
+            elif x['t'] in ('Str',): txt.append(x['c'])
+            elif x['t'] in ('Space', 'SoftBreak', 'LineBreak'): txt.append(' ')
+            elif x['t'] in ('Strong', 'Emph'): txt.append(plain(x['c']))
+    flush(); return ' \\, '.join(out) if out else ''
+
+
+def array_block(rows):
+    n = max(len(r) for r in rows)
+    body = ' \\\\ \\hline '.join(' & '.join(cell_tex(c) for c in r) for r in rows)
+    tex = '\\begin{array}{|' + 'c|' * n + '}\\hline ' + body + ' \\\\ \\hline\\end{array}'
+    return {'t': 'Para', 'c': [{'t': 'Math', 'c': [{'t': 'DisplayMath'}, tex]}]}
+
+
+
 units0 = flat(BLOCKS)
 DIR_RE = re.compile(r'^Directions? for Questions?\s+(.+?)\s*(?:\(|:|$)', re.I)
 
@@ -395,6 +421,7 @@ def dir_numbers(spec):
 stems, stem_cur = {}, None   # question number -> shared stem text ("Directions for Questions n and m")
 _first = next((int((QS_RE.match(plain(u).strip()) or QS2_RE.match(plain(u).strip())).group(1)) for k, u in units if k == 'p' and (QS_RE.match(plain(u).strip()) or QS2_RE.match(plain(u).strip())) and not DIR_RE.match(plain(u).strip())), 1)
 expected, cur, mode, cur_sol = _first, None, 'pre', None
+skip_cells = 0
 for kind, u in units:
     txt = plain(u).strip() if kind == 'p' else ''
     if kind == 'p' and DIR_RE.match(txt):
@@ -419,6 +446,7 @@ for kind, u in units:
             n = expected; expected += 1
             first = u if QS2_RE.match(txt) else strip_label(u, re.compile(r'^(?:Q\.?\s*)?\d+\.\s*'))
             first, qnote = (first, '') if QS2_RE.match(txt) else take_note(first)
+            first = strip_label(first, re.compile(r'^\[Official Q\.?\s*\d+\]\s*')) if not QS2_RE.match(txt) else first   # the tag with the official paper number is not part of the question
             cur = {'n': n, 'qnote': qnote, 'cells': [], 'q': [] if QS2_RE.match(txt) else [first], 'opts': [], 'qimgs': [], 'ans': None, 'dual': False, 'sol': [], 'solimgs': [], 'meta': txt if QS2_RE.match(txt) else ''}
             qs[n] = cur; mode = 'q'; continue
     if cur is None: continue
@@ -456,7 +484,13 @@ for kind, u in units:
             t2 = blocks_text([u]) if plain(u).strip() else ''
             if t2: cur['sol'].append(t2)
             continue
+    elif kind == 'table':   # a data table of the question (not List-I / List-II, not the options): a LaTeX array in the question text
+        txt0 = ' '.join(plain(b) for c in u[0] for b in c) if u else ''
+        is_opts = any(OPT_RE.match(plain(b).strip()) for r in u for c in r for b in c[:1])
+        if mode in ('q', 'opts') and not is_opts and not re.search(r'List-I', txt0): cur['q'].append(array_block(u)); skip_cells = sum(len(r) for r in u)
+        continue
     elif kind == 'cell':
+        if skip_cells > 0: skip_cells -= 1; continue
         ub = units_blocks(u); t0 = plain(ub[0]).strip() if ub else ''
         om = OPT_RE.match(t0)
         if om and mode in ('q', 'opts') and len(cur['opts']) == ord(om.group(1)) - 65:
@@ -532,7 +566,7 @@ if os.environ.get('MATCH_BY') == 'number':   # the file and the bank use the sam
 print(f'matched {len(match)} questions', file=sys.stderr, flush=True)
 report = []
 recs, solout, figs = [], {}, {}
-TYPEOF = lambda q, o: 'Numerical' if not q['opts'] and re.fullmatch(r'-?\d+(\.\d+)?( to -?\d+(\.\d+)?)?', str(q['ans'] or '')) else (o.get('type') if o.get('type') in ('MSQ',) and q['opts'] else 'MCQ')
+TYPEOF = lambda q, o: 'Numerical' if not q['opts'] and re.fullmatch(r'-?\d+(\.\d+)?( to -?\d+(\.\d+)?)?', str(q['ans'] or '')) else ('MSQ' if ',' in str(q['ans'] or '') and q['opts'] else 'MCQ')
 for n in sorted(qs):
     q = qs[n]; i, sc = match[n]; o = old[i]; r = dict(o)
     typ = 'Matching' if q['cells'] and q['opts'] else TYPEOF(q, o)
