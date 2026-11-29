@@ -10,8 +10,8 @@
   const norm = t => typeof t !== 'string' ? t : t
     .replace(/(\w|[)\]}])\s*\\prime(?![A-Za-z])/g, "$1'")
     /* nCr always as ^nC_r: C_r^{n} / C_{r}^{n} / C^{n}_{r} / ~^{n}C_r / ^{n}C_r  ->  {}^{n}C_{r} (a braced top only, so C_r^2 stays a square) */
-    .replace(/(?<![A-Za-z\\])C\s*_\s*(\{[^{}]*\}|[A-Za-z0-9])\s*\^\s*(\{[^{}]+\})/g, '{}^$2C_$1')
-    .replace(/(?<![A-Za-z\\])C\s*\^\s*(\{[^{}]+\}|[0-9])\s*_\s*(\{[^{}]*\}|[A-Za-z0-9])/g, '{}^$1C_$2')
+    .replace(/(^|[^A-Za-z\\])C\s*_\s*(\{[^{}]*\}|[A-Za-z0-9])\s*\^\s*(\{[^{}]+\})/g, '$1{}^$3C_$2')   /* no lookbehind: it breaks the whole file on Safari before 16.4 */
+    .replace(/(^|[^A-Za-z\\])C\s*\^\s*(\{[^{}]+\}|[0-9])\s*_\s*(\{[^{}]*\}|[A-Za-z0-9])/g, '$1{}^$2C_$3')
     .replace(/(^|[^\w}\)\]^])~?\s*\^\s*(\{[^{}]+\}|[0-9])\s*C(?![A-Za-z])/g, '$1{}^$2C')
     .replace(/\\(?:wide)?hat\{\s*i\s*\}/g, '\\hat{\\imath}').replace(/\\(?:wide)?hat\{\s*j\s*\}/g, '\\hat{\\jmath}')
     .replace(/\\widehat\{\s*([A-Za-z])\s*\}/g, '\\hat{$1}');

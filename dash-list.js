@@ -355,11 +355,14 @@ function buildQuestion(env, x, o) {
   } else if (!opts.length) {
     const inp = h('input', { type: 'text', inputmode: 'decimal', class: 'dl-numin', placeholder: 'Type your answer', 'aria-label': 'Your answer', autocomplete: 'off' }), res = h('div', { class: 'dl-numres', role: 'status' });
     let checked = false;   /* one try, like the options: the answer is shown after it */
+    /* the typed answer as a number: "1/2" = 0.5, "2,5" = 2.5, "−3" = -3; anything else is not a number (it is never read as digits glued together, "1/2" is not 12) */
+    const numOf = s => { const t = String(s).replace(/\s+/g, '').replace(/\u2212/g, '-').replace(/(\d)(sq\.?units?|units?|cm|m|kg|s|°|%)$/i, '$1').replace(/^(-?\d+),(\d+)$/, '$1.$2'); const fr = /^(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/.exec(t);
+      if (fr) return +fr[2] ? +fr[1] / +fr[2] : NaN; return /^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(t) ? parseFloat(t) : NaN; };
     const check = () => {
       if (checked) return;
       const v = inp.value.trim(); if (!v) { inp.focus(); return; } if (/^BONUS$/i.test(raw)) { onAnswer(true); res.className = 'dl-numres ok'; res.innerHTML = ICON.chk + '<b>Bonus question</b> · full marks to every student'; return; } if (!raw) { if (env.toast) env.toast('The answer for this question is not available yet.'); return; }
       /* the key is a number, a range "a to b", or several accepted numbers "a or b" */
-      const range = /^(-?\d+(?:\.\d+)?)\s*to\s*(-?\d+(?:\.\d+)?)$/i.exec(raw), n = parseFloat(v.replace(/[^0-9eE+\-.]/g, '')), alts = raw.split(/\s+or\s+/i).map(z => z.trim()); let good = false;
+      const range = /^(-?\d+(?:\.\d+)?)\s*to\s*(-?\d+(?:\.\d+)?)$/i.exec(raw), n = numOf(v), alts = raw.split(/\s+or\s+/i).map(z => z.trim()); let good = false;
       const same = k => Math.abs(n - parseFloat(k)) < 1e-6 || Math.abs(n - parseFloat(k)) <= Math.abs(parseFloat(k)) * 1e-9;
       if (range) good = n >= Math.min(+range[1], +range[2]) - 1e-9 && n <= Math.max(+range[1], +range[2]) + 1e-9; else if (alts.every(k => /^-?\d+(\.\d+)?$/.test(k))) good = !isNaN(n) && alts.some(same); else good = v.replace(/\s/g, '').toLowerCase() === raw.replace(/\s/g, '').toLowerCase();
       checked = true; inp.readOnly = true; const cb = numBox && numBox.querySelector('.dl-numrow .btn'); if (cb) cb.disabled = true;

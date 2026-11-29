@@ -7,7 +7,7 @@ const SHEET_W = 794, SHEET_H = 1123, PAD_X = 36, COL_GAP = 22;
 const MAX_FS = 15, MAN_MIN = 13.5, AUTO_MIN = 13.5;
 /* libraries are served from this website (vendor/, copied from npm), never from other sites */
 const CDN = {
-  auto: 'vendor/katex-auto-render-0.16.9.min.js',
+  auto: 'vendor/katex-auto-render-0.16.22.min.js',
   h2c: 'vendor/html2canvas-1.4.1.min.js',
   pdf: 'vendor/jspdf-2.5.1.umd.min.js',
   pptx: 'vendor/pptxgenjs-3.12.0.bundle.js',
@@ -1156,7 +1156,7 @@ function qbJson(n) {
   }
   return QBJ[n];
 }
-const QB_EXAM = { 'JEE Main': 'Main', 'AIEEE': 'Main', 'JEE Advanced': 'Adv', 'IIT': 'Adv', 'KCET': 'KCET', 'IAT': 'IAT', 'NDA': 'NDA' };
+const QB_EXAM = { 'JEE Main': 'Main', 'AIEEE': 'Main', 'JEE Advanced': 'Adv', 'IIT': 'Adv', 'KCET': 'KCET', 'IAT': 'IAT', 'NDA': 'NDA', 'CBSE': 'CBSE', 'CBSE 12': 'CBSE', 'CUET-UG': 'CUET', 'CUET UG': 'CUET', 'CUET': 'CUET' };   /* same list as split_content.py and dash.js */
 function qbCompact(r, withKcet) {
   const e = QB_EXAM[r.exam]; if (!e) return null;
   const P = r.source === 'PYQ';
@@ -2187,7 +2187,8 @@ window.AvantiTeacher = {
     document.addEventListener('click', e => {
       const b = e.target && e.target.closest ? e.target.closest('button, a, [role="menuitem"]') : null; if (!b) return;
       const lab = String(b.getAttribute('aria-label') || b.title || b.textContent || '').replace(/\s+/g, ' ').trim();
-      if (lab.length < 60 && /^(download|print|share|save)\b|\b(download pdf|powerpoint|word|\.docx|\.pptx)\b/i.test(lab) && !/^share\b/i.test(lab)) toast('Preparing your file\u2026 it will start in a moment.');
+      if (document.body.classList.contains('ex-on') || b.closest('.ex')) return;   /* the test screen's Save / Save & next are not downloads */
+      if (lab.length < 60 && /^(download|print)\b|^save (as )?(pdf|word|powerpoint|ppt|docx|pptx)\b|\b(download pdf|powerpoint|word file|\.docx|\.pptx)\b/i.test(lab)) toast('Preparing your file\u2026 it will start in a moment.');
     }, true);
   } catch (e) { /* optional */ }
 })();

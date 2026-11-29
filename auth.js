@@ -105,6 +105,7 @@ function jwtSid() {
 }
 function kicked() {
   if (kickedShown) return; kickedShown = true; clearInterval(sessionTimer);
+  try { if (window.AvantiPortal && window.AvantiPortal.exitExam) window.AvantiPortal.exitExam(); } catch (e) { /* the screen is removed below anyway */ }   /* a running test stops here: no more autosaves, clock or warnings from this signed-out device */
   document.querySelectorAll('.ex').forEach(e => e.remove()); document.body.classList.remove('ex-on');   /* a test in progress is already saved on the server */
   store.set(SID_KEY, null); store.set('avanti-md-menu', null);
   const cleared = window.AvantiContent ? window.AvantiContent.clearCaches().catch(() => {}) : Promise.resolve();   /* nothing private stays in this browser */
@@ -210,7 +211,7 @@ function renderMenu() {
   const perm = A.perm, student = p.role === 'student', teacher = p.role === 'teacher';
   const pre = 'dashboard';   /* every account page is a dashboard page; only the Question Bank is /qbank */
   /* the Question Bank (/qbank) is for the admin only; everyone else uses the dashboard */
-  if (!perm.isAdmin && /\/qbank(\.html)?\/?$/.test(location.pathname)) { location.replace('dashboard'); return; }
+  if (!perm.isAdmin && /\/qbank(\.html)?\/?$/.test(location.pathname)) { location.replace('dashboard' + location.hash); return; }
   const items = [['#/profile', 'Edit profile']];
   if (!student || perm.isAdmin) items.push(['#/personal', 'My Performance']);   /* students use My Reports */
   if (perm.isAdmin) items.unshift(['#/qb', 'Question Bank']);

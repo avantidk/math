@@ -41,6 +41,7 @@
 <url><loc>https://unkganit.com/resources/paper-wise-analysis/kcet</loc><priority>0.7</priority></url>
 <url><loc>https://unkganit.com/resources/paper-wise-analysis/nda</loc><priority>0.7</priority></url>
 <url><loc>https://unkganit.com/resources/paper-wise-analysis/iat</loc><priority>0.7</priority></url>
+<url><loc>https://unkganit.com/resources/paper-wise-analysis/cuet</loc><priority>0.7</priority></url>
 <url><loc>https://unkganit.com/exams/cuet</loc><priority>0.8</priority></url>
 <url><loc>https://unkganit.com/exams/jee-main</loc><priority>0.9</priority></url>
 <url><loc>https://unkganit.com/exams/jee-advanced</loc><priority>0.9</priority></url>
@@ -56,6 +57,7 @@
 <url><loc>https://unkganit.com/resources/questions-analysis/kcet</loc><priority>0.8</priority></url>
 <url><loc>https://unkganit.com/resources/questions-analysis/nda</loc><priority>0.8</priority></url>
 <url><loc>https://unkganit.com/resources/questions-analysis/iat</loc><priority>0.8</priority></url>
+<url><loc>https://unkganit.com/resources/questions-analysis/cuet</loc><priority>0.8</priority></url>
 <url><loc>https://unkganit.com/resources/questions-analysis/jee-main/fundamentals-of-mathematics</loc><priority>0.6</priority></url>
 <url><loc>https://unkganit.com/resources/questions-analysis/jee-main/circle</loc><priority>0.6</priority></url>
 <url><loc>https://unkganit.com/resources/questions-analysis/jee-main/conic-sections</loc><priority>0.6</priority></url>
@@ -186,10 +188,20 @@
 <url><loc>https://unkganit.com/resources/questions-analysis/nda/three-dimensional-geometry</loc><priority>0.6</priority></url>
 <url><loc>https://unkganit.com/resources/questions-analysis/nda/probability</loc><priority>0.6</priority></url>
 <url><loc>https://unkganit.com/resources/questions-analysis/nda/solution-of-triangle</loc><priority>0.6</priority></url>
+<url><loc>https://unkganit.com/resources/questions-analysis/nda/height-and-distance</loc><priority>0.6</priority></url>
 <url><loc>https://unkganit.com/resources/questions-analysis/iat/matrices-and-determinants</loc><priority>0.6</priority></url>
 <url><loc>https://unkganit.com/resources/questions-analysis/iat/continuity-and-differentiability</loc><priority>0.6</priority></url>
 <url><loc>https://unkganit.com/resources/questions-analysis/iat/definite-integration</loc><priority>0.6</priority></url>
 <url><loc>https://unkganit.com/resources/questions-analysis/iat/probability</loc><priority>0.6</priority></url>
+<url><loc>https://unkganit.com/resources/questions-analysis/cuet/matrices-and-determinants</loc><priority>0.6</priority></url>
+<url><loc>https://unkganit.com/resources/questions-analysis/cuet/continuity-and-differentiability</loc><priority>0.6</priority></url>
+<url><loc>https://unkganit.com/resources/questions-analysis/cuet/application-of-derivatives</loc><priority>0.6</priority></url>
+<url><loc>https://unkganit.com/resources/questions-analysis/cuet/definite-integration</loc><priority>0.6</priority></url>
+<url><loc>https://unkganit.com/resources/questions-analysis/cuet/differential-equations</loc><priority>0.6</priority></url>
+<url><loc>https://unkganit.com/resources/questions-analysis/cuet/probability</loc><priority>0.6</priority></url>
+<url><loc>https://unkganit.com/resources/questions-analysis/cuet/linear-programming-problem</loc><priority>0.6</priority></url>
+<url><loc>https://unkganit.com/resources/questions-analysis/cuet/numbers-quantification-and-numerical-applications</loc><priority>0.6</priority></url>
+<url><loc>https://unkganit.com/resources/questions-analysis/cuet/financial-mathematics</loc><priority>0.6</priority></url>
 <url><loc>https://unkganit.com/about</loc><priority>0.3</priority></url>
 <url><loc>https://unkganit.com/contact</loc><priority>0.3</priority></url>
 <url><loc>https://unkganit.com/privacy</loc><priority>0.3</priority></url>

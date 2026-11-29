@@ -9,7 +9,7 @@ another question and never lists questions; "practice more" / "next" lead to the
 <work folder> holds the private files exactly as they are in the bucket (pyq/<chapter>.json, sol/<chapter>.json, np/..., sol-np/...);
 it is never committed. Only the generated q/<slug>/index.html (+ the figure) and sitemap-q.xml are.
 The address is q/<first words>-<last words>-<6 letters of the id's hash>/ (owner's choice); NOINDEX=1 makes a page noindex."""
-import base64, functools, hashlib, json, os, re, subprocess, sys, html
+import base64, functools, hashlib, io, json, os, re, subprocess, sys, html
 sys.path.insert(0, os.path.dirname(__file__))
 import build_seo as B
 
@@ -68,7 +68,7 @@ def figure_of(work, key):
     for fn in ('figures.json', 'figures-np.json'):
         p = os.path.join(work, 'qb', 'data', fn)
         if os.path.exists(p):
-            d = json.load(open(p, encoding='utf-8'))
+            d = _json(p)   # cached: figures.json is about 25 MB and was read again for every page
             if key in d and d[key].get('svg'): return d[key]['svg']
     return None
 
@@ -103,6 +103,37 @@ def opt_mode(opts):
     if len(opts) == 4 and max(n) <= 14: return 'opts-1row'
     if max(n) > 48 or len(opts) != 4: return 'opts-4row'
     return 'opts-2x2'
+
+
+def paper_short(r):
+    """The paper in a few characters for titles: "10 Apr 2019 Shift 1" -> "10 Apr S1", "Paper 2" -> "P2", "16 Apr 2023 (NDA I)" -> "16 Apr NDA I", "CBSE.12.2026.65/1/1" -> "65/1/1"."""
+    p = str(r.get('paper') or '')
+    m = re.match(r'^CBSE\.\d+\.\d{4}\.(.+)$', p)
+    if m: return m.group(1)
+    p = re.sub(r'\b(19|20)\d\d\b', '', p); p = re.sub(r'\((Slot|Offline)[^)]*\)|\bOffline\b', '', p)
+    p = re.sub(r'\bShift\s*(\d)', r'S\1', p); p = re.sub(r'\bPaper\s*(\d)', r'P\1', p)
+    return re.sub(r'\s+', ' ', re.sub(r'[()]', ' ', p)).strip()
+
+
+@functools.lru_cache(maxsize=None)
+def canonical_of(work):
+    """id -> id of the OLDEST copy of the same question (same text and options, every copy has its own page by the owner's order): the copies point
+    their canonical address to that one page, so search engines do not see the same page many times. Questions without an answer get no page and are skipped."""
+    rows = {}
+    d = os.path.join(work, 'pyq')
+    for fn in sorted(os.listdir(d)):
+        for r in _json(os.path.join(d, fn)):
+            if r.get('source') == 'PYQ' and r.get('year') and r.get('answer') not in (None, ''): rows[r['id']] = r
+    norm = lambda r: re.sub(r'[^0-9a-z]+', '', (r['question'] + ' ' + ' '.join(map(str, r.get('options') or []))).lower())
+    groups = {}
+    for i, r in rows.items(): groups.setdefault(norm(r), []).append(i)
+    key = lambda i: (int(rows[i].get('year') or 9999), str(rows[i].get('sort_date') or ''), i)
+    out = {}
+    for g in groups.values():
+        if len(g) > 1:
+            first = min(g, key=key)
+            for i in g: out[i] = (first, rows[first])
+    return out
 
 
 def paper_label(r):
@@ -176,7 +207,7 @@ def importance(work):
 
 def snippet(q, limit=230):
     """The start of a question for the sidebar widget: formulas stay as \\( \\) text (q.js draws them) and are never cut in the middle; tables and pictures are left out."""
-    t = re.sub(r'\{\{.*?\}\}', '', str(q)); t = re.sub(r'^Para:\s*', '', t)
+    t = re.sub(r'\{\{.*?\}\}', '', str(q)); t = re.sub(r'^Para:\s*', '', t); t = t.replace('**', '')   # bold marks are not drawn in a snippet
     t = re.sub(r'\\\[(?:(?!\\\]).)*?\\begin\{array\}.*?\\end\{array\}\s*\\\]', ' … ', t, flags=re.S)
     t = re.sub(r'\s+', ' ', t).strip()
     out, n = [], 0
@@ -219,6 +250,9 @@ def build(work, qid, man=None):
     c = chapter_of(r['chapter_code'])
     is_pyq = bool(r.get('year'))
     exam_h, where = paper_label(r)
+    ps = paper_short(r) if is_pyq else ''
+    sub = re.search(r'\d([a-z])$', qid); orb = r.get('exam') == 'CBSE' and re.search(r'Q\d+B$', qid)
+    qn = f"{r['qno']}({sub.group(1)})" if sub else f"{r['qno']} (OR)" if orb else f"{r['qno']}"   # sub-parts 1(a), 1(b) and the OR choice of a CBSE question get their own label
     opts = r.get('options') or []
     slug = make_slug(qid, r)
     opts = [str(o) for o in opts]
@@ -230,10 +264,21 @@ def build(work, qid, man=None):
         if svg:
             m = re.search(r'href="data:image/(png|jpeg|webp);base64,([^"]+)"', svg); dm = re.search(r'<svg[^>]*?width="(\d+)"[^>]*?height="(\d+)"', svg)
             if m:   # the picture is saved ONCE as a shared file (identical pictures share it) and the page only links to it
-                data = base64.b64decode(m.group(2)); ext = {'jpeg': 'jpg'}.get(m.group(1), m.group(1)); fn = hashlib.sha1(data).hexdigest()[:12] + '.' + ext
+                data = base64.b64decode(m.group(2)); ext = {'jpeg': 'jpg'}.get(m.group(1), m.group(1))
+                size = None
+                try:
+                    from PIL import Image
+                    im = Image.open(io.BytesIO(data)); size = im.size
+                    if ext == 'png':   # figures are stored as lossless WebP (owner's rule), also the old PNG ones
+                        b = io.BytesIO(); im.save(b, 'WEBP', lossless=True, method=6); data, ext = b.getvalue(), 'webp'
+                except Exception: pass
+                fn = hashlib.sha1(data).hexdigest()[:12] + '.' + ext
                 os.makedirs('q/f', exist_ok=True)
                 if not os.path.exists('q/f/' + fn): open('q/f/' + fn, 'wb').write(data)
-                wh = f' width="{dm.group(1)}" height="{dm.group(2)}"' if dm else ''
+                if dm: wh = f' width="{dm.group(1)}" height="{dm.group(2)}"'
+                elif size:   # always give the size, so the page does not jump while the picture loads (shown at most 300 px wide)
+                    w = min(size[0], 300); wh = f' width="{w}" height="{round(size[1] * w / size[0])}"'
+                else: wh = ''
                 alt = 'Figure for this question' if tag == 'fig' else 'Figure for the solution'
                 figs[tag] = f'<img class="qp-fig" src="../f/{fn}"{wh} alt="{alt}" loading="lazy">'
     if '{{figure}}' in qh: qh = qh.replace('{{figure}}', figs.get('fig', ''))
@@ -245,18 +290,23 @@ def build(work, qid, man=None):
     ans = str(r.get('answer') if r.get('answer') is not None else '').strip()   # answers can be numbers
     topic = r.get('topic') or ''
     short = B.CH_SHORT.get(c['code'], c['name'])
-    h1 = f"{exam_h} {c['name']} question" if is_pyq else f"{c['name']} practice question"
-    if is_pyq:
-        title = B.pick_title(f"{exam_h} {short} Q{r['qno']} Solution", f"{exam_h} {short} Question", f"{exam_h} {short}")
+    h1 = f"{exam_h} {c['name']} question · {ps} Q{qn}" if is_pyq else f"{c['name']} practice question"
+    if is_pyq:   # every title names the paper and the question number, so no two pages share a title
+        title = B.pick_title(f"{exam_h} {short} Q{qn} ({ps}) Solution", f"{exam_h} {short} Q{qn} ({ps})", f"{exam_h} {ps} Q{qn} {short}",
+                             f"{exam_h} {ps} Q{qn} Solution", f"{exam_h} {ps} Q{qn}", f"{exam_h} {short} Question", f"{exam_h} {short}")
         tail = f"Practise {c['name']} PYQs free on अंक-IT."
         desc = B.compose(f"{exam_h} math question ({r['paper']}, Q{r['qno']}) on {topic or c['name']}, with the answer and a step-by-step solution.", tail)
         if len(desc) > B.DESC_MAX:   # a very long topic name: say the chapter instead
             desc = B.compose(f"{exam_h} math question ({r['paper']}, Q{r['qno']}) on {c['name']}, with the answer and a step-by-step solution.", tail)
+        if len(desc) > B.DESC_MAX:   # still too long (long paper name and chapter): the short paper name
+            desc = B.compose(f"{exam_h} math question ({ps}, Q{r['qno']}) on {c['name']}, with the answer and a step-by-step solution.", tail)
     else:
         title = B.pick_title(f"{short}: {topic} Practice Question" if topic else f"{short} Practice Question", f"{short} Practice Question Solution", f"{short} Practice Question")
         desc = B.compose(f"{c['name']} practice question on {topic or c['name']} ({r.get('difficulty', '')}) with the answer and a step-by-step solution.",
                          f"Practise {c['name']} questions free on अंक-IT.")
     cu = f"{B.SITE}/q/{slug}/"
+    canon = canonical_of(work).get(qid) if is_pyq else None
+    canon_u = f"{B.SITE}/q/{make_slug(*canon)}/" if canon and canon[0] != qid else cu   # a copy points to the oldest copy's page
     crumbs = f'<a href="../../">Home</a> &rsaquo; <a href="../../maths/">Maths</a> &rsaquo; <a href="../../maths/{B.slug(c)}/">{E(c["name"])}</a>'
     dash_label = 'Open this exact question in your dashboard'
     dash_btns = (f'<a class="sb sb-gold sb-lg when-in" href="../../dashboard#d/q/{E(qid)}">{dash_label}</a>'
@@ -292,7 +342,7 @@ def build(work, qid, man=None):
     ld = [{'@context': 'https://schema.org', '@type': 'WebPage', 'name': title, 'url': cu, 'description': desc, 'inLanguage': B.LANG, 'isPartOf': {'@type': 'WebSite', 'name': 'अंक-IT Mathematics Dashboard', 'url': B.SITE + '/'}},
           {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u} for i, (n, u) in enumerate(
               [('Home', B.SITE + '/'), ('Maths', B.SITE + '/maths/'), (c['name'], B.url(c)), (f'{exam_h} Q{r["qno"]}', cu)])]}]
-    out = lean_page(title, desc, cu, body, ld, not INDEX, widget=ex[0] if widget else '')
+    out = lean_page(title, desc, canon_u, body, ld, not INDEX, widget=ex[0] if widget else '')
     B.write(f'q/{slug}/index.html', out)
     print('wrote', f'q/{slug}/index.html', '|', title, '|', len(desc), 'char description', '| figures:', ', '.join(figs) or 'none')
     return slug
@@ -325,8 +375,8 @@ def lean_page(title, desc, canon, body, ld, noindex, widget=''):
 <link rel="stylesheet" href="../../site.css?v={v}">
 <script src="../../site.js?v={v}"></script>
 <script src="../../login.js?v={v}" defer></script>
-<script src="../../vendor/katex-0.16.9.min.js" defer></script>
-<script src="../../vendor/katex-auto-render-0.16.9.min.js" defer></script>
+<script src="../../vendor/katex-0.16.22.min.js" defer></script>
+<script src="../../vendor/katex-auto-render-0.16.22.min.js" defer></script>
 <script src="../../opts.js?v={v}" defer></script>
 {f'<script src="../w/{widget}.js?v={v}" defer></script>' + chr(10) if widget else ''}<script src="../../q/chrome.js?v={v}" defer></script>
 <script src="../../q.js?v={v}" defer></script>
@@ -348,6 +398,8 @@ def sitemap(slugs):
         for fn in os.listdir('q'):
             if fn.endswith('.html'):
                 t = open(os.path.join('q', fn), encoding='utf-8').read()
+                cm = re.search(r'<link rel="canonical" href="([^"]*)"', t)
+                if cm and not cm.group(1).rstrip('/').endswith('/q/' + fn[:-5]): slugs.discard(fn[:-5]); continue   # a copy: its canonical is another page
                 if 'http-equiv="refresh"' not in t and 'noindex' not in t: slugs.add(fn[:-5])
     body = ''.join(f'<url><loc>{B.SITE}/q/{x}/</loc><priority>0.5</priority></url>\n' for x in sorted(slugs))
     B.write('sitemap-q.xml', f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}</urlset>\n')
@@ -410,12 +462,24 @@ def write_hubs(man):
 
 if __name__ == '__main__':
     work, ids = sys.argv[1], sys.argv[2:]
-    if ids and ids[0] == '--chapter': ids = select_ids(work, ids[1])
+    full = bool(ids) and ids[0] == '--all'   # every chapter in one run; pages, manifest rows and figures no longer made are removed
+    if full: ids = [i for fn in sorted(os.listdir(os.path.join(work, 'pyq'))) if fn.endswith('.json') and re.match(r'^\d+M\d+$', fn[:-5]) and any(int(c['no']) == int(re.sub(r'^\d+M', '', fn[:-5])) for c in B.CH) for i in select_ids(work, fn[:-5])]
+    elif ids and ids[0] == '--chapter': ids = select_ids(work, ids[1])
     man = load_manifest(); imp = importance(work)
+    if full: man = {}
     for i in ids:   # first the facts of every page of this run (so "similar questions" can point to pages built later in the same run)
         r, _ = load(work, i); man[make_slug(i, r)] = entry_of(i, r, make_slug(i, r), imp)
     for v in man.values(): v['n'] = imp.get(v['id'], v['n'])   # the importance can change when must.json changes
     slugs = [build(work, i, man) for i in ids]
+    if full:
+        keep = set(slugs)
+        for fn in os.listdir('q'):
+            if fn.endswith('.html') and fn[:-5] not in keep: os.remove(os.path.join('q', fn)); print('removed old page q/' + fn)
+        used = set()
+        for fn in os.listdir('q'):
+            if fn.endswith('.html'): used.update(re.findall(r'/q/f/([0-9a-f]+\.\w+)', open(os.path.join('q', fn), encoding='utf-8').read()))
+        for fn in os.listdir('q/f'):
+            if fn not in used: os.remove(os.path.join('q/f', fn))
     save_manifest(man); write_chrome(); write_widgets(man); write_hubs(man)
     sitemap(slugs + [])
     B.write('sitemap-q.xml', open('sitemap-q.xml', encoding='utf-8').read().replace('</urlset>', ''.join(f'<url><loc>{B.SITE}/most-important/{xs}/</loc><priority>0.6</priority></url>\n' for xs, _ in EXAMS.values()) + '</urlset>'))

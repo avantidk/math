@@ -6,3 +6,6 @@
 .pwa-go { background: #f2b134; color: #1a2340; }
 .pwa-x { background: transparent; color: #c4cee4; }
 @media print { .pwa-bar { display: none; } }
+
+/* never over a running test (it covers the Save & next / Mark buttons on phones) */
+body.ex-on .pwa-bar { display: none !important; }

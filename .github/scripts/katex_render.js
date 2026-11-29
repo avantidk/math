@@ -1,6 +1,6 @@
 // Renders text with \( \) and \[ \] maths into static HTML using the KaTeX in vendor/ (no CDN).
 // Input (stdin): JSON list of strings.  Output (stdout): JSON list of HTML strings (same order).
-const katex = require('../../vendor/katex-0.16.9.min.js');
+const katex = require('../../vendor/katex-0.16.22.min.js');
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const re = /\\\(([\s\S]+?)\\\)|\\\[([\s\S]+?)\\\]/g;
 function render(t) {

@@ -1220,6 +1220,7 @@ language plpgsql security definer set search_path = public as $$
 declare t public.tests; me public.profiles; a public.attempts;
 begin
   if auth.uid() is null then raise exception 'Please sign in to take this test'; end if;
+  if public.session_revoked() then raise exception 'This login was signed out on this device. Sign in again to carry on.'; end if;
   perform public.sweep_attempts(auth.uid());   -- a test whose time is over is submitted with the saved answers
   select * into t from public.tests where code = lower(trim(p_code));
   if t.id is null then raise exception 'This test link is not valid. Ask your teacher for the link again.'; end if;
@@ -1260,6 +1261,7 @@ create or replace function public.save_attempt(p_attempt uuid, p_answers jsonb, 
 language plpgsql security definer set search_path = public as $$
 declare a public.attempts; t public.tests;
 begin
+  if public.session_revoked() then raise exception 'This login was signed out on this device. Sign in again to carry on.'; end if;   -- a device that was replaced (one computer, phone and tablet) can no longer save, submit or start a test
   select * into a from public.attempts where id = p_attempt and user_id = auth.uid() for update;
   if a.id is null then raise exception 'Attempt not found'; end if;
   if a.status <> 'in_progress' then return json_build_object('status', a.status); end if;
@@ -1286,6 +1288,7 @@ create or replace function public.submit_attempt(p_attempt uuid, p_answers jsonb
 language plpgsql security definer set search_path = public as $$
 declare a public.attempts; t public.tests;
 begin
+  if public.session_revoked() then raise exception 'This login was signed out on this device. Sign in again to carry on.'; end if;   -- a device that was replaced (one computer, phone and tablet) can no longer save, submit or start a test
   select * into a from public.attempts where id = p_attempt and user_id = auth.uid() for update;
   if a.id is null then raise exception 'Attempt not found'; end if;
   if a.status = 'submitted' then return json_build_object('attempt_id', a.id, 'status', 'submitted'); end if;
@@ -1332,6 +1335,10 @@ begin
   -- the correct answers open when the time of the paper is over (the duration of the paper, counted from the student's start, plus any time the clock was paused),
   -- also when the student submitted early; the rest of the report (score, ranks, right or wrong, marks, topic analysis) is shown at once
   v_keys := not v_mine or now() >= a.started_at + make_interval(mins => coalesce(t.duration_min, 180) + t.reading_min);
+  -- another teacher of the same school does not see the answers of a colleague's test before that attempt's time is over (the test's owner and the admin do)
+  if not v_mine and not public.admin_of(me) and t.owner_id is distinct from me.id then
+    v_keys := now() >= a.started_at + make_interval(mins => coalesce(t.duration_min, 180) + t.reading_min);
+  end if;
   -- Free students see their school only; Premium students, teachers and Staff also see the comparison with all students
   v_full := a.user_id <> me.id or public.plan_of(me) in ('premium', 'staff');
   if a.status <> 'submitted' then raise exception 'This test has not been submitted yet'; end if;
@@ -2998,6 +3005,12 @@ begin
   delete from public.revoked_sessions where revoked_at < now() - interval '60 days';
   return json_build_object('ok', true, 'tracked', true, 'kind', k);
 end $$;
+
+-- true when this login was replaced on its device kind (claim_session) and so revoked; logins without a session id (old tokens) are never revoked here
+create or replace function public.session_revoked() returns boolean
+language sql stable security definer set search_path = public as $$
+  select public.jwt_session() is not null and exists (select 1 from public.revoked_sessions r where r.session_id = public.jwt_session())
+$$;
 
 create or replace function public.session_ok() returns boolean
 language sql stable security definer set search_path = public as $$

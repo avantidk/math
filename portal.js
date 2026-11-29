@@ -58,7 +58,7 @@ function ensureKatex() {
   if (!katexP) {
     const load = src => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.append(s); });
     katexP = window.AvantiBoot.katex()
-      .then(() => (window.renderMathInElement ? null : load('vendor/katex-auto-render-0.16.9.min.js')))
+      .then(() => (window.renderMathInElement ? null : load('vendor/katex-auto-render-0.16.22.min.js')))
       .then(() => { if (!document.getElementById('kcss')) return fetch('katex.css').then(r => r.text()).then(c => { if (!document.getElementById('kcss')) { const st = h('style', { text: c }); st.id = 'kcss'; document.head.append(st); } }); })
       .catch(() => { katexP = null; });
   }
@@ -118,9 +118,12 @@ function bar(p, kind) { return h('span', { class: 'pt-bar' }, h('span', { class:
 function modal(title, body, buttons) {
   const back = h('div', { class: 'pt-modal-back', role: 'dialog', 'aria-modal': 'true', 'aria-label': title });
   const close = () => { back.remove(); document.removeEventListener('keydown', onKey); };
-  const onKey = e => { if (e.key === 'Escape') close(); };
+  /* Escape or a click outside counts as Cancel: its handler runs, so a waiting confirm / prompt / section choice always gets an answer */
+  const cancel = (buttons || []).find(b => /^cancel$/i.test(b.text));
+  const dismiss = () => { if (cancel && cancel.onclick) { try { cancel.onclick(close); } catch (x) { /* closing anyway */ } } close(); };
+  const onKey = e => { if (e.key === 'Escape') dismiss(); };
   back.append(h('div', { class: 'pt-modal' }, h('h2', { text: title }), body, h('div', { class: 'pt-actions' }, (buttons || []).map(b => h('button', { type: 'button', class: 'btn' + (b.pri ? ' pri' : '') + (b.bad ? ' pt-danger' : ''), text: b.text, onclick: () => { if (b.onclick(close) !== false) close(); } })))));
-  back.addEventListener('click', e => { if (e.target === back) close(); });
+  back.addEventListener('click', e => { if (e.target === back) dismiss(); });
   document.addEventListener('keydown', onKey);
   document.body.append(back);
   const f = back.querySelector('input,select,textarea,button.pri'); if (f) f.focus();
@@ -510,7 +513,7 @@ async function pageMembership() {
   const daysLeft = active && p.premium_until ? Math.max(0, Math.ceil((Date.parse(p.premium_until) - Date.now()) / 864e5)) : 0;
   const msg = h('p', { class: 'pt-msg mb-msg', role: 'status' });
   const payBtn = () => h('button', { type: 'button', class: 'btn pt-gold mb-cta', onclick: e => pay(e.currentTarget, msg) }, active ? 'Renew for 1 more year · ₹' + price : 'Get Premium · ₹' + price);
-  const trust = h('ul', { class: 'mb-trust' }, [['lock', 'Secure payment by Razorpay'], ['upi', 'UPI, cards, net banking'], ['bolt', 'Starts instantly'], ['cal', '1 year · no auto-renewal']].map(([i, t]) => h('li', {}, h('span', { html: MICON[i] }), t)).concat(h('li', {}, h('span', { html: MICON.lock }), h('a', { href: '/refund-policy/', target: '_blank', rel: 'noopener', text: 'No refund once paid' }))));
+  const trust = h('ul', { class: 'mb-trust' }, [['lock', 'Secure payment by Razorpay'], ['upi', 'UPI, cards, net banking'], ['bolt', 'Starts instantly'], ['cal', '1 year · no auto-renewal']].map(([i, t]) => h('li', {}, h('span', { html: MICON[i] }), t)).concat(h('li', {}, h('span', { html: MICON.lock }), h('a', { href: '/refund-policy', target: '_blank', rel: 'noopener', text: 'No refund once paid' }))));
   const heroText = included
     ? [h('span', { class: 'mb-eyebrow', text: plan === 'staff' ? 'अंक-IT' : 'Avanti student' }), h('h1', { text: 'Premium is included for you' }),
        h('p', { class: 'mb-lead', text: plan === 'staff' ? 'Your @avantifellows.org account has full access to everything. No payment is needed.' : 'Students on the Avanti list get Premium free. Everything below is already yours.' })]
@@ -1037,8 +1040,9 @@ async function pageCreate(arg, r) {
   show(head(S.id ? 'Edit test' : 'Create Test', S.id ? 'Link: ' + testLink(S.code) : 'Three quick steps: details, questions, review. Then share the link.', link('#/my-tests', 'My Tests', 'btn')),
     wiz);
   /* the bar is fixed to the bottom of the screen and lined up with the page block (sticky can fail inside scrolling parents) */
-  const alignFoot = () => { if (!wiz.isConnected) { window.removeEventListener('resize', alignFoot); return; } const r = wiz.getBoundingClientRect(); foot.style.left = Math.max(0, r.left) + 'px'; foot.style.width = r.width + 'px'; };
-  window.addEventListener('resize', alignFoot); if (window.ResizeObserver) new ResizeObserver(alignFoot).observe(wiz);
+  let ro = null;   /* stopped when the page is left (it was never disconnected: one more observer on every visit) */
+  const alignFoot = () => { if (!wiz.isConnected) { window.removeEventListener('resize', alignFoot); if (ro) { ro.disconnect(); ro = null; } return; } const r = wiz.getBoundingClientRect(); foot.style.left = Math.max(0, r.left) + 'px'; foot.style.width = r.width + 'px'; };
+  window.addEventListener('resize', alignFoot); if (window.ResizeObserver) { ro = new ResizeObserver(alignFoot); ro.observe(wiz); }
   drawFilters(); drawSel(); goStep(1); alignFoot();
 }
 
@@ -1137,12 +1141,14 @@ function orUnits(list) {
   (list || []).forEach(q => { const p = orBase(q); if (!p) { out.push({ a: q, b: null }); return; } let u = map.get(p[0]); if (!u) { u = { a: null, b: null }; map.set(p[0], u); out.push(u); } if (p[1] === 'A') u.a = q; else u.b = q; });
   return out.map(u => (u.a ? u : { a: u.b, b: null }));
 }
+const CUET_SEC = { A: 'Section A · Compulsory', B1: 'Section B1 · Mathematics', B2: 'Section B2 · Applied Mathematics' };
 const tq = (q, exam, altRec, opt) => {
   const x = snap(q), ok = gradable(q), written = q.t === 'Subjective' && !ok;   /* a written question with 4 options (final answer) is marked like an MCQ but keeps its Subjective tag */
   const o = { id: x.id, type: written ? 'WRITTEN' : x.type === 'Subjective' ? (/,/.test(x.a || '') ? 'MSQ' : 'MCQ') : x.type === 'Comprehension' ? (/,/.test(x.a || '') ? 'MSQ' : 'MCQ') : x.type, q: x.q, o: x.o, a: x.a || '', ch: x.ch, chn: x.chn, tp: x.tp, f: x.f || null, s: q.s === 'P' ? 'P' : 'N' };
   if (q.e === 'CBSE' && /^[A-E]$/i.test(String(q.sec || ''))) o.sec = String(q.sec).toUpperCase();   /* CBSE Class 12: the section decides the marks (B to E are shown as 4 options) */
   if (exam === 'JEE Advanced' && advSec(q)) o.sec = advSec(q);
   if (opt && opt.sec && !o.sec) o.sec = opt.sec;   /* a section given by the test maker (CBSE Section A filled with one-mark MCQs) */
+  if (exam === 'CUET' && /^(section\s*)?(A|B1|B2)$/i.test(String(o.sec || ''))) o.sec = CUET_SEC[String(o.sec).replace(/^section\s*/i, '').toUpperCase()];   /* CUET-UG headings, never the CBSE names of Section A */
   if (opt && opt.paper && !o.sec && exam !== 'JEE Advanced' && exam !== 'CBSE 12' && q.sec && !/^Exercise/i.test(q.sec)) o.sec = /^section\b/i.test(q.sec) ? String(q.sec) : 'Section ' + q.sec;   /* a past paper's own section, shown as a heading (no marks depend on it) */
   if (q.t === 'Subjective' && ok) o.sj = 1;
   if (altRec) { const y = tq(altRec, exam); o.alt = { rid: y.id, type: y.type, q: y.q, o: y.o, f: y.f, a: y.a, tp: y.tp }; }   /* the other half of an OR question */
@@ -1290,7 +1296,7 @@ async function noRepeats(o) {
 }
 async function launchTest(o) {
   const SC = await schemes(), sc = SC[o.exam] || SC['JEE Main'], rule = mcqRule(sc);
-  if (o.pairs || /^full-(cbse|Adv)/.test(String(o.key || ''))) await fillQs(o.qs); else await noRepeats(o);   /* the questions were picked from the index: now only the chapters that hold them are fetched (and a question that is twice in the pick is kept once) */
+  if (o.pairs || /^full-(cbse|Adv|JEE Advanced)/i.test(String(o.key || ''))) await fillQs(o.qs); else await noRepeats(o);   /* the questions were picked from the index: now only the chapters that hold them are fetched (and a question that is twice in the pick is kept once) */
   const r = await rpc('create_personal_test', { p_title: o.title, p_duration_min: o.mins == null ? null : o.mins, p_marks_correct: rule.c, p_marks_wrong: rule.w,
     p_questions: o.pairs ? orUnits(o.qs).map(u => tq(u.a, o.exam, u.b, o.secs && o.secs[u.a.i] ? { sec: o.secs[u.a.i] } : null)) : o.qs.map(q => tq(q, o.exam, null, o.secs && o.secs[q.i] ? { sec: o.secs[q.i] } : null)), p_paper_key: o.key || null, p_audience: 'self', p_exam: o.exam });
   location.hash = '#/t/' + r.code;   /* the instructions come first; the test starts when you press Start */
@@ -2437,7 +2443,8 @@ function runExam(d) {
       h('p', { text: 'At ' + MAX_WARN + ' warnings the test is submitted automatically. The timer keeps running.' })),
       [{ text: 'Back to the test', pri: true, onclick: () => { X.warnClose = null; if (!document.fullscreenElement && X.wasFull) { try { const p = document.documentElement.requestFullscreen(); if (p && p.catch) p.catch(() => {}); } catch (e) { /* not supported */ } } } }]);
   }
-  X.onVis = () => { if (!X.done && document.visibilityState === 'hidden') violation('You left the test to open another tab or app'); };
+  X.onVis = () => { if (!X.done && !X.leaving && document.visibilityState === 'hidden') violation('You left the test to open another tab or app'); };
+  window.addEventListener('pagehide', () => { X.leaving = true; }); window.addEventListener('pageshow', () => { X.leaving = false; });   /* back from the browser's page cache: tab switches count again */   /* a refresh or closing the page (pagehide comes before the hidden event) is not a tab switch */
   X.onFull = () => {
     if (X.done) return;
     if (document.fullscreenElement || document.webkitFullscreenElement) { X.wasFull = true; return; }
@@ -3140,6 +3147,11 @@ async function showChangelog() {
       e.v === cur ? h('p', { class: 'pt-hint', text: e.date }) : null, h('ul', { class: 'pt-feats' }, e.items.map(t => h('li', { text: t }))))));
   } catch (x) { body.textContent = ''; body.append(errorBox('Could not load the list of updates. Check your internet connection.')); }
 }
-window.AvantiPortal = { guardExam, dropMenu, icons: IC, showChangelog, shareReady, route, leave: () => leave(false), saveWorksheet, createTestFrom, onboard, profileMissing };
+/* the marking of a personal test made from the dashboard lists: the latest scheme of that exam (MCQ marks); null = the JEE Main default */
+async function testRule(examName) {
+  const k = schemeExam({ 'CBSE Class 12 Boards': 'CBSE 12', 'CBSE': 'CBSE 12', 'CUET-UG': 'CUET' }[examName] || examName || 'JEE Main'), SC = await schemes(), sc = SC[k] || SC['JEE Main'];
+  return Object.assign({ exam: SC[k] ? k : 'JEE Main' }, mcqRule(sc));
+}
+window.AvantiPortal = { exitExam, testRule, guardExam, dropMenu, icons: IC, showChangelog, shareReady, route, leave: () => leave(false), saveWorksheet, createTestFrom, onboard, profileMissing };
 if (AU() && AU().profile && TE()) route();
 })();

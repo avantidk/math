@@ -32,12 +32,12 @@ function h(tag, props, ...kids) {
 }
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 window.AvantiUtil = Object.freeze({ h, esc });
-const BUILD = '1118';
+const BUILD = '1119';
 const RELEASED = '29 Nov 2026';   /* date of this release, shown in the footer */
 const SB_URL = 'https://usehxhvzhdbcmnmqaxoo.supabase.co';
 const SB_KEY = 'sb_publishable_QQ_N_B6kl416kbGMF0DQtw_9Jg58PoN';
 const QB_HTML = 'qb/qb.b525.html', QB_JS = 'qb/qb-all.b870.js?v=' + BUILD, TEACHER_JS = 'teacher.b870.js?v=' + BUILD;   /* the build number in the address, so a new release is never served from the saved copy */
-const KATEX_JS = 'vendor/katex-0.16.9.min.js';
+const KATEX_JS = 'vendor/katex-0.16.22.min.js';
 /* files served from Supabase Storage (bucket "content"), always with the user's token */
 const CONTENT = /^(qb\/data\/|sol\/|sol-np\/|pyq\/|np\/|papers\/|index\/|must\.json|bank-meta\.json|handouts\/)/;
 /* practice (Premium) files: never written to Cache Storage, so nothing paid stays in the browser after a plan ends */

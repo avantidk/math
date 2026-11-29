@@ -66,6 +66,7 @@ CHECK = svg('<path d="M20 6 9 17l-5-5"/>', 20)
 
 # ---------- exams (counts come from .github/scripts/exam-stats.json, made by exam_stats.py; only numbers, no questions) ----------
 STATS = json.load(open('.github/scripts/exam-stats.json', encoding='utf-8'))
+if 'CUET-UG' in STATS and 'CUET' not in STATS: STATS['CUET'] = STATS['CUET-UG']   # the bank stores the exam as CUET-UG (owner's name); the pages use the short key CUET
 GUIDES = json.load(open('.github/scripts/exam-guides.json', encoding='utf-8')) if os.path.exists('.github/scripts/exam-guides.json') else {}   # text of the exam guides (guides_from_pdf.py)
 # The size of the bank in words ("16,700+"): the real total, rounded down to a hundred, so the pages never overstate it.
 BANK_N = f"{(STATS['_all']['pyq_questions'] + STATS['_all']['nonpyq_questions']) // 100 * 100:,}+"
@@ -73,7 +74,12 @@ CH_NAME = {c['code']: c['name'] for c in CH}
 CH_NAME.update({code: n for code, n in OOS})
 CH_SLUG = {c['code']: slug(c) for c in CH}
 OOS_SLUG = {'12M25': 'linear-programming-problem', '12M26': 'mathematical-reasoning', '12M27': 'solution-of-triangle', '12M28': 'height-and-distance'}
-ANY_SLUG = dict(CH_SLUG); ANY_SLUG.update(OOS_SLUG)
+# CUET-UG Applied Mathematics (Section B2) chapters: in the bank since the 2026 CUET-UG papers, not part of the JEE syllabus or the 24-chapter maths pages
+APPLIED = [('12M29', 'Numbers, Quantification and Numerical Applications', 'numbers-quantification-and-numerical-applications'), ('12M30', 'Index Numbers and Time Based Data', 'index-numbers-and-time-based-data'),
+           ('12M31', 'Inferential Statistics', 'inferential-statistics'), ('12M32', 'Financial Mathematics', 'financial-mathematics')]
+CH_NAME.update({code: n for code, n, _ in APPLIED})
+CH_SHORT_APPLIED = {'12M29': 'Numerical Applications', '12M30': 'Index Numbers', '12M31': 'Inferential Statistics', '12M32': 'Financial Maths'}
+ANY_SLUG = dict(CH_SLUG); ANY_SLUG.update(OOS_SLUG); ANY_SLUG.update({code: sl for code, _, sl in APPLIED})
 LOGO = 'img/ankit-logo-light.png'
 EXAMS = [   # (key in the stats, name shown, url slug, short line, about)
  ('JEE Main', 'JEE Main', 'jee-main', 'Engineering entrance for NITs, IIITs and other institutes; the qualifier for JEE Advanced.',
@@ -95,6 +101,7 @@ EXAMS = [   # (key in the stats, name shown, url slug, short line, about)
 # CUET-UG has a guide and score tables but no questions in the bank yet, so it is kept apart from EXAMS (which need question counts).
 CUET = ('CUET', 'CUET-UG', 'cuet', 'The Common University Entrance Test for DU, BHU and other central universities.',
   'CUET-UG, the Common University Entrance Test (UG), is conducted by the National Testing Agency (NTA) for admission to undergraduate programmes of the University of Delhi, BHU, JNU, Allahabad University and many other central, state and private universities. Mathematics is one of its domain subjects.')
+CUET_IN = [CUET] if CUET[0] in STATS else []   # CUET-UG analysis pages exist once its papers are in the stats
 ALL_EXAMS = EXAMS + [CUET]
 COMP = GUIDES.get('compendium'); IMPORTANT = GUIDES.get('important')
 COMP_SEC = {'jee-main': 0, 'jee-advanced': 1, 'kcet': 2, 'iat': 3, 'nda': 4, 'cuet': 5}   # which section of the cutoff compendium belongs to which exam
@@ -146,7 +153,8 @@ def exam_url(e): return f"{SITE}/exams/{e[2]}/"
 def exam_meta(e):
     if e[0] not in STATS: return 'Guide, dates and safe scores · questions coming soon'
     s = STATS[e[0]]
-    return f"{s['questions']:,} questions · {s['first']}–{s['last']} · {s['papers']} papers"
+    yrs = f"{s['first']}" if s['first'] == s['last'] else f"{s['first']}–{s['last']}"
+    return f"{s['questions']:,} questions · {yrs} · {s['papers']} papers"
 
 # ---------- shared pieces ----------
 def head(title, desc, canon, depth, jsonld=None, og_title=None, index=False):
@@ -191,6 +199,7 @@ def compose(*parts, hi=DESC_MAX):
 CH_SHORT = {'11M1': 'Fundamentals of Maths', '11M2': 'Sets, Relations & Functions', '11M6': 'Sequences & Series', '11M7': 'Permutations & Combinations',
             '12M14': 'Inverse Trig Functions', '12M15': 'Matrices & Determinants', '12M17': 'Continuity & Differentiability',
             '12M20': 'Definite Integration & Area', '12M23': '3D Geometry', '12M25': 'Linear Programming'}
+CH_SHORT.update(CH_SHORT_APPLIED)
 
 def page(title, desc, canon, body, depth, jsonld=None, og_title=None, up=None, noindex=False, raw=False):
     up = '../' * depth if up is None else up
@@ -618,7 +627,9 @@ def exam_page(e):
     title = pick_title(f'{name}: Everything You Should Know')
     intro = (g['intro'].split('. ', 1)[1] if '. ' in g['intro'] else g['intro']) if g else tag
     first = intro.split('. ')[0].rstrip('.') + '.'
-    desc = compose(f'{name}: exam date and countdown, pattern, fees, safe scores and cutoffs, seats and colleges, all in one place.', first if g else '', tag,
+    lead = (f'{name}: the old exam explained, with its paper pattern, marking and past math papers (held until 2012).' if sl in ('aieee', 'iit-jee')   # discontinued exams: no dates, fees or seats
+            else f'{name}: exam date and countdown, pattern, fees, safe scores and cutoffs, seats and colleges, all in one place.')
+    desc = compose(lead, first if g else '', tag,
                    f'Conducted by {SHORT[key][0]}.' if key in SHORT else '', f'{s["questions"]:,} past math questions analysed.' if s else '')
     has_dates = sl not in ('aieee', 'iit-jee')
     drop = set(GUIDE_DROP.get(sl, []))
@@ -694,7 +705,7 @@ def analysis_page(e):
     glance += f'<tr><th scope="row">Question levels</th><td>L1 {lvd["L1"]:,} ({round(100 * lvd["L1"] / lvt)}%) · L2 {lvd["L2"]:,} ({round(100 * lvd["L2"] / lvt)}%) · L3 {lvd["L3"]:,} ({round(100 * lvd["L3"] / lvt)}%)</td></tr>'
     def chrow(code, d):
         nm = E(CH_NAME.get(code, code))
-        label = f'<a href="{ANY_SLUG[code]}/">{nm}</a>' + ('' if code in CH_SLUG else ' <span class="lv">out of syllabus</span>')
+        label = f'<a href="{ANY_SLUG[code]}/">{nm}</a>' + ('' if code in CH_SLUG else ' <span class="lv">Applied Maths</span>' if code in dict((a, b) for a, b, _ in APPLIED) else ' <span class="lv">out of syllabus</span>')
         return f'<tr><td>{label}</td><td class="num">{d["questions"]}</td>{lvcells(d["by_level"])}<td class="sp">{spark(d["by_year"], s["last"])}</td></tr>'
     crows = ''.join(chrow(c, d) for c, d in sorted(s['chapters'].items(), key=lambda kv: (-kv[1]['questions'], kv[0])))
     yr_strip = yrtbl(s['by_year_lv'], s['first'], s['last'])
@@ -880,7 +891,7 @@ def exam_chapter_page(e, code):
     rank = 1 + sum(1 for k, v in STATS[key]['by_chapter'].items() if v > d['questions'])
     lvd = d['by_level']
     topics = ''.join(f'<tr><td>{E(t)}</td><td class="num">{v["n"]}</td>{lvcells(v)}</tr>' for t, v in sorted(d['topics_lv'].items(), key=lambda kv: (-kv[1]['n'], kv[0])))
-    intro = INTRO[int([c for c in CH if c['code'] == code][0]['no'])] if code in CH_SLUG else OOS_INTRO[code]
+    intro = INTRO[int([c for c in CH if c['code'] == code][0]['no'])] if code in CH_SLUG else OOS_INTRO.get(code) or f'{CH_NAME[code]}: a chapter of Applied Mathematics (CUET-UG Section B2). It is not part of the JEE syllabus.'
     others = ''
     for x in EXAMS:
         dd = STATS[x[0]]['chapters'].get(code)
@@ -1402,7 +1413,7 @@ def weightage_page():
 
 
 def sitemap():
-    urls = [(SITE + '/', '1.0'), (SITE + '/maths/', '0.9'), (SITE + '/syllabus-priority/', '0.8'), (SITE + '/question-counts/', '0.6'), (SITE + '/chapter-wise-count/', '0.6'), (SITE + '/chapter-weightage/', '0.7')] + [(url(c), '0.8') for c in CH] + [(SITE + '/exams/', '0.9'), (SITE + f'/{ANA}/', '0.8'), (SITE + '/resources/important-exams/', '0.8'), (SITE + '/resources/paper-wise-analysis/', '0.8')] + [(f'{SITE}/resources/paper-wise-analysis/{e[2]}/', '0.7') for e in EXAMS] + [ (SITE + '/exams/cuet/', '0.8')] + [(exam_url(e), '0.9') for e in EXAMS] + [(f'{SITE}/{ANA}/{e[2]}/', '0.8') for e in EXAMS] + [(f'{SITE}/{ANA}/{e[2]}/{ANY_SLUG[c]}/', '0.6') for e in EXAMS for c, d in STATS[e[0]]['chapters'].items() if not thin(d)] + [(f'{SITE}/{p}/', '0.3') for p in ('about', 'contact', 'privacy', 'terms', 'refund-policy')]
+    urls = [(SITE + '/', '1.0'), (SITE + '/maths/', '0.9'), (SITE + '/syllabus-priority/', '0.8'), (SITE + '/question-counts/', '0.6'), (SITE + '/chapter-wise-count/', '0.6'), (SITE + '/chapter-weightage/', '0.7')] + [(url(c), '0.8') for c in CH] + [(SITE + '/exams/', '0.9'), (SITE + f'/{ANA}/', '0.8'), (SITE + '/resources/important-exams/', '0.8'), (SITE + '/resources/paper-wise-analysis/', '0.8')] + [(f'{SITE}/resources/paper-wise-analysis/{e[2]}/', '0.7') for e in EXAMS + CUET_IN] + [ (SITE + '/exams/cuet/', '0.8')] + [(exam_url(e), '0.9') for e in EXAMS] + [(f'{SITE}/{ANA}/{e[2]}/', '0.8') for e in EXAMS + CUET_IN] + [(f'{SITE}/{ANA}/{e[2]}/{ANY_SLUG[c]}/', '0.6') for e in EXAMS + CUET_IN for c, d in STATS[e[0]]['chapters'].items() if not thin(d)] + [(f'{SITE}/{p}/', '0.3') for p in ('about', 'contact', 'privacy', 'terms', 'refund-policy')]
     body = ''.join(f'<url><loc>{u}</loc><priority>{p}</priority></url>\n' for u, p in urls)   # no lastmod: a build date on every URL tells search engines nothing
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}</urlset>\n'
 
@@ -1456,6 +1467,9 @@ def main():
     write(f'{ANA}/index.html', analysis_hub())
     write('exams/important-exams/index.html', redirect_page('resources/important-exams/', 2, 'Important Exams After Class 12')); write('exams/safe-scores/index.html', redirect_page('exams/', 2, 'Exams We Cover'))   # old addresses keep working
     write('exams/cuet/index.html', exam_page(CUET)); write('exams/cuet/about/index.html', redirect_page('exams/cuet/', 3, 'CUET-UG: Everything You Should Know'))
+    if CUET[0] in STATS:   # CUET-UG papers are in the bank (2026): its analysis pages, like the other exams
+        write(f'resources/paper-wise-analysis/{CUET[2]}/index.html', paper_wise_page(CUET)); write(f'{ANA}/{CUET[2]}/index.html', analysis_page(CUET))
+        for code in STATS[CUET[0]]['chapters']: write(f'{ANA}/{CUET[2]}/{ANY_SLUG[code]}/index.html', exam_chapter_page(CUET, code))
     for e in EXAMS:
         write(f'exams/{e[2]}/index.html', exam_page(e)); write(f'{ANA}/{e[2]}/index.html', analysis_page(e))
         if e[2] in GUIDES: write(f'exams/{e[2]}/about/index.html', redirect_page(f'exams/{e[2]}/', 3, f'{e[1]}: Everything You Should Know'))

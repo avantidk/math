@@ -134,7 +134,7 @@
       } }));
     var dialog = h('div', { class: 'lm-dialog' },
       h('button', { type: 'button', class: 'lm-x', 'aria-label': 'Close', text: '×', onclick: close }),
-      h('img', { class: 'lm-logo', src: base + 'img/ankit-logo-light.png?v=1118', alt: 'अंक-IT Mathematics', width: 220, height: 81 }),
+      h('img', { class: 'lm-logo', src: base + 'img/ankit-logo-light.png?v=1119', alt: 'अंक-IT Mathematics', width: 220, height: 81 }),
       h('h2', { id: 'lmTitle', text: 'Log in or register' }),
       h('p', { class: 'lm-sub', text: 'New here? Continue with Google and your account is created for you.' }),
       h('div', { class: 'lm-free', role: 'note' }, h('b', { text: 'Free when you sign up' }), h('span', { text: 'Practise chapter-wise JEE, KCET, NDA and IAT PYQs, attempt Previous Year Papers, bookmark key problems and track your accuracy. No payment needed.' })),
@@ -161,6 +161,8 @@
   /* /?login=1 (sent by the dashboard when nobody is signed in) and test links open the pop-up straight away */
   (function () {
     var qs = new URLSearchParams(location.search), m = qs.get('loginmsg') || '';
+    /* the address bar is not trusted: only the dashboard's own "Sign-in was not completed" message is shown, short, without links or phone numbers */
+    m = /^Sign-in was not completed: /.test(m) ? m.slice(0, 160).replace(/https?:\/\/\S+|www\.\S+|\+?\d[\d\s-]{6,}\d/gi, '') : '';
     if (!qs.has('login') && !qs.has('loginmsg')) return;
     try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) { /* optional */ }
     var go = function () { open({ msg: m }); };

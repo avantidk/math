@@ -678,7 +678,9 @@ async function launchTestFrom(rows, c, mode, e, count, label, part) {
   await need(chosen);   /* picked from the index: only the chapters of these questions are fetched */
   if (chosen.some(r => !D.raw.has(r.id))) throw new Error('Some questions could not be loaded. Check your connection and try again.');
   const qs = chosen.map(r => { const x = D.raw.get(r.id), f = figs[r.id]; return { id: r.id, type: x.type, q: x.question, o: x.options || [], a: String(x.answer), ch: x.chapter_code, chn: c.chapter, tp: x.topic || '', f: f && f.svg ? { svg: f.svg } : null, s: r.P ? 'P' : 'N' }; });
-  const r = await A().sb.rpc('create_personal_test', { p_title: testName(c, mode, e, label, part), p_duration_min: n * 3, p_marks_correct: 4, p_marks_wrong: 1, p_questions: qs, p_paper_key: 'chapter-' + c.chapter_code, p_audience: 'self', p_exam: 'JEE Main' });
+  let rule = { exam: 'JEE Main', c: 4, w: 1 };   /* personal tests use the latest marking scheme of their exam (KCET +1/0, NDA +2.5/-0.83 ...); mixed lists keep JEE Main */
+  try { if (e && window.AvantiPortal && window.AvantiPortal.testRule) rule = await window.AvantiPortal.testRule(e.name); } catch (x) { /* JEE Main default */ }
+  const r = await A().sb.rpc('create_personal_test', { p_title: testName(c, mode, e, label, part), p_duration_min: n * 3, p_marks_correct: rule.c, p_marks_wrong: rule.w, p_questions: qs, p_paper_key: 'chapter-' + c.chapter_code, p_audience: 'self', p_exam: rule.exam });
   if (r.error) throw new Error(r.error.message);
   location.hash = '#/t/' + r.data.code;
 }
