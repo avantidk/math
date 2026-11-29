@@ -613,18 +613,18 @@ function paginate(qs, base) {
    - one whole past paper keeps its own question numbers (an internal choice repeats a number: printed with "OR" between)
    The question objects of the bank are never changed: the exports get copies. */
 const arBold = s => String(s == null ? '' : s).replace(/(^|[^*])\b((?:Assertion|Reason)\s*\((?:A|R)\)\s*:)/g, '$1**$2**');
-const secLabel = sc => /^([A-Z]|\d{1,2})$/.test(String(sc).trim()) ? 'Section ' + String(sc).trim() : String(sc).trim();   /* CBSE: A to E; JEE Advanced: 1 to 4 */
+const secLabel = sc => /^([A-Z]|\d{1,2}|[IVX]{1,4}|[A-Z]\d)$/.test(String(sc).trim()) ? 'Section ' + String(sc).trim() : String(sc).trim();   /* CBSE: A to E; JEE Advanced: 1 to 4 */
 const recOf = id => (window.AvantiContent && window.AvantiContent.record ? window.AvantiContent.record(id) : null) || null;
 function paperQs(list, noPara) {
-  const qs = list.filter(Boolean), paperSec = qs.some(q => q.s === 'P' && q.sec);
-  const ps = new Set(qs.map(q => q.ps || q.p || '')), nos = qs.map(q => { const r = recOf(q.i); const v = r && r.qno != null ? String(r.qno).trim() : (q.qn != null ? String(q.qn) : String(q.n == null ? '' : q.n).trim());   /* the record, else the number the question list carries */ return /^\d{1,3}$/.test(v) ? +v : NaN; });
+  const qs = list.filter(Boolean);
+  const ps = new Set(qs.map(q => q.ps || q.p || '')), paperSec = ps.size === 1 && !ps.has('') && qs.some(q => q.s === 'P' && q.sec),   /* section headings only in ONE whole paper (a mix of papers has no sections) */ nos = qs.map(q => { const r = recOf(q.i); const v = r && r.qno != null ? String(r.qno).trim() : (q.qn != null ? String(q.qn) : String(q.n == null ? '' : q.n).trim());   /* the record, else the number the question list carries */ return /^\d{1,3}$/.test(v) ? +v : NaN; });
   const own = qs.length > 1 && ps.size === 1 && !ps.has('') && nos.every((v, k) => v > 0 && (!k || v >= nos[k - 1]));
   let lastSec = null;
   const CBSE_M = { A: 1, B: 2, C: 3, D: 5, E: 4 };   /* CBSE Class 12 Mathematics: marks of one question in each section */
   const secCount = sc => { const idx = qs.map((x, j) => x.sec === sc ? j : -1).filter(j => j >= 0), ns = idx.map(j => nos[j]); return ns.every(v => v > 0) ? new Set(ns).size : idx.length; };   /* an internal choice (OR) is ONE question */
   const out = qs.map((q, k) => {
     const c = Object.assign({}, q, { q: mergeDisp(fixMath(arBold(q.q)), 2), o: (q.o || []).map(fixMath) });
-    if (paperSec && q.s === 'P' && q.sec) { if (q.sec !== lastSec) { c.head = secLabel(q.sec); const sc = String(q.sec).trim(); if (q.e === 'CBSE' && CBSE_M[sc]) { const nq = secCount(q.sec); c.head += ' (' + nq + ' \u00d7 ' + CBSE_M[sc] + ' = ' + nq * CBSE_M[sc] + ')'; } } lastSec = q.sec; }
+    if (paperSec && q.s === 'P' && q.sec) { if (q.sec !== lastSec) { const rc = recOf(q.i); c.head = secLabel(q.sec) + (rc && rc.section_name ? ' \u2014 ' + rc.section_name : ''); const sc = String(q.sec).trim(); if (q.e === 'CBSE' && CBSE_M[sc]) { const nq = secCount(q.sec); c.head += ' (' + nq + ' \u00d7 ' + CBSE_M[sc] + ' = ' + nq * CBSE_M[sc] + ')'; } } lastSec = q.sec; }
     /* INSTRUCTIONS (owner's order): a JEE Advanced paper shows each section's instructions under that section's heading (section_note, on the first question of the section);
        every other paper shows its instructions once, at the very start (paper_note, on its first question). Both come from the paper's records. */
     { const rec = recOf(q.i); if (rec) { if (c.head && rec.section_note) c.note = String(rec.section_note); if (rec.paper_note && !k) c.pnote = String(rec.paper_note); } }
@@ -1100,7 +1100,8 @@ function pdfPages(T, r) {
   } else {
     /* a real paper keeps its own order, numbering and sections (owner's rule): section, then the question number, else the order it came in */
     const pos = new Map(r.qs.map((q, k) => [q, k])), secN = q => String(q.sec || '');
-    r.qs.slice().sort((a, b) => secN(a).localeCompare(secN(b), undefined, { numeric: true }) || (a.qn && b.qn ? a.qn - b.qn : 0) || pos.get(a) - pos.get(b)).forEach(q => flat.push(Object.assign({}, q, { _pf: 1, _lvOnly: 1, _t: '', head: '' }))); /* question paper: no chapter names, like a real paper */
+    /* the same paper rules as every other export (paperQs): section headings with their marking notes, PARA once in a box, own numbers, OR choices */
+    paperQs(r.qs.slice().sort((a, b) => secN(a).localeCompare(secN(b), undefined, { numeric: true }) || (a.qn && b.qn ? a.qn - b.qn : 0) || pos.get(a) - pos.get(b))).forEach(c => flat.push(Object.assign(c, { _pf: 1, _lvOnly: 1, _t: '' }))); /* question paper: no chapter names, like a real paper */
   }
   const pages = packPages(flat, (g, i, n) => ({ title: r.name, sub, pyq: true, pg: n > 1 ? (i + 1) + ' of ' + n : '' }));
   if (T === 'cw') pages.forEach(pg => { if (pg.qs.length && !pg.qs[0].head) pg.qs = [Object.assign({}, pg.qs[0], { head: pg.qs[0]._t + ' (continued)' })].concat(pg.qs.slice(1)); });
