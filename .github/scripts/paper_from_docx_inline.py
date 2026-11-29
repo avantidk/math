@@ -232,7 +232,7 @@ def flat(blocks, out=None):
     return out
 
 
-OPT_RE = re.compile(r'^\(?([A-E])\)\s*')
+OPT_RE = re.compile(r'^[\u2022\u00b7]?\s*\(?([A-E])\)\s*')
 
 
 def head_inlines(b):
@@ -280,7 +280,7 @@ def units_blocks(units):
 QS_RE = re.compile(r'^(?:Q\.?\s*)?(\d+)\.\s+\S')
 QS2_RE = re.compile(r'^Question\s+(\d+)\b')
 SOLHDR_RE = re.compile(r'^Q(\d+)\.\s*Answer:\s*(.+)$')
-ANS_RE = re.compile(r'^(?:Answer|Ans)\s*[:.]\s*(.*)$', re.I | re.S)
+ANS_RE = re.compile(r'^(?:Correct\s+)?(?:Answer|Ans)\s*[:.]\s*(.*)$', re.I | re.S)
 SOLSTART_RE = re.compile(r'^Sol\s*[:.]', re.I)
 
 
@@ -393,7 +393,8 @@ def dir_numbers(spec):
 
 
 stems, stem_cur = {}, None   # question number -> shared stem text ("Directions for Questions n and m")
-expected, cur, mode, cur_sol = 1, None, 'pre', None
+_first = next((int((QS_RE.match(plain(u).strip()) or QS2_RE.match(plain(u).strip())).group(1)) for k, u in units if k == 'p' and (QS_RE.match(plain(u).strip()) or QS2_RE.match(plain(u).strip())) and not DIR_RE.match(plain(u).strip())), 1)
+expected, cur, mode, cur_sol = _first, None, 'pre', None
 for kind, u in units:
     txt = plain(u).strip() if kind == 'p' else ''
     if kind == 'p' and DIR_RE.match(txt):
@@ -437,7 +438,7 @@ for kind, u in units:
         if SOLSTART_RE.match(txt) and mode in ('q', 'opts', 'sol'):
             rest = strip_label(u, re.compile(r'^Sol\s*[:.]\s*', re.I)); rt = plain(rest).strip()
             mode = 'sol'
-            ca = re.match(r'^Sol\s*[:.]\s*Correct Answer\s*[:.]\s*(.*)$', txt, re.I) or re.match(r'^Correct Answer\s*[:.]\s*(.*)$', rt, re.I)
+            ca = re.match(r'^Sol\s*[:.]\s*[\u2014\u2013-]?\s*Correct Answer\s*[:.]\s*(.*)$', txt, re.I | re.S) or re.match(r'^Correct Answer\s*[:.]\s*(.*)$', rt, re.I)
             if ca: cur['ans'], cur['dual'] = parse_answer(ca.group(1)); continue
             if rt or has_image(rest): u = rest; txt = rt
             else: continue
