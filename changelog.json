@@ -1,5 +1,13 @@
 [
   {
+    "v": "1115",
+    "date": "29 Nov 2026",
+    "items": [
+      "Repeated-questions filter is now a drop-down like Attempt status (same size and option list).",
+      "\"Others solutions\" has no apostrophe, and the word \"null\" no longer shows in Others solutions and Comments."
+    ]
+  },
+  {
     "v": "1114",
     "date": "29 Nov 2026",
     "items": [

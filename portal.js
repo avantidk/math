@@ -1988,7 +1988,7 @@ function rvOthers(id, pane, count) {
     } catch (e) { send.disabled = false; msg.textContent = 'Could not post: ' + (e.message || 'try again') + '.'; }
   } });
   form.append(pick, note, h('div', { class: 'pt-rv-row' }, send, msg));
-  pane.append(h('button', { type: 'button', class: 'btn', text: '+ Add your solution', onclick: () => { form.hidden = !form.hidden; } }), form, rvFree('solutions'), list);
+  pane.append(h('button', { type: 'button', class: 'btn', text: '+ Add your solution', onclick: () => { form.hidden = !form.hidden; } }), form, rvFree('solutions') || '', list);
   rpcData('qb_solutions_for', { p_qid: id }).then(async rows => {
     rows = rows || []; count(rows.length);
     used = rows.filter(x => x.mine).reduce((s, x) => s + (x.images || []).length, 0); msg.textContent = left() ? 'Up to ' + left() + ' image' + (left() === 1 ? '' : 's') + ', handwritten or typed (2 per question in all).' : 'You have added the 2 images allowed for this question.'; pick.disabled = !left();
@@ -2014,7 +2014,7 @@ function rvComments(id, pane, count) {
     catch (e) { msg.textContent = e.message + '.'; }
     post.disabled = false;
   } });
-  pane.append(h('div', { class: 'pt-rv-form' }, ta, h('div', { class: 'pt-rv-row' }, post, msg)), rvFree('comments'), list);
+  pane.append(h('div', { class: 'pt-rv-form' }, ta, h('div', { class: 'pt-rv-row' }, post, msg)), rvFree('comments') || '', list);
   rpcData('qb_comments_for', { p_qid: id }).then(rows => { rows = (rows || []).slice().reverse(); n = rows.length; count(n); list.textContent = ''; if (!rows.length) { list.append(rvSoft('No comments yet.')); return; } rows.forEach(x => list.append(draw(x))); })
     .catch(() => { list.textContent = ''; list.append(rvSoft('Could not load comments. Check your connection.', true)); });
 }
@@ -2030,7 +2030,7 @@ function rvTools(id, isP) {
     const same = cur === k && !pane.hidden; bar.querySelectorAll('.pt-rv-b').forEach(x => x.setAttribute('aria-expanded', 'false'));
     if (same) { pane.hidden = true; cur = ''; return; }
     cur = k; pane.hidden = false; e.currentTarget.setAttribute('aria-expanded', 'true'); run(k); } }, h('span', { class: 'pt-rv-ic', html: RV_IC[k] }), h('span', { text: label }), cnt[k]); };
-  const bar = h('div', { class: 'pt-rv-acts' }, btn('sol', 'Full explanation'), btn('oth', 'Others’ solutions'), btn('com', 'Comments'));
+  const bar = h('div', { class: 'pt-rv-acts' }, btn('sol', 'Full explanation'), btn('oth', 'Others solutions'), btn('com', 'Comments'));
   return h('div', { class: 'pt-rv-tools' }, bar, pane);
 }
 /* ---------- The report of one finished test ---------- */

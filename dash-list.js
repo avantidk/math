@@ -234,8 +234,9 @@ function render(env, o) {
   const tog = h('label', { class: 'dl-switch' }, h('input', { type: 'checkbox', role: 'switch', onchange: e => { F.hide = e.target.checked; apply(); } }), h('span', { class: 'dl-track', 'aria-hidden': 'true' }), h('span', { text: 'Hide attempted' }));
   /* Repeated questions: ONE choice (owner's order): Show all questions (default) / Show repeated / Show repeated once (the oldest copy only) / Hide repeated */
   const REP_OPTS = [['', 'Show all questions'], ['only', 'Show repeated'], ['once', 'Show repeated once'], ['hide', 'Hide repeated']];
-  const togRep = h('label', { class: 'dl-fsel' },
-    h('select', { class: 'dl-sort', 'aria-label': 'Repeated questions', onchange: e => { F.rep = e.target.value; apply(); } }, REP_OPTS.map(([v, t]) => h('option', { value: v, text: t }))));
+  const togRep = menu(REP_OPTS[0][1], (panel, api) => {
+    REP_OPTS.forEach(([k, t]) => panel.append(h('label', { class: 'dl-opt-i' }, h('input', { type: 'radio', name: 'dl-rep', checked: k === '', onchange: () => { F.rep = k; api.setLabel(t, k); api.close(); apply(); } }), h('span', { class: 'dl-ot2', text: t }))));
+  });
   const multi = (label, vals, set, nice, cnt) => menu(label, (panel, api) => {
     const sync = () => api.setLabel(set.size ? label + ' (' + set.size + ')' : label, set.size);
     api.box.__sync = () => { const ins = panel.querySelectorAll('input[type=checkbox]'); vals.forEach((v, i) => { if (ins[i]) ins[i].checked = set.has(v); }); sync(); };
@@ -369,7 +370,7 @@ function buildQuestion(env, x, o) {
   const rep = o.report === false || !env.A ? null : reportBox(env, id);
   const want = Array.isArray(o.tabs) ? o.tabs : ['sol', 'oth', 'com'];
   const panes = { sol: h('div', { class: 'dl-pane' }), oth: h('div', { class: 'dl-pane', hidden: true }), com: h('div', { class: 'dl-pane', hidden: true }) }, loaded = {}, tabs = h('div', { class: 'dl-tabs', role: 'tablist' });
-  const small = window.matchMedia && window.matchMedia('(max-width: 520px)').matches, TN = small ? { sol: 'Explanation', oth: 'Others’', com: 'Comments' } : { sol: 'Full explanation', oth: 'Others’ solutions', com: 'Comments' };
+  const small = window.matchMedia && window.matchMedia('(max-width: 520px)').matches, TN = small ? { sol: 'Explanation', oth: 'Others', com: 'Comments' } : { sol: 'Full explanation', oth: 'Others solutions', com: 'Comments' };
   const tabBtns = {}; [['sol', TN.sol], ['oth', TN.oth], ['com', TN.com]].filter(([k]) => want.includes(k)).forEach(([k, t]) => { const b = h('button', { type: 'button', role: 'tab', class: 'dl-tab', 'aria-selected': 'false', text: t, onclick: () => show(k) }); tabBtns[k] = b; tabs.append(b); });
   const body = h('div', { class: 'dl-tabbody', hidden: true }, panes.sol, panes.oth, panes.com);
   const show = k => {
@@ -437,7 +438,7 @@ function others(env, id, pane, count) {
   } });
   form.append(pick, prev, note, h('div', { class: 'dl-row2' }, send, msg));
   const list = h('div', {}, 'Loading…');
-  pane.append(h('button', { type: 'button', class: 'btn pri', text: 'Add your solution', onclick: () => { form.hidden = !form.hidden; } }), form, freeNote(env, 'solutions'), list);
+  pane.append(h('button', { type: 'button', class: 'btn pri', text: 'Add your solution', onclick: () => { form.hidden = !form.hidden; } }), form, freeNote(env, 'solutions') || '', list);
   A().sb.rpc('qb_solutions_for', { p_qid: id }).then(async r => {
     if (r.error) throw new Error(r.error.message); const rows = r.data || []; count(rows.length);
     used = rows.filter(x => x.mine).reduce((a, x) => a + (x.images || []).length, 0); msg.textContent = hint(); pick.disabled = !left();
@@ -466,7 +467,7 @@ function comments(env, id, pane, count) {
     const r = await A().sb.rpc('add_qb_comment', { p_qid: id, p_body: t }); post.disabled = false;
     if (r.error) { msg.textContent = r.error.message + '.'; return; } ta.value = ''; msg.textContent = ''; if (!n) list.textContent = ''; n++; count(n); list.insertBefore(draw(r.data), list.firstChild);
   } });
-  pane.append(h('div', { class: 'dl-form' }, ta, h('div', { class: 'dl-row2' }, post, msg)), freeNote(env, 'comments'), list);
+  pane.append(h('div', { class: 'dl-form' }, ta, h('div', { class: 'dl-row2' }, post, msg)), freeNote(env, 'comments') || '', list);
   A().sb.rpc('qb_comments_for', { p_qid: id }).then(r => { if (r.error) throw new Error(r.error.message); const rows = (r.data || []).slice().reverse(); n = rows.length; count(n); list.textContent = ''; if (!rows.length) { list.append(h('p', { class: 'dl-soft', text: 'No comments yet.' })); return; } rows.forEach(x => list.append(draw(x))); })
     .catch(() => { list.textContent = ''; list.append(h('p', { class: 'dl-soft bad', text: 'Could not load comments. Check your connection.' })); });
 }
