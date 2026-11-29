@@ -145,9 +145,18 @@ def img_info(path):
 
 
 def fig_of(path):
-    mime, w, h = img_info(path); data = base64.b64encode(open(path, 'rb').read()).decode()
+    """a figure as an SVG that wraps the picture. The picture is stored as lossless WebP, at most 800 px wide (it is shown at most 300 px wide): qb/data/figures.json has a 50 MB limit in the bucket. The shown size comes from the ORIGINAL pixel size."""
+    mime, w, h = img_info(path); raw = open(path, 'rb').read(); pw, ph = w, h
+    try:
+        from PIL import Image; import io
+        im = Image.open(io.BytesIO(raw))
+        if im.width > 800: im = im.resize((800, max(1, round(im.height * 800 / im.width))), Image.LANCZOS)
+        im = im.convert('RGBA' if im.mode in ('RGBA', 'LA', 'P') else 'RGB'); buf = io.BytesIO(); im.save(buf, 'WEBP', lossless=True, quality=100, method=4)
+        if len(buf.getvalue()) < len(raw): raw, mime, (pw, ph) = buf.getvalue(), 'image/webp', im.size
+    except Exception: pass
+    data = base64.b64encode(raw).decode()
     k = min(1.0, 300.0 / w); dw, dh = round(w * k), round(h * k)
-    return {'svg': f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{dw}" height="{dh}" viewBox="0 0 {w} {h}"><image width="{w}" height="{h}" href="data:{mime};base64,{data}"/></svg>', 'w': dw, 'h': dh}
+    return {'svg': f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{dw}" height="{dh}" viewBox="0 0 {pw} {ph}"><image width="{pw}" height="{ph}" href="data:{mime};base64,{data}"/></svg>', 'w': dw, 'h': dh}
 
 
 def text_of(blocks):
@@ -483,11 +492,11 @@ keytabs = []
 
 
 def lists_of(rows):
-    cols = {0: [], 1: []}
+    cols = {0: [], 1: [], 'h': (ctext(rows[0][0]) or 'List-I', ctext(rows[0][1]) if len(rows[0]) > 1 and ctext(rows[0][1]) else 'List-II')}
     for r in rows:
         for ci, cb in enumerate(r[:2]):
             tx = ' '.join(x for x in (re.sub(r'^\*\*\(([A-Za-z0-9]+)\)\*\*\s*', r'(\1) ', site(md([strip_images(p)])).strip()) for p in tops_of(cb) if p['t'] in ('Para', 'Plain')) if x)
-            if tx and not re.fullmatch(r'\*{0,2}List-I{1,2}\*{0,2}', tx, re.I): cols[ci].append(tx)
+            if tx and not re.fullmatch(r'\*{0,2}(?:List|Column)[\s\-]*I{1,2}\*{0,2}', tx, re.I): cols[ci].append(tx)
     return cols
 
 
@@ -510,7 +519,7 @@ def add_table(b, into):
         keytabs.append(rows); return
     if len(rows) == 1 and len(rows[0]) == 1:   # a box (section instructions, PARAGRAPH, question stem): its paragraphs are part of the flow
         add_blocks(rows[0][0], into); return
-    if texts and re.match(r'^List-I\b', texts[0], re.I):
+    if texts and re.match(r'^(?:List|Column)[\s\-]*I\b', texts[0], re.I):
         into.append(('lists', lists_of(rows))); return
     nonempty = [t for t in texts if t]
     if nonempty and all(re.match(r'^\([A-E]\)\s', t + ' ') for t in nonempty):
@@ -535,6 +544,13 @@ for b in RAW:
 def answer_of(txt):
     t = re.sub(r'\s+', ' ', txt.replace('\u2212', '-').replace('\u2013', '-').replace('\u2014', '-')).strip()
     if re.search(r'\bbonus\b', t, re.I): return 'BONUS'
+    if re.match(r'^\(?[A-D]\)?\s*(?:\u2192|->|:)', t):   # a "Match the following" answer: "(A)->r, (B)->q" is stored as "A: r; B: q" (like the bank)
+        segs = [x for x in re.split(r'(?=\(?\b[A-D]\b\)?\s*(?:\u2192|->|:))', t) if x.strip()]
+        pairs = []
+        for sg in segs:
+            mm = re.match(r'^\(?([A-D])\)?\s*(?:\u2192|->|:)\s*(.*)$', sg.strip(), re.S)
+            if mm: pairs.append(mm.group(1) + ': ' + ', '.join(re.findall(r'(?<![A-Za-z])([pqrstPQRST1-5])(?![A-Za-z])', mm.group(2))))
+        if pairs: return '; '.join(pairs)
     mo = re.match(r'^\(?([A-E])\)?\s*\((?:or|also)\b', t)
     if mo: return mo.group(1)   # "B (or B, D)": the first option listed is the answer (owner's rule)
     if re.fullmatch(r'\(?[A-E]\)?(?:\s*(?:,|;|and)?\s*\(?[A-E]\)?)*', t):
@@ -581,7 +597,7 @@ def drop_sol(b):
 
 
 # ---------- 3. questions, sections, solutions
-SEC_RE = re.compile(r'^(?:PART[^\u2014\n]*\u2014\s*)?SECTION\s*(\d+)\b', re.I)
+SEC_RE = re.compile(r'^(?:PART[^\u2014\n]*\u2014\s*)?SECTION\s*[-\u2013:]?\s*(\d+|[IVX]{1,4}|[A-Z])\b(?![a-z])')   # 1, I, II, A: a section of the paper (IIT-JEE papers use I to IV)
 QSTART = [re.compile(r'^Q\.?\s*(\d+)\.?\s+(?=\S)'), re.compile(r'^Q\.?\s*(\d+)\s*$'), re.compile(r'^(\d+)\.\s+(?=\S)')]
 STEMHDR = re.compile(r'^(?:PARAGRAPH\b|Paragraph for Questions?|Question Stem for Question|Common stem|Answer Q\.?\s*\d+[^\n]*by appropriately matching)', re.I)
 ENDQ = re.compile(r'^(?:Verified|VERIFIED|OFFICIAL)\b.*(?:Answer Key|ANSWER KEY)|^Detailed Step-by-Step|^Step-by-Step Solutions', re.I)
@@ -716,7 +732,7 @@ def parts_text(parts, lists=None):
         if kind in ('p', 'block'): out.append(blocks_text([v]))
         elif kind == 'lists':
             L = v if v is not None else lists
-            out.append('List-I:\n' + '\n'.join(L[0]) + '\nList-II:\n' + '\n'.join(L[1]))
+            h0, h1 = L.get('h', ('List-I', 'List-II')); out.append(h0 + ':\n' + '\n'.join(L[0]) + '\n' + h1 + ':\n' + '\n'.join(L[1]))
     return '\n'.join(x for x in out if x)
 
 
@@ -793,8 +809,8 @@ def rule_of(k):
     w = re.search(r'Negative Marks?\s*:?\s*-\s*(\d+(?:\.\d+)?)', t) or re.search(r'(?<![\w)])-\s*(\d+(?:\.\d+)?)\s*(?:\(all other|in all other|otherwise)', t)
     if not w and not re.search(r'no negative marking', t, re.I): w = re.search(r'(?<![\w)])-\s*(\d+(?:\.\d+)?)\s*marks?', t)
     r['w'] = num(w.group(1)) if w else 0
-    pq = re.search(r'Maximum Marks:\s*(\d+)\s*per question', t)
-    if pq: r['c'] = int(pq.group(1)); r['w'] = 0   # marks given per matched entry: a whole question is worth its maximum (per-entry negative marks cannot be modelled)
+    pq = re.search(r'Maximum Marks:\s*(\d+)\s*per question|maximum\s+(\d+)\s+marks?\s+per\s+question|\+(\d+)\s+per\s+question', t, re.I)
+    if pq: r['c'] = int(next(g for g in pq.groups() if g)); r['w'] = 0   # marks given per matched entry: a whole question is worth its maximum (per-entry negative marks cannot be modelled)
     if re.search(r'partial|ONE OR MORE THAN ONE\s+(?:of these four\s+)?option', t, re.I): r['p'] = True
     return r
 
@@ -813,7 +829,7 @@ sec_rules = {k: rule_of(k) for k in sections}
 sec_type = {}
 for k in sections:
     t = sec_text(k).upper()
-    sec_type[k] = 'MSQ' if re.search(r'ONE OR MORE THAN ONE\s+(?:OF THESE FOUR\s+)?OPTION|ONE OR MORE\s+(?:OF THESE FOUR\s+)?OPTION', t) else None
+    sec_type[k] = 'MSQ' if re.search(r'ONE OR MORE[^.]{0,80}?(?:CORRECT|OPTION)|MULTIPLE CORRECT', t) else None
 
 recs, solout, figs, report = [], {}, {}, []
 firsts = {}
@@ -823,7 +839,8 @@ for n in sorted(qs):
     opts = opts_of(q)
     atext = keys.get(n) or q['ans']
     ans = answer_of(atext) if atext else None
-    if not opts: typ = 'Numerical'
+    if ans and re.match(r'^[A-D]: ', ans): typ = 'Matching'
+    elif not opts: typ = 'Numerical'
     elif q['lists']: typ = 'Matching'
     elif sec_type.get(q['sec']) == 'MSQ' or (ans and ',' in ans): typ = 'MSQ'
     else: typ = 'MCQ'

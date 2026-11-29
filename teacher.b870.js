@@ -653,6 +653,9 @@ function paraGroups(all) {
   while (k < all.length) {
     const c = all[k], t = String(c.q == null ? '' : c.q);
     if (!PARA_HEAD.test(t)) { k++; continue; }
+    /* the box is for JEE Advanced and practice questions only (a Para there has 2-3 questions that follow it). A CBSE case study is ONE question with its own parts, and every other
+       exam is written as it is: no box, no PARA label, only the "Para:" marker is dropped */
+    if (!(c.e === 'Adv' || c.s === 'N')) { c.q = t.replace(PARA_HEAD, ''); k++; continue; }
     const L = t.replace(PARA_HEAD, '').split('\n').map(x => x.trim());
     let e = k + 1;
     while (e < all.length) { const t2 = String(all[e].q == null ? '' : all[e].q); if (!PARA_HEAD.test(t2) || t2.replace(PARA_HEAD, '').split('\n')[0].trim() !== L[0]) break; e++; }
@@ -2171,4 +2174,12 @@ window.AvantiTeacher = {
 };
 
 
+  /* the moment someone presses a download / print / Word / PowerPoint button, say so: the file itself takes a few seconds to prepare */
+  try {
+    document.addEventListener('click', e => {
+      const b = e.target && e.target.closest ? e.target.closest('button, a, [role="menuitem"]') : null; if (!b) return;
+      const lab = String(b.getAttribute('aria-label') || b.title || b.textContent || '').replace(/\s+/g, ' ').trim();
+      if (lab.length < 60 && /^(download|print|share|save)\b|\b(download pdf|powerpoint|word|\.docx|\.pptx)\b/i.test(lab) && !/^share\b/i.test(lab)) toast('Preparing your file\u2026 it will start in a moment.');
+    }, true);
+  } catch (e) { /* optional */ }
 })();

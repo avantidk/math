@@ -148,9 +148,18 @@ def img_info(path):
 
 
 def fig_of(path):
-    mime, w, h = img_info(path); data = base64.b64encode(open(path, 'rb').read()).decode()
+    """a figure as an SVG that wraps the picture. The picture is stored as lossless WebP, at most 800 px wide (it is shown at most 300 px wide): qb/data/figures.json has a 50 MB limit in the bucket. The shown size comes from the ORIGINAL pixel size."""
+    mime, w, h = img_info(path); raw = open(path, 'rb').read(); pw, ph = w, h
+    try:
+        from PIL import Image; import io
+        im = Image.open(io.BytesIO(raw))
+        if im.width > 800: im = im.resize((800, max(1, round(im.height * 800 / im.width))), Image.LANCZOS)
+        im = im.convert('RGBA' if im.mode in ('RGBA', 'LA', 'P') else 'RGB'); buf = io.BytesIO(); im.save(buf, 'WEBP', lossless=True, quality=100, method=4)
+        if len(buf.getvalue()) < len(raw): raw, mime, (pw, ph) = buf.getvalue(), 'image/webp', im.size
+    except Exception: pass
+    data = base64.b64encode(raw).decode()
     k = min(1.0, 300.0 / w); dw, dh = round(w * k), round(h * k)
-    return {'svg': f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{dw}" height="{dh}" viewBox="0 0 {w} {h}"><image width="{w}" height="{h}" href="data:{mime};base64,{data}"/></svg>', 'w': dw, 'h': dh}
+    return {'svg': f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{dw}" height="{dh}" viewBox="0 0 {pw} {ph}"><image width="{pw}" height="{ph}" href="data:{mime};base64,{data}"/></svg>', 'w': dw, 'h': dh}
 
 
 def text_of(blocks):
