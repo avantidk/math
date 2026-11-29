@@ -1,5 +1,12 @@
 [
   {
+    "v": "1095",
+    "date": "29 Nov 2026",
+    "items": [
+      "IIT-JEE 2006 to 2011: the \"match the following\" questions that had a set of pairs as answer are now ordinary matching questions with four options. Column I rows are (1), (2), (3), (4), Column II items are (p), (q), (r), (s), (t), exactly one option is correct and the explanation follows it. They are now marked automatically in tests."
+    ]
+  },
+  {
     "v": "1094",
     "date": "29 Nov 2026",
     "items": [
