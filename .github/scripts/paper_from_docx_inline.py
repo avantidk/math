@@ -287,6 +287,14 @@ SOLSTART_RE = re.compile(r'^Sol\s*[:.]', re.I)
 def parse_answer(s):
     s = s.strip()
     s = re.sub(r'\*', '', s)
+    if re.search(r'Grace Mark', s, re.I) and not re.search(r'Mathematical Answer', s, re.I): return 'BONUS', False   # KEA: every candidate gets the mark
+    md2 = re.match(r'^\(\s*([A-E])\s*,\s*[A-E]\b', s)
+    if md2: return md2.group(1), True   # "(A, D)": two options accepted by the board: the first one listed is the answer (owner's rule)
+    if re.fullmatch(r'\(\s*G\s*\)', s): return 'BONUS', False   # KEA: a grace mark for every candidate (no printed option fits)
+    mg = re.match(r'^\(\s*([A-E])\s*\(\s*G\s*\)\s*\)', s)
+    if mg: return mg.group(1), False                                # "(D (G))": the option D (a grace mark was also noted)
+    mm = re.search(r'Mathematical Answer\s*:\s*(.*)$', s, re.I | re.S)
+    if mm: s = mm.group(1)   # "KEA Official Key: Excluded (...) | Mathematical Answer: (B)": the mathematical answer is the answer
     m = re.search(r'Option\s*\(([A-E])\)', s)
     if m: return m.group(1), False
     letters = re.findall(r'\(([A-E])\)', s)
@@ -315,6 +323,25 @@ def clean_math(t):
 
 
 
+
+BOARD_RE = re.compile(r'KEA|official (?:printed |answer |KEA )?(?:key|paper)|misprint|provisional|Grace Mark|printed paper', re.I)
+
+
+def board_remarks(t):
+    """sentences and bracketed asides about the board's key, a misprint or a grace mark are editorial remarks about the source paper: removed (formulas are protected while splitting)"""
+    out = []
+    for line in t.split('\n'):
+        if not BOARD_RE.search(line): out.append(line); continue
+        maths = []
+        def hold(m): maths.append(m.group(0)); return '\u27e6%d\u27e7' % (len(maths) - 1)
+        L = re.sub(r'\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]', hold, line)
+        L = re.sub(r'\s*\([^()]*(?:KEA|official|provisional|printed)[^()]*\)', '', L)
+        L = ' '.join(sn for sn in re.split(r'(?<=[.!?])\s+', L) if not BOARD_RE.search(sn))
+        L = re.sub('\u27e6(\\d+)\u27e7', lambda m: maths[int(m.group(1))], L)
+        out.append(L)
+    return '\n'.join(x for x in out if x.strip() or x == '')
+
+
 def strip_notes(t):
     """remove every editorial "(Note: ...)" (owner's order: such lines never go into the bank); formulas inside are skipped when matching the closing bracket"""
     out, i = [], 0
@@ -334,6 +361,9 @@ def strip_notes(t):
         if k < len(t) and t[k] != '\n' and out and out[-1] and not out[-1].endswith('\n'): out.append(' ')
         i = k
     t = ''.join(out)
+    t = re.sub(r'(?m)^[ \t]*(?:\d+\.\s*)?\**Note on [^\n]*(?:\n|$)', '', t)
+    t = re.sub(r'(?mi)^[ \t]*(?:\d+\.\s*)?\**Note\b[^\n]*(?:KEA|official|answer key|typo|printed|Excluded|Grace)[^\n]*(?:\n|$)', '', t)   # a "Note: ..." line about the board's key, a misprint or an exclusion   # a whole line "Note on Official KEA Key ...": a remark about the source file or its official key, never stored
+    t = board_remarks(t)
     t = re.sub(r'[ \t]+\n', '\n', t); t = re.sub(r'\n{2,}', '\n', t)
     return t.strip()
 
@@ -400,6 +430,12 @@ def split_lines(u):
     t = plain(u).strip()
     if not (re.match(r'^(?:Answer|Ans)\s*[:.]', t, re.I) or DIR_RE.match(t)): return [u]
     c = u['c']; k = next((i for i, x in enumerate(c) if x['t'] == 'LineBreak'), None)
+    if k is None and re.match(r'^(?:Answer|Ans)\s*[:.]', t, re.I):   # "Ans: (B) Sol: ..." in one paragraph: the solution starts at the bold "Sol:"
+        k = next((i for i, x in enumerate(c) if i > 0 and ((x['t'] == 'Strong' and re.match(r'^Sol\s*[:.]', plain(x['c']).strip(), re.I)) or (x['t'] == 'Str' and re.match(r'^Sol\s*:?$', x['c'])))), None)
+        if k is not None: return [{'t': u['t'], 'c': c[:k]}, {'t': u['t'], 'c': c[k:]}]
+        if c and c[0]['t'] == 'Strong' and re.search(r'\bSol\s*:\s*$', plain(c[0]['c']).strip()):   # one bold run "Ans: (A, D) Sol:" and then the plain text of the solution
+            at = re.sub(r'\s*\bSol\s*:\s*$', '', plain(c[0]['c']).strip())
+            return [{'t': u['t'], 'c': [{'t': 'Strong', 'c': [{'t': 'Str', 'c': at}]}]}, {'t': u['t'], 'c': [{'t': 'Strong', 'c': [{'t': 'Str', 'c': 'Sol:'}]}] + c[1:]}]
     if k is None: return [u]
     rest = c[k + 1:]
     while rest and rest[0]['t'] in ('Space', 'SoftBreak', 'LineBreak'): rest = rest[1:]
@@ -446,11 +482,13 @@ for kind, u in units:
             n = expected; expected += 1
             first = u if QS2_RE.match(txt) else strip_label(u, re.compile(r'^(?:Q\.?\s*)?\d+\.\s*'))
             first, qnote = (first, '') if QS2_RE.match(txt) else take_note(first)
-            first = strip_label(first, re.compile(r'^\[Official Q\.?\s*\d+\]\s*')) if not QS2_RE.match(txt) else first   # the tag with the official paper number is not part of the question
-            cur = {'n': n, 'qnote': qnote, 'cells': [], 'q': [] if QS2_RE.match(txt) else [first], 'opts': [], 'qimgs': [], 'ans': None, 'dual': False, 'sol': [], 'solimgs': [], 'meta': txt if QS2_RE.match(txt) else ''}
+            first = strip_label(first, re.compile(r'^\[Official Q\.?\s*\d+\]\s*')) if not QS2_RE.match(txt) else first
+            kea = re.search(r'\[KEA:\s*([^\]]*)\]', txt[:240]) if not QS2_RE.match(txt) else None   # read from the whole first line: the tag may sit inside the bold question label
+            if kea: first = strip_label(first, re.compile(r'^\[KEA:[^\]]*\]\s*'))   # the tag with the official paper number is not part of the question
+            cur = {'n': n, 'kea': kea.group(1) if kea else '', 'qnote': qnote, 'cells': [], 'q': [] if QS2_RE.match(txt) else [first], 'opts': [], 'qimgs': [], 'ans': None, 'dual': False, 'sol': [], 'solimgs': [], 'meta': txt if QS2_RE.match(txt) else ''}
             qs[n] = cur; mode = 'q'; continue
     if cur is None: continue
-    if kind == 'p' and re.match(r'^(Answer Key|Detailed Step-by-Step|STEP-BY-STEP|VERIFIED ANSWER)', txt): mode = 'skip'; continue
+    if kind == 'p' and re.match(r'^(Answer Key|Detailed Step-by-Step|STEP-BY-STEP|VERIFIED(?: FINAL)? ANSWER|FINAL ANSWER KEY|Cross-?checked against)', txt, re.I): mode = 'skip'; continue
     if mode == 'skip': continue
     if mode == 'sol-section':
         if kind == 'p':
@@ -579,7 +617,8 @@ for n in sorted(qs):
     q['ans_used'] = ans
     qtxt = qtext_of(q)
     if n in stems and stems[n]: qtxt = 'Para: ' + clean_math(strip_notes(stems[n])) + '\n' + qtxt
-    r.update({'type': typ, 'question': qtxt, 'options': opts, 'answer': ans, 'qno': n})   # the question number is the document's (owner's order)
+    r.update({'type': typ, 'question': qtxt, 'options': opts, 'answer': ans, 'qno': n})
+    if q.get('kea') and re.search(r'Excluded|Out of Syllabus', q['kea'], re.I): r['oos'] = True   # KEA excluded it as out of the syllabus   # the question number is the document's (owner's order)
     r.pop('section_note', None)
     recs.append(r)
     sol = strip_notes(clean_math('\n'.join(sols.get(n, q['sol'])))).strip()
