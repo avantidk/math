@@ -1,5 +1,12 @@
 [
   {
+    "v": "1121",
+    "date": "30 Nov 2026",
+    "items": [
+      "An address typed with a slash at the end (for example /maths/circle/) now opens the page at once, without the 'page not found' screen in between; only the address without the slash is shown to search engines."
+    ]
+  },
+  {
     "v": "1120",
     "date": "30 Nov 2026",
     "items": [
