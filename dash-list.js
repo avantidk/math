@@ -266,7 +266,7 @@ function render(env, o) {
       { icon: P.icons.link, text: 'Copy link to this page', sub: 'The page link, not the PDF', onclick: () => { try { navigator.clipboard.writeText(location.href).then(() => env.toast('Page link copied')); } catch (x) { env.toast(location.href); } } }]) });
     return h('section', { class: 'dl-export', 'aria-label': 'Export these questions' },
       h('div', { class: 'dl-x-l' }, h('div', { class: 'dl-x-n' }, expCount, h('span', { text: ' questions selected' })), h('small', { text: 'Exactly the questions of this list (after your filters) are exported.' })),
-      h('div', { class: 'dl-x-sw' }, sw('Answer key', 'key'), tog, sw('Explanation', 'exp')),
+      h('div', { class: 'dl-x-sw' }, tog, sw('Answer key', 'key'), sw('Explanation', 'exp')),
       h('div', { class: 'dl-x-b' }, exp,
         can('worksheets') ? h('button', { type: 'button', class: 'btn', text: 'Save as worksheet', onclick: () => { if (need()) P.saveWorksheet(ids(), o.title); } }) : null,
         can('createTests') ? h('button', { type: 'button', class: 'btn', text: 'Create test', onclick: () => { if (need()) P.createTestFrom(ids(), o.title); } }) : null));
