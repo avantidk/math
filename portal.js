@@ -1134,8 +1134,8 @@ const isPara = q => !!q && (q.t === 'Comprehension' || (q.pa != null ? !!q.pa : 
 const advSec = q => isPara(q) ? '4' : q.t === 'Matching' ? '4' : q.t === 'Subjective' ? (/,/.test(q.a || '') ? '2' : '1') : ({ MCQ: '1', MSQ: '2', Numerical: '3' }[q.t] || '');
 const typeKey = q => isPara(q) ? 'Comprehension' : q.t;
 const ADV_MIX = { 1: { MCQ: 4, MSQ: 4, Numerical: 4, Matching: 4 }, 2: { MCQ: 4, MSQ: 5, Numerical: 5, Comprehension: 4 } };
-/* CBSE questions with an OR choice are two records CBSE26-Q21A and CBSE26-Q21B: in a test they are ONE question and the student answers either half */
-const orBase = q => { const m = /^(CBSE26-Q\d+)([AB])$/.exec(String((q && q.i) || '')); return m ? [m[1], m[2]] : null; };
+/* CBSE questions with an OR choice are two records CBSE26-Q21A and CBSE26-Q21B (other sets: CBSE26S2-Q23A / CBSE26S2-Q23B): in a test they are ONE question and the student answers either half */
+const orBase = q => { const m = /^(CBSE\d{2}(?:S\d+)?-Q\d+)([AB])$/.exec(String((q && q.i) || '')); return m ? [m[1], m[2]] : null; };
 function orUnits(list) {
   const out = [], map = new Map();
   (list || []).forEach(q => { const p = orBase(q); if (!p) { out.push({ a: q, b: null }); return; } let u = map.get(p[0]); if (!u) { u = { a: null, b: null }; map.set(p[0], u); out.push(u); } if (p[1] === 'A') u.a = q; else u.b = q; });
