@@ -1,5 +1,13 @@
 [
   {
+    "v": "1125",
+    "date": "30 Nov 2026",
+    "items": [
+      "unkganit.com/resources, /most-important and similar folder addresses no longer loop ('too many redirects'): they open the right page.",
+      "The slash safety net is back on the 'page not found' screen, for visitors whose internet provider still sends them straight to GitHub while the Cloudflare switch spreads."
+    ]
+  },
+  {
     "v": "1124",
     "date": "30 Nov 2026",
     "items": [

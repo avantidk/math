@@ -1097,8 +1097,10 @@ def not_found_page():
             f'<a class="sb sb-lg nf-alt when-out" data-login href="#login" rel="nofollow">Login</a></p></div></section>'
             f'<div class="swrap nf-wrap"><h2 class="nf-h">Or try one of these</h2><div class="nf-grid">{items}</div></div></main>')
     html = page('Page not found | अंक-IT', 'This page does not exist or has moved. Try the home page, the exams, the math chapters or the syllabus priority on अंक-IT instead.', None, body, 0, up=I, noindex=True)
-    # an address that ends with a slash (/maths/circle/) never reaches this page: Cloudflare's URL Rewrite rule "Slash at the end" serves /maths/circle for it
-    return html
+    # an address that ends with a slash (/maths/circle/) is normally served by Cloudflare's URL Rewrite rule "Slash at the end" and never reaches this page.
+    # Safety net (visitors whose internet provider still sends them straight to GitHub, or if Cloudflare is ever turned off): fix-slash.js, FIRST in the head,
+    # sends them to the address without the slash before anything is drawn.
+    return re.sub(r'(<meta http-equiv="Content-Security-Policy"[^>]*>\n)', lambda m: m.group(1) + f'<script src="/fix-slash.js?v={VER}"></script>\n', html, count=1)
 
 def privacy_page():
     inner = f'''<p class="pg-lead">Last updated: {UPDATED}</p>
@@ -1477,6 +1479,10 @@ def main():
             write(f'{ANA}/{e[2]}/{ANY_SLUG[code]}/index.html', exam_chapter_page(e, code))
             write(f'exams/{e[2]}/{ANY_SLUG[code]}/index.html', redirect_page(f'{ANA}/{e[2]}/{ANY_SLUG[code]}/', 3, f'{e[1]} {CH_NAME[code]} PYQ Analysis', f'{e[1]} {CH_SHORT.get(code, CH_NAME[code])}'))
     for slug_, fn in (('about', about_page), ('contact', contact_page), ('privacy', privacy_page), ('terms', terms_page), ('refund-policy', refund_page)): write(f'{slug_}/index.html', fn())
+    # folders that have no page of their own get one that sends the visitor on: without it GitHub answers /resources with a redirect to /resources/,
+    # Cloudflare's slash rule serves /resources for that again, and the browser loops ("too many redirects")
+    for folder, to, name in (('resources', f'{ANA}/', 'Resources'), ('most-important', 'most-important/jee-main/', 'Most Important Questions'), ('q', 'maths/', 'Math Questions'), ('qb', 'dashboard', 'Question Bank')):
+        write(f'{folder}/index.html', redirect_page(to, 1, name))
     write('sitemap.xml', sitemap())
     write('robots.txt', f'User-agent: *\nAllow: /\nDisallow: /qb/\nDisallow: /qbank\n\nSitemap: {SITE}/sitemap.xml\nSitemap: {SITE}/sitemap-q.xml\n')
     write('index.html', page('Math Question Bank, PYQs, DPPs | अंक-IT', 'Free math practice for Class 11 and 12: question bank with solutions, PYQs, DPPs, handouts and online tests for JEE, KCET, NDA and IAT.', SITE + '/', home_block(), 0,
