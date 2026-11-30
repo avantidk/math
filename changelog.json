@@ -1,5 +1,12 @@
 [
   {
+    "v": "1122",
+    "date": "30 Nov 2026",
+    "items": [
+      "On phones, the dashboard pages with only a few items (for example the chapter list of a DPP book) no longer show a big blank space between the menu chips and the page heading."
+    ]
+  },
+  {
     "v": "1121",
     "date": "30 Nov 2026",
     "items": [
