@@ -1,5 +1,12 @@
 [
   {
+    "v": "1126",
+    "date": "30 Nov 2026",
+    "items": [
+      "Typing the same address with a slash at the end a second time now opens the page again instead of 'page not found' (the safety pause is 3 seconds, was 10)."
+    ]
+  },
+  {
     "v": "1125",
     "date": "30 Nov 2026",
     "items": [

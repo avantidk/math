@@ -1,6 +1,6 @@
 /* Used only by the 404 page: an address that ends with a slash (/maths/circle/) is sent to the same address without it (/maths/circle).
    If that page does not exist either, the 404 page simply stays (the new address has no slash, so there is no loop).
-   Safety stop: the same address is never redirected twice within 10 seconds (in case a server ever sent it back to the slash version). */
+   Safety stop: the same address is never redirected twice within 3 seconds (a real loop comes back in well under a second; a person typing the address again a few seconds later is sent on again) (in case a server ever sent it back to the slash version). */
 (function () {
   var p = location.pathname;
   if (p.length > 1 && p.charAt(p.length - 1) === '/') {
@@ -8,7 +8,7 @@
     if (!q) return;
     try {
       var last = JSON.parse(window.sessionStorage.getItem('fixSlash') || 'null'), now = Date.now();
-      if (last && last.p === q && now - last.t < 10000) return;   /* we just sent this visitor there: stop, show the 404 page */
+      if (last && last.p === q && now - last.t < 3000) return;   /* we just sent this visitor there: stop, show the 404 page */
       window.sessionStorage.setItem('fixSlash', JSON.stringify({ p: q, t: now }));
     } catch (e) { /* no storage: still redirect once */ }
     location.replace(q + location.search + location.hash);
