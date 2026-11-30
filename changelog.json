@@ -1,5 +1,12 @@
 [
   {
+    "v": "1124",
+    "date": "30 Nov 2026",
+    "items": [
+      "An address typed with a slash at the end (for example /maths/circle/) now shows the same page with the slash kept in the address (handled by Cloudflare); the old forwarding script on the 'page not found' screen is removed."
+    ]
+  },
+  {
     "v": "1123",
     "date": "30 Nov 2026",
     "items": [
