@@ -51,10 +51,26 @@ def words_of(text):
     return re.findall(r"[a-z]{2,}", t.lower())
 
 
+FORMAT_CMDS = r'left|right|big|Big|bigg|Bigg|bigl|bigr|Bigl|Bigr|biggl|biggr|frac|dfrac|tfrac|cfrac|text|textbf|mathrm|mathbf|mathbb|mathcal|operatorname|displaystyle|limits|overrightarrow|overline|underline|vec|hat|widehat|bar|tilde|dot|ddot|quad|qquad|cdot|cdots|ldots|dots|times|div|lbrack|rbrack|lbrace|rbrace|langle|rangle|prime|circ|mid|vert|lvert|rvert|in|leq|geq|le|ge|neq|ne|to|rightarrow|Rightarrow|leftarrow|Leftarrow|leftrightarrow|Leftrightarrow|Longrightarrow|implies|iff|pm|mp|approx|equiv|sim|subset|subseteq|cup|cap|forall|exists|infty|partial|nabla|underset|overset|stackrel|substack|hline|boxed|phantom'
+
+def math_words(text):
+    """The question as it reads, formulas included (owner's order, 30 Nov 2026): brackets, symbols and formatting commands are dropped, the letters,
+    numbers and words stay ("If f(x) = x e^{x(1-x)}, then f(x) is" -> if f x x e x 1 x then f x is). Function names such as sin, log, lim stay."""
+    t = re.sub(r'\{\{.*?\}\}', ' ', str(text))
+    t = re.sub(r'\\(begin|end)\{[^}]*\}', ' ', t)
+    t = re.sub(r'\\(?:' + FORMAT_CMDS + r')(?![A-Za-z])', ' ', t)
+    t = re.sub(r'\\([A-Za-z]+)', r' \1 ', t)   # what is left: sin, cos, log, lim, alpha, theta, omega ...
+    return re.findall(r'[a-z]+|\d+', t.lower())
+
+
 def make_slug(qid, r):
-    """first ~9 and last ~5 prose words of the question (maths left out) + 6 letters of the id's hash; at most ~90 characters."""
+    """first ~9 and last ~5 prose words of the question (maths left out) + 6 letters of the id's hash; at most ~90 characters.
+    A question that is mostly formula (fewer than 6 plain words) is named by its whole text with the letters and numbers of its formulas
+    (math_words), never by its topic name: "/q/if-f-x-x-e-x-1-x-then-f-x-is-2ffcea", not "/q/monotonicity-if-then-is-2ffcea"."""
     w = words_of(r['question'])
-    if len(w) < 6: w = words_of(r.get('topic') or '') + w
+    if len(w) < 6:
+        m = math_words(re.sub(r'^Para:\s*', '', r['question']))
+        w = m if len(m) >= 3 else words_of(r.get('topic') or '') + w
     head, tail = (w[:9], w[-5:]) if len(w) > 14 else (w, [])
     while len('-'.join(head + tail)) > 82 and len(head) + len(tail) > 4:
         if len(head) > len(tail) + 3: head = head[:-1]
@@ -146,7 +162,8 @@ def paper_label(r):
 # Owner's order (29 Nov 2026): a /q/ page may show (a) up to 4 "Similar questions" of the SAME TOPIC, written into the page (search engines read them), and (b) a
 # sidebar widget "Most Important <exam> Ques" (10 questions of that exam only), filled by q.js from the one small shared file q/w/<exam>.js. Nothing else links to
 # another question. The hub pages /most-important/<exam>/ list the most important questions of one exam (titles only, no question text, no solutions).
-MANIFEST = os.path.join(os.path.dirname(__file__), 'q-manifest.json')   # slug -> light facts of every built page (no question text)
+MANIFEST = os.path.join(os.path.dirname(__file__), 'q-manifest.json')
+REDIRECTS = os.path.join(os.path.dirname(__file__), 'q-redirects.json')   # old /q/ slug -> question id: the old address keeps a redirect page   # slug -> light facts of every built page (no question text)
 EXAMS = {'JEE Main': ('jee-main', 'JEE Main'), 'JEE Advanced': ('jee-advanced', 'JEE Advanced'), 'AIEEE': ('aieee', 'AIEEE'), 'IIT': ('iit-jee', 'IIT-JEE')}
 
 
@@ -466,6 +483,7 @@ if __name__ == '__main__':
     if full: ids = [i for fn in sorted(os.listdir(os.path.join(work, 'pyq'))) if fn.endswith('.json') and re.match(r'^\d+M\d+$', fn[:-5]) and any(int(c['no']) == int(re.sub(r'^\d+M', '', fn[:-5])) for c in B.CH) for i in select_ids(work, fn[:-5])]
     elif ids and ids[0] == '--chapter': ids = select_ids(work, ids[1])
     man = load_manifest(); imp = importance(work)
+    old_man = dict(man)
     if full: man = {}
     for i in ids:   # first the facts of every page of this run (so "similar questions" can point to pages built later in the same run)
         r, _ = load(work, i); man[make_slug(i, r)] = entry_of(i, r, make_slug(i, r), imp)
@@ -473,6 +491,16 @@ if __name__ == '__main__':
     slugs = [build(work, i, man) for i in ids]
     if full:
         keep = set(slugs)
+        # an address that changed keeps working: q/<old slug>.html becomes a one-file redirect to the question's new page (noindex, canonical = new page)
+        moved = json.load(open(REDIRECTS, encoding='utf-8')) if os.path.exists(REDIRECTS) else {}   # old slug -> question id
+        now = {v['id']: k for k, v in man.items()}
+        for k, v in old_man.items():
+            if k not in man and v['id'] in now: moved[k] = v['id']
+        moved = {k: i for k, i in moved.items() if i in now and k != now[i] and k not in keep}
+        for k, i in sorted(moved.items()):
+            B.write(f'q/{k}/index.html', B.redirect_page(f'q/{now[i]}/', 2, 'This question')); keep.add(k)
+        json.dump(moved, open(REDIRECTS, 'w', encoding='utf-8'), ensure_ascii=False, indent=0, sort_keys=True)
+        print(len(moved), 'moved addresses redirect to their new page')
         for fn in os.listdir('q'):
             if fn.endswith('.html') and fn[:-5] not in keep: os.remove(os.path.join('q', fn)); print('removed old page q/' + fn)
         used = set()

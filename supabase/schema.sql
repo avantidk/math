@@ -2252,8 +2252,13 @@ begin
     insert into storage.buckets (id, name, public) values ('content', 'content', false)
       on conflict (id) do update set public = false;
     execute 'drop policy if exists content_read on storage.objects';
+    -- Premium paths (practice questions, their solutions and figures, paid handouts, the export code) are NOT readable here except by the admin:
+    -- everybody else gets them only through the Edge Function "content" (supabase/functions/content), which checks every request.
+    -- Without this, an account could make a signed link that keeps working for years, after its plan ends and without a login.
+    -- Deploy the function BEFORE running this file (boot.js falls back to direct reading only while the function is missing).
     execute $p$create policy content_read on storage.objects for select to authenticated
-             using (bucket_id = 'content' and public.content_allowed(name))$p$;
+             using (bucket_id = 'content' and public.content_allowed(name)
+                    and (public.is_admin() or name !~ '^(np/|sol-np/|qb/data/nonpyq[.]json$|qb/data/figures-np[.]json$|handouts/|admin/)'))$p$;
   end if;
 end $$;
 

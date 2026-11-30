@@ -1,5 +1,13 @@
 [
   {
+    "v": "1120",
+    "date": "30 Nov 2026",
+    "items": [
+      "Question page addresses that were vague (made of the topic name and words like 'if then is') now read like the question itself, with its letters and numbers: for example /q/if-f-x-xe-x-1-x-then-f-x-is-2ffcea. The 939 old addresses keep working and send you to the new page.",
+      "Premium files (practice questions, their solutions and figures, paid handouts) now come through a protected server step that checks your plan and device every time, so a shared download link can no longer keep working after a plan ends."
+    ]
+  },
+  {
     "v": "1119",
     "date": "29 Nov 2026",
     "items": [

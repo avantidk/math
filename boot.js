@@ -32,8 +32,8 @@ function h(tag, props, ...kids) {
 }
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 window.AvantiUtil = Object.freeze({ h, esc });
-const BUILD = '1119';
-const RELEASED = '29 Nov 2026';   /* date of this release, shown in the footer */
+const BUILD = '1120';
+const RELEASED = '30 Nov 2026';   /* date of this release, shown in the footer */
 const SB_URL = 'https://usehxhvzhdbcmnmqaxoo.supabase.co';
 const SB_KEY = 'sb_publishable_QQ_N_B6kl416kbGMF0DQtw_9Jg58PoN';
 const QB_HTML = 'qb/qb.b525.html', QB_JS = 'qb/qb-all.b870.js?v=' + BUILD, TEACHER_JS = 'teacher.b870.js?v=' + BUILD;   /* the build number in the address, so a new release is never served from the saved copy */
@@ -87,12 +87,22 @@ async function clearCaches() {
   clearMemory();
   try { const ks = await window.caches.keys(); await Promise.all(ks.filter(k => k.startsWith(CACHE_PREFIX) || k.startsWith('avanti-teacher-')).map(k => window.caches.delete(k))); } catch (e) { /* nothing cached */ }
 }
-/* one request to Supabase Storage (the database decides whether this account may have the file) */
+/* one request for a private file (the database decides whether this account may have it).
+   Premium files (practice questions, their solutions and figures, paid handouts, the export code) come ONLY through the Edge Function
+   "content", which checks the plan, the device and a running test on every request: Storage no longer lets ordinary accounts read
+   them directly, so no long-lived signed link can be made for them. Free files are read straight from Storage. */
+const GUARDED = /^(np\/|sol-np\/|qb\/data\/nonpyq\.json$|qb\/data\/figures-np\.json$|handouts\/|admin\/)/;   /* same list as supabase/functions/content and schema.sql */
 async function remote(path) {
   const s = await session();
   if (!s) return new Response('', { status: 401, statusText: 'Not signed in' });
-  return origFetch(SB_URL + '/storage/v1/object/authenticated/content/' + path.split('?')[0].split('/').map(encodeURIComponent).join('/'),
-    { cache: 'no-cache', headers: { apikey: SB_KEY, Authorization: 'Bearer ' + s.access_token } });
+  const p = path.split('?')[0], auth = { apikey: SB_KEY, Authorization: 'Bearer ' + s.access_token };
+  if (GUARDED.test(p)) {
+    try {
+      const r = await origFetch(SB_URL + '/functions/v1/content?path=' + encodeURIComponent(p), { cache: 'no-cache', headers: auth });
+      if (r.headers.get('X-Content-Fn') === '1') return r;   /* the function answered (the file, 304, or a refusal) */
+    } catch (e) { /* the function is not deployed yet (no CORS answer): read the file directly below, as before */ }
+  }
+  return origFetch(SB_URL + '/storage/v1/object/authenticated/content/' + p.split('/').map(encodeURIComponent).join('/'), { cache: 'no-cache', headers: auth });
 }
 /* Paid files (CONTENT) are ALWAYS asked from the server, so a plan that ended or a test in progress is respected at once.
    An unchanged file costs only a small "not modified" answer (the browser keeps it). The copy in Cache Storage is used only
