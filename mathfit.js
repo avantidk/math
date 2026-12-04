@@ -12,7 +12,7 @@
     /* nCr always as ^nC_r: C_r^{n} / C_{r}^{n} / C^{n}_{r} / ~^{n}C_r / ^{n}C_r  ->  {}^{n}C_{r} (a braced top only, so C_r^2 stays a square) */
     .replace(/(^|[^A-Za-z\\])C\s*_\s*(\{[^{}]*\}|[A-Za-z0-9])\s*\^\s*(\{[^{}]+\})/g, '$1{}^$3C_$2')   /* no lookbehind: it breaks the whole file on Safari before 16.4 */
     .replace(/(^|[^A-Za-z\\])C\s*\^\s*(\{[^{}]+\}|[0-9])\s*_\s*(\{[^{}]*\}|[A-Za-z0-9])/g, '$1{}^$2C_$3')
-    .replace(/(^|[^\w}\)\]^])~?\s*\^\s*(\{[^{}]+\}|[0-9])\s*C(?![A-Za-z])/g, '$1{}^$2C')
+    .replace(/(^|[^\w}\)\]^\\])~?\s*\^\s*(\{[^{}]+\}|[0-9])\s*C(?![A-Za-z])/g, '$1{}^$2C')   /* never after a backslash: "\ ^{12}C" must not become "\{}^{12}C" (a literal brace that breaks the formula) */
     .replace(/\\(?:wide)?hat\{\s*i\s*\}/g, '\\hat{\\imath}').replace(/\\(?:wide)?hat\{\s*j\s*\}/g, '\\hat{\\jmath}')
     .replace(/\\widehat\{\s*([A-Za-z])\s*\}/g, '\\hat{$1}');
   /* an inline fraction is drawn in full size (like a displayed one) so it is easy to read; not inside a power or a subscript */

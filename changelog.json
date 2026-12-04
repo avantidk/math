@@ -1,5 +1,12 @@
 [
   {
+    "v": "1129",
+    "date": "4 Dec 2026",
+    "items": [
+      "Fixed: formulas written with a spaced nCr such as \"\\ ^{12}C_{2}\" showed as red code instead of maths (for example JEE Main 2026, 8 Apr Shift 2, Q8, code JM20260408208). They now draw properly everywhere in the dashboard."
+    ]
+  },
+  {
     "v": "1128",
     "date": "4 Dec 2026",
     "items": [
