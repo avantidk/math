@@ -20,6 +20,46 @@
     });
     if (!n) w.hidden = true;
   }
+  /* "Similar question · similar to <paper Qn>" (owner's order, 4 Dec 2026): each label is a button; it opens THAT question in a pop-up on this page
+     (read from its own public /q/ page: question, figure, options, then answer and solution behind a button), so nobody has to search for it. */
+  var MATH = { delimiters: [{ left: '\\[', right: '\\]', display: true }, { left: '\\(', right: '\\)', display: false }], throwOnError: false, strict: 'ignore', trust: false };
+  function drawMath(root) {
+    if (window.renderMathInElement) root.querySelectorAll('.qp-q,.qp-s,.qp-opt,.qp-ans').forEach(function (e) { try { window.renderMathInElement(e, MATH); } catch (x) { /* the TeX text stays readable */ } });
+    if (window.AvantiOpts) window.AvantiOpts.layoutAll(root);
+  }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  var CACHE = {};
+  function similarPop(btn) {
+    var slug = btn.getAttribute('data-q'); if (!/^[a-z0-9-]+$/.test(slug || '')) return;
+    var back = el('div', 'qp-pop-back'), box = el('div', 'qp-pop'), head = el('div', 'qp-pop-h'), body = el('div', 'qp-pop-b');
+    back.setAttribute('role', 'dialog'); back.setAttribute('aria-modal', 'true'); back.setAttribute('aria-label', 'Similar question');
+    var close = el('button', 'qp-pop-x', '\u00d7'); close.type = 'button'; close.setAttribute('aria-label', 'Close');
+    var t = el('div', 'qp-pop-t'); t.appendChild(el('small', null, 'Similar question')); t.appendChild(el('b', null, btn.textContent));
+    head.appendChild(t); head.appendChild(close); box.appendChild(head); box.appendChild(body); back.appendChild(box);
+    body.appendChild(el('p', 'qp-pop-msg', 'Loading the question\u2026'));
+    var last = document.activeElement;
+    function shut() { back.remove(); document.removeEventListener('keydown', key); document.documentElement.classList.remove('qp-pop-on'); if (last && last.focus) last.focus(); }
+    function key(e) { if (e.key === 'Escape') shut(); }
+    close.addEventListener('click', shut); back.addEventListener('click', function (e) { if (e.target === back) shut(); }); document.addEventListener('keydown', key);
+    document.body.appendChild(back); document.documentElement.classList.add('qp-pop-on'); close.focus();
+    (CACHE[slug] || (CACHE[slug] = fetch('/q/' + slug, { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })))
+      .then(function (html) {
+        var d = new DOMParser().parseFromString(html, 'text/html'), qc = d.querySelector('.qp-qc'), sol = d.querySelector('.qp-sol');
+        if (!qc) throw new Error('no question');
+        body.textContent = '';
+        Array.prototype.forEach.call(qc.children, function (c) { if (!c.matches('h2,.qp-rep')) body.appendChild(document.importNode(c, true)); });
+        if (sol) {
+          var wrap = el('div', 'qp-pop-sol'); wrap.hidden = true;
+          Array.prototype.forEach.call(sol.children, function (c) { if (!c.matches('h2')) wrap.appendChild(document.importNode(c, true)); });
+          var show = el('button', 'qp-pop-btn', 'Show answer and solution'); show.type = 'button';
+          show.addEventListener('click', function () { wrap.hidden = !wrap.hidden; show.textContent = wrap.hidden ? 'Show answer and solution' : 'Hide answer and solution'; if (!wrap.hidden) drawMath(wrap); });
+          body.appendChild(show); body.appendChild(wrap);
+        }
+        drawMath(body);
+      })
+      .catch(function () { delete CACHE[slug]; body.textContent = ''; body.appendChild(el('p', 'qp-pop-msg', 'Could not load this question. Check your connection and try again.')); });
+  }
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.qp-repq'); if (b) { e.preventDefault(); similarPop(b); } });
   function go() {
     widget();
     if (window.renderMathInElement) document.querySelectorAll('.qp-q,.qp-s,.qp-opt,.qp-ans,.qp-wl li,.qp-simg li').forEach(function (e) {

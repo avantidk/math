@@ -72,6 +72,13 @@ function repeatsOf(id, x) {
   g.forEach(o => { if (o === String(id)) return; const y = REP_REC.get(o); if (!y) return; const pk = paperKey(y); if (seen.has(pk)) return; seen.add(pk); out.push(qLabel(y)); });
   return out;
 }
+/* the same, with the id of each other copy (for the "Similar to" pop-up) */
+function repeatItems(id, x) {
+  x = x || REP_REC.get(String(id)); if (!x) return [];
+  const g = REP.get(normQ(x.question)) || [], seen = new Set([paperKey(x)]), out = [];
+  g.forEach(o => { if (o === String(id)) return; const y = REP_REC.get(o); if (!y) return; const pk = paperKey(y); if (seen.has(pk)) return; seen.add(pk); out.push({ id: o, label: qLabel(y), paper: pk }); });
+  return out;
+}
 let FIGS = null;
 /* PYQ figures for everyone, practice figures too for Premium (boot.js merges the two files and skips one that is refused) */
 const figures = env => (FIGS || (FIGS = (env.content.figures ? env.content.figures() : env.content.get('qb/data/figures.json')).catch(() => { FIGS = null; return {}; })));
@@ -165,10 +172,14 @@ function render(env, o) {
   };
 
   /* "Repeated in <other paper>": found from the question text (repeatsOf) and from the hand-made links (env.links: must.json), both ways */
+  /* owner's order (4 Dec 2026): each paper in the line is clickable and opens THAT question in a pop-up (similarPop), so nobody has to search for it */
   const repLine = (r, x) => {
-    const L = new Set(x.source === 'PYQ' ? repeatsOf(r.id, x) : []);   /* same text and hand-made links (must.json) are all shown as "Similar to" */
-    (env.links ? env.links(r.id) : []).forEach(y => { if (y && paperKey(y) !== paperKey(x)) L.add(qLabel(y)); });
-    return L.size ? h('span', { class: 'dl-rep' }, h('b', { text: 'Similar to ' }), [...L].join(' · ')) : null;
+    const L = new Map();   /* label -> id; same text and hand-made links (must.json) are all shown as "Similar to" */
+    (x.source === 'PYQ' ? repeatItems(r.id, x) : []).forEach(y => { if (!L.has(y.label)) L.set(y.label, y.id); });
+    (env.links ? env.links(r.id) : []).forEach(y => { if (y && paperKey(y) !== paperKey(x)) { const l = qLabel(y); if (!L.has(l)) L.set(l, y.id); } });
+    if (!L.size) return null;
+    const kids = []; [...L].forEach(([l, id], k) => { if (k) kids.push(' · '); kids.push(simLink(env, id, l)); });
+    return h('span', { class: 'dl-rep' }, h('b', { text: 'Similar to ' }), kids);
   };
   /* one compact row */
   function row(r, i) {
@@ -484,6 +495,32 @@ function reportBox(env, id) {
     if (r.error) { msg.textContent = r.error.message + '.'; return; } ta.value = ''; msg.textContent = 'Only the admin sees this.'; box.hidden = true; env.toast('Thanks. The admin will check this.');
   } }), h('button', { type: 'button', class: 'btn', text: 'Close', onclick: () => { box.hidden = true; } }), msg));
   return box;
+}
+
+/* ---------- "Similar to <paper Qn>": a label that opens that question in a pop-up (owner's order, 4 Dec 2026) ----------
+   It sits inside the row's own button, so it is a span with role=button (a button may not hold a button) and stops the click from opening the row. */
+function simLink(env, id, label) {
+  const open = e => { e.preventDefault(); e.stopPropagation(); similarPop(env, id, label); };
+  return h('span', { class: 'dl-repq', role: 'button', tabindex: '0', title: 'Open this question', text: label, onclick: open, onkeydown: e => { if (e.key === 'Enter' || e.key === ' ') open(e); } });
+}
+function similarPop(env, id, label) {
+  const last = document.activeElement, body = h('div', { class: 'dl-sim-b' }, h('p', { class: 'dl-soft', text: 'Loading the question…' }));
+  const x0 = h('button', { type: 'button', class: 'dl-sim-x', 'aria-label': 'Close', html: ICON.x });
+  const back = h('div', { class: 'dl-sim-back', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Similar question: ' + label },
+    h('div', { class: 'dl-sim' }, h('div', { class: 'dl-sim-h' }, h('div', { class: 'dl-sim-t' }, h('small', { text: 'Similar question' }), h('b', { text: label })), x0), body));
+  const key = e => { if (e.key === 'Escape') shut(); };
+  function shut() { back.remove(); document.removeEventListener('keydown', key); document.documentElement.classList.remove('dl-sim-on'); if (last && last.focus) last.focus(); }
+  x0.addEventListener('click', shut); back.addEventListener('click', e => { if (e.target === back) shut(); }); document.addEventListener('keydown', key);
+  document.body.append(back); document.documentElement.classList.add('dl-sim-on'); x0.focus();
+  const fail = t => { body.textContent = ''; body.append(h('p', { class: 'dl-soft bad', text: t })); };
+  const D = env.D, have = D && D.raw && D.raw.get(id);
+  const row = D && D.byId && D.byId.get(id);
+  const ready = have ? Promise.resolve() : row && env.need ? env.need([row]) : Promise.reject(new Error('not in this account'));
+  ready.then(() => {
+    const x = D.raw.get(id); if (!x) { fail('This question is not available in your account.'); return; }
+    noteRecords(new Map([[id, x]]));
+    body.textContent = ''; body.append(buildQuestion(env, x, { id }));
+  }, e => fail(/not in this account/.test(e && e.message || '') ? 'This question is not available in your account.' : 'Could not load the question. Check your connection and try again.'));
 }
 
 /* for other pages (portal.js test report): the same opened question, with its own small toast */

@@ -68,6 +68,8 @@ for f in q/*.html; do
   rest=$(sed -e 's#<section class="qp-card qp-sim">.*</section>##' "$f")
   printf '%s' "$rest" | grep -E -o 'href="/q/[^"#]*"' | grep -v -F "href=\"/q/$me\"" | grep -q . && bad "$f links to another question page outside the Similar questions block."
   [ "$(grep -o 'qp-simg' "$f" | wc -l)" -le 1 ] || bad "$f has more than one Similar questions block."
+  # the "Similar question" tag opens the other copy in a pop-up (q.js): buttons with data-q, at most 3, and only inside the tag
+  [ "$(grep -o 'class="qp-repq"' "$f" | wc -l)" -le 3 ] || bad "$f has more than 3 Similar-question pop-up buttons."
   [ "$(sed -n 's#.*<ul class="qp-simg">\(.*\)</ul>.*#\1#p' "$f" | grep -o '<a ' | wc -l)" -le 4 ] || bad "$f has more than 4 Similar questions links."
   [ "$(grep -c 'class="qp-card qp-qc"\|class="qp-card"' "$f")" -le 3 ] || bad "$f shows more than one question card."
 done

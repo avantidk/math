@@ -848,3 +848,19 @@ a,a:hover,a:focus,button,.lm-link,a.xl,.ct-mail a{text-decoration:none!important
 .nf-card{display:block;background:#fff;border:1px solid #dfe5f2;border-radius:14px;padding:18px 20px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(12,26,61,.06);transition:transform .15s,box-shadow .15s,border-color .15s}
 .nf-card:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(12,26,61,.12);border-color:#f0a500}.nf-card b{display:block;font-size:1.05rem;margin-bottom:4px;color:#0c1a3d}.nf-card span{color:#5b6785;font-size:.92rem}
 .qp-rep{margin:0 0 12px;padding:8px 12px;border:1px solid #f3b4b4;background:#fff1f1;border-radius:10px;color:#c81e1e;font-size:.92rem;font-weight:500}.qp-rep b{color:#c81e1e;font-weight:800}.qp-av{display:block;margin-top:6px;font-weight:500}
+
+/* "Similar to <paper Qn>" labels open that question in a pop-up (q.js, owner's order 4 Dec 2026); never underlined */
+.qp-repq{display:inline;margin:0;padding:0 2px;border:0;background:none;font:inherit;font-weight:700;color:#c81e1e;cursor:pointer;text-decoration:none;border-bottom:1px dashed #e48a8a;border-radius:2px}
+.qp-repq:hover,.qp-repq:focus-visible{background:#ffe1e1;outline:none}
+html.qp-pop-on{overflow:hidden}
+.qp-pop-back{position:fixed;inset:0;z-index:1000;background:rgba(12,26,61,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.qp-pop{background:#fff;color:var(--ink);border-radius:14px;box-shadow:0 20px 60px rgba(12,26,61,.35);width:min(760px,100%);max-height:calc(100vh - 32px);display:flex;flex-direction:column;overflow:hidden}
+.qp-pop-h{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);background:#fff1f1}
+.qp-pop-t{flex:1;min-width:0}.qp-pop-t small{display:block;color:#c81e1e;font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:.72rem}.qp-pop-t b{display:block;font-size:1rem;color:var(--ink)}
+.qp-pop-x{flex:none;width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:#fff;font-size:1.4rem;line-height:1;cursor:pointer;color:var(--ink)}
+.qp-pop-b{padding:16px;overflow:auto;-webkit-overflow-scrolling:touch}
+.qp-pop-b .qp-fig{max-width:100%;height:auto}
+.qp-pop-btn{margin-top:14px;padding:9px 16px;border:0;border-radius:10px;background:var(--navy);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.qp-pop-sol{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.qp-pop-msg{color:var(--mute);margin:0}
+.qp-pop .katex-display{overflow-x:auto;overflow-y:hidden}

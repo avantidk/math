@@ -1,5 +1,12 @@
 [
   {
+    "v": "1128",
+    "date": "4 Dec 2026",
+    "items": [
+      "The red \"Similar to ...\" tag is now clickable: tap a paper name in it and that similar question opens in a pop-up right there (in the dashboard lists with answer, explanation and comments; on the public question pages with the answer and solution behind a button), so you no longer have to search for it."
+    ]
+  },
+  {
     "v": "1127",
     "date": "30 Nov 2026",
     "items": [

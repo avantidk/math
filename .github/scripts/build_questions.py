@@ -182,7 +182,8 @@ def short_label(r):
 
 @functools.lru_cache(maxsize=None)
 def repeat_index(work):
-    """id -> labels of the other papers that asked the same question again: the same text (any copy), and the hand-made links of must.json (both ways). Plain text only: a /q/ page never links to a copy."""
+    """id -> (label, id) of the other papers that asked the same question again: the same text (any copy), and the hand-made links of must.json (both ways).
+    Never a link (owner): on the page each label is a button that opens the other question in a pop-up (q.js fetches that page)."""
     rows = {}
     d = os.path.join(work, 'pyq')
     for fn in sorted(os.listdir(d)):
@@ -202,7 +203,7 @@ def repeat_index(work):
                     if it['r'] in rows and o in rows:
                         part.setdefault(it['r'], set()).add(o); part.setdefault(o, set()).add(it['r'])
     key = lambda i: (int(rows[i].get('year') or 9999), str(rows[i].get('sort_date') or ''), i)
-    return {i: [short_label(rows[x]) for x in sorted(v, key=key)] for i, v in part.items() if v}
+    return {i: [(short_label(rows[x]), x) for x in sorted(v, key=key)] for i, v in part.items() if v}
 
 
 def importance(work):
@@ -332,7 +333,10 @@ def build(work, qid, man=None):
     rep = repeat_index(work).get(qid, []) if is_pyq else []
     rep_html = ''
     if rep:
-        shown = '; '.join(E(x) for x in rep[:3]) + (f' and {len(rep) - 3} more' if len(rep) > 3 else '')
+        by_id = {v['id']: k for k, v in man.items()}
+        # owner's order (4 Dec 2026): a label opens that question in a pop-up on this page (a button with data-q, never an href to another /q/ page)
+        tag = lambda lab, oid: f'<button type="button" class="qp-repq" data-q="{E(by_id[oid])}">{E(lab)}</button>' if oid in by_id else E(lab)
+        shown = '; '.join(tag(*x) for x in rep[:3]) + (f' and {len(rep) - 3} more' if len(rep) > 3 else '')
         rep_html = f'<p class="qp-rep"><b>Similar question</b> &middot; similar to {shown}</p>'
     sim = similar_of(qid, man)
     sim_html = ''
@@ -369,7 +373,7 @@ def lean_page(title, desc, canon, body, ld, noindex, widget=''):
     """A /q/ page is made small on purpose (about 5 KB): a short head, a compact top bar and footer, the question; the shared site.css, katex css, KaTeX and q.js are cached by the browser."""
     if len(title) > B.TITLE_MAX or not title.endswith(B.BRAND): B.ERRORS.append(f'title must end with "{B.BRAND}" and fit {B.TITLE_MAX} characters: {title!r}')
     if '…' in title + desc or len(desc) > B.DESC_MAX: B.ERRORS.append(f'description longer than {B.DESC_MAX} characters or cut short ({len(desc)}): {desc!r}')
-    csp = B.CSP.replace("style-src 'self';", "style-src 'self' 'unsafe-inline';").replace("font-src 'self';", "font-src 'self' data:;").replace("; manifest-src 'self'; worker-src 'self'", '')
+    csp = B.CSP.replace("style-src 'self';", "style-src 'self' 'unsafe-inline';").replace("font-src 'self';", "font-src 'self' data:;").replace("; manifest-src 'self'; worker-src 'self'", '').replace('connect-src ', "connect-src 'self' ")   # 'self': the Similar-question pop-up reads that question's own page
     ldj = '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@graph': [{k: v for k, v in j.items() if k != '@context'} for j in ld]}, ensure_ascii=False, separators=(',', ':')) + '</script>'
     robots = 'noindex, follow' if noindex else 'index, follow, max-image-preview:large'
     v = B.VER
