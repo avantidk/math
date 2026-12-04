@@ -12,30 +12,30 @@
 <meta property="og:description" content="NDA 2022 math question (4 Sep 2022 (NDA II), Q95) on Definite Integration of Periodic Functions, with the answer and a step-by-step solution.">
 <meta property="og:url" content="https://unkganit.com/q/if-then-what-is-the-value-of-d8e600">
 <meta property="og:image" content="https://unkganit.com/img/og-share.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/img/icon/icon-32.png?v=1128">
-<link rel="stylesheet" href="/katex-q.css?v=1128">
-<link rel="stylesheet" href="/site.css?v=1128">
-<script src="/site.js?v=1128"></script>
-<script src="/login.js?v=1128" defer></script>
+<link rel="icon" type="image/png" sizes="32x32" href="/img/icon/icon-32.png?v=1130">
+<link rel="stylesheet" href="/katex-q.css?v=1130">
+<link rel="stylesheet" href="/site.css?v=1130">
+<script src="/site.js?v=1130"></script>
+<script src="/login.js?v=1130" defer></script>
 <script src="/vendor/katex-0.16.22.min.js" defer></script>
 <script src="/vendor/katex-auto-render-0.16.22.min.js" defer></script>
-<script src="/opts.js?v=1128" defer></script>
-<script src="/q/chrome.js?v=1128" defer></script>
-<script src="/q.js?v=1128" defer></script>
+<script src="/opts.js?v=1130" defer></script>
+<script src="/q/chrome.js?v=1130" defer></script>
+<script src="/q.js?v=1130" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"NDA 2022 4 Sep NDA II Q95 Solution | अंक-IT","url":"https://unkganit.com/q/if-then-what-is-the-value-of-d8e600","description":"NDA 2022 math question (4 Sep 2022 (NDA II), Q95) on Definite Integration of Periodic Functions, with the answer and a step-by-step solution.","inLanguage":"en-IN","isPartOf":{"@type":"WebSite","name":"अंक-IT Mathematics Dashboard","url":"https://unkganit.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://unkganit.com/"},{"@type":"ListItem","position":2,"name":"Maths","item":"https://unkganit.com/maths"},{"@type":"ListItem","position":3,"name":"Definite Integration and Area Under the Curve","item":"https://unkganit.com/maths/definite-integration"},{"@type":"ListItem","position":4,"name":"NDA 2022 Q95","item":"https://unkganit.com/q/if-then-what-is-the-value-of-d8e600"}]}]}</script>
 </head>
 <body class="pg">
-<header class="sh"><div class="swrap sh-in"><a class="sh-logo" href="/" aria-label="अंक-IT Mathematics Dashboard, home"><img src="/img/ankit-logo-light.png?v=1128" alt="अंक-IT" width="220" height="81"></a><nav class="sh-nav" aria-label="Main"><a class="sh-dash" href="/dashboard"><span>Dashboard</span></a></nav></div></header>
+<header class="sh"><div class="swrap sh-in"><a class="sh-logo" href="/" aria-label="अंक-IT Mathematics Dashboard, home"><img src="/img/ankit-logo-light.png?v=1130" alt="अंक-IT" width="220" height="81"></a><nav class="sh-nav" aria-label="Main"><a class="sh-dash" href="/dashboard"><span>Dashboard</span></a></nav></div></header>
 <section class="pg-hero"><div class="swrap"><nav class="pg-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/maths">Maths</a> &rsaquo; <a href="/maths/definite-integration">Definite Integration and Area Under the Curve</a></nav><h1>NDA 2022 Definite Integration and Area Under the Curve question · 4 Sep NDA II Q95</h1>
 <p class="qp-meta">NDA 2022 &middot; 4 Sep 2022 (NDA II), Q95 &middot; Definite Integration of Periodic Functions &middot; Level L2</p></div></section>
 <div class="swrap qp-wrap"><main id="main" class="qp-main">
-<article class="qp-card qp-qc"><h2 class="qp-h">Question</h2><div class="qp-q">If \(\int_{0}^{\frac{\pi}{2}}\left( \sin ^{4}x + \cos ^{4}x \right)dx = k\), then what is the value of \(\int_{0}^{20\pi}\left( \sin ^{4}x + \cos ^{4}x \right)dx\)?</div>
+<article class="qp-card qp-qc"><h2 class="qp-h">Question</h2><p class="qp-rep"><b>Similar question</b> &middot; similar to <button type="button" class="qp-repq" data-q="the-value-of-is-equal-to-982817">JEE Main 2026 (2 Apr Shift 2) Q17</button></p><div class="qp-q">If \(\int_{0}^{\frac{\pi}{2}}\left( \sin ^{4}x + \cos ^{4}x \right)dx = k\), then what is the value of \(\int_{0}^{20\pi}\left( \sin ^{4}x + \cos ^{4}x \right)dx\)?</div>
 <div class="qp-opts opts-1row" data-opts style="--opts-n:4"><div class="qp-opt"><b>A</b><span>\(k\)</span></div><div class="qp-opt"><b>B</b><span>\(10k\)</span></div><div class="qp-opt"><b>C</b><span>\(20k\)</span></div><div class="qp-opt"><b>D</b><span>\(40k\)</span></div></div></article>
 <article class="qp-card qp-sol"><h2 class="qp-h">Answer and solution</h2><p class="qp-ans">Correct answer: <b>D</b></p><div class="qp-s">Let \(f(x) = \sin ^{4}x + \cos ^{4}x\). Since \(f\left( \frac{\pi}{2} + x \right) = \cos ^{4}x + \sin ^{4}x = f(x)\), the fundamental period of \(f(x)\) is \(T = \frac{\pi}{2}\).<br>Using \(\int_{0}^{nT}f(x)dx = n\int_{0}^{T}f(x)dx\) with \(20\pi = 40 \times \frac{\pi}{2}\):<br>\(\int_{0}^{20\pi}\left( \sin ^{4}x + \cos ^{4}x \right)dx = 40\int_{0}^{\frac{\pi}{2}}\left( \sin ^{4}x + \cos ^{4}x \right)dx = 40k\).<br><b>Hint:</b> \(\sin ^{4}x + \cos ^{4}x\) has period \(T = \frac{\pi}{2}\), and \(20\pi = 40\left( \frac{\pi}{2} \right)\).</div></article>
 <section class="qp-card qp-sim"><h2 class="qp-h">Similar questions</h2><ul class="qp-simg"><li><a href="/q/what-is-int-0-8-pi-sin-x-dx-equal-to-553e03"><small>NDA 2023 · 3 Sep NDA II · Q67</small><div class="qt">What is \(\int_{0}^{8\pi}{\left| \sin x \right|dx}\) equal to?</div></a></li><li><a href="/q/para-let-what-is-equal-to-ba7a55"><small>NDA 2024 · 21 Apr NDA I · Q89</small><div class="qt">Let \(\phi(a) = \int_{a}^{a + 100\pi}\left| \sin x \right|\, dx\). What is \(\phi(a)\) equal to?</div></a></li><li><a href="/q/let-be-continuous-function-satisfying-for-all-where-positive-integer-if-and-then-58b124"><small>JEE Main 2022 · 28 Jun Shift 2 · Q6</small><div class="qt">Let \(f:\mathbb{R} \rightarrow \mathbb{R}\) be a continuous function satisfying \(f(x) + f(x + k) = n\), for all \(x \in \mathbb{R}\) where \(k &gt; 0\) and \(n\) is a …</div></a></li><li><a href="/q/where-denotes-greatest-integer-less-than-or-equal-to-is-equal-to-d5f4f1"><small>JEE Main 2022 · 29 Jun Shift 1 · Q5</small><div class="qt">\(\int_{0}^{5}\cos\left(\pi\left(x - \left[\frac{x}{2}\right]\right)\right)dx\), where \([t]\) denotes greatest integer less than or equal to \(t\), is equal to:</div></a></li></ul></section>
 <section class="qp-cta"><h2>Want more questions like this?</h2><p>Practise this chapter with full solutions, DPPs and online tests. Your progress is saved when you sign in.</p>
 <p class="qp-btns"><a class="sb sb-gold sb-lg when-in" href="/dashboard#d/q/NDA20220904095">Open this exact question in your dashboard</a><a class="sb sb-gold sb-lg when-out" data-login data-next="#d/q/NDA20220904095" href="/?login=1" rel="nofollow">Open this exact question in your dashboard</a><a class="sb sb-pri sb-lg qp-alt" href="/maths/definite-integration">Definite Integration and Area Under the Curve: chapter guide</a></p></section>
-</main><aside class="qp-side" aria-label="Most important questions"></aside></div>
+</main><aside class="qp-side" aria-label="Most important questions"><div class="side-box promo-box"><p class="side-title">Downloads</p><a class="promo-i" href="/dashboard#d/pyq"><span class="promo-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 12v6M9 15l3 3 3-3"/></svg></span><span><b>Download chapterwise, topicwise, yearwise PDF of any question paper</b><small>Choose an exam, then a chapter, a topic or a year, and download it in one click.</small></span></a></div></aside></div>
 <footer class="sf"><div class="swrap"><p>&copy; अंक-IT Mathematics Dashboard &middot; <a href="/maths">Maths chapters</a> &middot; <a href="/exams">Exams</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a></p></div></footer>
 </body>
 </html>

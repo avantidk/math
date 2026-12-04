@@ -63,6 +63,45 @@ BOOK = svg('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5zM19 19v2H6M9 8h6
 ARROW = svg('<path d="M5 12h14M13 6l6 6-6 6"/>', 20)
 CHECK = svg('<path d="M20 6 9 17l-5-5"/>', 20)
 
+# ---------- social channels (owner's order, 5 Dec 2026): the same list on every public page (footer, Contact, About, JSON-LD sameAs), /q/ pages (q/chrome.js) and the apps (chrome.js) ----------
+PHONE, PHONE_SHOW = '+918445151733', '+91 84451 51733'
+SOCIAL = [  # (name, link, label, icon path drawn on a 24 x 24 grid with currentColor)
+    ('Instagram', 'https://www.instagram.com/unkganit', '@unkganit', '<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/>'),
+    ('Facebook', 'https://www.facebook.com/unkganit', 'unkganit', '<path fill="currentColor" d="M13.5 21v-7.5H16l.5-3h-3V8.6c0-.9.3-1.6 1.6-1.6h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.3H8v3h2.5V21z"/>'),
+    ('YouTube', 'https://www.youtube.com/@unkganit', '@unkganit', '<path fill="currentColor" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8zM10 15V9l5.2 3z"/>'),
+    ('WhatsApp channel', 'https://whatsapp.com/channel/0029VbEKNRW9WtBwyAihHy0T', 'WhatsApp channel', '<path fill="currentColor" d="M12 2.5a9.4 9.4 0 0 0-8.1 14.2L2.5 21.5l4.9-1.3A9.4 9.4 0 1 0 12 2.5zm0 17.1a7.7 7.7 0 0 1-3.9-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A7.7 7.7 0 1 1 12 19.6zm4.3-5.8c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8.9-.3.2-.5 0a6.3 6.3 0 0 1-3.1-2.7c-.2-.4.2-.4.7-1.2.1-.1 0-.3 0-.4l-.7-1.7c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/>'),
+    ('Email', 'mailto:' + CONTACT_EMAIL, CONTACT_EMAIL, '<rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="m3.5 7 8.5 6 8.5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>'),
+    ('Phone', 'tel:' + PHONE, PHONE_SHOW, '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M5 3.5h3.2l1.6 4.2-2 1.3a11 11 0 0 0 5.2 5.2l1.3-2 4.2 1.6V17a2.5 2.5 0 0 1-2.7 2.5A15.5 15.5 0 0 1 2.5 6.2 2.5 2.5 0 0 1 5 3.5z"/>'),
+]
+SAME_AS = [u for n, u, _, _ in SOCIAL if u.startswith('https://')]
+
+def social_row(cls='soc', labels=False):
+    """The row of channel icons (never underlined, opens in a new tab except mail and phone)."""
+    def one(n, u, lab, d):
+        ext = '' if u.startswith(('mailto:', 'tel:')) else ' target="_blank" rel="noopener me"'
+        return (f'<a class="soc-a" href="{E(u)}"{ext} aria-label="{E(n)}" title="{E(n)}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">{d}</svg>'
+                + (f'<span>{E(lab)}</span>' if labels else '') + '</a>')
+    return f'<div class="{cls}">' + ''.join(one(*x) for x in SOCIAL) + '</div>'
+
+# ---------- self-promotion (owner's order, 5 Dec 2026): downloads live in the dashboard (Premium); a public page only points there, never lists questions ----------
+PROMOS = [  # (title, line, dashboard address)
+    ('We provide the cleanest PDFs, PPTs and DOCX files', 'Print-ready papers, DPPs and slides with neat equations and full solutions.', 'dashboard#d/pyq'),
+    ('Download PDF of JEE Main Previous Year Questions', 'Every JEE Main paper from 2002 to 2026 as a clean PDF, with answer key and solutions.', 'dashboard#d/pyq/jee-main'),
+    ('Download chapterwise, topicwise, yearwise PDF of any question paper', 'Choose an exam, then a chapter, a topic or a year, and download it in one click.', 'dashboard#d/pyq'),
+]
+PROMO_IC = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 12v6M9 15l3 3 3-3"/></svg>'
+
+def promo_side(up, k=None):
+    """One promotion box for a sidebar; k picks which one (default: all three, short)."""
+    items = PROMOS if k is None else [PROMOS[k]]
+    li = ''.join(f'<a class="promo-i" href="{up}{h}"><span class="promo-ic">{PROMO_IC}</span><span><b>{E(t)}</b><small>{E(x)}</small></span></a>' for t, x, h in items)
+    return f'<div class="side-box promo-box"><p class="side-title">Downloads</p>{li}</div>'
+
+def promo_band(up):
+    """A wide band of the three promotions (home page and the bottom of chapter and exam pages)."""
+    cards = ''.join(f'<a class="promo-c" href="{up}{h}"><span class="promo-ic">{PROMO_IC}</span><b>{E(t)}</b><small>{E(x)}</small><span class="promo-go">Open in your dashboard &rarr;</span></a>' for t, x, h in PROMOS)
+    return f'<section class="promo-band" aria-label="Downloads"><div class="promo-grid">{cards}</div></section>'
+
 
 # ---------- exams (counts come from .github/scripts/exam-stats.json, made by exam_stats.py; only numbers, no questions) ----------
 STATS = json.load(open('.github/scripts/exam-stats.json', encoding='utf-8'))
@@ -338,7 +377,7 @@ def footer(depth, up=None, share=False):
     ex = ''.join(f'<li><a href="{up}exams/{e[2]}/">{E(e[1])}</a></li>' for e in EXAMS[:4])
     return f"""<footer class="sf"><div class="swrap">
 <div class="sf-grid">
-<div><img src="{up}img/ankit-logo-dark-sm.png?v={VER}" alt="अंक-IT Mathematics Dashboard logo" width="139" height="52"><p>Math practice for Class 11 and 12 and for JEE, KCET, NDA and IAT: a {BANK_N} question bank with full solutions, past papers from 2000, DPPs, handwritten handouts and NTA-style online tests.</p>{SHARE_FOOT if share else ''}</div>
+<div><img src="{up}img/ankit-logo-dark-sm.png?v={VER}" alt="अंक-IT Mathematics Dashboard logo" width="139" height="52"><p>Math practice for Class 11 and 12 and for JEE, KCET, NDA and IAT: a {BANK_N} question bank with full solutions, past papers from 2000, DPPs, handwritten handouts and NTA-style online tests.</p><p class="sf-h sf-fh">Follow us</p>{social_row('soc soc-foot')}{SHARE_FOOT if share else ''}</div>
 <div><p class="sf-h">Explore</p><ul><li><a href="{up}maths/">Math chapters</a></li><li><a href="{up}syllabus-priority/">Syllabus priority</a></li><li><a href="{up}exams/">All exams</a></li><li><a href="{up}resources/questions-analysis/">Questions analysis</a></li><li><a href="{up}resources/paper-wise-analysis/">Paper wise analysis</a></li><li><a href="{up}resources/important-exams/">Important exams after Class 12</a></li><li><a href="{a("#features")}">Feature overview</a></li><li><a href="{a("#plans")}">Plans and pricing</a></li><li><a href="{a("#faq")}">Common questions</a></li></ul></div>
 <div><p class="sf-h">Company</p><ul><li><a href="{up}about/">About us</a></li><li><a href="{up}contact/">Contact us</a></li><li><a href="{up}privacy/">Privacy policy</a></li><li><a href="{up}terms/">Terms of use</a></li><li><a href="{up}refund-policy/">Refund policy</a></li></ul></div>
 </div>
@@ -353,9 +392,10 @@ def aside(depth, current=None, up=None):
     chs = ''.join(f'<li><a href="{up}maths/{slug(c)}/"><span>{E(short(c))}</span><small>{c["m"]} Main</small></a></li>' for c in pop)
     return (f'<aside class="pg-side" aria-label="Sidebar"><div class="side-box side-share"><p class="side-title">Share this page</p><div class="share" data-share></div></div><div class="side-cta"><p class="side-title">Practise free</p><p>Question bank, DPPs, past papers and tests, with full solutions.</p>'
             f'<a class="sb sb-gold when-out" data-login href="#login" rel="nofollow">Login or register</a><a class="sb sb-gold when-in" href="{up}dashboard">Open your dashboard</a></div>'
+            f'{promo_side(up)}'
             f'<div class="side-box"><p class="side-title">Exams</p><ul class="side-list">{ex}</ul></div>'
             f'<div class="side-box"><p class="side-title">Popular chapters</p><ul class="side-list side-ch">{chs}</ul><a class="side-more" href="{up}maths/">All chapters &rarr;</a></div>'
-            f'<div class="side-box side-help"><p class="side-title">Need help?</p><p>Questions about signing in, plans or a question in the bank?</p><a href="{up}contact/">Contact us &rarr;</a></div></aside>')
+            f'<div class="side-box side-help"><p class="side-title">Need help?</p><p>Questions about signing in, plans or a question in the bank?</p><a href="{up}contact/">Contact us &rarr;</a></div><div class="side-box"><p class="side-title">Follow us</p>{social_row('soc soc-side')}</div></aside>')
 
 def grid(main_html, depth, current=None, cls_='', up=None):
     return f'<div class="swrap pg-grid"><main id="main" class="pg-main {cls_}">{main_html}</main>{aside(depth, current, up)}</div>'
@@ -1051,7 +1091,7 @@ def about_page():
 <h2>What we believe</h2>
 <div class="ab-vals">{vals_html}</div>
 <h2>The person behind it</h2>
-<div class="ab-person"><span class="ab-av" aria-hidden="true">AK</span><div><h3>Ankit Kamboj</h3><p>Ankit is a math teacher and the creator of अंक-IT. He builds and maintains the dashboard so that students can practise the questions that matter for each chapter, and teachers can set tests and see results without extra tools.</p><p><a class="sb sb-pri" href="../contact/">Get in touch</a></p></div></div>
+<div class="ab-person"><span class="ab-av" aria-hidden="true">AK</span><div><h3>Ankit Kamboj</h3><p>Ankit is a math teacher and the creator of अंक-IT. He builds and maintains the dashboard so that students can practise the questions that matter for each chapter, and teachers can set tests and see results without extra tools.</p><p><a class="sb sb-pri" href="../contact/">Get in touch</a></p>{social_row('soc soc-about')}</div></div>
 """
     return info_page('about', 'About Us: Free-to-Start JEE Math Practice | अंक-IT', 'About us', 'About अंक-IT Mathematics Dashboard: a free-to-start JEE math question bank with past papers, DPPs, handouts and online tests, built by Ankit Kamboj.', inner, 'AboutPage')
 
@@ -1077,6 +1117,8 @@ def contact_page():
     check_html = ''.join(f'<li>{CHECK}<span>{E(c)}</span></li>' for c in check)
     inner = f"""<p class="ab-lead">We read every message about the dashboard. Pick the topic that fits best and we will open an email that is ready to fill in.</p>
 <div class="ct-main"><span class="ct-ic">{I('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>', 30)}</span><div><p class="ct-k">Write to us</p><p class="ct-mail">{MAIL}</p><p class="pg-fine">Replies come from this same address. Please check your spam folder if you are waiting for one.</p></div></div>
+<h2>Find us on</h2>
+{social_row('soc soc-list', labels=True)}
 <h2>How can we help?</h2>
 <div class="ct-grid">{cards}</div>
 <div class="ct-two"><div><h2>Before you write</h2><p>A few details help us answer you faster:</p><ul class="ticks">{check_html}</ul></div>
@@ -1307,6 +1349,7 @@ def home_block():
 <ul class="ticks">{tick(['Create tests from DPPs, PYQs or your own selection', 'One link for the whole class, with an exam window', 'Ranks, averages and question-wise analysis', 'Students register themselves and choose your school'])}</ul>
 <a class="sb sb-pri when-out" data-login href="#login" rel="nofollow">Login as a teacher</a><a class="sb sb-pri when-in" href="dashboard">Go to my dashboard</a></div>
 <div class="report" aria-hidden="true"><p class="report-h">Class result · Mock Test 3</p><small>Top scorers · example</small>{rep}</div></div></section>
+<section class="sec sec-promo"><div class="swrap"><div class="sec-head"><span class="kick">Downloads</span><h2>Clean PDFs, PPTs and DOCX files</h2><p>Download any question paper chapterwise, topicwise or yearwise from your dashboard.</p></div>{promo_band('')}</div></section>
 <section class="sec" id="plans"><div class="swrap"><div class="sec-head"><span class="kick">Plans</span><h2>Start free. Upgrade when you are ready.</h2><p>Premium is a one-year membership. Avanti students and teachers get it free.</p></div>{plans}</div></section>
 <section class="sec sec-alt" id="faq"><div class="swrap"><div class="sec-head"><span class="kick">FAQ</span><h2>Frequently asked questions</h2></div><div class="faq">{faq_html}</div></div></section>
 <section class="cta"><h2>Ready to practise smarter?</h2><p>Create your free account and start with any chapter today.</p><a class="sb sb-gold sb-lg when-out" data-login href="#login" rel="nofollow">Login or register</a><a class="sb sb-gold sb-lg when-in" href="dashboard">Continue to the dashboard</a></section>
@@ -1488,7 +1531,7 @@ def main():
     write('index.html', page('Math Question Bank, PYQs, DPPs | अंक-IT', 'Free math practice for Class 11 and 12: question bank with solutions, PYQs, DPPs, handouts and online tests for JEE, KCET, NDA and IAT.', SITE + '/', home_block(), 0,
         jsonld=[{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": SITE + "/#site", "url": SITE + "/", "name": "अंक-IT Mathematics Dashboard", "inLanguage": LANG},
         {"@type": "FAQPage", "@id": SITE + "/#faq", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}} for q, ans in FAQ]},
-        {"@type": "EducationalOrganization", "@id": SITE + "/#org", "name": "अंक-IT Mathematics", "url": SITE + "/", "logo": SITE + "/img/icon/icon-180.png", "description": "Math question bank, previous-year papers, DPPs, handouts and online tests for Class 11 and 12."}]}], raw=True))
+        {"@type": "EducationalOrganization", "@id": SITE + "/#org", "name": "अंक-IT Mathematics", "url": SITE + "/", "logo": SITE + "/img/icon/icon-180.png", "description": "Math question bank, previous-year papers, DPPs, handouts and online tests for Class 11 and 12.", "email": CONTACT_EMAIL, "telephone": PHONE, "sameAs": SAME_AS}]}], raw=True))
     if ERRORS: raise SystemExit('build_seo: fix these titles / descriptions (they are never cut automatically):\n  ' + '\n  '.join(dict.fromkeys(ERRORS)))
     print('built', len(CH), 'chapter pages +', len(EXAMS), 'exam pages + hubs + about/contact/privacy/terms + sitemap + robots + home page')
 

@@ -33,10 +33,23 @@ function themeInit() {
   apply(now());
   const b = document.getElementById('themeBtn'); if (b) b.addEventListener('click', () => { const m = now() === 'dark' ? 'light' : 'dark'; apply(m); try { localStorage.setItem(THEME_KEY, m); } catch (e) { /* optional */ } });
 }
-const FOOT_CSS = '.app-foot{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 14px;margin:28px auto 0;padding:14px 16px 20px;border-top:1px solid var(--color-border-line,rgba(128,128,128,.28));font-size:12px;line-height:1.4;letter-spacing:.02em;color:var(--color-fg-muted,#6b7280)}.app-foot .af-brand{font-weight:600;order:3;flex-basis:100%;text-align:center;margin-top:8px}.app-foot .af-ver::before{display:none!important}.app-foot .af-ver:not(:empty)::before,.app-foot .af-link:not(:empty)::before{content:"|";margin-right:14px;opacity:.45}.app-foot .qb-sstat-link{font:inherit;color:inherit;text-decoration:none;cursor:pointer;border-bottom:1px dotted currentColor;padding:0}.app-foot .qb-sstat-link:hover{color:var(--color-fg,#111);border-bottom-style:solid}';
+const FOOT_CSS = '.app-foot{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 14px;margin:28px auto 0;padding:14px 16px 20px;border-top:1px solid var(--color-border-line,rgba(128,128,128,.28));font-size:12px;line-height:1.4;letter-spacing:.02em;color:var(--color-fg-muted,#6b7280)}.app-foot .af-brand{font-weight:600;order:3;flex-basis:100%;text-align:center;margin-top:8px}.app-foot .af-ver::before{display:none!important}.app-foot .af-ver:not(:empty)::before,.app-foot .af-link:not(:empty)::before{content:"|";margin-right:14px;opacity:.45}.app-foot .qb-sstat-link{font:inherit;color:inherit;text-decoration:none;cursor:pointer;border-bottom:1px dotted currentColor;padding:0}.app-foot .qb-sstat-link:hover{color:var(--color-fg,#111);border-bottom-style:solid}.app-foot .af-soc{order:4;flex-basis:100%;display:flex;justify-content:center;gap:8px;margin-top:6px}.app-foot .af-soc a{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;color:inherit;text-decoration:none;background:var(--color-bg-subtle,rgba(128,128,128,.1))}.app-foot .af-soc a:hover{color:var(--color-fg,#111);background:var(--color-border-line,rgba(128,128,128,.22))}';
+/* social channels (owner's order, 5 Dec 2026): the same list as the public pages (build_seo.py SOCIAL) */
+const SOCIAL = [
+  ['Instagram', 'https://www.instagram.com/unkganit', '<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/>'],
+  ['Facebook', 'https://www.facebook.com/unkganit', '<path fill="currentColor" d="M13.5 21v-7.5H16l.5-3h-3V8.6c0-.9.3-1.6 1.6-1.6h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.3H8v3h2.5V21z"/>'],
+  ['YouTube', 'https://www.youtube.com/@unkganit', '<path fill="currentColor" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8zM10 15V9l5.2 3z"/>'],
+  ['WhatsApp channel', 'https://whatsapp.com/channel/0029VbEKNRW9WtBwyAihHy0T', '<path fill="currentColor" d="M12 2.5a9.4 9.4 0 0 0-8.1 14.2L2.5 21.5l4.9-1.3A9.4 9.4 0 1 0 12 2.5zm0 17.1a7.7 7.7 0 0 1-3.9-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A7.7 7.7 0 1 1 12 19.6zm4.3-5.8c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8.9-.3.2-.5 0a6.3 6.3 0 0 1-3.1-2.7c-.2-.4.2-.4.7-1.2.1-.1 0-.3 0-.4l-.7-1.7c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/>'],
+  ['Email', 'mailto:unkganit@gmail.com', '<rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="m3.5 7 8.5 6 8.5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>'],
+  ['Phone +91 84451 51733', 'tel:+918445151733', '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M5 3.5h3.2l1.6 4.2-2 1.3a11 11 0 0 0 5.2 5.2l1.3-2 4.2 1.6V17a2.5 2.5 0 0 1-2.7 2.5A15.5 15.5 0 0 1 2.5 6.2 2.5 2.5 0 0 1 5 3.5z"/>']
+];
+function social() {
+  return h('span', { class: 'af-soc' }, SOCIAL.map(([n, u, d]) => h('a', { href: u, 'aria-label': n, title: n, target: /^(mailto|tel):/.test(u) ? null : '_blank', rel: /^(mailto|tel):/.test(u) ? null : 'noopener', html: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">' + d + '</svg>' })));
+}
 function footer() {
   if (!document.getElementById('app-foot-css')) { const st = document.createElement('style'); st.id = 'app-foot-css'; st.textContent = FOOT_CSS; document.head.append(st); }
   return h('footer', { class: 'app-foot', id: 'appFoot' },
+    social(),
     h('span', { class: 'af-brand' }, 'Made with ', h('span', { class: 'af-heart', style: 'color:#e11d48', 'aria-label': 'love', text: '♥' }), ' by Ankit'),
     h('span', { class: 'af-ver', id: 'appFootSite' }), h('span', { class: 'af-ver', id: 'appFootVer' }), h('span', { class: 'af-link', id: 'appFootLink' }));
 }
@@ -47,5 +60,5 @@ function footerInit() {
   const open = () => { if (window.AvantiPortal) window.AvantiPortal.showChangelog(); };
   f.addEventListener('click', open); f.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
 }
-window.AvantiChrome = Object.freeze({ ICON, NAV, QB_ITEMS, head, home, themeBtn, tools, nav, footer, footerInit, themeInit });
+window.AvantiChrome = Object.freeze({ ICON, NAV, QB_ITEMS, SOCIAL, head, home, themeBtn, tools, nav, footer, footerInit, themeInit });
 })();

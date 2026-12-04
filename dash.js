@@ -408,7 +408,12 @@ function viewHome() {
   const track = h('div', { class: 'dh-track' }, PICKS.map(pk => h('a', { class: 'dh-pk', href: '#d/pick/' + pk.k, style: '--tone:' + pk.tone }, h('span', { class: 'dh-pk-ic', html: pk.icon }), h('b', { text: pk.t }), h('small', { text: pk.s }), h('span', { class: 'dh-pn', text: num(pk.pool().length) + ' questions ›' }))));
   const arrow = (dir, ic) => h('button', { type: 'button', class: 'dh-ar dh-ar-' + dir, 'aria-label': dir === 'l' ? 'Previous' : 'Next', html: ic, onclick: () => track.scrollBy({ left: dir === 'l' ? -280 : 280, behavior: 'smooth' }) });
   car.append(arrow('l', IC.back), track, arrow('r', IC.chev));
-  main(hero, strip, h('h3', { class: 'dh-h', text: 'Special picks' }), car, h('h3', { class: 'dh-h', text: 'Practise' }), cards, h('div', { class: 'dh-two' }, prog, rec));
+  /* self-promotion (owner's order, 5 Dec 2026): the downloads that live in the PYQ pages */
+  const PROMO = [['We provide the cleanest PDFs, PPTs and DOCX files', 'Print-ready papers, DPPs and slides with neat equations and full solutions.', '#d/pyq'],
+    ['Download PDF of JEE Main Previous Year Questions', 'Every JEE Main paper as a clean PDF, with answer key and solutions.', '#d/pyq/jee-main'],
+    ['Download chapterwise, topicwise, yearwise PDF of any question paper', 'Pick an exam, then a chapter, a topic or a year, and download it in one click.', '#d/pyq']];
+  const promo = h('section', { class: 'dh-promo', 'aria-label': 'Downloads' }, PROMO.map(([t, x, href]) => h('a', { class: 'dh-pr', href }, h('span', { class: 'dh-pr-ic', html: IC.down || IC.list }), h('b', { text: t }), h('small', { text: x }), h('span', { class: 'dh-pr-go', text: 'Open ›' }))));
+  main(hero, strip, h('h3', { class: 'dh-h', text: 'Special picks' }), car, h('h3', { class: 'dh-h', text: 'Practise' }), cards, h('h3', { class: 'dh-h', text: 'Downloads' }), promo, h('div', { class: 'dh-two' }, prog, rec));
 }
 
 /* ---------- Step 2: exams (PYQ path) ---------- */

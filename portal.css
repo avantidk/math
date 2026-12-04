@@ -1360,3 +1360,7 @@ th[aria-sort="ascending"] .pt-sort::after { content: " \25B2"; font-size: .75em;
 }
 /* owner's rule: never underline clickable things (focus rings stay) */
 a, a:hover, a:focus, button, [role=button] { text-decoration: none !important; }
+/* mobile number field (5 Dec 2026) */
+.pt-mob { display: flex; align-items: stretch; }
+.pt-mob-cc { display: grid; place-items: center; padding: 0 12px; border: 1px solid var(--rule); border-right: 0; border-radius: 10px 0 0 10px; background: var(--paper-2, rgba(128,128,128,.08)); font-weight: 600; font-size: 14px; }
+.pt-mob .pt-in { border-radius: 0 10px 10px 0; }

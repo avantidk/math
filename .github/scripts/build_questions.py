@@ -349,7 +349,7 @@ def build(work, qid, man=None):
     widget = ''
     if ex and os.environ.get('NOWIDGET') != '1':
         widget = (f'<div class="qp-card qp-wid" data-w="{ex[0]}" data-self="{slug}"><h2 class="qp-h"><a href="../../most-important/{ex[0]}/">Most Important {ex[1]} Ques</a></h2><ol class="qp-wl"></ol></div>')
-    side = f'''<aside class="qp-side" aria-label="Most important questions">{widget}</aside>'''
+    side = f'''<aside class="qp-side" aria-label="Most important questions">{widget}{B.promo_side('../../', 1 if r.get('exam') in ('JEE Main', 'AIEEE') else 2)}</aside>'''
     body = f'''<section class="pg-hero"><div class="swrap"><nav class="pg-crumbs" aria-label="Breadcrumb">{crumbs}</nav><h1>{E(h1)}</h1>
 <p class="qp-meta">{E(exam_h)} &middot; {E(where)} &middot; {E(topic or c["name"])} &middot; Level {E(r.get("difficulty", ""))}</p></div></section>
 <div class="swrap qp-wrap"><main id="main" class="qp-main">

@@ -539,8 +539,16 @@ declare
   inv public.teacher_invites;
 begin
   select avanti_id into v_av from public.pending_avanti where email = lower(new.email) and created_at > now() - interval '5 minutes';
-  if v_av is null and v_provider <> 'google' then
-    raise exception 'Only Google sign-in is allowed on this site';
+  -- Google and Discord (owner's order, 5 Dec 2026) sign in with OAuth; Telegram accounts are made only by the Edge Function telegram-login
+  -- (service role), which marks them in app_metadata (a user can never set app_metadata) and gives them a placeholder address
+  if v_av is null and v_provider not in ('google', 'discord', 'telegram') then
+    raise exception 'Please sign in with Google, Discord or Telegram';
+  end if;
+  if v_provider = 'telegram' then
+    insert into public.profiles (id, email, full_name, telegram_id)
+    values (new.id, null, left(nullif(trim(new.raw_user_meta_data->>'full_name'), ''), 120), (new.raw_app_meta_data->>'telegram_id')::bigint)
+    on conflict (id) do nothing;
+    return new;
   end if;
   if v_av is not null then
     select * into a from public.student_allowlist where avanti_id = v_av and source = 'avanti';
@@ -602,6 +610,10 @@ create trigger on_auth_identity_saved after insert or update on auth.identities
 -- "From where did you get to know about us?" (asked once, after the first sign-in)
 alter table public.profiles add column if not exists heard_from text;
 alter table public.profiles add column if not exists heard_other text;
+-- Mobile number (owner's order, 5 Dec 2026): asked after sign-up, changeable in the profile. Stored as +91 and 10 digits.
+alter table public.profiles add column if not exists mobile text check (mobile ~ '^\+91[6-9][0-9]{9}$');
+-- Telegram sign-in (owner's order, 5 Dec 2026): Telegram gives no email, only its own user id. Written only by the Edge Function telegram-login.
+alter table public.profiles add column if not exists telegram_id bigint unique;
 
 create or replace function public.my_profile() returns json
 language plpgsql security definer set search_path = public as $$
@@ -618,6 +630,7 @@ begin
     'class', p.class, 'stream', p.stream, 'category', p.category, 'gender', p.gender, 'batch', p.batch, 'session', p.session,
     'avanti_id', p.avanti_id, 'is_avanti', p.is_avanti, 'heard_from', p.heard_from, 'heard_other', p.heard_other,
     'dob', p.dob, 'registered_at', p.created_at, 'premium_since', p.premium_since,
+    'mobile', p.mobile, 'telegram', p.telegram_id is not null,
     'can_create_tests', public.admin_of(p) or ((p.is_staff or p.role = 'teacher') and public.approved_school(p) is not null),
     'can_manage_students', p.is_staff or (p.role = 'teacher' and public.plan_of(p) = 'premium'),
     'price_paise', public.price_paise(p.role),
@@ -704,6 +717,20 @@ begin
      or (me.role = 'student' and (me.class is null or me.stream is null or me.category is null or me.gender is null)) then
     raise exception 'Please fill in every field. All details are required.';
   end if;
+  return public.my_profile();
+end $$;
+
+-- The signed-in user's own mobile number: Indian mobile, 10 digits starting 6 to 9 (a leading +91, 91 or 0 and spaces or dashes are allowed).
+-- An empty value removes it. Changeable at any time by the user.
+create or replace function public.set_my_mobile(p_mobile text) returns json
+language plpgsql security definer set search_path = public as $$
+declare v text := regexp_replace(coalesce(p_mobile, ''), '[\s()-]', '', 'g');
+begin
+  if auth.uid() is null then raise exception 'Please sign in again'; end if;
+  if v = '' then update public.profiles set mobile = null, updated_at = now() where id = auth.uid(); return public.my_profile(); end if;
+  v := regexp_replace(v, '^(\+91|91|0)(?=[6-9][0-9]{9}$)', '');
+  if v !~ '^[6-9][0-9]{9}$' then raise exception 'Please enter a 10-digit Indian mobile number.'; end if;
+  update public.profiles set mobile = '+91' || v, updated_at = now() where id = auth.uid();
   return public.my_profile();
 end $$;
 
@@ -1823,7 +1850,7 @@ begin
   return (select coalesce(json_agg(json_build_object('id', p.id, 'full_name', p.full_name, 'email', p.email, 'school', p.school,
             'approved', public.admin_of(p) or p.school_approved, 'is_staff', p.is_staff, 'is_admin', public.admin_of(p), 'approved_at', p.school_approved_at, 'approved_by', p.school_approved_by, 'note', p.school_note,
             'plan', public.plan_of(p), 'plan_label', public.plan_label(p), 'premium_until', p.premium_until, 'created_at', p.created_at,
-            'registered_at', p.created_at, 'premium_since', p.premium_since,
+            'registered_at', p.created_at, 'premium_since', p.premium_since, 'mobile', p.mobile,
             'heard_from', case when p.heard_from = 'Other' then 'Other: ' || coalesce(p.heard_other, '') else p.heard_from end,
             'school_known', exists (select 1 from public.student_allowlist a where lower(a.school) = lower(p.school)),
             'students', (select count(*) from public.student_allowlist a where lower(a.school) = lower(p.school)),
@@ -2922,13 +2949,13 @@ begin
            case when nullif(trim(coalesce(a.school, '')), '') is null then 'unassigned' else 'approved' end as school_status,
            case when p.id is not null then public.plan_label(p) when a.source = 'avanti' then 'avanti' when a.premium_until > now() then 'premium' else 'free' end as plan_label,
            coalesce(p.premium_until, a.premium_until) as premium_until, a.created_at, true as complete,
-           coalesce(p.created_at, a.created_at) as registered_at, p.premium_since
+           coalesce(p.created_at, a.created_at) as registered_at, p.premium_since, p.mobile
       from public.student_allowlist a left join public.profiles p on p.avanti_id = a.avanti_id
     union all
     select null, p.full_name, p.class, p.stream, p.category, p.gender, p.session, 'google', p.id, p.email, p.dob, p.school, p.heard_from, p.heard_other,
            case when nullif(trim(coalesce(p.school, '')), '') is null or lower(trim(p.school)) in ('not in school', 'not working') then 'unassigned'
                 when p.school_approved then 'approved' else 'pending' end,
-           public.plan_label(p), p.premium_until, p.created_at, p.role is not null, p.created_at, p.premium_since
+           public.plan_label(p), p.premium_until, p.created_at, p.role is not null, p.created_at, p.premium_since, p.mobile
       from public.profiles p where (p.role = 'student' or p.role is null) and p.avanti_id is null and not coalesce(p.is_staff, false)),
   perf as (
     select user_id, count(*) as tests, round(avg(100.0 * score / nullif(max_score, 0)), 1) as avg_pct, max(submitted_at) as last_at
@@ -2938,7 +2965,7 @@ begin
            'gender', st.gender, 'session', st.session, 'source', st.source, 'avanti', st.source = 'avanti', 'dob', st.dob, 'user_id', st.user_id, 'email', st.email,
            'school', st.school, 'school_status', st.school_status, 'complete', st.complete,
            'plan_label', st.plan_label, 'premium_until', st.premium_until, 'signed_in', st.user_id is not null, 'created_at', st.created_at,
-           'registered_at', st.registered_at, 'premium_since', st.premium_since,
+           'registered_at', st.registered_at, 'premium_since', st.premium_since, 'mobile', st.mobile,
            'heard_from', case when st.hf = 'Other' then 'Other: ' || coalesce(st.ho, '') else st.hf end,
            'tests', coalesce(pf.tests, 0), 'avg_pct', pf.avg_pct, 'last_at', pf.last_at) order by st.created_at desc), '[]'::json)
     into res from st left join perf pf on pf.user_id = st.user_id;
@@ -3056,7 +3083,7 @@ revoke execute on all functions in schema public from public, anon, authenticate
 grant execute on function public.ping(), public.support_contact() to anon, authenticated;
 grant execute on function public.plan_of(public.profiles), public.my_plan(), public.is_staff(), public.can_create_tests(),
   public.norm_class(text), public.norm_stream(text), public.norm_category(text), public.norm_gender(text), public.session_for(text, timestamptz),
-  public.my_profile(), public.set_my_role(text), public.update_my_profile(text, text, text, text, text, text, text, text, date),
+  public.my_profile(), public.set_my_role(text), public.update_my_profile(text, text, text, text, text, text, text, text, date), public.set_my_mobile(text),
   public.list_available_tests(), public.test_info(text), public.start_attempt(text),
   public.save_attempt(uuid, jsonb, integer), public.submit_attempt(uuid, jsonb, integer), public.skip_reading(uuid),
   public.create_personal_test(text, integer, numeric, numeric, jsonb, text, text, text, integer), public.marking_schemes(), public.paper_scheme(text), public.admin_set_paper_scheme(text, text, integer, jsonb), public.personal_overview(), public.my_rank(uuid), public.link_ranking(uuid),

@@ -330,12 +330,19 @@ function profileForm(p, o) {
   const keys = newUser ? keys0.concat('heard_from') : keys0;
   const heardBox = () => (p.heard_from ? ro('From where you got to know about us', p.heard_from + (p.heard_from === 'Other' && p.heard_other ? ': ' + p.heard_other : '')) : h('div', {}, h('label', { class: 'pt-fld', for: 'pfHeard' }, h('span', {}, 'From where did you get to know about us?', newUser ? h('b', { class: 'pt-req', text: ' *' }) : null), F.heard_from), heardOtherBox));
   const box = k => (k === 'heard_from' ? heardBox() : k === 'school' && locked(k) ? schoolBox(p) : locked(k) ? ro(LBL[k], p[k]) : fld(LBL[k], F[k], k === 'school' ? (student ? 'Used for your rank within your school. Not in the list? Choose "Other" and write it.' : 'Not in the list? Choose "Other" and write it.') : null));
+  /* mobile number (owner's order, 5 Dec 2026): asked once the account is made (required on the first form), changeable at any time */
+  const shownMob = String(p.mobile || '').replace(/^\+91/, '');
+  const mobIn = h('input', { id: 'pfMobile', class: 'pt-in', type: 'tel', inputmode: 'numeric', maxlength: 14, placeholder: '10-digit mobile number', value: shownMob, autocomplete: 'tel-national' });
+  const mobBox = h('label', { class: 'pt-fld', for: 'pfMobile' }, h('span', {}, 'Mobile number', newUser || !p.mobile ? h('b', { class: 'pt-req', text: ' *' }) : null), h('div', { class: 'pt-mob' }, h('span', { class: 'pt-mob-cc', text: '+91' }), mobIn), h('small', { text: 'Used only to reach you about your account. You can change it any time.' }));
+  const mobVal = () => mobIn.value.replace(/[\s()-]/g, '').replace(/^(\+91|91|0)(?=[6-9]\d{9}$)/, '');
   const btn = h('button', { type: 'submit', class: 'btn pri' + (o.big ? ' pt-big' : ''), text: o.submitText || 'Save profile' });
   return h('form', { class: 'pt-form', onsubmit: async e => {
     e.preventDefault(); msg.textContent = ''; msg.className = 'pt-msg';
     const miss = keys.filter(k => !val(k));
     if (!p.heard_from && F.heard_from.value === 'Other' && !heardOther.value.trim()) { msg.textContent = 'Please type where you got to know about us.'; msg.classList.add('bad'); return; }
-    if (miss.length) { msg.textContent = 'Please fill in: ' + miss.map(k => LBL[k]).join(', ') + '. All details are required.'; msg.classList.add('bad'); return; }
+    if (!mobVal() && (newUser || !p.mobile)) miss.push('mobile');
+    if (miss.length) { msg.textContent = 'Please fill in: ' + miss.map(k => LBL[k] || 'Mobile number').join(', ') + '. All details are required.'; msg.classList.add('bad'); return; }
+    if (mobVal() && !/^[6-9]\d{9}$/.test(mobVal())) { msg.textContent = 'Please enter a 10-digit Indian mobile number.'; msg.classList.add('bad'); mobIn.focus(); return; }
     btn.disabled = true; const t0 = btn.textContent; btn.textContent = 'Saving…';
     try {
       const dob = dobIn && dobIn.value ? dobIn.value : null;
@@ -343,13 +350,15 @@ function profileForm(p, o) {
       const args = { p_full_name: val('full_name'), p_school: val('school'), p_class: student ? val('class') : (p.class || null), p_stream: student ? val('stream') : (p.stream || null), p_category: student ? val('category') : null, p_gender: student ? val('gender') : null, p_heard_from: p.heard_from ? null : (F.heard_from.value || null), p_heard_other: p.heard_from ? null : (F.heard_from.value === 'Other' ? heardOther.value.trim() : null) };
       if (dob) args.p_dob = dob;   /* sent only when filled */
       const oldDb = e => /find the function|schema cache/i.test(String(e && e.message));
-      try { await rpc('update_my_profile', args); }
+      const mobChanged = '+91' + mobVal() !== (p.mobile || '+91');
+      if (keys.some(k => !locked(k)) || !student || dob) try { await rpc('update_my_profile', args); }
       catch (e0) {   /* the database has not been updated with the newest fields yet: save the rest of the profile without them */
         if (!oldDb(e0)) throw e0;
         const { p_dob, ...noDob } = args; let saved = false;
         if (p_dob) { try { await rpc('update_my_profile', noDob); saved = true; } catch (e1) { if (!oldDb(e1)) throw e1; } }
         if (!saved) { const { p_heard_from, p_heard_other, ...old } = noDob; await rpc('update_my_profile', old); }
       }
+      if (mobChanged) { try { await rpc('set_my_mobile', { p_mobile: mobVal() }); } catch (e2) { if (!oldDb(e2)) throw e2; } }   /* before the owner runs the new schema.sql, the rest still saves */
       schools(true); await AU().refresh(); msg.textContent = 'Saved.'; msg.classList.add('ok');
       if (o.onSaved) o.onSaved();
     } catch (x) { msg.textContent = 'Could not save: ' + x.message; msg.classList.add('bad'); }
@@ -358,11 +367,11 @@ function profileForm(p, o) {
     box('full_name'), box('school'),
     student ? h('div', { class: 'pt-row2' }, box('class'), box('stream')) : null,
     student ? h('div', { class: 'pt-row2' }, box('category'), box('gender')) : null,
-    dobBox,
+    dobBox, mobBox,
     box('heard_from'),
     student && keys.some(k => locked(k)) ? h('p', { class: 'pt-hint', text: 'Saved details cannot be changed here. To move to another school, use "Request a school change" above. For other details, ask your teacher.' }) : null,
     student && keys.some(k => !locked(k)) ? h('div', { class: 'pt-note pt-warnnote', role: 'note' }, h('b', { text: 'Please check carefully before you continue. ' }), 'Once saved, you cannot change these details yourself. Only the admin can correct them.') : null,
-    keys.some(k => !locked(k)) || !student || dobIn ? h('div', { class: 'pt-actions' }, btn) : null, msg);
+    h('div', { class: 'pt-actions' }, btn), msg);
 }
 /* School once chosen: read-only, with a request to change it (approved by the admin). Only the admin changes their own directly. */
 function schoolBox(p) {

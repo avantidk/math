@@ -216,13 +216,18 @@ from difflib import SequenceMatcher
 
 
 
-def flat(blocks, out=None):
+QUOTED = set()   # id() of the paragraphs that sit inside a block quote (the indented solution steps of some files)
+
+
+def flat(blocks, out=None, quoted=False):
     """top-level blocks -> a flat list of units: ('p', para) | ('cell', [units]) | ('li', [units]) | ('t', table)"""
     out = [] if out is None else out
     for b in blocks:
         t = b['t']
-        if t in ('Para', 'Plain', 'Header'): out.append(('p', b))
-        elif t in ('BlockQuote',): flat(b['c'], out)
+        if t in ('Para', 'Plain', 'Header'):
+            out.append(('p', b))
+            if quoted: QUOTED.add(id(b))
+        elif t in ('BlockQuote',): flat(b['c'], out, True)
         elif t == 'Div': flat(b['c'][1], out)
         elif t in ('OrderedList', 'BulletList'):
             items = b['c'][1] if t == 'OrderedList' else b['c']
@@ -286,12 +291,15 @@ def units_blocks(units):
     return out
 
 
-QS_RE = re.compile(r'^(?:Q\.?\s*)?(\d+)\.\s+\S')
+QS_RE = re.compile(r'^(?:Q\.?\s*)?(\d+)\.(?:\s+\S|\s*$)')   # also a number alone on its line ("6." then a display formula)
 QS2_RE = re.compile(r'^Question\s+(\d+)\b')
 SOLHDR_RE = re.compile(r'^Q(\d+)\.\s*Answer:\s*(.+)$')
 SOLHDR2_RE = re.compile(r'^(\d+)\.\s*\(([A-E])\)\s*Sol\s*:', re.S)   # "1. (D) Sol: ...": the answer and the solution of question 1, in a section after the questions
 ANS_RE = re.compile(r'^(?:Correct\s+)?(?:Answer|Ans)\s*[:.]\s*(.*)$', re.I | re.S)
 SOLSTART_RE = re.compile(r'^Sol\s*[:.]', re.I)
+SOLHDR3_RE = re.compile(r'^Q\.?\s*(\d+)\s*\[\s*Answer\s*:\s*([^\]]+)\]', re.I)   # "Q.2 [Answer: (D)]" + "Sol: ..." lines, in a section after the questions (JEE Main 2026)
+SOLHDR4_RE = re.compile(r'^(\d+)\.\s*(?:Answer\s*[:.]\s*(\(?[A-E]\)?|-?\d+(?:\.\d+)?)\s*[.,|]?\s*)?Sol\s*[:.]', re.I)   # "1. Answer: (D) Sol: ..." / "1. Sol: ..." in a section after the answer key
+KEYQ_RE = re.compile(r'^Q\.?\s*No', re.I)
 
 
 def parse_answer(s):
@@ -452,10 +460,40 @@ def split_lines(u):
     return [{'t': u['t'], 'c': c[:k]}] + ([{'t': u['t'], 'c': rest}] if rest else [])
 
 
+def _box_unwrap(units0):
+    out, k = [], 0
+    while k < len(units0):
+        kind, u = units0[k]
+        if kind == 'table' and len(u) == 1 and len(u[0]) == 1 and k + 1 < len(units0) and units0[k + 1][0] == 'cell':
+            inner = units0[k + 1][1]
+            first = next((plain(x).strip() for kk, x in inner if kk == 'p' and plain(x).strip()), '')
+            if re.match(r'^(?:Answer|Ans|Sol)\s*[:.]', first, re.I):   # a box with the answer and the solution: read it as plain paragraphs
+                out += inner; k += 2; continue
+        out.append((kind, u)); k += 1
+    return out
+
+
 units = []
-for kind, u in units0:
+for kind, u in _box_unwrap(units0):
     if kind == 'p': units += [('p', x) for x in split_lines(u)]
     else: units.append((kind, u))
+
+# the "Verified Answer Key" table: Q. No. | (Orig. No.) | (Section | Type) | Answer, often in 2 or 3 groups side by side. The FILE's numbers.
+KEY = {}
+for kind, u in units:
+    if kind != 'table' or not u: continue
+    rows = [[' '.join(plain(b) for b in c).strip() for c in r] for r in u]
+    hi = next((i for i, r in enumerate(rows[:2]) if r and KEYQ_RE.match(r[0]) and any(re.search(r'Answer', c, re.I) for c in r)), None)
+    if hi is None: continue
+    head = rows[hi]; starts = [i for i, c in enumerate(head) if KEYQ_RE.match(c)]
+    g = starts[1] - starts[0] if len(starts) > 1 else len(head)
+    ac = next(i for i, c in enumerate(head[:g]) if re.search(r'Answer', c, re.I))
+    for r in rows[hi + 1:]:
+        for s0 in range(0, len(r) - g + 1, g):
+            qn = re.match(r'^Q?\.?\s*(\d+)', r[s0].strip())
+            if not qn: continue
+            a = re.sub(r'\(\s*Sec(?:tion)?\.?\s*[A-Z]\s*\)', '', r[s0 + ac]).strip()
+            if a and a not in ('\u2014', '-'): KEY[int(qn.group(1))] = a
 
 
 def dir_numbers(spec):
@@ -467,9 +505,28 @@ def dir_numbers(spec):
 stems, stem_cur = {}, None   # question number -> shared stem text ("Directions for Questions n and m")
 _first = next((int((QS_RE.match(plain(u).strip()) or QS2_RE.match(plain(u).strip())).group(1)) for k, u in units if k == 'p' and (QS_RE.match(plain(u).strip()) or QS2_RE.match(plain(u).strip())) and not DIR_RE.match(plain(u).strip())), 1)
 expected, cur, mode, cur_sol = _first, None, 'pre', None
+_fq = next((u for k, u in units if k == 'p' and (QS_RE.match(plain(u).strip()) or QS2_RE.match(plain(u).strip())) and not DIR_RE.match(plain(u).strip())), None)
+TOP_Q = _fq is not None and id(_fq) not in QUOTED   # the questions are top-level paragraphs: a numbered line inside a quote is a solution step
 skip_cells = 0
+SEC_RE = re.compile(r'^\**\s*SECTION\s+[A-D1-4]\b', re.I)
+END_RE = re.compile(r'^(?:Verified(?: Final)? Answer Key|Answer Key|Step-by-Step Solutions|Detailed Step-by-Step|STEP-BY-STEP|FINAL ANSWER KEY)', re.I)
+skip_box = 0
 for kind, u in units:
     txt = plain(u).strip() if kind == 'p' else ''
+    if kind == 'table' and u:   # a heading box ("Verified Answer Key ...", "Step-by-Step Solutions ...") or the key table itself: the questions are over
+        t0 = ' '.join(plain(b) for b in u[0][0]).strip() if u[0] else ''
+        if END_RE.match(t0) or (KEYQ_RE.match(t0) and any(re.search(r'Answer', ' '.join(plain(b) for b in c), re.I) for c in u[0])):
+            mode = 'skip'; skip_box = sum(len(r) for r in u); continue
+    if kind == 'cell' and skip_box > 0: skip_box -= 1; continue
+    # a section heading ("Section B — Numerical Value Questions (+4 / -1)", alone or in a box) ends the question before it: never part of its last option
+    if kind == 'p' and SEC_RE.match(txt) and len(txt) < 260 and mode in ('q', 'opts', 'sol', 'between', 'pre'):
+        if mode != 'pre': mode = 'between'
+        continue
+    if kind == 'table' and u and len(u) == 1 and len(u[0]) == 1:
+        t0 = ' '.join(plain(b) for b in u[0][0]).strip()
+        if SEC_RE.match(t0) or re.match(r'^Marking Scheme', t0, re.I):
+            if mode != 'pre' and mode != 'sol-section' and mode != 'skip': mode = 'between'
+            skip_box = 1; continue
     if kind == 'p' and DIR_RE.match(txt):
         stem_cur = {'nums': dir_numbers(DIR_RE.match(txt).group(1)), 'blocks': []}; mode = 'stem'; continue
     if mode == 'stem':
@@ -492,10 +549,24 @@ for kind, u in units:
             t0 = blocks_text([rest]) if plain(rest).strip() else ''
             if t0: sols[cur_sol].append(t0)
             continue
+        m3 = SOLHDR3_RE.match(txt)
+        if m3 and int(m3.group(1)) in qs and int(m3.group(1)) not in sols and not qs[int(m3.group(1))]['sol']:
+            cur_sol = int(m3.group(1)); mode = 'sol-section'
+            qs[cur_sol]['ans'], qs[cur_sol]['dual'] = parse_answer(m3.group(2)); sols[cur_sol] = []; solimgs[cur_sol] = []; continue
+        m4 = SOLHDR4_RE.match(txt)
+        if m4 and int(m4.group(1)) in qs and int(m4.group(1)) not in sols and not qs[int(m4.group(1))]['sol'] and (mode in ('skip', 'sol-section') or int(m4.group(1)) < expected - 1):
+            cur_sol = int(m4.group(1)); mode = 'sol-section'; sols[cur_sol] = []; solimgs[cur_sol] = []
+            if m4.group(2): qs[cur_sol]['ans'], qs[cur_sol]['dual'] = parse_answer(m4.group(2))
+            rest = strip_label(u, re.compile(r'^\d+\.\s*(?:Answer\s*[:.]\s*(?:\(?[A-E]\)?|-?\d+(?:\.\d+)?)\s*[.,|]?\s*)?Sol\s*[:.]\s*', re.I))
+            if has_image(rest): solimgs[cur_sol] += images_of(rest); sols[cur_sol].append('{{solfig}}'); rest = strip_images(rest)
+            t0 = blocks_text([rest]) if plain(rest).strip() else ''
+            if t0: sols[cur_sol].append(t0)
+            continue
         if mh and int(mh.group(1)) in qs and qs[int(mh.group(1))].get('ans') is None:
             cur_sol = int(mh.group(1)); mode = 'sol-section'
             qs[cur_sol]['ans'], qs[cur_sol]['dual'] = parse_answer(mh.group(2)); sols[cur_sol] = []; solimgs[cur_sol] = []; continue
         ms = QS_RE.match(txt) or QS2_RE.match(txt)
+        if ms and TOP_Q and mode == 'sol' and id(u) in QUOTED: ms = None   # a numbered step of a solution ("2. 4 - x^2 != 0"), not the next question
         if ms and int(ms.group(1)) == expected and mode != 'sol-section' and (kind == 'p') and not ANS_RE.match(txt):
             n = expected; expected += 1
             first = u if QS2_RE.match(txt) else strip_label(u, re.compile(r'^(?:Q\.?\s*)?\d+\.\s*'))
@@ -633,12 +704,24 @@ recs, solout, figs = [], {}, {}
 TYPEOF = lambda q, o: 'Numerical' if not q['opts'] and re.fullmatch(r'-?\d+(\.\d+)?( to -?\d+(\.\d+)?)?', str(q['ans'] or '')) else ('MSQ' if ',' in str(q['ans'] or '') and q['opts'] else 'MCQ')
 for n in sorted(qs):
     q = qs[n]; i, sc = match[n]; o = old[i]; r = dict(o)
-    typ = 'Matching' if q['cells'] and q['opts'] else TYPEOF(q, o)
-    if q['dual'] and typ == 'MSQ': typ = 'MCQ'
-    opts = [opt_text(x) for x in q['opts']] if typ != 'Numerical' else []
     solraw = '\n'.join(sols.get(n, q['sol']))
     mco = re.search(r'(?mi)^[ \t]*Correct Option\s*[:.]\s*\**\(?([A-E])\)?\**[ \t]*$', solraw)
     if mco and q['ans'] is None: q['ans'] = mco.group(1)
+    if q['ans'] is None:   # "... Correct Option: (A)." / "Hence, the correct option is (C)." / "Answer: 18." at the end of a solution
+        mm = re.findall(r'(?i)correct option(?:\s+is)?\s*[:.]?\s*\**\(([A-E])\)', solraw) or re.findall(r'(?i)\banswer\s*[:.]\s*\**\(?([A-E])\)(?![a-z])', solraw)
+        mn = re.findall(r'(?i)\b(?:answer|correct answer)\s*(?:is)?\s*[:.=]?\s*\**(-?\d+(?:\.\d+)?)\**\s*\.?\s*$', solraw.strip())
+        if mm: q['ans'] = mm[-1]
+        elif mn and not q['opts']: q['ans'] = mn[-1]
+    if n in KEY:   # the document's own verified answer key
+        ka, kd = parse_answer(KEY[n])
+        if q['ans'] is None: q['ans'], q['dual'] = ka, kd
+        elif re.sub(r'\\text\{([^{}]*)\}|\s|\|.*$', r'\1', str(ka), flags=re.S) != re.sub(r'\\text\{([^{}]*)\}|\s|\|.*$', r'\1', str(q['ans']), flags=re.S): report.append(f'KEY DIFFERS doc Q{n}: in the text {q["ans"]!r}, answer key table {ka!r} (the key table is used)'); q['ans'], q['dual'] = ka, kd
+    if q['ans'] is not None:   # leftovers of a table or of formula styling around the answer: "5 |", "\\text{8}"
+        q['ans'] = re.sub(r'\\text\{([^{}]*)\}', r'\1', str(q['ans'])); q['ans'] = re.sub(r'\s*\|.*$', '', q['ans'], flags=re.S).strip()
+        if re.search(r'Dropped|Bonus', q['ans'], re.I): q['ans'], q['dual'] = 'BONUS', False   # dropped by NTA: full marks to everyone
+    typ = 'Matching' if q['cells'] and q['opts'] else (o.get('type') or 'MCQ') if q['ans'] == 'BONUS' else TYPEOF(q, o)
+    if q['dual'] and typ == 'MSQ': typ = 'MCQ'
+    opts = [opt_text(x) for x in q['opts']] if typ != 'Numerical' else []
     ans = q['ans']
     if q['dual'] and ans:   # two answers in the document: keep the bank's own both-correct form (MSQ "B,C") if it has one, else the first listed
         ans = ans.split(',')[0]   # owner's order: the first option listed is the answer
@@ -650,7 +733,7 @@ for n in sorted(qs):
     if q.get('kea') and re.search(r'Excluded|Out of Syllabus', q['kea'], re.I): r['oos'] = True   # KEA excluded it as out of the syllabus   # the question number is the document's (owner's order)
     r.pop('section_note', None)
     recs.append(r)
-    sol = strip_notes(clean_math(re.sub(r'(?mi)^[ \t]*Correct Option\s*[:.][^\n]*(?:\n|$)', '', '\n'.join(sols.get(n, q['sol']))))).strip()
+    sol = strip_notes(clean_math(re.sub(r'(?mi)^[ \t]*Correct Option\s*[:.][^\n]*(?:\n|$)', '', re.sub(r'(?mi)[ \t]*\**Correct Option\s*[:.]\s*\**\(?[A-E]\)?\**\.?[ \t]*$', '', '\n'.join(sols.get(n, q['sol'])))))).strip()
     if sol: solout[o['id']] = sol
     si = solimgs.get(n) or q['solimgs']
     if q['qimgs']: figs[o['id']] = fig_of(q['qimgs'][0])
@@ -664,7 +747,7 @@ for n in sorted(qs):
     if typ != 'Numerical' and len(opts) not in (4, 5): flag += f'  <<< {len(opts)} OPTIONS'
     report.append(f'doc Q{n} -> (was qno {o["qno"]}) {o["id"]} {typ} {ans} (match {sc:.2f})' + ('  | ' + '; '.join(diffs) if diffs else '  | same') + flag)
 missing = sorted(set(old) - used)
-if missing: report.append('WARNING: in the bank but NOT matched by any document question: ' + ', '.join(old[i]['qno'] for i in missing))
+if missing: report.append('WARNING: in the bank but NOT matched by any document question: ' + ', '.join(str(old[i]['qno']) for i in missing))
 recs.sort(key=lambda r: int(r['qno']))
 if len({r['qno'] for r in recs}) != len(recs): report.append('WARNING: two questions got the same number')
 
