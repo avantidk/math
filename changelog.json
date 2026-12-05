@@ -1,5 +1,12 @@
 [
   {
+    "v": "1135",
+    "date": "5 Dec 2026",
+    "items": [
+      "Solutions: when a step does not fit on one line, the next line now starts with the 'implies' arrow (⇒), so every new step begins on its own line instead of the arrow being left at the end of the line above. A displayed formula with several ⇒ steps that is too wide is written step by step, one ⇒ step per line."
+    ]
+  },
+  {
     "v": "1134",
     "date": "5 Dec 2026",
     "items": [

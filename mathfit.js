@@ -74,12 +74,38 @@
   /* Display polish (owner, 5 Dec 2026): (1) a display formula stays on ONE line and is made smaller to fit (never below 72%); only a
      formula that would need more than that wraps, with the next lines indented; (2) a "." "," ";" ":" ")" right after a formula never
      starts a line of its own; (3) a fraction inside running text gets a little room above and below, so two lines of fractions do not touch. */
-  const CSS = '.katex-display.av-nw{contain:inline-size}.katex-display.av-nw>.katex>.katex-html{white-space:nowrap}' +
+  const CSS = '.katex-display.av-steps{contain:inline-size}.katex-display.av-steps>.katex{white-space:normal;display:block}.katex-display.av-steps>.katex>.katex-html{display:block;white-space:normal;text-align:left;padding-left:1.6em;text-indent:-1.6em}.katex-display.av-steps .av-seg{white-space:nowrap}.katex-display.av-steps .katex-html .base{text-indent:0;margin:.3em 0}' +
+    '.katex-display.av-nw{contain:inline-size}.katex-display.av-nw>.katex>.katex-html{white-space:nowrap}' +
     '.katex-display.av-hang>.katex{white-space:normal;display:block}.katex-display.av-hang>.katex>.katex-html{display:block;white-space:normal;text-align:left;padding-left:1.6em;text-indent:-1.6em}.katex-display.av-hang .katex-html>.base{white-space:nowrap;text-indent:0;margin:.3em 0}' +
     '.av-p{font-family:inherit;font-style:normal}' +
     '.katex:not(.katex-display>.katex) .base:has(.mfrac),.katex:not(.katex-display>.katex) .base:has(.sqrt>.vlist-t>.vlist-r>.vlist>span>.svg-align){margin:.38em 0}';
   const addCss = () => { try { if (document.getElementById('avMathFitCss')) return; const st = document.createElement('style'); st.id = 'avMathFitCss'; st.textContent = CSS; (document.head || document.documentElement).appendChild(st); } catch (e) { /* only a polish */ } };
   const PUNCT = /^[.,;:!?)\]]+/;
+  /* "implies" (owner, 5 Dec 2026): a => starts the next step, so when a formula continues on a new line, that line begins with the arrow.
+     KaTeX may break a formula after a relation; the arrow (and the space after it) is moved to the front of the next unbreakable piece. */
+  const ARW = /^[\u21D2\u27F9\u21D4\u27FA]$/;
+  const isArrow = n => n && n.classList && n.classList.contains('mrel') && ARW.test(n.textContent.trim());
+  function arrows(root) {
+    root.querySelectorAll('.katex-html').forEach(k => {
+      if (k.dataset.arw || (k.parentElement && k.parentElement.closest('.katex-html'))) return; k.dataset.arw = '1';
+      const bases = [...k.children].filter(b => b.classList.contains('base'));
+      for (let i = 0; i < bases.length - 1; i++) {
+        const kids = [...bases[i].children]; let j = kids.length - 1; const tail = [];
+        while (j >= 0 && kids[j].classList.contains('mspace')) { tail.unshift(kids[j]); j--; }
+        if (j < 0 || !isArrow(kids[j])) continue;
+        const nb = bases[i + 1], st = nb.querySelector(':scope > .strut'), ref = st ? st.nextSibling : nb.firstChild;
+        nb.insertBefore(kids[j], ref); tail.forEach(t => nb.insertBefore(t, ref)); nb.dataset.step = '1';
+      }
+    });
+  }
+  /* a displayed formula with => that does not fit: one step per piece, a new line only at an arrow (next lines indented) */
+  function steps(el) {
+    const k = el.querySelector('.katex-html'); if (!k || k.querySelector(':scope > .av-seg')) return !!k;
+    const bases = [...k.children].filter(b => b.classList.contains('base')); if (!bases.some(b => b.dataset.step)) return false;
+    let seg = null;
+    bases.forEach((b, n) => { if (!seg || b.dataset.step) { seg = document.createElement('span'); seg.className = 'av-seg'; k.insertBefore(seg, b); } seg.appendChild(b); });
+    el.classList.remove('av-nw'); el.classList.add('av-steps'); return true;
+  }
   function glue(root) {
     root.querySelectorAll('.katex').forEach(el => {
       if (!top(el) || el.closest('.katex-display') || el.dataset.glued) return;
@@ -93,9 +119,9 @@
     if (!root || !root.querySelectorAll) return;
     addCss();
     /* the KaTeX fonts load late: measured with the narrower stand-in font a long formula looks short enough, so measure again once they are in */
-    if (!again && document.fonts && document.fonts.status !== 'loaded') { try { document.fonts.ready.then(() => fit(root, true)); try { glue(root); } catch (e) { /* only a polish */ } return; } catch (e) { /* measure now */ } }
-    try { glue(root); } catch (e) { /* only a polish */ }
-    root.querySelectorAll('.katex-display').forEach(el => { if (top(el) && !el.classList.contains('av-hang') && !el.style.fontSize) el.classList.add('av-nw'); });
+    if (!again && document.fonts && document.fonts.status !== 'loaded') { try { document.fonts.ready.then(() => fit(root, true)); try { arrows(root); glue(root); } catch (e) { /* only a polish */ } return; } catch (e) { /* measure now */ } }
+    try { arrows(root); glue(root); } catch (e) { /* only a polish */ }
+    root.querySelectorAll('.katex-display').forEach(el => { if (top(el) && !el.classList.contains('av-hang') && !el.classList.contains('av-steps') && !el.style.fontSize) el.classList.add('av-nw'); });
     root.querySelectorAll('.katex-display, .katex').forEach(el => {
       if (el.classList.contains('katex') && el.closest('.katex-display')) return;
       if (!top(el) || (el.dataset.fit === '1' && !again)) return;
@@ -111,6 +137,11 @@
         let bases = cur.querySelectorAll('.katex-html > .base'), right = 0, left = c.getBoundingClientRect().left; bases.forEach(b => { right = Math.max(right, b.getBoundingClientRect().right); });
         const need = avail(c) / Math.max(1, right - left);
         if (display) {   /* one line, smaller (font size, measured again), or wrapped with indented next lines when it would get below 72% */
+          if (steps(cur)) {   /* new line at an arrow; a step that is still wider than the space is made smaller */
+            let wide = 0; cur.querySelectorAll('.av-seg').forEach(g => { wide = Math.max(wide, g.getBoundingClientRect().width); });
+            const r = avail(c) / Math.max(1, wide + 30); if (r < 1) cur.style.fontSize = Math.max(55, Math.floor(r * 100)) + '%';
+            return;
+          }
           if (need < 0.72) { cur.classList.remove('av-nw'); cur.classList.add('av-hang'); return; }
           let f = Math.floor(need * 100) - 1;
           for (let k = 0; k < 4 && f >= 72; k++) { cur.style.fontSize = f + '%'; if (!tooWide(cur, c)) return; f -= 3; }
