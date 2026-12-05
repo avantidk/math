@@ -1,5 +1,16 @@
 [
   {
+    "v": "1133",
+    "date": "5 Dec 2026",
+    "items": [
+      "Long formulas: a displayed formula now stays on one line and is made a little smaller to fit; only a very long one wraps, with its next lines indented. Formulas no longer run off the edge.",
+      "A full stop, comma or bracket after a formula never starts a new line on its own any more, and fractions in running text have more room so lines no longer touch.",
+      "Cleaner symbols everywhere: f'' and f' primes, degree signs, |−5| without a gap, g∘f, class intervals 5–10, and 'and' no longer sticks to formulas.",
+      "Single-question pages now use the same maths clean-up as the dashboard.",
+      "JEE Main April 2026: a stray 'Section B' heading removed from two solutions (2 Apr Shift 1 and 2, Q20) and a missing step restored in 5 Apr Shift 1 Q25."
+    ]
+  },
+  {
     "v": "1132",
     "date": "5 Dec 2026",
     "items": [

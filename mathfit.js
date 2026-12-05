@@ -9,6 +9,10 @@
      and \widehat{i}, \widehat{j} become the neat unit-vector hats on the dotless i and j. Done by wrapping KaTeX itself, so every page gets it. */
   const norm = t => typeof t !== 'string' ? t : t
     .replace(/(\w|[)\]}])\s*\\prime(?![A-Za-z])/g, "$1'")
+    .replace(/'\s*\\prime(?![A-Za-z])/g, "''").replace(/'\s*\\prime(?![A-Za-z])/g, "''")   /* f\prime\prime -> f'' (it drew f'ı) */
+    .replace(/\^\s*\{\s*('{1,3})\s*\}/g, '$1')   /* f^{'} / f^{''} -> f' / f'' (a prime raised twice stood far from the f) */
+    .replace(/\^\s*\{\s*\{?\s*\^\s*\{?\s*\\circ\s*\}?\s*\}?\s*\}/g, '^{\\circ}')   /* 30^{^\circ} / 30^{{^\circ}} -> 30^{\circ}: a normal degree sign, not a tiny ring raised twice */
+    .replace(/(^|[=(,\[+<>]|\\le|\\ge|\\leq|\\geq|\\cdot|\\times|\\Rightarrow|\\implies)(\s*)\|(\s*)-/g, '$1$2|$3{-}')   /* |-5| : the minus after an opening bar is a sign, no gap */
     /* nCr always as ^nC_r: C_r^{n} / C_{r}^{n} / C^{n}_{r} / ~^{n}C_r / ^{n}C_r  ->  {}^{n}C_{r} (a braced top only, so C_r^2 stays a square) */
     .replace(/(^|[^A-Za-z\\])C\s*_\s*(\{[^{}]*\}|[A-Za-z0-9])\s*\^\s*(\{[^{}]+\})/g, '$1{}^$3C_$2')   /* no lookbehind: it breaks the whole file on Safari before 16.4 */
     .replace(/(^|[^A-Za-z\\])C\s*\^\s*(\{[^{}]+\}|[0-9])\s*_\s*(\{[^{}]*\}|[A-Za-z0-9])/g, '$1{}^$2C_$3')
@@ -39,7 +43,8 @@
     return out;
   };
   /* an inline integral is drawn in full size (displaystyle), the small inline integral sign was hard to see */
-  const bigInt = (t, o) => (typeof t === 'string' && !(o && o.displayMode) && /\\o?int(?![A-Za-z])/.test(t) && !/^\s*\\displaystyle/.test(t)) ? '\\displaystyle ' + t : t;
+  const noPow = t => { let o = '', i = 0; while (i < t.length) { if (t[i] === '^' || t[i] === '_') { let k = i + 1; while (t[k] === ' ') k++; if (t[k] === '{') { let d = 0, e = k; for (; e < t.length; e++) { if (t[e] === '{') d++; else if (t[e] === '}' && --d === 0) break; } i = e + 1; continue; } } o += t[i++]; } return o; };   /* the formula without its powers and subscripts */
+  const bigInt = (t, o) => (typeof t === 'string' && !(o && o.displayMode) && /\\o?int(?![A-Za-z])/.test(noPow(t)) && !/^\s*\\displaystyle/.test(t)) ? '\\displaystyle ' + t : t;   /* an integral inside a power (the integrating factor e^{\int P dx}) stays small */
 
   /* Question text: (i) (ii) (iii) (iv) and (a) (b) markers, "Assertion (A):" and "Reason (R):" are made bold (**...**); in a question the numbered parts each start on a new line.
      Only the sentences are touched, never the formulas. */
@@ -66,22 +71,52 @@
     const bases = el.querySelectorAll('.katex-html > .base'); let right = 0; (bases.length ? bases : [el]).forEach(b => { right = Math.max(right, b.getBoundingClientRect().right); });
     return right - r > w + 1; };
   const plain = t => t.replace(/\\left\s*\\?\./g, '').replace(/\\right\s*\\?\./g, '').replace(/\\left\s*(\\[{|]|\\lbrace|\\lbrack|\\langle|\\lfloor|\\lceil|[(\[|])/g, '$1').replace(/\\right\s*(\\[}|]|\\rbrace|\\rbrack|\\rangle|\\rfloor|\\rceil|[)\]|])/g, '$1');
-  function fit(root) {
+  /* Display polish (owner, 5 Dec 2026): (1) a display formula stays on ONE line and is made smaller to fit (never below 72%); only a
+     formula that would need more than that wraps, with the next lines indented; (2) a "." "," ";" ":" ")" right after a formula never
+     starts a line of its own; (3) a fraction inside running text gets a little room above and below, so two lines of fractions do not touch. */
+  const CSS = '.katex-display.av-nw{contain:inline-size}.katex-display.av-nw>.katex>.katex-html{white-space:nowrap}' +
+    '.katex-display.av-hang>.katex{white-space:normal;display:block}.katex-display.av-hang>.katex>.katex-html{display:block;white-space:normal;text-align:left;padding-left:1.6em;text-indent:-1.6em}.katex-display.av-hang .katex-html>.base{white-space:nowrap;text-indent:0;margin:.3em 0}' +
+    '.av-p{font-family:inherit;font-style:normal}' +
+    '.katex:not(.katex-display>.katex) .base:has(.mfrac),.katex:not(.katex-display>.katex) .base:has(.sqrt>.vlist-t>.vlist-r>.vlist>span>.svg-align){margin:.38em 0}';
+  const addCss = () => { try { if (document.getElementById('avMathFitCss')) return; const st = document.createElement('style'); st.id = 'avMathFitCss'; st.textContent = CSS; (document.head || document.documentElement).appendChild(st); } catch (e) { /* only a polish */ } };
+  const PUNCT = /^[.,;:!?)\]]+/;
+  function glue(root) {
+    root.querySelectorAll('.katex').forEach(el => {
+      if (!top(el) || el.closest('.katex-display') || el.dataset.glued) return;
+      const nx = el.nextSibling; if (!nx || nx.nodeType !== 3) return; const m = PUNCT.exec(nx.nodeValue); if (!m) return;
+      const html = el.querySelector('.katex-html'), bases = html ? html.querySelectorAll(':scope > .base') : [], last = bases[bases.length - 1]; if (!last) return;
+      const p = document.createElement('span'); p.className = 'av-p'; p.textContent = m[0]; last.appendChild(p);   /* inside the last unbreakable piece: it travels with it */
+      nx.nodeValue = nx.nodeValue.slice(m[0].length); el.dataset.glued = '1';
+    });
+  }
+  function fit(root, again) {
     if (!root || !root.querySelectorAll) return;
+    addCss();
+    /* the KaTeX fonts load late: measured with the narrower stand-in font a long formula looks short enough, so measure again once they are in */
+    if (!again && document.fonts && document.fonts.status !== 'loaded') { try { document.fonts.ready.then(() => fit(root, true)); try { glue(root); } catch (e) { /* only a polish */ } return; } catch (e) { /* measure now */ } }
+    try { glue(root); } catch (e) { /* only a polish */ }
+    root.querySelectorAll('.katex-display').forEach(el => { if (top(el) && !el.classList.contains('av-hang') && !el.style.fontSize) el.classList.add('av-nw'); });
     root.querySelectorAll('.katex-display, .katex').forEach(el => {
       if (el.classList.contains('katex') && el.closest('.katex-display')) return;
-      if (!top(el) || el.dataset.fit === '1') return;
+      if (!top(el) || (el.dataset.fit === '1' && !again)) return;
       const c = box(el); if (!c) return;
       if (!tooWide(el, c)) return;
       const display = el.classList.contains('katex-display'), ann = el.querySelector('annotation[encoding="application/x-tex"]');
       let cur = el;
-      if (ann && window.katex && /\\left|\\right/.test(ann.textContent)) {
-        try { const host = document.createElement('span'); window.katex.render(plain(ann.textContent), host, { displayMode: display, throwOnError: false }); const n = host.firstChild; if (n) { el.replaceWith(n); cur = n; } } catch (e) { /* keep the first drawing */ }
+      if (ann && window.katex && el.dataset.fit !== '1' && /\\left|\\right/.test(ann.textContent)) {
+        try { const host = document.createElement('span'); window.katex.render(plain(ann.textContent), host, { displayMode: display, throwOnError: false }); const n = host.firstChild; if (n) { if (display && n.classList) n.classList.add('av-nw'); el.replaceWith(n); cur = n; } } catch (e) { /* keep the first drawing */ }
       }
       cur.dataset.fit = '1';
       if (tooWide(cur, c)) {   /* still too wide: smaller, never a scroll bar */
         let bases = cur.querySelectorAll('.katex-html > .base'), right = 0, left = c.getBoundingClientRect().left; bases.forEach(b => { right = Math.max(right, b.getBoundingClientRect().right); });
-        const ratio = Math.max(0.55, avail(c) / Math.max(1, right - left)); if (ratio < 1) cur.style.zoom = String(ratio);
+        const need = avail(c) / Math.max(1, right - left);
+        if (display) {   /* one line, smaller (font size, measured again), or wrapped with indented next lines when it would get below 72% */
+          if (need < 0.72) { cur.classList.remove('av-nw'); cur.classList.add('av-hang'); return; }
+          let f = Math.floor(need * 100) - 1;
+          for (let k = 0; k < 4 && f >= 72; k++) { cur.style.fontSize = f + '%'; if (!tooWide(cur, c)) return; f -= 3; }
+          cur.style.fontSize = ''; cur.classList.remove('av-nw'); cur.classList.add('av-hang'); return;
+        }
+        const ratio = Math.max(0.55, need); if (ratio < 1) cur.style.zoom = String(ratio);
       }
     });
   }

@@ -26,6 +26,7 @@
   function drawMath(root) {
     if (window.renderMathInElement) root.querySelectorAll('.qp-q,.qp-s,.qp-opt,.qp-ans').forEach(function (e) { try { window.renderMathInElement(e, MATH); } catch (x) { /* the TeX text stays readable */ } });
     if (window.AvantiOpts) window.AvantiOpts.layoutAll(root);
+    if (window.AvantiMathFit) try { window.AvantiMathFit.fit(root); } catch (x) { /* only a polish */ }
   }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   var CACHE = {};
@@ -66,6 +67,7 @@
       try { window.renderMathInElement(e, { delimiters: [{ left: '\\[', right: '\\]', display: true }, { left: '\\(', right: '\\)', display: false }], throwOnError: false, strict: 'ignore', trust: false }); } catch (x) { /* the TeX text stays readable */ }
     });
     if (window.AvantiOpts) window.AvantiOpts.layoutAll(document);
+    if (window.AvantiMathFit) try { window.AvantiMathFit.fit(document.body); } catch (x) { /* only a polish */ }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();

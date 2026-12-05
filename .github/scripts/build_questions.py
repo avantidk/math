@@ -396,6 +396,7 @@ def lean_page(title, desc, canon, body, ld, noindex, widget=''):
 <link rel="stylesheet" href="../../site.css?v={v}">
 <script src="../../site.js?v={v}"></script>
 <script src="../../login.js?v={v}" defer></script>
+<script src="../../mathfit.js?v={v}" defer></script>
 <script src="../../vendor/katex-0.16.22.min.js" defer></script>
 <script src="../../vendor/katex-auto-render-0.16.22.min.js" defer></script>
 <script src="../../opts.js?v={v}" defer></script>
