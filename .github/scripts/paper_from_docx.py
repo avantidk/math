@@ -136,9 +136,9 @@ def text_of(blocks):
         if b['t'] not in ('Para', 'Plain'): continue
         c = b['c']
         if len(c) == 1 and c[0]['t'] == 'Math' and c[0]['c'][0]['t'] == 'DisplayMath':
-            parts.append('\\[' + c[0]['c'][1].strip() + '\\]'); continue
+            parts.append('\\[' + re.sub(r'(?<!\\)\\\s*$', '', c[0]['c'][1].strip()).rstrip() + '\\]'); continue
         if len(c) == 1 and c[0]['t'] == 'Math':   # an equation typed alone on its line
-            parts.append('\\[' + c[0]['c'][1].strip() + '\\]'); continue
+            parts.append('\\[' + re.sub(r'(?<!\\)\\\s*$', '', c[0]['c'][1].strip()).rstrip() + '\\]'); continue
         parts.append(site(md([b])).strip())
     return '\n'.join(p for p in parts if p)
 

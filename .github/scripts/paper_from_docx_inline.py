@@ -169,9 +169,9 @@ def text_of(blocks):
         if b['t'] not in ('Para', 'Plain'): continue
         c = b['c']
         if len(c) == 1 and c[0]['t'] == 'Math' and c[0]['c'][0]['t'] == 'DisplayMath':
-            parts.append('\\[' + c[0]['c'][1].strip() + '\\]'); continue
+            parts.append('\\[' + mbody(c[0]['c'][1]) + '\\]'); continue
         if len(c) == 1 and c[0]['t'] == 'Math':   # an equation typed alone on its line
-            parts.append('\\[' + c[0]['c'][1].strip() + '\\]'); continue
+            parts.append('\\[' + mbody(c[0]['c'][1]) + '\\]'); continue
         parts.append(site(md([b])).strip())
     return '\n'.join(p for p in parts if p)
 
@@ -306,6 +306,7 @@ def parse_answer(s):
     s = s.strip()
     s = re.sub(r'\*', '', s)
     if re.search(r'Grace Mark', s, re.I) and not re.search(r'Mathematical Answer', s, re.I): return 'BONUS', False   # KEA: every candidate gets the mark
+    if re.search(r'\bDrop(?:ped)?\b|\bBonus\b', s, re.I) and not re.search(r'Grace Mark', s, re.I): return 'BONUS', False   # NTA dropped the question ("Drop (+4 Bonus) [Intended: (A)]"): full marks to everyone
     md2 = re.match(r'^\(\s*([A-E])\s*,\s*[A-E]\b', s)
     if md2: return md2.group(1), True   # "(A, D)": two options accepted by the board: the first one listed is the answer (owner's rule)
     if re.fullmatch(r'\(\s*G\s*\)', s): return 'BONUS', False   # KEA: a grace mark for every candidate (no printed option fits)
