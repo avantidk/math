@@ -18,7 +18,43 @@
     .replace(/(^|[^A-Za-z\\])C\s*\^\s*(\{[^{}]+\}|[0-9])\s*_\s*(\{[^{}]*\}|[A-Za-z0-9])/g, '$1{}^$2C_$3')
     .replace(/(^|[^\w}\)\]^\\])~?\s*\^\s*(\{[^{}]+\}|[0-9])\s*C(?![A-Za-z])/g, '$1{}^$2C')   /* never after a backslash: "\ ^{12}C" must not become "\{}^{12}C" (a literal brace that breaks the formula) */
     .replace(/\\(?:wide)?hat\{\s*i\s*\}/g, '\\hat{\\imath}').replace(/\\(?:wide)?hat\{\s*j\s*\}/g, '\\hat{\\jmath}')
-    .replace(/\\widehat\{\s*([A-Za-z])\s*\}/g, '\\hat{$1}');
+    .replace(/\\widehat\{\s*([A-Za-z])\s*\}/g, '\\hat{$1}')
+    /* a binomial coefficient typed as a one-column array in brackets: \binom (it was drawn small and crowded) */
+    .replace(/\\left\(\s*\\begin\{array\}\{[lcr]\}\s*([^{}\\&]*?)\s*\\\\\s*([^{}\\&]*?)\s*\\end\{array\}\s*\\right\)/g, '\\binom{$1}{$2}');
+  /* words of maths written as plain letters (they were drawn as italic variables a·d·j): adj, cosec, det upright; (mod 21) as \pmod.
+     Never inside \text{...} / \mathrm{...} / \operatorname{...}, which are words already. */
+  const WORDS = u => u    .replace(/(^|[^\\A-Za-z])adj(?![A-Za-z])/g, '$1\\operatorname{adj}')
+    .replace(/(^|[^\\A-Za-z])(?:\{cosec\}|cosec)(?![A-Za-z])/g, '$1\\operatorname{cosec}')
+    .replace(/(^|[^\\A-Za-z])det(?=\s*[(|\\A-Z])/g, '$1\\det ')
+    .replace(/\(\s*mod\s*([0-9]+|[a-z])\s*\)/g, '\\pmod{$1}');
+  const TXT = /(\\(?:text|textrm|textbf|textit|mathrm|mathbf|operatorname|mbox)\s*\{[^{}]*\})/;
+  const words = t => typeof t !== 'string' || !/adj|cosec|det|mod/.test(t) ? t : t.split(TXT).map((p, n) => n % 2 ? p : WORDS(p)).join('');
+  /* fractions inside a piecewise function or a matrix are drawn full size, with a little room between the rows (they were tiny and crowded) */
+  const ENV = /\\begin\{(cases|matrix|pmatrix|bmatrix|vmatrix|Vmatrix)\}([\s\S]*?)\\end\{\1\}/g;
+  const envFrac = t => typeof t !== 'string' || !/\\begin\{(?:cases|[pbvV]?matrix)\}/.test(t) ? t : t.replace(ENV, (m, e, b) => {
+    if (!/\\(?:frac|dfrac)(?![A-Za-z])/.test(b) || /\\begin/.test(b)) return m;
+    const b2 = b.replace(/\\frac(?![A-Za-z])/g, '\\dfrac').replace(/\\\\(?!\s*\[)(?=[\s\S]*\S)/g, '\\\\[6pt]');
+    return '\\begin{' + e + '}' + b2 + '\\end{' + e + '}';
+  });
+  /* BIG BRACKETS (owner's rule, the same as the paper downloads): a ( ) or [ ] pair that holds something tall (a fraction, a sum, an integral...) grows with it.
+     Pairs that already use \left \right \big..., mismatched pairs such as intervals [a, b), and anything with & or \\ inside are left alone. */
+  const TALLX = /\\(?:d?frac|tfrac|sum|prod|int|oint|binom|lim|overset|underset)(?![a-zA-Z])|\\sqrt\[|\^\{[^{}]*\\d?frac|_\{[^{}]*\\d?frac/;
+  let noBig = false;   /* set while a too-wide formula is drawn again with plain brackets (so it can wrap) */
+  function bigBr(x) {
+    if (noBig || typeof x !== 'string' || !/[(\[]/.test(x) || !TALLX.test(x)) return x;
+    const st = [], pairs = [];
+    for (let i = 0; i < x.length; i++) {
+      const c = x[i];
+      if (c === '\\') { const m = /^\\(?:left|right|bigl|bigr|Bigl|Bigr|biggl|biggr|Biggl|Biggr|big|Big|bigg|Bigg)(?![a-zA-Z])\s*(?:[()\[\]{}|.]|\\[{}|])?/.exec(x.slice(i)); i += m ? m[0].length - 1 : 1; continue; }
+      if (c === '(' || c === '[') st.push({ c, i });
+      else if (c === ')' || c === ']') { const o = st.pop(); if (o && ((o.c === '(' && c === ')') || (o.c === '[' && c === ']'))) pairs.push([o.i, i]); else st.length = 0; }
+    }
+    const open = new Set(), close = new Set();
+    pairs.forEach(([a, b]) => { const inner = x.slice(a + 1, b); if (TALLX.test(inner) && !/&|\\\\|\\begin|\\end/.test(inner)) { open.add(a); close.add(b); } });
+    if (!open.size) return x;
+    let out = ''; for (let i = 0; i < x.length; i++) out += open.has(i) ? '\\left' + x[i] : close.has(i) ? '\\right' + x[i] : x[i];
+    return out;
+  }
   /* an inline fraction is drawn in full size (like a displayed one) so it is easy to read; not inside a power or a subscript */
   const bigFrac = (t, o) => {
     if (typeof t !== 'string' || (o && o.displayMode) || !/\\frac(?![A-Za-z])/.test(t)) return t;
@@ -60,7 +96,7 @@
     }).join('').replace(/\n{2,}/g, '\n');
   }
   const patchKatex = k => { if (!k || k.__avNorm) return k; try {
-      ['render', 'renderToString'].forEach(n => { const f = k[n]; if (typeof f === 'function') k[n] = function (tex, a, b) { const o = n === 'render' ? b : a; return f.call(this, bigInt(bigPow(bigFrac(norm(tex), o)), o), a, b); }; });
+      ['render', 'renderToString'].forEach(n => { const f = k[n]; if (typeof f === 'function') k[n] = function (tex, a, b) { const o = n === 'render' ? b : a; return f.call(this, bigInt(bigPow(bigFrac(bigBr(envFrac(words(norm(tex)))), o)), o), a, b); }; });
       k.__avNorm = true; } catch (e) { /* keep KaTeX as it is */ } return k; };
   if (window.katex) patchKatex(window.katex);
   else { let kk; try { Object.defineProperty(window, 'katex', { configurable: true, get: () => kk, set: v => { kk = patchKatex(v); } }); } catch (e) { /* no patch */ } }
@@ -71,7 +107,7 @@
     const bases = el.querySelectorAll('.katex-html > .base'); let right = 0; (bases.length ? bases : [el]).forEach(b => { right = Math.max(right, b.getBoundingClientRect().right); });
     return right - r > w + 1; };
   const plain = t => t.replace(/\\left\s*\\?\./g, '').replace(/\\right\s*\\?\./g, '').replace(/\\left\s*(\\[{|]|\\lbrace|\\lbrack|\\langle|\\lfloor|\\lceil|[(\[|])/g, '$1').replace(/\\right\s*(\\[}|]|\\rbrace|\\rbrack|\\rangle|\\rfloor|\\rceil|[)\]|])/g, '$1');
-  /* Display polish (owner, 5 Dec 2026): (1) a display formula stays on ONE line and is made smaller to fit (never below 72%); only a
+  /* Display polish (owner, 5 Dec 2026): (1) a display formula stays on ONE line and is made smaller to fit (never below 85%); only a
      formula that would need more than that wraps, with the next lines indented; (2) a "." "," ";" ":" ")" right after a formula never
      starts a line of its own; (3) a fraction inside running text gets a little room above and below, so two lines of fractions do not touch. */
   const CSS = '.katex-display.av-steps{contain:inline-size;text-align:left}.katex-display.av-steps>.katex{white-space:normal;display:block;text-align:left}.katex-display.av-steps>.katex>.katex-html{display:block;white-space:normal;text-align:left}.katex-display.av-steps .av-seg{display:block;white-space:nowrap;text-align:left}.katex-display.av-steps .katex-html .base{margin:.15em 0}' +
@@ -86,7 +122,7 @@
      KaTeX ends an unbreakable piece after a relation; the arrow (and the space after it) is moved to the front of the next piece,
      which is marked as a step. Inline: a line break before each step (before the formula when it starts with the arrow).
      Displayed: one step per line, left-aligned. A => written in plain text gets a line break before it too. */
-  const ARW = /^[⇒⟹⇔⟺]$/;
+  const ARW = /^[⇒⟹]$/;   /* implies only: an "if and only if" (⇔) inside a definition stays on its line */
   const isArrow = n => n && n.classList && n.classList.contains('mrel') && ARW.test(n.textContent.trim());
   const BLOCK = /^(DIV|P|LI|UL|OL|TD|TH|TR|TABLE|BR|H[1-6]|SECTION|ARTICLE|LABEL|BUTTON|BLOCKQUOTE|PRE)$/;
   function lineStart(n) {   /* nothing visible between the start of the line and n */
@@ -123,11 +159,11 @@
         else { const nl = document.createElement('span'); nl.className = 'newline av-br'; k.insertBefore(nl, b); }
       });
     });
-    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: t => /[⇒⟹⇔]/.test(t.nodeValue) && !(t.parentElement && t.parentElement.closest('.katex,script,style,textarea,annotation')) ? 1 : 2 });
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: t => /[⇒⟹]/.test(t.nodeValue) && !(t.parentElement && t.parentElement.closest('.katex,script,style,textarea,annotation')) ? 1 : 2 });
     const list = []; while (w.nextNode()) list.push(w.currentNode);
     list.forEach(t => {   /* => in plain text */
       let cur = t, m;
-      while (cur && (m = /[⇒⟹⇔]/.exec(cur.nodeValue))) {
+      while (cur && (m = /[⇒⟹]/.exec(cur.nodeValue))) {
         const rest = cur.splitText(m.index);
         if (cur.nodeValue.trim() || !lineStart(cur)) { rest.parentNode.insertBefore(brk(), rest); cur.nodeValue = cur.nodeValue.replace(/\s+$/, ''); }
         cur = rest.splitText(1);
@@ -207,21 +243,21 @@
       const display = el.classList.contains('katex-display'), ann = el.querySelector('annotation[encoding="application/x-tex"]');
       let cur = el;
       if (ann && window.katex && el.dataset.fit !== '1' && /\\left|\\right/.test(ann.textContent)) {
-        try { const host = document.createElement('span'); window.katex.render(plain(ann.textContent), host, { displayMode: display, throwOnError: false }); const n = host.firstChild; if (n) { if (display && n.classList) n.classList.add('av-nw'); const pp = el.querySelector('.av-p'); if (pp && !display) { const lb = n.querySelectorAll('.katex-html > .base'); if (lb.length) { lb[lb.length - 1].appendChild(pp); n.dataset.glued = '1'; } } el.replaceWith(n); cur = n; try { arrows(n.parentNode || n); } catch (e) { /* polish */ } } } catch (e) { /* keep the first drawing */ }
+        try { const host = document.createElement('span'); noBig = true; try { window.katex.render(plain(ann.textContent), host, { displayMode: display, throwOnError: false }); } finally { noBig = false; } const n = host.firstChild; if (n) { if (display && n.classList) n.classList.add('av-nw'); const pp = el.querySelector('.av-p'); if (pp && !display) { const lb = n.querySelectorAll('.katex-html > .base'); if (lb.length) { lb[lb.length - 1].appendChild(pp); n.dataset.glued = '1'; } } el.replaceWith(n); cur = n; try { arrows(n.parentNode || n); } catch (e) { /* polish */ } } } catch (e) { /* keep the first drawing */ }
       }
       cur.dataset.fit = '1';
       if (tooWide(cur, c)) {   /* still too wide: smaller, never a scroll bar */
         let bases = cur.querySelectorAll('.katex-html > .base'), right = 0, left = c.getBoundingClientRect().left; bases.forEach(b => { right = Math.max(right, b.getBoundingClientRect().right); });
         const need = avail(c) / Math.max(1, right - left);
-        if (display) {   /* one line, smaller (font size, measured again), or wrapped with indented next lines when it would get below 72% */
+        if (display) {   /* one line, smaller (font size, measured again), or wrapped with indented next lines when it would get below 85% */
           if (steps(cur)) {   /* new line at an arrow; a step that is still wider than the space is made smaller */
             let wide = 0; cur.querySelectorAll('.av-seg').forEach(g => { wide = Math.max(wide, g.getBoundingClientRect().width); });
             const r = avail(c) / Math.max(1, wide + 30); if (r < 1) cur.style.fontSize = Math.max(55, Math.floor(r * 100)) + '%';
             return;
           }
-          if (need < 0.72) { cur.classList.remove('av-nw'); cur.classList.add('av-hang'); return; }
+          if (need < 0.85) { cur.classList.remove('av-nw'); cur.classList.add('av-hang'); if (tooWide(cur, c)) { let w = 0; cur.querySelectorAll('.katex-html > .base').forEach(b => { w = Math.max(w, b.getBoundingClientRect().width); }); const r = avail(c) / Math.max(1, w + 12); if (r < 1) cur.style.fontSize = Math.max(50, Math.floor(r * 100)) + '%'; } return; }   /* one piece that cannot wrap: smaller */
           let f = Math.floor(need * 100) - 1;
-          for (let k = 0; k < 4 && f >= 72; k++) { cur.style.fontSize = f + '%'; if (!tooWide(cur, c)) return; f -= 3; }
+          for (let k = 0; k < 4 && f >= 85; k++) { cur.style.fontSize = f + '%'; if (!tooWide(cur, c)) return; f -= 3; }
           cur.style.fontSize = ''; cur.classList.remove('av-nw'); cur.classList.add('av-hang'); return;
         }
         const ratio = Math.max(0.55, need); if (ratio < 1) cur.style.zoom = String(ratio);

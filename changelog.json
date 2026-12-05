@@ -1,5 +1,14 @@
 [
   {
+    "v": "1138",
+    "date": "5 Dec 2026",
+    "items": [
+      "JEE Main 2024 (all 20 papers, 600 questions) checked question by question against the Word files: every answer matches. Fixed: a missing or doubled solution figure (8 Apr Shift 2 Q17, Q26), binomial coefficients drawn as fractions (5 Apr Shift 1 Q23), lost words at the start of three solutions (1 Feb Shift 1 Q21, 1 Feb Shift 2 Q6, 6 Apr Shift 1 Q4), figures placed where the Word file has them (8 Apr Q29, both shifts), Word bullets, and spacing.",
+      "Maths display for the whole site: brackets grow around tall fractions, sums and integrals; fractions in piecewise functions and determinants are full size with room between the rows; adj, cosec, det and (mod n) are upright; a long formula is made smaller only down to 85%, after that it continues on a new line.",
+      "The 'if and only if' arrow (⇔) no longer starts a new line; only the 'implies' arrow (⇒) does."
+    ]
+  },
+  {
     "v": "1137",
     "date": "5 Dec 2026",
     "items": [
