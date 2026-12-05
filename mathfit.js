@@ -75,6 +75,7 @@
      formula that would need more than that wraps, with the next lines indented; (2) a "." "," ";" ":" ")" right after a formula never
      starts a line of its own; (3) a fraction inside running text gets a little room above and below, so two lines of fractions do not touch. */
   const CSS = '.katex-display.av-steps{contain:inline-size;text-align:left}.katex-display.av-steps>.katex{white-space:normal;display:block;text-align:left}.katex-display.av-steps>.katex>.katex-html{display:block;white-space:normal;text-align:left}.katex-display.av-steps .av-seg{display:block;white-space:nowrap;text-align:left}.katex-display.av-steps .katex-html .base{margin:.15em 0}' +
+    '.av-lt{border-collapse:collapse;width:100%;table-layout:fixed;margin:.45em 0;font-size:inherit;line-height:1.5}.av-lt th,.av-lt td{border:1px solid #c9d2e3;padding:.35em .6em;text-align:left;vertical-align:top;overflow-wrap:anywhere}.av-lt th{background:#eef2fb;font-weight:700}' +
     '.katex-display.av-nw{contain:inline-size}.katex-display.av-nw>.katex>.katex-html{white-space:nowrap}' +
     '.katex-display.av-hang>.katex{white-space:normal;display:block}.katex-display.av-hang>.katex>.katex-html{display:block;white-space:normal;text-align:left;padding-left:1.6em;text-indent:-1.6em}.katex-display.av-hang .katex-html>.base{white-space:nowrap;text-indent:0;margin:.3em 0}' +
     '.av-p{font-family:inherit;font-style:normal}' +
@@ -141,11 +142,50 @@
     [...k.children].forEach(b => { if (!b.classList.contains('base') && !seg) return; if (!seg || (b.dataset && b.dataset.step)) { seg = document.createElement('span'); seg.className = 'av-seg'; k.insertBefore(seg, b); } seg.appendChild(b); });
     el.classList.remove('av-nw'); el.classList.add('av-steps'); return true;
   }
+  /* List-I / List-II and Column I / Column II (owner, 5 Dec 2026): always shown as a two-column table, the rows side by side.
+     Works on the drawn question: the lines (split at <br>) "List-I:" + rows, "List-II:" + rows become one table; a line after
+     List-II that does not start with a marker such as (p), (2), (IV) ("Choose the correct answer ...") stays below the table.
+     The same rules as matchParts() of the paper downloads. */
+  const LH = n => new RegExp('^\\s*(List|Column)[\\s\\-–]*(' + (n === 1 ? 'I|1' : 'II|2') + ')(?![IVX\\d])\\s*(\\([^)]*\\))?\\s*:?\\s*$', 'i');
+  const MARK = /^\s*(\(([A-Za-z]|\d{1,2}|[IVXLCivxlc]{2,5})\)|([A-Za-z]|\d{1,2}|[IVXLCivxlc]{2,5})[.)](\s|$))/;
+  function lists(root) {
+    const cands = [...root.querySelectorAll('div, p, span, td, li')].filter(e => !e.dataset.avList && !e.closest('.katex') && [...e.children].some(c => c.tagName === 'BR') && /(List|Column)[\s\-–]*(I|1)\b/i.test(e.textContent) && /(List|Column)[\s\-–]*(II|2)\b/i.test(e.textContent));
+    cands.filter(e => !cands.some(o => o !== e && e.contains(o))).forEach(box => {
+      box.dataset.avList = '1';
+      const lines = [[]]; [...box.childNodes].forEach(n => { if (n.nodeType === 1 && n.tagName === 'BR') lines.push([n]); else lines[lines.length - 1].push(n); });
+      const txt = l => l.filter(n => !(n.nodeType === 1 && n.tagName === 'BR')).map(n => n.textContent).join('').replace(/\*\*/g, '').trim();
+      const a = lines.findIndex(l => LH(1).test(txt(l))); if (a < 0) return;
+      let b = -1; for (let k = a + 1; k < lines.length; k++) if (LH(2).test(txt(lines[k]))) { b = k; break; } if (b < 0) return;
+      const left = [], right = []; let end = b + 1;
+      for (let k = a + 1; k < b; k++) { const t = txt(lines[k]); if (!t) continue; if (MARK.test(t) || !left.length) left.push([lines[k]]); else left[left.length - 1].push(lines[k]); }
+      for (; end < lines.length; end++) { const t = txt(lines[end]); if (!t) continue; if (!MARK.test(t)) break; right.push([lines[end]]); }
+      if (!left.length || !right.length) return;
+      let tailNodes = [];   /* "Choose the correct answer ..." written on the same line as the last item (after a displayed formula): it stays under the table */
+      { const ll = right[right.length - 1][0]; const ix = ll.findIndex(n => n.nodeType === 3 && /^\s*(Choose|Select|Then|Which|Codes?\b|Mark|Identify|The correct)/i.test(n.nodeValue) && ll.slice(0, ll.indexOf(n)).some(x => x.nodeType === 1 && /\S/.test(x.textContent))); if (ix > 0) tailNodes = ll.splice(ix); }
+      const head = l => txt(l).replace(/\s*:\s*$/, '').replace(/^(List)\s*[\-–]?\s*/i, 'List-').replace(/^(Column)\s*[\-–]?\s*/i, 'Column ').replace(/^LIST/, 'List');
+      const tb = document.createElement('table'); tb.className = 'av-lt';
+      const vis = n => n.nodeType !== 1 ? n.textContent : n.classList.contains('katex') ? (n.querySelector('.katex-html') || n).textContent : [...n.childNodes].map(vis).join(''); const wl = g => Math.max(8, ...g.map(x => x.map(l => l.map(vis).join('')).join(' ').trim().length)), la = wl(left), lb = wl(right), wa = Math.max(40, Math.min(70, Math.round(100 * la / (la + lb))));
+      const cg = document.createElement('colgroup'); [wa, 100 - wa].forEach(w => { const c = document.createElement('col'); c.style.width = w + '%'; cg.appendChild(c); }); tb.appendChild(cg);
+      const tr0 = document.createElement('tr'); [head(lines[a]), head(lines[b])].forEach(h => { const th = document.createElement('th'); th.textContent = h; tr0.appendChild(th); });
+      const th = document.createElement('thead'); th.appendChild(tr0); tb.appendChild(th); const bd = document.createElement('tbody'); tb.appendChild(bd);
+      const fill = (td, grp) => { if (!grp) return; grp.forEach((l, gi) => l.forEach(n => { if (n.nodeType === 1 && n.tagName === 'BR') { if (gi) td.appendChild(document.createTextNode(' ')); n.remove(); } else td.appendChild(n); })); };
+      for (let i = 0; i < Math.max(left.length, right.length); i++) { const tr = document.createElement('tr'); const c1 = document.createElement('td'), c2 = document.createElement('td'); fill(c1, left[i]); fill(c2, right[i]); tr.appendChild(c1); tr.appendChild(c2); bd.appendChild(tr); }
+      /* the table goes where "List-I" was; the header lines and the <br> in front of them go away */
+      const first = lines[a][0]; box.insertBefore(tb, first);
+      [lines[a], lines[b]].forEach(l => l.forEach(n => n.remove()));
+      for (let k = a + 1; k < end; k++) lines[k].forEach(n => { if (n.parentNode === box) n.remove(); });
+      if (tailNodes.length) { const after = tb.nextSibling; tailNodes.forEach(x => box.insertBefore(x, after)); if (tailNodes[0].nodeType === 3) tailNodes[0].nodeValue = tailNodes[0].nodeValue.replace(/^\s+/, ''); }
+      else if (lines[end] && lines[end][0] && lines[end][0].tagName === 'BR') lines[end][0].remove();   /* the table is a block: no extra empty line under it */
+      const pv = tb.previousSibling; if (pv && pv.nodeType === 1 && pv.tagName === 'BR') pv.remove();
+    });
+  }
   function allSteps(root) { root.querySelectorAll('.katex-display').forEach(el => { if (top(el)) steps(el); }); }
   function glue(root) {
     root.querySelectorAll('.katex').forEach(el => {
       if (!top(el) || el.closest('.katex-display') || el.dataset.glued) return;
-      const nx = el.nextSibling; if (!nx || nx.nodeType !== 3) return; const m = PUNCT.exec(nx.nodeValue); if (!m) return;
+      let nx = el.nextSibling;
+      if (!nx && el.parentElement && el.parentElement.tagName === 'SPAN' && el.parentElement.children.length === 1 && !el.parentElement.classList.contains('katex')) nx = el.parentElement.nextSibling;   /* /q/ pages wrap each formula in a span */
+      if (!nx || nx.nodeType !== 3) return; const m = PUNCT.exec(nx.nodeValue); if (!m) return;
       const html = el.querySelector('.katex-html'), bases = html ? html.querySelectorAll(':scope > .base') : [], last = bases[bases.length - 1]; if (!last) return;
       const p = document.createElement('span'); p.className = 'av-p'; p.textContent = m[0]; last.appendChild(p);   /* inside the last unbreakable piece: it travels with it */
       nx.nodeValue = nx.nodeValue.slice(m[0].length); el.dataset.glued = '1';
@@ -155,8 +195,8 @@
     if (!root || !root.querySelectorAll) return;
     addCss();
     /* the KaTeX fonts load late: measured with the narrower stand-in font a long formula looks short enough, so measure again once they are in */
-    if (!again && document.fonts && document.fonts.status !== 'loaded') { try { document.fonts.ready.then(() => fit(root, true)); try { arrows(root); glue(root); allSteps(root); } catch (e) { /* only a polish */ } return; } catch (e) { /* measure now */ } }
-    try { arrows(root); glue(root); allSteps(root); } catch (e) { /* only a polish */ }
+    if (!again && document.fonts && document.fonts.status !== 'loaded') { try { document.fonts.ready.then(() => fit(root, true)); try { lists(root); arrows(root); glue(root); allSteps(root); } catch (e) { /* only a polish */ } return; } catch (e) { /* measure now */ } }
+    try { lists(root); arrows(root); glue(root); allSteps(root); } catch (e) { /* only a polish */ }
     root.querySelectorAll('.katex-display.av-steps').forEach(el => { if (!top(el)) return; const c = box(el); if (!c) return; el.style.fontSize = ''; let wide = 0; el.querySelectorAll('.av-seg').forEach(g => { wide = Math.max(wide, g.scrollWidth); }); const r = avail(c) / Math.max(1, wide + 8); if (r < 1) el.style.fontSize = Math.max(55, Math.floor(r * 100)) + '%'; el.dataset.fit = '1'; });
     root.querySelectorAll('.katex-display').forEach(el => { if (top(el) && !el.classList.contains('av-hang') && !el.classList.contains('av-steps') && !el.style.fontSize) el.classList.add('av-nw'); });
     root.querySelectorAll('.katex-display, .katex').forEach(el => {
@@ -167,7 +207,7 @@
       const display = el.classList.contains('katex-display'), ann = el.querySelector('annotation[encoding="application/x-tex"]');
       let cur = el;
       if (ann && window.katex && el.dataset.fit !== '1' && /\\left|\\right/.test(ann.textContent)) {
-        try { const host = document.createElement('span'); window.katex.render(plain(ann.textContent), host, { displayMode: display, throwOnError: false }); const n = host.firstChild; if (n) { if (display && n.classList) n.classList.add('av-nw'); el.replaceWith(n); cur = n; try { arrows(n.parentNode || n); } catch (e) { /* polish */ } } } catch (e) { /* keep the first drawing */ }
+        try { const host = document.createElement('span'); window.katex.render(plain(ann.textContent), host, { displayMode: display, throwOnError: false }); const n = host.firstChild; if (n) { if (display && n.classList) n.classList.add('av-nw'); const pp = el.querySelector('.av-p'); if (pp && !display) { const lb = n.querySelectorAll('.katex-html > .base'); if (lb.length) { lb[lb.length - 1].appendChild(pp); n.dataset.glued = '1'; } } el.replaceWith(n); cur = n; try { arrows(n.parentNode || n); } catch (e) { /* polish */ } } } catch (e) { /* keep the first drawing */ }
       }
       cur.dataset.fit = '1';
       if (tooWide(cur, c)) {   /* still too wide: smaller, never a scroll bar */

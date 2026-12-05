@@ -159,10 +159,12 @@ function matchParts(text) {
   if (a < 0 || b < 0) return null;
   const grp = r => { if (!r.length || !/^\(?([A-Za-z]|\d+|[IVXLCivxlc]{2,5})[).]/.test(r[0]) && !/^\(([A-Za-z]|\d+|[IVXLCivxlc]{2,5})\)/.test(r[0])) return r; const o = []; r.forEach(x => { if (/^\(([A-Za-z]|\d{1,2}|[IVXLCivxlc]{2,5})\)/.test(x) || !o.length) o.push(x); else o[o.length - 1] += ' ' + x; }); return o; };
   const items = (inline, lines) => { const r = []; if (inline && inline.trim()) inline.split(/\s;\s+(?=\()/).forEach(x => { if (x.trim()) r.push(x.trim()); }); lines.forEach(l => { if (l.trim()) r.push(l.trim()); }); return grp(r); };
-  const left = items(ma[4], ls.slice(a + 1, b)), right = items(mb[4], ls.slice(b + 1));
+  let rl = ls.slice(b + 1), post = '';   /* after List-II: the first line without a label ("Choose the correct answer ...") and the rest go under the table */
+  { const MK = /^\s*(\(([A-Za-z]|\d{1,2}|[IVXLCivxlc]{2,5})\)|\**([A-Za-z]|\d{1,2}|[IVXLCivxlc]{2,5})[.)]\**\s)/; let seen = !!(mb[4] && mb[4].trim()); const k = rl.findIndex(l => { if (!l.trim()) return false; if (MK.test(l)) { seen = true; return false; } return seen; }); if (k >= 0) { post = rl.slice(k).join('\n').trim(); rl = rl.slice(0, k); } }
+  const left = items(ma[4], ls.slice(a + 1, b)), right = items(mb[4], rl);
   if (!left.length || !right.length) return null;
   const lab = m => (m[1] + (/^list$/i.test(m[1]) ? '-' : ' ') + m[2]) + (m[3] ? ' ' + m[3] : '');
-  return { pre: ls.slice(0, a).join('\n').trim(), head: [lab(ma), lab(mb)], left, right };
+  return { pre: ls.slice(0, a).join('\n').trim(), head: [lab(ma), lab(mb)], left, right, post };
 }
 function matchTable(m) {
   const n = Math.max(m.left.length, m.right.length), rows = [];
@@ -257,7 +259,7 @@ function buildQ(q, n, p) {
   const kids = [stem];
   if (orBits.length > 1) orBits.slice(1).forEach(bt => {   /* OR inside the question text: stem, OR (bold, centred), stem */
     kids.push(h('div', { class: 'qor', text: 'OR', style: 'text-align:center;font-weight:800;letter-spacing:.08em;margin:.15em 0' })); const sx = h('div', { class: 'stem' }); sx.insertAdjacentHTML('afterbegin', boldHtml(tallToDisplay(bt))); kids.push(sx); });
-  if (mt) kids.push(matchTable(mt));
+  if (mt) { kids.push(matchTable(mt)); if (mt.post) { const sp = h('div', { class: 'stem' }); sp.insertAdjacentHTML('afterbegin', boldHtml(tallToDisplay(mt.post))); kids.push(sp); } }
   if (hasFig(q.f)) { const fd = figDim(q); kids.push(h('img', { class: 'fig', alt: 'Figure', src: figSrc(q.f), width: fd ? fd.w : null, height: fd ? fd.h : null })); }
   if (after) { const st2 = h('div', { class: 'stem' }, ...tags); st2.insertAdjacentHTML('afterbegin', boldHtml(tallToDisplay(after))); kids.push(st2); }
   if (q.o.length) kids.push(h('div', { class: 'opts ' + cls, style: q.o.some(o => /\\d?frac/.test(o)) ? 'row-gap:.8em' : '' }, q.o.map((o, i) => h('div', { class: 'opt' }, h('b', { text: '(' + 'ABCDEFGH'[i] + ')' }), h('span', { text: scriptFrac(o) })))));

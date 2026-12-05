@@ -804,7 +804,7 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:76px}
 a,a:hover,a:focus,button,.lm-link,a.xl,.ct-mail a{text-decoration:none!important}
 
 /* Single-question pages (/q/<id>/) */
-.qp-wrap{padding:22px 0 40px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;align-items:start}.qp-main{min-width:0;display:grid;gap:18px}
+.qp-wrap{padding:22px 0 40px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;align-items:start}.qp-main{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:18px}.qp-card{min-width:0}
 .qp-side{position:sticky;top:84px}.qp-dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:0 0 16px;font-size:.95rem}.qp-dl dt{color:#5b6785}.qp-dl dd{margin:0;font-weight:600;min-width:0;overflow-wrap:anywhere}
 .qp-sidecard .sb{display:flex;width:100%;text-align:center;justify-content:center;white-space:normal}.qp-note{margin-top:12px;font-size:.88rem;color:#5b6785}
 .qp-fig{display:block;max-width:100%;height:auto;margin:14px auto}

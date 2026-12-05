@@ -1,5 +1,15 @@
 [
   {
+    "v": "1137",
+    "date": "5 Dec 2026",
+    "items": [
+      "Match-the-list questions: List-I and List-II (and Column I / Column II) are always shown as a two-column table, now also on the public question pages; lists marked P. / 1. are read too.",
+      "A line after List-II such as 'Choose the correct answer from the options given below' now stays under the table instead of inside its last cell (screen, PDF and Word).",
+      "Word download: List-II rows marked (I), (II), (III), (IV) each get their own row (they were run together in one cell).",
+      "Question pages no longer get wider than a phone screen when a solution has a very long formula, and a full stop after a shrunk formula is no longer lost."
+    ]
+  },
+  {
     "v": "1136",
     "date": "5 Dec 2026",
     "items": [
