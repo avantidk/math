@@ -1,5 +1,13 @@
 [
   {
+    "v": "1134",
+    "date": "5 Dec 2026",
+    "items": [
+      "JEE Main April 2026 display fixes: equation rows written the same way (2 Apr Shift 1 Q13, 5 Apr Shift 1 Q3, 5 Apr Shift 2 Q4), word labels such as 'Total words' now in normal text (6 Apr papers), set braces inside the formula (4 Apr Shift 2 Q17), and the piecewise function of 8 Apr Shift 2 Q19 drawn full size and left-aligned.",
+      "The maths fixes of version 1133 now also reach the question lists and papers of every student account (one set of files had not been refreshed)."
+    ]
+  },
+  {
     "v": "1133",
     "date": "5 Dec 2026",
     "items": [

@@ -1,7 +1,7 @@
 /* अंक-IT service worker. It only makes the site installable and gives a friendly page when there is no internet.
    Never cached here: sign-in, the database and the private question files (they are cross-origin, so this worker does not see them;
    boot.js keeps its own per-account copy of the content). Pages are always fetched fresh first, so a new release shows at once. */
-const VER = 'avanti-sw-v1133';   /* bump with every release (boot.js BUILD): the offline page and shell are fetched again and old caches are dropped */
+const VER = 'avanti-sw-v1134';   /* bump with every release (boot.js BUILD): the offline page and shell are fetched again and old caches are dropped */
 const MAX_PAGES = 120;   /* pages kept for offline use (the newest visits); there are about 9,000 question pages, the cache must not grow with every visit */
 const OFFLINE = '/offline.html';
 const SHELL = [OFFLINE, '/img/icon/pwa-192.png', '/vendor/fonts/inter-latin.woff2'];
