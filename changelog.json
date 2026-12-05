@@ -1,5 +1,12 @@
 [
   {
+    "v": "1136",
+    "date": "5 Dec 2026",
+    "items": [
+      "Solutions: every 'implies' arrow (⇒) now starts a new line at the left edge, in formulas and in written text, so each step of a working is on its own line. Displayed formulas with ⇒ steps are written one step per line from the left."
+    ]
+  },
+  {
     "v": "1135",
     "date": "5 Dec 2026",
     "items": [

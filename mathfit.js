@@ -74,38 +74,74 @@
   /* Display polish (owner, 5 Dec 2026): (1) a display formula stays on ONE line and is made smaller to fit (never below 72%); only a
      formula that would need more than that wraps, with the next lines indented; (2) a "." "," ";" ":" ")" right after a formula never
      starts a line of its own; (3) a fraction inside running text gets a little room above and below, so two lines of fractions do not touch. */
-  const CSS = '.katex-display.av-steps{contain:inline-size}.katex-display.av-steps>.katex{white-space:normal;display:block}.katex-display.av-steps>.katex>.katex-html{display:block;white-space:normal;text-align:left;padding-left:1.6em;text-indent:-1.6em}.katex-display.av-steps .av-seg{white-space:nowrap}.katex-display.av-steps .katex-html .base{text-indent:0;margin:.3em 0}' +
+  const CSS = '.katex-display.av-steps{contain:inline-size;text-align:left}.katex-display.av-steps>.katex{white-space:normal;display:block;text-align:left}.katex-display.av-steps>.katex>.katex-html{display:block;white-space:normal;text-align:left}.katex-display.av-steps .av-seg{display:block;white-space:nowrap;text-align:left}.katex-display.av-steps .katex-html .base{margin:.15em 0}' +
     '.katex-display.av-nw{contain:inline-size}.katex-display.av-nw>.katex>.katex-html{white-space:nowrap}' +
     '.katex-display.av-hang>.katex{white-space:normal;display:block}.katex-display.av-hang>.katex>.katex-html{display:block;white-space:normal;text-align:left;padding-left:1.6em;text-indent:-1.6em}.katex-display.av-hang .katex-html>.base{white-space:nowrap;text-indent:0;margin:.3em 0}' +
     '.av-p{font-family:inherit;font-style:normal}' +
     '.katex:not(.katex-display>.katex) .base:has(.mfrac),.katex:not(.katex-display>.katex) .base:has(.sqrt>.vlist-t>.vlist-r>.vlist>span>.svg-align){margin:.38em 0}';
   const addCss = () => { try { if (document.getElementById('avMathFitCss')) return; const st = document.createElement('style'); st.id = 'avMathFitCss'; st.textContent = CSS; (document.head || document.documentElement).appendChild(st); } catch (e) { /* only a polish */ } };
   const PUNCT = /^[.,;:!?)\]]+/;
-  /* "implies" (owner, 5 Dec 2026): a => starts the next step, so when a formula continues on a new line, that line begins with the arrow.
-     KaTeX may break a formula after a relation; the arrow (and the space after it) is moved to the front of the next unbreakable piece. */
-  const ARW = /^[\u21D2\u27F9\u21D4\u27FA]$/;
+  /* "implies" (owner, 5 Dec 2026): EVERY => starts a new line, at the left edge.
+     KaTeX ends an unbreakable piece after a relation; the arrow (and the space after it) is moved to the front of the next piece,
+     which is marked as a step. Inline: a line break before each step (before the formula when it starts with the arrow).
+     Displayed: one step per line, left-aligned. A => written in plain text gets a line break before it too. */
+  const ARW = /^[⇒⟹⇔⟺]$/;
   const isArrow = n => n && n.classList && n.classList.contains('mrel') && ARW.test(n.textContent.trim());
+  const BLOCK = /^(DIV|P|LI|UL|OL|TD|TH|TR|TABLE|BR|H[1-6]|SECTION|ARTICLE|LABEL|BUTTON|BLOCKQUOTE|PRE)$/;
+  function lineStart(n) {   /* nothing visible between the start of the line and n */
+    for (let x = n; x; x = x.parentElement) {
+      for (let p = x.previousSibling; p; p = p.previousSibling) {
+        if (p.nodeType === 3) { if (p.nodeValue.trim()) return false; continue; }
+        if (p.nodeType !== 1) continue;
+        if (BLOCK.test(p.tagName) || p.classList.contains('av-br') || getComputedStyle(p).display === 'block') return true;
+        if (p.textContent.trim() || p.querySelector('img,svg,.katex')) return false;
+      }
+      const up = x.parentElement; if (!up || BLOCK.test(up.tagName) || /block|flex|grid|list-item|table-cell/.test(getComputedStyle(up).display)) return true;
+    }
+    return true;
+  }
+  const brk = () => { const b = document.createElement('br'); b.className = 'av-br'; return b; };
   function arrows(root) {
     root.querySelectorAll('.katex-html').forEach(k => {
       if (k.dataset.arw || (k.parentElement && k.parentElement.closest('.katex-html'))) return; k.dataset.arw = '1';
       const bases = [...k.children].filter(b => b.classList.contains('base'));
-      for (let i = 0; i < bases.length - 1; i++) {
+      if (bases[0]) { const f = [...bases[0].children].find(c => !c.classList.contains('strut') && !c.classList.contains('mspace')); if (isArrow(f)) bases[0].dataset.step = '1'; }
+      for (let i = 0; i < bases.length; i++) {
         const kids = [...bases[i].children]; let j = kids.length - 1; const tail = [];
         while (j >= 0 && kids[j].classList.contains('mspace')) { tail.unshift(kids[j]); j--; }
-        if (j < 0 || !isArrow(kids[j])) continue;
-        const nb = bases[i + 1], st = nb.querySelector(':scope > .strut'), ref = st ? st.nextSibling : nb.firstChild;
+        if (j < 0 || !isArrow(kids[j]) || kids.slice(0, j).every(c => c.classList.contains('strut') || c.classList.contains('mspace'))) continue;
+        let nb = bases[i + 1];
+        if (!nb) { nb = document.createElement('span'); nb.className = 'base'; k.appendChild(nb); }   /* the formula ends with the arrow */
+        const st = nb.querySelector(':scope > .strut'), ref = st ? st.nextSibling : nb.firstChild;
         nb.insertBefore(kids[j], ref); tail.forEach(t => nb.insertBefore(t, ref)); nb.dataset.step = '1';
+      }
+      const kx = k.closest('.katex'); if (!kx || kx.closest('.katex-display')) return;
+      [...k.children].forEach((b, n) => {   /* inline formula: a new line before every step */
+        if (!b.dataset || !b.dataset.step) return;
+        if (n === 0 || !b.previousElementSibling) { if (!lineStart(kx)) kx.parentNode.insertBefore(brk(), kx); }
+        else { const nl = document.createElement('span'); nl.className = 'newline av-br'; k.insertBefore(nl, b); }
+      });
+    });
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: t => /[⇒⟹⇔]/.test(t.nodeValue) && !(t.parentElement && t.parentElement.closest('.katex,script,style,textarea,annotation')) ? 1 : 2 });
+    const list = []; while (w.nextNode()) list.push(w.currentNode);
+    list.forEach(t => {   /* => in plain text */
+      let cur = t, m;
+      while (cur && (m = /[⇒⟹⇔]/.exec(cur.nodeValue))) {
+        const rest = cur.splitText(m.index);
+        if (cur.nodeValue.trim() || !lineStart(cur)) { rest.parentNode.insertBefore(brk(), rest); cur.nodeValue = cur.nodeValue.replace(/\s+$/, ''); }
+        cur = rest.splitText(1);
       }
     });
   }
-  /* a displayed formula with => that does not fit: one step per piece, a new line only at an arrow (next lines indented) */
+  /* a displayed formula with =>: one step per line, all lines from the left edge */
   function steps(el) {
-    const k = el.querySelector('.katex-html'); if (!k || k.querySelector(':scope > .av-seg')) return !!k;
+    const k = el.querySelector('.katex-html'); if (!k) return false; if (k.querySelector(':scope > .av-seg')) return true;
     const bases = [...k.children].filter(b => b.classList.contains('base')); if (!bases.some(b => b.dataset.step)) return false;
     let seg = null;
-    bases.forEach((b, n) => { if (!seg || b.dataset.step) { seg = document.createElement('span'); seg.className = 'av-seg'; k.insertBefore(seg, b); } seg.appendChild(b); });
+    [...k.children].forEach(b => { if (!b.classList.contains('base') && !seg) return; if (!seg || (b.dataset && b.dataset.step)) { seg = document.createElement('span'); seg.className = 'av-seg'; k.insertBefore(seg, b); } seg.appendChild(b); });
     el.classList.remove('av-nw'); el.classList.add('av-steps'); return true;
   }
+  function allSteps(root) { root.querySelectorAll('.katex-display').forEach(el => { if (top(el)) steps(el); }); }
   function glue(root) {
     root.querySelectorAll('.katex').forEach(el => {
       if (!top(el) || el.closest('.katex-display') || el.dataset.glued) return;
@@ -119,18 +155,19 @@
     if (!root || !root.querySelectorAll) return;
     addCss();
     /* the KaTeX fonts load late: measured with the narrower stand-in font a long formula looks short enough, so measure again once they are in */
-    if (!again && document.fonts && document.fonts.status !== 'loaded') { try { document.fonts.ready.then(() => fit(root, true)); try { arrows(root); glue(root); } catch (e) { /* only a polish */ } return; } catch (e) { /* measure now */ } }
-    try { arrows(root); glue(root); } catch (e) { /* only a polish */ }
+    if (!again && document.fonts && document.fonts.status !== 'loaded') { try { document.fonts.ready.then(() => fit(root, true)); try { arrows(root); glue(root); allSteps(root); } catch (e) { /* only a polish */ } return; } catch (e) { /* measure now */ } }
+    try { arrows(root); glue(root); allSteps(root); } catch (e) { /* only a polish */ }
+    root.querySelectorAll('.katex-display.av-steps').forEach(el => { if (!top(el)) return; const c = box(el); if (!c) return; el.style.fontSize = ''; let wide = 0; el.querySelectorAll('.av-seg').forEach(g => { wide = Math.max(wide, g.scrollWidth); }); const r = avail(c) / Math.max(1, wide + 8); if (r < 1) el.style.fontSize = Math.max(55, Math.floor(r * 100)) + '%'; el.dataset.fit = '1'; });
     root.querySelectorAll('.katex-display').forEach(el => { if (top(el) && !el.classList.contains('av-hang') && !el.classList.contains('av-steps') && !el.style.fontSize) el.classList.add('av-nw'); });
     root.querySelectorAll('.katex-display, .katex').forEach(el => {
       if (el.classList.contains('katex') && el.closest('.katex-display')) return;
-      if (!top(el) || (el.dataset.fit === '1' && !again)) return;
+      if (!top(el) || (el.dataset.fit === '1' && !again) || el.classList.contains('av-steps')) return;
       const c = box(el); if (!c) return;
       if (!tooWide(el, c)) return;
       const display = el.classList.contains('katex-display'), ann = el.querySelector('annotation[encoding="application/x-tex"]');
       let cur = el;
       if (ann && window.katex && el.dataset.fit !== '1' && /\\left|\\right/.test(ann.textContent)) {
-        try { const host = document.createElement('span'); window.katex.render(plain(ann.textContent), host, { displayMode: display, throwOnError: false }); const n = host.firstChild; if (n) { if (display && n.classList) n.classList.add('av-nw'); el.replaceWith(n); cur = n; } } catch (e) { /* keep the first drawing */ }
+        try { const host = document.createElement('span'); window.katex.render(plain(ann.textContent), host, { displayMode: display, throwOnError: false }); const n = host.firstChild; if (n) { if (display && n.classList) n.classList.add('av-nw'); el.replaceWith(n); cur = n; try { arrows(n.parentNode || n); } catch (e) { /* polish */ } } } catch (e) { /* keep the first drawing */ }
       }
       cur.dataset.fit = '1';
       if (tooWide(cur, c)) {   /* still too wide: smaller, never a scroll bar */
