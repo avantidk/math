@@ -10,6 +10,8 @@
   /* Telegram sign-in (owner's order, 5 Dec 2026): the NUMBER before the ":" of the login bot's token (public; the token itself is a
      Supabase secret of the Edge Function telegram-login and never goes here). Empty = the Telegram button is not shown. */
   var TELEGRAM_BOT_ID = '';
+  /* Discord button: hidden until the owner finishes the Discord / Edge Function setup (owner's order, 5 Dec 2026). true = shown. */
+  var DISCORD_ON = false;
   var DISCORD_IC = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#5865F2" d="M19.6 5.3A17.6 17.6 0 0 0 15.3 4l-.5 1.1a16.3 16.3 0 0 0-5.6 0L8.7 4a17.5 17.5 0 0 0-4.4 1.3A18 18 0 0 0 1.2 17.5a17.7 17.7 0 0 0 5.4 2.7l1.1-1.8a11.5 11.5 0 0 1-1.8-.9l.4-.3a12.6 12.6 0 0 0 11.4 0l.4.3a11.5 11.5 0 0 1-1.8.9l1.1 1.8a17.6 17.6 0 0 0 5.4-2.7 17.9 17.9 0 0 0-3.2-12.2zM8.5 15c-1 0-1.9-1-1.9-2.2s.8-2.2 1.9-2.2 1.9 1 1.9 2.2-.8 2.2-1.9 2.2zm7 0c-1 0-1.9-1-1.9-2.2s.8-2.2 1.9-2.2 1.9 1 1.9 2.2-.8 2.2-1.9 2.2z"/></svg>';
   var TELEGRAM_IC = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#229ED9"/><path fill="#fff" d="M5.9 11.7l10.4-4c.5-.2.9.1.8.8l-1.8 8.4c-.1.6-.5.7-1 .5l-2.7-2-1.3 1.3c-.1.1-.3.3-.6.3l.2-2.8 5.1-4.6c.2-.2 0-.3-.3-.1l-6.3 4-2.7-.9c-.6-.2-.6-.6.2-.9z"/></svg>';
   var base = document.currentScript ? new URL('.', document.currentScript.src).href : location.origin + '/';
@@ -102,7 +104,7 @@
       } catch (e) { gBtn.disabled = false; gBtn.lastChild.textContent = 'Continue with Google'; err.textContent = 'Google sign-in did not start: ' + (e.message || e); err.hidden = false; }
     } });
     /* Discord (owner's order, 5 Dec 2026): the same OAuth way as Google; Discord gives the email */
-    var dBtn = h('button', { type: 'button', class: 'lm-google lm-discord', html: DISCORD_IC + '<span>Continue with Discord</span>', onclick: async function () {
+    var dBtn = !DISCORD_ON ? null : h('button', { type: 'button', class: 'lm-google lm-discord', html: DISCORD_IC + '<span>Continue with Discord</span>', onclick: async function () {
       if (!role) { err.textContent = NEED_ROLE; err.hidden = false; return; }
       err.hidden = true; dBtn.disabled = true; dBtn.lastChild.textContent = 'Opening Discord…';
       try {
@@ -158,9 +160,9 @@
       } }));
     var dialog = h('div', { class: 'lm-dialog' },
       h('button', { type: 'button', class: 'lm-x', 'aria-label': 'Close', text: '×', onclick: close }),
-      h('img', { class: 'lm-logo', src: base + 'img/ankit-logo-light.png?v=1130', alt: 'अंक-IT Mathematics', width: 220, height: 81 }),
+      h('img', { class: 'lm-logo', src: base + 'img/ankit-logo-light.png?v=1131', alt: 'अंक-IT Mathematics', width: 220, height: 81 }),
       h('h2', { id: 'lmTitle', text: 'Log in or register' }),
-      h('p', { class: 'lm-sub', text: 'New here? Continue with Google, Discord or Telegram and your account is created for you.' }),
+      h('p', { class: 'lm-sub', text: 'New here? Continue with Google' + (DISCORD_ON ? ', Discord' : '') + (TELEGRAM_BOT_ID ? ' or Telegram' : '') + ' and your account is created for you.' }),
       h('div', { class: 'lm-free', role: 'note' }, h('b', { text: 'Free when you sign up' }), h('span', { text: 'Practise chapter-wise JEE, KCET, NDA and IAT PYQs, attempt Previous Year Papers, bookmark key problems and track your accuracy. No payment needed.' })),
       testLink ? h('p', { class: 'lm-note', text: 'Sign in to open your test.' }) : null,
       h('p', { class: 'lm-sub', text: 'I am a' }), seg, hint, gBtn, dBtn, tBtn, err, avBox,
