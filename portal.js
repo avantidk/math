@@ -1306,7 +1306,9 @@ async function noRepeats(o) {
 }
 async function launchTest(o) {
   const SC = await schemes(), sc = SC[o.exam] || SC['JEE Main'], rule = mcqRule(sc);
-  if (o.pairs || /^full-(cbse|Adv|JEE Advanced)/i.test(String(o.key || ''))) await fillQs(o.qs); else await noRepeats(o);   /* the questions were picked from the index: now only the chapters that hold them are fetched (and a question that is twice in the pick is kept once) */
+  if (o.pairs || /^full-(cbse|Adv|JEE Advanced)/i.test(String(o.key || ''))) await fillQs(o.qs);
+  else { await noRepeats(o); if (o.order) o.qs = o.order(o.qs); }   /* the questions were picked from the index: now only the chapters that hold them are fetched (and a question that is twice in the pick is kept once);
+     the chosen order (easy to hard, NDA chapter wise, the paper's type order) is applied AFTER that, so the questions put in for repeats sit in their right place, not at the end. Never given for an actual past paper. */
   const r = await rpc('create_personal_test', { p_title: o.title, p_duration_min: o.mins == null ? null : o.mins, p_marks_correct: rule.c, p_marks_wrong: rule.w,
     p_questions: o.pairs ? orUnits(o.qs).map(u => tq(u.a, o.exam, u.b, o.secs && o.secs[u.a.i] ? { sec: o.secs[u.a.i] } : null)) : o.qs.map(q => tq(q, o.exam, null, o.secs && o.secs[q.i] ? { sec: o.secs[q.i] } : null)), p_paper_key: o.key || null, p_audience: 'self', p_exam: o.exam });
   location.hash = '#/t/' + r.code;   /* the instructions come first; the test starts when you press Start */
@@ -1539,11 +1541,10 @@ async function modeCustom() {
         await launchTest({ title: S.title || x.label + ' practice: ' + chName, qs, exam: 'JEE Advanced', mins: null, key: 'custom' });
         return;
       }
-      const qs0 = pickN(pool(), S.n, S.order === 'even', new Set(), diff.st.tough); let qs = qs0;
-      await fillQs(qs0);
-      if (S.order === 'easy') qs = byLevel(qs);
-      if (S.scheme === 'NDA') qs = ndaOrder(qs);   /* chapter wise, 4 to 5 questions of a chapter in a row */
-      await launchTest({ title: S.title || 'Practice test: ' + chName + mockTag({ src: S.src, tough: diff.st.tough }), qs, exam: S.scheme, mins: S.mins, key: 'custom', pool: pool() });
+      const qs = pickN(pool(), S.n, S.order === 'even', new Set(), diff.st.tough);
+      /* the order is applied by launchTest after repeats are dropped and replaced (else the replacements would come last) */
+      const order = list => { let l = list; if (S.order === 'even') l = takeEven(l, l.length); if (S.order === 'easy') l = byLevel(l); if (S.scheme === 'NDA') l = ndaOrder(l); return l; };   /* NDA: chapter wise, 4 to 5 questions of a chapter in a row */
+      await launchTest({ title: S.title || 'Practice test: ' + chName + mockTag({ src: S.src, tough: diff.st.tough }), qs, exam: S.scheme, mins: S.mins, key: 'custom', pool: pool(), order });
     } catch (e) { toast(e.message); go.disabled = false; } } });
   function draw(light) {
     const pl = pool(), avail = pl.length, sh = structHave(pl), n = sh ? sh.reduce((a, x) => a + Math.min(x.have, x.need), 0) : Math.min(S.n, avail);
@@ -1596,8 +1597,9 @@ async function modeChapter() {
     Object.entries(E.mix).forEach(([t, n]) => { const got = qs.filter(q => typeKey(q) === t).length; if (got < n) want[t] = n - got; });
     if (Object.keys(want).length) { const more = compose(other.filter(q => !used.has(q.i)), np.filter(q => !used.has(q.i)), want, ratio, false, E.tough, E.k); qs = qs.concat(more); }
     if (qs.length < E.n) { const got = new Set(qs.map(q => q.i)), rest = p.filter(q => !got.has(q.i) && typeKey(q) !== 'Comprehension'); qs = qs.concat(pickN(rest.filter(q => q.s === 'P' && q.e === E.e), E.n - qs.length, false, got, E.tough)); if (qs.length < E.n) qs = qs.concat(pickN(rest, E.n - qs.length, false, got, E.tough)); }   /* a type ran short: the other types of the paper fill the test up to its fixed size */
-    const ord = Object.keys(E.mix); return E.k === 'NDA' ? qs : qs.map((q, i) => [q, i]).sort((a, b) => ord.indexOf(typeKey(a[0])) - ord.indexOf(typeKey(b[0])) || a[1] - b[1]).map(z => z[0]);
+    return byType(qs);
   };
+  const byType = (qs, X = E) => { const ord = Object.keys(X.mix); return X.k === 'NDA' ? qs : qs.map((q, i) => [q, i]).sort((a, b) => ord.indexOf(typeKey(a[0])) - ord.indexOf(typeKey(b[0])) || a[1] - b[1]).map(z => z[0]); };   /* grouped by type in the paper's order; also applied again after repeats are replaced */
   function draw() {
     grid.textContent = '';
     const cards = [...CHN.values()].map(c => ({ c, all: all.filter(q => q.cc === c.c) })).map(x => Object.assign(x, { match: mockPool(x.all, st).filter(fits) })).filter(x => x.all.length >= 10 && (E.k !== 'CBSE 12' || String(x.c.c).startsWith('12')));
@@ -1609,7 +1611,7 @@ async function modeChapter() {
         try {
           const qs = pick(x.match), n = qs.length;
           if (n < need) throw new Error('Not enough questions for this choice. Try another source or exam.');
-          await launchTest({ title: 'Chapter test (' + (E.label || E.k) + '): ' + x.c.n + mockTag(st), qs, exam: E.k, mins: E.m, key: 'chapter-' + x.c.c, pool: x.match });
+          await launchTest({ title: 'Chapter test (' + (E.label || E.k) + '): ' + x.c.n + mockTag(st), qs, exam: E.k, mins: E.m, key: 'chapter-' + x.c.c, pool: x.match, order: (X => l => byType(l, X))(E) });
         } catch (err) { toast(err.message); b.disabled = false; } } },
         h('b', { text: x.c.n }), h('small', { text: off ? 'Too few questions for this choice' : Math.min(x.match.length, E.n) + ' of ' + E.n + ' questions · ' + E.m + ' min' }), h('span', { class: 'pp-go', text: off ? '' : 'Start ›' }))); });
   }
@@ -1656,14 +1658,15 @@ async function modeFull() {
         const b = e.currentTarget; b.disabled = true;
         try {
           const ratio = st.src === 'P' ? 1 : st.src === 'N' ? 0 : 0.6, mix = Object.assign({}, pmix || sc.rules.mix); if (!pmix && !(sc.rules.sections && sc.rules.sections['4'])) delete mix.Comprehension;   /* until the 2026 Section 4 rule is in the database */
-          let qs;
+          let qs, secs = null;
           if (ex === 'CUET') {   /* Section A (15) + the one B section the student chooses (35) */
             const pick = await askCuetSection(); if (!pick) { b.disabled = false; return; }
             const pl = mockPool(pyq, st), secOf = q => String(q.sec || '').toUpperCase(), used0 = new Set();
             qs = pickN(pl.filter(q => secOf(q) === 'A'), 15, false, used0, st.tough).concat(pickN(pl.filter(q => secOf(q) === pick), 35, false, used0, st.tough));
+            secs = {}; qs.forEach(q => { secs[q.i] = secOf(q); });   /* each question's own section (A, B1 or B2): tq() shows the CUET-UG headings; the marks stay +5 / -1 (the CUET scheme has no section rows) */
           } else qs = compose(mockPool(pyq, st), mockPool(np, st), mix, ratio, true, st.tough, ex);
           if (qs.length < 5) throw new Error('Not enough questions for this choice. Widen the difficulty or the source.');
-          await launchTest({ title: label + ' full length mock' + mockTag(st), qs, exam: ex, mins: null, key: 'full-' + ex + (pmix ? '-p' + pp : '') });
+          await launchTest({ title: label + ' full length mock' + mockTag(st), qs, exam: ex, mins: null, key: 'full-' + ex + (pmix ? '-p' + pp : ''), secs });
         } catch (err) { toast(err.message); b.disabled = false; } } },
         h('b', { text: label }), h('small', { text: (nq || '') + ' questions · ' + sc.duration_min + ' min · ' + markText(sc) }),
         h('small', { class: 'pt-hint', text: off ? 'Too few questions for this choice' : have + ' matching questions' }),
@@ -1976,7 +1979,7 @@ function rvSolution(id, pane, isP) {
     if (!sv) { pane.append(rvSoft(!isP && isFree() ? 'Full explanations of practice (Non-PYQ) questions are part of Premium.' : 'Full explanation not added yet.')); return; }
     const box = h('div', { class: 'pt-rv-sol', html: qText(typeof sv === 'string' ? sv : sv.t) }); pane.append(box);
     if (!/\{\{solfig\}\}/.test(box.innerHTML)) { mathIn(box); return; }
-    Promise.resolve(C.figures ? C.figures() : {}).catch(() => ({})).then(f => { const v = f && f[id + '#sol']; box.innerHTML = box.innerHTML.replace(/\{\{solfig\}\}/g, v && v.svg ? v.svg : ''); mathIn(box); });
+    Promise.resolve(C.figures ? C.figures([id]) : {}).catch(() => ({})).then(f => { const v = f && f[id + '#sol']; box.innerHTML = box.innerHTML.replace(/\{\{solfig\}\}/g, v && v.svg ? v.svg : ''); mathIn(box); });
   }).catch(() => { pane.textContent = ''; pane.append(rvSoft('Could not load the explanation. Check your connection.', true)); });
 }
 function rvShrink(file) {
@@ -2272,11 +2275,30 @@ function runExam(d) {
   const qs = d.questions, ans = {};
   const msqArr = r => (Array.isArray(r) ? r : String(r == null ? '' : r).split(/[^A-Ha-h]+/)).map(x => String(x).trim().toUpperCase()).filter(x => /^[A-H]$/.test(x));   /* an MSQ answer is always a list of letters: any number of options, all four (or five) included */
   qs.forEach(q => { const a = (d.answers || {})[q.id] || {}; ans[q.id] = { r: a.r == null ? (q.type === 'MSQ' ? [] : '') : q.type === 'MSQ' || (q.alt && q.alt.type === 'MSQ' && a.alt === 'B') ? msqArr(a.r) : a.r, t: +a.t || 0, m: !!a.m, v: !!a.v, alt: q.alt ? (a.alt === 'B' ? 'B' : 'A') : null }; });
-  /* answers not yet saved on the server are kept in this browser too (a refresh while offline loses nothing); they are put back when the test is resumed */
+  /* answers not yet saved on the server are kept in this browser too (a refresh while offline loses nothing); they are put back when the test is resumed.
+     The copy carries the time of its last change (in server time: this page's clock offset is stored with it). It is put back only when it is newer than the
+     server's last save (saved_at), so an old copy on a phone that was closed offline never replaces newer answers saved from another device.
+     A copy without a time, or a server that does not send saved_at yet, only fills the questions the server has blank. */
   const BK = 'avanti-exam-' + d.attempt_id; let restored = false;
-  try { const b = JSON.parse(localStorage.getItem(BK) || 'null'); if (b && b.pending && b.ans) qs.forEach(q => { const x = b.ans[q.id]; if (!x) return; const a = ans[q.id];
-    if (x.r != null) a.r = q.type === 'MSQ' || (q.alt && q.alt.type === 'MSQ' && x.alt === 'B') ? msqArr(x.r) : x.r; a.m = !!x.m; a.v = a.v || !!x.v; a.t = Math.max(a.t, +x.t || 0); if (q.alt) a.alt = x.alt === 'B' ? 'B' : 'A'; restored = true; }); } catch (e) { /* no copy */ }
-  const keep = pending => { try { if (pending) localStorage.setItem(BK, JSON.stringify({ pending: true, ans: payload() })); else localStorage.removeItem(BK); } catch (e) { /* storage full or blocked */ } };
+  const skew = d.server_now && isFinite(Date.parse(d.server_now)) ? Date.parse(d.server_now) - Date.now() : 0;
+  const blankA = a => (Array.isArray(a.r) ? !a.r.length : String(a.r == null ? '' : a.r).trim() === '');
+  try { const b = JSON.parse(localStorage.getItem(BK) || 'null');
+    if (b && b.pending && b.ans) {
+      const srvAt = d.saved_at ? Date.parse(d.saved_at) : NaN, hasSrv = 'saved_at' in d, cpAt = +b.sat || 0;
+      /* 'all': the copy is newer than the server's last save (or the server never saved); 'blank': only the questions the server has empty; 'none': the copy is older */
+      const mode = hasSrv && cpAt ? (!d.saved_at || !isFinite(srvAt) || cpAt > srvAt ? 'all' : 'none') : hasSrv && !d.saved_at ? 'all' : 'blank';
+      if (mode === 'none') localStorage.removeItem(BK);
+      else qs.forEach(q => { const x = b.ans[q.id]; if (!x) return; const a = ans[q.id];
+        if (mode === 'blank' && !blankA(a)) return;
+        if (x.r != null) a.r = q.type === 'MSQ' || (q.alt && q.alt.type === 'MSQ' && x.alt === 'B') ? msqArr(x.r) : x.r; a.m = !!x.m; a.v = a.v || !!x.v; a.t = Math.max(a.t, +x.t || 0); if (q.alt) a.alt = x.alt === 'B' ? 'B' : 'A'; restored = true; });
+    } } catch (e) { /* no copy */ }
+  /* the copy's time is the time of the last CHANGE of an answer, mark or choice (not of the last write: the clock writes it every second while unsaved) */
+  let keptSig = null, keptAt = 0;
+  const keep = pending => { try {
+    if (pending) { const p = payload(), sig = JSON.stringify(qs.map(q => [p[q.id].r, p[q.id].m, p[q.id].alt]));
+      if (sig !== keptSig) { keptSig = sig; keptAt = Date.now(); }
+      localStorage.setItem(BK, JSON.stringify({ pending: true, at: keptAt, sat: keptAt + skew, ans: p })); }
+    else { localStorage.removeItem(BK); keptSig = null; } } catch (e) { /* storage full or blocked */ } };
   /* section headings: the numbered names (Section 1 to 4) only when the sections come in that order; a past paper whose sections were in another order shows the question type alone */
   const secNums = qs.map(q => +q.sec).filter(n => n >= 1 && n <= 4), secOrdered = secNums.every((n, i) => !i || n >= secNums[i - 1]);
   const secLabel = q => { const t = secName(q); return secOrdered ? t : t.replace(/^Section [1-4] · /, ''); };
@@ -2758,7 +2780,7 @@ async function studentTests(st) {
     body.textContent = '';
     body.append(list.length ? h('div', { class: 'pt-tw' }, h('table', { class: 'pt-t' }, h('thead', {}, h('tr', {}, ['Test', 'Date', 'Score', 'C / W / S', ''].map(x => h('th', { text: x })))),
       h('tbody', {}, list.map(a => h('tr', {}, h('td', {}, h('b', { text: a.title })), h('td', { text: day(a.submitted_at) }), h('td', { class: 'pt-num', text: num(a.score, 2) + ' / ' + num(a.max_score, 2) }),
-        h('td', { class: 'pt-num', text: a.correct + ' / ' + a.wrong + ' / ' + a.skipped }), h('td', {}, h('a', { class: 'btn', href: '#/report/' + a.id, text: 'Report', onclick: () => { const m = document.querySelector('.pt-modal-back'); if (m) m.remove(); } }))))))) : empty('No tests yet', 'This student has not submitted a test.'));
+        h('td', { class: 'pt-num', text: a.correct + ' / ' + a.wrong + ' / ' + a.skipped }), h('td', {}, a.can_open === false ? h('span', { class: 'pt-hint', text: 'Own practice', title: 'The student took this paper or mock on their own: its report is private to the student.' }) : h('a', { class: 'btn', href: '#/report/' + a.id, text: 'Report', onclick: () => { const m = document.querySelector('.pt-modal-back'); if (m) m.remove(); } }))))))) : empty('No tests yet', 'This student has not submitted a test.'));
   } catch (e) { body.textContent = ''; body.append(errorBox(e.message)); }
 }
 let STU_SCHOOL = '', STU_NAME = '', STU_ROWS = new Map();
@@ -2894,19 +2916,21 @@ async function pageStudent(uid) {
     h('p', { class: 'pt-legend' }, [['ok', 'Correct', C], ['bad', 'Wrong', W], ['mute', 'Not answered', Sk]].map(([c, l, v]) => h('span', { class: 'pt-lgi' }, h('span', { class: 'pt-lg ' + c }), l + ' ' + v + ' (' + num(100 * v / tot, 0) + '%)'))));
   /* topics over the latest tests (each report is fetched once) */
   const topicBox = h('div', {}, loading('Adding up topics from the latest tests…'));
+  /* only the reports this viewer may open (can_open from student_attempts: a teacher opens school tests only; an older server sends no flag = all) */
+  const take = done.filter(a => a.can_open !== false).slice(-12);
   const tests = h('div', { class: 'pt-tw' }, h('table', { class: 'pt-t' }, h('thead', {}, h('tr', {}, ['Test', 'Date', 'Score', '%', 'C / W / S', 'Time', ''].map(x => h('th', { text: x })))),
     h('tbody', {}, done.slice().reverse().map(a => h('tr', {}, h('td', {}, h('b', { text: a.title })), h('td', { text: day(a.submitted_at) }), h('td', { class: 'pt-num', text: num(a.score, 2) + ' / ' + num(a.max_score, 2) }),
       h('td', { class: 'pt-num pt-barcell' }, h('span', { text: num(a.pct, 1) + '%' }), bar(a.pct, a.pct < 40 ? 'bad' : a.pct < 70 ? 'mid' : 'ok')), h('td', { class: 'pt-num', text: a.correct + ' / ' + a.wrong + ' / ' + a.skipped }),
-      h('td', { class: 'pt-num', text: mmss(a.time_taken_sec) }), h('td', {}, link('#/report/' + a.id, 'Report', 'btn')))))));
+      h('td', { class: 'pt-num', text: mmss(a.time_taken_sec) }), h('td', {}, a.can_open === false ? h('span', { class: 'pt-hint', text: 'Own practice', title: 'The student took this paper or mock on their own: its report is private to the student.' }) : link('#/report/' + a.id, 'Report', 'btn')))))));
   show(head1,
     h('div', { class: 'pt-stats' }, stat('Tests taken', n, 'last: ' + day(last.submitted_at)), stat('Average score', pct(avg), 'across all tests'), stat('Best score', pct(best)), stat('Latest score', pct(last.pct), trend == null ? '' : (trend >= 0 ? '▲ ' : '▼ ') + num(Math.abs(trend), 1) + ' points vs first tests'),
       stat('Accuracy', pct(acc), 'correct of attempted'), stat('Time per test', mmss(avgTime))),
     h('div', { class: 'pt-two' }, card(h('h2', { text: 'Score trend' }), h('div', { class: 'pt-chartwrap' }, svg), h('p', { class: 'pt-hint', text: 'Each dot is one test (hover or tap for details). The dashed line is the average.' })),
       card(h('h2', { text: 'How the answers went' }), split)),
-    card(h('div', { class: 'pt-ct' }, h('h2', { text: 'Topic-wise performance' }), h('span', { class: 'pt-meta', text: 'latest ' + Math.min(n, 12) + ' tests' })), topicBox),
+    card(h('div', { class: 'pt-ct' }, h('h2', { text: 'Topic-wise performance' }), h('span', { class: 'pt-meta', text: 'latest ' + take.length + ' test' + (take.length === 1 ? '' : 's') })), topicBox),
     card(h('h2', { text: 'All tests' }), tests));
   /* topic roll-up */
-  const take = done.slice(-12), reps = await Promise.all(take.map(a => rpc('attempt_report', { p_attempt: a.id }).catch(() => null)));
+  const reps = await Promise.all(take.map(a => rpc('attempt_report', { p_attempt: a.id }).catch(() => null)));
   const T = new Map(); reps.forEach(r => (r && r.topics || []).forEach(x => { const k = (x.chapter || '') + '|' + x.topic, o = T.get(k) || { topic: x.topic, chapter: x.chapter, total: 0, correct: 0, wrong: 0, skipped: 0 }; o.total += +x.total || 0; o.correct += +x.correct || 0; o.wrong += +x.wrong || 0; o.skipped += +x.skipped || 0; T.set(k, o); }));
   const rows = [...T.values()].map(o => Object.assign(o, { acc: o.correct + o.wrong ? 100 * o.correct / (o.correct + o.wrong) : null })).sort((a, b) => (a.acc == null) - (b.acc == null) || a.acc - b.acc || b.total - a.total);
   topicBox.textContent = '';

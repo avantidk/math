@@ -227,6 +227,23 @@ def main():
                 sys.exit(f'Could not download qb/data/{n}.json (HTTP {st})')
             full[n] = json.loads(body)
     files, index = build(full['pyq'], full['nonpyq'])
+    # PYQ figures one file per chapter (qb/data/fig/<chapter>.json): opening a question or making a test downloads only the pictures of its
+    # chapter, not the whole qb/data/figures.json (about 21 MB). Same keys as figures.json ("<id>" and "<id>#sol"). Practice figures stay in
+    # figures-np.json (a Premium path: a split copy under qb/ would be readable by Free accounts).
+    figs = None
+    fp_src = os.path.join(a.src, 'qb', 'data', 'figures.json') if a.src else None
+    if fp_src and os.path.exists(fp_src):
+        with open(fp_src, encoding='utf-8') as f:
+            figs = json.load(f)
+    elif call:
+        st, body = call('GET', f'/storage/v1/object/authenticated/{BUCKET}/qb/data/figures.json')
+        figs = json.loads(body) if st == 200 else None
+    if figs is None:
+        print('NOTE: qb/data/figures.json not found: the per-chapter figure files (qb/data/fig/) were not made this time.')
+    else:
+        ch_of = {str(r['id']): r.get('chapter_code') for r in full['pyq']}
+        for k, v in figs.items():
+            files.setdefault('qb/data/fig/' + safe(ch_of.get(k.split('#')[0])) + '.json', {})[k] = v
     out = {p: dump(v) for p, v in files.items()}
     out['index/questions.json'] = dump(index)
     for p, b in out.items():
@@ -236,7 +253,7 @@ def main():
             f.write(b)
     big = max((p for p in out if p != 'index/questions.json'), key=lambda p: len(out[p]))
     print(f"{len(out)} files: {sum(1 for p in out if p.startswith('pyq/'))} pyq, {sum(1 for p in out if p.startswith('np/'))} np, "
-          f"{sum(1 for p in out if p.startswith('papers/'))} papers; index {len(out['index/questions.json']) // 1024} KB; largest {big} {len(out[big]) // 1024} KB")
+          f"{sum(1 for p in out if p.startswith('papers/'))} papers, {sum(1 for p in out if p.startswith('qb/data/fig/'))} figure files; index {len(out['index/questions.json']) // 1024} KB; largest {big} {len(out[big]) // 1024} KB")
     if not a.upload:
         return
     # the index goes LAST, and only when every chapter and paper file went up: a new index must never point at old or missing records

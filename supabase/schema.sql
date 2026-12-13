@@ -1279,6 +1279,7 @@ begin
     'marks_correct', t.marks_correct, 'marks_wrong', t.marks_wrong,
     'started_at', a.started_at, 'server_now', now(), 'remaining_sec', greatest((t.duration_min + t.reading_min) * 60 - a.elapsed_sec, 0), 'reading_sec', t.reading_min * 60,
     'answers', a.answers, 'tab_switches', a.tab_switches,
+    'saved_at', a.saved_at,   -- time of the last save: the browser puts back its offline copy only when that copy is newer
     'questions', (select json_agg(json_build_object('id', 'p' || o, 'type', e->>'type', 'q', e->'q', 'o', e->'o', 'f', e->'f', 'tp', e->>'tp',
                                                     's', e->>'s', 'sec', e->>'sec', 'sj', e->>'sj', 'mc', e->'m'->'c', 'mw', e->'m'->'w', 'mp', e->'m'->'p', 'mpp', e->'m'->'pp',
                                                     'alt', case when e ? 'alt' then json_build_object('type', e->'alt'->>'type', 'q', e->'alt'->'q', 'o', e->'alt'->'o', 'f', e->'alt'->'f') end)
@@ -1790,7 +1791,11 @@ begin
     raise exception 'Student not found in your school';
   end if;
   return (select coalesce(json_agg(json_build_object('id', a.id, 'title', t.title, 'submitted_at', a.submitted_at, 'score', a.score,
-            'max_score', a.max_score, 'correct', a.correct, 'wrong', a.wrong, 'skipped', a.skipped, 'time_taken_sec', a.time_taken_sec)
+            'max_score', a.max_score, 'correct', a.correct, 'wrong', a.wrong, 'skipped', a.skipped, 'time_taken_sec', a.time_taken_sec,
+            'audience', t.audience,
+            -- can this viewer open the report? The same rule as attempt_report (a teacher opens only school tests; the student's own papers and mocks are private)
+            'can_open', coalesce(public.admin_of(me) or (t.audience = 'school' and public.approved_school(me) is not null and public.is_premium_teacher()
+                          and (t.owner_id = me.id or lower(me.school) = lower(coalesce(a.school, '')))), false))
             order by a.submitted_at desc), '[]'::json)
             from public.attempts a join public.tests t on t.id = a.test_id where a.user_id = p_user and a.status = 'submitted');
 end $$;

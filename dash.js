@@ -681,7 +681,7 @@ async function launchTestFrom(rows, c, mode, e, count, label, part) {
   const pool = rows.filter(r => r.ok); if (pool.length < 3) throw new Error('Not enough test-ready questions here yet.');
   const n = Math.min(25, pool.length), fresh =   /* every test made here has 25 questions */ pool.filter(r => D.sum.results[r.id] !== 'c'), pick = (fresh.length >= n ? fresh : pool).slice();
   for (let i = pick.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pick[i], pick[j]] = [pick[j], pick[i]]; }
-  const chosen = pick.slice(0, n); let figs = {}; try { figs = await window.AvantiContent.figures(); } catch (x) { figs = {}; }
+  const chosen = pick.slice(0, n); let figs = {}; try { figs = await window.AvantiContent.figures(chosen.map(r => r.id)); } catch (x) { figs = {}; }   /* only the chapters of these questions */
   await need(chosen);   /* picked from the index: only the chapters of these questions are fetched */
   if (chosen.some(r => !D.raw.has(r.id))) throw new Error('Some questions could not be loaded. Check your connection and try again.');
   const qs = chosen.map(r => { const x = D.raw.get(r.id), f = figs[r.id]; return { id: r.id, type: x.type, q: x.question, o: x.options || [], a: String(x.answer), ch: x.chapter_code, chn: c.chapter, tp: x.topic || '', f: f && f.svg ? { svg: f.svg } : null, s: r.P ? 'P' : 'N' }; });

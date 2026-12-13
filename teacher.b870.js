@@ -568,7 +568,7 @@ function dppPages(d) {
   const parts = d.fitParts || [d.qs.slice()];
   let start = 0;
   return parts.map((g, i) => {
-    const p = Object.assign({}, BASE, { title: d.chapter, sub: shortList(d.tps, 3), badge: 'DPP ' + d.num, pg: parts.length > 1 ? (i + 1) + ' of ' + parts.length : '1', qs: g, start, total: n, maxFs: DPP_FS, file: d.chapter + ' DPP ' + d.num });
+    const p = Object.assign({}, BASE, { title: d.chapter, sub: shortList(d.tps, 3), badge: 'DPP ' + d.num, pg: parts.length > 1 ? (i + 1) + ' of ' + parts.length : '1', qs: sheetQs(g), start, total: n, maxFs: DPP_FS, file: d.chapter + ' DPP ' + d.num });
     start += g.length; return p;
   });
 }
@@ -588,6 +588,7 @@ function fitDpp(d) {
       const drop = pool.reduce((a, b) => b.h > a.h ? b : a).i;
       qs = qs.filter((_, i) => i !== drop);
     }
+    const org = new Map(d.qs.map(q => [q.i, q])); qs = qs.map(q => org.get(q.i) || q);   /* keep the bank's questions: dppPages makes the printed copies (sheetQs) again */
     d.fitParts = [qs]; d.qs = qs; d.fitDone = true;
   } finally { host.remove(); }
 }
@@ -620,6 +621,11 @@ function paginate(qs, base) {
 const arBold = s => String(s == null ? '' : s).replace(/(^|[^*])\b((?:Assertion|Reason)\s*\((?:A|R)\)\s*:)/g, '$1**$2**').replace(/(^|[^*A-Za-z])((?:STATEMENT|Statement)[-\s]?[12])(?![*\d])/g, '$1**$2**');   /* Assertion (A): / Reason (R): and STATEMENT-1 / STATEMENT-2 in bold */
 const secLabel = sc => /^([A-Z]|\d{1,2}|[IVX]{1,4}|[A-Z]\d)$/.test(String(sc).trim()) ? 'Section ' + String(sc).trim() : String(sc).trim();   /* CBSE: A to E; JEE Advanced: 1 to 4 */
 const recOf = id => (window.AvantiContent && window.AvantiContent.record ? window.AvantiContent.record(id) : null) || null;
+/* the per-question part of paperQs, on a copy: bold Assertion / Reason, big brackets, short display formulas on one line. Sheets that are not one whole paper
+   (chapter-wise / topic-wise PYQs, DPPs, booklets) use it too, with the PARA rule (paraGroups) but keep their own numbering, order and headings (no sections, no OR) */
+const sheetQ = q => Object.assign({}, q, { q: mergeDisp(fixMath(arBold(q.q)), 2), o: (q.o || []).map(x => fixMath(arBold(x))) });
+const sheetQs = list => paraGroups(list.filter(Boolean).map(sheetQ));
+const noParaWord = c => Object.assign(c, { q: String(c.q == null ? '' : c.q).replace(/^\s*Para(graph)?:\s*/i, '') });   /* PowerPoint (one question per slide): the stem stays on the slide, the internal "Para:" marker never (office.js prints the text as it is) */   /* never printed: the "Para:" marker; JEE Advanced and practice questions get the box */
 function paperQs(list, noPara) {
   const qs = list.filter(Boolean);
   const ps = new Set(qs.map(q => q.ps || q.p || '')), paperSec = ps.size === 1 && !ps.has('') && qs.some(q => q.s === 'P' && q.sec),   /* section headings only in ONE whole paper (a mix of papers has no sections) */ nos = qs.map(q => { const r = recOf(q.i); const v = r && r.qno != null ? String(r.qno).trim() : (q.qn != null ? String(q.qn) : String(q.n == null ? '' : q.n).trim());   /* the record, else the number the question list carries */ return /^\d{1,3}$/.test(v) ? +v : NaN; });
@@ -628,7 +634,7 @@ function paperQs(list, noPara) {
   const CBSE_M = { A: 1, B: 2, C: 3, D: 5, E: 4 };   /* CBSE Class 12 Mathematics: marks of one question in each section */
   const secCount = sc => { const idx = qs.map((x, j) => x.sec === sc ? j : -1).filter(j => j >= 0), ns = idx.map(j => nos[j]); return ns.every(v => v > 0) ? new Set(ns).size : idx.length; };   /* an internal choice (OR) is ONE question */
   const out = qs.map((q, k) => {
-    const c = Object.assign({}, q, { q: mergeDisp(fixMath(arBold(q.q)), 2), o: (q.o || []).map(x => fixMath(arBold(x))) });
+    const c = sheetQ(q);
     if (q.e === 'CBSE') c.q = String(c.q).replace(/[ \t]*((?:\([ivx]{1,4}\)\s*)?\([a-z]\))\s*\[OR\][ \t]*/gi, '\n{{OR}}\n$1 ').replace(/[ \t]*\[OR\][ \t]*/gi, '\n{{OR}}\n');   /* a case-study choice (a) OR (b): OR between the two, bold and centred */
     if (paperSec && q.s === 'P' && q.sec) { if (q.sec !== lastSec) { const rc = recOf(q.i); c.head = secLabel(q.sec) + (rc && rc.section_name ? ' \u2014 ' + rc.section_name : ''); const sc = String(q.sec).trim(); if (q.e === 'CBSE' && CBSE_M[sc]) { const nq = secCount(q.sec); c.head += ' (' + nq + ' \u00d7 ' + CBSE_M[sc] + ' = ' + nq * CBSE_M[sc] + ')'; } } lastSec = q.sec; }
     /* INSTRUCTIONS (owner's order): a JEE Advanced paper shows each section's instructions under that section's heading (section_note, on the first question of the section);
@@ -638,7 +644,7 @@ function paperQs(list, noPara) {
     if (own) { c._no = nos[k]; if (k && nos[k] === nos[k - 1]) { if (q.e === 'CBSE') c._or = 1; else c._sub = 1; } }   /* an OR choice only in CBSE; elsewhere the same number is the parts (a), (b) of one question */
     return c;
   });
-  return (noPara ? out : paraGroups(out)).map(orLabels);   /* PowerPoint shows one question per slide, so each slide keeps its own para */
+  return (noPara ? out.map(noParaWord) : paraGroups(out)).map(orLabels);   /* PowerPoint shows one question per slide, so each slide keeps its own para */
 }
 /* an internal choice (OR) shares one question number in the paper: print it as 27A and 27B */
 function orLabels(c, k, all) {
@@ -664,7 +670,7 @@ function paraGroups(all) {
     if (!(c.e === 'Adv' || c.s === 'N')) { c.q = t.replace(PARA_HEAD, ''); k++; continue; }
     const L = t.replace(PARA_HEAD, '').split('\n').map(x => x.trim());
     let e = k + 1;
-    while (e < all.length) { const t2 = String(all[e].q == null ? '' : all[e].q); if (!PARA_HEAD.test(t2) || t2.replace(PARA_HEAD, '').split('\n')[0].trim() !== L[0]) break; e++; }
+    while (e < all.length) { const t2 = String(all[e].q == null ? '' : all[e].q); if (all[e].head || !PARA_HEAD.test(t2) || t2.replace(PARA_HEAD, '').split('\n')[0].trim() !== L[0]) break; e++; }   /* a heading (section, topic, level) starts a new group */
     const rows = all.slice(k, e).map(x => String(x.q).replace(PARA_HEAD, '').split('\n').map(y => y.trim()));
     let m = 1; if (rows.length > 1) { const lim = Math.min(...rows.map(r => r.length)) - 1; while (m < lim && rows.every(r => r[m] === rows[0][m])) m++; } else m = Math.max(0, L.length - 1);
     rows.forEach((r, i) => {
@@ -709,7 +715,7 @@ function bookletPages(cc, part) {
   const pools = levelPools(cc), c = CHMAP.get(cc), out = [];
   (part === 'all' ? [1, 2, 3] : [+part]).forEach(l => {
     if (!pools[l].length) return;
-    packPages(sortTopicwise(pools[l]), (g, i, n) => ({ title: c.n, sub: 'Level ' + l + (LS.pubs.length < PUBS.length ? ' \u00b7 ' + LS.pubs.join(' + ') : '') + ' \u00b7 ' + shortList([...new Set(g.map(q => q.tp))], 3), badge: 'Level ' + l, pg: n > 1 ? (i + 1) + ' of ' + n : '1', level: l })).forEach(x => out.push(x));
+    packPages(sheetQs(sortTopicwise(pools[l])), (g, i, n) => ({ title: c.n, sub: 'Level ' + l + (LS.pubs.length < PUBS.length ? ' \u00b7 ' + LS.pubs.join(' + ') : '') + ' \u00b7 ' + shortList([...new Set(g.map(q => q.tp))], 3), badge: 'Level ' + l, pg: n > 1 ? (i + 1) + ' of ' + n : '1', level: l })).forEach(x => out.push(x));
   });
   return (BK[key] = out);
 }
@@ -723,14 +729,14 @@ function pyqPages(cc, id) {
   const list = id === 'all' ? c.topics.map(t => ({ label: t.code || ('Topic ' + t.no), name: t.name, qs: yf(t.qs) })).concat(c.other.length ? [{ label: 'Other', name: 'Other topics', qs: yf(c.other) }] : [])
     : id === 'other' ? [{ label: 'Other', name: 'Other topics', qs: yf(c.other) }] : c.topics.filter(t => String(t.no) === id).map(t => ({ label: t.code || ('Topic ' + t.no), name: t.name, qs: yf(t.qs) }));
   if (id === 'all') {
-    const flat = levelFlat(list.map(t => ({ label: t.label + ' \u00b7 ' + t.name, qs: t.qs })));
+    const flat = sheetQs(levelFlat(list.map(t => ({ label: t.label + ' \u00b7 ' + t.name, qs: t.qs }))));
     if (flat.length) {
       const pages = packPages(flat, (g, i, n) => ({ title: name, sub: 'All topics, topic wise', badge: 'All topics', pg: n > 1 ? (i + 1) + ' of ' + n : '1' }));
       pages.forEach(pg => { if (!pg.qs[0].head) pg.qs = [Object.assign({}, pg.qs[0], { head: contHead(pg.qs[0]) })].concat(pg.qs.slice(1)); out.push(pg); });
     }
     return (BK[key] = out);
   }
-  list.forEach(t => { if (!t.qs.length) return; const flat = levelFlat([{ label: t.label + ' \u00b7 ' + t.name, qs: t.qs }]); packPages(flat, (g, i, n) => ({ title: name, sub: t.label + ' \u00b7 ' + t.name, badge: t.label, pg: n > 1 ? (i + 1) + ' of ' + n : '1' })).forEach(x => { x.qs = x.qs.map((q, j) => (j === 0 && !q.head ? Object.assign({}, q, { head: contHead(q) }) : q)); out.push(x); }); });
+  list.forEach(t => { if (!t.qs.length) return; const flat = sheetQs(levelFlat([{ label: t.label + ' \u00b7 ' + t.name, qs: t.qs }])); packPages(flat, (g, i, n) => ({ title: name, sub: t.label + ' \u00b7 ' + t.name, badge: t.label, pg: n > 1 ? (i + 1) + ' of ' + n : '1' })).forEach(x => { x.qs = x.qs.map((q, j) => (j === 0 && !q.head ? Object.assign({}, q, { head: contHead(q) }) : q)); out.push(x); }); });
   return (BK[key] = out);
 }
 function practiceChapters() { return [...new Set(BANK.qs.filter(q => q.s === 'N' && practiceLevel(q) && LS.pubs.includes(q.pb || 'Practice')).map(q => q.cc))].sort((a, b) => CHMAP.get(a).o - CHMAP.get(b).o || CHMAP.get(a).cl - CHMAP.get(b).cl); }
@@ -831,7 +837,7 @@ function dppBuild() {
 /* lay the chosen questions out for real: one page (k = n) or two pages split after k; both pages get the same text size */
 function dppPlace(qs, k, title, file) {
   const n = qs.length, tps = [...new Set(qs.map(q => q.tp === 'Unmapped' ? 'Mixed problems' : q.tp))], sub = shortList(tps, 3);
-  const mk = (g, start, i, tot) => Object.assign({}, BASE, { title, sub, badge: 'DPP', pg: tot > 1 ? (i + 1) + ' of ' + tot : '1', qs: g, start, total: n, maxFs: DPP_MAXPX, file, capGap: true });
+  const mk = (g, start, i, tot) => Object.assign({}, BASE, { title, sub, badge: 'DPP', pg: tot > 1 ? (i + 1) + ' of ' + tot : '1', qs: sheetQs(g), start, total: n, maxFs: DPP_MAXPX, file, capGap: true });
   const parts = k >= n ? [qs] : [qs.slice(0, k), qs.slice(k)];
   let pages = parts.map((g, i) => mk(g, i ? parts[0].length : 0, i, parts.length));
   const host = h('div', { style: 'position:absolute;left:-10000px;top:0;width:794px' }); document.body.append(host);
@@ -1107,6 +1113,7 @@ function pdfPages(T, r) {
   if (T === 'cw') {
     const c = PYQT[r.k], topics = c ? c.topics.map(t => ({ label: t.code || ('Topic ' + t.no), name: t.name, qs: t.qs.filter(q => q.e === bucket && cwYearOk(q)) })).concat([{ label: 'Other', name: 'Other topics', qs: c.other.filter(q => q.e === bucket && cwYearOk(q)) }]) : [{ label: '', name: 'All topics', qs: r.qs }];
     topics.forEach(t => t.qs.forEach((q, i) => flat.push(Object.assign({}, q, { _pf: 1, _t: (t.label ? t.label + ' \u00b7 ' : '') + t.name, head: i === 0 ? (t.label ? t.label + ' \u00b7 ' : '') + t.name : '' }))));
+    flat = sheetQs(flat);   /* bold A / R, big brackets, PARA rule: as in a paper, without the paper's numbers and sections */
   } else {
     /* a real paper keeps its own order, numbering and sections (owner's rule): section, then the question number, else the order it came in */
     const pos = new Map(r.qs.map((q, k) => [q, k])), secN = q => String(q.sec || '');
@@ -1124,7 +1131,7 @@ async function cwPptxData(r) {
   const P = PDFT.cw, bucket = P.bucket, cc = r.k, c = CHMAP.get(cc), pc = PYQT[cc];
   const years = {}; pyqOf(bucket).filter(q => q.cc === cc && q.y).forEach(q => { years[q.y] = (years[q.y] || 0) + 1; });
   const inScope = q => q.e === bucket && cwYearOk(q);
-  const flat = pc ? [].concat(...pc.topics.map(t => t.qs.filter(inScope).map(q => Object.assign({}, q, { _t: t.name, _lab: pyqLabel(q) }))), pc.other.filter(inScope).map(q => Object.assign({}, q, { _t: 'Other topics', _lab: pyqLabel(q) }))) : r.qs.map(q => Object.assign({}, q, { _t: r.name, _lab: pyqLabel(q) }));
+  const flat = pc ? [].concat(...pc.topics.map(t => t.qs.filter(inScope).map(q => Object.assign(noParaWord(sheetQ(q)), { _t: t.name, _lab: pyqLabel(q) }))), pc.other.filter(inScope).map(q => Object.assign(noParaWord(sheetQ(q)), { _t: 'Other topics', _lab: pyqLabel(q) }))) : r.qs.map(q => Object.assign(noParaWord(sheetQ(q)), { _t: r.name, _lab: pyqLabel(q) }));   /* as the Question Bank PPT (paperQs with noPara): one question per slide keeps its own para */
   const topics = pc ? pc.topics.map(t => ({ name: t.name, n: t.qs.filter(inScope).length })).concat(pc.other.filter(inScope).length ? [{ name: 'Other topics', n: pc.other.filter(inScope).length }] : []) : [];
   const figs = {}; for (const q of flat) if (hasFig(q.f) && !figs[q.i]) { try { figs[q.i] = await figPng(q.f); } catch (e) { /* skip the picture */ } }
   let logo = null; try { const rs = await fetch('img/ankit-logo-dark.png?v=922'); if (rs.ok) { const bl = await rs.blob(), bm = await createImageBitmap(bl), dataUrl = await new Promise(res => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.readAsDataURL(bl); }); logo = { dataUrl, w: bm.width, h: bm.height }; } } catch (e) { /* no logo file: skip */ }

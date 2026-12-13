@@ -79,9 +79,8 @@ function repeatItems(id, x) {
   g.forEach(o => { if (o === String(id)) return; const y = REP_REC.get(o); if (!y) return; const pk = paperKey(y); if (seen.has(pk)) return; seen.add(pk); out.push({ id: o, label: qLabel(y), paper: pk }); });
   return out;
 }
-let FIGS = null;
-/* PYQ figures for everyone, practice figures too for Premium (boot.js merges the two files and skips one that is refused) */
-const figures = env => (FIGS || (FIGS = (env.content.figures ? env.content.figures() : env.content.get('qb/data/figures.json')).catch(() => { FIGS = null; return {}; })));
+/* the figures of these questions: boot.js downloads only their chapters' figure files (PYQ for everyone, practice too for Premium) */
+const figures = (env, ids) => Promise.resolve(env.content.figures ? env.content.figures(ids) : env.content.get('qb/data/figures.json')).catch(() => ({}));
 
 /* ---------- small pop-up menus for the filters ---------- */
 let openMenu = null;
@@ -335,7 +334,7 @@ function buildQuestion(env, x, o) {
   const hideOpts = !o.reveal && cbseWritten, noBox = (x.type || x.t) === 'Subjective' || (x.type || x.t) === 'Comprehension' && cbseWritten || hideOpts;
   const opts = (hideOpts ? [] : Array.isArray(x.options) ? x.options : []).slice(0, 8), raw = String(x.answer == null ? '' : x.answer).trim(), isKey = /^[A-H](\s*,\s*[A-H])*$/i.test(raw), keys = isKey ? raw.toUpperCase().split(/[^A-H]+/).filter(Boolean) : [];
   const fig = h('div', { class: 'dl-fig' });
-  if (x.figure && x.figure.svg) fig.innerHTML = x.figure.svg; else if (env.content) figures(env).then(f => { const v = f[id]; if (v && v.svg) fig.innerHTML = v.svg; });
+  if (x.figure && x.figure.svg) fig.innerHTML = x.figure.svg; else if (env.content) figures(env, [id]).then(f => { const v = f[id]; if (v && v.svg) fig.innerHTML = v.svg; });
   const multi = keys.length > 1, tried = new Set(); let wrongTapped = false;
   let locked = !!o.reveal;
   const optEls = opts.map((t, k) => {
@@ -421,7 +420,7 @@ function solution(env, id, pane) {
     const parts = t.split('{{figure}}'), box = h('div', { class: 'dl-sol', html: f ? rich(parts[0]) + '<div class="dl-solfig">' + f + '</div>' + rich(parts.slice(1).join(' ')) : rich(t) });
     pane.append(box); fit(box);
     if (/\{\{solfig\}\}/.test(box.innerHTML)) {   /* a picture that belongs to the explanation (for example the graph of a linear programming problem) */
-      Promise.resolve(env.content.figures ? env.content.figures() : {}).then(f => { const v = f && f[id + '#sol']; box.innerHTML = box.innerHTML.replace(/\{\{solfig\}\}/g, v && v.svg ? v.svg : ''); fit(box); }).catch(() => { box.innerHTML = box.innerHTML.replace(/\{\{solfig\}\}/g, ''); fit(box); });
+      Promise.resolve(env.content.figures ? env.content.figures([id]) : {}).then(f => { const v = f && f[id + '#sol']; box.innerHTML = box.innerHTML.replace(/\{\{solfig\}\}/g, v && v.svg ? v.svg : ''); fit(box); }).catch(() => { box.innerHTML = box.innerHTML.replace(/\{\{solfig\}\}/g, ''); fit(box); });
     }
   }).catch(() => { pane.textContent = ''; pane.append(h('p', { class: 'dl-soft bad', text: 'Could not load the explanation. Check your connection.' })); });
 }

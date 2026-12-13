@@ -32,7 +32,7 @@ function h(tag, props, ...kids) {
 }
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 window.AvantiUtil = Object.freeze({ h, esc });
-const BUILD = '1139';
+const BUILD = '1140';
 const RELEASED = '13 Dec 2026';   /* date of this release, shown in the footer */
 const SB_URL = 'https://usehxhvzhdbcmnmqaxoo.supabase.co';
 const SB_KEY = 'sb_publishable_QQ_N_B6kl416kbGMF0DQtw_9Jg58PoN';
@@ -249,7 +249,7 @@ async function records(ids, o) {
 async function fill(qs, o) {
   const todo = (qs || []).filter(q => q && q.q == null);
   if (!todo.length) return qs;
-  const [m, figs] = await Promise.all([records(todo.map(q => q.i), o), figures().catch(() => ({}))]);
+  const [m, figs] = await Promise.all([records(todo.map(q => q.i), o), figures(todo.map(q => q.i)).catch(() => ({}))]);
   todo.forEach(q => { const r = m.get(String(q.i)); if (!r) return;
     q.q = r.question || ''; q.o = optsOf(r); q.a = r.answer == null ? '' : String(r.answer);
     const f = r.figure && r.figure.svg ? r.figure : figs && figs[q.i] && figs[q.i].svg ? figs[q.i] : null; if (f) q.f = f; });
@@ -268,9 +268,24 @@ async function sols(ids) {
   await Promise.all([...files].map(f => getJson(f).then(o => { Object.assign(out, o); }, e => { if (/^sol\//.test(f) && !/\((400|403|404)\)/.test(e.message)) throw e; })));
   return out;
 }
-/* Figures: qb/data/figures.json holds the PYQ figures (everyone); qb/data/figures-np.json the practice figures (Premium only).
-   Both are merged; a missing or refused file is skipped. */
-function figures() {
+/* Figures: qb/data/figures.json holds every PYQ figure (everyone, about 36 MB); qb/data/fig/<chapter>.json the same figures one chapter per
+   file (made by split_content.py); qb/data/figures-np.json the practice figures (Premium only). figures(ids) downloads only the chapter files of
+   these questions (and figures-np.json for a Premium account's practice questions); figures() with no list is the old whole-file answer
+   (the admin's Question Bank and the exports). A chapter file that is not there yet falls back to the whole file. Refused files give nothing. */
+const figFileP = {};
+function figFile(p) {
+  if (!figFileP[p]) figFileP[p] = getJson(p).catch(e => { delete figFileP[p]; if (/\((400|401|403)\)/.test(e && e.message)) return {}; if (/\(404\)/.test(e && e.message)) return null; throw e; });
+  return figFileP[p];
+}
+async function figures(ids) {
+  if (!Array.isArray(ids)) return allFigures();
+  const ix = await index().catch(() => null), paid = isPaid(), files = new Set();
+  ids.forEach(id => { const base = String(id).split('#')[0], x = ix && ix.byId.get(base); if (x && x.s === 'N') { if (paid) files.add('qb/data/figures-np.json'); } else files.add('qb/data/fig/' + safeName(x ? x.cc : 'other') + '.json'); });
+  const parts = await Promise.all([...files].map(f => figFile(f).catch(() => ({}))));
+  if (parts.some(p => p === null)) return allFigures();   /* the per-chapter files are not uploaded yet */
+  return Object.assign({}, ...parts);
+}
+function allFigures() {
   if (!figsP) {
     let lost = false;   /* a dropped connection (not a refusal): the next call downloads again instead of keeping "no figures" for the whole visit */
     const one = (p, ok) => (ok ? getJson(p).catch(e => { if (!/\((400|401|403|404)\)/.test(e && e.message)) lost = true; return {}; }) : Promise.resolve({}));

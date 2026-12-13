@@ -1,5 +1,18 @@
 [
   {
+    "v": "1140",
+    "date": "13 Dec 2026",
+    "items": [
+      "Much faster first question and first test on phones: pictures are now downloaded one chapter at a time instead of the whole 36 MB figures file.",
+      "PDF and Word downloads (chapter-wise PYQs, topic-wise sheets, DPPs, booklets): the internal word \"Para:\" is never printed; JEE Advanced and practice paragraphs get their bordered box; Assertion and Reason are bold; big brackets fixed. PowerPoint slides no longer show \"Para:\" either.",
+      "Tests: an old copy of answers left on a phone that went offline can no longer replace newer answers saved on another device.",
+      "Teachers: on a student's page, tests the student took on their own show \"Own practice\" instead of a Report link that could not open; topic-wise performance counts only the tests you can open.",
+      "CUET-UG full-length mock shows Section A and Section B1 / B2 headings.",
+      "Personal and chapter tests keep the chosen order (easy to hard, chapter-wise, by question type) also when repeated questions are replaced.",
+      "Question pages are smaller: the sidebar Downloads box comes from the shared script, and duplicate sharing tags were removed."
+    ]
+  },
+  {
     "v": "1139",
     "date": "13 Dec 2026",
     "items": [

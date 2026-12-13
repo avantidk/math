@@ -356,7 +356,7 @@ def build(work, qid, man=None):
     widget = ''
     if ex and os.environ.get('NOWIDGET') != '1':
         widget = (f'<div class="qp-card qp-wid" data-w="{ex[0]}" data-self="{slug}"><h2 class="qp-h"><a href="../../most-important/{ex[0]}/">Most Important {ex[1]} Ques</a></h2><ol class="qp-wl"></ol></div>')
-    side = f'''<aside class="qp-side" aria-label="Most important questions">{widget}{B.promo_side('../../', 1 if r.get('exam') in ('JEE Main', 'AIEEE') else 2)}</aside>'''
+    side = f'''<aside class="qp-side" aria-label="Most important questions">{widget}<div class="qp-promo" data-k="{1 if r.get('exam') in ('JEE Main', 'AIEEE') else 2}"></div></aside>'''
     body = f'''<section class="pg-hero"><div class="swrap"><nav class="pg-crumbs" aria-label="Breadcrumb">{crumbs}</nav><h1>{E(h1)}</h1>
 <p class="qp-meta">{E(exam_h)} &middot; {E(where)} &middot; {E(topic or c["name"])} &middot; Level {E(r.get("difficulty", ""))}</p></div></section>
 <div class="swrap qp-wrap"><main id="main" class="qp-main">
@@ -394,21 +394,13 @@ def lean_page(title, desc, canon, body, ld, noindex, widget=''):
 <meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{E(canon)}">
 <meta name="robots" content="{robots}">
-<meta property="og:title" content="{E(title)}">
-<meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{E(canon)}">
 <meta property="og:image" content="{B.SITE}/img/og-share.png">
 <link rel="icon" type="image/png" sizes="32x32" href="../../img/icon/icon-32.png?v={v}">
 <link rel="stylesheet" href="../../katex-q.css?v={v}">
 <link rel="stylesheet" href="../../site.css?v={v}">
 <script src="../../site.js?v={v}"></script>
-<script src="../../login.js?v={v}" defer></script>
-<script src="../../mathfit.js?v={v}" defer></script>
-<script src="../../vendor/katex-0.16.22.min.js" defer></script>
-<script src="../../vendor/katex-auto-render-0.16.22.min.js" defer></script>
-<script src="../../opts.js?v={v}" defer></script>
-{f'<script src="../w/{widget}.js?v={v}" defer></script>' + chr(10) if widget else ''}<script src="../../q/chrome.js?v={v}" defer></script>
-<script src="../../q.js?v={v}" defer></script>
+<script src="../../q/load.js?v={v}" data-v="{v}"{f' data-w="{widget}"' if widget else ''} defer></script>
 {ldj}
 </head>
 <body class="pg">
@@ -451,7 +443,9 @@ def top_of(man, exam):
 
 def write_chrome():
     """q/chrome.js: the site's full top bar (Dashboard, Exams, Resources, Plans, Help, Login) and footer, shared by every /q/ and /most-important/ page; q.js puts them in place of the small static ones, so a page does not carry them (about 8 KB each)."""
-    B.write('q/chrome.js', 'window.QCH=' + json.dumps({'h': B.clean_text(B.header(2), 'q/x'), 'f': B.clean_text(B.footer(2, share=True), 'q/x')}, ensure_ascii=False, separators=(',', ':')) + ';\n')
+    # p1 / p2: the Downloads box of the sidebar (the same on every page, so it is not written into 9,000 pages: q.js puts it in .qp-promo)
+    B.write('q/chrome.js', 'window.QCH=' + json.dumps({'h': B.clean_text(B.header(2), 'q/x'), 'f': B.clean_text(B.footer(2, share=True), 'q/x'),
+                                                      'p1': B.clean_text(B.promo_side('../../', 1), 'q/x'), 'p2': B.clean_text(B.promo_side('../../', 2), 'q/x')}, ensure_ascii=False, separators=(',', ':')) + ';\n')
 
 
 def write_widgets(man):
