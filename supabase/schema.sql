@@ -561,6 +561,8 @@ begin
     insert into public.profiles (id, email, full_name)
     values (new.id, lower(new.email), left(coalesce(new.raw_user_meta_data->>'full_name', new.raw_user_meta_data->>'name'), 120))
     on conflict (id) do nothing;
+    -- an address the provider has not verified (Discord can report one) never claims a teacher invite or a student's row
+    if v_provider = 'discord' and new.email_confirmed_at is null then return new; end if;
     -- a student whose teacher (or the admin) added them with this Google email: linked to that row, school already approved
     select * into a from public.student_allowlist where email is not null and lower(email) = lower(new.email);
     if a.avanti_id is not null and not exists (select 1 from public.teacher_invites where email = lower(new.email)) then
@@ -2363,9 +2365,10 @@ revoke all on public.paper_marking from anon, authenticated;
 -- The marks rule ({c, w, p, pp}) of one question under a scheme: 'sec:type', then 'sec', then the type (Matching counts as MCQ).
 create or replace function public.scheme_rule(p_rules jsonb, q jsonb, p_type text default null) returns jsonb
 language sql immutable as $$
-  select coalesce(p_rules -> 'sections' -> ((q ->> 'sec') || ':' || x.t), p_rules -> 'sections' -> (q ->> 'sec'),
+  -- a past paper's question carries its own section as "Section 1" / "Section I" / "Section A": the paper's row stores it as "1" / "I" / "A"
+  select coalesce(p_rules -> 'sections' -> (x.s || ':' || x.t), p_rules -> 'sections' -> x.s,
                   p_rules -> 'types' -> (case when x.t = 'Matching' then 'MCQ' else x.t end))
-    from (select coalesce(p_type, q ->> 'type', 'MCQ') as t) x
+    from (select coalesce(p_type, q ->> 'type', 'MCQ') as t, nullif(regexp_replace(coalesce(q ->> 'sec', ''), '^section\s*', '', 'i'), '') as s) x
 $$;
 
 create or replace function public.admin_set_paper_scheme(p_paper_key text, p_exam text, p_year integer, p_scheme jsonb) returns json
@@ -2408,7 +2411,7 @@ begin
      and exists (select 1 from jsonb_array_elements(p_questions) q where q ->> 's' = 'N') then
     raise exception 'Practice questions are part of Premium. A Free account can make tests of previous year questions.';
   end if;
-  if p_questions is null or jsonb_typeof(p_questions) <> 'array' or jsonb_array_length(p_questions) not between 1 and 300 then raise exception 'A test needs 1 to 300 questions'; end if;
+  if p_questions is null or jsonb_typeof(p_questions) <> 'array' or jsonb_array_length(p_questions) not between 1 and 200 then raise exception 'A test needs 1 to 200 questions'; end if;   -- the tests table allows at most 200
   -- a past paper with its own official scheme (paper_marking) uses it; otherwise the exam's scheme (latest year unless one is named)
   if nullif(trim(p_paper_key), '') is not null then
     select pm.scheme, pm.exam into v_rules, v_pexam from public.paper_marking pm where pm.paper_key = trim(p_paper_key);
@@ -3031,6 +3034,7 @@ begin
   select session_id into old from public.active_sessions where user_id = auth.uid() and kind = k;
   if old is not null and old <> sid then
     insert into public.revoked_sessions (session_id, user_id) values (old, auth.uid()) on conflict do nothing;
+    delete from auth.sessions where id = old and user_id = auth.uid();   -- its refresh token dies too: a copied login can never come back (also after the 60-day purge below)
   end if;
   insert into public.active_sessions (user_id, kind, session_id, device) values (auth.uid(), k, sid, k)
   on conflict (user_id, kind) do update set session_id = excluded.session_id, device = excluded.device, claimed_at = now();

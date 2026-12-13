@@ -26,4 +26,4 @@ jobs:
             "$SUPABASE_URL/functions/v1/send-emails")
           echo "send-emails responded with HTTP $code"; cat "$RUNNER_TEMP/out.json"; echo
           if [ "$code" = "404" ]; then echo "The Edge Function send-emails is not deployed yet."; exit 0; fi
-          if [ "$code" -ge 500 ]; then exit 1; fi
+          if [ "$code" -ge 400 ]; then exit 1; fi   # also a refused key (401/403): the email queue must never stop unnoticed

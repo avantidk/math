@@ -451,7 +451,7 @@ html body .tb-drop a.pf-up:hover, .pf-up:hover, .pf-up:focus-visible { box-shado
 @media (max-width: 560px) { .ex-qtime { margin-left: 0; } }
 /* footer: only the website version (clickable); the Question Bank version is hidden */
 #appFootVer { display: none !important; }
-.app-foot .af-click { cursor: pointer; border-bottom: 1px dotted currentColor; }
+.app-foot .af-click { cursor: pointer; font-weight: 600; }
 .app-foot .af-click:hover, .app-foot .af-click:focus-visible { color: var(--ink); outline: none; }
 .pt-chlog { display: flex; flex-direction: column; gap: 14px; }
 .pt-chv { border-bottom: 1px solid var(--rule); padding-bottom: 12px; }

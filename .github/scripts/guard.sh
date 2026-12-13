@@ -48,7 +48,7 @@ for s in 'function public.content_allowed' 'function public.approved_school' "v_
 done
 
 # Secrets never go in the repository (service role key, database password, Razorpay secret): a JWT whose payload says service_role, or a secret key
-if git grep -I -n -E 'sb_secret_[A-Za-z0-9_-]{10,}|eyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]*c2VydmljZV9yb2xl|rzp_live_[A-Za-z0-9]{8,}[^"]*secret|postgres(ql)?://[^ "]*:[^@ "]{6,}@' -- . ':!*.md' >/dev/null 2>&1; then
+if git grep -I -n -E 'sb_secret_[A-Za-z0-9_-]{10,}|eyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]*(c2VydmljZV9yb2xl|NlcnZpY2Vfcm9sZ|zZXJ2aWNlX3JvbG)|(RAZORPAY_KEY_SECRET|key_secret)["'\'' ]*[:=][ "'\'']*[A-Za-z0-9]{16,}|rzp_live_[A-Za-z0-9]{8,}[^"]*secret|postgres(ql)?://[^ "]*:[^@ "]{6,}@' -- . ':!*.md' >/dev/null 2>&1; then
   bad "A secret key (service role, sb_secret_, Razorpay secret or a database password) is in the repository. Remove it and rotate it in Supabase / Razorpay."
 fi
 

@@ -109,8 +109,10 @@ async function need(rows, o) {
 /* a test starts (or the account signs out): boot.js empties its copies, and the dashboard lets go of its own */
 window.addEventListener('avanti-content-cleared', () => { D.raw.clear(); (BANKQ || []).forEach(q => { delete q.q; delete q.o; delete q.a; delete q.f; }); });
 async function loadMine(force) {
-  try { const s = await A().sb.rpc('dash_summary'); if (!s.error && s.data) D.sum = s.data; } catch (e) { /* the page still works without it */ }
-  if (force || !D.tests) { try { const t = await A().sb.rpc('dash_tests'); D.tests = !t.error && Array.isArray(t.data) ? t.data : []; } catch (e) { D.tests = []; } }
+  /* both calls at once; once a summary has been loaded, a slow network waits at most 1.5 s for the fresh one (it still lands in D.sum for the next page) */
+  const sumP = (async () => { try { const s = await A().sb.rpc('dash_summary'); if (!s.error && s.data) { D.sum = s.data; D.sumOk = true; } } catch (e) { /* the page still works without it */ } })();
+  const testP = force || !D.tests ? (async () => { try { const t = await A().sb.rpc('dash_tests'); D.tests = !t.error && Array.isArray(t.data) ? t.data : []; } catch (e) { D.tests = []; } })() : null;
+  await Promise.all([D.sumOk && !force ? Promise.race([sumP, new Promise(r => setTimeout(r, 1500))]) : sumP, testP]);
 }
 const scope = (mode, slug, ch) => D.rows.filter(r => (mode === 'pyq' ? r.P && (!slug || slug === '-' || r.ex === slug) : !r.P) && (!ch || r.ch === ch));
 const last5 = rows => rows.filter(r => r.y && r.y > D.maxYear - 5);
@@ -775,6 +777,7 @@ async function route() {
   if (!a) return viewHome();
   if (a === 'pyq') return b ? viewChapters('pyq', b) : viewExams();
   if (a === 'np') return viewChapters('np', null);
+  if (a === 'ch' && b !== 'pyq' && b !== 'np') return go('d/');   /* only the two banks exist (an odd address never opens the practice list without its Premium check) */
   if (a === 'ch') return viewChapter(b, c === '-' ? null : c, d, e || 'overview', f);
   if (a === 'handouts') return viewHandouts();
   if (a === 'q') return viewQuestion(b);

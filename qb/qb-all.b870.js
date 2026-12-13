@@ -1229,7 +1229,7 @@ window.__mh=function(tex,display){tex=window.QBX&&window.QBX.spaceCases?window.Q
         + '.qb-rbox{margin-top:8px;padding:10px;border-radius:10px;border:1px solid var(--color-border-line,#d7dbe6);display:flex;flex-direction:column;gap:8px}.qb-rep{margin-top:8px;padding:10px;border-radius:10px;background:color-mix(in srgb,var(--color-bad,#b4471d) 9%,transparent);border:1px solid color-mix(in srgb,var(--color-bad,#b4471d) 35%,transparent);font-size:13.5px}.qb-rep p{margin:4px 0}';
       document.head.appendChild(st);
     }
-    function lightbox(url) { var o = el('div', 'qb-lightbox'); var im = el('img'); im.src = url; im.alt = 'Solution image'; o.appendChild(im); o.addEventListener('click', function () { o.remove(); }); document.addEventListener('keydown', function esc(e) { if (e.key === 'Escape') { o.remove(); document.removeEventListener('keydown', esc); } }); document.body.appendChild(o); }
+    function lightbox(url) { var o = el('div', 'qb-lightbox'); var im = el('img'); im.src = url; im.alt = 'Solution image'; o.appendChild(im); function esc(e) { if (e.key === 'Escape') { o.remove(); document.removeEventListener('keydown', esc); } } o.addEventListener('click', function () { o.remove(); document.removeEventListener('keydown', esc); }); document.addEventListener('keydown', esc); document.body.appendChild(o); }
     function shrink(file) {
       return new Promise(function (res, rej) {
         var u = URL.createObjectURL(file), img = new Image();

@@ -32,8 +32,8 @@ function h(tag, props, ...kids) {
 }
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 window.AvantiUtil = Object.freeze({ h, esc });
-const BUILD = '1138';
-const RELEASED = '5 Dec 2026';   /* date of this release, shown in the footer */
+const BUILD = '1139';
+const RELEASED = '13 Dec 2026';   /* date of this release, shown in the footer */
 const SB_URL = 'https://usehxhvzhdbcmnmqaxoo.supabase.co';
 const SB_KEY = 'sb_publishable_QQ_N_B6kl416kbGMF0DQtw_9Jg58PoN';
 const QB_HTML = 'qb/qb.b525.html', QB_JS = 'qb/qb-all.b870.js?v=' + BUILD, TEACHER_JS = 'teacher.b870.js?v=' + BUILD;   /* the build number in the address, so a new release is never served from the saved copy */
@@ -97,10 +97,10 @@ async function remote(path) {
   if (!s) return new Response('', { status: 401, statusText: 'Not signed in' });
   const p = path.split('?')[0], auth = { apikey: SB_KEY, Authorization: 'Bearer ' + s.access_token };
   if (GUARDED.test(p)) {
-    try {
-      const r = await origFetch(SB_URL + '/functions/v1/content?path=' + encodeURIComponent(p), { cache: 'no-cache', headers: auth });
-      if (r.headers.get('X-Content-Fn') === '1') return r;   /* the function answered (the file, 304, or a refusal) */
-    } catch (e) { /* the function is not deployed yet (no CORS answer): read the file directly below, as before */ }
+    /* a network error is thrown (the offline copy and the retries take over): Storage refuses these paths to everyone but the admin,
+       so falling back to it would look like "no Premium access". Only an answer without the function's mark (not deployed) goes on to Storage. */
+    const r = await origFetch(SB_URL + '/functions/v1/content?path=' + encodeURIComponent(p), { cache: 'no-cache', headers: auth });
+    if (r.headers.get('X-Content-Fn') === '1') return r;   /* the function answered (the file, 304, or a refusal) */
   }
   return origFetch(SB_URL + '/storage/v1/object/authenticated/content/' + p.split('/').map(encodeURIComponent).join('/'), { cache: 'no-cache', headers: auth });
 }
@@ -272,8 +272,9 @@ async function sols(ids) {
    Both are merged; a missing or refused file is skipped. */
 function figures() {
   if (!figsP) {
-    const one = (p, ok) => (ok ? getJson(p).catch(() => ({})) : Promise.resolve({}));
-    figsP = Promise.all([one('qb/data/figures.json', true), one('qb/data/figures-np.json', isPaid())]).then(([a, b]) => Object.assign({}, b || {}, a || {}));
+    let lost = false;   /* a dropped connection (not a refusal): the next call downloads again instead of keeping "no figures" for the whole visit */
+    const one = (p, ok) => (ok ? getJson(p).catch(e => { if (!/\((400|401|403|404)\)/.test(e && e.message)) lost = true; return {}; }) : Promise.resolve({}));
+    const mine = figsP = Promise.all([one('qb/data/figures.json', true), one('qb/data/figures-np.json', isPaid())]).then(([a, b]) => { if (lost && figsP === mine) figsP = null; return Object.assign({}, b || {}, a || {}); });
   }
   return figsP;
 }

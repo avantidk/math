@@ -371,13 +371,13 @@ function buildQuestion(env, x, o) {
       if (fr) return +fr[2] ? +fr[1] / +fr[2] : NaN; return /^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(t) ? parseFloat(t) : NaN; };
     const check = () => {
       if (checked) return;
-      const v = inp.value.trim(); if (!v) { inp.focus(); return; } if (/^BONUS$/i.test(raw)) { onAnswer(true); res.className = 'dl-numres ok'; res.innerHTML = ICON.chk + '<b>Bonus question</b> · full marks to every student'; return; } if (!raw) { if (env.toast) env.toast('The answer for this question is not available yet.'); return; }
+      const v = inp.value.trim(); if (!v) { inp.focus(); return; } if (/^BONUS$/i.test(raw)) { checked = true; inp.readOnly = true; { const cb = numBox && numBox.querySelector('.dl-numrow .btn'); if (cb) cb.disabled = true; } onAnswer(true); res.className = 'dl-numres ok'; res.innerHTML = ICON.chk + '<b>Bonus question</b> · full marks to every student'; return; } if (!raw) { if (env.toast) env.toast('The answer for this question is not available yet.'); return; }
       /* the key is a number, a range "a to b", or several accepted numbers "a or b" */
       const range = /^(-?\d+(?:\.\d+)?)\s*to\s*(-?\d+(?:\.\d+)?)$/i.exec(raw), n = numOf(v), alts = raw.split(/\s+or\s+/i).map(z => z.trim()); let good = false;
       const same = k => Math.abs(n - parseFloat(k)) < 1e-6 || Math.abs(n - parseFloat(k)) <= Math.abs(parseFloat(k)) * 1e-9;
       if (range) good = n >= Math.min(+range[1], +range[2]) - 1e-9 && n <= Math.max(+range[1], +range[2]) + 1e-9; else if (alts.every(k => /^-?\d+(\.\d+)?$/.test(k))) good = !isNaN(n) && alts.some(same); else good = v.replace(/\s/g, '').toLowerCase() === raw.replace(/\s/g, '').toLowerCase();
       checked = true; inp.readOnly = true; const cb = numBox && numBox.querySelector('.dl-numrow .btn'); if (cb) cb.disabled = true;
-      onAnswer(good); res.className = 'dl-numres ' + (good ? 'ok' : 'bad'); res.innerHTML = (good ? ICON.chk + '<b>Correct</b>' : ICON.x + '<b>Wrong</b> · correct answer: ') + (good ? '' : rich(raw));
+      onAnswer(good); res.className = 'dl-numres ' + (good ? 'ok' : 'bad'); res.innerHTML = (good ? ICON.chk + '<b>Correct</b>' : ICON.x + '<b>Wrong</b> · correct answer: ') + (good ? '' : rich(raw)); if (window.AvantiMathFit) window.AvantiMathFit.fit(res);
     };
     inp.addEventListener('keydown', e => { if (e.key === 'Enter') check(); });
     numBox = h('div', { class: 'dl-num' }, h('div', { class: 'dl-numrow' }, inp, h('button', { type: 'button', class: 'btn pri', text: 'Check', onclick: check })), res);
@@ -411,12 +411,17 @@ function buildQuestion(env, x, o) {
 /* ---------- full explanation ---------- */
 function solution(env, id, pane) {
   pane.textContent = 'Loading…';
-  env.content.sols([id]).then(m => {
+  const mr = env.mathReady ? env.mathReady() : (window.AvantiBoot && window.AvantiBoot.katex ? window.AvantiBoot.katex().catch(() => {}) : Promise.resolve());
+  const fit = box => { if (window.AvantiMathFit) window.AvantiMathFit.fit(box); };   /* arrows on new lines, long formulas shrunk or wrapped, List-I / List-II tables */
+  Promise.all([env.content.sols([id]), Promise.resolve(mr).catch(() => {})]).then(([m]) => {
     const sv = m && m[id]; pane.textContent = '';
     if (!sv) { pane.append(h('p', { class: 'dl-soft', text: 'Full explanation not added yet.' })); return; }
-    const t = typeof sv === 'string' ? sv : sv.t, box = h('div', { class: 'dl-sol', html: rich(t) }); pane.append(box);
+    /* a solution stored as {t, f}: f is its own picture, placed where {{figure}} stands (or after the text) */
+    const t = typeof sv === 'string' ? sv : String(sv.t || ''), f = typeof sv === 'object' && sv.f && sv.f.svg ? sv.f.svg : '';
+    const parts = t.split('{{figure}}'), box = h('div', { class: 'dl-sol', html: f ? rich(parts[0]) + '<div class="dl-solfig">' + f + '</div>' + rich(parts.slice(1).join(' ')) : rich(t) });
+    pane.append(box); fit(box);
     if (/\{\{solfig\}\}/.test(box.innerHTML)) {   /* a picture that belongs to the explanation (for example the graph of a linear programming problem) */
-      Promise.resolve(env.content.figures ? env.content.figures() : {}).then(f => { const v = f && f[id + '#sol']; box.innerHTML = box.innerHTML.replace(/\{\{solfig\}\}/g, v && v.svg ? v.svg : ''); }).catch(() => { box.innerHTML = box.innerHTML.replace(/\{\{solfig\}\}/g, ''); });
+      Promise.resolve(env.content.figures ? env.content.figures() : {}).then(f => { const v = f && f[id + '#sol']; box.innerHTML = box.innerHTML.replace(/\{\{solfig\}\}/g, v && v.svg ? v.svg : ''); fit(box); }).catch(() => { box.innerHTML = box.innerHTML.replace(/\{\{solfig\}\}/g, ''); fit(box); });
     }
   }).catch(() => { pane.textContent = ''; pane.append(h('p', { class: 'dl-soft bad', text: 'Could not load the explanation. Check your connection.' })); });
 }

@@ -1029,7 +1029,7 @@ function printFrom(get) {
   const w = window.open('', '_blank');
   if (!w) { toast('This view does not allow a print window. Use Download PDF, then print the file.'); return; }
   try { w.document.write('<!doctype html><title>Preparing…</title><body style="font-family:sans-serif;padding:24px">Preparing the PDF for printing…</body>'); } catch (e) { /* ignore */ }
-  Promise.resolve().then(get).then(r => { w.location.href = URL.createObjectURL(r.blob); setTimeout(() => { try { w.focus(); w.print(); } catch (e) { /* the PDF is open: print from there */ } }, 1000); })
+  Promise.resolve().then(get).then(r => { const u = URL.createObjectURL(r.blob); w.location.href = u; setTimeout(() => URL.revokeObjectURL(u), 120000);   /* the PDF stays open in its window; the memory is given back after two minutes */ setTimeout(() => { try { w.focus(); w.print(); } catch (e) { /* the PDF is open: print from there */ } }, 1000); })
     .catch(e => { try { w.close(); } catch (x) { /* ignore */ } toast('Could not prepare the PDF' + (e && e.message ? ': ' + e.message : '')); });
 }
 window.__pdfPrint = printFrom; window.__pdfShare = shareFrom;

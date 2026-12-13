@@ -247,7 +247,7 @@
       }
       cur.dataset.fit = '1';
       if (tooWide(cur, c)) {   /* still too wide: smaller, never a scroll bar */
-        let bases = cur.querySelectorAll('.katex-html > .base'), right = 0, left = c.getBoundingClientRect().left; bases.forEach(b => { right = Math.max(right, b.getBoundingClientRect().right); });
+        let bases = cur.querySelectorAll('.katex-html > .base'), right = 0, left = c.getBoundingClientRect().left + (parseFloat(getComputedStyle(c).paddingLeft) || 0); bases.forEach(b => { right = Math.max(right, b.getBoundingClientRect().right); });
         const need = avail(c) / Math.max(1, right - left);
         if (display) {   /* one line, smaller (font size, measured again), or wrapped with indented next lines when it would get below 85% */
           if (steps(cur)) {   /* new line at an arrow; a step that is still wider than the space is made smaller */
@@ -264,6 +264,14 @@
       }
     });
   }
-  let t = null; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { const ex = document.querySelector('.ex, .dl, #viewPortal, main'); if (ex) fit(document.body); }, 250); });
+  /* only a real change of width (a phone turned, a window resized; not the address bar of a phone showing or hiding): what was fitted
+     for the old width is undone and measured again, so a formula shrunk in portrait is full size in landscape and the other way round */
+  let t = null, lastW = window.innerWidth;
+  window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => {
+    if (window.innerWidth === lastW) return; lastW = window.innerWidth;
+    if (!document.querySelector('.ex, .dl, #viewPortal, main')) return;
+    document.querySelectorAll('[data-fit="1"]').forEach(el => { if (el.classList.contains('av-steps')) return; el.style.fontSize = ''; el.style.zoom = ''; if (el.classList.contains('av-hang')) { el.classList.remove('av-hang'); el.classList.add('av-nw'); } });
+    fit(document.body, true);
+  }, 250); });
   window.AvantiMathFit = Object.freeze({ fit, prose });
 })();

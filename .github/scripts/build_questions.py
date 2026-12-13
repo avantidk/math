@@ -93,7 +93,7 @@ def raw_html(strings):
     """LEAN pages: the formulas stay as \\( \\) / \\[ \\] text (escaped) and q.js draws them with the site's own KaTeX in the browser; a page is a few KB, not 50 KB of pre-drawn maths."""
     out = []
     for t in strings:
-        t = html.escape(str(t or ''), quote=False)
+        t = html.escape(re.sub(r'^\s*Para(graph)?:\s*', '', str(t or '')), quote=False)   # the bank's internal "Para:" marker is never shown (owner: no PARA word outside the box)
         t = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', t)
         out.append(t.replace('\n', '<br>'))
     return out
@@ -131,6 +131,14 @@ def paper_short(r):
     return re.sub(r'\s+', ' ', re.sub(r'[()]', ' ', p)).strip()
 
 
+def same_text(r):
+    """Key of "the same question": text and options with spacing and LaTeX spacing/sizing commands removed, but signs, brackets and the order
+    of the options KEPT (deleting every symbol made "x + 1" and "x - 1" the same question: wrong canonicals and wrong "Similar question" tags)."""
+    t = (str(r.get('question') or '') + ' || ' + ' || '.join(map(str, r.get('options') or []))).lower()
+    t = re.sub(r'\\(left|right|big+l?|big+r?|displaystyle|textstyle|[,;:! ])', '', t).replace('\\dfrac', '\\frac').replace('\\tfrac', '\\frac')
+    return re.sub(r'\s+', '', t)
+
+
 @functools.lru_cache(maxsize=None)
 def canonical_of(work):
     """id -> id of the OLDEST copy of the same question (same text and options, every copy has its own page by the owner's order): the copies point
@@ -140,9 +148,9 @@ def canonical_of(work):
     for fn in sorted(os.listdir(d)):
         for r in _json(os.path.join(d, fn)):
             if r.get('source') == 'PYQ' and r.get('year') and r.get('answer') not in (None, ''): rows[r['id']] = r
-    norm = lambda r: re.sub(r'[^0-9a-z]+', '', (r['question'] + ' ' + ' '.join(map(str, r.get('options') or []))).lower())
+    norm = same_text
     groups = {}
-    for i, r in rows.items(): groups.setdefault(norm(r), []).append(i)
+    for i, r in rows.items(): groups.setdefault((norm(r), str(r.get('answer')).strip().upper()), []).append(i)   # an exact copy also has the same answer
     key = lambda i: (int(rows[i].get('year') or 9999), str(rows[i].get('sort_date') or ''), i)
     out = {}
     for g in groups.values():
@@ -189,7 +197,7 @@ def repeat_index(work):
     for fn in sorted(os.listdir(d)):
         for r in _json(os.path.join(d, fn)):
             if r.get('source') == 'PYQ' and r.get('year'): rows[r['id']] = r
-    norm = lambda r: re.sub(r'[^0-9a-z]+', '', (r['question'] + ' ' + ' '.join(map(str, r.get('options') or []))).lower())
+    norm = same_text
     groups = {}
     for i, r in rows.items(): groups.setdefault(norm(r), []).append(i)
     part = {}
@@ -251,13 +259,12 @@ def entry_of(qid, r, slug, imp):
 
 
 def similar_of(qid, man):
-    """4 other built questions of the same topic (same exam first, then the nearest year); if the topic has fewer, the rest come from the same chapter. Always the same answer for the same data."""
+    """At most 4 other built questions of the SAME TOPIC (owner's order: never another topic; fewer when the topic has fewer), same exam first, then the nearest year. Always the same answer for the same data."""
     me = next((v for v in man.values() if v['id'] == qid), None)
     if not me: return []
     def key(v): return (v['e'] != me['e'], abs(v['y'] - me['y']), v['id'])
     same = sorted((s for s, v in man.items() if v['id'] != qid and v['c'] == me['c'] and v['tc'] == me['tc'] and me['tc']), key=lambda s: key(man[s]))
-    rest = sorted((s for s, v in man.items() if v['id'] != qid and v['c'] == me['c'] and s not in same), key=lambda s: key(man[s]))
-    return (same + rest)[:4]
+    return same[:4]
 
 
 def build(work, qid, man=None):

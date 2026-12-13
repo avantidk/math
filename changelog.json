@@ -1,5 +1,21 @@
 [
   {
+    "v": "1139",
+    "date": "13 Dec 2026",
+    "items": [
+      "Past papers in tests are now marked section by section with that paper's own official scheme (JEE Advanced and IIT-JEE sections, AIEEE 2005, 2006, 2009 and 2010 differential marking). Before, JEE Advanced papers guessed the section from the question type.",
+      "Full explanations in the dashboard now show their own pictures (about 100 past-paper solutions had a picture that was not shown), put every ⇒ on a new line, fit long formulas to the screen and draw List-I / List-II tables.",
+      "Formulas are fitted again when a phone is turned or a window is resized; small fixes to how long formulas are measured in padded boxes.",
+      "Opening /dashboard/ or /qbank/ with a slash at the end no longer shows a blank page.",
+      "A dropped connection while loading figures or Premium files no longer looks like \"no figures\" or \"no Premium access\" for the rest of the visit.",
+      "Dashboard pages open faster on slow connections (the progress summary no longer holds up every click).",
+      "A teacher can no longer change a test's questions while students are writing it.",
+      "Question pages: \"Para:\" is no longer shown at the start of a question, \"Similar questions\" are always of the same topic, and only true copies (same signs, options and answer) are treated as the same question.",
+      "Fixed: a bonus numerical question could be answered again and again; nothing clickable is underlined any more (Similar-to labels, footer links); small memory leaks in tests, printing and the image viewer.",
+      "Security: a stronger check that no secret key is ever published, and (after the database script is run again) a replaced login is signed out for good."
+    ]
+  },
+  {
     "v": "1138",
     "date": "5 Dec 2026",
     "items": [

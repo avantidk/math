@@ -830,7 +830,7 @@ async function pageCreate(arg, r) {
     const { data: t, error } = await fresh(sb().from('tests').select('*').eq('id', arg).maybeSingle());
     if (error || !t) { show(errorBox(error ? error.message : 'Test not found.', null)); return; }
     Object.assign(S, { id: t.id, code: t.code, title: t.title, mins: t.duration_min, pos: +t.marks_correct, neg: +t.marks_wrong, cls: new Set(t.target_classes || []), streams: new Set(t.target_streams || []), school: t.school || '', schoolList: [t.school].concat(t.schools || []).filter(Boolean), active: t.is_active, sel: t.questions });
-    const { data: mt } = await sb().rpc('my_tests'); const me = (mt || []).find(x => x.id === t.id); S.locked = !!(me && me.submitted > 0);
+    const { data: mt } = await sb().rpc('my_tests'); const me = (mt || []).find(x => x.id === t.id); S.locked = !!(me && (me.submitted > 0 || me.in_progress > 0));   /* answers are kept by position: never change the questions while a student is writing it */
   } else if (PREFILL) {
     const pre = PREFILL.ids.map(i => B.byId.get(i)).filter(gradable); await fresh(fillQs(pre));
     S.sel = pre.map(snap); S.title = PREFILL.title || '';
@@ -1155,10 +1155,11 @@ const tq = (q, exam, altRec, opt) => {
   const x = snap(q), ok = gradable(q), written = q.t === 'Subjective' && !ok;   /* a written question with 4 options (final answer) is marked like an MCQ but keeps its Subjective tag */
   const o = { id: x.id, type: written ? 'WRITTEN' : x.type === 'Subjective' ? (/,/.test(x.a || '') ? 'MSQ' : 'MCQ') : x.type === 'Comprehension' ? (/,/.test(x.a || '') ? 'MSQ' : 'MCQ') : x.type, q: x.q, o: x.o, a: x.a || '', ch: x.ch, chn: x.chn, tp: x.tp, f: x.f || null, s: q.s === 'P' ? 'P' : 'N' };
   if (q.e === 'CBSE' && /^[A-E]$/i.test(String(q.sec || ''))) o.sec = String(q.sec).toUpperCase();   /* CBSE Class 12: the section decides the marks (B to E are shown as 4 options) */
-  if (exam === 'JEE Advanced' && advSec(q)) o.sec = advSec(q);
+  const ownSec = !!(opt && opt.paper && q.sec && !/^Exercise/i.test(q.sec));   /* a past paper: its OWN sections, as stored in its paper_marking row (JEE Advanced 2022 Section 1 is numerical, IIT-JEE uses I to IV) */
+  if (exam === 'JEE Advanced' && !ownSec && advSec(q)) o.sec = advSec(q);
   if (opt && opt.sec && !o.sec) o.sec = opt.sec;   /* a section given by the test maker (CBSE Section A filled with one-mark MCQs) */
   if (exam === 'CUET' && /^(section\s*)?(A|B1|B2)$/i.test(String(o.sec || ''))) o.sec = CUET_SEC[String(o.sec).replace(/^section\s*/i, '').toUpperCase()];   /* CUET-UG headings, never the CBSE names of Section A */
-  if (opt && opt.paper && !o.sec && exam !== 'JEE Advanced' && exam !== 'CBSE 12' && q.sec && !/^Exercise/i.test(q.sec)) o.sec = /^section\b/i.test(q.sec) ? String(q.sec) : 'Section ' + q.sec;   /* a past paper's own section, shown as a heading (no marks depend on it) */
+  if (ownSec && !o.sec && exam !== 'CBSE 12') o.sec = /^section\b/i.test(q.sec) ? String(q.sec) : 'Section ' + q.sec;   /* a past paper's own section, shown as a heading; scheme_rule() drops the word "Section" and uses the paper's own marks for that section */
   if (q.t === 'Subjective' && ok) o.sj = 1;
   if (altRec) { const y = tq(altRec, exam); o.alt = { rid: y.id, type: y.type, q: y.q, o: y.o, f: y.f, a: y.a, tp: y.tp }; }   /* the other half of an OR question */
   if (!ok) o.nk = true;   /* no answer key we can mark (or a written answer): shown in the test, not marked, answer shown in the review */
@@ -2261,6 +2262,7 @@ function exitExam() {
   clearInterval(EX.tick); clearInterval(EX.auto);
   document.removeEventListener('visibilitychange', EX.onVis); document.removeEventListener('fullscreenchange', EX.onFull); document.removeEventListener('webkitfullscreenchange', EX.onFull);
   window.removeEventListener('beforeunload', EX.onUnload); window.removeEventListener('offline', EX.onOffline); window.removeEventListener('online', EX.onOnline);
+  if (EX.onHide) { window.removeEventListener('pagehide', EX.onHide); window.removeEventListener('pageshow', EX.onShow); }   /* else each test taken keeps the last one alive */
   if (EX.warnClose) EX.warnClose();
   EX.root.remove(); document.body.classList.remove('ex-on'); EX = null;
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
@@ -2453,7 +2455,7 @@ function runExam(d) {
       [{ text: 'Back to the test', pri: true, onclick: () => { X.warnClose = null; if (!document.fullscreenElement && X.wasFull) { try { const p = document.documentElement.requestFullscreen(); if (p && p.catch) p.catch(() => {}); } catch (e) { /* not supported */ } } } }]);
   }
   X.onVis = () => { if (!X.done && !X.leaving && document.visibilityState === 'hidden') violation('You left the test to open another tab or app'); };
-  window.addEventListener('pagehide', () => { X.leaving = true; }); window.addEventListener('pageshow', () => { X.leaving = false; });   /* back from the browser's page cache: tab switches count again */   /* a refresh or closing the page (pagehide comes before the hidden event) is not a tab switch */
+  X.onHide = () => { X.leaving = true; }; X.onShow = () => { X.leaving = false; }; window.addEventListener('pagehide', X.onHide); window.addEventListener('pageshow', X.onShow);   /* back from the browser's page cache: tab switches count again */   /* a refresh or closing the page (pagehide comes before the hidden event) is not a tab switch */
   X.onFull = () => {
     if (X.done) return;
     if (document.fullscreenElement || document.webkitFullscreenElement) { X.wasFull = true; return; }
