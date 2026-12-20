@@ -1,5 +1,14 @@
 [
   {
+    "v": "1142",
+    "date": "20 Dec 2026",
+    "items": [
+      "IIT JAM 2026 Mathematics paper added (15 Feb 2026, Forenoon, IIT Bombay): all 60 questions with answers, full solutions and 9 solution graphs. Q.10 was Marks to All in the official key, so everyone gets its full mark.",
+      "IIT JAM papers are now named by their exam date: 2 Feb 2025 (Forenoon) and 15 Feb 2026 (Forenoon). Both use the same official marking scheme.",
+      "Fixed: an IIT JAM test showed +1 for the 2-mark questions (Q.11 to Q.30 and Q.51 to Q.60) and a maximum of 70. It now gives +2 (wrong MCQ -0.67) and the full 100 marks, and the marking table names each section (Section A1, A2, B, C1, C2)."
+    ]
+  },
+  {
     "v": "1141",
     "date": "20 Dec 2026",
     "items": [

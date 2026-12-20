@@ -2,14 +2,15 @@
 """IIT JAM Mathematics (MA) solved .docx -> bank records, solutions and solution figures (owner's "IIT JAM <year> Mathematics (MA) Solved" files).
 
     pandoc -t json <paper.docx> -o paper.json ; unzip <paper.docx> 'word/media/*' -d <media folder>
-    [JAM_L3=15,16,...] python3 -I .github/scripts/paper_jam_from_docx.py paper.json <media folder>/word/media <ABSOLUTE out folder> <year> "Mathematics (MA)" JAM<year>MA <folder with chapters.json and topics.json>
+    [JAM_L3=15,16,...] [JAM_WHEN="2 Feb 2025, Forenoon session (9:30 AM to 12:30 PM)"] [JAM_BY="IIT Delhi"] python3 -I .github/scripts/paper_jam_from_docx.py paper.json <media folder>/word/media <ABSOLUTE out folder> <year> "2 Feb 2025 (Forenoon)" JAM<year>MA <folder with chapters.json and topics.json>
 
 The file's layout: "Section A (Part I): Q.1 -- Q.10 ..." headings, then for each question
     **Q.n** `[JAMk: chapter | JAMk.t subtopic | 1 Mark]`, the question, options (A)-(D) as a Word list, **Answer:** ..., **Sol:** ...
 Sections are stored as A1 (MCQ 1 mark), A2 (MCQ 2 marks), B (MSQ), C1 (NAT 1 mark), C2 (NAT 2 marks); NAT answers are the official key range
 ("1.98 to 2.02", a single number when both ends are equal); MTA (Marks to All) = BONUS. Chapters and subtopics come from the bucket's
 qb/data/jam/chapters.json and topics.json (download them into the last folder). Levels: 1 mark = L1, 2 marks = L2, JAM_L3 lists the L3 questions
-(judged by reading them). Writes records.json, solutions.json ({id: solution}), figures.json ({id#sol: {svg}}) and report.txt."""
+(judged by reading them). JAM_WHEN (e.g. "15 Feb 2026, Forenoon session (9:30 AM to 12:30 PM)"), JAM_BY (organising IIT) and
+JAM_MONTH (default 02) go into the paper note and sort_date; the paper label is the date, e.g. "15 Feb 2026 (Forenoon)". Writes records.json, solutions.json ({id: solution}), figures.json ({id#sol: {svg}}) and report.txt."""
 import base64, io, json, os, re, sys
 from PIL import Image
 
@@ -60,32 +61,49 @@ def block_text(b):
     t = b['t']
     if t in ('Para', 'Plain'): return inl(b['c'])
     if t == 'BulletList': return '\n'.join('\u2022 ' + ' '.join(block_text(x) for x in item) for item in b['c'])
-    if t == 'OrderedList': return '\n'.join(f'({i}) ' + ' '.join(block_text(x) for x in item) for i, item in enumerate(b['c'][1], 1))
+    if t == 'OrderedList':
+        st = b['c'][0][1]['t']
+        lab = (lambda i: f'({chr(64 + i)}) ') if st == 'UpperAlpha' else (lambda i: f'({chr(96 + i)}) ') if st == 'LowerAlpha' else (lambda i: f'{i}. ')
+        return '\n'.join(lab(i) + ' '.join(block_text(x) for x in item) for i, item in enumerate(b['c'][1], b['c'][0][0]))
     if t in ('RawBlock', 'HorizontalRule', 'Null'): return ''
     if t == 'Div': return '\n'.join(block_text(x) for x in b['c'][1])
+    if t == 'BlockQuote': return '\n'.join(block_text(x) for x in b['c'])
     raise SystemExit('block ' + t)
 
 
 HDR = re.compile(r'^\*\*Q\.(\d+)\*\*\s*\[(JAM\d+):[^|]*\|\s*(JAM\d+\.\d+)[^|]*\|\s*(\d)\s*Marks?\]\s*$')
 blocks = d['blocks']
+KEY = {}   # the "Consolidated Official Answer Key" table: it wins over the answer written under a question
 qs, cur, sec = [], None, None
 for b in blocks:
     if b['t'] == 'Header':
         txt = inl(b['c'][2]).replace('*', '')
         m = re.search(r'Section ([ABC])(?: \(Part (I+)\))?: Q\.\d+', txt)
         if m: sec = m.group(1) + ('' if not m.group(2) else str(len(m.group(2))))
+        elif re.match(r'Section [ABC]\b|Q\.\d+ -', txt): sec = None
         if b['c'][0] <= 2: cur = None
         continue
-    if b['t'] == 'Table': cur = None; continue
-    txt = block_text(b) if b['t'] != 'OrderedList' else None
+    if b['t'] == 'Table':
+        cur = None
+        tb = b['c']; rows = list(tb[3][1]) + [r for body in tb[4] for r in body[3]]
+        cells = [[tidy(' '.join(block_text(x) for x in c[4])).replace('**', '') for c in r[1]] for r in rows]
+        if cells and any(re.search(r'Q\.?\s*No', x) for x in cells[0]) and any('Key' in x for x in cells[0]):
+            for r in cells[1:]:
+                for k in range(0, len(r) - 1, 3):
+                    m = re.fullmatch(r'(?:Q\.?\s*)?(\d+)', r[k].strip())
+                    if m: KEY[int(m.group(1))] = r[k + 1].strip()
+        continue
+    txt = block_text(b)
     if txt is not None:
         m = HDR.match(txt.strip())
         if m:
-            cur = {'no': int(m.group(1)), 'ch': m.group(2), 'tc': m.group(3), 'mk': int(m.group(4)), 'sec': sec, 'q': [], 'opts': [], 'ans': None, 'sol': [], 'part': 'q'}
+            n = int(m.group(1))   # the JAM pattern is fixed: the section follows from the number
+            sec_n = 'A1' if n <= 10 else 'A2' if n <= 30 else 'B' if n <= 40 else 'C1' if n <= 50 else 'C2'
+            assert sec in (None, sec_n), (n, sec)
+            cur = {'no': n, 'ch': m.group(2), 'tc': m.group(3), 'mk': int(m.group(4)), 'sec': sec_n, 'q': [], 'opts': [], 'ans': None, 'sol': [], 'part': 'q'}
             qs.append(cur); continue
     if cur is None: continue
-    if b['t'] == 'OrderedList':
-        assert b['c'][0][1]['t'] == 'UpperAlpha' and cur['part'] == 'q', cur['no']
+    if b['t'] == 'OrderedList' and b['c'][0][1]['t'] == 'UpperAlpha' and cur['part'] == 'q':
         cur['opts'] = [tidy(' '.join(block_text(x) for x in item)) for item in b['c'][1]]
         continue
     s = txt.strip()
@@ -137,16 +155,28 @@ for q in qs:
     a = q['ans']
     sec = q['sec']
     ty = 'MCQ' if sec in ('A1', 'A2') else 'MSQ' if sec == 'B' else 'Numerical'
-    if ty == 'MCQ':
-        m = re.fullmatch(r'\(([A-D])\)', a); assert m, (q['no'], a); ans = m.group(1)
+    k = KEY.get(q['no'], '')
+    assert k, f'Q{q["no"]}: not in the answer key table'
+    if k.upper().startswith('MTA'):
+        ans = 'BONUS'   # Marks to All in the official key: every student gets the full marks
+    elif ty == 'MCQ':
+        assert re.fullmatch(r'[A-D]', k), (q['no'], k); ans = k
     elif ty == 'MSQ':
-        L = re.findall(r'\(([A-D])\)', a); assert L and re.fullmatch(r'(\([A-D]\),?\s*)+', a), (q['no'], a); ans = ','.join(sorted(L))
+        L = re.split(r'\s*[;,]\s*', k); assert all(re.fullmatch(r'[A-D]', x) for x in L), (q['no'], k); ans = ','.join(sorted(L))
     else:
-        if a.startswith('MTA'): ans = 'BONUS'
-        else:
-            m = re.search(r'Official Key Range:\s*(-?[\d.]+)\s*to\s*(-?[\d.]+)', a); assert m, (q['no'], a)
-            lo, hi = m.group(1), m.group(2)
-            ans = lo if float(lo) == float(hi) else f'{lo} to {hi}'
+        m = re.fullmatch(r'(-?[\d.]+)\s*to\s*(-?[\d.]+)', k)
+        if not m: m = re.fullmatch(r'(-?[\d.]+)', k); m = (m.group(1), m.group(1)) if m else None
+        else: m = (m.group(1), m.group(2))
+        assert m, (q['no'], k)
+        lo, hi = m
+        nice = lambda v: str(int(float(v))) if float(v) == int(float(v)) else v
+        ans = nice(lo) if float(lo) == float(hi) else f'{lo} to {hi}'
+    # the answer written under the question must agree with the table
+    inl = 'BONUS' if a.startswith('MTA') else ','.join(sorted(re.findall(r'\(([A-D])\)', a))) if ty != 'Numerical' else (re.match(r'-?[\d.]+', a).group(0) if re.match(r'-?[\d.]+', a) else a)
+    if ty != 'Numerical' and inl != ans: report.append(f'CHECK Q{q["no"]}: key table {ans}, under the question {inl}')
+    if ty == 'Numerical' and ans != 'BONUS':
+        v = float(inl); lo_, hi_ = (float(ans), float(ans)) if ' to ' not in ans else map(float, ans.split(' to '))
+        if not (lo_ - 0.011 <= v <= hi_ + 0.011): report.append(f'CHECK Q{q["no"]}: key table {ans}, under the question {inl}')
     assert (len(q['opts']) == 4) == (ty != 'Numerical'), q['no']
     qtext = tidy('\n'.join(q['q']))
     assert '{{IMG' not in qtext, q['no']
@@ -163,12 +193,13 @@ for q in qs:
     r = {'id': rid, 'source': 'PYQ', 'exam': 'IIT JAM', 'year': YEAR, 'session': f'{YEAR - 1}-{str(YEAR)[2:]}', 'paper': PAPER, 'qno': q['no'], 'type': ty,
          'section': sec, 'section_name': SEC_NAME[sec], 'class': 'JAM', 'chapter_code': q['ch'], 'chapter': c['chapter'], 'difficulty': level(q),
          'question': qtext, 'options': q['opts'] if ty != 'Numerical' else [], 'answer': ans, 'topic_code': q['tc'], 'topic': t['topic'], 'topic_status': 'mapped',
-         'sort_date': f'{YEAR}-02-{q["no"]:03d}'}
+         'sort_date': f'{YEAR}-{os.environ.get("JAM_MONTH", "02")}-{q["no"]:03d}'}
     if q['no'] in (1, 11, 31, 41, 51): r['section_note'] = SEC_NOTE[sec]
     if q['no'] == 1:
-        r['paper_note'] = 'IIT JAM Mathematics (MA): 3 hours, 60 questions, 100 marks. Section A: MCQ (Q.1 to Q.30), Section B: MSQ (Q.31 to Q.40), Section C: NAT (Q.41 to Q.60).'
+        r['paper_note'] = 'IIT JAM Mathematics (MA)' + (', ' + os.environ['JAM_WHEN'] if os.environ.get('JAM_WHEN') else '') + (', organised by ' + os.environ['JAM_BY'] if os.environ.get('JAM_BY') else '') + ': 3 hours, 60 questions, 100 marks. Section A: MCQ (Q.1 to Q.30), Section B: MSQ (Q.31 to Q.40), Section C: NAT (Q.41 to Q.60).'
     if ans == 'BONUS':
-        r['answer_text'] = 'Marks to All (MTA) in the official key: the statement allows two bounded solids (64V = 13 or 55.27).'
+        m = re.search(r'\((.*)\)\s*$', a)
+        r['answer_text'] = re.sub(r'[`*]', '', m.group(1)) if m else 'Marks to All (MTA) in the official answer key.'
     recs.append(r); sols[rid] = sol
     report.append(f'Q{q["no"]:>2} {rid} {sec:<2} {ty:<9} {q["mk"]}M {q["ch"]:<4} {q["tc"]:<7} {r["difficulty"]} ans={ans}{"  fig" if imgs else ""}')
 

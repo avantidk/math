@@ -1161,6 +1161,7 @@ const tq = (q, exam, altRec, opt) => {
   if (opt && opt.sec && !o.sec) o.sec = opt.sec;   /* a section given by the test maker (CBSE Section A filled with one-mark MCQs) */
   if (exam === 'CUET' && /^(section\s*)?(A|B1|B2)$/i.test(String(o.sec || ''))) o.sec = CUET_SEC[String(o.sec).replace(/^section\s*/i, '').toUpperCase()];   /* CUET-UG headings, never the CBSE names of Section A */
   if (ownSec && !o.sec && exam !== 'CBSE 12') o.sec = /^section\b/i.test(q.sec) ? String(q.sec) : 'Section ' + q.sec;   /* a past paper's own section, shown as a heading; scheme_rule() drops the word "Section" and uses the paper's own marks for that section */
+  if (exam === 'IIT JAM' && /^(section\s*)?[AC][12]$/i.test(String(q.sec || ''))) o.sec = String(q.sec).replace(/^section\s*/i, '').toUpperCase();   /* IIT JAM: the bare A1 / A2 / C1 / C2 are the keys of its marking scheme (A2 and C2 carry 2 marks); B stays "Section B" (never the CBSE Section B) and is marked as MSQ */
   if (q.t === 'Subjective' && ok) o.sj = 1;
   if (altRec) { const y = tq(altRec, exam); o.alt = { rid: y.id, type: y.type, q: y.q, o: y.o, f: y.f, a: y.a, tp: y.tp }; }   /* the other half of an OR question */
   if (!ok) o.nk = true;   /* no answer key we can mark (or a written answer): shown in the test, not marked, answer shown in the review */
@@ -2250,7 +2251,7 @@ function schemeTable(info) {
   const noNeg = secs.every(x => +x.c === 0 || (x.w != null ? !+x.w : !+info.marks_wrong));   /* no negative marking anywhere: the Wrong column is left out */
   if (!secs.length) return h('p', { class: 'pt-hint', text: 'Correct +' + num(info.marks_correct, 2) + ' · wrong −' + num(info.marks_wrong, 2) });
   const row = x => { const unmarked = +x.c === 0;
-    return h('tr', {}, h('th', { scope: 'row', text: x.sj ? (/^[1-4]$/.test(String(x.sec || '')) ? 'Section ' + x.sec + ' · ' : '') + 'Subjective (pick the final answer)' : /^[A-E]$/.test(String(x.sec || '')) && SEC_NAME[x.sec] ? SEC_NAME[x.sec] : x.sec === '4' ? (x.type === 'Matching' ? 'Section 4 · Matching' : 'Section 4 · 2 Para questions with 2 parts each') : x.sec && SEC_NAME[x.sec] ? SEC_NAME[x.sec] : TYPE_NAME[x.type] || x.type }), h('td', { class: 'pt-num', text: String(x.n) }),
+    return h('tr', {}, h('th', { scope: 'row', text: x.sj ? (/^[1-4]$/.test(String(x.sec || '')) ? 'Section ' + x.sec + ' · ' : '') + 'Subjective (pick the final answer)' : /^[A-E]$/.test(String(x.sec || '')) && SEC_NAME[x.sec] ? SEC_NAME[x.sec] : x.sec === '4' ? (x.type === 'Matching' ? 'Section 4 · Matching' : 'Section 4 · 2 Para questions with 2 parts each') : x.sec && SEC_NAME[x.sec] ? SEC_NAME[x.sec] : (x.sec ? 'Section ' + String(x.sec).replace(/^section\s*/i, '') + ' · ' : '') + (TYPE_NAME[x.type] || x.type) }), h('td', { class: 'pt-num', text: String(x.n) }),
       h('td', { class: 'pt-num', text: unmarked ? 'not marked' : '+' + num(x.c, 2) + (x.p ? ' (partial marks possible)' : /^[B-E]$/.test(String(x.sec || '')) ? ' (a share for each correct step; 0 if a wrong step is ticked)' : '') }),
       noNeg ? null : h('td', { class: 'pt-num', text: unmarked ? '—' : x.w != null ? (+x.w ? '−' + num(x.w, 2) : '0') : (x.type === 'MCQ' || x.type === 'Matching') ? (+info.marks_wrong ? '−' + num(info.marks_wrong, 2) : '0') : '0' })); };
   const unm = secs.filter(x => +x.c === 0).reduce((a, x) => a + x.n, 0);
