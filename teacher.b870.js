@@ -686,7 +686,7 @@ function paraGroups(all) {
 /* the exam's logo for the paper header, when every question is from one exam (img/exams/<exam>.webp) */
 function examLogoOf(qs) {
   if (qs.some(q => q && q.s !== 'P')) return '';   /* practice sheets (Cengage, BB, Ln ...) carry no exam logo */
-  const ex = new Set(qs.filter(Boolean).map(q => q.e === 'Main' ? (q.y && q.y < 2013 ? 'aieee' : 'jee-main') : q.e === 'Adv' ? (q.y && q.y < 2013 ? 'iit-jee' : 'jee-advanced') : q.e === 'CBSE' ? 'cbse' : /^CUET/i.test(q.e || '') ? 'cuet-ug' : q.e === 'KCET' ? 'kcet' : q.e === 'IAT' ? 'iat' : q.e === 'NDA' ? 'nda' : ''));
+  const ex = new Set(qs.filter(Boolean).map(q => q.e === 'Main' ? (q.y && q.y < 2013 ? 'aieee' : 'jee-main') : q.e === 'Adv' ? (q.y && q.y < 2013 ? 'iit-jee' : 'jee-advanced') : q.e === 'CBSE' ? 'cbse' : /^CUET/i.test(q.e || '') ? 'cuet-ug' : q.e === 'KCET' ? 'kcet' : q.e === 'IAT' ? 'iat' : q.e === 'NDA' ? 'nda' : q.e === 'JAM' ? 'iit-jam' : ''));
   return ex.size === 1 && !ex.has('') ? 'img/exams/' + [...ex][0] + '.webp' : '';
 }
 const imgData = async src => { const rs = await fetch(src); if (!rs.ok) throw new Error(src); const bl = await rs.blob(), bm = await createImageBitmap(bl), c = document.createElement('canvas'); c.width = bm.width; c.height = bm.height; c.getContext('2d').drawImage(bm, 0, 0);
@@ -1165,7 +1165,7 @@ function qbJson(n) {
   }
   return QBJ[n];
 }
-const QB_EXAM = { 'JEE Main': 'Main', 'AIEEE': 'Main', 'JEE Advanced': 'Adv', 'IIT': 'Adv', 'KCET': 'KCET', 'IAT': 'IAT', 'NDA': 'NDA', 'CBSE': 'CBSE', 'CBSE 12': 'CBSE', 'CUET-UG': 'CUET', 'CUET UG': 'CUET', 'CUET': 'CUET' };   /* same list as split_content.py and dash.js */
+const QB_EXAM = { 'JEE Main': 'Main', 'AIEEE': 'Main', 'JEE Advanced': 'Adv', 'IIT': 'Adv', 'KCET': 'KCET', 'IAT': 'IAT', 'NDA': 'NDA', 'CBSE': 'CBSE', 'CBSE 12': 'CBSE', 'CUET-UG': 'CUET', 'CUET UG': 'CUET', 'CUET': 'CUET', 'IIT JAM': 'JAM', 'JAM': 'JAM' };   /* same list as split_content.py and dash.js */
 function qbCompact(r, withKcet) {
   const e = QB_EXAM[r.exam]; if (!e) return null;
   const P = r.source === 'PYQ';

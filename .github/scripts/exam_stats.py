@@ -9,6 +9,7 @@ rows = json.load(open(root + '/qb/data/pyq.json', encoding='utf-8'))
 _ny = [r for r in rows if not re.fullmatch(r'\d{4}', str(r.get('year') or '').strip())]
 if _ny: print(f'warning: {len(_ny)} PYQ(s) without a year are left out of the counts, e.g. {[r.get("id") for r in _ny[:5]]}', file=sys.stderr)
 rows = [r for r in rows if r not in _ny]
+rows = [r for r in rows if r.get('exam') != 'IIT JAM']   # IIT JAM has its own syllabus (chapters JAM1 to JAM9): never in the public JEE / school counts
 nonpyq = json.load(open(root + '/qb/data/nonpyq.json', encoding='utf-8'))
 LV = ('L1', 'L2', 'L3')
 def ylv(rows):   # per year: questions and L1/L2/L3

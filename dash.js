@@ -17,8 +17,11 @@ const EXAMS = [
   { slug: 'nda', name: 'NDA', short: 'NDA', tone: '#b45309', banks: ['NDA'], logo: 'img/exams/nda.webp' },
   { slug: 'iat', name: 'IAT', short: 'IAT', tone: '#db2777', banks: ['IAT'], logo: 'img/exams/iat.webp' },
   { slug: 'cuet', name: 'CUET-UG', short: 'CUET-UG', tone: '#0891b2', banks: ['CUET', 'CUET-UG', 'CUET UG'], logo: 'img/exams/cuet-ug.webp' },
-  { slug: 'cbse-12', name: 'CBSE Class 12 Boards', short: 'CBSE', tone: '#dc2626', banks: ['CBSE', 'CBSE 12'], logo: 'img/exams/cbse.webp', note: 'Code 041' }
+  { slug: 'cbse-12', name: 'CBSE Class 12 Boards', short: 'CBSE', tone: '#dc2626', banks: ['CBSE', 'CBSE 12'], logo: 'img/exams/cbse.webp', note: 'Code 041' },
+  /* IIT JAM Mathematics (MA): a masters-level exam with its OWN syllabus (chapters JAM1 to JAM9, qb/data/jam/), kept apart from every other exam */
+  { slug: 'iit-jam', name: 'IIT JAM', short: 'JAM', tone: '#3b2f8f', banks: ['IIT JAM', 'JAM'], logo: 'img/exams/iit-jam.webp', note: 'Mathematics (MA)', own: true }
 ];
+const OWN = new Set(EXAMS.filter(e => e.own).map(e => e.slug));   /* exams with their own syllabus: never in the lists of all exams */
 const EX = Object.fromEntries(EXAMS.map(e => [e.slug, e]));
 const EXAM_OF_BANK = {}; EXAMS.forEach(e => e.banks.forEach(b => { EXAM_OF_BANK[b] = e.slug; }));
 const LEVELS = [['L1', 'Confidence Booster', 'Level 1', 'beginner'], ['L2', 'Balanced', 'Level 2', 'booster'], ['L3', 'Rank Booster', 'Level 3', 'advanced']];
@@ -79,7 +82,10 @@ const TESTABLE = { MCQ: 1, MSQ: 1, Numerical: 1, Matching: 1, Comprehension: 1, 
 function load() {
   if (D.ready) return D.ready;
   const C = window.AvantiContent;
-  D.ready = Promise.all([C.index(), C.get('qb/data/chapters.json'), C.get('qb/data/topics.json').catch(() => []), C.get('must.json').catch(() => [])]).then(([ix, chs, tops, must]) => {
+  D.ready = Promise.all([C.index(), C.get('qb/data/chapters.json'), C.get('qb/data/topics.json').catch(() => []), C.get('must.json').catch(() => []),
+    C.get('qb/data/jam/chapters.json').catch(() => []), C.get('qb/data/jam/topics.json').catch(() => [])]).then(([ix, chs, tops, must, jch, jtp]) => {
+    /* the IIT JAM chapters come after the 28 JEE chapters and are shown only inside IIT JAM (scope) */
+    chs = (chs || []).concat((jch || []).map(c => Object.assign({}, c, { order: 1000 + (+c.order || 0) }))); tops = (tops || []).concat(jtp || []);
     D.chapters = (chs || []).slice().sort((a, b) => a.order - b.order); D.chapters.forEach(c => { D.chByCode[c.chapter_code] = c; });
     (tops || []).forEach(t => { (D.topics[t.chapter_code] = D.topics[t.chapter_code] || []).push(t); });
     (must || []).forEach(m => { D.must[m.c] = (m.i || []).map(x => x.r); (m.i || []).forEach(x => { D.mustK[x.r] = x.k;
@@ -114,7 +120,7 @@ async function loadMine(force) {
   const testP = force || !D.tests ? (async () => { try { const t = await A().sb.rpc('dash_tests'); D.tests = !t.error && Array.isArray(t.data) ? t.data : []; } catch (e) { D.tests = []; } })() : null;
   await Promise.all([D.sumOk && !force ? Promise.race([sumP, new Promise(r => setTimeout(r, 1500))]) : sumP, testP]);
 }
-const scope = (mode, slug, ch) => D.rows.filter(r => (mode === 'pyq' ? r.P && (!slug || slug === '-' || r.ex === slug) : !r.P) && (!ch || r.ch === ch));
+const scope = (mode, slug, ch) => D.rows.filter(r => (mode === 'pyq' ? r.P && (!slug || slug === '-' ? !OWN.has(r.ex) : r.ex === slug) : !r.P) && (!ch || r.ch === ch));
 const last5 = rows => rows.filter(r => r.y && r.y > D.maxYear - 5);
 const att = st => st === 'c' || st === 'w';   /* attempted = answered (right or wrong); a question left blank in a test is not counted */
 const solvedOf = rows => rows.filter(r => att(D.sum.results[r.id])).length;
@@ -356,7 +362,7 @@ const PK_IC = {
 const PICKS = [
   { k: 'repeated', t: 'Similar questions', s: 'Same idea, asked again and again in JEE', tone: '#e11d48', icon: PK_IC.repeated, title: 'Similar Questions', note: 'Questions whose look-alikes came back in later papers: the most reliable ones to master.', pool: () => D.rows.filter(r => r.P && (D.mustK[r.id] === 'i' || D.mustK[r.id] === 'e')) },
   { k: 'sure', t: 'Sure-shot questions', s: 'Hand-picked for the next exam', tone: '#d9961a', icon: PK_IC.sure, title: 'Sure-shot Questions', note: 'Hand-picked, high-yield questions: solve every one before the exam.', pool: () => D.rows.filter(r => r.P && D.mustK[r.id] === 'u') },
-  { k: 'mix', t: 'Mix-breed questions', s: 'Concepts of 3 or more chapters', tone: '#7c3aed', icon: PK_IC.mix, title: 'Mix-breed Questions', note: 'Each question joins ideas from three or more chapters.', pool: () => D.rows.filter(r => mixIds().has(r.id)) },
+  { k: 'mix', t: 'Mix-breed questions', s: 'Concepts of 3 or more chapters', tone: '#7c3aed', icon: PK_IC.mix, title: 'Mix-breed Questions', note: 'Each question joins ideas from three or more chapters.', pool: () => D.rows.filter(r => mixIds().has(r.id) && !OWN.has(r.ex)) },
   { k: 'adv-easy', t: 'Easiest JEE Advanced', s: 'Level 1 questions of Advanced', tone: '#16a06a', icon: PK_IC.easy, title: 'Easiest JEE Advanced Questions', note: 'Level 1 questions of JEE Advanced: a confident start.', pool: () => D.rows.filter(r => r.ex === 'jee-advanced' && r.d === 'L1') },
   { k: 'main-hard', t: 'Toughest JEE Main', s: 'Level 3 questions of Main', tone: '#0891b2', icon: PK_IC.hard, title: 'Toughest JEE Main Questions', note: 'Level 3 questions of JEE Main: for the top ranks.', pool: () => D.rows.filter(r => r.ex === 'jee-main' && r.d === 'L3') }];
 function viewPick(k) {
@@ -507,7 +513,7 @@ function chapterCards(mode, slug) {
         h('div', { class: 'cc-meta' }, mode === 'pyq' ? h('span', { text: (D.maxYear - 4) + '–' + D.maxYear + ': ' + num(l5.length) + ' Qs' }) : h('span', { text: '' }), h('span', { text: done ? done + ' attempted' : 'Not started' })),
         bar(done, rows.length))); });
   };
-  const seg = h('div', { class: 'cc-seg', role: 'group', 'aria-label': 'Class' }, [['', 'All'], ['11', 'Class 11'], ['12', 'Class 12']].map(([k, t]) => h('button', { type: 'button', 'aria-pressed': String(st.cls === k), text: t, onclick: ev => { st.cls = k; seg.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === ev.currentTarget))); draw(); } })));
+  const seg = OWN.has(slug) ? null : h('div', { class: 'cc-seg', role: 'group', 'aria-label': 'Class' }, [['', 'All'], ['11', 'Class 11'], ['12', 'Class 12']].map(([k, t]) => h('button', { type: 'button', 'aria-pressed': String(st.cls === k), text: t, onclick: ev => { st.cls = k; seg.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === ev.currentTarget))); draw(); } })));
   const search = h('input', { type: 'search', class: 'd-sel cc-search', placeholder: 'Search a chapter', 'aria-label': 'Search a chapter', oninput: ev => { st.q = ev.target.value.trim().toLowerCase(); draw(); } });
   const sort = h('select', { class: 'dl-sort cc-sort', 'aria-label': 'Order' }, [['syl', 'Syllabus order'], ['most', 'Most questions'], mode === 'pyq' ? ['l5', 'Most asked in the last 5 years'] : null, ['todo', 'Least attempted first']].filter(Boolean).map(([k, t]) => h('option', { value: k, text: t })));
   sort.addEventListener('change', () => { st.sort = sort.value; draw(); });
@@ -789,7 +795,7 @@ async function route() {
 }
 /* The Tests pages (portal.js) ask the Question Bank engine for the questions. On the dashboard that engine is not loaded, so the same list is built here from
    the dashboard's own data. Downloads (PDF of a paper or an answer sheet) are made by the Question Bank, so those open there. */
-const QB_EXAM = { 'JEE Main': 'Main', 'AIEEE': 'Main', 'JEE Advanced': 'Adv', 'IIT': 'Adv', 'KCET': 'KCET', 'IAT': 'IAT', 'NDA': 'NDA', 'CBSE': 'CBSE', 'CBSE 12': 'CBSE', 'CUET-UG': 'CUET', 'CUET UG': 'CUET', 'CUET': 'CUET' };
+const QB_EXAM = { 'JEE Main': 'Main', 'AIEEE': 'Main', 'JEE Advanced': 'Adv', 'IIT': 'Adv', 'KCET': 'KCET', 'IAT': 'IAT', 'NDA': 'NDA', 'CBSE': 'CBSE', 'CBSE 12': 'CBSE', 'CUET-UG': 'CUET', 'CUET UG': 'CUET', 'CUET': 'CUET', 'IIT JAM': 'JAM', 'JAM': 'JAM' };
 const TE_EXAMS = { Main: 1, Adv: 1, KCET: 1, IAT: 1, NDA: 1 };   /* the exams of the Question Bank engine (teacher.b870.js) */
 /* one question of the test pages, from its index entry: no text yet (q, o, a, f are filled in by AvantiContent.fill when needed) */
 function qbLight(x) {
@@ -808,12 +814,15 @@ const dashBank = () => BANKP || (BANKP = (async () => {
   const qs = [], byId = new Map(), chapters = new Map();
   const lk = locked();   /* Free accounts: practice questions are Premium (their text never reaches them), so the engine never offers them */
   D.rows.forEach(r => { if (lk && !r.P) return; const x = D.ix.byId.get(r.id), q = x && qbLight(x); if (q) { qs.push(q); byId.set(q.i, q); } });
+  /* the IIT JAM chapters (own syllabus) are added for the tests and the downloads; JAM is not one of TE_EXAMS, so they never appear in the DPP maker */
+  meta.chapters = (meta.chapters || []).concat(D.chapters.filter(c => /^JAM\d/.test(c.chapter_code)).map(c => ({ c: c.chapter_code, n: c.chapter, cl: 'JAM', o: c.order })));
+  meta.syl = Object.assign({}, meta.syl); D.chapters.forEach(c => { if (/^JAM\d/.test(c.chapter_code)) meta.syl[c.chapter_code] = (D.topics[c.chapter_code] || []).map((t, k) => [k + 1, t.topic, t.topic_code]); });
   meta.chapters.forEach(c => chapters.set(c.c, c));
   if (C.mode() === 'full') await C.fill(qs);   /* the admin has the whole bank already: everything is filled in at once, as before */
   BANKQ = qs;
   /* the Question Bank engine (Own DPP Maker, PDF / Word / PowerPoint) uses the same light questions */
   window.__BANK = { chapters: meta.chapters, syl: meta.syl, qs: qs.filter(q => TE_EXAMS[q.e]) };
-  window.__BANK.extra = qs.filter(q => q.e === 'CBSE' || q.e === 'CUET');   /* board-paper questions: not in the engine's own lists, but exports (PDF, Word, PowerPoint) must find them */
+  window.__BANK.extra = qs.filter(q => q.e === 'CBSE' || q.e === 'CUET' || q.e === 'JAM');   /* board-paper questions: not in the engine's own lists, but exports (PDF, Word, PowerPoint) must find them */
   return { qs, byId, chapters };
 })().catch(e => { BANKP = null; throw e; }));
 /* PDF / Word / PowerPoint exports are made by the Question Bank engine: it is loaded here, in the background, the first time a download is asked for */

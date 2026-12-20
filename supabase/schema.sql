@@ -2329,6 +2329,7 @@ insert into public.marking_schemes (exam, effective_year, label, duration_min, n
  ('NDA', 2027, 'NDA Paper I (Maths)', 150, 120, 300, '{"types":{"MCQ":{"c":2.5,"w":0.83}},"mix":{"MCQ":120}}'),
  ('IAT', 2027, 'IAT (Maths)', 50, 15, 60, '{"types":{"MCQ":{"c":4,"w":1}},"mix":{"MCQ":15}}'),
  ('CUET', 2027, 'CUET (Maths)', 60, 50, 250, '{"types":{"MCQ":{"c":5,"w":1}},"mix":{"MCQ":50},"notes":"Slot length set to 60 minutes: change it here if the slot differs."}'),
+ ('IIT JAM', 2027, 'IIT JAM Mathematics (MA)', 180, 60, 100, '{"types":{"MCQ":{"c":1,"w":0.33},"MSQ":{"c":2,"w":0},"Numerical":{"c":1,"w":0}},"sections":{"A1":{"c":1,"w":0.33},"A2":{"c":2,"w":0.67},"B":{"c":2,"w":0},"C1":{"c":1,"w":0},"C2":{"c":2,"w":0}},"mix":{"MCQ":30,"MSQ":10,"Numerical":20},"notes":"Section A MCQ (A1 1 mark, A2 2 marks, -1/3 of the marks for a wrong answer), Section B MSQ (no negative, no partial marks), Section C NAT (no negative)."}'),
  ('CBSE 12', 2027, 'CBSE Class 12 Maths (Code 041)', 180, 38, 80, '{"types":{"MCQ":{"c":1,"w":0}},"sections":{"A":{"c":1,"w":0},"B":{"c":2,"w":0},"C":{"c":3,"w":0},"D":{"c":5,"w":0},"E":{"c":4,"w":0}},"mix":{"A":20,"B":5,"C":6,"D":4,"E":3},"notes":"Sections B to E use the 8-choice Expand Options answer."}')
 on conflict (exam, effective_year) do nothing;
 -- CBSE Class 12: Section A 20 x 1, B 5 x 2, C 6 x 3, D 4 x 5, E 3 x 4 = 38 questions, 80 marks, 3 hours, no negative marking. In a test, Sections B to E
