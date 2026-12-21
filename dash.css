@@ -794,3 +794,6 @@ html.dl-sim-on { overflow: hidden; }
 .dl-qpop .dl-sim-t small { color: var(--muted, #5b6785); }
 .dl-qpop .dl-sim-b { padding: 18px 20px 22px; }
 @media (max-width: 700px) { .dl-qpop { padding: 0; align-items: stretch; } .dl-qpop .dl-sim { max-height: 100vh; height: 100%; border-radius: 0; } .dl-qpop .dl-sim-b { padding: 14px 12px 18px; } }
+/* v1145 (owner): a deeper blue screen behind the question pop-up, so the eye stays on the question */
+.dl-qpop { background: rgba(8, 28, 92, .82); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.dl-qpop .dl-sim { box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 30px 80px rgba(0, 6, 30, .6); }
