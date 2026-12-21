@@ -148,7 +148,8 @@ function pyqLabel(q) {
   if (q.e === 'CBSE') return 'CBSE Class 12 ' + (y || '') + (p ? ' (' + p.replace(/^CBSE\.12\.\d{4}\./, '') + ')' : '');
   return q.e + (y ? ' ' + y : '');
 }
-function tagText(q) { if (q._lvOnly) return '[L' + practiceLevel(q) + ']';   /* PYQ question paper: every question is from the same paper, so only the level is shown */
+function tagText(q) { if (q._srcOnly && q.s !== 'P') return '';   /* dashboard list exports: only past-paper questions carry their paper (exam, date, shift) */
+  if (q._lvOnly) return '[L' + practiceLevel(q) + ']';   /* PYQ question paper: every question is from the same paper, so only the level is shown */
   if (q.s !== 'P') return q.i ? '[' + q.i + ']' : '';   /* practice (non-PYQ) questions: only their question code */
   const lv = q.lvTag ? 'L' + practiceLevel(q) : ''; const ex = pyqLabel(q); return lv || ex ? '[' + [lv, ex].filter(Boolean).join(' \u00b7 ') + ']' : ''; }
 /* "match the lists" questions: split into intro + two lists so they can be drawn as a table */
@@ -245,7 +246,7 @@ function buildQ(q, n, p) {
   /* the options rule (as opts.js): 4 short = one line (a narrow two-column page fits only very short ones), two medium pairs = 2x2, else one per line; never 3 lines.
      Other counts: 2 options = one line or two; 3 or 5+ = one per line (a grid would leave a lone option on its own line) */
   const no = q.o.length;
-  const cls = !no ? '' : no === 4 && maxOpt <= (p.cols === 1 ? 10 : 5) ? 'c4' : (no === 4 || no === 2) && maxOpt <= 26 && !longF ? 'c2' : 'c1';
+  const cls = !no ? '' : no === 4 && maxOpt <= (p.cols === 1 ? 10 : 5) ? 'c4' : (no === 4 || no === 2) && maxOpt <= (p.cols === 1 ? 36 : 26) && !longF ? 'c2' : 'c1';
   const hint = q.t === 'MSQ' ? '(one or more options correct)' : '';
   const t = p.tag ? tagText(q) : '';
   const mt = matchParts(q.q);
@@ -700,7 +701,8 @@ const imgData = async src => { const rs = await fetch(src); if (!rs.ok) throw ne
 function idPages(ids, title, label, info, subLine, kind, topics) {
   label = label || 'Worksheet';
   const qs0 = paperQs(topics ? topicOrder(ids.map(i => BYID.get(i))) : ids.map(i => BYID.get(i)), kind === 'pptx'), qs = topics ? topicHeads(qs0) : qs0, examLogo = examLogoOf(qs);
-  return qs.length ? packPages(qs, (g, i, n) => ({ title, sub: label, tag: label === 'Worksheet' /* a test paper shows no question codes or exam names after the questions */, infoLine: info || '', subLine: subLine || '', badge: /^DPP-\d+$/.test(label) ? '' : label, pg: n > 1 ? (i + 1) + ' of ' + n : '1', examLogo, noInfo: qs.some(q => q && q.s !== 'P') })) : [];
+  if (topics) qs.forEach(q => { if (q) q._srcOnly = 1; });   /* dashboard chapter lists: every PYQ shows its exam, date and shift */
+  return qs.length ? packPages(qs, (g, i, n) => ({ title, sub: label, tag: !!topics || label === 'Worksheet' /* a test paper shows no question codes or exam names after the questions */, infoLine: info || '', subLine: subLine || '', badge: /^DPP-\d+$/.test(label) ? '' : label, pg: n > 1 ? (i + 1) + ' of ' + n : '1', examLogo, noInfo: qs.some(q => q && q.s !== 'P') })) : [];
 }
 /* EXPORT COLUMNS PER EXAM (owner's rule): AIEEE, KCET, NDA and IAT = 2 columns; IIT-JEE, JEE Advanced, JEE Main and CBSE = NO columns (one column, their questions are long).
    Every other exam: ASK THE OWNER which layout to use before adding it here. Until then a paper of an unlisted exam keeps the old default (2 columns). A page that mixes exams uses one column

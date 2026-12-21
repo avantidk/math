@@ -1,5 +1,13 @@
 [
   {
+    "v": "1150",
+    "date": "21 Dec 2026",
+    "items": [
+      "Downloads (PDF and Word) of dashboard question lists now show each past-paper question's exam, date and shift next to it, for example [JEE Main 22 Jan 2026 Shift 1].",
+      "PDF downloads: on one-column pages, four medium-length options (up to about 36 characters each) are now set two per row (2 x 2) instead of one per line."
+    ]
+  },
+  {
     "v": "1149",
     "date": "21 Dec 2026",
     "items": [
