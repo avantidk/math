@@ -625,6 +625,12 @@ const recOf = id => (window.AvantiContent && window.AvantiContent.record ? windo
    (chapter-wise / topic-wise PYQs, DPPs, booklets) use it too, with the PARA rule (paraGroups) but keep their own numbering, order and headings (no sections, no OR) */
 const sheetQ = q => Object.assign({}, q, { q: mergeDisp(fixMath(arBold(q.q)), 2), o: (q.o || []).map(x => fixMath(arBold(x))) });
 const sheetQs = list => paraGroups(list.filter(Boolean).map(sheetQ));
+/* Topic-wise export of a dashboard list (owner, 21 Dec 2026): the questions are grouped by topic (syllabus order of the chapter, the list's own order inside a topic),
+   each topic starts with its heading, and the numbers run on 1, 2, 3 ... through the whole file (never restart per topic) */
+const topicName = q => (/^UNMAPPED/.test(q.tc || '') || !q.tp || q.tp === 'Unmapped' ? 'Other topics' : q.tp);
+const synPos = q => { const s = ((typeof BANK !== 'undefined' && BANK && BANK.syl) || {})[q.cc] || [], k = s.findIndex(t => norm(t[1]) === norm(q.tp)); return k < 0 ? 900 + tcNum(q.tc) : k; };
+const topicOrder = qs => { const L = qs.filter(Boolean); return L.map((q, i) => ({ q, i })).sort((a, b) => chOrder(a.q.cc) - chOrder(b.q.cc) || (topicName(a.q) === 'Other topics') - (topicName(b.q) === 'Other topics') || synPos(a.q) - synPos(b.q) || topicName(a.q).localeCompare(topicName(b.q)) || a.i - b.i).map(x => x.q); };
+function topicHeads(out) { let last = null; out.forEach(c => { const t = topicName(c); if (t !== last) { last = t; if (!c.head) c.head = t; } delete c._no; delete c._lab; }); return out; }
 const noParaWord = c => Object.assign(c, { q: String(c.q == null ? '' : c.q).replace(/^\s*Para(graph)?:\s*/i, '') });   /* PowerPoint (one question per slide): the stem stays on the slide, the internal "Para:" marker never (office.js prints the text as it is) */   /* never printed: the "Para:" marker; JEE Advanced and practice questions get the box */
 function paperQs(list, noPara) {
   const qs = list.filter(Boolean);
@@ -691,9 +697,9 @@ function examLogoOf(qs) {
 }
 const imgData = async src => { const rs = await fetch(src); if (!rs.ok) throw new Error(src); const bl = await rs.blob(), bm = await createImageBitmap(bl), c = document.createElement('canvas'); c.width = bm.width; c.height = bm.height; c.getContext('2d').drawImage(bm, 0, 0);
   const dataUrl = c.toDataURL('image/png'), data = await new Promise(r => c.toBlob(b => b.arrayBuffer().then(x => r(new Uint8Array(x))), 'image/png')); return { data, dataUrl, w: bm.width, h: bm.height }; };   /* PNG: Word and PowerPoint cannot hold webp */
-function idPages(ids, title, label, info, subLine, kind) {
+function idPages(ids, title, label, info, subLine, kind, topics) {
   label = label || 'Worksheet';
-  const qs = paperQs(ids.map(i => BYID.get(i)), kind === 'pptx'), examLogo = examLogoOf(qs);
+  const qs0 = paperQs(topics ? topicOrder(ids.map(i => BYID.get(i))) : ids.map(i => BYID.get(i)), kind === 'pptx'), qs = topics ? topicHeads(qs0) : qs0, examLogo = examLogoOf(qs);
   return qs.length ? packPages(qs, (g, i, n) => ({ title, sub: label, tag: label === 'Worksheet' /* a test paper shows no question codes or exam names after the questions */, infoLine: info || '', subLine: subLine || '', badge: /^DPP-\d+$/.test(label) ? '' : label, pg: n > 1 ? (i + 1) + ' of ' + n : '1', examLogo, noInfo: qs.some(q => q && q.s !== 'P') })) : [];
 }
 /* EXPORT COLUMNS PER EXAM (owner's rule): AIEEE, KCET, NDA and IAT = 2 columns; IIT-JEE, JEE Advanced, JEE Main and CBSE = NO columns (one column, their questions are long).
@@ -1201,7 +1207,7 @@ window.__qbCwPptx = async function (ids, explain, opt) {
   /* KCET questions are kept out of the main bank (a separate exam), so look any id that is not there up in the raw PYQ file */
   let xtra = null; if (ids.some(i => !BYID.has(i))) { xtra = new Map(); (await qbJson('pyq')).forEach(r => { if (r.exam === 'KCET' || r.exam === 'IAT' || r.exam === 'NDA') { const q = qbCompact(r, true); if (q) xtra.set(q.i, q); } }); }
   /* the same paper rules as the PDF and Word (section headings, CBSE written-answer sections without options, bold Assertion / Reason, the paper's numbers) */
-  const qs = paperQs(ids.map(i => BYID.get(i) || (xtra && xtra.get(String(i)))), true); if (!qs.length) throw new Error('no questions found');
+  const qs0 = paperQs(ids.map(i => BYID.get(i) || (xtra && xtra.get(String(i)))), true), qs = opt && opt.topics ? topicHeads(qs0) : qs0; if (!qs.length) throw new Error('no questions found');   /* topic-wise list: the ids come already in topic order; a heading slide starts each topic */
   const ccs = [...new Set(qs.map(q => q.cc))].sort((a, b) => chOrder(a) - chOrder(b)), one = ccs.length === 1, c0 = CHMAP.get(ccs[0]);
   const cls = [...new Set(ccs.map(cc => CHMAP.get(cc).cl))].sort();
   const synIdx = (cc, tp) => { const s = (BANK.syl || {})[cc] || []; const k = s.findIndex(t => norm(t[1]) === norm(tp)); return k < 0 ? 999 : k; };
@@ -1715,7 +1721,7 @@ async function doExport1(kind, p0) {
       /* every PowerPoint download, wherever it starts, is the black Avanti design (cover, black slides, coloured equations); the white layout is only a fallback */
       let blob = null;
       if (kind === 'pptx' && window.__qbCwPptx) {
-        try { blob = await window.__qbCwPptx([...new Set([].concat(...pages.map(p => (p.qs || []).map(q => q && q.i))).filter(Boolean))], pages.some(p => p.exp), { title: (p0.pages && p0.title) || '', paper: !!(p0.pages && p0.title) }); }
+        try { blob = await window.__qbCwPptx([...new Set([].concat(...pages.map(p => (p.qs || []).map(q => q && q.i))).filter(Boolean))], pages.some(p => p.exp), { title: (p0.pages && p0.title) || '', paper: !!(p0.pages && p0.title), topics: !!p0.topics }); }
         catch (e) { if (e && e.code === 'declined') throw e; blob = null; }
       }
       if (!blob) blob = await buildEditable(kind, pages.map(p => Object.assign({}, p, { key: p.key }, kind === 'docx' ? { cols: p.cols === 1 ? 1 : 2 } : {})));   /* Word keeps the page's own layout: one column for JEE Main, JEE Advanced, IIT-JEE and CBSE (see EXPORT_COLS), two for the rest */
@@ -2182,8 +2188,8 @@ window.AvantiTeacher = {
   /* saved worksheets: the same PDF / Word / PowerPoint export and share menu as DPPs (plan checks inside) */
   fill: (qs, o) => fillT(qs, o),   /* the text of these questions (dashboard: fetched by chapter or paper; /qbank: already there) */
   /* opts: { key, exp } or { explain }: explain (solutions / explanations) adds the answer key and then the explanations after it */
-  exportIds: async (ids, title, kind, label, info, subLine, opts) => { await ensureDpp(); await KATEX_P; await fillT(ids.map(i => BYID.get(i))); await figDims(ids.map(i => BYID.get(i))); let pages = idPages(ids, title, label, info, subLine, kind); if (!pages.length) { toast('None of these questions is in the question bank now'); return; } if (opts) pages = pages.map(p => Object.assign({}, p, keyExp(opts))); doExport(kind, { pages, file: (opts && opts.file) || title, title }); },
-  pdfIds: async (ids, title, label, info, subLine, opts) => { await ensureDpp(); await KATEX_P; await fillT(ids.map(i => BYID.get(i))); await figDims(ids.map(i => BYID.get(i))); let pages = idPages(ids, title, label, info, subLine); if (!pages.length) { toast('None of these questions is in the question bank now'); return null; } if (opts) pages = pages.map(p => Object.assign({}, p, keyExp(opts))); return pdfBlobOf({ pages, file: (opts && opts.file) || title }); },
+  exportIds: async (ids, title, kind, label, info, subLine, opts) => { await ensureDpp(); await KATEX_P; await fillT(ids.map(i => BYID.get(i))); await figDims(ids.map(i => BYID.get(i))); let pages = idPages(ids, title, label, info, subLine, kind, !!(opts && opts.topics)); if (!pages.length) { toast('None of these questions is in the question bank now'); return; } if (opts) pages = pages.map(p => Object.assign({}, p, keyExp(opts))); doExport(kind, { pages, file: (opts && opts.file) || title, title, topics: !!(opts && opts.topics) }); },
+  pdfIds: async (ids, title, label, info, subLine, opts) => { await ensureDpp(); await KATEX_P; await fillT(ids.map(i => BYID.get(i))); await figDims(ids.map(i => BYID.get(i))); let pages = idPages(ids, title, label, info, subLine, 'pdf', !!(opts && opts.topics)); if (!pages.length) { toast('None of these questions is in the question bank now'); return null; } if (opts) pages = pages.map(p => Object.assign({}, p, keyExp(opts))); return pdfBlobOf({ pages, file: (opts && opts.file) || title }); },
   shareIds: async (btn, ids, title) => { await ensureDpp(); await KATEX_P; await fillT(ids.map(i => BYID.get(i))); await figDims(ids.map(i => BYID.get(i))); const pages = idPages(ids, title); if (!pages.length) { toast('None of these questions is in the question bank now'); return; } shareFrom(btn, title, () => pdfBlobOf({ pages, file: title })); },
   math: node => math(node),
   viewHandout: (x, url) => viewHandout(x, url),

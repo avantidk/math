@@ -604,7 +604,7 @@ function viewList(mode, slug, ch, kind, arg) {
   }
   const sub = [c ? c.chapter : ch, mode === 'pyq' && e ? e.name : 'Practice questions'].join(' · ');   /* the breadcrumb stays in the page for navigation and search, but is not shown on list pages */
   window.DashList.render(listEnv(),
-    { rows: pool, title, sub, expTitle: c ? c.chapter : ch, expLabel: title, seqOrder: mode !== 'pyq',   /* exports (owner, 21 Dec 2026): the chapter name is the title, the list name (Confidence Booster · Level 1 (Easy), a topic, ...) the line below it */
+    { rows: pool, title, sub, expTitle: c ? c.chapter : ch, expLabel: title, expTopics: true, seqOrder: mode !== 'pyq',   /* exports (owner, 21 Dec 2026): the chapter name is the title, the list name (Confidence Booster · Level 1 (Easy), a topic, ...) the line below it */
       ...(/^must/.test(kind) ? { tone: '#d9961a', icon: IC.star, kicker: 'Must Do · high-yield and similar', pickOrder: true, groupBy: r => (r.y ? String(r.y) : 'Year not known') } : {}), filters: mode === 'pyq' ? [] : [{ key: 'bk', label: 'Source', values: [...new Set(pool.map(r => r.bk).filter(Boolean))].sort().map(b => [b, b]), get: r => r.bk }],   /* practice questions: in the order of the book (source, exercise, question), with a Source filter */
       head: h('div', { class: 'd-head' }, crumb(mode === 'pyq' ? 'PYQs' : 'Non-PYQs', e && e.name, c ? c.chapter : ch)), practiceLabel: 'Practice ' + what, testLabel: 'Take ' + what + ' Test', emptyText: kind === 'bookmarked' ? 'Tap the bookmark on any question to keep it here.' : 'No questions here yet.',
       startTest: list => launchTestFrom(list, c, mode, e, 20, what.toLowerCase() + ' test', kind === 'all' ? null : title) });

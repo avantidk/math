@@ -1,5 +1,12 @@
 [
   {
+    "v": "1148",
+    "date": "21 Dec 2026",
+    "items": [
+      "Exports from a chapter's question lists (PDF, Word, PowerPoint) are now topic-wise: the questions are grouped by topic in the chapter's syllabus order, each topic starts with its heading (a heading slide in PowerPoint), and the question numbers run on 1, 2, 3 ... through the whole file."
+    ]
+  },
+  {
     "v": "1147",
     "date": "21 Dec 2026",
     "items": [
