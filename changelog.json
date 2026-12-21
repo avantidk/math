@@ -1,5 +1,12 @@
 [
   {
+    "v": "1147",
+    "date": "21 Dec 2026",
+    "items": [
+      "Exports (PDF, Word, PowerPoint) from a chapter's question lists now carry the chapter name as the title, with the list name below it (for example \"Straight Lines\", then \"Confidence Booster · Level 1 (Easy)\"). The file name also starts with the chapter name."
+    ]
+  },
+  {
     "v": "1146",
     "date": "21 Dec 2026",
     "items": [
