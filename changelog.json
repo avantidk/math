@@ -1,5 +1,14 @@
 [
   {
+    "v": "1144",
+    "date": "21 Dec 2026",
+    "items": [
+      "In the dashboard question lists, clicking a question now opens it in a pop-up, so only that one question is in focus.",
+      "In the pop-up: the previous / next buttons or the left and right arrow keys move to the other questions of the list. Close it with the X, the Esc key or a click outside, and the list is just where you left it, with the last question you opened marked.",
+      "\"Report an error\" from a question's menu opens the same pop-up with the report box ready."
+    ]
+  },
+  {
     "v": "1143",
     "date": "20 Dec 2026",
     "items": [

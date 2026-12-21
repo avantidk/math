@@ -188,7 +188,7 @@ function render(env, o) {
     const head = h('button', { type: 'button', class: 'dl-main', 'aria-expanded': 'false', onclick: () => toggle(li, r) },
       h('span', { class: 'dl-n' }, h('b', { text: String(i + 1) }), mark),
       h('span', { class: 'dl-qt' }, h('span', { class: 'dl-q', html: richBase(x.question) }), h('span', { class: 'dl-meta', text: qLabel(x) }), repLine(r, x)));
-    li.append(head, h('span', { class: 'dl-sd' }, rowMenu(r, x, li)), h('div', { class: 'dl-detail', hidden: true }));
+    li.append(head, h('span', { class: 'dl-sd' }, rowMenu(r, x, li)));
     return li;
   }
   const LVN = { L1: 'Level 1 · Easy', L2: 'Level 2 · Moderate', L3: 'Level 3 · Tough' };
@@ -200,7 +200,7 @@ function render(env, o) {
       panel.classList.add('dl-pop-r', 'dl-rpop'); panel.addEventListener('click', e => e.stopPropagation());
       const info = (k, v) => h('div', { class: 'dl-ri' }, h('span', { text: k }), h('b', { text: v }));
       const bm = h('button', { type: 'button', class: 'dl-mi dl-mi-bm', 'data-id': r.id, onclick: () => { api.close(); toggleBm(r.id); } });
-      const warn = h('button', { type: 'button', class: 'dl-mi dl-warn', html: ICON.warn + '<span>Report an error</span>', onclick: () => { api.close(); if (li.querySelector('.dl-detail').hidden) toggle(li, r); const rb = li.querySelector('.dl-rbox'); if (rb) { rb.hidden = false; rb.scrollIntoView({ block: 'center', behavior: 'smooth' }); } } });
+      const warn = h('button', { type: 'button', class: 'dl-mi dl-warn', html: ICON.warn + '<span>Report an error</span>', onclick: () => { api.close(); const pp = openPop(r), rb = pp.body.querySelector('.dl-rbox'); if (rb) { rb.hidden = false; rb.scrollIntoView({ block: 'center', behavior: 'smooth' }); } } });
       bmLabel(bm);
       const mk = info('Marking', '…'), mkb = mk.querySelector('b');
       let mkDone = false; api.box.querySelector('.dl-fbtn').addEventListener('click', () => { if (mkDone) return; mkDone = true; env.marking(x).then(t => { mkb.textContent = t || 'Not available'; }); });
@@ -209,14 +209,44 @@ function render(env, o) {
     return box;
   }
   const bmLabel = b => { const on = D.sum.bookmarks.includes(b.dataset.id); b.innerHTML = ICON.bm + '<span>' + (on ? 'Remove bookmark' : 'Bookmark question') + '</span>'; b.classList.toggle('on', on); };
-  const toggle = (li, r) => {
-    const det = li.querySelector('.dl-detail'), btn = li.querySelector('.dl-main'), was = !det.hidden;
-    ul.querySelectorAll('.dl-row.open').forEach(o => { o.classList.remove('open'); o.querySelector('.dl-detail').hidden = true; o.querySelector('.dl-main').setAttribute('aria-expanded', 'false'); });
-    if (was) { openId = ''; return; }
-    openId = r.id; li.classList.add('open'); det.hidden = false; btn.setAttribute('aria-expanded', 'true');
-    if (!det.dataset.built) { det.dataset.built = '1'; det.append(detail(r)); }
-    setTimeout(() => li.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 30);
-  };
+  /* owner's order (21 Dec 2026): a question opens in a POP-UP (one question in focus), never inside the list.
+     The pop-up has previous / next (buttons and the arrow keys), closes with X, Esc or a click outside, and then the list is where it was. */
+  let pop = null;
+  const toggle = (li, r) => openPop(r);
+  function openPop(r) {
+    const i = list.findIndex(z => z.id === r.id), x = D.raw.get(r.id) || {};
+    if (!pop) {
+      const last = document.activeElement, x0 = h('button', { type: 'button', class: 'dl-sim-x', 'aria-label': 'Close', html: ICON.x });
+      const t1 = h('small'), t2 = h('b'), body = h('div', { class: 'dl-sim-b' });
+      const back = h('div', { class: 'dl-sim-back dl-qpop', role: 'dialog', 'aria-modal': 'true' },
+        h('div', { class: 'dl-sim' }, h('div', { class: 'dl-sim-h' }, h('div', { class: 'dl-sim-t' }, t1, t2), x0), body));
+      const key = e => {
+        if (e.key === 'Escape') { if (document.querySelector('.dl-sim-back:not(.dl-qpop)')) return; shut(); return; }
+        if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && !e.altKey && !e.ctrlKey && !e.metaKey) {
+          const t = e.target; if (t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable)) return;
+          if (document.querySelector('.dl-sim-back:not(.dl-qpop)')) return;
+          e.preventDefault(); const k = list.findIndex(z => z.id === openId); step(k + (e.key === 'ArrowLeft' ? -1 : 1));
+        } };
+      const shut = () => {
+        back.remove(); document.removeEventListener('keydown', key); if (!document.querySelector('.dl-sim-back')) document.documentElement.classList.remove('dl-sim-on');
+        const was = openId; openId = ''; pop = null;
+        ul.querySelectorAll('.dl-row.dl-cur').forEach(o => { o.classList.remove('dl-cur'); o.querySelector('.dl-main').setAttribute('aria-expanded', 'false'); });
+        const li = ul.querySelector('.dl-row[data-id="' + was + '"]');
+        if (li) { li.scrollIntoView({ block: 'nearest' }); const b = li.querySelector('.dl-main'); if (b) b.focus({ preventScroll: true }); } else if (last && last.focus) last.focus();
+      };
+      x0.addEventListener('click', shut); back.addEventListener('click', e => { if (e.target === back) shut(); }); document.addEventListener('keydown', key);
+      document.body.append(back); document.documentElement.classList.add('dl-sim-on');
+      pop = { back, body, t1, t2, shut, x0 };
+    }
+    openId = r.id;
+    ul.querySelectorAll('.dl-row.dl-cur').forEach(o => { o.classList.remove('dl-cur'); o.querySelector('.dl-main').setAttribute('aria-expanded', 'false'); });
+    const li = ul.querySelector('.dl-row[data-id="' + r.id + '"]'); if (li) { li.classList.add('dl-cur'); li.querySelector('.dl-main').setAttribute('aria-expanded', 'true'); }
+    pop.t1.textContent = 'Question ' + (i + 1) + ' of ' + list.length; pop.t2.textContent = qLabel(x) || '';
+    pop.back.setAttribute('aria-label', 'Question ' + (i + 1) + ': ' + (qLabel(x) || ''));
+    pop.body.textContent = ''; pop.body.append(detail(r)); pop.body.scrollTop = 0;
+    if (!pop.back.contains(document.activeElement)) pop.x0.focus({ preventScroll: true });
+    return pop;
+  }
   /* an answer given here (tap an option or check a number) is saved, so it counts as attempted */
   const record = (id, good) => {
     const prev = res()[id]; D.sum.results[id] = good ? 'c' : (prev === 'c' ? 'c' : 'w');
@@ -239,7 +269,7 @@ function render(env, o) {
     const nav = h('span', { class: 'dl-nav' }, h('button', { type: 'button', class: 'btn', 'aria-label': 'Previous question', html: ICON.prev, disabled: idx <= 0, onclick: () => step(idx - 1) }), h('button', { type: 'button', class: 'btn', 'aria-label': 'Next question', html: ICON.next, disabled: idx >= list.length - 1, onclick: () => step(idx + 1) }));
     return buildQuestion(env, D.raw.get(r.id) || {}, { id: r.id, nav, onAnswer: good => record(r.id, good) });
   }
-  const step = async i => { if (i < 0 || i >= list.length) return; const pg = Math.floor(i / PAGE); if (pg !== page) { page = pg; await draw(); } const li = ul.querySelector('.dl-row[data-id="' + list[i].id + '"]'); if (li) toggle(li, list[i]); };
+  const step = async i => { if (i < 0 || i >= list.length) return; const pg = Math.floor(i / PAGE); if (pg !== page) { page = pg; await draw(); } if (D.raw.has(list[i].id)) openPop(list[i]); };   /* the list behind the pop-up follows to the page of that question */
 
   /* controls */
   const tog = h('label', { class: 'dl-switch' }, h('input', { type: 'checkbox', role: 'switch', onchange: e => { F.hide = e.target.checked; apply(); } }), h('span', { class: 'dl-track', 'aria-hidden': 'true' }), h('span', { text: 'Hide attempted' }));

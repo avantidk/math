@@ -787,3 +787,10 @@ html.dl-sim-on { overflow: hidden; }
 .dh-pr-ic { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: #ffe19a; color: #7a4e00; }
 .dh-pr-ic svg { width: 18px; height: 18px; }
 .dh-pr-go { margin-top: auto; font-weight: 600; font-size: 13px; color: #f5b82e; }
+/* v1144: a question opens in a pop-up (owner, 21 Dec 2026): one question in focus; the row it came from is marked in the list */
+.dl-row.dl-cur { box-shadow: inset 4px 0 0 var(--accent); background: color-mix(in srgb, var(--accent) 5%, var(--panel)); }
+.dl-qpop .dl-sim { width: min(920px, 100%); }
+.dl-qpop .dl-sim-h { align-items: center; background: color-mix(in srgb, var(--accent, #2f5bea) 7%, var(--panel, #fff)); }
+.dl-qpop .dl-sim-t small { color: var(--muted, #5b6785); }
+.dl-qpop .dl-sim-b { padding: 18px 20px 22px; }
+@media (max-width: 700px) { .dl-qpop { padding: 0; align-items: stretch; } .dl-qpop .dl-sim { max-height: 100vh; height: 100%; border-radius: 0; } .dl-qpop .dl-sim-b { padding: 14px 12px 18px; } }
