@@ -290,7 +290,7 @@ function viewDppSrc(k, ch, ex) {
     return;
   }
   const pool = ex === 'all' ? crow : crow.filter(r => (r.shl || 'Questions') === ex), title = src.name + ' · ' + c.chapter_code + (ex === 'all' ? '' : ' · ' + ex);
-  window.DashList.render(listEnv(), { rows: pool, title, expTitle: c.chapter_code + ' ' + src.name, expLabel: ex === 'all' ? 'Questions' : ex, head: h('div', { class: 'd-head' }, (noEx ? crumb('DPPs/Exercises', src.name, c.chapter) : crumb('DPPs/Exercises', src.name, c.chapter, ex === 'all' ? 'All exercises' : ex))), compact: true, seqOrder: true, testLabel: 'Take test', filters: [],
+  window.DashList.render(listEnv(), { rows: pool, title, expLabel: src.name + (ex === 'all' ? (noEx ? '' : ' · All exercises') : ' · ' + ex), head: h('div', { class: 'd-head' }, (noEx ? crumb('DPPs/Exercises', src.name, c.chapter) : crumb('DPPs/Exercises', src.name, c.chapter, ex === 'all' ? 'All exercises' : ex))), compact: true, seqOrder: true, testLabel: 'Take test', filters: [],
     emptyText: title + ' questions are coming soon.', startTest: list => launchTestFrom(list, { chapter: title + ' DPP', chapter_code: 'dpp' }, 'np', null, 20, 'DPP test') });
 }
 
@@ -582,7 +582,7 @@ async function markingOf(x) {
 }
 /* the questions linked as repeats in must.json, as light records (for the "Similar to" line) */
 const linksOf = id => [...new Set(D.mustM[id] || [])].map(o => { const x = D.ix && D.ix.byId.get(o); return x && x.s === 'P' ? { id: o, source: 'PYQ', exam: x.ex, year: x.y, paper: x.p, qno: x.n } : null; }).filter(Boolean);
-const listEnv = () => ({ D, A, h, main, stat, IC, pct, toast, need, marking: markingOf, links: linksOf, content: window.AvantiContent, mathReady: () => window.AvantiBoot.katex().catch(() => {}) });
+const listEnv = () => ({ exName: s => (EX[s] || {}).name || '', chName: c => (D.chByCode[c] || {}).chapter || c, D, A, h, main, stat, IC, pct, toast, need, marking: markingOf, links: linksOf, content: window.AvantiContent, mathReady: () => window.AvantiBoot.katex().catch(() => {}) });
 /* a question list inside the dashboard (dash-list.js draws it) */
 function viewList(mode, slug, ch, kind, arg) {
   const c = D.chByCode[ch], e = EX[slug], rows = scope(mode, slug, ch), idSet = new Set(rows.map(r => r.id));
@@ -604,7 +604,7 @@ function viewList(mode, slug, ch, kind, arg) {
   }
   const sub = [c ? c.chapter : ch, mode === 'pyq' && e ? e.name : 'Practice questions'].join(' · ');   /* the breadcrumb stays in the page for navigation and search, but is not shown on list pages */
   window.DashList.render(listEnv(),
-    { rows: pool, title, sub, expTitle: c ? c.chapter : ch, expLabel: title, expTopics: true, seqOrder: mode !== 'pyq',   /* exports (owner, 21 Dec 2026): the chapter name is the title, the list name (Confidence Booster · Level 1 (Easy), a topic, ...) the line below it */
+    { rows: pool, title, sub, expLabel: title, expTopics: true, seqOrder: mode !== 'pyq',   /* exports (owner, 21 Dec 2026): the chapter name is the title, the list name (Confidence Booster · Level 1 (Easy), a topic, ...) the line below it */
       ...(/^must/.test(kind) ? { tone: '#d9961a', icon: IC.star, kicker: 'Must Do · high-yield and similar', pickOrder: true, groupBy: r => (r.y ? String(r.y) : 'Year not known') } : {}), filters: mode === 'pyq' ? [] : [{ key: 'bk', label: 'Source', values: [...new Set(pool.map(r => r.bk).filter(Boolean))].sort().map(b => [b, b]), get: r => r.bk }],   /* practice questions: in the order of the book (source, exercise, question), with a Source filter */
       head: h('div', { class: 'd-head' }, crumb(mode === 'pyq' ? 'PYQs' : 'Non-PYQs', e && e.name, c ? c.chapter : ch)), practiceLabel: 'Practice ' + what, testLabel: 'Take ' + what + ' Test', emptyText: kind === 'bookmarked' ? 'Tap the bookmark on any question to keep it here.' : 'No questions here yet.',
       startTest: list => launchTestFrom(list, c, mode, e, 20, what.toLowerCase() + ' test', kind === 'all' ? null : title) });

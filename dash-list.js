@@ -294,8 +294,17 @@ function render(env, o) {
     const ids = () => list.map(r => r.id), need = () => { if (!list.length) { env.toast('There are no questions to export.'); return false; } return true; };
     expCount = h('b', { text: String(list.length) });
     const sw = (label, key) => h('label', { class: 'dl-switch dl-xsw' }, h('input', { type: 'checkbox', role: 'switch', onchange: e => { S[key] = e.target.checked; } }), h('span', { class: 'dl-track', 'aria-hidden': 'true' }), h('span', { text: label }));
-    const run = kind => () => { if (!need()) return; env.toast('Preparing the download…'); T().exportIds(ids(), o.expTitle || o.title, kind, o.expLabel || 'Questions', '', '', { key: S.key, exp: S.exp, topics: !!o.expTopics, file: o.expTitle ? o.expTitle + (o.expLabel ? ' ' + o.expLabel : '') : '' }).catch(e => env.toast('Could not make the file: ' + ((e && e.message) || 'try again'))); };
-    const pdfBlob = async () => { if (!need()) return null; env.toast('Preparing the PDF…'); try { return await T().pdfIds(ids(), o.expTitle || o.title, o.expLabel || 'Questions', '', '', o.expTitle || o.expTopics ? { file: o.expTitle ? o.expTitle + (o.expLabel ? ' ' + o.expLabel : '') : '', topics: !!o.expTopics } : null); } catch (e) { env.toast('Could not make the PDF: ' + ((e && e.message) || 'try again')); return null; } };
+    /* the head of EVERY exported file (owner, 21 Dec 2026): "Chapter | Exam" as the title, what the file holds (Confidence Booster · Level 1 (Easy), a topic, ...) below it */
+    const expHead = () => {
+      const L = ids().map(i => D.byId && D.byId.get(i)).filter(Boolean), uniq = a => [...new Set(a.filter(Boolean))];
+      const chs = uniq(L.map(r => r.ch)).map(c => env.chName ? env.chName(c) : c), exs = uniq(L.map(r => r.P ? (env.exName && env.exName(r.ex)) || 'PYQs' : 'Practice'));
+      const part = (a, many) => a.length === 1 ? a[0] : a.length === 2 ? a.join(' + ') : a.length ? many : '';
+      const title = [part(chs, 'Mixed chapters'), part(exs, 'Mixed exams')].filter(Boolean).join(' | ') || o.title;
+      const label = o.expLabel || o.title || 'Questions';
+      return { title, label, file: title.replace(/\s*\|\s*/g, ' - ') + ' - ' + label };
+    };
+    const run = kind => () => { if (!need()) return; env.toast('Preparing the download…'); const x = expHead(); T().exportIds(ids(), x.title, kind, x.label, '', '', { key: S.key, exp: S.exp, topics: !!o.expTopics, file: x.file }).catch(e => env.toast('Could not make the file: ' + ((e && e.message) || 'try again'))); };
+    const pdfBlob = async () => { if (!need()) return null; env.toast('Preparing the PDF…'); const x = expHead(); try { return await T().pdfIds(ids(), x.title, x.label, '', '', { file: x.file, topics: !!o.expTopics }); } catch (e) { env.toast('Could not make the PDF: ' + ((e && e.message) || 'try again')); return null; } };
     const exp = h('button', { type: 'button', class: 'btn pri dl-xbtn', 'aria-haspopup': 'menu', 'aria-expanded': 'false', html: ICON.down + '<span>Export</span><i aria-hidden="true">▾</i>', onclick: e => P.dropMenu(e.currentTarget, [
       { icon: P.icons.pdf, text: 'Download PDF', sub: 'Print-ready', onclick: run('pdf') },
       can('docx') ? { icon: P.icons.docx, text: 'Download Word', sub: 'Editable document', onclick: run('docx') } : null,
