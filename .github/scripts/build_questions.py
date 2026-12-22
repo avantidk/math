@@ -93,6 +93,7 @@ def raw_html(strings):
     """LEAN pages: the formulas stay as \\( \\) / \\[ \\] text (escaped) and q.js draws them with the site's own KaTeX in the browser; a page is a few KB, not 50 KB of pre-drawn maths."""
     out = []
     for t in strings:
+        t = re.sub(r'\\\(.*?\\\)|\\\[.*?\\\]', lambda m: re.sub(r'\s*\n\s*', ' ', m.group(0)), str(t or ''), flags=re.S)   # a formula stored over several lines stays one formula (a <br> inside it would break it)
         t = html.escape(re.sub(r'^\s*Para(graph)?:\s*', '', str(t or '')), quote=False)   # the bank's internal "Para:" marker is never shown (owner: no PARA word outside the box)
         t = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', t)
         out.append(t.replace('\n', '<br>'))
@@ -233,7 +234,7 @@ def importance(work):
 
 def snippet(q, limit=230):
     """The start of a question for the sidebar widget: formulas stay as \\( \\) text (q.js draws them) and are never cut in the middle; tables and pictures are left out."""
-    t = re.sub(r'\{\{.*?\}\}', '', str(q)); t = re.sub(r'^Para:\s*', '', t); t = t.replace('**', '')   # bold marks are not drawn in a snippet
+    t = re.sub(r'\{\{(?:figure|solfig)\}\}', '', str(q)); t = re.sub(r'^Para:\s*', '', t); t = t.replace('**', '')   # bold marks are not drawn in a snippet
     t = re.sub(r'\\\[(?:(?!\\\]).)*?\\begin\{array\}.*?\\end\{array\}\s*\\\]', ' … ', t, flags=re.S)
     t = re.sub(r'\s+', ' ', t).strip()
     out, n = [], 0
@@ -287,7 +288,7 @@ def build(work, qid, man=None):
     for key, tag in ((qid, 'fig'), (qid + '#sol', 'solfig')):
         svg = (sol_svg if tag == 'solfig' and sol_svg else None) or figure_of(work, key)
         if svg:
-            m = re.search(r'href="data:image/(png|jpeg|webp);base64,([^"]+)"', svg); dm = re.search(r'<svg[^>]*?width="(\d+)"[^>]*?height="(\d+)"', svg)
+            m = re.search(r'(?:href|src)="data:image/(png|jpeg|webp);base64,([^"]+)"', svg); dm = re.search(r'<svg[^>]*?width="(\d+)"[^>]*?height="(\d+)"', svg)
             if m:   # the picture is saved ONCE as a shared file (identical pictures share it) and the page only links to it
                 data = base64.b64decode(m.group(2)); ext = {'jpeg': 'jpg'}.get(m.group(1), m.group(1))
                 size = None
@@ -306,8 +307,17 @@ def build(work, qid, man=None):
                 else: wh = ''
                 alt = 'Figure for this question' if tag == 'fig' else 'Figure for the solution'
                 figs[tag] = f'<img class="qp-fig" src="../f/{fn}"{wh} alt="{alt}" loading="lazy">'
+            elif svg.lstrip().startswith('<svg') and 'xmlns=' in svg and not re.search(r'<script|<foreignObject|\son\w+=|href=', svg, re.I):   # a drawn (vector) figure: saved as a shared .svg file
+                data = svg.strip().encode('utf-8'); fn = hashlib.sha1(data).hexdigest()[:12] + '.svg'
+                os.makedirs('q/f', exist_ok=True)
+                if not os.path.exists('q/f/' + fn): open('q/f/' + fn, 'wb').write(data)
+                wh = f' width="{dm.group(1)}" height="{dm.group(2)}"' if dm else ''
+                alt = 'Figure for this question' if tag == 'fig' else 'Figure for the solution'
+                figs[tag] = f'<img class="qp-fig" src="../f/{fn}"{wh} alt="{alt}" loading="lazy">'
+            else: print(f'WARNING: the {tag} picture of {qid} is not shown on its page')
     if '{{figure}}' in qh: qh = qh.replace('{{figure}}', figs.get('fig', ''))
     elif 'fig' in figs: qh += figs['fig']
+    sh = sh.replace('{{figure}}', '{{solfig}}')   # a solution's own picture is stored with either word
     if '{{solfig}}' in sh: sh = sh.replace('{{solfig}}', figs.get('solfig', ''))
     elif 'solfig' in figs: sh += figs['solfig']
     letters = 'ABCDE'

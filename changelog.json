@@ -1,5 +1,17 @@
 [
   {
+    "v": "1152",
+    "date": "22 Dec 2026",
+    "items": [
+      "JEE Main 2020: all 400 questions (16 shifts) were checked one by one against the published papers and answer keys.",
+      "Six JEE Main 2020 answers were corrected, two of them to full marks for everyone (questions cancelled by NTA): 9 Jan 2020 Shift 2 Q3 and 6 Sep 2020 Shift 1 Q4.",
+      "Wrong or missing options and question text in JEE Main 2020 were put right to match the printed papers.",
+      "JEE Main 2020 solutions: wrong steps corrected, unclear ones rewritten, and punctuation, fractions, spacing and symbols made uniform.",
+      "JEE Main 2020: 16 solution figures were redrawn so that labels no longer overlap the lines.",
+      "Question pages: about 90 solutions (all exams) that showed the word {{figure}} now show the drawing itself, and a few formulas that did not appear are fixed."
+    ]
+  },
+  {
     "v": "1151",
     "date": "21 Dec 2026",
     "items": [
