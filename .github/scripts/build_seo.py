@@ -992,7 +992,7 @@ def priority_page():
            'isPartOf': {'@type': 'WebSite', 'name': 'अंक-IT Mathematics Dashboard', 'url': SITE + '/'}}]
     return page(title, desc, f'{SITE}/syllabus-priority/', body, 1, ld)
 
-CSP = "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://usehxhvzhdbcmnmqaxoo.supabase.co; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'"
+CSP = "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://usehxhvzhdbcmnmqaxoo.supabase.co https://accounts.google.com/gsi/; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'"
 
 def redirect_page(to, depth, name, alt=None):
     """An old address (for example /jee-maths/..., /exams/<exam>/<chapter>/, /exams/<exam>/about/). It sends the visitor on at once,
@@ -1234,7 +1234,7 @@ FAQ = [
  ('What tests can I take?', 'Previous year papers shift by shift, chapter-wise mocks, must-solve similar questions, full-length mocks with the official duration and marking (JEE Main, JEE Advanced Paper 1 and Paper 2, KCET, NDA, IAT), and your own tests with the chapters, difficulty and time you choose.'),
  ('When do I see the correct answers after a test?', 'You see your score, ranks, right and wrong answers, marks and topic analysis as soon as you submit. The correct answers open when the time of the paper is over, for example 3 hours after you started a 3-hour paper, even if you submitted early, so answers cannot be passed on while others are still writing.'),
  ('What if my internet or power goes during a test?', 'The timer pauses by itself while your internet or power is gone and carries on from where it stopped when you open the test again. Your saved answers stay in your account. Switching tabs or apps is different: it is a warning, and the fifth warning submits the test.'),
- ('How do I sign in?', 'Use your Google account. Avanti students can sign in with their Student ID instead. You choose Student or Teacher the first time, and your account can be open on one computer, one phone and one tablet at the same time.'),
+ ('How do I sign in?', 'Use your Google account: pick it in the small Google box at the top of the page, or click Login. Avanti students can sign in with their Student ID instead. You choose Student or Teacher the first time, and your account can be open on one computer, one phone and one tablet at the same time.'),
  ('Can teachers create tests?', 'Yes. Teachers whose school has been approved can build an online test from the questions, share one link with their students and see results and ranks.'),
 ]
 

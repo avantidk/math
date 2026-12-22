@@ -48,6 +48,7 @@
   }
   function rememberNext() { if (/^#\/t\//.test(location.hash)) store.set(NEXT_KEY, location.hash); }
 
+  var picked = '';   /* Teacher or Student as chosen in the open pop-up */
   var root = null, api = { after: null }, lastFocus = null;
   function close(signedIn) {
     if (signedIn !== true && /^#d\/q\//.test(store.get(NEXT_KEY) || '')) store.set(NEXT_KEY, null);   /* closed without signing in: the question link is not kept for a later sign-in */
@@ -82,6 +83,7 @@
     var hint = h('p', { class: 'lm-hint', role: 'status' });
     var NEED_ROLE = 'Please choose Teacher or Student first. This choice is saved once and cannot be changed later.';
     function paint() {
+      picked = role;
       if (role && !err.hidden && err.textContent === NEED_ROLE) { err.hidden = true; err.textContent = ''; }   /* the role is chosen now: the old warning goes */
       Array.prototype.forEach.call(seg.querySelectorAll('button'), function (b) { b.setAttribute('aria-checked', String(b.getAttribute('data-r') === role)); });
       avBox.hidden = role !== 'student';
@@ -160,7 +162,7 @@
       } }));
     var dialog = h('div', { class: 'lm-dialog' },
       h('button', { type: 'button', class: 'lm-x', 'aria-label': 'Close', text: '×', onclick: close }),
-      h('img', { class: 'lm-logo', src: base + 'img/ankit-logo-light.png?v=1158', alt: 'अंक-IT Mathematics', width: 220, height: 81 }),
+      h('img', { class: 'lm-logo', src: base + 'img/ankit-logo-light.png?v=1159', alt: 'अंक-IT Mathematics', width: 220, height: 81 }),
       h('h2', { id: 'lmTitle', text: 'Log in or register' }),
       h('p', { class: 'lm-sub', text: 'New here? Continue with Google' + (DISCORD_ON ? ', Discord' : '') + (TELEGRAM_BOT_ID ? ' or Telegram' : '') + ' and your account is created for you.' }),
       h('div', { class: 'lm-free', role: 'note' }, h('b', { text: 'Free when you sign up' }), h('span', { text: 'Practise chapter-wise JEE, KCET, NDA and IAT PYQs, attempt Previous Year Papers, bookmark key problems and track your accuracy. No payment needed.' })),
@@ -172,6 +174,51 @@
     paint();
     setTimeout(function () { try { (role ? gBtn : seg.querySelector('button')).focus(); } catch (e) { /* optional */ } }, 30);
   }
+
+  /* Google's quick sign-in box (owner's order, 22 Dec 2026): "Sign in to unkganit.com with google.com", the visitor's Google accounts, one click.
+     The BROWSER draws the box (FedCM: Chrome, Edge and other Chromium browsers) and talks to Google itself, so no script from another site is
+     loaded (the pages' security rules forbid that; only connect-src names https://accounts.google.com/gsi/). It asks for the same thing as
+     Google's own library: an ID token for our client, which Supabase checks (signature, client, nonce) before it signs anyone in. Browsers
+     without it, visitors with no Google account in the browser and visitors who closed the box simply see the normal Login button. */
+  var GOOGLE_CLIENT_ID = '243976742192-ck43jdmafbb150uasm9sgpusppmvv786.apps.googleusercontent.com';   /* public: the same client as "Continue with Google" */
+  var GOOGLE_FEDCM = 'https://accounts.google.com/gsi/fedcm/config/passive.json';
+  function hex(buf) { return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''); }
+  function toast(t) {
+    var el = document.querySelector('.lg-toast') || document.body.appendChild(Object.assign(document.createElement('div'), { className: 'lg-toast', role: 'status' }));
+    el.textContent = t; el.classList.add('on'); clearTimeout(el._t);
+  }
+  async function quickGoogle() {
+    var de = document.documentElement, cred = null, raw;
+    if (!('IdentityCredential' in window) || !navigator.credentials || !(window.crypto && crypto.subtle)) return;
+    if (window.top !== window.self || de.classList.contains('signed-in') || de.classList.contains('embed')) return;
+    if (/[?&](code|error_description)=/.test(location.search) || /^#tgAuthResult=/.test(location.hash)) return;   /* another sign-in is being finished */
+    try {
+      raw = hex(crypto.getRandomValues(new Uint8Array(32)));
+      var nonce = hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(raw)));   /* Google gets the hash, Supabase the value: a stolen token cannot be used again */
+      cred = await navigator.credentials.get({ mediation: 'required', identity: { context: 'signin', mode: 'passive', providers: [{
+        configURL: GOOGLE_FEDCM, clientId: GOOGLE_CLIENT_ID, nonce: nonce, fields: ['name', 'email', 'picture'],
+        params: { response_type: 'id_token', scope: 'email profile openid', ss_domain: location.origin, nonce: nonce }
+      }] } });
+    } catch (e) { return; }   /* closed by the visitor, no Google account here, or not allowed now: the Login button is still there */
+    var tok = cred && /eyJ[\w-]+\.[\w-]+\.[\w-]+/.exec(typeof cred.token === 'string' ? cred.token : JSON.stringify(cred.token || ''));
+    if (!tok) return open({ msg: 'Google sign-in was not completed. Please use Continue with Google.' });
+    try {
+      toast('Signing you in…');
+      var asked = root && !root.hidden ? picked : '';
+      var sb = await getSb(), v = await sb.auth.signInWithIdToken({ provider: 'google', token: tok[0], nonce: raw });
+      if (v.error) throw v.error;
+      /* Teacher or Student is saved once, for good: only the choice shown in the open pop-up counts, never one silently left in this
+         browser by an earlier visitor. With none, a new account is asked on the dashboard (auth.js, rolePage). */
+      store.set(ROLE_KEY, asked || null); rememberNext();
+      var qb = document.querySelector('.qp-btns [data-next], [data-login][data-next]'), nx = qb && qb.getAttribute('data-next');
+      if (/^\/q\//.test(location.pathname) && nx && /^#d\/q\/[A-Za-z0-9_#-]+$/.test(nx)) store.set(NEXT_KEY, nx);   /* a question page: the dashboard opens this question */
+      location.href = base + 'dashboard';
+    } catch (e) {
+      var t = document.querySelector('.lg-toast'); if (t) t.classList.remove('on');
+      open({ msg: 'Google sign-in was not completed (' + (e.message || e) + '). Please use Continue with Google.' });
+    }
+  }
+  if (document.readyState === 'complete') quickGoogle(); else window.addEventListener('load', quickGoogle);
 
   /* sign out from a public page (the dashboard page uses AvantiAuth.signOut, which does the same) */
   api.signOut = async function () {
