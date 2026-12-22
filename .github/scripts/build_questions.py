@@ -236,6 +236,7 @@ def snippet(q, limit=230):
     """The start of a question for the sidebar widget: formulas stay as \\( \\) text (q.js draws them) and are never cut in the middle; tables and pictures are left out."""
     t = re.sub(r'\{\{(?:figure|solfig)\}\}', '', str(q)); t = re.sub(r'^Para:\s*', '', t); t = t.replace('**', '')   # bold marks are not drawn in a snippet
     t = re.sub(r'\\\[(?:(?!\\\]).)*?\\begin\{array\}.*?\\end\{array\}\s*\\\]', ' … ', t, flags=re.S)
+    t = re.sub(r'\\\)[ \t]*\n\s*\\\(', r'\\), \\(', t)   # equations on lines of their own: a comma between them in the one-line text
     t = re.sub(r'\s+', ' ', t).strip()
     out, n = [], 0
     for part in re.split(r'(\\\(.*?\\\)|\\\[.*?\\\])', t, flags=re.S):

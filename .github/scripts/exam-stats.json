@@ -22944,7 +22944,8 @@
      ]
     ],
     "types": {
-     "MCQ": 20,
+     "MCQ": 19,
+     "MSQ": 1,
      "Numerical": 10
     },
     "year": 2023
@@ -23000,7 +23001,8 @@
      ]
     ],
     "types": {
-     "MCQ": 20,
+     "MCQ": 19,
+     "MSQ": 1,
      "Numerical": 10
     },
     "year": 2023
