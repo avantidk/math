@@ -7,6 +7,7 @@
 <url><loc>https://unkganit.com/q/2-3-1-3-1-7-4-3-3-15-63-is-equal-to-0b16a0</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/2-pi-sin-1-4-5-sin-1-5-16-65-is-equal-to-d2caf8</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/2-sin-pi-22-sin-3-pi-22-sin-pi-22-is-equal-to-22d7ee</loc><priority>0.5</priority></url>
+<url><loc>https://unkganit.com/q/2-sum-n-2-n-2-n-2-3-n-1-is-equal-to-970dc4</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/25-190-19-190-8-190-2-190-is-divisible-by-57251a</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/3-5-7-to-n-terms-is-5e6342</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/4-int-0-1-1-sqrt-3-x-2-sqrt-3-is-equal-to-962f7b</loc><priority>0.5</priority></url>
@@ -192,7 +193,7 @@
 <url><loc>https://unkganit.com/q/circle-passes-through-the-point-and-is-orthogonal-to-the-circles-and-then-88a6f9</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/circle-passes-through-the-points-and-if-its-centre-its-radius-is-equal-to-59b6e6</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/circle-passing-through-the-point-in-the-first-quadrant-then-the-value-of-is-a94c97</loc><priority>0.5</priority></url>
-<url><loc>https://unkganit.com/q/circle-touches-both-the-axis-and-the-line-then-locus-of-its-center-is-7d3cc4</loc><priority>0.5</priority></url>
+<url><loc>https://unkganit.com/q/circle-touches-both-the-axis-and-the-line-then-locus-of-its-centre-is-7d3cc4</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/circle-touches-each-of-the-lines-and-at-unit-the-circle-may-be-at-8268a3</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/circle-touches-the-axis-and-also-touches-the-circle-centre-of-the-circle-is-740b29</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/circle-touches-the-axis-at-the-point-and-passes-not-tangent-to-this-circle-4c7ef8</loc><priority>0.5</priority></url>
@@ -715,7 +716,6 @@
 <url><loc>https://unkganit.com/q/for-let-and-be-the-roots-of-the-equation-and-then-is-equal-to-96bc5b</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/for-let-and-be-three-given-functions-if-function-satisfies-then-is-equal-to-3a9f02</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/for-let-and-denote-respectively-the-coefficient-of-in-and-then-is-equal-to-755d95</loc><priority>0.5</priority></url>
-<url><loc>https://unkganit.com/q/for-let-and-if-are-in-an-arithmetico-geometric-ratio-then-is-equal-to-e75500</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/for-let-and-if-then-is-equal-to-fb487d</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/for-let-and-real-number-be-such-that-then-value-of-is-equal-to-2792ae</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/for-let-and-then-among-the-two-statements-if-contains-all-the-real-numbers-13982e</loc><priority>0.5</priority></url>
@@ -919,7 +919,7 @@
 <url><loc>https://unkganit.com/q/hall-has-square-floor-of-dimension-see-the-figure-the-hall-in-meters-is-8f88f0</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/helicopter-is-flying-along-the-curve-given-by-then-this-nearest-distance-is-206483</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/hemispherical-tank-of-radius-metres-is-initially-full-water-level-to-the-outflow-a63d00</loc><priority>0.5</priority></url>
-<url><loc>https://unkganit.com/q/hostel-has-students-on-certain-day-consider-it-day-students-on-day-will-be-aea0fd</loc><priority>0.5</priority></url>
+<url><loc>https://unkganit.com/q/hostel-has-students-on-certain-day-consider-it-day-on-th-day-will-be-aea0fd</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/how-many-different-nine-digit-numbers-can-be-odd-digits-occupy-even-positions-cb3f8b</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/how-many-different-words-can-be-formed-by-jumbling-which-no-two-are-adjacent-774276</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/how-many-digit-numbers-are-there-having-all-digits-as-odd-41c91d</loc><priority>0.5</priority></url>
@@ -1062,7 +1062,6 @@
 <url><loc>https://unkganit.com/q/if-and-are-collinear-vectors-then-what-are-the-possible-values-of-and-respectively-6a1fd6</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/if-and-are-complementary-angles-such-that-and-then-what-is-equal-to-dce067</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/if-and-are-complex-numbers-such-that-then-is-080688</loc><priority>0.5</priority></url>
-<url><loc>https://unkganit.com/q/if-and-are-continuous-on-then-is-equal-to-bbdd25</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/if-and-are-coplanar-then-the-product-of-all-possible-values-of-is-e25f79</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/if-and-are-coplanar-then-the-sum-of-all-possible-values-of-is-96a88f</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/if-and-are-coplanar-then-what-is-equal-to-4781ed</loc><priority>0.5</priority></url>
@@ -1334,7 +1333,6 @@
 <url><loc>https://unkganit.com/q/if-and-then-the-value-of-is-2f14a4</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/if-and-then-the-value-of-is-4dcec7</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/if-and-then-the-value-of-is-5aa747</loc><priority>0.5</priority></url>
-<url><loc>https://unkganit.com/q/if-and-then-the-value-of-is-633bc6</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/if-and-then-the-value-of-is-661028</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/if-and-then-the-value-of-is-789758</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/if-and-then-the-value-of-is-7b10cf</loc><priority>0.5</priority></url>
@@ -1351,6 +1349,7 @@
 <url><loc>https://unkganit.com/q/if-and-then-the-value-of-the-expression-is-661906</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/if-and-then-the-value-of-the-integral-is-45ad51</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/if-and-then-the-value-of-where-denotes-the-greatest-integer-is-equal-to-1536c0</loc><priority>0.5</priority></url>
+<url><loc>https://unkganit.com/q/if-and-then-value-of-is-633bc6</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/if-and-then-value-of-is-837c79</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/if-and-then-what-is-at-equal-to-4b70ee</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/if-and-then-what-is-equal-to-1429fc</loc><priority>0.5</priority></url>
@@ -1397,6 +1396,7 @@
 <url><loc>https://unkganit.com/q/if-any-point-on-an-ellipse-is-then-what-the-eccentricity-of-the-ellipse-665080</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/if-any-point-on-hyperbola-is-then-what-is-the-eccentricity-of-the-hyperbola-766d59</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/if-are-complex-numbers-such-that-and-then-is-equal-to-e84f11</loc><priority>0.5</priority></url>
+<url><loc>https://unkganit.com/q/if-are-continuous-on-then-is-equal-to-bbdd25</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/if-are-cube-roots-of-then-what-is-equal-to-0402e9</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/if-are-in-an-and-are-also-in-an-then-is-equal-to-078517</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/if-are-in-an-arithmetic-progression-then-the-value-of-is-equal-to-31cb57</loc><priority>0.5</priority></url>
@@ -1507,7 +1507,7 @@
 <url><loc>https://unkganit.com/q/if-cos-1-2-3-x-cos-1-3-then-x-is-equal-to-5a51f3</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/if-cos-1-x-cos-1-y-2-alpha-y-2-is-equal-to-598ef0</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/if-cos-1-x-cos-1-y-cos-1-x-y-is-equal-to-53942d</loc><priority>0.5</priority></url>
-<url><loc>https://unkganit.com/q/if-cos-1-y-2-log-e-x-5-5-y-lt-2-then-e4a6d2</loc><priority>0.5</priority></url>
+<url><loc>https://unkganit.com/q/if-cos-1-y-2-log-e-x-5-5-y-2-then-e4a6d2</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/if-cosec-theta-p-q-p-q-p-q-theta-2-is-equal-to-9e1ed9</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/if-cot-1-alpha-cot-1-2-cot-1-100-terms-then-alpha-is-cc2c90</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/if-curve-passes-through-the-origin-and-the-slope-also-passes-through-the-point-c3319d</loc><priority>0.5</priority></url>
@@ -2361,9 +2361,9 @@
 <url><loc>https://unkganit.com/q/if-the-line-touches-the-hyperbola-then-the-locus-of-the-point-is-4b0f09</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/if-the-line-where-does-not-meet-the-hyperbola-then-possible-value-of-is-c212a5</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/if-the-line-where-touches-the-ellipse-at-the-the-focal-distances-of-is-c71139</loc><priority>0.5</priority></url>
-<url><loc>https://unkganit.com/q/if-the-lines-and-are-co-planar-then-the-lines-from-the-point-is-c7ad92</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/if-the-lines-and-are-co-planar-then-the-value-of-is-2f63ef</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/if-the-lines-and-are-coplanar-then-can-have-5b1c64</loc><priority>0.5</priority></url>
+<url><loc>https://unkganit.com/q/if-the-lines-and-are-coplanar-then-the-distance-lines-from-the-point-is-c7ad92</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/if-the-lines-and-are-coplanar-then-the-value-of-is-91a681</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/if-the-lines-and-are-mutually-perpendicular-then-is-equal-to-55ad8d</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/if-the-lines-and-are-perpendicular-then-d0f824</loc><priority>0.5</priority></url>
@@ -2385,7 +2385,7 @@
 <url><loc>https://unkganit.com/q/if-the-maximum-distance-of-normal-to-the-ellipse-eccentricity-of-the-ellipse-is-900452</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/if-the-maximum-value-of-for-which-the-function-is-then-is-equal-to-bbbaaf</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/if-the-maximum-value-of-the-term-independent-of-is-then-is-equal-to-a2f167</loc><priority>0.5</priority></url>
-<url><loc>https://unkganit.com/q/if-the-mean-and-median-of-the-grouped-data-equal-then-is-equal-to-1651f6</loc><priority>0.5</priority></url>
+<url><loc>https://unkganit.com/q/if-the-mean-and-median-of-the-data-are-equal-then-is-equal-to-1651f6</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/if-the-mean-and-the-standard-deviation-of-the-the-roots-of-the-equation-3e98a1</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/if-the-mean-and-the-sum-of-squares-of-what-is-the-standard-deviation-f8450b</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/if-the-mean-and-the-variance-of-are-and-respectively-then-is-equal-to-f8621e</loc><priority>0.5</priority></url>
@@ -2807,7 +2807,6 @@
 <url><loc>https://unkganit.com/q/if-then-the-value-of-is-788782</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/if-then-the-value-of-is-7a24e1</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/if-then-the-value-of-is-92e648</loc><priority>0.5</priority></url>
-<url><loc>https://unkganit.com/q/if-then-the-value-of-is-972420</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/if-then-the-value-of-is-aeedef</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/if-then-the-value-of-is-are-846977</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/if-then-the-value-of-is-are-choose-the-from-the-options-given-below-01cca6</loc><priority>0.5</priority></url>
@@ -3126,7 +3125,7 @@
 <url><loc>https://unkganit.com/q/if-y-sqrt-x-pi-such-that-dy-dx-where-a-b-r-then-ca94a3</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/if-y-sqrt-x-sqrt-x-sqrt-x-then-dy-dx-is-equal-to-ec6ca2</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/if-y-sum-k-1-6-k-cos-1-dx-at-x-0-is-023d8b</loc><priority>0.5</priority></url>
-<url><loc>https://unkganit.com/q/if-y-tan-1-sec-x-3-tan-x-lt-3-pi-2-then-44510b</loc><priority>0.5</priority></url>
+<url><loc>https://unkganit.com/q/if-y-tan-1-sec-x-3-tan-x-3-3-pi-2-then-44510b</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/if-y-tan-1-sin-x-cos-x-cos-dy-dx-is-equal-to-f6ad24</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/if-y-x-cot-1-sqrt-1-sin-x-x-5-pi-6-is-74fee1</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/if-y-x-int-pi-2-16-x-2-dy-dx-at-x-pi-c22da4</loc><priority>0.5</priority></url>
@@ -3327,7 +3326,7 @@
 <url><loc>https://unkganit.com/q/is-parallelepiped-in-which-and-are-vertices-of-one-the-locus-of-is-plane-7742af</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/is-parallelogram-if-and-then-what-is-equal-to-ce2a3a</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/is-parallelogram-the-position-vectors-of-and-are-where-is-the-origin-is-df17db</loc><priority>0.5</priority></url>
-<url><loc>https://unkganit.com/q/is-root-of-which-of-the-following-equation-266874</loc><priority>0.5</priority></url>
+<url><loc>https://unkganit.com/q/is-root-of-which-of-the-following-equations-266874</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/is-set-having-distinct-elements-the-number-of-distinct-which-are-not-bijections-is-21c7b8</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/is-square-the-equations-of-and-are-and-respectively-what-is-the-equation-of-065f76</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/is-targeting-while-and-are-targeting-the-probabilities-of-the-target-and-does-not-0fbb73</loc><priority>0.5</priority></url>
@@ -3861,7 +3860,6 @@
 <url><loc>https://unkganit.com/q/let-and-let-and-be-the-vertices-of-parallelogram-line-then-is-equal-to-f43dda</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-and-let-and-be-the-vertices-of-triangle-centroid-of-triangle-then-equals-a1d608</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-and-let-and-be-two-lines-if-the-then-passes-through-the-point-579961</loc><priority>0.5</priority></url>
-<url><loc>https://unkganit.com/q/let-and-let-and-then-is-equal-to-9d202e</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-and-let-be-defined-by-the-highest-prime-there-in-the-range-of-ff42df</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-and-let-be-given-by-then-5a4e64</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-and-let-be-parallel-to-and-be-perpendicular-then-the-value-of-is-767d07</loc><priority>0.5</priority></url>
@@ -3930,6 +3928,7 @@
 <url><loc>https://unkganit.com/q/let-and-then-is-equal-to-4e1709</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-and-then-is-equal-to-8c8de6</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-and-then-is-equal-to-9947d9</loc><priority>0.5</priority></url>
+<url><loc>https://unkganit.com/q/let-and-then-is-equal-to-9d202e</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-and-then-is-equal-to-a32d92</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-and-then-is-equal-to-a34af9</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-and-then-is-equal-to-c0437a</loc><priority>0.5</priority></url>
@@ -3980,6 +3979,7 @@
 <url><loc>https://unkganit.com/q/let-and-then-which-of-the-following-statements-is-are-true-31ef36</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-and-then-which-of-the-following-statements-is-are-true-e8fdcb</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-and-then-which-one-of-the-following-is-true-f4d507</loc><priority>0.5</priority></url>
+<url><loc>https://unkganit.com/q/let-and-then-which-one-of-the-following-statements-is-not-true-7b82d7</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-and-total-number-of-onto-functions-such-that-is-equal-to-0b1334</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-and-vector-be-such-that-and-if-then-is-equal-to-a91d55</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-and-vector-be-such-that-and-then-equals-36e201</loc><priority>0.5</priority></url>
@@ -4235,7 +4235,7 @@
 <url><loc>https://unkganit.com/q/let-be-fixed-angle-if-and-then-is-obtained-from-by-17988e</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-be-fixed-if-the-integral-where-is-constant-the-functions-and-are-respectively-acc550</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-be-fixed-point-and-be-moving-point-let-the-mid-point-of-is-2fbe0b</loc><priority>0.5</priority></url>
-<url><loc>https://unkganit.com/q/let-be-fixed-point-in-the-xy-plane-the-units-then-is-equal-to-49e419</loc><priority>0.5</priority></url>
+<url><loc>https://unkganit.com/q/let-be-fixed-point-in-the-plane-the-image-units-then-is-equal-to-49e419</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-be-fixed-real-number-suppose-is-continuous-function-then-the-value-of-is-445ee3</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-be-focal-chord-of-length-units-of-the-units-of-is-equal-to-b79cb2</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-be-focal-chord-of-the-parabola-of-length-and-perpendicular-to-the-line-900f03</loc><priority>0.5</priority></url>
@@ -4298,7 +4298,7 @@
 <url><loc>https://unkganit.com/q/let-be-function-which-is-differentiable-at-all-points-with-then-is-equal-to-791472</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-be-function-which-satisfies-if-and-then-the-value-of-for-which-is-d05e93</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-be-function-which-satisfies-then-is-equal-to-eeba89</loc><priority>0.5</priority></url>
-<url><loc>https://unkganit.com/q/let-be-functions-defined-by-and-where-denote-function-is-discontinuous-at-exactly-2d7241</loc><priority>0.5</priority></url>
+<url><loc>https://unkganit.com/q/let-be-functions-defined-by-where-denotes-the-function-is-discontinuous-at-exactly-2d7241</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-be-functions-defined-by-where-is-the-maximum-all-then-the-function-is-634ab9</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-be-functions-from-to-with-and-invertible-which-following-is-not-always-true-3f6b99</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-be-functions-if-is-continuous-then-which-one-cases-implies-that-is-continuous-f2f124</loc><priority>0.5</priority></url>
@@ -4564,9 +4564,9 @@
 <url><loc>https://unkganit.com/q/let-be-sequence-of-positive-integers-in-arithmetic-for-some-positive-integer-is-f0a33d</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-be-sequence-of-real-numbers-let-if-for-the-following-statements-is-correct-4f37c2</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-be-sequence-such-that-and-for-all-then-is-equal-to-740c5a</loc><priority>0.5</priority></url>
-<url><loc>https://unkganit.com/q/let-be-sequence-such-that-and-for-all-then-is-equal-to-f741ab</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-be-sequence-such-that-and-for-all-then-value-of-is-equal-to-3dc5e0</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-be-sequence-such-that-and-then-is-equal-to-a70709</loc><priority>0.5</priority></url>
+<url><loc>https://unkganit.com/q/let-be-sequence-such-that-and-then-is-equal-to-f741ab</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-be-sequence-such-that-if-where-are-the-numbers-then-is-equal-to-5d51d7</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-be-set-containing-elements-and-be-its-power-equal-number-of-elements-is-7bd6a5</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-be-set-of-all-digit-natural-numbers-whose-remainder-when-divided-by-is-61737a</loc><priority>0.5</priority></url>
@@ -4660,7 +4660,7 @@
 <url><loc>https://unkganit.com/q/let-be-the-area-of-the-region-then-is-equal-to-e00b22</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-be-the-base-of-natural-logarithm-and-let-area-of-the-region-is-bfe61a</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-be-the-bounded-area-enclosed-by-the-curves-quadrant-then-is-equal-to-f043af</loc><priority>0.5</priority></url>
-<url><loc>https://unkganit.com/q/let-be-the-centre-of-the-circle-and-be-of-the-triangle-in-is-de4b7c</loc><priority>0.5</priority></url>
+<url><loc>https://unkganit.com/q/let-be-the-centre-of-the-circle-and-be-triangle-in-sq-units-is-de4b7c</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-be-the-centre-of-the-circle-let-the-point-then-is-equal-to-a9c402</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-be-the-centre-of-the-circle-where-suppose-then-the-value-of-is-bb6a86</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-be-the-centroid-of-the-triangle-formed-by-the-roots-of-the-equation-d90a2c</loc><priority>0.5</priority></url>
@@ -5030,7 +5030,7 @@
 <url><loc>https://unkganit.com/q/let-be-the-vertices-of-the-triangle-the-point-area-the-coordinates-of-are-f0ac2e</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-be-the-volume-of-the-parallelopiped-formed-by-real-numbers-and-show-that-c2c066</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-be-those-complex-numbers-which-satisfy-and-if-then-the-value-of-is-eedc67</loc><priority>0.5</priority></url>
-<url><loc>https://unkganit.com/q/let-be-three-coplanar-concurrent-vectors-such-that-the-and-then-is-equal-to-2d57b7</loc><priority>0.5</priority></url>
+<url><loc>https://unkganit.com/q/let-be-three-coplanar-concurrent-vectors-such-that-angles-and-then-is-equal-to-2d57b7</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-be-three-cube-roots-of-unity-if-then-what-is-equal-to-4ac554</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-be-three-distinct-positive-real-numbers-such-that-and-then-is-equal-to-4ce1c2</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-be-three-distinct-real-numbers-none-equal-to-coplanar-then-is-equal-to-3e0512</loc><priority>0.5</priority></url>
@@ -5093,7 +5093,7 @@
 <url><loc>https://unkganit.com/q/let-be-two-non-zero-real-numbers-then-the-the-set-is-equal-to-22a441</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-be-two-planes-and-let-denote-the-line-of-the-following-equations-represents-23641e</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-be-two-real-numbers-such-that-if-the-the-greatest-integer-function-is-67eb27</loc><priority>0.5</priority></url>
-<url><loc>https://unkganit.com/q/let-be-two-real-valued-functions-defined-as-and-at-then-is-equal-to-301a67</loc><priority>0.5</priority></url>
+<url><loc>https://unkganit.com/q/let-be-two-real-valued-functions-defined-as-where-at-then-is-equal-to-301a67</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-be-two-roots-of-the-equation-then-is-equal-to-069fc7</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-be-two-vectors-and-let-and-be-the-area-of-the-triangle-is-395ccb</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-be-unit-vector-in-and-given-that-there-following-statement-is-are-correct-aa498a</loc><priority>0.5</priority></url>
@@ -5112,7 +5112,7 @@
 <url><loc>https://unkganit.com/q/let-be-written-as-where-is-an-even-function-an-odd-function-then-equals-a97212</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-be-written-as-where-is-symmetric-matrix-and-determinant-of-is-equal-to-ba1d4f</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-beta-m-n-int-0-1-x-m-100-a-b-c-equals-6e2798</loc><priority>0.5</priority></url>
-<url><loc>https://unkganit.com/q/let-biased-coin-be-tossed-times-if-the-probability-getting-atmost-two-heads-is-4c0369</loc><priority>0.5</priority></url>
+<url><loc>https://unkganit.com/q/let-biased-coin-be-tossed-times-if-the-probability-at-most-two-heads-is-4c0369</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-chord-of-length-of-the-parabola-be-such-parabola-then-is-equal-to-017455</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-circle-be-obtained-on-rolling-the-circle-upwards-area-of-the-trapezium-is-b6850c</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-circle-be-the-image-of-in-the-line-of-then-is-equal-to-b855cd</loc><priority>0.5</priority></url>
@@ -5145,7 +5145,7 @@
 <url><loc>https://unkganit.com/q/let-curve-pass-through-the-points-and-if-the-that-then-is-equal-to-f28ed6</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-define-and-then-the-number-of-elements-in-the-set-is-1da315</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-define-as-for-all-where-is-set-of-such-that-is-equal-to-b9bd74</loc><priority>0.5</priority></url>
-<url><loc>https://unkganit.com/q/let-define-as-if-if-let-be-function-such-even-then-is-equal-to-faeceb</loc><priority>0.5</priority></url>
+<url><loc>https://unkganit.com/q/let-define-as-let-be-function-such-that-then-is-equal-to-faeceb</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-define-function-as-then-is-65e771</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-define-function-if-is-continuous-at-then-is-equal-to-5c4d8a</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-define-relation-from-to-by-then-the-sum-range-of-is-equal-to-ad27d7</loc><priority>0.5</priority></url>
@@ -5286,6 +5286,7 @@
 <url><loc>https://unkganit.com/q/let-for-all-then-the-correct-expression-is-are-906c09</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-for-all-what-is-equal-to-913107</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-for-all-with-if-then-the-possible-values-of-and-are-bd0442</loc><priority>0.5</priority></url>
+<url><loc>https://unkganit.com/q/let-for-and-if-are-in-an-arithmetico-geometric-ratio-then-is-equal-to-e75500</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-for-and-occurs-times-then-equals-4304d3</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-for-and-then-area-bounded-by-the-curve-the-lines-is-equal-to-21d7e3</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-for-and-then-is-equal-to-c0617a</loc><priority>0.5</priority></url>
@@ -5306,7 +5307,7 @@
 <url><loc>https://unkganit.com/q/let-for-some-real-numbers-and-if-the-system-solution-then-is-equal-to-719a01</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-for-some-then-the-value-of-is-eb231c</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-for-suppose-are-in-arithmetic-progression-with-the-that-and-if-and-then-9f7139</loc><priority>0.5</priority></url>
-<url><loc>https://unkganit.com/q/let-for-the-term-in-the-binomial-expansion-of-of-then-is-equal-to-2a5e02</loc><priority>0.5</priority></url>
+<url><loc>https://unkganit.com/q/let-for-the-th-term-in-the-binomial-expansion-of-then-is-equal-to-2a5e02</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-for-the-value-of-is-501755</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-for-then-for-all-the-value-of-is-equal-to-5d056f</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-for-then-the-number-of-real-solutions-of-the-set-is-equal-to-a2fadd</loc><priority>0.5</priority></url>
@@ -5421,7 +5422,6 @@
 <url><loc>https://unkganit.com/q/let-let-and-be-two-relations-on-such-that-elements-in-is-equal-to-caea32</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-let-and-if-then-is-equal-to-f1bde1</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-let-and-respectively-be-the-eccentricity-and-length-value-of-is-equal-to-1351c2</loc><priority>0.5</priority></url>
-<url><loc>https://unkganit.com/q/let-let-and-then-which-one-of-the-following-statements-is-not-true-7b82d7</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-let-attain-minimum-and-maximum-values-respectively-at-value-of-is-equal-to-8255ff</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-let-be-all-the-points-of-local-maximum-following-options-is-are-correct-f05cf5</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-let-be-another-ellipse-such-that-it-touches-eccentricities-then-its-value-is-af02fc</loc><priority>0.5</priority></url>
@@ -5488,7 +5488,7 @@
 <url><loc>https://unkganit.com/q/let-represent-mean-median-and-mode-if-for-some-then-what-is-equal-to-36c709</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-represent-parabola-with-focus-and-directrix-then-29308f</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-represent-the-principal-argument-of-the-complex-number-then-the-curves-and-31fc26</loc><priority>0.5</priority></url>
-<url><loc>https://unkganit.com/q/let-represents-circle-with-center-then-is-equal-to-f1e743</loc><priority>0.5</priority></url>
+<url><loc>https://unkganit.com/q/let-represents-circle-with-centre-then-is-equal-to-f1e743</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-respectively-be-the-sums-to-terms-of-whose-respectively-then-is-equal-to-d854f2</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-s-2-6-7-12-7-2-20-4-s-is-equal-to-e860e8</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-s-k-sum-r-1-k-tan-1-s-k-is-equal-to-8643c8</loc><priority>0.5</priority></url>
@@ -5702,8 +5702,8 @@
 <url><loc>https://unkganit.com/q/let-the-lines-and-be-coplanar-if-the-point-point-then-is-equal-to-f29adc</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-the-lines-and-be-normal-to-circle-if-value-of-is-equal-to-cba108</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-the-lines-and-here-be-normal-to-circle-circle-then-its-radius-is-b33bfb</loc><priority>0.5</priority></url>
-<url><loc>https://unkganit.com/q/let-the-lines-and-intersect-at-the-point-if-value-of-is-equal-to-88a199</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-the-lines-and-intersect-at-the-point-let-octant-then-is-equal-to-c929ab</loc><priority>0.5</priority></url>
+<url><loc>https://unkganit.com/q/let-the-lines-intersect-at-the-point-if-plane-value-of-is-equal-to-88a199</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-the-locus-of-the-centre-of-the-circle-by-and-the-line-is-688640</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-the-locus-of-the-mid-point-of-the-divides-in-the-ratio-is-a310eb</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-the-locus-of-the-midpoints-of-the-chords-then-the-length-of-is-dc4d8a</loc><priority>0.5</priority></url>
@@ -5817,7 +5817,6 @@
 <url><loc>https://unkganit.com/q/let-the-shortest-distance-from-to-the-parabola-be-axis-of-the-parabola-is-cc3479</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-the-six-numbers-be-in-and-if-the-is-then-is-equal-to-b8d6ca</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-the-sixth-term-in-the-binomial-expansion-of-all-possible-values-of-is-224dd8</loc><priority>0.5</priority></url>
-<url><loc>https://unkganit.com/q/let-the-slope-of-normal-at-any-point-on-point-then-is-equal-to-034cae</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-the-slope-of-the-line-be-for-some-then-is-equal-to-65a104</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-the-slope-of-the-tangent-to-curve-at-value-of-is-equal-to-3fd022</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-the-smallest-value-of-for-which-the-coefficient-then-the-value-of-is-71b600</loc><priority>0.5</priority></url>
@@ -5901,9 +5900,9 @@
 <url><loc>https://unkganit.com/q/let-then-the-number-of-bijective-functions-such-that-is-equal-to-c85ad4</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-then-the-number-of-elements-in-is-07db3a</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-then-the-number-of-elements-in-is-d8c435</loc><priority>0.5</priority></url>
+<url><loc>https://unkganit.com/q/let-then-the-number-of-elements-in-the-set-is-327a81</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-then-the-number-of-elements-in-the-set-is-3cfc81</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-then-the-number-of-elements-in-the-set-is-9ebbaf</loc><priority>0.5</priority></url>
-<url><loc>https://unkganit.com/q/let-then-the-number-of-elements-in-the-set-is-onto-and-is-327a81</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-then-the-number-of-equivalence-relations-on-containing-is-9ee8a1</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-then-the-number-of-invertible-matrices-in-is-2eca91</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-then-the-number-of-matrices-with-entries-from-the-set-and-satisfying-is-7dc90c</loc><priority>0.5</priority></url>
@@ -5932,6 +5931,7 @@
 <url><loc>https://unkganit.com/q/let-then-the-value-of-at-is-70ff76</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-then-the-value-of-is-0535c1</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-then-the-value-of-is-1835c2</loc><priority>0.5</priority></url>
+<url><loc>https://unkganit.com/q/let-then-the-value-of-is-972420</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-then-the-value-of-is-cd330e</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-then-the-value-of-is-d29f5e</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-then-the-value-of-is-equal-to-5334da</loc><priority>0.5</priority></url>
@@ -6110,7 +6110,7 @@
 <url><loc>https://unkganit.com/q/lim-x-3-sqrt-3-x-3-sqrt-2-sqrt-2-is-equal-to-6fcc77</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/lim-x-a-a-2-x-1-3-3-a-0-is-equal-to-d59942</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/lim-x-pi-2-cot-x-cos-x-pi-2-x-3-equals-816c8d</loc><priority>0.5</priority></url>
-<url><loc>https://unkganit.com/q/lim-x-pi-2-tan-2-x-2-sin-2-12-is-equal-to-38c637</loc><priority>0.5</priority></url>
+<url><loc>https://unkganit.com/q/lim-x-pi-2-tan-2-x-2-sin-1-2-is-equal-to-38c637</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/lim-x-pi-4-8-sqrt-2-cos-x-2-x-is-equal-to-b3fd23</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/lim-x-pi-4-cot-3-x-tan-x-cos-x-pi-4-is-61353e</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/lim-x-pi-4-int-2-sec-2-x-2-pi-2-16-equals-8dd14f</loc><priority>0.5</priority></url>
@@ -6936,7 +6936,7 @@
 <url><loc>https://unkganit.com/q/simplify-tan-1-cos-2-x-sin-2-x-2-x-0-x-4-f0fce4</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/sin-1-sin-2-pi-3-cos-1-cos-pi-4-is-equal-to-2c5ab4</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/six-cards-and-six-envelopes-are-numbered-and-cards-it-can-be-done-is-c1a09d</loc><priority>0.5</priority></url>
-<url><loc>https://unkganit.com/q/six-faced-die-is-biased-such-that-prime-number-then-the-mean-of-is-94c5c3</loc><priority>0.5</priority></url>
+<url><loc>https://unkganit.com/q/six-faced-die-is-biased-such-that-let-be-then-the-mean-of-is-94c5c3</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/slope-of-line-passing-through-and-intersecting-the-line-distance-of-units-from-is-ed3565</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/software-company-sets-up-number-of-computer-systems-to-value-of-is-equal-to-00e1eb</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/solution-curve-of-the-differential-equation-passes-through-the-point-then-the-655121</loc><priority>0.5</priority></url>
@@ -7014,7 +7014,6 @@
 <url><loc>https://unkganit.com/q/sum-k-0-6-51-k-c-3-is-equal-to-687ba6</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/sum-n-1-10-528-n-n-1-n-2-is-equal-to-25219b</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/sum-n-1-4-1-2-n-i-2-n-is-equal-to-829d13</loc><priority>0.5</priority></url>
-<url><loc>https://unkganit.com/q/sum-n-2-n-2-n-2-2-n-1-is-equal-to-970dc4</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/sum-of-squares-of-modulus-of-all-the-complex-numbers-satisfying-is-equal-to-4b7cd3</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/sum-r-1-20-r-2-1-r-is-equal-to-7dd874</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/suppose-and-are-such-that-and-are-in-if-some-then-is-equal-to-4de6c5</loc><priority>0.5</priority></url>
@@ -7076,7 +7075,7 @@
 <url><loc>https://unkganit.com/q/tan-1-1-sqrt-3-3-sqrt-3-sec-sqrt-3-is-equal-to-575acb</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/tan-1-1-sqrt-3-sin-5-pi-2-3-2-is-equal-to-18a943</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/tan-1-x-cot-1-x-pi-2-holds-when-9dc622</loc><priority>0.5</priority></url>
-<url><loc>https://unkganit.com/q/tan-2-tan-1-15-sec-1-sqrt-5-1-18-is-equal-to-eb50ec</loc><priority>0.5</priority></url>
+<url><loc>https://unkganit.com/q/tan-2-tan-1-1-5-sec-1-sqrt-1-8-is-equal-to-eb50ec</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/tangent-and-normal-are-drawn-at-on-the-parabola-and-then-value-of-is-e0b1bc</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/tangent-and-normal-are-drawn-at-the-point-on-square-then-is-equal-to-84a916</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/tangent-at-point-of-the-ellipse-is-drawn-which-triangle-is-being-the-origin-12824b</loc><priority>0.5</priority></url>
@@ -7398,7 +7397,7 @@
 <url><loc>https://unkganit.com/q/the-distance-in-meters-travelled-by-particle-in-seconds-particle-comes-to-rest-is-e17919</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/the-distance-of-line-from-the-point-is-a58041</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/the-distance-of-the-line-from-the-point-along-the-line-is-9c2c91</loc><priority>0.5</priority></url>
-<url><loc>https://unkganit.com/q/the-distance-of-the-origin-from-the-centroid-of-and-whose-orthocenter-is-is-61db8c</loc><priority>0.5</priority></url>
+<url><loc>https://unkganit.com/q/the-distance-of-the-origin-from-the-centroid-of-and-whose-orthocentre-is-is-61db8c</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/the-distance-of-the-origin-from-the-point-of-line-and-the-plane-is-dffc83</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/the-distance-of-the-point-from-the-common-tangent-of-the-curves-and-is-46c3fe</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/the-distance-of-the-point-from-the-line-along-the-line-is-912686</loc><priority>0.5</priority></url>
@@ -7628,7 +7627,7 @@
 <url><loc>https://unkganit.com/q/the-integer-for-which-is-finite-non-zero-number-is-9ba4de</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/the-integer-for-which-the-inequality-is-valid-for-every-is-632195</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/the-integral-16-int-1-2-dx-x-3-2-2-is-equal-to-70362a</loc><priority>0.5</priority></url>
-<url><loc>https://unkganit.com/q/the-integral-24-pi-int-0-sqrt-2-2-x-4-is-equal-to-04694e</loc><priority>0.5</priority></url>
+<url><loc>https://unkganit.com/q/the-integral-24-pi-int-0-sqrt-2-2-4-dx-is-equal-to-04694e</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/the-integral-80-int-0-pi-4-sin-theta-d-theta-is-equal-to-81954d</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/the-integral-equals-for-some-arbitrary-constant-c698f0</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/the-integral-int-0-1-2-ln-1-2-4-x-2-dx-equals-7bad86</loc><priority>0.5</priority></url>
@@ -8348,7 +8347,7 @@
 <url><loc>https://unkganit.com/q/the-second-degree-polynomial-satisfying-for-all-a348a8</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/the-second-order-derivative-of-the-function-with-respect-to-will-be-e62c42</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/the-second-order-derivative-of-with-respect-to-where-is-78df90</loc><priority>0.5</priority></url>
-<url><loc>https://unkganit.com/q/the-series-of-positive-multiples-of-is-divided-into-the-set-is-equal-to-0a16d4</loc><priority>0.5</priority></url>
+<url><loc>https://unkganit.com/q/the-series-of-positive-multiples-of-is-divided-into-th-set-is-equal-to-0a16d4</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/the-set-is-to-be-partitioned-into-three-sets-of-ways-to-partition-is-535727</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/the-set-of-all-for-which-is-purely-imaginary-for-all-satisfying-and-is-6492ba</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/the-set-of-all-for-which-the-equation-has-exactly-one-real-root-is-87d654</loc><priority>0.5</priority></url>
@@ -8402,6 +8401,7 @@
 <url><loc>https://unkganit.com/q/the-sides-of-right-angled-triangle-are-in-arithmetic-length-of-its-smallest-side-6bf85f</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/the-sine-of-the-angle-between-the-straight-line-and-the-plane-is-6d359d</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/the-sine-of-the-angle-between-the-straight-line-and-the-plane-is-e22666</loc><priority>0.5</priority></url>
+<url><loc>https://unkganit.com/q/the-slope-of-normal-at-any-point-on-the-point-then-is-equal-to-034cae</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/the-slope-of-tangent-at-any-point-on-curve-if-then-value-of-is-8a8107</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/the-slope-of-the-line-touching-both-the-parabolas-and-is-ecee78</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/the-slope-of-the-tangent-to-curve-at-any-and-then-is-equal-to-3333c3</loc><priority>0.5</priority></url>
@@ -8611,7 +8611,7 @@
 <url><loc>https://unkganit.com/q/the-tangent-to-the-curve-parallel-to-the-line-also-passes-through-the-point-274a9f</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/the-tangent-to-the-curve-passing-through-the-point-also-passes-through-the-point-a2c9e4</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/the-tangent-to-the-parabola-at-the-point-where-quadrant-passes-through-the-point-2542ba</loc><priority>0.5</priority></url>
-<url><loc>https://unkganit.com/q/the-tangents-at-the-points-and-on-the-parabola-in-of-the-triangle-is-f878de</loc><priority>0.5</priority></url>
+<url><loc>https://unkganit.com/q/the-tangents-at-the-points-and-on-the-parabola-units-of-the-triangle-is-f878de</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/the-tangents-to-the-curve-at-its-points-of-line-intersect-at-the-point-9fd236</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/the-tangents-to-the-parabola-at-the-points-of-line-intersect-at-the-point-ea7806</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/the-temperature-of-body-at-time-is-and-it-if-then-is-equal-to-7d987f</loc><priority>0.5</priority></url>
@@ -8629,7 +8629,7 @@
 <url><loc>https://unkganit.com/q/the-third-term-of-gp-is-what-is-the-of-its-first-five-terms-28514f</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/the-third-term-of-is-the-product-of-its-first-five-terms-is-4470b0</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/the-three-points-and-form-right-angled-triangle-with-then-the-value-of-is-4435fe</loc><priority>0.5</priority></url>
-<url><loc>https://unkganit.com/q/the-total-number-of-digit-numbers-formed-by-using-which-are-multiple-of-is-b28359</loc><priority>0.5</priority></url>
+<url><loc>https://unkganit.com/q/the-total-number-of-digit-numbers-formed-by-using-which-are-multiples-of-is-b28359</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/the-total-number-of-digit-numbers-whose-greatest-common-divisor-with-is-is-1baa3e</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/the-total-number-of-digit-numbers-whose-greatest-common-divisor-with-is-is-266cf9</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/the-total-number-of-digit-numbers-whose-greatest-common-divisor-with-is-is-adabd9</loc><priority>0.5</priority></url>
@@ -9084,7 +9084,7 @@
 <url><loc>https://unkganit.com/q/vectors-and-represent-the-two-adjacent-sides-of-and-hence-find-their-lengths-5d0a42</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/velocity-is-resolved-into-two-components-along-and-then-the-component-along-is-9156df</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/vertical-line-passing-through-the-point-intersects-the-of-the-triangle-and-then-08bd22</loc><priority>0.5</priority></url>
-<url><loc>https://unkganit.com/q/water-is-being-filled-at-the-rate-of-sec-of-the-vessel-increases-is-a32a98</loc><priority>0.5</priority></url>
+<url><loc>https://unkganit.com/q/water-is-being-filled-at-the-rate-of-in-of-the-vessel-increases-is-a32a98</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/water-tank-has-the-shape-of-an-inverted-right-in-the-tank-is-is-6ef07a</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/water-tank-has-the-shape-of-right-circular-cone-the-tank-is-meters-is-308d58</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/what-are-the-order-and-degree-respectively-of-the-differential-equation-6b114f</loc><priority>0.5</priority></url>
