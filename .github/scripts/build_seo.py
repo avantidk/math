@@ -1521,6 +1521,10 @@ def main():
         for code in STATS[e[0]]['chapters']:
             write(f'{ANA}/{e[2]}/{ANY_SLUG[code]}/index.html', exam_chapter_page(e, code))
             write(f'exams/{e[2]}/{ANY_SLUG[code]}/index.html', redirect_page(f'{ANA}/{e[2]}/{ANY_SLUG[code]}/', 3, f'{e[1]} {CH_NAME[code]} PYQ Analysis', f'{e[1]} {CH_SHORT.get(code, CH_NAME[code])}'))
+        for code, sl in ANY_SLUG.items():   # a chapter this exam has no questions from any more (retagged): its old pages lead to the exam's analysis page
+            if code in STATS[e[0]]['chapters']: continue
+            for old in (f'{ANA}/{e[2]}/{sl}', f'exams/{e[2]}/{sl}'):
+                if os.path.exists(old + '.html'): write(old + '/index.html', redirect_page(f'{ANA}/{e[2]}/', old.count('/') + 1, f'{e[1]}: Questions Analysis'))
     for slug_, fn in (('about', about_page), ('contact', contact_page), ('privacy', privacy_page), ('terms', terms_page), ('refund-policy', refund_page)): write(f'{slug_}/index.html', fn())
     # folders that have no page of their own get one that sends the visitor on: without it GitHub answers /resources with a redirect to /resources/,
     # Cloudflare's slash rule serves /resources for that again, and the browser loops ("too many redirects")
