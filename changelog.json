@@ -1,5 +1,13 @@
 [
   {
+    "v": "1177",
+    "date": "23 Dec 2026",
+    "items": [
+      "Dashboard > PYQs is now called \"Previous Year Questions (Chapter Wise)\" and shows the exams as small tiles with their logos and number of papers, like the Tests page.",
+      "IIT-JEE (2000 to 2012) and AIEEE (2002 to 2012) have their own tiles and chapter pages; JEE Advanced and JEE Main now hold only their own papers."
+    ]
+  },
+  {
     "v": "1176",
     "date": "23 Dec 2026",
     "items": [

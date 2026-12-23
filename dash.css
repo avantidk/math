@@ -797,3 +797,12 @@ html.dl-sim-on { overflow: hidden; }
 /* v1146 (owner): a WHITE blur behind the question pop-up (not blue), so the eye stays on the question */
 .dl-qpop { background: rgba(255, 255, 255, .6); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .dl-qpop .dl-sim { box-shadow: 0 0 0 1px rgba(15, 30, 70, .1), 0 24px 60px rgba(15, 30, 70, .22); }
+
+/* PYQs: pick an exam (the tiles of Tests > Choose a paper, five in a row) */
+.d-expick { padding: 18px 20px; border: 1px solid var(--rule); border-radius: 16px; background: var(--panel); }
+.d-expick .pp-exgrid { grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0; }
+.d-expick .pp-ex, .d-expick .pp-ex * { text-decoration: none; }
+.d-expick .pp-ex.is-off { opacity: .5; }
+.d-expick .pp-ex:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 900px) { .d-expick .pp-exgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .d-expick { padding: 10px; } }

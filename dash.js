@@ -11,15 +11,18 @@ const pct = (a, b) => (b ? Math.round((a * 1000) / b) / 10 : 0);
 
 /* ---------- the exams ---------- */
 const EXAMS = [
-  { slug: 'jee-main', name: 'JEE Main', short: 'JEE', tone: '#2563eb', banks: ['JEE Main', 'AIEEE'], logo: 'img/exams/jee-main.webp', note: 'Includes AIEEE' },
-  { slug: 'jee-advanced', name: 'JEE Advanced', short: 'ADV', tone: '#7c3aed', banks: ['JEE Advanced', 'IIT'], logo: 'img/exams/jee-advanced.webp', note: 'Includes IIT-JEE' },
+  { slug: 'jee-main', name: 'JEE Main', short: 'JEE', tone: '#2563eb', banks: ['JEE Main'], logo: 'img/exams/jee-main.webp' },
+  { slug: 'jee-advanced', name: 'JEE Advanced', short: 'ADV', tone: '#7c3aed', banks: ['JEE Advanced'], logo: 'img/exams/jee-advanced.webp' },
+  /* old: no paper after 2012, so "the last five years" is not shown for it */
+  { slug: 'iit-jee', name: 'IIT-JEE', label: 'IIT-JEE (2000\u20132012)', short: 'IIT', tone: '#4f46e5', banks: ['IIT'], logo: 'img/exams/iit-jee.webp', old: true },
+  { slug: 'aieee', name: 'AIEEE', label: 'AIEEE (2002\u20132012)', short: 'AIEEE', tone: '#ea580c', banks: ['AIEEE'], logo: 'img/exams/aieee.webp', old: true },
   { slug: 'kcet', name: 'KCET', short: 'KCET', tone: '#059669', banks: ['KCET'], logo: 'img/exams/kcet.webp' },
   { slug: 'nda', name: 'NDA', short: 'NDA', tone: '#b45309', banks: ['NDA'], logo: 'img/exams/nda.webp' },
   { slug: 'iat', name: 'IAT', short: 'IAT', tone: '#db2777', banks: ['IAT'], logo: 'img/exams/iat.webp' },
+  { slug: 'cbse-12', name: 'CBSE Class 12 Boards', label: 'CBSE Class 12', short: 'CBSE', tone: '#dc2626', banks: ['CBSE', 'CBSE 12'], logo: 'img/exams/cbse.webp', note: 'Code 041' },
   { slug: 'cuet', name: 'CUET-UG', short: 'CUET-UG', tone: '#0891b2', banks: ['CUET', 'CUET-UG', 'CUET UG'], logo: 'img/exams/cuet-ug.webp' },
-  { slug: 'cbse-12', name: 'CBSE Class 12 Boards', short: 'CBSE', tone: '#dc2626', banks: ['CBSE', 'CBSE 12'], logo: 'img/exams/cbse.webp', note: 'Code 041' },
   /* IIT JAM Mathematics (MA): a masters-level exam with its OWN syllabus (chapters JAM1 to JAM9, qb/data/jam/), kept apart from every other exam */
-  { slug: 'iit-jam', name: 'IIT JAM', short: 'JAM', tone: '#3b2f8f', banks: ['IIT JAM', 'JAM'], logo: 'img/exams/iit-jam.webp', note: 'Mathematics (MA)', own: true }
+  { slug: 'iit-jam', name: 'IIT JAM', label: 'IIT JAM (Mathematics)', short: 'JAM', tone: '#3b2f8f', banks: ['IIT JAM', 'JAM'], logo: 'img/exams/iit-jam.webp', note: 'Mathematics (MA)', own: true }
 ];
 const OWN = new Set(EXAMS.filter(e => e.own).map(e => e.slug));   /* exams with their own syllabus: never in the lists of all exams */
 const EX = Object.fromEntries(EXAMS.map(e => [e.slug, e]));
@@ -427,14 +430,15 @@ function viewHome() {
 /* ---------- Step 2: exams (PYQ path) ---------- */
 function viewExams() {
   side({ back: '', title: 'PYQs', sub: 'Pick an exam', items: homeItems('pyq') });
-  const cards = EXAMS.map(e => {
-    const rows = scope('pyq', e.slug), ys = rows.map(r => r.y).filter(Boolean), off = !rows.length;
-    return h('a', { class: 'tx-card tx-top' + (off ? ' is-off' : ''), href: off ? '#d/pyq' : '#d/pyq/' + e.slug, style: '--tone:' + e.tone, onclick: off ? (ev => { ev.preventDefault(); toast(e.name + ' is coming soon.'); }) : null },
-      h('span', { class: 'tx-ic d-exam-ic' }, logo(e)), h('h2', { text: e.name }), h('p', { text: off ? 'Coming soon' : num(rows.length) + ' previous year questions' + (ys.length ? ' from ' + Math.min(...ys) + ' to ' + Math.max(...ys) : '') + '.' }),
-      h('ul', { class: 'tx-tags' }, [e.note, off ? null : 'Chapter-wise'].filter(Boolean).map(t => h('li', { text: t }))), h('span', { class: 'tx-go', text: off ? '' : 'Open \u203a' }));
+  /* the same tiles as "Choose a paper" in Tests (portal.css .pp-exgrid) */
+  const tiles = EXAMS.map(e => {
+    const rows = scope('pyq', e.slug), n = new Set(rows.map(r => r.ps).filter(Boolean)).size, off = !rows.length;
+    return h('a', { class: 'pp-ex' + (off ? ' is-off' : ''), href: off ? '#d/pyq' : '#d/pyq/' + e.slug, title: off ? 'Coming soon' : num(rows.length) + ' questions, chapter by chapter', onclick: off ? (ev => { ev.preventDefault(); toast(e.name + ' is coming soon.'); }) : null },
+      h('span', { class: 'pp-exlogo', 'aria-hidden': 'true' }, h('img', { src: e.logo, alt: '', width: 40, height: 40, decoding: 'async' })),
+      h('span', { class: 'pp-exn', text: e.label || e.name }), h('span', { class: 'pp-exc', text: off ? 'Coming soon' : n + (n === 1 ? ' paper' : ' papers') }));
   });
-  main(h('div', { class: 'd-head' }, h('h2', { text: 'Previous Year Questions' }), h('p', { text: 'Pick an exam, then a chapter. Your progress stays in your own account.' })),
-    h('div', { class: 'tx-grid' }, cards));
+  main(h('div', { class: 'd-head' }, h('h2', { text: 'Previous Year Questions (Chapter Wise)' }), h('p', { text: 'Pick an exam, then a chapter. Your progress stays in your own account.' })),
+    h('section', { class: 'd-expick' }, h('div', { class: 'pp-exgrid' }, tiles)));
 }
 /* ---------- Tests: the pages of portal.js, drawn inside the dashboard ---------- */
 const staffish = () => { const p = A().perm || {}, pr = A().profile || {}; return !!(p.isAdmin || p.staff || p.plan === 'staff' || p.role === 'teacher' || pr.role === 'teacher'); };
@@ -510,12 +514,12 @@ function chapterCards(mode, slug) {
         h('b', { class: 'cc-t', text: c.chapter }),
         h('div', { class: 'cc-n' }, h('strong', { text: num(rows.length) }), h('span', { text: mode === 'pyq' ? 'previous year questions' : 'practice questions' })),
         levelSplit(rows),
-        h('div', { class: 'cc-meta' }, mode === 'pyq' ? h('span', { text: (D.maxYear - 4) + '–' + D.maxYear + ': ' + num(l5.length) + ' Qs' }) : h('span', { text: '' }), h('span', { text: done ? done + ' attempted' : 'Not started' })),
+        h('div', { class: 'cc-meta' }, mode === 'pyq' ? h('span', { text: e && e.old ? '' : (D.maxYear - 4) + '–' + D.maxYear + ': ' + num(l5.length) + ' Qs' }) : h('span', { text: '' }), h('span', { text: done ? done + ' attempted' : 'Not started' })),
         bar(done, rows.length))); });
   };
   const seg = OWN.has(slug) ? null : h('div', { class: 'cc-seg', role: 'group', 'aria-label': 'Class' }, [['', 'All'], ['11', 'Class 11'], ['12', 'Class 12']].map(([k, t]) => h('button', { type: 'button', 'aria-pressed': String(st.cls === k), text: t, onclick: ev => { st.cls = k; seg.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === ev.currentTarget))); draw(); } })));
   const search = h('input', { type: 'search', class: 'd-sel cc-search', placeholder: 'Search a chapter', 'aria-label': 'Search a chapter', oninput: ev => { st.q = ev.target.value.trim().toLowerCase(); draw(); } });
-  const sort = h('select', { class: 'dl-sort cc-sort', 'aria-label': 'Order' }, [['syl', 'Syllabus order'], ['most', 'Most questions'], mode === 'pyq' ? ['l5', 'Most asked in the last 5 years'] : null, ['todo', 'Least attempted first']].filter(Boolean).map(([k, t]) => h('option', { value: k, text: t })));
+  const sort = h('select', { class: 'dl-sort cc-sort', 'aria-label': 'Order' }, [['syl', 'Syllabus order'], ['most', 'Most questions'], mode === 'pyq' && !(e && e.old) ? ['l5', 'Most asked in the last 5 years'] : null, ['todo', 'Least attempted first']].filter(Boolean).map(([k, t]) => h('option', { value: k, text: t })));
   sort.addEventListener('change', () => { st.sort = sort.value; draw(); });
   const rowsAll = all.flatMap(x => x.rows), ys = rowsAll.map(r => r.y).filter(Boolean), fact = (n, l) => h('div', { class: 'ov-fact' }, h('b', { text: n }), h('span', { text: l }));
   const srcs = {}; if (mode !== 'pyq') rowsAll.forEach(r => { srcs[r.bk || 'Other'] = (srcs[r.bk || 'Other'] || 0) + 1; });
@@ -523,15 +527,15 @@ function chapterCards(mode, slug) {
     h('div', { class: 'ov-hero-t' },
       h('div', { class: 'ov-chip' }, mode === 'pyq' && e ? h('span', { class: 'ov-ex' }, logo(e), e.name + ' · Previous year questions') : h('span', { class: 'ov-ex', text: 'Practice questions · Premium' })),
       h('h2', { text: mode === 'pyq' ? (e ? e.name : 'PYQs') + ': chapter by chapter' : 'Practice questions: chapter by chapter' }),
-      h('p', { text: mode === 'pyq' ? 'Pick a chapter to see its previous year questions by topic, level and year. The last five years show how often a chapter is asked right now.' : 'Questions from books and sheets, chapter by chapter, with levels and topics.' })),
-    h('div', { class: 'ov-facts' }, fact(num(rowsAll.length), 'questions'), fact(String(all.length), 'chapters'), mode === 'pyq' && ys.length ? fact(Math.min(...ys) + '–' + Math.max(...ys), 'years covered') : fact(String(Object.keys(srcs).length), 'sources'), mode === 'pyq' ? fact(num(last5(rowsAll).length), 'in the last 5 years') : fact(num(rowsAll.filter(r => D.sum.results[r.id]).length), 'attempted')));
+      h('p', { text: mode === 'pyq' ? 'Pick a chapter to see its previous year questions by topic, level and year.' + (e && e.old ? '' : ' The last five years show how often a chapter is asked right now.') : 'Questions from books and sheets, chapter by chapter, with levels and topics.' })),
+    h('div', { class: 'ov-facts' }, fact(num(rowsAll.length), 'questions'), fact(String(all.length), 'chapters'), mode === 'pyq' && ys.length ? fact(Math.min(...ys) + '–' + Math.max(...ys), 'years covered') : fact(String(Object.keys(srcs).length), 'sources'), mode === 'pyq' ? (e && e.old ? null : fact(num(last5(rowsAll).length), 'in the last 5 years')) : fact(num(rowsAll.filter(r => D.sum.results[r.id]).length), 'attempted')));
   draw();
   return [hero, h('div', { class: 'cc-bar' }, seg, search, h('label', { class: 'dl-sortw cc-sortw' }, h('span', { html: svg('<path d="M7 4v16M7 20l-3-3M7 20l3-3M17 20V4M17 4l-3 3M17 4l3 3"/>') }), sort)), grid, none];
 }
 function viewChapters(mode, slug) {
   const e = EX[slug];
   if (mode === 'pyq' && !e) return go('d/pyq');
-  side(mode === 'pyq' ? { back: 'd/pyq', title: e.name, sub: '2027 · choose a chapter', items: [{ label: 'All chapters', icon: IC.grid, active: true, hash: 'd/pyq/' + slug }, { label: 'Other exams', icon: IC.clock, hash: 'd/pyq' }, { label: 'Bookmarked Qs', icon: IC.mark, hash: 'd/bookmarks' }, { label: 'Test History', icon: IC.test, hash: 'd/history' }] }
+  side(mode === 'pyq' ? { back: 'd/pyq', title: e.name, sub: e.old ? 'Choose a chapter' : '2027 · choose a chapter', items: [{ label: 'All chapters', icon: IC.grid, active: true, hash: 'd/pyq/' + slug }, { label: 'Other exams', icon: IC.clock, hash: 'd/pyq' }, { label: 'Bookmarked Qs', icon: IC.mark, hash: 'd/bookmarks' }, { label: 'Test History', icon: IC.test, hash: 'd/history' }] }
     : { back: '', title: 'Non-PYQs', sub: 'Choose a chapter', items: homeItems('np') });
   main(h('div', { class: 'd-head d-head-sr' }, crumb(mode === 'pyq' ? 'PYQs' : 'Non-PYQs', e && e.name)), chapterCards(mode, slug));
 }
@@ -540,7 +544,7 @@ function viewChapters(mode, slug) {
 function chapterSide(mode, slug, ch, section, rows) {
   const c = D.chByCode[ch], base = 'd/ch/' + mode + '/' + (slug || '-') + '/' + ch + '/', e = EX[slug];
   const byY = y => rows.filter(r => r.y === y).length;
-  const sub = (mode === 'pyq' && e ? e.name + ' » ' + (D.maxYear) + ': ' + byY(D.maxYear) + ' Qs • ' + (D.maxYear - 1) + ': ' + byY(D.maxYear - 1) + ' Qs' : 'Non-PYQ practice');
+  const sub = (mode === 'pyq' && e && e.old ? e.label + ' PYQs' : mode === 'pyq' && e ? e.name + ' » ' + (D.maxYear) + ': ' + byY(D.maxYear) + ' Qs • ' + (D.maxYear - 1) + ': ' + byY(D.maxYear - 1) + ' Qs' : 'Non-PYQ practice');
   side({ back: section === 'overview' ? (mode === 'pyq' ? 'd/pyq/' + slug : 'd/np') : base + 'overview', title: c ? c.chapter : ch, sub, items: [
     { label: 'Overview', icon: IC.grid, hash: base + 'overview', active: section === 'overview' },
     { label: mode === 'pyq' ? 'All PYQs' : 'All Questions', icon: IC.all, hash: base + 'all', active: section === 'all' },
@@ -631,7 +635,7 @@ function viewChapter(mode, slug, ch, section, extra) {
       h('h2', { text: c.chapter }),
       h('p', { text: total ? 'Everything asked from this chapter, in one place: practise by topic or level, or take a timed test.' : 'Questions for this chapter are coming soon.' }),
       h('div', { class: 'ov-cta' }, h('a', { class: 'btn ov-gold', href: '#' + base + 'all', text: 'Practise all questions' }), startBtn, h('small', { text: '25 questions · 75 min' }))),
-    h('div', { class: 'ov-facts' }, fact(num(total), mode === 'pyq' ? 'questions' : 'practice questions'), mode === 'pyq' && ys.length ? fact(Math.min(...ys) + '–' + Math.max(...ys), 'years covered') : null, fact(String(tops.length), 'topics'), mode === 'pyq' ? fact(num(last5(rows).length), 'in the last 5 years') : null));
+    h('div', { class: 'ov-facts' }, fact(num(total), mode === 'pyq' ? 'questions' : 'practice questions'), mode === 'pyq' && ys.length ? fact(Math.min(...ys) + '–' + Math.max(...ys), 'years covered') : null, fact(String(tops.length), 'topics'), mode === 'pyq' && !(e && e.old) ? fact(num(last5(rows).length), 'in the last 5 years') : null));
   /* progress: a ring and the numbers behind it */
   const R = 46, C = 2 * Math.PI * R, pAtt = total ? solved / total : 0;
   const ring = h('div', { class: 'ov-ring', role: 'img', 'aria-label': Math.round(pAtt * 100) + ' percent attempted', html: '<svg viewBox="0 0 120 120" width="132" height="132"><circle cx="60" cy="60" r="' + R + '" fill="none" stroke="currentColor" stroke-opacity=".12" stroke-width="11"/><circle cx="60" cy="60" r="' + R + '" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="' + (pAtt > 0 ? 'round' : 'butt') + '" stroke-dasharray="' + (C * pAtt).toFixed(1) + ' ' + C.toFixed(1) + '" transform="rotate(-90 60 60)"/></svg><div><b>' + Math.round(pAtt * 100) + '%</b><span>attempted</span></div>' });
@@ -659,7 +663,7 @@ function viewChapter(mode, slug, ch, section, extra) {
 function yearBlocks(rows, yrs, mode) {
   const years = Object.keys(yrs).map(Number).sort((a, b) => a - b);
   if (!years.length) return null;
-  const shown = years.slice(-5), tbl = years.filter(y => y >= 2013), max = Math.max(...shown.map(y => yrs[y])), W = 560, H = 190, bw = W / shown.length;
+  const shown = years.slice(-5), old = years[years.length - 1] < 2013, tbl = old ? years : years.filter(y => y >= 2013), max = Math.max(...shown.map(y => yrs[y])), W = 560, H = 190, bw = W / shown.length;
   const bars = shown.map((y, i) => { const v = yrs[y], bh = Math.max(3, (v / max) * (H - 44)), pad = Math.max(6, (bw - 56) / 2); return '<g><title>' + y + ': ' + v + ' questions</title><rect x="' + (i * bw + pad) + '" y="' + (H - 24 - bh) + '" width="' + (bw - 2 * pad) + '" height="' + bh + '" rx="5" class="yb"/><text x="' + (i * bw + bw / 2) + '" y="' + (H - 24 - bh - 6) + '" text-anchor="middle" class="yv">' + v + '</text><text x="' + (i * bw + bw / 2) + '" y="' + (H - 7) + '" text-anchor="middle" class="yl">' + y + '</text></g>'; }).join('');
   const chart = h('div', { class: 'd-chart', role: 'img', 'aria-label': 'Questions per year', html: '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" preserveAspectRatio="xMidYMid meet">' + bars + '</svg>' });
   const lv = y => ['L1', 'L2', 'L3'].map(L => rows.filter(r => r.y === y && r.d === L).length);
@@ -668,10 +672,10 @@ function yearBlocks(rows, yrs, mode) {
   /* the 5 subtopics with the most questions in the last 5 years: fills the column next to the (taller) table */
   const cnt = new Map(); rows.filter(r => shown.includes(r.y) && r.tp).forEach(r => { const k = r.tc || r.tp; if (!cnt.has(k)) cnt.set(k, { name: r.tp, n: 0 }); cnt.get(k).n++; });
   const top5 = [...cnt.values()].sort((x, y) => y.n - x.n || x.name.localeCompare(y.name)).slice(0, 5), topMax = top5.length ? top5[0].n : 1;
-  const sumCard = top5.length ? h('section', { class: 'd-card d-sum' }, h('div', { class: 'd-card-h' }, h('h3', { text: '5 Most Important Subtopics (Last 5 years)' })),
+  const sumCard = top5.length ? h('section', { class: 'd-card d-sum' }, h('div', { class: 'd-card-h' }, h('h3', { text: '5 Most Important Subtopics' + (old ? '' : ' (Last 5 years)') })),
     h('ol', { class: 'd-top5' }, top5.map((t, i) => h('li', {}, h('span', { class: 'd-rk', text: String(i + 1) }), h('div', { class: 'd-tn' }, h('b', { text: t.name }), h('i', { style: 'width:' + Math.max(8, Math.round(100 * t.n / topMax)) + '%', 'aria-hidden': 'true' })), h('span', { class: 'd-tc', text: t.n + (t.n === 1 ? ' question' : ' questions') }))))) : null;
-  return [h('h3', { class: 'd-sec', text: 'Year-wise distribution' }), h('div', { class: 'd-two d-two-top d-yr' }, h('div', { class: 'd-yrl' }, h('section', { class: 'd-card' }, h('div', { class: 'd-card-h' }, h('h3', { text: 'Graph' }), h('small', { text: 'questions per year (last 5 years)' })), chart), sumCard),
-    h('section', { class: 'd-card' }, h('div', { class: 'd-card-h' }, h('h3', { text: 'Table' }), h('small', { text: '2013 onwards' })), table))];
+  return [h('h3', { class: 'd-sec', text: 'Year-wise distribution' }), h('div', { class: 'd-two d-two-top d-yr' }, h('div', { class: 'd-yrl' }, h('section', { class: 'd-card' }, h('div', { class: 'd-card-h' }, h('h3', { text: 'Graph' }), h('small', { text: 'questions per year (' + (old ? 'latest papers' : 'last 5 years') + ')' })), chart), sumCard),
+    h('section', { class: 'd-card' }, h('div', { class: 'd-card-h' }, h('h3', { text: 'Table' }), h('small', { text: old ? 'Up to 2012' : '2013 onwards' })), table))];
 }
 
 /* ---------- Create Chapter Test ---------- */
@@ -693,7 +697,7 @@ async function launchTestFrom(rows, c, mode, e, count, label, part) {
   if (chosen.some(r => !D.raw.has(r.id))) throw new Error('Some questions could not be loaded. Check your connection and try again.');
   const qs = chosen.map(r => { const x = D.raw.get(r.id), f = figs[r.id]; return { id: r.id, type: x.type, q: x.question, o: x.options || [], a: String(x.answer), ch: x.chapter_code, chn: c.chapter, tp: x.topic || '', f: f && f.svg ? { svg: f.svg } : null, s: r.P ? 'P' : 'N' }; });
   let rule = { exam: 'JEE Main', c: 4, w: 1 };   /* personal tests use the latest marking scheme of their exam (KCET +1/0, NDA +2.5/-0.83 ...); mixed lists keep JEE Main */
-  try { if (e && window.AvantiPortal && window.AvantiPortal.testRule) rule = await window.AvantiPortal.testRule(e.name); } catch (x) { /* JEE Main default */ }
+  try { if (e && window.AvantiPortal && window.AvantiPortal.testRule) rule = await window.AvantiPortal.testRule({ aieee: 'JEE Main', 'iit-jee': 'JEE Advanced' }[e.slug] || e.name); } catch (x) { /* JEE Main default */ }
   const r = await A().sb.rpc('create_personal_test', { p_title: testName(c, mode, e, label, part), p_duration_min: n * 3, p_marks_correct: rule.c, p_marks_wrong: rule.w, p_questions: qs, p_paper_key: 'chapter-' + c.chapter_code, p_audience: 'self', p_exam: rule.exam });
   if (r.error) throw new Error(r.error.message);
   location.hash = '#/t/' + r.data.code;
