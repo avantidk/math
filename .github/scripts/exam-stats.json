@@ -16050,8 +16050,8 @@
    "12M16": 127,
    "12M17": 221,
    "12M18": 232,
-   "12M19": 100,
-   "12M20": 485,
+   "12M19": 99,
+   "12M20": 486,
    "12M21": 249,
    "12M22": 258,
    "12M23": 392,
@@ -19505,14 +19505,14 @@
    "12M19": {
     "by_level": {
      "L1": 1,
-     "L2": 45,
+     "L2": 44,
      "L3": 54
     },
     "by_topic": {
      "Elementary Integration": 4,
      "Integration by Partial Fractions": 7,
      "Integration by Parts": 19,
-     "Integration by Substitution": 53,
+     "Integration by Substitution": 52,
      "Integration of Functions Which Involve Quadratic Function": 6,
      "Integration of Typical Irrational Functions": 11
     },
@@ -19522,7 +19522,7 @@
      "2015": 3,
      "2016": 3,
      "2017": 3,
-     "2018": 5,
+     "2018": 4,
      "2019": 16,
      "2020": 9,
      "2021": 14,
@@ -19565,9 +19565,9 @@
      },
      "2018": {
       "L1": 0,
-      "L2": 3,
+      "L2": 2,
       "L3": 2,
-      "n": 5
+      "n": 4
      },
      "2019": {
       "L1": 0,
@@ -19618,7 +19618,7 @@
       "n": 8
      }
     },
-    "questions": 100,
+    "questions": 99,
     "topics_lv": {
      "Elementary Integration": {
       "L1": 0,
@@ -19640,9 +19640,9 @@
      },
      "Integration by Substitution": {
       "L1": 0,
-      "L2": 19,
+      "L2": 18,
       "L3": 34,
-      "n": 53
+      "n": 52
      },
      "Integration of Functions Which Involve Quadratic Function": {
       "L1": 0,
@@ -19661,7 +19661,7 @@
    "12M20": {
     "by_level": {
      "L1": 45,
-     "L2": 297,
+     "L2": 298,
      "L3": 143
     },
     "by_topic": {
@@ -19672,7 +19672,7 @@
      "Introduction to Definite Integration": 73,
      "Leibnitz’s Rule": 54,
      "Limit as a Sum": 22,
-     "Properties of Definite Integration": 117
+     "Properties of Definite Integration": 118
     },
     "by_year": {
      "2013": 10,
@@ -19680,7 +19680,7 @@
      "2015": 6,
      "2016": 6,
      "2017": 6,
-     "2018": 7,
+     "2018": 8,
      "2019": 35,
      "2020": 30,
      "2021": 85,
@@ -19723,9 +19723,9 @@
      },
      "2018": {
       "L1": 0,
-      "L2": 6,
+      "L2": 7,
       "L3": 1,
-      "n": 7
+      "n": 8
      },
      "2019": {
       "L1": 7,
@@ -19776,7 +19776,7 @@
       "n": 49
      }
     },
-    "questions": 485,
+    "questions": 486,
     "topics_lv": {
      "Definite Integration of Odd and Even Functions": {
       "L1": 3,
@@ -19822,9 +19822,9 @@
      },
      "Properties of Definite Integration": {
       "L1": 4,
-      "L2": 72,
+      "L2": 73,
       "L3": 41,
-      "n": 117
+      "n": 118
      }
     }
    },
@@ -25688,7 +25688,7 @@
     "paper": "8 Apr 2018 (Offline)",
     "top": [
      [
-      "12M19",
+      "12M20",
       2
      ],
      [
@@ -33351,12 +33351,12 @@
    },
    "12M19": {
     "L1": 30,
-    "L2": 99,
+    "L2": 98,
     "L3": 64
    },
    "12M20": {
     "L1": 124,
-    "L2": 489,
+    "L2": 490,
     "L3": 201
    },
    "12M21": {
@@ -33743,7 +33743,7 @@
      "CBSE": 9,
      "CUET-UG": 8,
      "IIT": 7,
-     "JEE Main": 100,
+     "JEE Main": 99,
      "KCET": 29,
      "NDA": 29
     },
@@ -33762,7 +33762,7 @@
      "IAT": 18,
      "IIT": 46,
      "JEE Advanced": 62,
-     "JEE Main": 485,
+     "JEE Main": 486,
      "KCET": 51,
      "NDA": 72
     },
@@ -35063,7 +35063,7 @@
    },
    "JM-12M19.3": {
     "L1": 12,
-    "L2": 40,
+    "L2": 39,
     "L3": 37
    },
    "JM-12M19.4": {
@@ -35093,7 +35093,7 @@
    },
    "JM-12M20.2": {
     "L1": 24,
-    "L2": 120,
+    "L2": 121,
     "L3": 55
    },
    "JM-12M20.3": {
@@ -36462,7 +36462,7 @@
      "2015": 3,
      "2016": 3,
      "2017": 3,
-     "2018": 5,
+     "2018": 4,
      "2019": 16,
      "2020": 9,
      "2021": 14,
@@ -36520,7 +36520,7 @@
      "2015": 6,
      "2016": 6,
      "2017": 6,
-     "2018": 7,
+     "2018": 8,
      "2019": 35,
      "2020": 30,
      "2021": 85,

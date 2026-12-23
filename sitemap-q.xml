@@ -5418,8 +5418,6 @@
 <url><loc>https://unkganit.com/q/let-in-series-of-observations-half-of-them-are-value-of-is-equal-to-0f1ea6</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-in-the-length-of-the-side-be-the-in-sq-units-of-is-649a37</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-integers-be-such-that-then-the-number-of-roots-of-is-equal-to-e573ea</loc><priority>0.5</priority></url>
-<url><loc>https://unkganit.com/q/let-is-differentiable-function-then-is-subset-of-9998d7</loc><priority>0.5</priority></url>
-<url><loc>https://unkganit.com/q/let-is-not-differentiable-at-then-the-set-is-equal-to-de37af</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-l-lim-x-0-a-sqrt-a-2-if-l-is-finite-then-122186</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-let-and-be-two-relations-on-such-that-elements-in-is-equal-to-caea32</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-let-and-if-then-is-equal-to-f1bde1</loc><priority>0.5</priority></url>
@@ -5493,6 +5491,7 @@
 <url><loc>https://unkganit.com/q/let-respectively-be-the-sum-to-terms-of-whose-respectively-then-is-equal-to-d854f2</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-s-2-6-7-12-7-2-20-4-s-is-equal-to-e860e8</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-s-k-sum-r-1-k-tan-1-s-k-is-equal-to-8643c8</loc><priority>0.5</priority></url>
+<url><loc>https://unkganit.com/q/let-s-lambda-mu-r-r-f-t-lambda-s-is-a-subset-of-9998d7</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-s-n-k-1-sum-n-n-n-n-1-2-3-then-9e1783</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-s-n-sum-k-1-4-n-k-n-can-take-value-s-849e86</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-s-s-1-s-2-s-3-where-s-1-3-i-z-c6b3fe</loc><priority>0.5</priority></url>
@@ -5918,6 +5917,7 @@
 <url><loc>https://unkganit.com/q/let-then-the-probability-that-randomly-chosen-onto-function-from-to-satisfies-is-14639f</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-then-the-probability-that-randomly-selected-onto-function-from-to-satisfies-is-dbb55d</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-then-the-real-roots-of-the-equation-are-45cc9b</loc><priority>0.5</priority></url>
+<url><loc>https://unkganit.com/q/let-then-the-set-is-equal-to-de37af</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-then-the-set-of-all-values-of-at-function-is-not-differentiable-is-5fb331</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-then-the-set-of-all-values-of-for-has-maximum-value-at-is-16dbbc</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/let-then-the-set-of-all-values-of-for-which-for-some-is-16ec49</loc><priority>0.5</priority></url>
@@ -6082,7 +6082,7 @@
 <url><loc>https://unkganit.com/q/lim-x-0-1-cos-2-x-3-cos-4-x-is-equal-to-993dcc</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/lim-x-0-1-cos-2-x-3-cos-4-x-is-equal-to-e23bc7</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/lim-x-0-1-x-1-e-x-1-is-equal-to-49232f</loc><priority>0.5</priority></url>
-<url><loc>https://unkganit.com/q/lim-x-0-27-x-13-3-9-27-x-23-equals-1debf5</loc><priority>0.5</priority></url>
+<url><loc>https://unkganit.com/q/lim-x-0-27-x-1-3-3-9-27-x-2-3-equals-1debf5</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/lim-x-0-3-x-2-2-7-x-x-2-is-equal-to-60112e</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/lim-x-0-48-x-4-int-0-x-1-dt-is-equal-to-299f90</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/lim-x-0-cos-sin-x-cos-x-x-4-is-equal-to-b54f48</loc><priority>0.5</priority></url>
@@ -7664,7 +7664,6 @@
 <url><loc>https://unkganit.com/q/the-integral-int-pi-6-pi-3-tan-3-x-dx-is-equal-to-a794d4</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/the-integral-int-pi-6-pi-4-dx-sin-x-cot-5-x-equals-b5158a</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/the-integral-int-sin-2-x-cos-2-x-2-dx-is-equal-to-9109c0</loc><priority>0.5</priority></url>
-<url><loc>https://unkganit.com/q/the-integral-int-sin-2-x-cos-2-x-2-dx-is-equal-to-f1e0ef</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/the-integral-int-x-2-x-2-x-x-x-dx-is-equal-to-ae7377</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/the-integral-int-x-8-x-2-dx-x-x-3-is-equal-to-0878bf</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/the-integral-int-x-cos-1-1-x-2-x-0-is-equal-to-907684</loc><priority>0.5</priority></url>
@@ -7682,6 +7681,7 @@
 <url><loc>https://unkganit.com/q/the-integral-is-equal-to-where-is-constant-of-integration-d990f1</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/the-integral-is-equal-to-where-is-constant-of-integration-e0f6eb</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/the-integral-is-equal-to-where-is-constant-of-integration-e3fffd</loc><priority>0.5</priority></url>
+<url><loc>https://unkganit.com/q/the-integral-is-equal-to-where-is-constant-of-integration-f1e0ef</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/the-integral-of-x-2-x-x-3-x-w-r-t-x-is-d1004c</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/the-integral-value-of-for-which-the-equation-has-real-roots-is-6be058</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/the-integral-where-denotes-the-greatest-integer-function-equals-95e822</loc><priority>0.5</priority></url>
@@ -8759,7 +8759,6 @@
 <url><loc>https://unkganit.com/q/the-value-of-int-pi-pi-cos-2-x-x-dx-a-0-is-32046e</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/the-value-of-int-pi-pi-cos-2-x-x-dx-a-0-is-9b9845</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/the-value-of-int-sqrt-ln-2-sqrt-ln-6-x-2-dx-is-8e7de1</loc><priority>0.5</priority></url>
-<url><loc>https://unkganit.com/q/the-value-of-integral-int-pi-4-3-pi-1-sin-x-dx-is-6aa544</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/the-value-of-is-equal-to-0e5d58</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/the-value-of-is-equal-to-1a6bc7</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/the-value-of-is-equal-to-1fe50b</loc><priority>0.5</priority></url>
@@ -8849,6 +8848,7 @@
 <url><loc>https://unkganit.com/q/the-value-of-the-integral-is-52c083</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/the-value-of-the-integral-is-5d180f</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/the-value-of-the-integral-is-5f7ae6</loc><priority>0.5</priority></url>
+<url><loc>https://unkganit.com/q/the-value-of-the-integral-is-6aa544</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/the-value-of-the-integral-is-754eb1</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/the-value-of-the-integral-is-76bc0f</loc><priority>0.5</priority></url>
 <url><loc>https://unkganit.com/q/the-value-of-the-integral-is-84a548</loc><priority>0.5</priority></url>
