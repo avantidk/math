@@ -430,12 +430,12 @@ function viewHome() {
 /* ---------- Step 2: exams (PYQ path) ---------- */
 function viewExams() {
   side({ back: '', title: 'PYQs', sub: 'Pick an exam', items: homeItems('pyq') });
-  /* the same tiles as "Choose a paper" in Tests (portal.css .pp-exgrid) */
+  /* the tiles of "Choose a paper" in Tests (portal.css .pp-exgrid), larger, with the number of questions */
   const tiles = EXAMS.map(e => {
-    const rows = scope('pyq', e.slug), n = new Set(rows.map(r => r.ps).filter(Boolean)).size, off = !rows.length;
-    return h('a', { class: 'pp-ex' + (off ? ' is-off' : ''), href: off ? '#d/pyq' : '#d/pyq/' + e.slug, title: off ? 'Coming soon' : num(rows.length) + ' questions, chapter by chapter', onclick: off ? (ev => { ev.preventDefault(); toast(e.name + ' is coming soon.'); }) : null },
+    const rows = scope('pyq', e.slug), n = rows.length, off = !n;
+    return h('a', { class: 'pp-ex' + (off ? ' is-off' : ''), href: off ? '#d/pyq' : '#d/pyq/' + e.slug, title: off ? 'Coming soon' : 'Open ' + e.name + ', chapter by chapter', onclick: off ? (ev => { ev.preventDefault(); toast(e.name + ' is coming soon.'); }) : null },
       h('span', { class: 'pp-exlogo', 'aria-hidden': 'true' }, h('img', { src: e.logo, alt: '', width: 40, height: 40, decoding: 'async' })),
-      h('span', { class: 'pp-exn', text: e.label || e.name }), h('span', { class: 'pp-exc', text: off ? 'Coming soon' : n + (n === 1 ? ' paper' : ' papers') }));
+      h('span', { class: 'pp-exn', text: e.label || e.name }), h('span', { class: 'pp-exc', text: off ? 'Coming soon' : num(n) + ' questions' }));
   });
   main(h('div', { class: 'd-head' }, h('h2', { text: 'Previous Year Questions (Chapter Wise)' }), h('p', { text: 'Pick an exam, then a chapter. Your progress stays in your own account.' })),
     h('section', { class: 'd-expick' }, h('div', { class: 'pp-exgrid' }, tiles)));
