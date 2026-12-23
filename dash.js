@@ -814,8 +814,7 @@ function qbLight(x) {
 }
 let BANKP = null, BANKQ = null;
 const dashBank = () => BANKP || (BANKP = (async () => {
-  await load();
-  const C = window.AvantiContent, meta = await fetch('bank-meta.json').then(r => { if (!r.ok) throw new Error('bank-meta'); return r.json(); });
+  const C = window.AvantiContent, [meta] = await Promise.all([fetch('bank-meta.json').then(r => { if (!r.ok) throw new Error('bank-meta'); return r.json(); }), load()]);   /* together: one wait instead of two */
   const qs = [], byId = new Map(), chapters = new Map();
   const lk = locked();   /* Free accounts: practice questions are Premium (their text never reaches them), so the engine never offers them */
   D.rows.forEach(r => { if (lk && !r.P) return; const x = D.ix.byId.get(r.id), q = x && qbLight(x); if (q) { qs.push(q); byId.set(q.i, q); } });

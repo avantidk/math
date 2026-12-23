@@ -32,7 +32,7 @@ function h(tag, props, ...kids) {
 }
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 window.AvantiUtil = Object.freeze({ h, esc });
-const BUILD = '1178';
+const BUILD = '1179';
 const RELEASED = '23 Dec 2026';   /* date of this release, shown in the footer */
 const SB_URL = 'https://usehxhvzhdbcmnmqaxoo.supabase.co';
 const SB_KEY = 'sb_publishable_QQ_N_B6kl416kbGMF0DQtw_9Jg58PoN';
@@ -169,7 +169,7 @@ function adminScript(path) {
                           progress, tests and paper lists (made by .github/scripts/split_content.py)
    pyq/<chapter>.json     the PYQ records of one chapter, np/<chapter>.json the practice records (Premium), papers/<slug>.json
                           the records of one past paper: fetched only when that chapter or paper is on the screen
-   qb/data/pyq.json and nonpyq.json (the whole bank) are for the admin only. Either kind of file may be refused by the server
+   qb/data/pyq.json and nonpyq.json (the whole bank) are for the admin's /qbank only. Either kind of file may be refused by the server
    rule in force (an older rule refuses the split files, the newer one the whole files): then the other kind is used. */
 const REFUSED = e => /\((400|401|403|404)\)/.test(String(e && e.message));
 const isAdmin = () => { const p = window.AvantiAuth && window.AvantiAuth.perm; return !!(p && p.isAdmin); };
@@ -218,12 +218,12 @@ function fullFiles() {
   }
   return fullP;
 }
-/* the light rows of every question ({ rows, byId }): the small index for everybody, the whole files for the admin */
+/* the light rows of every question ({ rows, byId }): the small index for everybody, the whole files for the admin on /qbank */
 function index() {
   if (!idxP) {
     const split = () => getJson('index/questions.json').then(j => { bankMode = 'split'; return expand(j); });
     const full = () => fullFiles().then(([a, b]) => { bankMode = 'full'; return a.map(r => light(r, true)).concat(b.map(r => light(r, false))); });
-    const [first, second] = isAdmin() ? [full, split] : [split, full];
+    const [first, second] = isAdmin() && onQbank() ? [full, split] : [split, full];   /* the whole files (about 45 MB with the figures) only for the admin's Question Bank page; the dashboard always starts from the small index */
     idxP = first().catch(e => { if (!REFUSED(e)) throw e; return second(); }).then(rows => { rows.forEach(r => { if (TYPE_FIX[r.i]) { r.t = TYPE_FIX[r.i]; } }); return { rows, byId: new Map(rows.map(r => [r.i, r])) }; }).catch(e => { idxP = null; throw e; });
   }
   return idxP;

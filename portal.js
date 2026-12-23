@@ -1211,15 +1211,21 @@ function ppToggles() {
     { keep: true, pp: 'key', check: () => ppOn('key'), icon: IC.key, text: 'Answer key', sub: ppSub('key'), onclick: el => { if (ppOn('key')) { PP_KEY = false; PP_EXPLAIN = false; } else PP_KEY = true; paint(el); } },
     { keep: true, pp: 'exp', check: () => ppOn('exp'), icon: IC.eye, text: 'Explanation', sub: ppSub('exp'), onclick: el => { PP_EXPLAIN = !PP_EXPLAIN; if (PP_EXPLAIN) PP_KEY = true; paint(el); } }];
 }
+/* the years that have papers, drawn before the question list has arrived (afterwards the years come from the papers themselves) */
+const yrs = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => b - i);
+const PAPER_YEARS = { 'JEE Main': yrs(2013, 2026), 'JEE Advanced': yrs(2013, 2026), 'IIT-JEE': yrs(2000, 2012), 'AIEEE': yrs(2002, 2012), 'KCET': yrs(2017, 2026), 'NDA': yrs(2020, 2026), 'IAT': yrs(2017, 2026), 'CBSE 12': [2026], 'CUET-UG': [2026], 'IIT JAM': yrs(2020, 2026) };
+let PP_SEL = { exam: 'JEE Main', year: 0 };   /* the exam and year last chosen in this visit (0 = none, or all years) */
 async function pagePersonal(arg) {
   const onlyPicker = arg === 'pyq';   /* #/modes/pyq: the paper picker alone (Previous Year Papers) */
   if (!onlyPicker && P().role === 'student') { location.replace('#/reports'); return; }   /* students have one results page: My Reports */
-  show(head(onlyPicker ? 'Previous Year Papers' : 'My Performance', onlyPicker ? 'Every question of the real paper, with the real time and marking.' : 'Your tests and results stay in your own account.'), loading('Loading the question papers…'));
-  const [ov, B] = await Promise.all([rpc('personal_overview'), fresh(TE().bank())]);
-  CHN = B.chapters;
-  let exam = PAPER_EXAMS.find(e => papersOf(B, e).length) || PAPER_EXAMS[0];
-  const paperBox = h('div', { class: 'pp-rows' }), examBar = h('div', { class: 'pp-exgrid', role: 'group', 'aria-label': 'Exam' });
-  const SC = await schemes();
+  /* the paper picker opens at once (exams and years); the question list loads behind it while the student chooses the year */
+  let ov = { mine: [], taken: [], offered: [] }, B = null, SC = SCHEME_FALLBACK;
+  if (!onlyPicker) {
+    show(head('My Performance', 'Your tests and results stay in your own account.'), loading('Loading your tests…'));
+    [ov, B] = await Promise.all([rpc('personal_overview'), fresh(TE().bank())]); CHN = B.chapters; SC = await schemes();
+  }
+  let exam = PP_SEL.exam, year = PP_SEL.year; const byExam = {}, papers = e => byExam[e] || (byExam[e] = papersOf(B, e));
+  const paperBox = h('div', { class: 'pp-rows' }), examBar = h('div', { class: 'pp-exgrid', role: 'group', 'aria-label': 'Exam' }), yearBar = h('div', { class: 'pp-years', role: 'group', 'aria-label': 'Year' });
   const anyFive = pp => pp.qs.length === 30 && pp.qs[0].y >= 2021 && pp.qs[0].y <= 2024 && schemeExam(exam) === 'JEE Main';   /* JEE Main 2021 to 2024: 20 MCQ + any 5 of 10 numerical questions = 100 marks (the paper's own scheme sets the limit) */
   const startPaper = async (paper, btn) => {
     const ex = schemeExam(paper.exam), sc = SC[ex] || SC['JEE Main'], rule = mcqRule(sc);
@@ -1256,12 +1262,20 @@ async function pagePersonal(arg) {
     return h('span', { class: 'pp-exlogo', 'aria-hidden': 'true' }, img, ini); };
   const drawPapers = () => {
     examBar.textContent = '';
-    PAPER_EXAMS.forEach(e => { const n = papersOf(B, e).length;
-      examBar.append(h('button', { type: 'button', class: 'pp-ex', 'aria-pressed': String(e === exam), disabled: !n, title: n ? '' : 'Papers coming soon', onclick: () => { exam = e; drawPapers(); } },
-        exLogo(e), h('span', { class: 'pp-exn', text: PAPER_LABEL[e] || e }), h('span', { class: 'pp-exc', text: n ? n + (n === 1 ? ' paper' : ' papers') : 'Coming soon' }))); });
+    PAPER_EXAMS.forEach(e => { const n = B ? papers(e).length : -1;
+      examBar.append(h('button', { type: 'button', class: 'pp-ex', 'aria-pressed': String(e === exam), disabled: !n, title: n ? '' : 'Papers coming soon', onclick: () => { exam = e; year = 0; drawPapers(); } },
+        exLogo(e), h('span', { class: 'pp-exn', text: PAPER_LABEL[e] || e }), h('span', { class: 'pp-exc', text: n < 0 ? '\u2026' : n ? n + (n === 1 ? ' paper' : ' papers') : 'Coming soon' }))); });
+    /* the year: JEE Main has too many papers for one list, so a year must be chosen there; the other exams start with all years */
+    const must = exam === 'JEE Main', yOf = pp => +pp.qs[0].y || 0, years = B ? [...new Set(papers(exam).map(yOf))].filter(Boolean).sort((a, b) => b - a) : PAPER_YEARS[exam] || [];
+    if (!years.includes(year)) year = 0;
+    PP_SEL = { exam, year };
+    yearBar.hidden = years.length < 2; yearBar.textContent = '';
+    yearBar.append(h('b', { text: must ? 'Choose a year' : 'Year' }), ...(must ? [] : [0]).concat(years).map(y => h('button', { type: 'button', class: 'pp-yr', 'aria-pressed': String(y === year), text: y ? String(y) : 'All years', onclick: () => { year = y; drawPapers(); } })));
     paperBox.textContent = '';
+    if (must && !year) { paperBox.append(h('p', { class: 'pp-pick', text: 'Choose a year above to see its JEE Main papers.' })); return; }
+    if (!B) { paperBox.append(loading('Loading the papers…')); return; }
     const sc = SC[schemeExam(exam)] || SC['JEE Main'];
-    papersOf(B, exam).forEach(pp => { const nm = pp.qs.filter(q => !gradable(q) && !subjNoQuiz(q)).length, sj = exam !== 'CBSE 12' && pp.qs.some(q => q.t === 'Subjective');   /* a paper with subjective questions (not CBSE) cannot be a quiz: download only */
+    papers(exam).filter(pp => !year || yOf(pp) === year).forEach(pp => { const nm = pp.qs.filter(q => !gradable(q) && !subjNoQuiz(q)).length, sj = exam !== 'CBSE 12' && pp.qs.some(q => q.t === 'Subjective');   /* a paper with subjective questions (not CBSE) cannot be a quiz: download only */
       paperBox.append(h('div', { class: 'pp-row' },
         h('div', { class: 'pp-rinfo' }, h('b', { text: pp.label }),
           h('small', { text: (isCuetPaper(pp) ? '50 questions (Section A + B1 or B2, your choice)' : anyFive(pp) ? '30 questions (Section A: 20, Section B: any 5 of 10)' : orUnits(pp.qs).length + ' questions') + ' · ' + sc.duration_min + ' min' + (sc.rules && +sc.rules.reading_min ? ' + ' + sc.rules.reading_min + ' min reading' : '') + ' · ' + markText(sc) }), sj ? h('small', { class: 'pp-note', text: 'This paper contains subjective questions and can\u2019t be used as a quiz test. Download this paper.' }) : nm ? h('small', { class: 'pp-note', text: nm + ' not auto-marked (no answer key to mark)' }) : null),
@@ -1285,8 +1299,12 @@ async function pagePersonal(arg) {
     h('td', {}, h('div', { class: 'pt-actions pt-nowrap' }, x.attempt_status === 'submitted' ? link('#/report/' + x.attempt_id, 'Report', 'btn') : h('button', { type: 'button', class: 'btn pri', text: 'Resume', onclick: () => { location.hash = '#/t/' + x.code; } }),
       x.attempt_status === 'submitted' && ['teachers_link', 'all_teachers'].includes(x.audience) ? h('button', { type: 'button', class: 'btn', text: 'My rank', onclick: () => showMyRank(x.test_id) }) : null)));
   drawPapers();
-  const startCard = card(h('h2', { text: 'Choose a paper' }), h('p', { class: 'pt-hint', text: 'Pick the exam, then the paper. You see the instructions and the marking scheme first; the timer starts only when you press Start.' }), examBar, paperBox);
-  if (onlyPicker) { show(modeBanner('PYP', 'Previous Year Papers', 'Every question of the real paper, with the real time and marking.'), startCard); return; }
+  const startCard = card(h('h2', { text: 'Choose a paper' }), h('p', { class: 'pt-hint', text: 'Pick the exam, then the year and the paper. You see the instructions and the marking scheme first; the timer starts only when you press Start.' }), examBar, yearBar, paperBox);
+  if (onlyPicker) { show(modeBanner('PYP', 'Previous Year Papers', 'Every question of the real paper, with the real time and marking.'), startCard);
+    try { const [b, s] = await Promise.all([TE().bank(), schemes()]); B = b; SC = s; CHN = B.chapters; if (paperBox.isConnected) drawPapers(); }
+    catch (e) { if (paperBox.isConnected) { paperBox.textContent = ''; paperBox.append(errorBox((e && e.message) || 'Check your connection and try again.', () => pagePersonal(arg))); } }
+    return;
+  }
   show(head('My Performance', 'Your tests and results stay in your own account.', link('#/modes', 'Start a new test', 'btn pri')),
     offeredCard(ov.offered),
     card(h('h2', { text: 'My tests and results' }), ov.mine.length ? resTable(ov.mine, ['Test', 'Status', 'Score', ''], mineRow, { label: 'My tests and results' }) : empty('No tests yet', 'Open Tests to start your first one.', link('#/modes', 'Tests', 'btn pri'))),

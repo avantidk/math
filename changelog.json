@@ -1,5 +1,13 @@
 [
   {
+    "v": "1179",
+    "date": "23 Dec 2026",
+    "items": [
+      "Tests > Previous Year Papers opens at once and has a year filter: choose the exam, then the year, and only that year's papers are listed (JEE Main always asks for a year; the other exams also have \"All years\").",
+      "The dashboard loads much faster for the admin account: it no longer downloads the whole question bank first."
+    ]
+  },
+  {
     "v": "1178",
     "date": "23 Dec 2026",
     "items": [

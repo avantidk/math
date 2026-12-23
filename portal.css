@@ -1364,3 +1364,11 @@ a, a:hover, a:focus, button, [role=button] { text-decoration: none !important; }
 .pt-mob { display: flex; align-items: stretch; }
 .pt-mob-cc { display: grid; place-items: center; padding: 0 12px; border: 1px solid var(--rule); border-right: 0; border-radius: 10px 0 0 10px; background: var(--paper-2, rgba(128,128,128,.08)); font-weight: 600; font-size: 14px; }
 .pt-mob .pt-in { border-radius: 0 10px 10px 0; }
+
+/* Previous Year Papers: the year filter between the exam tiles and the papers */
+.pp-years { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 16px; } .pp-years[hidden] { display: none; }
+.pp-years b { font: 700 14px/1 var(--font-body); margin-right: 4px; }
+.pp-yr { min-height: 38px; padding: 0 15px; border: 1.5px solid var(--rule); border-radius: 999px; background: var(--panel); color: var(--ink); font: 600 14px/1 var(--font-body); font-variant-numeric: tabular-nums; cursor: pointer; }
+.pp-yr:hover { border-color: var(--accent); } .pp-yr[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--panel); }
+.pp-yr:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pp-pick { margin: 0; padding: 26px 16px; text-align: center; color: var(--muted); font: 500 15px/1.4 var(--font-body); }
