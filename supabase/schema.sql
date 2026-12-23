@@ -1090,11 +1090,14 @@ language sql stable security definer set search_path = public as $$
            'target_classes', t.target_classes, 'target_streams', t.target_streams,
            'for_me', public.test_block_reason(t, me) is null, 'blocked', public.test_block_reason(t, me), 'audience', t.audience,
            'school_pending', public.approved_school(me) is null and not public.admin_of(me),
-           'max_marks', (select coalesce(sum(coalesce((e -> 'm' ->> 'c')::numeric, t.marks_correct)), 0) from jsonb_array_elements(t.questions) e),
-           'sections', (select coalesce(json_agg(json_build_object('sec', k.sec, 'type', k.type, 'sj', k.sj, 'n', k.n, 'c', k.c, 'w', k.w, 'p', k.p) order by k.first), '[]'::json) from (
+           -- a section with a choice ("attempt any 5 of 10", m.max) counts only that many questions
+           'max_marks', (select coalesce(sum(g.c * case when g.mx is null then g.n else least(g.n, g.mx) end), 0) from (
+               select e ->> 'sec' as sec, coalesce((e -> 'm' ->> 'c')::numeric, t.marks_correct) as c, (e -> 'm' ->> 'max')::integer as mx, count(*) as n
+                 from jsonb_array_elements(t.questions) e group by 1, 2, 3) g),
+           'sections', (select coalesce(json_agg(json_build_object('sec', k.sec, 'type', k.type, 'sj', k.sj, 'n', k.n, 'c', k.c, 'w', k.w, 'p', k.p, 'mx', k.mx) order by k.first), '[]'::json) from (
                select e ->> 'sec' as sec, e ->> 'type' as type, count(*) as n, coalesce((e -> 'm' ->> 'c')::numeric, t.marks_correct) as c, (e -> 'm' ->> 'w')::numeric as w,
-                      coalesce((e -> 'm' ->> 'p')::boolean, false) as p, e ->> 'sj' as sj, min(o) as first
-                 from jsonb_array_elements(t.questions) with ordinality z(e, o) group by 1, 2, 4, 5, 6, 7) k))
+                      coalesce((e -> 'm' ->> 'p')::boolean, false) as p, e ->> 'sj' as sj, (e -> 'm' ->> 'max')::integer as mx, min(o) as first
+                 from jsonb_array_elements(t.questions) with ordinality z(e, o) group by 1, 2, 4, 5, 6, 7, 8) k))
     from public.tests t
     join public.profiles me on me.id = auth.uid()
     left join public.profiles o on o.id = t.owner_id
@@ -1111,6 +1114,7 @@ declare
   v_c numeric; v_w numeric; v_p boolean; v_pp boolean; v_alt text; v_qid text; chosen text[]; keys text[];
   s_score numeric := 0; s_max numeric := 0; s_c integer := 0; s_w integer := 0; s_s integer := 0;
   v_ps jsonb; v_pexam text; mm jsonb;
+  v_max integer; v_sk text; v_lim jsonb := '{}'::jsonb; v_over boolean;   -- a section with a choice ("attempt any 5 of the 10 questions")
 begin
   select * into a from public.attempts where id = p_attempt for update;
   select * into t from public.tests where id = a.test_id;
@@ -1124,6 +1128,7 @@ begin
     v_c := coalesce((q -> 'm' ->> 'c')::numeric, t.marks_correct);
     v_w := (q -> 'm' ->> 'w')::numeric;
     v_p := coalesce((q -> 'm' ->> 'p')::boolean, false);
+    v_max := (q -> 'm' ->> 'max')::integer;   -- only this many answers of the section count (JEE Main 2021 to 2024, Section B: any 5 of 10)
     v_pp := coalesce((q -> 'm' ->> 'pp')::boolean, false);   -- step marking (CBSE Sections B to E): marks for each correct option, 0 if a wrong one is ticked
     -- answers are saved under p1, p2, ... (the position); older attempts used the question id
     r := coalesce(a.answers -> ('p' || i) -> 'r', a.answers -> (q->>'id') -> 'r');
@@ -1141,18 +1146,42 @@ begin
       mm := public.scheme_rule(v_ps, q, v_type);
       if mm is not null then
         v_c := coalesce((mm ->> 'c')::numeric, v_c); v_w := coalesce((mm ->> 'w')::numeric, 0);
-        v_p := coalesce((mm ->> 'p')::boolean, false); v_pp := coalesce((mm ->> 'pp')::boolean, false);
+        v_p := coalesce((mm ->> 'p')::boolean, false); v_pp := coalesce((mm ->> 'pp')::boolean, false); v_max := (mm ->> 'max')::integer;
       end if;
     end if;
     if coalesce(v_pexam, '') ilike 'CBSE%' then v_w := 0; end if;   -- CBSE: a wrong answer never loses marks
-    s_max := s_max + v_c;
     v_resp := case jsonb_typeof(r)
                 when 'array'  then (select string_agg(distinct upper(trim(x)), ',' order by upper(trim(x))) from jsonb_array_elements_text(r) x where trim(x) <> '')   -- an option ticked twice counts once
                 when 'string' then nullif(upper(trim(r #>> '{}')), '')
                 when 'number' then r::text
                 else null end;
+    -- a section with a choice: the maximum marks count v_max questions, and so do the student's answers (the first v_max answered ones; the test screen
+    -- does not let the student answer more). A BONUS question that was answered uses one of the v_max places; one left blank gives its marks only in a free place.
+    v_over := false;
+    if v_max is not null then
+      v_sk := coalesce(q ->> 'sec', '');
+      if not v_lim ? v_sk then
+        v_lim := v_lim || jsonb_build_object(v_sk, jsonb_build_object('n', 0, 'u', 0, 'f', greatest(v_max - (
+          select count(*) from jsonb_array_elements(t.questions) with ordinality z(e, o)
+           where coalesce(e ->> 'sec', '') = v_sk
+             and coalesce(trim(coalesce(a.answers -> ('p' || o) ->> 'r', a.answers -> (e ->> 'id') ->> 'r')), '') not in ('', '[]')), 0)));
+      end if;
+      v_lim := jsonb_set(v_lim, array[v_sk, 'n'], to_jsonb((v_lim -> v_sk ->> 'n')::integer + 1));
+      if (v_lim -> v_sk ->> 'n')::integer <= v_max then s_max := s_max + v_c; end if;
+      if v_resp is not null then
+        v_lim := jsonb_set(v_lim, array[v_sk, 'u'], to_jsonb((v_lim -> v_sk ->> 'u')::integer + 1));
+        v_over := (v_lim -> v_sk ->> 'u')::integer > v_max;
+      elsif v_key = 'BONUS' then
+        v_over := (v_lim -> v_sk ->> 'f')::integer <= 0;
+        if not v_over then v_lim := jsonb_set(v_lim, array[v_sk, 'f'], to_jsonb((v_lim -> v_sk ->> 'f')::integer - 1)); end if;
+      end if;
+    else
+      s_max := s_max + v_c;
+    end if;
     v_marks := 0;
-    if v_key = 'BONUS' and not coalesce((q ->> 'nk')::boolean, false) then
+    if v_over then
+      v_status := 'skipped';   -- more answers than the section allows: this one is not counted
+    elsif v_key = 'BONUS' and not coalesce((q ->> 'nk')::boolean, false) then
       v_status := 'correct'; v_marks := v_c;   -- a BONUS question: every student gets the full marks, answered or not (owner's rule)
     elsif v_resp is null or v_key = '' or coalesce((q ->> 'nk')::boolean, false) or v_type = 'WRITTEN' then
       v_status := 'skipped';   -- not answered, or no answer key available (c = 0 for these): never marked right or wrong
@@ -1281,7 +1310,7 @@ begin
     'answers', a.answers, 'tab_switches', a.tab_switches,
     'saved_at', a.saved_at,   -- time of the last save: the browser puts back its offline copy only when that copy is newer
     'questions', (select json_agg(json_build_object('id', 'p' || o, 'type', e->>'type', 'q', e->'q', 'o', e->'o', 'f', e->'f', 'tp', e->>'tp',
-                                                    's', e->>'s', 'sec', e->>'sec', 'sj', e->>'sj', 'mc', e->'m'->'c', 'mw', e->'m'->'w', 'mp', e->'m'->'p', 'mpp', e->'m'->'pp',
+                                                    's', e->>'s', 'sec', e->>'sec', 'sj', e->>'sj', 'mc', e->'m'->'c', 'mw', e->'m'->'w', 'mp', e->'m'->'p', 'mpp', e->'m'->'pp', 'mx', e->'m'->'max',
                                                     'alt', case when e ? 'alt' then json_build_object('type', e->'alt'->>'type', 'q', e->'alt'->'q', 'o', e->'alt'->'o', 'f', e->'alt'->'f') end)
                                   order by o) from jsonb_array_elements(t.questions) with ordinality as x(e, o)));
 end $$;
@@ -2353,6 +2382,7 @@ $$;
 --   c = marks for a correct answer, w = marks LOST for a wrong answer (positive number; MSQ: for a selection with any wrong option),
 --   p = JEE Advanced partial marking (MSQ, no wrong option chosen: 1 mark per correct option chosen, all of them = c),
 --   pp = CBSE step marking (an equal share of c for each correct option; any wrong option = 0).
+--   max = (in "sections" only) how many questions of the section count: JEE Main 2021 to 2024, Section B, "attempt any 5 of the 10" = {"c": 4, "w": 1, "max": 5}.
 --   CBSE papers (exam starting 'CBSE') never lose marks: w is always 0.
 -- The owner adds or updates a paper's scheme with the paper upload, from the SQL Editor or as the admin:
 --   select public.admin_set_paper_scheme('<paper key, as in papers/<key>.json>', 'JEE Advanced', 2019,
@@ -2431,7 +2461,8 @@ begin
     -- the marking scheme is stamped on every question, so the marks cannot be changed from the browser
     select coalesce(jsonb_agg(case when x.mm is null then x.e else x.e || jsonb_build_object('m', jsonb_build_object('c', (x.mm ->> 'c')::numeric,
              'w', case when coalesce(v_pexam, p_exam, '') ilike 'CBSE%' then 0 else (x.mm ->> 'w')::numeric end,
-             'p', coalesce((x.mm ->> 'p')::boolean, false), 'pp', coalesce((x.mm ->> 'pp')::boolean, false))) end order by x.o), '[]'::jsonb)
+             'p', coalesce((x.mm ->> 'p')::boolean, false), 'pp', coalesce((x.mm ->> 'pp')::boolean, false))
+             || case when x.mm ? 'max' then jsonb_build_object('max', (x.mm ->> 'max')::integer) else '{}'::jsonb end) end order by x.o), '[]'::jsonb)
       into qs from (select e, o, case when e ? 'nk' and (e ->> 'nk')::boolean then '{"c": 0, "w": 0}'::jsonb else public.scheme_rule(v_rules, e) end as mm
                       from jsonb_array_elements(p_questions) with ordinality z(e, o)) x;
     dur := coalesce(p_duration_min, (v_rules ->> 'duration_min')::integer, sc.duration_min);

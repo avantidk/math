@@ -1070,7 +1070,7 @@ async function pageMyTests() {
   const preview = async t => { const { data, error } = await sb().from('tests').select('title,questions').eq('id', t.id).single(); if (error) { toast(error.message); return; } previewQs(data.title, data.questions, true); };
   const rename = async t => { const nt = await promptBox('Rename test', 'Title', t.title); if (!nt || nt === t.title) return; const { error } = await sb().from('tests').update({ title: nt }).eq('id', t.id); if (error) toast('Could not rename: ' + error.message); else { toast('Test renamed'); pageMyTests(); } };
   /* the question IDs of a test: the same export / share menu as Saved worksheets */
-  const idsOf = async t => { const { data, error } = await sb().from('tests').select('questions').eq('id', t.id).single(); if (error) { toast(error.message); return null; } const qs = data.questions || [], pos = +t.marks_correct || 0; t._max = qs.reduce((a, q) => a + (q.mc != null && q.mc !== '' ? +q.mc : pos), 0); /* the real maximum: every question's own marks */ return qs.map(q => q.id).filter(Boolean); };
+  const idsOf = async t => { const { data, error } = await sb().from('tests').select('questions').eq('id', t.id).single(); if (error) { toast(error.message); return null; } const qs = data.questions || [], pos = +t.marks_correct || 0; const nSec = {}; t._max = qs.reduce((a, q) => { const m = q.m || {}, c = q.mc != null && q.mc !== '' ? +q.mc : m.c != null ? +m.c : pos, k = q.sec || ''; if (+m.max) { nSec[k] = (nSec[k] || 0) + 1; if (nSec[k] > +m.max) return a; } return a + c; }, 0); /* the real maximum: every question's own marks; "any 5 of 10" counts 5 */ return qs.map(q => q.id).filter(Boolean); };
   /* the line under the title of an exported test: questions, time, marks, +/- marking and the date it was created */
   const infoOf = t => { const n = +t.n_questions || 0, pos = +t.marks_correct || 0, neg = +t.marks_wrong || 0, mx = t._max != null ? t._max : n * pos; /* the test's own maximum (every question's own marks, set by idsOf), not questions x the default marks */ return ['Questions: ' + n, 'Time: ' + t.duration_min + ' min', 'Maximum marks: ' + num(mx, 2), 'Marking: +' + num(pos, 2) + ' / \u2212' + num(neg, 2), 'Date: ' + day(t.created_at)]; };
   /* under the title: class, batch and school, e.g. "11 · JEE · All schools" */
@@ -1109,8 +1109,15 @@ const PAPER_LABEL = { 'JEE Main': 'JEE Main', 'JEE Advanced': 'JEE Advanced', 'I
 const PAPER_LOGO = { 'JEE Main': 'jee-main', 'JEE Advanced': 'jee-advanced', 'IIT-JEE': 'iit-jee', 'AIEEE': 'aieee', 'KCET': 'kcet', 'NDA': 'nda', 'IAT': 'iat', 'CBSE 12': 'cbse', 'CUET-UG': 'cuet-ug', 'IIT JAM': 'iit-jam' };
 const examOfQ = x => x.e === 'JAM' ? 'IIT JAM' : x.e === 'CBSE' ? 'CBSE 12' : /^CUET/.test(x.e || '') ? 'CUET-UG' : x.e === 'KCET' ? 'KCET' : x.e === 'IAT' ? 'IAT' : x.e === 'NDA' ? 'NDA' : x.e === 'Adv' ? (x.y < 2013 ? 'IIT-JEE' : 'JEE Advanced') : (x.y < 2013 ? 'AIEEE' : 'JEE Main');
 /* a past paper in its real order: by the printed question number when every question has one (the bank order otherwise). Never shuffled. */
-const qnoOf = q => { const m = /^\s*(\d+)/.exec(String(q && q.n != null ? q.n : '')); return m ? +m[1] : null; };
-const paperOrder = list => { const l = (list || []).map((q, i) => [q, i, qnoOf(q)]); return (l.every(x => x[2] != null) ? l.sort((a, b) => a[2] - b[2] || a[1] - b[1]) : l).map(x => x[0]); };
+const qnoOf = q => { const v = q && (q.qn != null ? q.qn : q.n), m = /^\s*(\d+)/.exec(String(v != null ? v : '')); return m ? +m[1] : null; };   /* qn: the paper's own number (the bank's light rows carry qn, full records n) */
+const paperOrder = list => {
+  const l = (list || []).map((q, i) => [q, i, qnoOf(q)]);
+  if (!l.every(x => x[2] != null)) return l.map(x => x[0]);
+  l.sort((a, b) => a[2] - b[2] || String(a[0].i || '').localeCompare(String(b[0].i || '')) || a[1] - b[1]);   /* same number: the parts (a), (b) or the OR choice, in that order */
+  const secs = l.map(x => String(x[0].sec || '')), split = secs.some((s, i) => i && s !== secs[i - 1] && secs.indexOf(s) < i);
+  if (split) { const first = [...new Set(secs)].sort(); l.sort((a, b) => first.indexOf(String(a[0].sec || '')) - first.indexOf(String(b[0].sec || ''))); }   /* numbers that run across the sections (JEE Main 2020): Section A first, then Section B, as in the real exam */
+  return l.map(x => x[0]);
+};
 /* Time and marking of every exam come from the database (table marking_schemes, one row per exam and effective year, so a yearly change never
    touches old results). These are used only if that table cannot be read. */
 const SCHEME_FALLBACK = {
@@ -1213,6 +1220,7 @@ async function pagePersonal(arg) {
   let exam = PAPER_EXAMS.find(e => papersOf(B, e).length) || PAPER_EXAMS[0];
   const paperBox = h('div', { class: 'pp-rows' }), examBar = h('div', { class: 'pp-exgrid', role: 'group', 'aria-label': 'Exam' });
   const SC = await schemes();
+  const anyFive = pp => pp.qs.length === 30 && pp.qs[0].y >= 2021 && pp.qs[0].y <= 2024 && schemeExam(exam) === 'JEE Main';   /* JEE Main 2021 to 2024: 20 MCQ + any 5 of 10 numerical questions = 100 marks (the paper's own scheme sets the limit) */
   const startPaper = async (paper, btn) => {
     const ex = schemeExam(paper.exam), sc = SC[ex] || SC['JEE Main'], rule = mcqRule(sc);
     let qs = [], list = paper.qs, label = paper.label;   /* the real paper: its own numbering, sections and order, never shuffled or regrouped */
@@ -1256,7 +1264,7 @@ async function pagePersonal(arg) {
     papersOf(B, exam).forEach(pp => { const nm = pp.qs.filter(q => !gradable(q) && !subjNoQuiz(q)).length, sj = exam !== 'CBSE 12' && pp.qs.some(q => q.t === 'Subjective');   /* a paper with subjective questions (not CBSE) cannot be a quiz: download only */
       paperBox.append(h('div', { class: 'pp-row' },
         h('div', { class: 'pp-rinfo' }, h('b', { text: pp.label }),
-          h('small', { text: (isCuetPaper(pp) ? '50 questions (Section A + B1 or B2, your choice)' : orUnits(pp.qs).length + ' questions') + ' · ' + sc.duration_min + ' min' + (sc.rules && +sc.rules.reading_min ? ' + ' + sc.rules.reading_min + ' min reading' : '') + ' · ' + markText(sc) }), sj ? h('small', { class: 'pp-note', text: 'This paper contains subjective questions and can\u2019t be used as a quiz test. Download this paper.' }) : nm ? h('small', { class: 'pp-note', text: nm + ' not auto-marked (no answer key to mark)' }) : null),
+          h('small', { text: (isCuetPaper(pp) ? '50 questions (Section A + B1 or B2, your choice)' : anyFive(pp) ? '30 questions (Section A: 20, Section B: any 5 of 10)' : orUnits(pp.qs).length + ' questions') + ' · ' + sc.duration_min + ' min' + (sc.rules && +sc.rules.reading_min ? ' + ' + sc.rules.reading_min + ' min reading' : '') + ' · ' + markText(sc) }), sj ? h('small', { class: 'pp-note', text: 'This paper contains subjective questions and can\u2019t be used as a quiz test. Download this paper.' }) : nm ? h('small', { class: 'pp-note', text: nm + ' not auto-marked (no answer key to mark)' }) : null),
         h('div', { class: 'pp-ract' },
           h('button', { type: 'button', class: 'pp-pdf', title: 'Download or share this paper', 'aria-label': 'Download or share ' + pp.label, 'aria-haspopup': 'menu', html: IC.share, onclick: e => paperMenu(e.currentTarget, pp) }),
           sj ? null : h('button', { type: 'button', class: 'btn pri pp-att', title: 'Opens the instructions first; the timer starts when you press Start', onclick: e => startPaper(pp, e.currentTarget) }, 'Attempt Now')))); });
@@ -1707,7 +1715,7 @@ async function markingSheet(attemptId, title) {
     doc.setFont('helvetica', 'bold'); doc.setFontSize(12); doc.text('Marking scheme', M, y); y += 6; doc.setFontSize(10);
     const cols = [M, 90, 112, 150]; ['Question type', 'Questions', 'Correct', 'Wrong'].forEach((h2, i) => doc.text(h2, cols[i], y)); y += 2; doc.line(M, y, W - M, y); y += 5; doc.setFont('helvetica', 'normal');
     secs.forEach(x => { room(7); const un = +x.c === 0;
-      doc.text(lat(x.sj ? 'Subjective (pick the final answer)' : TYPE_NAME[x.type] || x.type).slice(0, 44), cols[0], y); doc.text(String(x.n), cols[1], y);
+      doc.text(lat(x.sj ? 'Subjective (pick the final answer)' : TYPE_NAME[x.type] || x.type).slice(0, 44), cols[0], y); doc.text(String(x.n) + (+x.mx ? ' (any ' + x.mx + ')' : ''), cols[1], y);
       doc.text(un ? 'not marked' : '+' + num(x.c, 2) + (x.p ? ' (partial marks)' : ''), cols[2], y);
       doc.text(un ? '-' : (x.w != null ? (+x.w ? '-' + num(x.w, 2) : '0') : (x.type === 'MCQ' || x.type === 'Matching') && +t.marks_wrong ? '-' + num(t.marks_wrong, 2) : '0'), cols[3], y); y += 6; });
     y += 4;
@@ -2234,7 +2242,7 @@ async function pageTake(code) {
     h('div', { class: 'pt-stats' }, stat('Questions', info.n_questions), stat('Time', info.duration_min + ' min' + (+info.reading_min ? ' + ' + info.reading_min + ' min reading' : '')), stat('Maximum marks', num(info.max_marks != null ? info.max_marks : info.marks_correct * info.n_questions, 2))),
     schemeTable(info),
     h('h2', { text: 'Instructions' }),
-    h('ul', { class: 'pt-feats' }, (+info.reading_min ? ['Reading time: the first ' + info.reading_min + ' minutes are only for reading. You can go through all the questions, but you cannot type, tick or select any answer. After that the writing time of ' + info.duration_min + ' minutes (' + num(info.duration_min / 60, 1).replace(/\.0$/, '') + ' hours) starts and you can answer.'] : []).concat(['The timer starts when you press Start. It counts only while this page is open and online: if your internet or power goes it pauses, and when you open the test again it carries on from where it stopped, with your saved answers.', 'Your answers are saved automatically every few seconds. If your internet drops, keep going: they are saved again when it returns.', 'Use "Mark for review" to come back to a question. Marked questions with an answer are still marked.', 'Stay on the test in full screen. Switching to another tab or app, or leaving full screen, gives a warning. At 5 warnings the test is submitted automatically.', 'The test submits by itself when the time is up, and also if it is not finished within twice its time after you start. The correct answers open when the full exam time is over.']).map(x => h('li', { text: x }))),
+    h('ul', { class: 'pt-feats' }, (info.sections || []).filter(x => +x.mx).map(x => (/^section\b/i.test(x.sec) ? x.sec : 'Section ' + x.sec) + ' has ' + x.n + ' questions: answer any ' + x.mx + ' of them, as in the real exam. After ' + x.mx + ' answers the others are locked; to change your choice, open an answered one and press Clear response.').concat(+info.reading_min ? ['Reading time: the first ' + info.reading_min + ' minutes are only for reading. You can go through all the questions, but you cannot type, tick or select any answer. After that the writing time of ' + info.duration_min + ' minutes (' + num(info.duration_min / 60, 1).replace(/\.0$/, '') + ' hours) starts and you can answer.'] : []).concat(['The timer starts when you press Start. It counts only while this page is open and online: if your internet or power goes it pauses, and when you open the test again it carries on from where it stopped, with your saved answers.', 'Your answers are saved automatically every few seconds. If your internet drops, keep going: they are saved again when it returns.', 'Use "Mark for review" to come back to a question. Marked questions with an answer are still marked.', 'Stay on the test in full screen. Switching to another tab or app, or leaving full screen, gives a warning. At 5 warnings the test is submitted automatically.', 'The test submits by itself when the time is up, and also if it is not finished within twice its time after you start. The correct answers open when the full exam time is over.']).map(x => h('li', { text: x }))),
     h('p', { class: 'pt-hint', text: 'Signed in as ' + (P().full_name || P().email || P().avanti_id) + (P().school ? ' · ' + P().school : '') }),
     startBtn)));
 }
@@ -2251,7 +2259,7 @@ function schemeTable(info) {
   const noNeg = secs.every(x => +x.c === 0 || (x.w != null ? !+x.w : !+info.marks_wrong));   /* no negative marking anywhere: the Wrong column is left out */
   if (!secs.length) return h('p', { class: 'pt-hint', text: 'Correct +' + num(info.marks_correct, 2) + ' · wrong −' + num(info.marks_wrong, 2) });
   const row = x => { const unmarked = +x.c === 0;
-    return h('tr', {}, h('th', { scope: 'row', text: x.sj ? (/^[1-4]$/.test(String(x.sec || '')) ? 'Section ' + x.sec + ' · ' : '') + 'Subjective (pick the final answer)' : /^[A-E]$/.test(String(x.sec || '')) && SEC_NAME[x.sec] ? SEC_NAME[x.sec] : x.sec === '4' ? (x.type === 'Matching' ? 'Section 4 · Matching' : 'Section 4 · 2 Para questions with 2 parts each') : x.sec && SEC_NAME[x.sec] ? SEC_NAME[x.sec] : (x.sec ? 'Section ' + String(x.sec).replace(/^section\s*/i, '') + ' · ' : '') + (TYPE_NAME[x.type] || x.type) }), h('td', { class: 'pt-num', text: String(x.n) }),
+    return h('tr', {}, h('th', { scope: 'row', text: x.sj ? (/^[1-4]$/.test(String(x.sec || '')) ? 'Section ' + x.sec + ' · ' : '') + 'Subjective (pick the final answer)' : /^[A-E]$/.test(String(x.sec || '')) && SEC_NAME[x.sec] ? SEC_NAME[x.sec] : x.sec === '4' ? (x.type === 'Matching' ? 'Section 4 · Matching' : 'Section 4 · 2 Para questions with 2 parts each') : x.sec && SEC_NAME[x.sec] ? SEC_NAME[x.sec] : (x.sec ? 'Section ' + String(x.sec).replace(/^section\s*/i, '') + ' · ' : '') + (TYPE_NAME[x.type] || x.type) }), h('td', { class: 'pt-num', text: String(x.n) + (+x.mx ? ' (attempt any ' + x.mx + ')' : '') }),
       h('td', { class: 'pt-num', text: unmarked ? 'not marked' : '+' + num(x.c, 2) + (x.p ? ' (partial marks possible)' : /^[B-E]$/.test(String(x.sec || '')) ? ' (a share for each correct step; 0 if a wrong step is ticked)' : '') }),
       noNeg ? null : h('td', { class: 'pt-num', text: unmarked ? '—' : x.w != null ? (+x.w ? '−' + num(x.w, 2) : '0') : (x.type === 'MCQ' || x.type === 'Matching') ? (+info.marks_wrong ? '−' + num(info.marks_wrong, 2) : '0') : '0' })); };
   const unm = secs.filter(x => +x.c === 0).reduce((a, x) => a + x.n, 0);
@@ -2325,6 +2333,9 @@ function runExam(d) {
 
   const filled = a => (Array.isArray(a.r) ? a.r.length > 0 : String(a.r).trim() !== '');
   const stateOf = a => (a.m ? (filled(a) ? 'am' : 'mk') : filled(a) ? 'ans' : a.v ? 'na' : 'nv');
+  /* a section with a choice ("attempt any 5 of the 10 questions", JEE Main 2021 to 2024): after mx answers the other questions of the section are locked until one answer is cleared */
+  const inSecOf = q => qs.filter(z => z.sec === q.sec), doneIn = q => inSecOf(q).filter(z => filled(ans[z.id])).length;
+  const locked = q => +q.mx > 0 && !filled(ans[q.id]) && doneIn(q) >= +q.mx;
   function track() { const now = Date.now(), q = qs[X.cur]; if (q) ans[q.id].t += Math.round((now - X.enter) / 1000); X.enter = now; }
   function payload() { const o = {}; qs.forEach(q => { const a = ans[q.id]; o[q.id] = { r: a.r, t: a.t, m: a.m, v: a.v, alt: a.alt || null }; }); return o; }
   function setPaused(on) {   /* no internet: the countdown waits; back online: it carries on from where it stopped */
@@ -2350,7 +2361,7 @@ function runExam(d) {
   }
   function drawPal() {
     pal.textContent = '';
-    qs.forEach((q, i) => { if (q.sec && (i === 0 || qs[i - 1].sec !== q.sec)) pal.append(h('div', { class: 'ex-psec', text: secLabel(q) })); pal.append(h('button', { type: 'button', class: 'ex-p ' + stateOf(ans[q.id]) + (i === X.cur ? ' cur' : ''), text: i + 1, 'aria-label': 'Question ' + (i + 1) + ': ' + { ans: 'answered', na: 'not answered', nv: 'not visited', mk: 'marked for review', am: 'answered and marked' }[stateOf(ans[q.id])], onclick: () => go(i) })); });
+    qs.forEach((q, i) => { if (q.sec && (i === 0 || qs[i - 1].sec !== q.sec)) pal.append(h('div', { class: 'ex-psec', text: secLabel(q) + (+q.mx ? ' \u00b7 any ' + q.mx + ' (' + doneIn(q) + ' answered)' : '') })); pal.append(h('button', { type: 'button', class: 'ex-p ' + stateOf(ans[q.id]) + (i === X.cur ? ' cur' : ''), text: i + 1, 'aria-label': 'Question ' + (i + 1) + ': ' + { ans: 'answered', na: 'not answered', nv: 'not visited', mk: 'marked for review', am: 'answered and marked' }[stateOf(ans[q.id])], onclick: () => go(i) })); });
   }
   function go(i) { track(); X.cur = Math.max(0, Math.min(qs.length - 1, i)); root.classList.remove('pal-open'); draw(); save(); }
   function draw() {
@@ -2392,10 +2403,11 @@ function runExam(d) {
       return input;
     };
     if (q0.sec) { const inSec = qs.filter(z => z.sec === q0.sec), k = inSec.indexOf(q0) + 1;
-      main.append(h('div', { class: 'ex-sech', role: 'heading', 'aria-level': '2' }, h('b', { text: secLabel(q0) }), h('span', { text: 'Question ' + k + ' of ' + inSec.length + ' in this section' }))); }
+      main.append(h('div', { class: 'ex-sech', role: 'heading', 'aria-level': '2' }, h('b', { text: secLabel(q0) }), h('span', { text: 'Question ' + k + ' of ' + inSec.length + ' in this section' + (+q0.mx ? ' \u00b7 attempt any ' + q0.mx : '') }))); }
     main.append(h('div', { class: 'ex-qh' }, h('strong', { text: 'Question ' + (X.cur + 1) + ' of ' + qs.length }), badge(q.sj ? 'Subjective' : isParaText(q.q) ? 'Para' : /^[1-4]$/.test(String(q.sec || '')) ? secLabel(q) : (q.sec ? (/^section\b/i.test(String(q.sec)) ? q.sec : 'Section ' + q.sec) + ' · ' : '') + (q.type === 'WRITTEN' ? 'Written question' : q.type === 'MSQ' ? 'MSQ: one or more correct' : q.type === 'Numerical' ? 'Numerical answer' : q.type === 'SUBJ' ? 'Written question: pick the final answer' : 'MCQ: one correct')),
       h('span', { class: 'pt-hint', text: (q.mc != null && +q.mc === 0) ? 'Not auto-marked' : '+' + num(q.mc != null ? q.mc : d.marks_correct, 2) + (() => { const w = q.mw != null ? +q.mw : (q.type === 'MCQ' ? +d.marks_wrong : 0); return w ? ' / −' + num(w, 2) : ''; })() + (q.mp ? ' · partial marks' : '') + (q0.mpp ? ' · step marks: tick every correct step, a wrong tick gives 0' : '') }),
       X.qtEl = h('span', { class: 'ex-qtime', title: 'Time spent on this question', 'aria-label': 'Time on this question' })),
+      locked(q0) ? h('p', { class: 'pt-note ex-lock', role: 'status', text: 'You have already answered ' + q0.mx + ' questions of this section, and only ' + q0.mx + ' are allowed. To answer this one, open an answered question of this section and press Clear response.' }) : '',
       ...(q0.alt ? [h('div', { class: 'ex-half' }, h('b', { class: 'ex-halfl', text: 'Question (A)' }), h('div', { class: 'ex-q', html: qText(q0.q, true) }), figure(q0.f) || '', buildInput(q0, 'A')),
         h('div', { class: 'ex-or', role: 'separator' }, h('b', { text: 'OR' }), h('span', { text: 'Answer only one of the two. Answering one clears the other.' })),
         h('div', { class: 'ex-half' }, h('b', { class: 'ex-halfl', text: 'Question (B)' }), h('div', { class: 'ex-q', html: qText(q0.alt.q, true) }), figure(q0.alt.f) || '', buildInput(Object.assign({}, q0, q0.alt), 'B'))]
@@ -2406,6 +2418,7 @@ function runExam(d) {
         h('button', { type: 'button', class: 'btn ex-mk', text: a.m ? 'Unmark review' : 'Mark for review & next', onclick: () => { a.m = !a.m; X.dirty = true; if (a.m && X.cur < qs.length - 1) go(X.cur + 1); else { draw(); save(); } } }),
         h('button', { type: 'button', class: 'btn pri', text: X.cur < qs.length - 1 ? 'Save & next ›' : 'Save', onclick: () => { X.dirty = true; if (X.cur < qs.length - 1) go(X.cur + 1); else { save(true); toast('Saved. Press Submit when you are done.'); } } })));
     drawPal(); mathIn(main).then(() => { if (window.AvantiOpts && main.isConnected) main.querySelectorAll('.ex-opts').forEach(el => { try { window.AvantiOpts.layout(el); } catch (e) { /* the built-in layout stays */ } }); }); tickQ();   /* measured again once the maths is drawn */
+    if (locked(q0)) main.querySelectorAll('input, .ex-expand').forEach(el => { el.disabled = true; });
     if (reading()) main.querySelectorAll('input, .ex-expand, .ex-mk, .ex-nav .btn:not(.pri):not(:first-child)').forEach(el => { el.disabled = true; });   /* reading time: look, but no answering */
   }
   /* reading time (CBSE: the first minutes of the test are only for reading, nothing can be answered); the writing time follows */
