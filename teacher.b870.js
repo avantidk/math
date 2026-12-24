@@ -38,6 +38,10 @@ function applyOos() {
   window.__oosInfo = () => ({ n: BANK.qs.length, all: BANK.all.length, oo: BANK.qs.filter(q => q.oo).length, subs: SUBS.length });
 }
 let KATEX_P = null;
+/* the maths fonts are all loaded BEFORE a page is measured (big brackets and integrals use fonts of their own: measured without them, the page came out
+   shorter than it prints and its last lines ran into the foot). At most 6 seconds; a font that fails is skipped */
+let KFONTS = null;
+const mathReady = async () => { await KATEX_P; if (!KFONTS) KFONTS = Promise.race([Promise.all([...document.fonts].filter(f => /KaTeX/.test(f.family)).map(f => f.load().catch(() => null))), new Promise(r => setTimeout(r, 6000))]); await KFONTS; };
 let BANK = null, BYID = new Map(), CHMAP = new Map(), downloads = { save: o => new Promise(res => { const blob = o.data instanceof Blob ? o.data : new Blob([o.data]); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = o.filename || 'download'; document.body.appendChild(a); a.click(); setTimeout(() => { a.remove(); res(true); }, 1500); setTimeout(() => { URL.revokeObjectURL(a.href); }, 120000); }) };   /* the address stays alive for two minutes: a big file must not be cut off while the browser is still saving it */ /* plain browser download until (and unless) the Claude runtime offers its own */
 
 /* ---------- permissions ----------
@@ -146,7 +150,7 @@ function pyqLabel(q) {
   if (q.e === 'Adv') { const m = /Paper\s*(\d)/i.exec(p); return (exOf(q) === 'IIT' ? 'IIT-JEE' : 'JEE ADV') + (m ? ' P' + m[1] : '') + (y ? ' ' + y : ''); }
   if (q.e === 'NDA') { const m = /\((NDA[^)]*)\)/.exec(p); return (m ? m[1] : 'NDA') + (y ? ' ' + y : ''); }
   if (q.e === 'CBSE') return 'CBSE Class 12 ' + (y || '') + (p ? ' (' + p.replace(/^CBSE\.12\.\d{4}\./, '') + ')' : '');
-  return q.e + (y ? ' ' + y : '');
+  return ({ CUET: 'CUET-UG', JAM: 'IIT JAM' }[q.e] || q.e) + (y ? ' ' + y : '');
 }
 function tagText(q) { if (q._srcOnly && q.s !== 'P') return '';   /* dashboard list exports: only past-paper questions carry their paper (exam, date, shift) */
   if (q._lvOnly) return '[L' + practiceLevel(q) + ']';   /* PYQ question paper: every question is from the same paper, so only the level is shown */
@@ -169,14 +173,14 @@ function matchParts(text) {
 }
 function matchTable(m) {
   const n = Math.max(m.left.length, m.right.length), rows = [];
-  for (let i = 0; i < n; i++) rows.push(h('tr', {}, h('td', { text: m.left[i] || '' }), h('td', { text: m.right[i] || '' })));
+  for (let i = 0; i < n; i++) rows.push(h('tr', {}, h('td', { html: boldHtml(m.left[i] || '') }), h('td', { html: boldHtml(m.right[i] || '') })));
   /* the column with the longer items gets more room (a column of short answers like "(1) 1" stays narrow) */
   const wlen = a => Math.max(8, ...a.map(x => String(x).replace(/\\[a-zA-Z]+/g, 'x').replace(/[{}\\^_]/g, '').length)), la = wlen(m.left), lb = wlen(m.right), wa = Math.max(34, Math.min(82, Math.round(100 * la / (la + lb))));
   return h('table', { class: 'mtab' }, h('colgroup', {}, h('col', { style: 'width:' + wa + '%' }), h('col', { style: 'width:' + (100 - wa) + '%' })), h('thead', {}, h('tr', {}, h('th', { text: m.head[0] }), h('th', { text: m.head[1] }))), h('tbody', {}, rows));
 }
 /* tall formulas (matrices, cases, chains of fractions) sitting inside a line of text overlap their neighbours in the PDF picture: give them a line of their own */
 const spaceCases = t => String(t).replace(/\\begin\{cases\}([\s\S]*?)\\end\{cases\}/g, (m, b) => { const tl = /\\(d|t)?frac|\\sqrt|\\sum|\\int|\\prod|\\lim|\\binom/.test(b); return '\\begin{cases}' + b.replace(/\\\\(?!\[)(?=[\s\S]*\S)/g, '\\\\[' + (tl ? '1.3em' : '0.55em') + ']') + '\\end{cases}'; });
-const boldHtml = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\*\*([^*\n]+?)\*\*/g, '<b>$1</b>');
+const boldHtml = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\*\*((?:\\\([\s\S]*?\\\)|[^*\n])+?)\*\*/g, '<b>$1</b>');
 /* a fraction in an exponent (x^{\frac{2}{3}}) must stay small: the \frac -> \dfrac macro would make it full size */
 const braceEnd = (s, i) => { let d = 0; for (let k = i; k < s.length; k++) { if (s[k] === '\\') { k++; continue; } if (s[k] === '{') d++; else if (s[k] === '}') { d--; if (!d) return k; } } return -1; };
 const scriptFrac = s => { s = String(s); let out = '', i = 0; while (i < s.length) { const c = s[i]; if (c === '\\') { out += s.substr(i, 2); i += 2; continue; } if ((c === '^' || c === '_') && s[i + 1] === '{') { const e = braceEnd(s, i + 1); if (e > 0) { out += c + '{' + s.slice(i + 2, e).replace(/\\frac(?![a-zA-Z])/g, '\\genfrac{}{}{0.4pt}{}') + '}'; i = e + 1; continue; } } out += c; i++; } return out; };
@@ -238,8 +242,11 @@ function mergeDisp(s, cols) {
 function paraBox(q, p) {
   const pb = h('div', { class: 'parabox' }, q._paraLab ? h('b', { class: 'parahd', text: q._paraLab }) : null, h('div', { class: 'paratx' }));
   $('.paratx', pb).insertAdjacentHTML('afterbegin', boldHtml(tallToDisplay(mergeDisp(String(q._para).replace(/\s*\{\{figure\}\}\s*/g, '\n'), p.cols))));
+  if (q._paraFig) { const fd = figDim({ i: q.i, f: q._paraFig }); pb.append(h('img', { class: 'fig', alt: 'Figure', src: figSrc(q._paraFig), width: fd ? fd.w : null, height: fd ? fd.h : null })); }
   return pb;
 }
+/* OR inside the question text (a case-study choice): "OR" (bold, centred), then the next part; also after a figure */
+const orPart = (kids, bt) => { kids.push(h('div', { class: 'qor', text: 'OR', style: 'text-align:center;font-weight:800;letter-spacing:.08em;margin:.15em 0' })); const sx = h('div', { class: 'stem' }); sx.insertAdjacentHTML('afterbegin', boldHtml(tallToDisplay(bt))); kids.push(sx); };
 function buildQ(q, n, p) {
   const maxOpt = Math.max(0, ...q.o.map(o => visW(o)));
   const longF = q.o.some(o => /\\(cdots|ldots|dots)\b/.test(o)) || maxOpt > 18 && q.o.some(o => /\\(sum|prod|int|binom)\b/.test(o));
@@ -258,11 +265,10 @@ function buildQ(q, n, p) {
   const stem = h('div', { class: 'stem' }, ...(after ? [] : tags));
   stem.insertAdjacentHTML('afterbegin', boldHtml(tallToDisplay(txt)));
   const kids = [stem];
-  if (orBits.length > 1) orBits.slice(1).forEach(bt => {   /* OR inside the question text: stem, OR (bold, centred), stem */
-    kids.push(h('div', { class: 'qor', text: 'OR', style: 'text-align:center;font-weight:800;letter-spacing:.08em;margin:.15em 0' })); const sx = h('div', { class: 'stem' }); sx.insertAdjacentHTML('afterbegin', boldHtml(tallToDisplay(bt))); kids.push(sx); });
+  orBits.slice(1).forEach(bt => orPart(kids, bt));
   if (mt) { kids.push(matchTable(mt)); if (mt.post) { const sp = h('div', { class: 'stem' }); sp.insertAdjacentHTML('afterbegin', boldHtml(tallToDisplay(mt.post))); kids.push(sp); } }
   if (hasFig(q.f)) { const fd = figDim(q); kids.push(h('img', { class: 'fig', alt: 'Figure', src: figSrc(q.f), width: fd ? fd.w : null, height: fd ? fd.h : null })); }
-  if (after) { const st2 = h('div', { class: 'stem' }, ...tags); st2.insertAdjacentHTML('afterbegin', boldHtml(tallToDisplay(after))); kids.push(st2); }
+  if (after) { const ab = after.split(/\s*\{\{OR\}\}\s*/), st2 = h('div', { class: 'stem' }, ...tags); st2.insertAdjacentHTML('afterbegin', boldHtml(tallToDisplay(ab[0]))); kids.push(st2); ab.slice(1).forEach(bt => orPart(kids, bt)); }
   if (q.o.length) kids.push(h('div', { class: 'opts ' + cls, style: q.o.some(o => /\\d?frac/.test(o)) ? 'row-gap:.8em' : '' }, q.o.map((o, i) => h('div', { class: 'opt' }, h('b', { text: '(' + 'ABCDEFGH'[i] + ')' }), h('span', { text: scriptFrac(o) })))));
   const node = h('div', { class: 'sq' }, q.pnote ? h('div', { class: 'qpnote', text: q.pnote }) : null, q.head ? h('div', { class: 'qhead', text: q.head }) : null, q.note ? h('div', { class: 'qnote', text: q.note }) : null, q._para ? paraBox(q, p) : null, q._or ? h('div', { class: 'qor', text: 'OR', style: 'flex:0 0 100%;text-align:center;font-weight:800;letter-spacing:.08em;margin:-.15em 0 -.1em' }) : null, h('div', { class: 'qn', text: (q._lab || q._no || n) + '.' }), h('div', { class: 'qb' }, kids));
   math(node);
@@ -393,7 +399,7 @@ function explSheets(items, base, host) {
     el.append(h('b', { text: it.n + '. ', style: 'color:var(--sheet-accent)' }));
     parts.forEach((t, k) => {
       if (k) { if (it.f && it.f.svg) { const fg = h('div', { style: 'margin:4px 0' }); fg.innerHTML = String(it.f.svg).replace(/<svg /, '<svg style="width:' + Math.min(it.f.w || 240, 240) + 'px;height:auto" '); el.append(fg); } }
-      if (t.trim()) el.append(h('span', { text: t.replace(/^\n+|\n+$/g, ''), style: 'white-space:pre-wrap' }));
+      if (t.trim()) el.append(h('span', { html: boldHtml(t.replace(/^\n+|\n+$/g, '').replace(/[ \t]*\n[ \t]*(\\\[)/g, '$1').replace(/(\\\])[ \t]*\n[ \t]*/g, '$1')), style: 'white-space:pre-wrap' }));
     });
     if (parts.length === 1 && it.f && it.f.svg) { const fg = h('div', { style: 'margin:4px 0' }); fg.innerHTML = String(it.f.svg).replace(/<svg /, '<svg style="width:' + Math.min(it.f.w || 240, 240) + 'px;height:auto" '); el.append(fg); }
     return el;
@@ -403,6 +409,8 @@ function explSheets(items, base, host) {
     const mk = () => { const nodes = []; if (labelled && it.lab !== last) nodes.push(h('div', { class: 'keyhead', text: it.lab })); nodes.push(build(it)); return nodes; };
     let nodes = mk(); nodes.forEach(nd => { body.append(nd); math(nd); });
     if (over() && body.children.length > nodes.length) { nodes.forEach(nd => nd.remove()); fresh(); nodes = mk(); nodes.forEach(nd => { body.append(nd); math(nd); }); }
+    /* one solution taller than the page: its picture is made smaller until it fits (never cut off at the foot), then the text a little */
+    if (over()) { const el = nodes[nodes.length - 1], sv = [...el.querySelectorAll('svg')].filter(x => !x.closest('.katex')); for (let w = 220; over() && w >= 110 && sv.length; w -= 10) sv.forEach(x => { x.style.width = Math.min(w, parseFloat(x.style.width) || w) + 'px'; }); for (let f = 11.75; over() && f >= 10; f -= 0.25) el.style.fontSize = f + 'px'; }
     last = it.lab;
   }
   return sheets;
@@ -604,6 +612,8 @@ function paginate(qs, base) {
   meas.remove(); host.remove();
   /* units: a PARA question and the questions that follow it (_pcont) always stay on one page */
   const U = []; qs.forEach((q, i) => { if (i && q._pcont) U[U.length - 1].e = i + 1; else U.push({ s: i, e: i + 1 }); });
+  /* a group too tall for one page is cut between its questions (never through a question) */
+  for (let u = 0; u < U.length; u++) { const { s, e } = U[u]; if (e - s < 2 || pickSplit(hs.slice(s, e), gap, avail - 8, base.cols)) continue; let c = s + 1; while (c < e - 1 && pickSplit(hs.slice(s, c + 1), gap, avail - 8, base.cols)) c++; U.splice(u, 1, { s, e: c }, { s: c, e }); }
   const uh = U.map(u => sum(hs.slice(u.s, u.e)) + gap * (u.e - u.s - 1));
   const ok = (a, b) => pickSplit(uh.slice(a, b), gap, avail - 8, base.cols);
   const greedy = []; let st = 0;
@@ -686,6 +696,8 @@ function paraGroups(all) {
       x.q = r.slice(m).join('\n').trim();
       if (i === 0) { x._para = r.slice(0, m).join('\n').trim(); x._paraLab = x.e === 'CBSE' ? '' : 'PARA'; } else x._pcont = 1;   /* CBSE: the case / passage is shown without the word PARA */
     });
+    /* a picture that all questions of the group share is printed once, inside the box */
+    if (rows.length > 1 && all[k]._para) { const G = all.slice(k, e), s0 = figSrc(G[0].f); if (s0 && G.every(x => figSrc(x.f) === s0)) { G[0]._paraFig = G[0].f; G.forEach(x => { x.f = null; x.q = String(x.q).replace(/\s*\{\{figure\}\}\s*/g, '\n').trim(); }); } }
     k = e;
   }
   return all;
@@ -1088,7 +1100,7 @@ function exportLib(kind) {
 }
 /* ---------- "PYQ ChapterWise PDF" and "Shift Wise PDF" tabs ---------- */
 const PDFT = { cw: { bucket: 'Main', sel: null, page: 0, v: 0, years: [], key: false }, sw: { bucket: 'Main', sel: null, page: 0, v: 0, year: 'all', key: false } };
-const BUCKET_NAME = { Main: 'JEE Main', Adv: 'JEE Advanced', KCET: 'KCET', IAT: 'IAT', NDA: 'NDA', CBSE: 'CBSE Class 12' };
+const BUCKET_NAME = { Main: 'JEE Main', Adv: 'JEE Advanced', KCET: 'KCET', IAT: 'IAT', NDA: 'NDA', CBSE: 'CBSE Class 12', CUET: 'CUET-UG', JAM: 'IIT JAM' };
 const chOrder = cc => { const c = CHMAP.get(cc); return c.cl * 100 + c.o; };
 function pyqOf(bucket) { return BANK.qs.filter(q => q.s === 'P' && q.e === bucket); }
 const cwYearOk = q => !PDFT.cw.years.length || PDFT.cw.years.includes(String(q.y));
@@ -1219,7 +1231,7 @@ window.__qbCwPptx = async function (ids, explain, opt) {
   const topics = [...tm.values()].sort((a, b) => a.o - b.o).map(t => ({ name: t.name, n: t.n }));
   const years = {}; qs.filter(q => q.s === 'P' && q.y).forEach(q => { years[q.y] = (years[q.y] || 0) + 1; });
   const nP = qs.filter(q => q.s === 'P').length, nN = qs.length - nP, ex = [...new Set(qs.filter(q => q.s === 'P').map(q => q.e))];
-  const kindLabel = nN && nP ? 'PYQs + practice' : nN ? 'Practice questions' : ex.length === 1 ? BUCKET_NAME[ex[0]] + ' PYQs' : 'JEE Main + Advanced PYQs';
+  const kindLabel = nN && nP ? 'PYQs + practice' : nN ? 'Practice questions' : ex.length === 1 ? (qs.every(q => q.y && q.y < 2013) && { Main: 'AIEEE', Adv: 'IIT-JEE' }[ex[0]] || BUCKET_NAME[ex[0]] || ex[0]) + ' PYQs' : 'JEE Main + Advanced PYQs';
   const figs = {}; for (const q of flat) if (hasFig(q.f) && !figs[q.i]) { try { figs[q.i] = await figPng(q.f); } catch (e) { /* skip the picture */ } }
   let logo = null; try { const rs = await fetch('img/ankit-logo-dark.png?v=922'); if (rs.ok) { const bl = await rs.blob(), bm = await createImageBitmap(bl), dataUrl = await new Promise(res => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.readAsDataURL(bl); }); logo = { dataUrl, w: bm.width, h: bm.height }; } } catch (e) { /* no logo file: skip */ }
   const yl = Object.keys(years).map(Number).sort((a, b) => a - b);
@@ -1737,7 +1749,7 @@ async function doExport1(kind, p0) {
   }
   const hst = exportHost();
   try {
-    await Promise.all([loadScript(CDN.h2c), kind === 'pdf' ? loadScript(CDN.pdf) : kind === 'docx' ? officeCode().then(() => loadScript(CDN.docx)) : officeCode().then(() => loadScript(CDN.pptx))]);
+    await Promise.all([mathReady(), loadScript(CDN.h2c), kind === 'pdf' ? loadScript(CDN.pdf) : kind === 'docx' ? officeCode().then(() => loadScript(CDN.docx)) : officeCode().then(() => loadScript(CDN.pptx))]);
     const pdf = kind === 'pdf' ? new window.jspdf.jsPDF({ unit: 'mm', format: 'a4' }) : null, items = [];
     for (let k = 0; k < pages.length; k++) {
       const p = pages[k]; if (multi) toast('Preparing page ' + (k + 1) + ' of ' + pages.length + '\u2026');
@@ -1763,14 +1775,23 @@ async function doExport1(kind, p0) {
 }
 /* Explanation toggle: full solutions (one file per chapter, fetched for the questions asked for), shown after the answer key on their own pages */
 function loadSolsT(ids) { return window.AvantiContent.sols(ids).catch(() => ({})); }
+/* the picture of a solution: stored in the figures file as "<id>#sol", its place in the text is {{solfig}}; the exports print it at a {{figure}} mark. A mark without a picture is dropped. */
+const solFigsT = async m => { const ids = Object.keys(m).filter(i => /\{\{solfig\}\}/.test(typeof m[i] === 'string' ? m[i] : (m[i] && m[i].t) || '')); if (!ids.length) return {}; try { return (await window.AvantiContent.figures(ids)) || {}; } catch (e) { return {}; } };
+function solPart(q, sv, F) {
+  const id = q.i;
+  let t = String((typeof sv === 'string' ? sv : sv.t) || ''), f = typeof sv === 'string' ? null : (sv.f || null);
+  if (/\{\{solfig\}\}/.test(t)) { const v = F[id + '#sol'], ok = hasFig(v); let n = 0; if (ok) f = v; t = t.replace(/\s*\{\{solfig\}\}\s*/g, () => (ok && !n++ ? '\n{{figure}}\n' : '\n')); }
+  if (q.e === 'CBSE' && !(q.o || []).length) t = t.replace(/\s*Hence, statements? [^\n]* (?:is|are) correct\.\s*$/, '');   /* written-answer sections are printed without the statements (A) to (D) of the online test */
+  return { t: t.trim(), f };
+}
 async function explItems(pages) {
-  const m = await loadSolsT([].concat(...pages.map(p => p.qs.map(q => q.i)))), out = [];
-  pages.forEach(p => { const lab = String(p.badge || p.title).replace(/\s*\u00b7\s*Page \d+ of \d+$/, ''); p.qs.forEach((q, i) => { const sv = m[q.i]; if (!sv) return; const t = typeof sv === 'string' ? sv : sv.t; if (!t || !String(t).trim()) return; out.push({ n: q._lab || q._no || i + 1 + (p.start || 0), lab, text: String(t), f: typeof sv === 'string' ? null : (sv.f || null) }); }); });
+  const want = [].concat(...pages.map(p => p.qs.map(q => q.i))), m0 = await loadSolsT(want), m = {}, out = []; want.forEach(i => { if (m0[i]) m[i] = m0[i]; }); const F = await solFigsT(m);
+  pages.forEach(p => { const lab = String(p.badge || p.title).replace(/\s*\u00b7\s*Page \d+ of \d+$/, ''); p.qs.forEach((q, i) => { const sv = m[q.i]; if (!sv) return; const x = solPart(q, sv, F); if (!x.t) return; out.push({ n: q._lab || q._no || i + 1 + (p.start || 0), lab, text: x.t, f: x.f }); }); });
   return out;
 }
 async function explForQs(qs) {
-  const m = await loadSolsT(qs.map(q => q.i)), out = [];
-  for (let k = 0; k < qs.length; k++) { const sv = m[qs[k].i]; if (!sv) continue; const t = typeof sv === 'string' ? sv : sv.t; if (!t || !String(t).trim()) continue; let fig = null; const f = typeof sv === 'string' ? null : sv.f; if (hasFig(f)) { try { fig = await figPng(f); } catch (e) { /* skip the picture */ } } out.push({ n: qs[k]._no || k + 1, text: String(t), fig }); }
+  const m0 = await loadSolsT(qs.map(q => q.i)), m = {}, out = []; qs.forEach(q => { if (m0[q.i]) m[q.i] = m0[q.i]; }); const F = await solFigsT(m);
+  for (let k = 0; k < qs.length; k++) { const sv = m[qs[k].i]; if (!sv) continue; const { t, f } = solPart(qs[k], sv, F); if (!t) continue; let fig = null; if (hasFig(f)) { try { fig = await figPng(f); } catch (e) { /* skip the picture */ } } out.push({ n: qs[k]._no || k + 1, text: String(t), fig }); }
   return out;
 }
 (function () { const st = document.createElement('style'); st.textContent = '.tglrow{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;margin:4px 0 14px}.tglrow .tgl-hl{margin:0!important;padding:0 0 0 0!important;background:transparent!important;border:0!important;box-shadow:none!important;min-height:0!important;border-radius:0!important;font-weight:600}.tglrow .tgl-hl input{left:0!important}.gd-note{border-left:4px solid var(--accent,#0e6b84);background:var(--accent-soft,#dbeef3);padding:10px 14px;border-radius:8px;margin:0 0 14px;font-weight:600}'; document.head.append(st); })();
@@ -1793,7 +1814,7 @@ async function buildEditable(kind, pages) {
   if (pages.length > 1 && pages[0].kind === 'test') pages = [Object.assign({}, pages[0], { qs: [].concat(...pages.map(p => p.qs)), start: 0, pageOf: '' })];
   await Promise.all([officeCode(), loadScript(CDN.zip), kind === 'docx' ? loadScript(CDN.docx) : loadScript(CDN.pptx)]);
   const figs = {};
-  for (const p of pages) for (const q of p.qs) if (hasFig(q.f) && !figs[q.i]) { try { figs[q.i] = await figPng(q.f); } catch (e) { /* skip the picture */ } }
+  for (const p of pages) for (const q of p.qs) { const f = q._paraFig || q.f; if (hasFig(f) && !figs[q.i]) { try { figs[q.i] = await figPng(f); } catch (e) { /* skip the picture */ } } }
   let logo = null; try { const rs = await fetch('img/ankit-logo-light.png?v=932'); if (rs.ok) { const bl = await rs.blob(), bm = await createImageBitmap(bl); logo = { data: new Uint8Array(await bl.arrayBuffer()), w: bm.width, h: bm.height, dataUrl: await new Promise(res => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.readAsDataURL(bl); }) }; } } catch (e) { /* no logo file: skip */ }
   let examLogo = null; if (pages[0].examLogo) { try { examLogo = await imgData(pages[0].examLogo); } catch (e) { /* no exam logo: skip */ } }
   const H = { CHMAP, DIFF, tagText, keyLine, figs, matchParts, expl: eItems, logo, examLogo };
@@ -2178,7 +2199,7 @@ let MK_INIT = false, MK_NODE = null;
 async function mountMaker(host) {
   if (!MK_INIT) { MK_INIT = true; const guard = e => { if (e.target.closest && e.target.closest('#guideBtn, #qbInfoBtn, #qbPop')) return; onAct(e); };   /* the dashboard handles its own top-bar buttons */
     document.addEventListener('click', guard); document.addEventListener('change', onAct); downloads = gatedDownloads(downloads); window.addEventListener('resize', rescale); }
-  await ensureDpp(); await KATEX_P;
+  await ensureDpp(); await mathReady();
   const v = MK_NODE || (MK_NODE = $('#viewLib')); host.append(v); v.hidden = false; renderLib(); setTimeout(rescale, 60); setTimeout(rescale, 400);
 }
 const keyExp = o => { const exp = !!(o.exp || o.explain); return { key: !!o.key || exp, exp }; };
@@ -2190,9 +2211,9 @@ window.AvantiTeacher = {
   /* saved worksheets: the same PDF / Word / PowerPoint export and share menu as DPPs (plan checks inside) */
   fill: (qs, o) => fillT(qs, o),   /* the text of these questions (dashboard: fetched by chapter or paper; /qbank: already there) */
   /* opts: { key, exp } or { explain }: explain (solutions / explanations) adds the answer key and then the explanations after it */
-  exportIds: async (ids, title, kind, label, info, subLine, opts) => { await ensureDpp(); await KATEX_P; await fillT(ids.map(i => BYID.get(i))); await figDims(ids.map(i => BYID.get(i))); let pages = idPages(ids, title, label, info, subLine, kind, !!(opts && opts.topics)); if (!pages.length) { toast('None of these questions is in the question bank now'); return; } if (opts) pages = pages.map(p => Object.assign({}, p, keyExp(opts))); doExport(kind, { pages, file: (opts && opts.file) || title, title, topics: !!(opts && opts.topics) }); },
-  pdfIds: async (ids, title, label, info, subLine, opts) => { await ensureDpp(); await KATEX_P; await fillT(ids.map(i => BYID.get(i))); await figDims(ids.map(i => BYID.get(i))); let pages = idPages(ids, title, label, info, subLine, 'pdf', !!(opts && opts.topics)); if (!pages.length) { toast('None of these questions is in the question bank now'); return null; } if (opts) pages = pages.map(p => Object.assign({}, p, keyExp(opts))); return pdfBlobOf({ pages, file: (opts && opts.file) || title }); },
-  shareIds: async (btn, ids, title) => { await ensureDpp(); await KATEX_P; await fillT(ids.map(i => BYID.get(i))); await figDims(ids.map(i => BYID.get(i))); const pages = idPages(ids, title); if (!pages.length) { toast('None of these questions is in the question bank now'); return; } shareFrom(btn, title, () => pdfBlobOf({ pages, file: title })); },
+  exportIds: async (ids, title, kind, label, info, subLine, opts) => { await ensureDpp(); await mathReady(); await fillT(ids.map(i => BYID.get(i))); await figDims(ids.map(i => BYID.get(i))); let pages = idPages(ids, title, label, info, subLine, kind, !!(opts && opts.topics)); if (!pages.length) { toast('None of these questions is in the question bank now'); return; } if (opts) pages = pages.map(p => Object.assign({}, p, keyExp(opts))); doExport(kind, { pages, file: (opts && opts.file) || title, title, topics: !!(opts && opts.topics) }); },
+  pdfIds: async (ids, title, label, info, subLine, opts) => { await ensureDpp(); await mathReady(); await fillT(ids.map(i => BYID.get(i))); await figDims(ids.map(i => BYID.get(i))); let pages = idPages(ids, title, label, info, subLine, 'pdf', !!(opts && opts.topics)); if (!pages.length) { toast('None of these questions is in the question bank now'); return null; } if (opts) pages = pages.map(p => Object.assign({}, p, keyExp(opts))); return pdfBlobOf({ pages, file: (opts && opts.file) || title }); },
+  shareIds: async (btn, ids, title) => { await ensureDpp(); await mathReady(); await fillT(ids.map(i => BYID.get(i))); await figDims(ids.map(i => BYID.get(i))); const pages = idPages(ids, title); if (!pages.length) { toast('None of these questions is in the question bank now'); return; } shareFrom(btn, title, () => pdfBlobOf({ pages, file: title })); },
   math: node => math(node),
   viewHandout: (x, url) => viewHandout(x, url),
   mountMaker: host => mountMaker(host)

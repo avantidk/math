@@ -819,8 +819,9 @@ const dashBank = () => BANKP || (BANKP = (async () => {
   const lk = locked();   /* Free accounts: practice questions are Premium (their text never reaches them), so the engine never offers them */
   D.rows.forEach(r => { if (lk && !r.P) return; const x = D.ix.byId.get(r.id), q = x && qbLight(x); if (q) { qs.push(q); byId.set(q.i, q); } });
   /* the IIT JAM chapters (own syllabus) are added for the tests and the downloads; JAM is not one of TE_EXAMS, so they never appear in the DPP maker */
-  meta.chapters = (meta.chapters || []).concat(D.chapters.filter(c => /^JAM\d/.test(c.chapter_code)).map(c => ({ c: c.chapter_code, n: c.chapter, cl: 'JAM', o: c.order })));
-  meta.syl = Object.assign({}, meta.syl); D.chapters.forEach(c => { if (/^JAM\d/.test(c.chapter_code)) meta.syl[c.chapter_code] = (D.topics[c.chapter_code] || []).map((t, k) => [k + 1, t.topic, t.topic_code]); });
+  const known = new Set((meta.chapters || []).map(c => c.c)), more = D.chapters.filter(c => !known.has(c.chapter_code));   /* also CUET-UG's Applied Mathematics chapters (12M29 to 12M32), which bank-meta.json does not have */
+  meta.chapters = (meta.chapters || []).concat(more.map(c => ({ c: c.chapter_code, n: c.chapter, cl: /^JAM\d/.test(c.chapter_code) ? 'JAM' : c.class, o: c.order })));
+  meta.syl = Object.assign({}, meta.syl); more.forEach(c => { if (!meta.syl[c.chapter_code]) meta.syl[c.chapter_code] = (D.topics[c.chapter_code] || []).map((t, k) => [k + 1, t.topic, t.topic_code]); });
   meta.chapters.forEach(c => chapters.set(c.c, c));
   if (C.mode() === 'full') await C.fill(qs);   /* the admin has the whole bank already: everything is filled in at once, as before */
   BANKQ = qs;

@@ -242,6 +242,8 @@ def main():
         print('NOTE: qb/data/figures.json not found: the per-chapter figure files (qb/data/fig/) were not made this time.')
     else:
         ch_of = {str(r['id']): r.get('chapter_code') for r in full['pyq']}
+        for c in set(ch_of.values()):   # a chapter without figures gets an empty file: a missing one makes boot.js download the whole figures.json
+            files.setdefault('qb/data/fig/' + safe(c) + '.json', {})
         for k, v in figs.items():
             files.setdefault('qb/data/fig/' + safe(ch_of.get(k.split('#')[0])) + '.json', {})[k] = v
     out = {p: dump(v) for p, v in files.items()}
