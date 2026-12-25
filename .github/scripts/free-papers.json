@@ -1,0 +1,82 @@
+[
+ {
+  "slug": "jee-main",
+  "exam": "JEE Main",
+  "when": "8 Apr 2026, Shift 2",
+  "mins": 75,
+  "n": 25,
+  "max": 100
+ },
+ {
+  "slug": "jee-advanced",
+  "exam": "JEE Advanced",
+  "when": "2026, Paper 2",
+  "mins": 65,
+  "n": 18,
+  "max": 60
+ },
+ {
+  "slug": "iit-jee",
+  "exam": "IIT-JEE",
+  "when": "8 Apr 2012, Paper 2",
+  "mins": 65,
+  "n": 20,
+  "max": 66
+ },
+ {
+  "slug": "aieee",
+  "exam": "AIEEE",
+  "when": "26 May 2012, Online",
+  "mins": 75,
+  "n": 30,
+  "max": 120
+ },
+ {
+  "slug": "kcet",
+  "exam": "KCET",
+  "when": "24 Apr 2026",
+  "mins": 80,
+  "n": 60,
+  "max": 60
+ },
+ {
+  "slug": "nda",
+  "exam": "NDA",
+  "when": "13 Sep 2026, NDA II",
+  "mins": 150,
+  "n": 120,
+  "max": 300.0
+ },
+ {
+  "slug": "iat",
+  "exam": "IAT",
+  "when": "7 Jun 2026",
+  "mins": 50,
+  "n": 15,
+  "max": 60
+ },
+ {
+  "slug": "cbse",
+  "exam": "CBSE Class 12",
+  "when": "2026, Set 65/1/1",
+  "mins": 180,
+  "n": 38,
+  "max": 80
+ },
+ {
+  "slug": "cuet-ug",
+  "exam": "CUET-UG",
+  "when": "14 May 2026, Shift 2",
+  "mins": 60,
+  "n": 50,
+  "max": 250
+ },
+ {
+  "slug": "iit-jam",
+  "exam": "IIT JAM",
+  "when": "15 Feb 2026, Forenoon",
+  "mins": 180,
+  "n": 60,
+  "max": 100
+ }
+]

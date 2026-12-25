@@ -1267,6 +1267,22 @@ def clock_strip():
             f'<div class="clock-grid">{cards}</div><p class="clock-fine">Dates can change: always confirm on the official website.</p></div></section>')
 
 # ---------- the home page (goes inside index.html) ----------
+# ---------- the latest paper of each exam, free and without a login (owner's order, 25 Dec 2026): free.js, free/<exam>.json (free_papers.py) ----------
+FREE = json.load(open('.github/scripts/free-papers.json', encoding='utf-8'))
+def free_tiles():
+    return '<div class="fpt-grid">' + ''.join(f'<a class="fpt" data-p="{f["slug"]}" href="free-paper#{f["slug"]}"><img class="exlogo" src="img/exams/{f["slug"]}.webp?v={VER}" alt="" width="52" height="52" loading="lazy"><b>{E(f["exam"])}</b><span>{E(f["when"])}</span><small>{f["n"]} questions &middot; {f["mins"]} min</small><i>Start free &rarr;</i></a>' for f in FREE) + '</div>'
+
+def free_page():
+    crumbs = '<a href="./">Home</a> &rsaquo; <span aria-current="page">Free papers</span>'
+    body = (band(crumbs, 'Free math test: the latest paper of every exam')
+            + f'<main id="main" class="swrap fp-wrap"><div id="fp-home"><p class="fp-lead">Choose an exam and take its latest math paper as a real timed test. No login is needed, and you see your score as soon as you submit.</p>{free_tiles()}<noscript><p>The test needs JavaScript. Please turn it on in your browser.</p></noscript></div><div id="fp" hidden></div></main>')
+    html = page('Free Math Mock Test: Latest Papers | अंक-IT', 'Take the latest JEE Main, JEE Advanced, KCET, NDA, IAT, CBSE and CUET-UG math paper as a free timed test. No login needed, and your score at once.', SITE + '/free-paper', body, 0)
+    # opts.js writes a small style element and the papers are read from this site: two additions to the page's security policy (the same as the /q/ pages)
+    html = html.replace("style-src 'self';", "style-src 'self' 'unsafe-inline';").replace("connect-src https", "connect-src 'self' https")
+    v = f'?v={VER}'
+    return html.replace('</head>', f'<link rel="stylesheet" href="katex-q.css{v}">\n<link rel="stylesheet" href="free.css{v}">\n'
+                        + ''.join(f'<script src="{x}" defer></script>\n' for x in (f'mathfit.js{v}', 'vendor/katex-0.16.22.min.js', 'vendor/katex-auto-render-0.16.22.min.js', f'opts.js{v}', f'match.js{v}', f'free.js{v}')) + '</head>', 1)
+
 def home_block():
     feats = [
      ('i-blue', svg('<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M7 9h4M7 12h7"/>'), 'NTA-style online tests', 'A full-screen test with timer, question palette, mark for review and auto-submit. Past papers, chapter-wise and full-length mocks, or a test of your own. The timer pauses if your internet or power goes.'),
@@ -1348,6 +1364,7 @@ def home_block():
 <section class="stats" aria-label="At a glance"><div class="swrap stats-in">
 <div class="stat"><b>{BANK_N}</b><span>Questions in the bank</span></div><div class="stat"><b>{STATS["_all"]["nonpyq_questions"]:,}</b><span>Non-PYQ practice questions</span></div>
 <div class="stat"><b>{len(CH)}</b><span>Chapters, {D["tot_sub"]} subtopics</span></div><div class="stat"><b>2000–2026</b><span>Past papers</span></div></div></section>
+<section class="sec sec-alt sec-free" id="free-papers"><div class="swrap"><div class="sec-head"><span class="kick">Free &middot; No login</span><h2>Try the latest paper of every exam</h2><p>Take a real paper as a timed test right now and see your score at once.</p></div>{free_tiles()}</div></section>
 <section class="sec" id="dashboard"><div class="swrap"><div class="sec-head"><span class="kick">Inside the dashboard</span><h2>See what you get after you log in</h2><p>Real screens from the dashboard: question bank, DPP builder, past papers, handouts and the online test window.</p></div>{showcase}</div></section>
 <section class="sec sec-alt" id="features"><div class="swrap"><div class="sec-head"><span class="kick">Everything in one place</span><h2>Everything you need to practise math</h2><p>Practise, test yourself and track your progress without juggling PDFs, apps and notebooks.</p></div>
 <div class="grid3">{feat_html}</div></div></section>
@@ -1471,7 +1488,7 @@ def weightage_page():
 
 
 def sitemap():
-    urls = [(SITE + '/', '1.0'), (SITE + '/maths/', '0.9'), (SITE + '/syllabus-priority/', '0.8'), (SITE + '/question-counts/', '0.6'), (SITE + '/chapter-wise-count/', '0.6'), (SITE + '/chapter-weightage/', '0.7')] + [(url(c), '0.8') for c in CH] + [(SITE + '/exams/', '0.9'), (SITE + f'/{ANA}/', '0.8'), (SITE + '/resources/important-exams/', '0.8'), (SITE + '/resources/paper-wise-analysis/', '0.8')] + [(f'{SITE}/resources/paper-wise-analysis/{e[2]}/', '0.7') for e in EXAMS + CUET_IN] + [ (SITE + '/exams/cuet/', '0.8')] + [(exam_url(e), '0.9') for e in EXAMS] + [(f'{SITE}/{ANA}/{e[2]}/', '0.8') for e in EXAMS + CUET_IN] + [(f'{SITE}/{ANA}/{e[2]}/{ANY_SLUG[c]}/', '0.6') for e in EXAMS + CUET_IN for c, d in STATS[e[0]]['chapters'].items() if not thin(d)] + [(f'{SITE}/{p}/', '0.3') for p in ('about', 'contact', 'privacy', 'terms', 'refund-policy')]
+    urls = [(SITE + '/', '1.0'), (SITE + '/maths/', '0.9'), (SITE + '/syllabus-priority/', '0.8'), (SITE + '/question-counts/', '0.6'), (SITE + '/chapter-wise-count/', '0.6'), (SITE + '/chapter-weightage/', '0.7'), (SITE + '/free-paper/', '0.8')] + [(url(c), '0.8') for c in CH] + [(SITE + '/exams/', '0.9'), (SITE + f'/{ANA}/', '0.8'), (SITE + '/resources/important-exams/', '0.8'), (SITE + '/resources/paper-wise-analysis/', '0.8')] + [(f'{SITE}/resources/paper-wise-analysis/{e[2]}/', '0.7') for e in EXAMS + CUET_IN] + [ (SITE + '/exams/cuet/', '0.8')] + [(exam_url(e), '0.9') for e in EXAMS] + [(f'{SITE}/{ANA}/{e[2]}/', '0.8') for e in EXAMS + CUET_IN] + [(f'{SITE}/{ANA}/{e[2]}/{ANY_SLUG[c]}/', '0.6') for e in EXAMS + CUET_IN for c, d in STATS[e[0]]['chapters'].items() if not thin(d)] + [(f'{SITE}/{p}/', '0.3') for p in ('about', 'contact', 'privacy', 'terms', 'refund-policy')]
     body = ''.join(f'<url><loc>{u}</loc><priority>{p}</priority></url>\n' for u, p in urls)   # no lastmod: a build date on every URL tells search engines nothing
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}</urlset>\n'
 
@@ -1543,6 +1560,7 @@ def main():
     # Cloudflare's slash rule serves /resources for that again, and the browser loops ("too many redirects")
     for folder, to, name in (('resources', f'{ANA}/', 'Resources'), ('most-important', 'most-important/jee-main/', 'Most Important Questions'), ('q', 'maths/', 'Math Questions'), ('qb', 'dashboard', 'Question Bank')):
         write(f'{folder}/index.html', redirect_page(to, 1, name))
+    write('free-paper.html', free_page())
     write('sitemap.xml', sitemap())
     write('robots.txt', f'User-agent: *\nAllow: /\nDisallow: /qb/\nDisallow: /qbank\n\nSitemap: {SITE}/sitemap.xml\nSitemap: {SITE}/sitemap-q.xml\n')
     write('index.html', page('Math Question Bank, PYQs, DPPs | अंक-IT', 'Free math practice for Class 11 and 12: question bank with solutions, PYQs, DPPs, handouts and online tests for JEE, KCET, NDA and IAT.', SITE + '/', home_block(), 0,
