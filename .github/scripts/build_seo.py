@@ -1269,19 +1269,40 @@ def clock_strip():
 # ---------- the home page (goes inside index.html) ----------
 # ---------- the latest paper of each exam, free and without a login (owner's order, 25 Dec 2026): free.js, free/<exam>.json (free_papers.py) ----------
 FREE = json.load(open('.github/scripts/free-papers.json', encoding='utf-8'))
-def free_tiles():
-    return '<div class="fpt-grid">' + ''.join(f'<a class="fpt" data-p="{f["slug"]}" href="free-paper#{f["slug"]}"><img class="exlogo" src="img/exams/{f["slug"]}.webp?v={VER}" alt="" width="52" height="52" loading="lazy"><b>{E(f["exam"])}</b><span>{E(f["when"])}</span><small>{f["n"]} questions &middot; {f["mins"]} min</small><i>Start free &rarr;</i></a>' for f in FREE) + '</div>'
+def free_tiles(skip=None):
+    return '<div class="fpt-grid">' + ''.join(f'<a class="fpt" data-p="{f["slug"]}" href="/free-paper/{f["slug"]}"><img class="exlogo" src="/img/exams/{f["slug"]}.webp?v={VER}" alt="" width="52" height="52" loading="lazy"><b>{E(f["exam"])}</b><span>{E(f["when"])}</span><small>{f["n"]} questions &middot; {f["mins"]} min</small><i>Start free &rarr;</i></a>' for f in FREE if f['slug'] != skip) + '</div>'
 
-def free_page():
-    crumbs = '<a href="./">Home</a> &rsaquo; <span aria-current="page">Free papers</span>'
-    body = (band(crumbs, 'Mathematics Exams - Without Login (NTA Style)')
-            + f'<main id="main" class="swrap fp-wrap"><div id="fp-home"><p class="fp-lead">Choose an exam and take its latest math paper as a real timed test. No login is needed, and you see your score as soon as you submit.</p>{free_tiles()}<noscript><p>The test needs JavaScript. Please turn it on in your browser.</p></noscript></div><div id="fp" hidden></div></main>')
-    html = page('Free Math Mock Test: Latest Papers | अंक-IT', 'Take the latest JEE Main, JEE Advanced, KCET, NDA, IAT, CBSE and CUET-UG math paper as a free timed test. No login needed, and your score at once.', SITE + '/free-paper', body, 0)
+def free_shell(html, *scripts):
     # opts.js writes a small style element and the papers are read from this site: two additions to the page's security policy (the same as the /q/ pages)
     html = html.replace("style-src 'self';", "style-src 'self' 'unsafe-inline';").replace("connect-src https", "connect-src 'self' https")
     v = f'?v={VER}'
-    return html.replace('</head>', f'<link rel="stylesheet" href="katex-q.css{v}">\n<link rel="stylesheet" href="free.css{v}">\n'
-                        + ''.join(f'<script src="{x}" defer></script>\n' for x in (f'mathfit.js{v}', 'vendor/katex-0.16.22.min.js', 'vendor/katex-auto-render-0.16.22.min.js', f'opts.js{v}', f'match.js{v}', f'free.js{v}')) + '</head>', 1)
+    return html.replace('</head>', (f'<link rel="stylesheet" href="/katex-q.css{v}">\n' if scripts else '') + f'<link rel="stylesheet" href="/free.css{v}">\n'
+                        + ''.join(f'<script src="/{x}" defer></script>\n' for x in scripts + (f'free.js{v}',)) + '</head>', 1)
+
+def free_page():
+    """/free-paper: the list of the free papers. Each paper has its own address, /free-paper/<exam> (owner's order, 25 Dec 2026)."""
+    crumbs = '<a href="./">Home</a> &rsaquo; <span aria-current="page">Free papers</span>'
+    body = (band(crumbs, 'Mathematics Exams - Without Login (NTA Style)')
+            + f'<main id="main" class="swrap fp-wrap"><p class="fp-lead">Choose an exam and take its latest math paper as a real timed test. No login is needed, and you see your score as soon as you submit.</p>{free_tiles()}</main>')
+    return free_shell(page('Free Math Mock Test: Latest Papers | अंक-IT', 'Take the latest JEE Main, JEE Advanced, KCET, NDA, IAT, CBSE and CUET-UG math paper as a free timed test. No login needed, and your score at once.', SITE + '/free-paper', body, 0))
+
+def free_exam_page(f):
+    P = json.load(open(f'free/{f["slug"]}.json', encoding='utf-8')); ex, sl = f['exam'], f['slug']; year = re.search(r'20\d\d', f['when']).group()
+    h1 = f'{ex} Mathematics Exam - Without Login (NTA Style)'
+    secs = [(s['name'].split(' · ', 1), sum(1 for q in P['qs'] if q['s'] == s['k'])) for s in P['secs']]
+    parts = f'<p>The sections are {"; ".join(f"<strong>{E(n[0])}</strong> ({E(n[1])}, {k} questions)" for n, k in secs)}.' + (' You choose either Section B1 or Section B2.' if P.get('choose') else '') + '</p>' if secs else ''
+    guide = {'cuet-ug': 'cuet'}.get(sl, sl); guide = f' Read more about the exam in our <a href="/exams/{guide}">{E(ex)} guide</a>.' if any(e[2] == guide for e in EXAMS + [CUET]) else ''
+    join = ('<section class="fp-up" id="fp-join" aria-label="Create a free account"><div><h2>Save your score and keep practising</h2><p>This test is open to everyone, so your score is not saved. With a free account you can:</p>'
+            '<ul><li>Save every score, with topic-wise analysis</li><li>Take more previous year papers, with answers and solutions</li><li>Take chapter-wise and full-length mock tests</li></ul></div>'
+            '<div class="fp-go"><a class="sb sb-gold sb-lg when-out" data-login href="#login" rel="nofollow">Create your free account</a><a class="sb sb-gold sb-lg when-in" href="/dashboard">Open your dashboard</a><small class="when-out">Free to join. No credit card required.</small></div></section>')
+    about = (f'<section class="fp-about"><h2>About this {E(ex)} math paper</h2><p>This is the Mathematics paper of {E(ex)}, {E(f["when"])}, as an online test: {f["n"]} questions in {f["mins"]} minutes for {f["max"]:g} marks. '
+             f'It is marked by the marking scheme of the exam, and your score, accuracy and marks appear as soon as you submit.{guide}</p>{parts}<h2>Latest papers of other exams</h2>{free_tiles(sl)}</section>')
+    crumbs = f'<a href="/">Home</a> &rsaquo; <a href="/free-paper">Free papers</a> &rsaquo; <span aria-current="page">{E(ex)}</span>'
+    body = band(crumbs, h1) + f'<main id="main" class="swrap fp-wrap"><div id="fp" data-p="{sl}"><p class="fp-wait">Loading the paper…</p></div><noscript><p>The test needs JavaScript. Please turn it on in your browser.</p></noscript>{join}{about}</main>'
+    ld = [{'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': SITE + u} for i, (n, u) in enumerate((('Home', '/'), ('Free papers', '/free-paper'), (ex, f'/free-paper/{sl}')))]}]
+    html = page(f'{ex} Mathematics Exam {year} - Without Login | अंक-IT', compose(f'Take the {ex} math paper ({f["when"]}) as a free online test without login.', f'{f["n"]} questions, {f["mins"]} minutes, NTA style.', 'Your score at once.', 'No sign-up needed.'), f'{SITE}/free-paper/{sl}', body, 2, jsonld=ld)
+    v = f'?v={VER}'
+    return free_shell(html, f'mathfit.js{v}', 'vendor/katex-0.16.22.min.js', 'vendor/katex-auto-render-0.16.22.min.js', f'opts.js{v}', f'match.js{v}')
 
 def home_block():
     feats = [
@@ -1488,7 +1509,7 @@ def weightage_page():
 
 
 def sitemap():
-    urls = [(SITE + '/', '1.0'), (SITE + '/maths/', '0.9'), (SITE + '/syllabus-priority/', '0.8'), (SITE + '/question-counts/', '0.6'), (SITE + '/chapter-wise-count/', '0.6'), (SITE + '/chapter-weightage/', '0.7'), (SITE + '/free-paper/', '0.8')] + [(url(c), '0.8') for c in CH] + [(SITE + '/exams/', '0.9'), (SITE + f'/{ANA}/', '0.8'), (SITE + '/resources/important-exams/', '0.8'), (SITE + '/resources/paper-wise-analysis/', '0.8')] + [(f'{SITE}/resources/paper-wise-analysis/{e[2]}/', '0.7') for e in EXAMS + CUET_IN] + [ (SITE + '/exams/cuet/', '0.8')] + [(exam_url(e), '0.9') for e in EXAMS] + [(f'{SITE}/{ANA}/{e[2]}/', '0.8') for e in EXAMS + CUET_IN] + [(f'{SITE}/{ANA}/{e[2]}/{ANY_SLUG[c]}/', '0.6') for e in EXAMS + CUET_IN for c, d in STATS[e[0]]['chapters'].items() if not thin(d)] + [(f'{SITE}/{p}/', '0.3') for p in ('about', 'contact', 'privacy', 'terms', 'refund-policy')]
+    urls = [(SITE + '/', '1.0'), (SITE + '/maths/', '0.9'), (SITE + '/syllabus-priority/', '0.8'), (SITE + '/question-counts/', '0.6'), (SITE + '/chapter-wise-count/', '0.6'), (SITE + '/chapter-weightage/', '0.7'), (SITE + '/free-paper/', '0.8')] + [(f'{SITE}/free-paper/{f["slug"]}/', '0.8') for f in FREE] + [(url(c), '0.8') for c in CH] + [(SITE + '/exams/', '0.9'), (SITE + f'/{ANA}/', '0.8'), (SITE + '/resources/important-exams/', '0.8'), (SITE + '/resources/paper-wise-analysis/', '0.8')] + [(f'{SITE}/resources/paper-wise-analysis/{e[2]}/', '0.7') for e in EXAMS + CUET_IN] + [ (SITE + '/exams/cuet/', '0.8')] + [(exam_url(e), '0.9') for e in EXAMS] + [(f'{SITE}/{ANA}/{e[2]}/', '0.8') for e in EXAMS + CUET_IN] + [(f'{SITE}/{ANA}/{e[2]}/{ANY_SLUG[c]}/', '0.6') for e in EXAMS + CUET_IN for c, d in STATS[e[0]]['chapters'].items() if not thin(d)] + [(f'{SITE}/{p}/', '0.3') for p in ('about', 'contact', 'privacy', 'terms', 'refund-policy')]
     body = ''.join(f'<url><loc>{u}</loc><priority>{p}</priority></url>\n' for u, p in urls)   # no lastmod: a build date on every URL tells search engines nothing
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}</urlset>\n'
 
@@ -1561,6 +1582,7 @@ def main():
     for folder, to, name in (('resources', f'{ANA}/', 'Resources'), ('most-important', 'most-important/jee-main/', 'Most Important Questions'), ('q', 'maths/', 'Math Questions'), ('qb', 'dashboard', 'Question Bank')):
         write(f'{folder}/index.html', redirect_page(to, 1, name))
     write('free-paper.html', free_page())
+    for f in FREE: write(f'free-paper/{f["slug"]}/index.html', free_exam_page(f))
     write('sitemap.xml', sitemap())
     write('robots.txt', f'User-agent: *\nAllow: /\nDisallow: /qb/\nDisallow: /qbank\n\nSitemap: {SITE}/sitemap.xml\nSitemap: {SITE}/sitemap-q.xml\n')
     write('index.html', page('Math Question Bank, PYQs, DPPs | अंक-IT', 'Free math practice for Class 11 and 12: question bank with solutions, PYQs, DPPs, handouts and online tests for JEE, KCET, NDA and IAT.', SITE + '/', home_block(), 0,

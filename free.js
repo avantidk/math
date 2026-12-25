@@ -1,9 +1,9 @@
-/* /free-paper (owner's order, 25 Dec 2026): the latest paper of each exam as a real timed test for everybody, without a login. After Submit only a
+/* /free-paper/<exam> (owner's order, 25 Dec 2026): the latest paper of each exam as a real timed test for everybody, without a login. After Submit only a
    summary is shown. NOTHING is saved: no account, no database, no browser storage; a refresh starts again. The papers are free/<exam>.json
    (made by .github/scripts/free_papers.py). The marking follows grade_attempt() of supabase/schema.sql: change both together. */
 (function () {
   'use strict';
-  var d = document, L = 'ABCDEFGH', V = (/[?&]v=(\w+)/.exec(d.currentScript.src) || [])[1] || '', root, home, T = null, load = 0, HEAD = null;
+  var d = document, L = 'ABCDEFGH', V = (/[?&]v=(\w+)/.exec(d.currentScript.src) || [])[1] || '', root, join, T = null, PAPER = null;
   function el(tag, cls, kids) {
     var e = d.createElement(tag); if (cls) e.className = cls;
     [].concat(kids == null ? [] : kids).forEach(function (k) { if (k != null && k !== '') e.append(k); }); return e;
@@ -60,8 +60,8 @@
   }
 
   /* ---------- page 1: the instructions of one paper ---------- */
-  function show(node) { home.hidden = true; root.hidden = false; root.textContent = ''; root.append(node); window.scrollTo(0, 0); }
-  function back() { var a = el('a', 'fp-back', '\u2039 All free papers'); a.href = '/free-paper'; a.addEventListener('click', function (e) { e.preventDefault(); location.hash = ''; }); return a; }
+  function show(node) { root.textContent = ''; root.append(node); join.hidden = false; window.scrollTo(0, 0); }
+  function back() { var a = el('a', 'fp-back', '\u2039 All free papers'); a.href = '/free-paper'; return a; }
   function tile(n, t) { return el('div', '', [el('b', '', n), el('span', '', t)]); }
   function top(P) { var i = el('img'); attr(i, { src: '/img/exams/' + P.slug + '.webp', alt: '', width: 52, height: 52 }); return el('div', 'fp-hd', [i, el('div', '', [el('h2', '', P.exam), el('p', '', P.when)])]); }
   function pickQs(P, sec) { return P.qs.filter(function (q) { return !P.choose || P.choose.indexOf(q.s) < 0 || q.s === sec; }); }
@@ -153,9 +153,9 @@
       var n = ans.filter(function (a) { return a.r.length; }).length, m = ans.filter(function (a) { return a.m; }).length;
       ask('Submit the test?', el('p', '', 'Answered: ' + n + ' \u00b7 Not answered: ' + (qs.length - n) + (m ? ' \u00b7 Marked for review: ' + m : '')), 'Back to test', 'Submit', function () { finish(false); });
     }
-    function stop() { clearInterval(T.iv); window.removeEventListener('beforeunload', T.un); box.remove(); d.documentElement.classList.remove('fp-on'); d.querySelectorAll('.fp-dlg').forEach(function (g) { g.remove(); }); T = null; }
+    function stop() { clearInterval(T.iv); window.removeEventListener('beforeunload', T.un); box.remove(); d.documentElement.classList.remove('fp-on'); d.querySelectorAll('.fp-dlg').forEach(function (g) { g.remove(); }); T = null; history.back(); }
     function finish(up) { if (!T) return; var took = Math.round((Math.min(Date.now(), end) - t0) / 1000); stop(); result(P, qs, ans, took, up); }
-    T = { hash: location.hash, stop: stop, un: function (e) { e.preventDefault(); e.returnValue = ''; }, iv: setInterval(tick, 500) };
+    history.pushState(null, ''); T = { stop: stop, un: function (e) { e.preventDefault(); e.returnValue = ''; }, iv: setInterval(tick, 500) };
     window.addEventListener('beforeunload', T.un); d.documentElement.classList.add('fp-on'); d.body.append(box); tick(); draw();
   }
 
@@ -173,34 +173,34 @@
     }
     var grid = el('div', 'fp-grid fp-res'), SAY = { ok: 'correct', part: 'partly correct', bad: 'wrong', skip: 'not answered' };
     R.forEach(function (r, i) { grid.append(attr(el('span', 'fp-p r-' + r[0], String(i + 1)), { title: 'Question ' + (i + 1) + ': ' + SAY[r[0]] })); });
-    var login = attr(el('a', 'sb sb-gold sb-lg when-out', 'Create your free account'), { href: '#login', 'data-login': '', rel: 'nofollow' }), dash = attr(el('a', 'sb sb-gold sb-lg when-in', 'Open your dashboard'), { href: '/dashboard' });
+    var up2 = join.cloneNode(true); up2.removeAttribute('id');   /* the sign-up block of the page, now inside the summary */
     show(el('div', 'fp-card', [back(), top(P), up ? el('p', 'fp-note', 'The time is over: your test was submitted.') : null,
       el('div', 'fp-score', [el('b', '', num(score)), el('span', '', 'out of ' + num(sum(qs)))]),
       el('div', 'fp-tiles fp-t4', [tile(String(ok), 'Correct' + (part ? ' (' + part + ' partly)' : '')), tile(String(bad), 'Wrong'), tile(String(cnt(['skip'])), 'Not answered'), tile((ok + bad ? Math.round(100 * ok / (ok + bad)) : 0) + '%', 'Accuracy')]),
       el('p', 'fp-took', 'Time taken: ' + clock(took) + ' of ' + clock(P.mins * 60)), tab,
       el('h3', '', 'Question by question'), grid, el('p', 'fp-key', [el('i', 'r-ok'), 'Correct ', part ? el('i', 'r-part') : null, part ? 'Partly correct ' : null, el('i', 'r-bad'), 'Wrong ', el('i', 'r-skip'), 'Not answered']),
-      el('div', 'fp-up', [el('h3', '', 'This summary is not saved. A free account gives you much more:'),
-        el('ul', 'fp-li', ['The correct answer and the full solution of every question', 'Every test saved, with topic-wise analysis and your rank in your school', 'All past papers of every exam, chapter-wise mocks and your own tests'].map(function (t) { return el('li', '', t); })), login, dash])]));
+up2]));
+    join.hidden = true;
   }
 
-  /* ---------- which page: /free-paper (all papers) or /free-paper#<exam> ---------- */
-  function route() {
-    if (T) {   /* Back, or another address, while the test runs: stay, and ask */
-      if (location.hash === T.hash) return;
-      var to = location.hash, X = T; history.pushState(null, '', T.hash);
-      if (!d.querySelector('.fp-dlg')) ask('Leave the test?', el('p', '', 'Your answers are not saved: they will be lost.'), 'Back to test', 'Leave', function () { if (T !== X) return; X.stop(); if (to === X.hash) route(); else location.hash = to; });
-      return;
-    }
-    var slug = location.hash.slice(1), me = ++load, t = d.querySelector('.fpt[data-p="' + (/^[a-z-]+$/.test(slug) ? slug : '-') + '"] b'), h1 = d.querySelector('h1');
-    /* the heading names the chosen exam (owner's wording, 25 Dec 2026) */
-    HEAD = HEAD || [h1.textContent, d.title]; h1.textContent = t ? t.textContent + ' Mathematics Exam - Without Login (NTA Style)' : HEAD[0]; d.title = t ? h1.textContent : HEAD[1];
-    if (!t) { root.hidden = true; home.hidden = false; return; }
+  /* ---------- one address per exam (/free-paper/<exam>, made by build_seo.py free_exam_page()); /free-paper only lists them ---------- */
+  function open() {
     show(el('p', 'fp-wait', 'Loading the paper\u2026'));
-    fetch('/free/' + slug + '.json?v=' + V).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (P) { if (me === load) intro(P); })
-      .catch(function () { if (me === load) show(el('div', 'fp-card', [back(), el('p', '', 'The paper could not be loaded. Check your internet connection.'), btn('sb sb-pri', 'Try again', route)])); });
+    fetch('/free/' + root.dataset.p + '.json?v=' + V).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (P) { PAPER = P; intro(P); })
+      .catch(function () { show(el('div', 'fp-card', [back(), el('p', '', 'The paper could not be loaded. Check your internet connection.'), btn('sb sb-pri', 'Try again', open)])); });
+  }
+  /* the browser's Back button while the test runs: stay, and ask (run() added one step to the history for this) */
+  function onBack() {
+    if (!T) return;
+    var X = T; history.pushState(null, ''); if (d.querySelector('.fp-dlg[open]')) return;
+    ask('Leave the test?', el('p', '', 'Your answers are not saved: they will be lost.'), 'Back to test', 'Leave', function () { if (T !== X) return; X.stop(); intro(PAPER); });
   }
   window.AvantiFree = { mark: mark };
-  function start() { root = d.getElementById('fp'); home = d.getElementById('fp-home'); window.addEventListener('hashchange', route); route(); }
+  function start() {
+    root = d.getElementById('fp'); join = d.getElementById('fp-join');
+    if (root) { history.scrollRestoration = 'manual'; /* or the summary would open scrolled down to where Start was pressed */ window.addEventListener('popstate', onBack); return open(); }
+    /* the first addresses were /free-paper#<exam>: send them on */
+    var p = /^#([a-z-]+)$/.exec(location.hash); if (p && d.querySelector('.fpt[data-p="' + p[1] + '"]')) location.replace('/free-paper/' + p[1]);
+  }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', start); else start();
 })();

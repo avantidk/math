@@ -24,7 +24,7 @@ PAPERS = [
 ]
 SEC = {
     'jee-main': {'A': 'Section A · Multiple choice', 'B': 'Section B · Numerical value'},
-    'jee-advanced': {'1': 'Section 1 · One correct option', '2': 'Section 2 · One or more correct', '3': 'Section 3 · Numerical value', '4': 'Section 4 · Question stems'},
+    'jee-advanced': {'1': 'Section 1 · One correct option', '2': 'Section 2 · One or more correct', '3': 'Section 3 · Numerical value', '4': 'Section 4 · Paragraph Based Questions'},
     'iit-jee': {'I': 'Section I · One correct option', 'II': 'Section II · Paragraph questions', 'III': 'Section III · One or more correct'},
     'cbse': {'A': 'Section A · 1 mark each', 'B': 'Section B · 2 marks each', 'C': 'Section C · 3 marks each', 'D': 'Section D · 5 marks each', 'E': 'Section E · Case studies, 4 marks each'},
     'cuet-ug': {'A': 'Section A · Compulsory', 'B1': 'Section B1 · Mathematics', 'B2': 'Section B2 · Applied Mathematics'},

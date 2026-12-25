@@ -1528,7 +1528,7 @@ function dd(label, groups, set, onChange, o) {   /* groups: [{ h, items: [[value
 /* the official section structure a practice test can follow strictly (latest papers): JEE Advanced 2026 Paper 1 / Paper 2 (sections 1 to 4), CBSE Class 12 (Sections A to E) */
 const CBSE_MIX = { A: 20, B: 5, C: 6, D: 4, E: 3 };
 const STRUCTS = { adv1: { exam: 'JEE Advanced', label: 'JEE Advanced Paper 1', mix: ADV_MIX[1] }, adv2: { exam: 'JEE Advanced', label: 'JEE Advanced Paper 2', mix: ADV_MIX[2] }, cbse: { exam: 'CBSE 12', label: 'CBSE Class 12', mix: CBSE_MIX } };
-const ADV_SEC_NAME = { MCQ: 'Section 1 · Single correct', MSQ: 'Section 2 · One or more correct', Numerical: 'Section 3 · Numerical value', Matching: 'Section 4 · Matching', Comprehension: 'Section 4 · Para questions' };
+const ADV_SEC_NAME = { MCQ: 'Section 1 · Single correct', MSQ: 'Section 2 · One or more correct', Numerical: 'Section 3 · Numerical value', Matching: 'Section 4 · Matching', Comprehension: 'Section 4 · Paragraph Based Questions' };
 async function modeCustom() {
   show(modeHead('Create Your Practice Test', 'Choose what to practise.'), loading('Loading the question bank…'));
   const [B, SC] = await Promise.all([fresh(TE().bank()), schemes()]); CHN = B.chapters;
@@ -2318,8 +2318,8 @@ async function pageTake(code) {
 let EX = null;
 const TYPE_NAME = { MCQ: 'Single correct (MCQ)', MSQ: 'One or more correct', Numerical: 'Numerical value', Matching: 'Matching (single correct)', SUBJ: 'Written question: pick the final answer', WRITTEN: 'Written question (not auto-marked)' };
 /* the marking scheme by question type, shown before the test starts */
-const secName = q => { const s = String(q.sec || ''); return /^[1-4]$/.test(s) ? (s === '4' ? (q.type === 'Matching' ? 'Section 4 · Matching' : 'Section 4 · 2 Para questions with 2 parts each') : SEC_NAME[s]) : /^[A-E]$/.test(s) && SEC_NAME[s] ? SEC_NAME[s] : /^section\b/i.test(s) ? s : 'Section ' + s; };
-const SEC_NAME = { 1: 'Section 1 · Single correct (MCQ)', 2: 'Section 2 · One or more correct (MSQ)', 3: 'Section 3 · Numerical value', 4: 'Section 4 · 2 Para questions with 2 parts each', A: 'Section A · MCQ and Assertion-Reason', B: 'Section B · Very Short Answer (VSA)', C: 'Section C · Short Answer (SA)', D: 'Section D · Long Answer (LA)', E: 'Section E · Case Study / Source-Based' };
+const secName = q => { const s = String(q.sec || ''); return /^[1-4]$/.test(s) ? (s === '4' ? (q.type === 'Matching' ? 'Section 4 · Matching' : 'Section 4 · Paragraph Based Questions') : SEC_NAME[s]) : /^[A-E]$/.test(s) && SEC_NAME[s] ? SEC_NAME[s] : /^section\b/i.test(s) ? s : 'Section ' + s; };
+const SEC_NAME = { 1: 'Section 1 · Single correct (MCQ)', 2: 'Section 2 · One or more correct (MSQ)', 3: 'Section 3 · Numerical value', 4: 'Section 4 · Paragraph Based Questions', A: 'Section A · MCQ and Assertion-Reason', B: 'Section B · Very Short Answer (VSA)', C: 'Section C · Short Answer (SA)', D: 'Section D · Long Answer (LA)', E: 'Section E · Case Study / Source-Based' };
 function schemeTable(info) {
   let secs = info.sections || [];
   /* CBSE Sections A to E: one row per section (the MCQ/MSQ answer types of one section are not separate rows), in the order A to E */
@@ -2327,7 +2327,7 @@ function schemeTable(info) {
   const noNeg = secs.every(x => +x.c === 0 || (x.w != null ? !+x.w : !+info.marks_wrong));   /* no negative marking anywhere: the Wrong column is left out */
   if (!secs.length) return h('p', { class: 'pt-hint', text: 'Correct +' + num(info.marks_correct, 2) + ' · wrong −' + num(info.marks_wrong, 2) });
   const row = x => { const unmarked = +x.c === 0;
-    return h('tr', {}, h('th', { scope: 'row', text: x.sj ? (/^[1-4]$/.test(String(x.sec || '')) ? 'Section ' + x.sec + ' · ' : '') + 'Subjective (pick the final answer)' : /^[A-E]$/.test(String(x.sec || '')) && SEC_NAME[x.sec] ? SEC_NAME[x.sec] : x.sec === '4' ? (x.type === 'Matching' ? 'Section 4 · Matching' : 'Section 4 · 2 Para questions with 2 parts each') : x.sec && SEC_NAME[x.sec] ? SEC_NAME[x.sec] : (x.sec ? 'Section ' + String(x.sec).replace(/^section\s*/i, '') + ' · ' : '') + (TYPE_NAME[x.type] || x.type) }), h('td', { class: 'pt-num', text: String(x.n) + (+x.mx ? ' (attempt any ' + x.mx + ')' : '') }),
+    return h('tr', {}, h('th', { scope: 'row', text: x.sj ? (/^[1-4]$/.test(String(x.sec || '')) ? 'Section ' + x.sec + ' · ' : '') + 'Subjective (pick the final answer)' : /^[A-E]$/.test(String(x.sec || '')) && SEC_NAME[x.sec] ? SEC_NAME[x.sec] : x.sec === '4' ? (x.type === 'Matching' ? 'Section 4 · Matching' : 'Section 4 · Paragraph Based Questions') : x.sec && SEC_NAME[x.sec] ? SEC_NAME[x.sec] : (x.sec ? 'Section ' + String(x.sec).replace(/^section\s*/i, '') + ' · ' : '') + (/^section 4$/i.test(x.sec) && x.type === 'Numerical' && +x.c < 4 ? 'Paragraph Based Questions' /* JEE Advanced Paper 2 of 2023, 2024, 2026: two paragraphs with two questions each (+3 or +2); Section 4 of 2021 is plain integers (+4) */ : TYPE_NAME[x.type] || x.type) }), h('td', { class: 'pt-num', text: String(x.n) + (+x.mx ? ' (attempt any ' + x.mx + ')' : '') }),
       h('td', { class: 'pt-num', text: unmarked ? 'not marked' : '+' + num(x.c, 2) + (x.p ? ' (partial marks possible)' : /^[B-E]$/.test(String(x.sec || '')) ? ' (a share for each correct step; 0 if a wrong step is ticked)' : '') }),
       noNeg ? null : h('td', { class: 'pt-num', text: unmarked ? '—' : x.w != null ? (+x.w ? '−' + num(x.w, 2) : '0') : (x.type === 'MCQ' || x.type === 'Matching') ? (+info.marks_wrong ? '−' + num(info.marks_wrong, 2) : '0') : '0' })); };
   const unm = secs.filter(x => +x.c === 0).reduce((a, x) => a + x.n, 0);
