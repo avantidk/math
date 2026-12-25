@@ -428,13 +428,37 @@ def cta(depth, text, cur=None, exam=None):
     return f'<section class="rr"><h2>Recommended Reading</h2><ul class="rr-grid">{cards}</ul></section>'
 
 # ---------- chapter pages ----------
+# Titles are written the way students search (owner's order, 25 Dec 2026): "3D Geometry JEE Main PYQs with Solutions"
+CH_SEARCH = {'11M1': 'Basic Maths', '11M2': 'Sets & Relations', '11M6': 'Sequence and Series', '11M7': 'Permutation & Combination', '12M14': 'Inverse Trigonometry', '12M15': 'Matrices & Determinants',
+             '12M17': 'Continuity & Differentiability', '12M18': 'Application of Derivatives', '12M20': 'Definite Integration', '12M23': '3D Geometry', '12M22': 'Vector Algebra'}
+QMAN = json.load(open('.github/scripts/q-manifest.json', encoding='utf-8')) if os.path.exists('.github/scripts/q-manifest.json') else {}   # facts of the /q/ pages (build_questions.py)
+TOPQ = 10
+def top_questions(code):
+    """The 10 most important JEE Main / JEE Advanced questions of a chapter (owner's order, 25 Dec 2026): asked again in the most papers first, then the newest; of the copies of one question only one.
+    Titles only: no question text on the chapter page."""
+    rows = sorted((k for k, v in QMAN.items() if v['c'] == code and v['e'] in ('JEE Main', 'JEE Advanced')), key=lambda k: (-QMAN[k]['n'], -QMAN[k]['y'], QMAN[k]['id']))
+    out, seen = [], set()
+    for k in rows:
+        f = f'q/{k}.html'
+        if k in seen or not os.path.exists(f): continue
+        h = open(f, encoding='utf-8').read()
+        if f'<link rel="canonical" href="{SITE}/q/{k}">' not in h: continue   # an exact copy: search engines get the oldest copy's page
+        seen.add(k); seen.update(re.findall(r'class="qp-repq" data-q="([^"]+)"', h)); out.append(k)
+        if len(out) == TOPQ: break
+    return out
+def top_block(c, nm):
+    ks = top_questions(c['code'])
+    if not ks: return ''
+    li = ''.join(f'<li><a href="../../q/{k}/">{E(QMAN[k]["l"])}</a>' + (f' <span class="qp-times">asked {QMAN[k]["n"]} times</span>' if QMAN[k]['n'] > 1 else '') + '</li>' for k in ks)
+    return (f'<h2>{len(ks)} most important {E(nm)} questions for JEE</h2><p>These JEE Main and JEE Advanced questions, or questions very close to them, came in the most papers. Open one to see the question, its answer and the full solution.</p>'
+            f'<ol class="qp-hubl ch-top">{li}</ol>')
 def chapter_page(i, c):
     n = int(c['no']); prev = CH[i - 1] if i > 0 else None; nxt = CH[i + 1] if i < len(CH) - 1 else None
     name = short(c); cl = cls(c)
     sh = CH_SHORT.get(c['code'], name)
-    title = pick_title(f'{name}: Math Chapter Guide, PYQs & Practice', f'{name}: Math PYQs & Practice', f'{sh}: Math PYQs & Practice', f'{name}: PYQs & Practice', f'{sh}: PYQs & Practice')
+    sn = CH_SEARCH.get(c['code'], name); title = pick_title(f'{sn} JEE Main PYQs with Solutions', f'{sn}: JEE Main PYQs, Solutions', f'{sn} JEE Main PYQs')
     lead = lambda n_: f'{n_} (Class {cl} math): {len(c["subs"])} subtopics, with {c["m"]} JEE Main and {c["a"]} JEE Advanced previous-year questions tagged {Y0}–{Y1}.'
-    desc = compose(lead(name) if len(lead(name)) <= 125 else lead(sh), 'Levels for every exam.', 'Practise free on अंक-IT.')
+    desc = compose(lead(name) if len(lead(name)) <= 125 else lead(sh), '10 top questions solved.', 'Free on अंक-IT.')
     tl = STATS['_all']['topic_levels']
     rows = ''.join(
         f'<tr><td>{E(s["name"])}</td><td class="num">{s["m"]}</td><td class="num">{s["a"]}</td>'
@@ -466,6 +490,7 @@ def chapter_page(i, c):
 <h2>Subtopics and how important each one is</h2>
 <p>Counts are the previous-year questions tagged to each subtopic in the अंक-IT question bank. Importance reflects how often the subtopic is asked: High, Medium, Low, or Rare when it has hardly appeared. L1, L2 and L3 are the easy, medium and hard questions among these JEE Main and JEE Advanced questions.</p>
 {tbl(['Subtopic', 'Main Qs', 'Adv. Qs', 'Main', 'Adv.', LVH], rows, '', (1, 2))}
+{top_block(c, sn)}
 {by_exam}
 {related('../../', ('resources/questions-analysis/jee-main/', 'JEE Main chapter-wise analysis'), ('resources/paper-wise-analysis/', 'Paper wise analysis'), ('syllabus-priority/', 'Syllabus priority'), ('chapter-weightage/', 'Chapter weightage'), ('exams/jee-main/', 'JEE Main: everything you should know'))}
 {trend}
@@ -492,7 +517,7 @@ def chapter_list(prefix, with_stats=False):
     return out
 
 def hub_page():
-    title = pick_title('Math Chapters: Class 11 & 12 Syllabus and PYQs')
+    title = pick_title('JEE Maths Chapter Wise PYQs: Class 11 & 12')
     desc = compose(f'All {len(CH)} math chapters and {D["tot_sub"]} subtopics for Class 11 and 12, with JEE Main and JEE Advanced previous-year question counts ({Y0}–{Y1}).',
                    'Practise free on अंक-IT.')
     crumbs = '<a href="../">Home</a> &rsaquo; <span aria-current="page">Math</span>'
@@ -660,6 +685,13 @@ def related(up, *links):
     return '<p class="relb"><b>Related:</b> ' + ' &middot; '.join(f'<a href="{up}{h}">{E(t)}</a>' for h, t in links) + '</p>'
 
 # parts of the guide that say the same thing as another part of the page, and are therefore left out
+# search titles of the exam guides (owner's order, 25 Dec 2026). Change the year here when the next cycle starts; never promise a date that is not announced (IAT, CUET-UG).
+EXAM_TITLE = {'jee-main': 'JEE Main 2027 Exam Date, Cutoff, Pattern & Fees', 'jee-advanced': 'JEE Advanced 2027 Date, Cutoff, Pattern & Seats', 'nda': 'NDA 1 2027 Exam Date, Pattern, Cutoff & Salary',
+              'kcet': 'KCET 2027 Exam Date, Cutoff, Pattern & Colleges', 'iat': 'IAT 2027 (IISER): Pattern, Cutoff, Seats & Fees', 'cuet': 'CUET-UG 2027: Pattern, Cutoff, Fees & Colleges',
+              'aieee': 'AIEEE Full Form, Exam Pattern & Past Papers', 'iit-jee': 'IIT-JEE Full Form, Exam Pattern & Past Papers'}
+EXAM_LEAD = {'aieee': 'AIEEE full form: All India Engineering Entrance Examination, replaced by JEE Main in 2013. Its pattern, marking and maths papers from 2002 to 2012.',
+             'iit-jee': 'IIT-JEE full form: Indian Institute of Technology Joint Entrance Examination, now JEE Advanced. Its pattern, marking and maths papers.',
+             'kcet': 'KCET (UGCET), the Karnataka Common Entrance Test: 2027 exam date and countdown, pattern, fees, safe scores, cutoffs, seats and colleges.'}
 GUIDE_DROP = {'jee-main': ['Recent JEE Main Qualifying Cutoff Percentiles (Paper 1)'], 'iat': ['Safe Target Scores & Expected Rank Range (Out of 240 Marks)']}
 COMP_DROP_LEAD = {'jee-main'}   # the short opening paragraph of the safe-scores block repeats the pattern section
 
@@ -668,10 +700,10 @@ def exam_page(e):
     countdown, overview, paper pattern, important dates, step-by-step timeline, safe scores, numbers, fees, seats, colleges."""
     key, name, sl, tag, about = e
     g = GUIDES.get(sl); s = STATS.get(key)
-    title = pick_title(f'{name}: Everything You Should Know')
+    title = pick_title(EXAM_TITLE.get(sl, f'{name}: Everything You Should Know'))
     intro = (g['intro'].split('. ', 1)[1] if '. ' in g['intro'] else g['intro']) if g else tag
     first = intro.split('. ')[0].rstrip('.') + '.'
-    lead = (f'{name}: the old exam explained, with its paper pattern, marking and past math papers (held until 2012).' if sl in ('aieee', 'iit-jee')   # discontinued exams: no dates, fees or seats
+    lead = EXAM_LEAD[sl] if sl in EXAM_LEAD else (f'{name}: the old exam explained, with its paper pattern, marking and past math papers (held until 2012).' if sl in ('aieee', 'iit-jee')   # discontinued exams: no dates, fees or seats
             else f'{name}: exam date and countdown, pattern, fees, safe scores and cutoffs, seats and colleges, all in one place.')
     desc = compose(lead, first if g else '', tag,
                    f'Conducted by {SHORT[key][0]}.' if key in SHORT else '', f'{s["questions"]:,} past math questions analysed.' if s else '')
@@ -738,7 +770,7 @@ def analysis_page(e):
     """/resources/questions-analysis/<exam>/ : how many questions of the exam, by chapter and by year, with levels."""
     key, name, sl, tag, about = e
     s = STATS[key]
-    title = pick_title(f'{name}: Math PYQs, DPPs Analysis {yr_span(s)}', f'{name} Math PYQ Analysis {yr_span(s)}')
+    title = pick_title(f'{name} Maths Chapter Wise Weightage {yr_span(s)}', f'{name} Maths Chapter Weightage {yr_span(s)}')
     desc = compose(f'{name} math analysis: {s["questions"]:,} previous-year questions from {str(s["first"]) if s["first"] == s["last"] else f"{s['first']} to {s['last']}"}, with chapter-wise and year-wise counts and levels (L1, L2, L3).',
                    'Practise free on अंक-IT.')
     ins = sum(n for c, n in s['by_chapter'].items() if c in CH_SLUG); outs = s['questions'] - ins
@@ -930,7 +962,7 @@ def exam_chapter_page(e, code):
     d = STATS[key]['chapters'][code]; ch = CH_NAME[code]; cs = ANY_SLUG[code]
     ys = sorted(int(y) for y in d['by_year'])
     sh = CH_SHORT.get(code, ch); nq = d['questions']
-    title = pick_title(*[t for n_ in (ch, sh) for t in (f'{name} {n_} PYQ Count & Topic Analysis',)] + [f'{name} {n_}: PYQ Count & Topics' for n_ in (ch, sh)] + [f'{name} {n_} PYQ Analysis' for n_ in (ch, sh)] + [f'{name} {sh} PYQs'])
+    title = pick_title(*[f'{name} {n_} Weightage & PYQ Analysis' for n_ in (ch, sh)] + [f'{name} {n_}: PYQ Count & Topics' for n_ in (ch, sh)] + [f'{name} {n_} PYQ Analysis' for n_ in (ch, sh)] + [f'{name} {sh} PYQs'])
     yrs = f'in {ys[0]}' if ys[0] == ys[-1] else f'from {ys[0]} to {ys[-1]}'
     desc = compose(f'{name} {ch}: {nq} previous-year math question{"s" if nq != 1 else ""} {yrs}, counted by topic, by year and by level (L1, L2, L3).' if len(ch) < 30 else
                    f'{name} {sh}: {nq} previous-year math question{"s" if nq != 1 else ""} {yrs}, counted by topic, by year and by level (L1, L2, L3).',
@@ -982,7 +1014,7 @@ def priority_page():
                  f'<td class="num">{c["a"]}</td><td class="num">{round(100 * c["a"] / TA, 1)}%</td><td class="num">#{ra[c["code"]]}</td><td><span class="fc fc-{f[1]}">{f[0]}</span></td><td class="sp">{trend_svg(c, TM, TA)}</td></tr>')
     subs = sorted(((s, c) for c in CH for s in c['subs']), key=lambda t: -(t[0]['m'] + t[0]['a']))[:20]
     srows = ''.join(f'<tr><td>{E(s["name"])}<br><small><a href="../maths/{slug(c)}/">{E(short(c))}</a></small></td><td class="num">{s["m"]}</td><td><span class="lv lv-{LEVEL[s["mt"]].lower()}">{LEVEL[s["mt"]]}</span></td><td class="num">{s["a"]}</td><td><span class="lv lv-{LEVEL[s["at"]].lower()}">{LEVEL[s["at"]]}</span></td></tr>' for s, c in subs)
-    title = pick_title('Syllabus Priority: Most Asked JEE Math Chapters')
+    title = pick_title('Most Important Topics for JEE Maths, Chapter Wise')
     desc = f'Chapter-wise priority for JEE math: how many JEE Main and JEE Advanced questions each chapter has had from {Y0} to {Y1}, with its share, rank and trend.'
     crumbs = '<a href="../">Home</a> &rsaquo; <span aria-current="page">Syllabus priority</span>'
     main = f"""<p class="pg-lead">{len(CH)} chapters · {TM:,} JEE Main and {TA} JEE Advanced questions, {Y0}–{Y1}</p>
@@ -1500,7 +1532,7 @@ def weightage_page():
              f'{ctl}{cards}<ol class="wc-list" data-wc-list>{items}</ol>'
              '<div class="wc-leg"><span class="k hi">Most asked (top third)</span><span class="k mid">Often asked</span><span class="k lo">Asked less</span></div>'
              f'<script src="../weightage.js?v={VER}" defer></script>')
-    return stat_shell('chapter-weightage', 'Chapter Weightage: Most Asked Math Chapters | अंक-IT', 'Chapter Weightage',
+    return stat_shell('chapter-weightage', 'JEE Maths Chapter Wise Weightage (Main & Advanced) | अंक-IT', 'Chapter Weightage',
         'Chapter weightage in JEE math: how many JEE Main and JEE Advanced previous-year questions came from each chapter since 2013, in the last 10 or 5 years.',
         'Which math chapters matter most: how many previous-year questions came from each chapter. Choose the exam and the period.', inner, 'Chapter weightage')
 
@@ -1582,7 +1614,7 @@ def main():
     for f in FREE: write(f'free-paper/{f["slug"]}/index.html', free_exam_page(f))
     write('sitemap.xml', sitemap())
     write('robots.txt', f'User-agent: *\nAllow: /\nDisallow: /qb/\nDisallow: /qbank\n\nSitemap: {SITE}/sitemap.xml\nSitemap: {SITE}/sitemap-q.xml\n')
-    write('index.html', page('Math Question Bank, PYQs, DPPs | अंक-IT', 'Free math practice for Class 11 and 12: question bank with solutions, PYQs, DPPs, handouts and online tests for JEE, KCET, NDA and IAT.', SITE + '/', home_block(), 0,
+    write('index.html', page('JEE Maths PYQs with Solutions, Mock Tests & DPPs | अंक-IT', 'Free math practice for Class 11 and 12: question bank with solutions, PYQs, DPPs, handouts and online tests for JEE, KCET, NDA and IAT.', SITE + '/', home_block(), 0,
         jsonld=[{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": SITE + "/#site", "url": SITE + "/", "name": "अंक-IT Mathematics Dashboard", "inLanguage": LANG},
         {"@type": "FAQPage", "@id": SITE + "/#faq", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}} for q, ans in FAQ]},
         {"@type": "EducationalOrganization", "@id": SITE + "/#org", "name": "अंक-IT Mathematics", "url": SITE + "/", "logo": SITE + "/img/icon/icon-180.png", "description": "Math question bank, previous-year papers, DPPs, handouts and online tests for Class 11 and 12.", "email": CONTACT_EMAIL, "telephone": PHONE, "sameAs": SAME_AS}]}], raw=True))
