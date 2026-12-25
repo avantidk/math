@@ -137,6 +137,8 @@ CUET = ('CUET', 'CUET-UG', 'cuet', 'The Common University Entrance Test for DU, 
 CUET_IN = [CUET] if CUET[0] in STATS else []   # CUET-UG analysis pages exist once its papers are in the stats
 ALL_EXAMS = EXAMS + [CUET]
 BANK_EXAMS = EXAMS + CUET_IN   # every exam with questions in the bank
+CBSE = ('CBSE', 'CBSE Class 12', 'cbse', '', '')   # board papers: shown on the chapter pages only, no guide or analysis page
+CH_EXAMS = BANK_EXAMS + ([CBSE] if 'CBSE' in STATS else [])   # exams in 'Questions by exam' and 'Year-wise trend' of a chapter page (owner, 25 Dec 2026); IIT JAM has its own syllabus and is never here
 def yr_span(s, dash='–'): return str(s['first']) if s['first'] == s['last'] else f"{s['first']}{dash}{s['last']}"   # "2026", never "2026–2026"
 def nyrs(n): return f"{n} year{'' if n == 1 else 's'}"
 COMP = GUIDES.get('compendium'); IMPORTANT = GUIDES.get('important')
@@ -471,11 +473,11 @@ def chapter_page(i, c):
     links = ''
     if prev: links += f'<a class="pg-prev" href="../{slug(prev)}/">&larr; {E(short(prev))}</a>'
     if nxt: links += f'<a class="pg-next" href="../{slug(nxt)}/">{E(short(nxt))} &rarr;</a>'
-    have = [e for e in EXAMS if c['code'] in STATS[e[0]]['chapters']]
+    have = [e for e in CH_EXAMS if c['code'] in STATS[e[0]]['chapters']]
     ex_rows = ''
     for e in have:
         d = STATS[e[0]]['chapters'][c['code']]; ys = sorted(int(y) for y in d['by_year'])
-        ex_rows += f'<tr><td class="exn">{exlogo(e, "../../", 32)}<a href="../../resources/questions-analysis/{e[2]}/{slug(c)}/">{E(e[1])}</a></td><td class="num">{d["questions"]}</td>{lvcells(d["by_level"])}<td>{ys[0] if ys[0] == ys[-1] else f"{ys[0]}–{ys[-1]}"}</td></tr>'
+        ex_rows += f'<tr><td class="exn">{exlogo(e, "../../", 32)}{f'<a href="../../resources/questions-analysis/{e[2]}/{slug(c)}/">{E(e[1])}</a>' if e in BANK_EXAMS else f'<b>{E(e[1])}</b>'}</td><td class="num">{d["questions"]}</td>{lvcells(d["by_level"])}<td>{ys[0] if ys[0] == ys[-1] else f"{ys[0]}–{ys[-1]}"}</td></tr>'
     by_exam = ('<h2>Questions by exam</h2><p>How many previous-year questions of this chapter each exam has asked, split by level (L1 easy, L2 medium, L3 hard). Open an exam to see its topic-wise and year-wise counts for this chapter.</p>'
                + tbl(['Exam', 'Questions', LVH, 'Years'], ex_rows, 'pg-narrow', (1,))) if ex_rows else ''
     modern = [(f'{exlogo(e, "../../", 24)}{E(e[1])}', STATS[e[0]]['chapters'][c['code']]['by_year']) for e in have if STATS[e[0]]['last'] >= 2013]
@@ -1375,10 +1377,6 @@ def home_block():
     oos = ''.join(f'<div class="chc chc-oos"><span class="chc-code">{code}</span><p class="chc-name">{E(n)}</p><p class="chc-sub">Out of syllabus</p></div>' for code, n in OOS)
     # ----- exams -----
     exam_cards = ''.join(f'<div class="exc"><div class="exc-top">{exlogo(e, "", 52)}<p class="exc-name"><a class="stretch" href="exams/{e[2]}/">{E(e[1])} papers</a></p></div><p>{E(e[3])}</p><dl class="exc-facts"><div><dt>Conducted by</dt><dd>{E(SHORT[e[0]][0])}</dd></div><div><dt>Mode</dt><dd>{E(SHORT[e[0]][2])}</dd></div></dl><div class="exc-st"><span><b>{STATS[e[0]]["questions"]:,}</b> questions</span><span><b>{STATS[e[0]]["first"]}–{STATS[e[0]]["last"]}</b></span><span><b>{STATS[e[0]]["papers"]}</b> papers</span></div></div>' for e in EXAMS)
-    steps = [('Create your free account', 'Click Login, choose Student or Teacher and continue with Google. Avanti students use their Student ID.'),
-             ('Practise chapter by chapter', 'Open the PYQs, practice questions, DPPs and handouts. Check every answer against the full solution.'),
-             ('Take tests and track progress', 'Attempt NTA-style tests, see your score, rank and weak topics, and come back stronger next week.')]
-    steps_html = ''.join(f'<div class="step"><p class="hd">{E(t)}</p><p>{E(d)}</p></div>' for t, d in steps)
     tick = lambda items: ''.join(f'<li>{CHECK}<span>{E(t)}</span></li>' for t in items)
     def plan_set(cls_, free, prem, av):
         def card(p, hot=False):
@@ -1418,7 +1416,6 @@ def home_block():
 <section class="sec" id="dashboard"><div class="swrap"><div class="sec-head"><span class="kick">Inside the dashboard</span><h2>See what you get after you log in</h2><p>Real screens from the dashboard: question bank, DPP builder, past papers, handouts and the online test window.</p></div>{showcase}</div></section>
 <section class="sec sec-alt" id="features"><div class="swrap"><div class="sec-head"><span class="kick">Everything in one place</span><h2>Everything you need to practise math</h2><p>Practise, test yourself and track your progress without juggling PDFs, apps and notebooks.</p></div>
 <div class="grid3">{feat_html}</div></div></section>
-<section class="sec" id="how"><div class="swrap"><div class="sec-head"><span class="kick">How it works</span><h2>Start in three simple steps</h2></div><div class="steps">{steps_html}</div></div></section>
 <section class="sec sec-alt" id="chapters"><div class="swrap"><div class="sec-head"><span class="kick">Syllabus</span><h2>Every math chapter, covered</h2><p>{len(CH)} chapters and {D["tot_sub"]} subtopics, with the number of JEE Main and JEE Advanced questions asked from each. Open a chapter to see its subtopics.</p></div>
 <h3 class="chc-h">Class 11 <small>{sum(1 for c in CH if cls(c) == "11")} chapters</small></h3><div class="chc-grid">{c11}</div>
 <h3 class="chc-h">Class 12 <small>{sum(1 for c in CH if cls(c) == "12")} chapters</small></h3><div class="chc-grid">{c12}</div>
