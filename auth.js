@@ -79,7 +79,9 @@ Object.defineProperty(A, 'perm', { get: () => PERM, enumerable: true });
 Object.defineProperty(window, 'AvantiAuth', { value: A, writable: false, configurable: false });
 
 async function rpc(name, args) {
-  const { data, error } = await sb.rpc(name, args || {});
+  const { data, error, status } = await sb.rpc(name, args || {});
+  /* the database is overloaded for a moment (many students at once): say it in plain words */
+  if (error && (status >= 502 && status <= 504 || /^(PGRST00[0-3]|57014|53300)$/.test(error.code || ''))) throw new Error('The server is busy right now. Please try again in a few seconds.');
   if (error) throw new Error(error.message || 'The database returned an error');
   return data;
 }

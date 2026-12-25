@@ -1,5 +1,14 @@
 [
   {
+    "v": "1198",
+    "date": "25 Dec 2026",
+    "items": [
+      "Avanti ID login: a class that shares one school internet connection is no longer blocked by a few typing mistakes.",
+      "When many students sign in together, the login waits and tries again by itself.",
+      "Clearer messages when the server is busy; answers stay safe and are sent again by themselves."
+    ]
+  },
+  {
     "v": "1197",
     "date": "25 Dec 2026",
     "items": [

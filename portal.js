@@ -2417,7 +2417,7 @@ function runExam(d) {
       if (!X.dirty) keep(false);
       pauseBar.hidden = true; saved.textContent = 'Saved ' + new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
     }
-    catch (e) { X.dirty = true; const out = /signed out on this device/i.test(e.message || ''); if (out && AU().checkSession) AU().checkSession(); saved.textContent = out ? 'Not saved: signed out here' : 'Not saved: offline? Retrying…'; saved.className = 'ex-saved bad'; setPaused(true); }
+    catch (e) { X.dirty = true; const out = /signed out on this device/i.test(e.message || ''); if (out && AU().checkSession) AU().checkSession(); saved.textContent = out ? 'Not saved: signed out here' : 'Not saved yet. Retrying…'; saved.className = 'ex-saved bad'; setPaused(true); }
     X.saving = false;
     if (X.again && !X.done) { X.again = false; return save(true); }
   }
@@ -2535,7 +2535,7 @@ function runExam(d) {
     main.textContent = ''; main.append(loading(why === 'violations' ? '5 warnings: the test is being submitted automatically…' : timeUp ? 'Time is up. Submitting your answers…' : 'Submitting your answers…'));
     for (let i = 0; i < 5; i++) {
       try { keep(true); const r = await rpc('submit_attempt', { p_attempt: d.attempt_id, p_answers: payload(), p_tab_switches: X.tabs }); keep(false); exitExam(); location.replace('#/report/' + ((r && r.attempt_id) || d.attempt_id)); toast(why === 'violations' || (r && r.reason === 'violations') ? 'The test was submitted automatically after 5 warnings. Here is your report.' : 'Submitted. Here is your report.'); return; }
-      catch (e) { main.textContent = ''; main.append(errorBox('Could not submit yet (' + e.message + '). Trying again…')); await new Promise(r => setTimeout(r, 3000)); }
+      catch (e) { main.textContent = ''; main.append(errorBox('Could not submit yet. Your answers are safe. Trying again by itself… (' + e.message + ')')); await new Promise(r => setTimeout(r, 2000 + i * 1500 + Math.random() * 2000)); }   /* longer each time and at random, so a whole class does not try again at the same moment */
     }
     main.textContent = ''; X.submitFailed = true; main.append(errorBox('The test could not be submitted yet. Your answers are kept on this page: do not close or refresh it. Check your internet and press Try again.', () => { X.done = false; X.submitFailed = false; finish(timeUp, why); }));
   }

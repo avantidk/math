@@ -482,7 +482,12 @@ begin
   perform pg_advisory_xact_lock(hashtext('avlogin-id|' || v_id));
   -- a try that is refused because of a block is recorded without the ID, so blocked tries never extend or cause the
   -- block of an ID (one network cannot keep other students locked out)
-  if (v_ip <> 'unknown' and (select count(*) from public.login_attempts where ip = v_ip and not ok and at > now() - interval '15 minutes') >= 10)
+  -- The network limit must not lock out a school, where a whole class shares one internet address (25 Dec 2026: 10 typing mistakes blocked everybody, and
+  -- every blocked try made the block longer). So it counts only wrong tries that were not followed by a right one for the same ID from the same network, never the
+  -- blocked tries (no ID), and allows 30 in 15 minutes but 150 in a day (fewer guesses a day for an attacker than the old 10 in 15 minutes).
+  if (v_ip <> 'unknown' and (select count(*) filter (where l.at > now() - interval '15 minutes') >= 30 or count(*) >= 150 from public.login_attempts l
+        where l.ip = v_ip and not l.ok and l.avanti_id is not null and l.at > now() - interval '24 hours'
+          and not exists (select 1 from public.login_attempts g where g.avanti_id = l.avanti_id and g.ip = v_ip and g.ok and g.at >= l.at)))
      or (select count(*) from public.login_attempts where avanti_id = v_id and not ok and at > now() - interval '15 minutes') >= 5
      or (select count(*) from public.login_attempts where avanti_id = v_id and not ok and at > now() - interval '24 hours') >= 10 then
     insert into public.login_attempts (ip, avanti_id, ok) values (v_ip, null, false);
