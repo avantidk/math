@@ -511,7 +511,7 @@ body.dpop-on { overflow: hidden; }
 .mk-ticks { display: flex; justify-content: space-between; gap: 4px; font-size: 11px; color: var(--muted); } .mk-ticks span { flex: 1; text-align: center; } .mk-ticks span:first-child { text-align: left; } .mk-ticks span:last-child { text-align: right; }
 .mk-hint { margin: 0; font-size: 13px; color: var(--ink); }
 .cp-dd.is-dim { opacity: .45; pointer-events: none; }
-@media (max-width: 760px) { .mk-bar { grid-template-columns: minmax(0, 1fr); padding: 14px; } .mk-ticks span { font-size: 10px; } }
+@media (max-width: 760px) { .mk-bar { grid-template-columns: minmax(0, 1fr); padding: 14px; } .mk-ticks span { font-size: 11px; line-height: 1.2; } }
 
 .mk-bar.mk-one { grid-template-columns: minmax(0, 1fr); box-shadow: none; padding: 12px 14px; }
 /* ---- Chapter overview (v1007) ---- */
@@ -811,3 +811,24 @@ html.dl-sim-on { overflow: hidden; }
   .d-expick .pp-ex { grid-template-rows: 52px 1fr auto; min-height: 138px; padding: 12px 4px 10px; border-radius: 14px; }
   .d-expick .pp-exlogo { width: 52px; height: 52px; border-radius: 13px; } .d-expick .pp-exlogo img { width: 44px; height: 44px; }
   .d-expick .pp-exn { font-size: 13px; } .d-expick .pp-exc { font-size: 11.5px; } }
+
+/* v1193: phone check of the whole dashboard */
+:where(.pt-wrap, .d-main) a:where(:not([class])) { color: var(--accent); text-decoration: none; } .mb-trust a { color: #ffd36b; font-weight: 600; }
+select.pt-in, .pt-rvf > .pt-in { max-width: 100%; min-width: 0; }
+.dl-chips-r { align-self: stretch; min-width: 0; max-width: 100%; }
+.pt-state .pt-actions { justify-content: center; }
+.pt-swipe { display: none; margin: 0 0 6px; color: var(--muted); font-size: 12.5px; }
+html:not(.pt-printing) .pt-tw.pt-tw-more { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 34px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 34px), transparent); }
+@media (max-width: 760px) {
+  .pt-swipe { display: block; } html.pt-printing .pt-swipe { display: none; }
+  .dmk .statbar .msg { flex: 0 0 auto; } .dmk .statbar .wsrow .wsbtn { flex: 1 1 auto; padding: 8px 10px; }
+  .dl-oneline .dl-fbtn, .dl-filters .dl-fbtn { text-align: left; }
+  .pt-secrow { grid-template-columns: auto minmax(0, 1fr); } .pt-secrow > b { white-space: nowrap; }
+}
+@media (max-width: 380px) { html body .tb-menu .tb { font-size: 12.5px; padding-left: 4px; padding-right: 4px; } }
+/* fingers: an iPhone zooms the page when a box with text under 16px is tapped; small text buttons get a larger touch area */
+@media (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea { font-size: 16px !important; }
+  .pt-sort, .pt-sortb, .pt-linkbtn, .pt-back, .dl-clear, .mlink { position: relative; }
+  .pt-sort::after, .pt-sortb::after, .pt-linkbtn::after, .pt-back::after, .dl-clear::after, .mlink::after { content: ""; position: absolute; inset: -9px -5px; }
+}

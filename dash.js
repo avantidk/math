@@ -196,6 +196,9 @@ function side(o) {   /* o: { back: hash|null, title, sub, items:[{label, icon, h
     onclick: it.onclick ? (e => { e.preventDefault(); it.onclick(); }) : null },
     h('span', { class: 'd-nav-ic', html: it.icon || '' }), h('span', { class: 'd-nav-t', text: it.label }), it.badge ? h('span', { class: 'd-nav-b', text: it.badge }) : null, h('span', { class: 'd-nav-c', html: it.off ? IC.lock : IC.chev })))));
   applyColl();
+  /* on a phone the menu is one line that scrolls sideways: bring the open page's button into view */
+  const nav = SIDE.querySelector('.d-nav'), on = nav && nav.querySelector('.on');
+  if (on && nav.scrollWidth > nav.clientWidth + 1) nav.scrollLeft += on.getBoundingClientRect().left - nav.getBoundingClientRect().left - (nav.clientWidth - on.offsetWidth) / 2;
 }
 const main = (...kids) => { MAIN.textContent = ''; MAIN.append(...kids.flat().filter(Boolean)); MAIN.scrollTop = 0; window.scrollTo(0, 0); };
 const loadingBox = t => h('div', { class: 'pt-state' }, h('div', { class: 'spin' }), h('p', { text: t || 'Loading…' }));
@@ -315,6 +318,7 @@ async function viewDppMaker(preset) {
     /* out-of-syllabus questions: one switch like Explanation (on = include them), driving the builder's own Include / Exclude */
     const seg = host.querySelector('.oosSeg'), row = host.querySelector('.tglrow');
     if (seg && row) {
+      row.querySelectorAll('.dmk-oos').forEach(x => x.remove());   /* the builder is kept between visits: never a second switch */
       const inc = seg.querySelector('[data-k="in"]'), exc = seg.querySelector('[data-k="ex"]'), tip = (host.querySelector('.fld:has(.oosSeg) .hint') || {}).textContent || '';
       const cb = h('input', { type: 'checkbox', role: 'switch', checked: inc.getAttribute('aria-pressed') === 'true', onchange: e => (e.target.checked ? inc : exc).click() });
       row.append(h('label', { class: 'pick1 tgl tgl-hl dmk-oos', title: tip }, cb, h('span', { class: 'tgl-track', 'aria-hidden': 'true' }), h('span', { text: 'Out-of-syllabus questions' })));
@@ -783,7 +787,13 @@ async function route() {
   const navK = /^#d\/dpp/.test(hs) ? 'lib' : /^#d\/(pyq|ch\/pyq)/.test(hs) ? 'pyq' : /^#d\/handouts/.test(hs) ? 'ho' : 'dash'; document.querySelectorAll('.tb-menu .tb').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.k === navK)));
   const parts = hs.replace(/^#d\/?/, '').split('/').filter(Boolean).map(x => { try { return decodeURIComponent(x); } catch (e) { return x; } });
   main(loadingBox('Loading your dashboard…'));
-  try { await Promise.all([load(), loadMine(false)]); } catch (e) { main(h('div', { class: 'pt-state' }, h('p', { class: 'pt-st-t', text: 'Could not load the questions' }), h('p', { text: e.message || 'Check your connection and try again.' }), h('button', { type: 'button', class: 'btn', text: 'Try again', onclick: () => { D.ready = null; route(); } }))); return; }
+  try { await Promise.all([load(), loadMine(false)]); } catch (e) {
+    if (/\(40[03]\)/.test(e.message || '')) {   /* the server closes the question bank while a test of this account is running (also on another device): say so and lead back to the test */
+      let run = null; try { const r = await A().sb.rpc('my_attempts'); run = (r.data || []).find(x => x.status === 'in_progress') || null; } catch (e2) { /* the usual message below */ }
+      if (tok !== NAV) return;
+      if (run) { main(h('div', { class: 'pt-state' }, h('p', { class: 'pt-st-t', text: 'You have a test running' }), h('p', { text: (run.title ? run.title + '. ' : '') + 'The question bank opens again when you submit it or its time is over.' }), h('a', { class: 'btn pri', href: run.code ? '#/t/' + run.code : '#/tests', text: 'Go to my test' }))); return; }
+    }
+    main(h('div', { class: 'pt-state' }, h('p', { class: 'pt-st-t', text: 'Could not load the questions' }), h('p', { text: e.message || 'Check your connection and try again.' }), h('button', { type: 'button', class: 'btn', text: 'Try again', onclick: () => { D.ready = null; route(); } }))); return; }
   if (tok !== NAV) return;
   const [a, b, c, d, e, f] = parts;
   if (!a) return viewHome();

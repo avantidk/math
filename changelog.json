@@ -1,5 +1,18 @@
 [
   {
+    "v": "1193",
+    "date": "25 Dec 2026",
+    "items": [
+      "The whole dashboard was checked on a phone: every page, menu and pop-up.",
+      "Opening the dashboard while a test is running now shows a button back to the test instead of an error.",
+      "Wide tables tell you that they can be swiped sideways, and the time chart of a report has readable labels.",
+      "The menu of a question, the chapter buttons of the special picks and the report filters no longer run past the phone screen.",
+      "iPhones no longer zoom in when you tap a box to type.",
+      "Own DPP Maker: the out-of-syllabus switch is shown once, and the empty space on phones is gone.",
+      "JEE Main guide: 95 to 119 marks is about 93.2 percentile."
+    ]
+  },
+  {
     "v": "1192",
     "date": "25 Dec 2026",
     "items": [

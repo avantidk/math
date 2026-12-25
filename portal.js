@@ -106,6 +106,19 @@ function show(...nodes) {
 function head(title, sub, ...actions) {
   return h('div', { class: 'pt-head' }, h('div', {}, h('h1', { text: title }), sub ? h('p', { class: 'pt-sub', text: sub }) : null), actions.length ? h('div', { class: 'pt-actions' }, actions) : null);
 }
+/* a table wider than the screen: its edge fades and a line says that it can be moved sideways */
+let WIDE_T = 0;
+function wideTables() {
+  WIDE_T = 0;
+  document.querySelectorAll('.pt-tw').forEach(w => {
+    const more = w.scrollWidth > w.clientWidth + 4 && w.clientWidth > 0, prev = w.previousElementSibling, hint = prev && prev.classList.contains('pt-swipe') ? prev : null;
+    if (more && !hint) w.before(h('p', { class: 'pt-swipe', 'aria-hidden': 'true', text: 'Swipe the table sideways for more columns ›' })); else if (!more && hint) hint.remove();
+    if (!w.dataset.wide) { w.dataset.wide = '1'; w.addEventListener('scroll', () => w.classList.toggle('pt-tw-more', w.scrollLeft + w.clientWidth < w.scrollWidth - 4), { passive: true }); }
+    w.classList.toggle('pt-tw-more', more && w.scrollLeft + w.clientWidth < w.scrollWidth - 4);
+  });
+}
+const wideSoon = () => { if (!WIDE_T) WIDE_T = setTimeout(wideTables, 160); };
+new MutationObserver(wideSoon).observe(document.documentElement, { childList: true, subtree: true }); window.addEventListener('resize', wideSoon);
 const loading = t => h('div', { class: 'pt-state' }, h('div', { class: 'spin' }), h('p', { text: t || 'Loading…' }));
 function errorBox(msg, retry) {
   return h('div', { class: 'pt-state pt-bad', role: 'alert' }, h('p', { class: 'pt-st-t', text: 'Something went wrong' }), h('p', { text: msg }),
@@ -2171,14 +2184,15 @@ async function pageReport(id) {
   let timeCard = null;
   const jump = { fn: null };
   if (items.length) {
-    const n = items.length, mx = Math.max(30, ...items.map(it => +it.time_sec || 0)), W0 = Math.max(320, n * 14 + 40), H0 = 150, L = 34, B0 = 22, bw = (W0 - L - 6) / n;
+    const n = items.length, mx = Math.max(30, ...items.map(it => +it.time_sec || 0)), cw = (view() || document.body).clientWidth || 700, W0 = Math.max(280, Math.min(n * 14 + 40, cw > 760 ? cw / 2 - 40 : cw - 32)), H0 = 150, L = 34, B0 = 22, bw = (W0 - L - 6) / n;
     const svg = svgEl('svg', { viewBox: '0 0 ' + W0 + ' ' + H0, class: 'pt-tq', role: 'img', 'aria-label': 'Time spent on each question' });
     [0, 0.5, 1].forEach(f => { const y = 8 + (H0 - B0 - 8) * (1 - f); svg.append(svgEl('line', { x1: L, x2: W0 - 4, y1: y, y2: y, class: 'pt-cg' }), svgEl('text', { x: L - 4, y: y + 3.5, class: 'pt-ct-l', 'text-anchor': 'end' }, mmss(mx * f))); });
+    const every = [5, 10, 20, 50].find(k => k * bw >= 24) || 50;   /* the chart is drawn at its real size, so its labels stay readable on a phone */
     items.forEach((it, i) => { const v = +it.time_sec || 0, hh = (H0 - B0 - 8) * v / mx, x = L + i * bw + bw * 0.15, s = stOf(it);
       const r = svgEl('rect', { x, y: H0 - B0 - hh, width: Math.max(2, bw * 0.7), height: Math.max(1, hh), rx: 2, class: 'pt-tq-b ' + (ST[s] ? ST[s][1] : 'acc'), tabindex: 0, role: 'button', 'aria-label': 'Question ' + it.pos + ', ' + mmss(v) },
         svgEl('title', {}, 'Q' + it.pos + ' · ' + mmss(v) + (ST[s] ? ' · ' + ST[s][0] : '')));
       r.addEventListener('click', () => jump.fn && jump.fn(it.pos)); r.addEventListener('keydown', e => { if (e.key === 'Enter') jump.fn && jump.fn(it.pos); }); svg.append(r);
-      if (n <= 20 || i % 5 === 4 || i === 0) svg.append(svgEl('text', { x: x + bw * 0.35, y: H0 - 7, class: 'pt-ct-l', 'text-anchor': 'middle' }, String(it.pos))); });
+      if (n <= 20 && bw >= 13 || i === 0 || (i + 1) % every === 0) svg.append(svgEl('text', { x: x + bw * 0.35, y: H0 - 7, class: 'pt-ct-l', 'text-anchor': 'middle' }, String(it.pos))); });
     timeCard = card(h('h2', { text: 'Time on each question' }), h('div', { class: 'pt-chartwrap' }, svg), keysAt ? h('p', { class: 'pt-hint', text: 'Tap a column to open that question.' }) : legend([{ cls: 'ok', label: 'Correct', v: nC }, { cls: 'bad', label: 'Wrong', v: nW }, { cls: 'mute', label: 'Not answered', v: nS }]));
   }
   /* ----- the question review: filters (only those this test has) and the questions ----- */
@@ -2963,7 +2977,7 @@ async function pageStudent(uid) {
   const avgTime = done.reduce((t, a) => t + (a.time_taken_sec || 0), 0) / n;
   const trend = n > 1 ? (() => { const k = Math.min(3, Math.floor(n / 2)), f = done.slice(0, k), l = done.slice(-k); return l.reduce((t, a) => t + a.pct, 0) / k - f.reduce((t, a) => t + a.pct, 0) / k; })() : null;
   /* score trend: one point per test */
-  const W0 = 640, H0 = 220, L = 38, R2 = 30, T0 = 14, B0 = 30, pw = W0 - L - R2, ph = H0 - T0 - B0;
+  const W0 = Math.max(290, Math.min(640, ((view() || document.body).clientWidth || 700) - 32)), H0 = 220, L = 38, R2 = 30, T0 = 14, B0 = 30, pw = W0 - L - R2, ph = H0 - T0 - B0;
   const X = i => L + (n === 1 ? pw / 2 : pw * i / (n - 1)), Y = v => T0 + ph * (1 - v / 100), NS = 'http://www.w3.org/2000/svg';
   const sv = (tag, at, kids) => { const e = document.createElementNS(NS, tag); Object.entries(at || {}).forEach(([k, v]) => e.setAttribute(k, v)); (kids || []).forEach(c => e.append(c)); return e; };
   const svg = sv('svg', { viewBox: '0 0 ' + W0 + ' ' + H0, class: 'pt-chart', role: 'img', 'aria-label': 'Score of each test, in order' });
@@ -2971,7 +2985,7 @@ async function pageStudent(uid) {
   svg.append(sv('line', { x1: L, x2: W0 - R2, y1: Y(avg), y2: Y(avg), class: 'pt-cavg' }));
   svg.append(sv('polyline', { points: done.map((a, i) => X(i) + ',' + Y(a.pct)).join(' '), class: 'pt-cline', fill: 'none' }));
   done.forEach((a, i) => { const c = sv('circle', { cx: X(i), cy: Y(a.pct), r: 5, class: 'pt-cdot ' + (a.pct < 40 ? 'bad' : a.pct < 70 ? 'mid' : 'ok') }); const tt = sv('title'); tt.textContent = a.title + ' · ' + day(a.submitted_at) + ' · ' + num(a.pct, 1) + '% (' + num(a.score, 2) + ' / ' + num(a.max_score, 2) + ')'; c.append(tt); svg.append(c);
-    if (n <= 12 || i === 0 || i === n - 1) { const t = sv('text', { x: X(i), y: H0 - 10, class: 'pt-ct-l', 'text-anchor': 'middle' }); t.textContent = new Date(a.submitted_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }); svg.append(t); } });
+    if (n <= 12 && pw / n >= 42 || i === 0 || i === n - 1) { const t = sv('text', { x: X(i), y: H0 - 10, class: 'pt-ct-l', 'text-anchor': 'middle' }); t.textContent = new Date(a.submitted_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }); svg.append(t); } });
   /* answers split */
   const tot = C + W + Sk || 1, seg = (v, cls, lab) => h('span', { class: 'pt-seg-b ' + cls, style: 'width:' + (100 * v / tot) + '%', title: lab + ': ' + v });
   const split = h('div', {}, h('div', { class: 'pt-split' }, seg(C, 'ok', 'Correct'), seg(W, 'bad', 'Wrong'), seg(Sk, 'mute', 'Not answered')),
