@@ -58,7 +58,7 @@
    {
     "blocks": [
      {
-      "p": "Between 2002 and 2012, CBSE refined the AIEEE question count twice before settling on the classic 90- question (360-mark) format in 2010–2012, which later became the blueprint for JEE Main:"
+      "p": "Between 2002 and 2012 the AIEEE question count came down in steps, from 225 to 90. The 90-question (360-mark) format of 2011 and 2012 later became the blueprint for JEE Main:"
      }
     ],
     "h": "Question Paper Pattern & Number of Questions",
@@ -123,7 +123,7 @@
         ]
        }
       ],
-      "h": "Final AIEEE Pattern (2010 – 2012 Editions)"
+      "h": "Final AIEEE Pattern (2011 – 2012 Editions)"
      },
      {
       "blocks": [
@@ -139,31 +139,43 @@
           "2002 – 2004",
           "225 Qs (75 per subject)",
           "675 Marks",
-          "3 separate 1-hour subject papers (+3 for right, −1 for wrong)"
+          "+3 for right, −1 for wrong"
          ],
          [
-          "2005 – 2006",
-          "150 Qs (50 per subject)",
-          "450 Marks",
-          "Single composite 3-hour paper (+3 for right, −1 for wrong)"
+          "2005",
+          "225 Qs (75 per subject)",
+          "675 Marks",
+          "Differential marking: questions of 1.5, 3 and 4.5 marks; one third of the marks deducted for a wrong answer"
          ],
          [
-          "2007 – 2008",
+          "2006",
+          "150 Qs (Maths 40, Physics 55, Chemistry 55)",
+          "540 Marks",
+          "Differential marking, 180 marks per subject; in Maths 20 questions of 3 marks and 20 of 6 marks; one third deducted for a wrong answer"
+         ],
+         [
+          "2007",
           "120 Qs (40 per subject)",
           "360 Marks",
-          "Single composite 3-hour paper (+3 for right, −1 for wrong)"
+          "+3 for right, −1 for wrong"
          ],
          [
-          "2009",
+          "2008",
           "105 Qs (35 per subject)",
-          "420 Marks",
-          "Single composite 3-hour paper (+4 for right, −1 for wrong)"
+          "315 Marks",
+          "+3 for right, −1 for wrong"
          ],
          [
-          "2010 – 2012",
+          "2009 – 2010",
+          "90 Qs (30 per subject)",
+          "432 Marks",
+          "In each subject 24 questions of 4 marks (−1) and 6 questions of 8 marks (−2)"
+         ],
+         [
+          "2011 – 2012",
           "90 Qs (30 per subject)",
           "360 Marks",
-          "Single composite 3-hour paper (+4 for right, −1 for wrong)"
+          "+4 for right, −1 for wrong"
          ]
         ]
        }
@@ -205,7 +217,7 @@
         "11,36,000",
         "10,65,000",
         "~28,000+",
-        "30 Qs per subject (90 Qs / 360 marks) standardized"
+        "30 Qs per subject (90 Qs / 432 marks), with differential marking"
        ],
        [
         "AIEEE 2008",
@@ -1069,7 +1081,7 @@
    {
     "blocks": [
      {
-      "p": "Normalized scores determine admission to central institutions like the University of Delhi (DU), BHU, JNU, and Allahabad University. The primary competitive benchmark evaluates an 800-mark scale (1 Language + 3 Domain Subjects @ 200 marks each) for Commerce and Humanities, and a 600-mark PCM/PCB aggregate for Sciences. Because each subject is normalized across multiple shifts, raw scores can convert differently depending on shift difficulty; high percentiles in domain subjects are critical for top North Campus programmes."
+      "p": "Normalized scores determine admission to central institutions like the University of Delhi (DU), BHU, JNU, and Allahabad University. The primary competitive benchmark evaluates an 800-mark scale (1 Language + 3 Domain Subjects @ 200 marks each) for Commerce and Humanities, and a 600-mark PCM/PCB aggregate for Sciences. Because each subject is normalized across multiple shifts, raw scores can convert differently depending on shift difficulty; high percentiles in domain subjects are critical for top North Campus programmes. Note: these ranges are on the older 200-marks-per-subject scale. Since 2025 each CUET-UG subject carries 250 marks (50 questions, +5 / −1), so compare percentiles, or multiply a score by 1.25."
      },
      {
       "table": [
@@ -2265,19 +2277,19 @@
           "Physics (20 Qs) + Chemistry (20 Qs) + Maths (20 Qs)",
           "60 Qs",
           "198 Marks",
-          "Single-correct MCQs (+3/−1), Paragraph/Comprehension (+3/−1), Multiple-correct (+4/−1)"
+          "Single-correct MCQs (+3/−1), Paragraph/Comprehension (+3/−1), Multiple-correct (+4/0)"
          ],
          [
           "Combined Total",
           "Physics (136) + Chemistry (136) + Maths (136)",
           "120 Qs",
           "408 Marks",
-          "(Note: 2010 had 168 Qs / 489 marks; 2011 had 120 Qs / 480 marks)"
+          "(Note: 2010 had 141 Qs / 489 marks; 2011 had 129 Qs / 480 marks)"
          ]
         ]
        }
       ],
-      "h": "Final IIT-JEE Objective Pattern (2010 – 2012 Editions)"
+      "h": "Final IIT-JEE Objective Pattern (2012 Edition)"
      }
     ]
    },
@@ -2300,21 +2312,21 @@
         "5,06,484",
         "4,79,651",
         "24,112 (incl. 19,426 general/rank)",
-        "9,647 (16 Institutes)"
+        "9,647"
        ],
        [
         "IIT-JEE 2011",
         "4,85,136",
         "4,68,240",
         "13,196",
-        "9,618 (16 Institutes)"
+        "9,618"
        ],
        [
         "IIT-JEE 2010",
         "4,72,000",
         "4,55,571",
         "11,458",
-        "9,509 (16 Institutes)"
+        "9,509"
        ],
        [
         "IIT-JEE 2009",
@@ -2410,7 +2422,7 @@
    {
     "blocks": [
      {
-      "p": "IITs have always filled 100% of seats purely on All India Rank (AIR) with zero Home State quota. In 2012, the 9,647 seats across 16 participating institutes were distributed as follows:"
+      "p": "IITs have always filled 100% of seats purely on All India Rank (AIR) with zero Home State quota. In 2012, the 9,647 seats across 17 participating institutes were distributed as follows:"
      },
      {
       "table": [
@@ -2494,7 +2506,7 @@
         }
        ],
        [
-        "7 New IITs (Started 2008– 09)",
+        "8 New IITs (Started 2008 – 09)",
         {
          "list": [
           "IIT Bhubaneswar (120)",
@@ -2504,7 +2516,7 @@
           "IIT Jodhpur (160)",
           "IIT Mandi (120)",
           "IIT Patna (120)",
-          "IIT Ropar (120) (Note: 7 of these operated alongside the 9 above to make 16 institutes in 2012; total 23 IITs today)"
+          "IIT Ropar (120) (Note: with the 9 institutes above these make 17 institutes in 2012; 23 IITs today)"
          ]
         }
        ],
@@ -2525,7 +2537,7 @@
       "p": "Transition from IIT-JEE to JEE Advanced (2013): Starting in 2013, direct registration for IIT-JEE ended. Instead, students first had to qualify in the top 1,50,000 (later raised to 2,50,000) of JEE Main to become eligible to write JEE Advanced for IIT admission."
      }
     ],
-    "h": "All 16 Institutes Participating in IIT-JEE (2012)",
+    "h": "All 17 Institutes Participating in IIT-JEE (2012)",
     "subs": []
    }
   ],
@@ -2606,9 +2618,9 @@
         },
         {
          "list": [
-          "25% Weightage (50 Marks):",
-          "4 sections (PCMB) of 17 Qs each (50 marks each)",
-          "Best 3 sections counted (150 marks total)"
+          "25% Weightage (60 Marks):",
+          "4 sections (PCMB) of 20 MCQs each (60 marks each, +3 / −1)",
+          "Best 3 sections counted (180 marks total)"
          ]
         },
         {
@@ -3441,7 +3453,7 @@
         ]
        }
       ],
-      "h": "Top 12 Indian Institutes of Technology (IITs)"
+      "h": "Top 13 Indian Institutes of Technology (IITs)"
      },
      {
       "blocks": [
@@ -3452,7 +3464,7 @@
           "Institutes Accepting JEE Advanced Ranks"
          ],
          [
-          "Other 11 IITs (via JoSAA)",
+          "Other 10 IITs (via JoSAA)",
           {
            "list": [
             "IIT Patna (Bihar)",
@@ -3482,7 +3494,7 @@
         ]
        }
       ],
-      "h": "Remaining 11 IITs & Premier Non-IIT Research Institutes"
+      "h": "Remaining 10 IITs & Premier Non-IIT Research Institutes"
      }
     ]
    },

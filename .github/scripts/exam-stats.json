@@ -5655,8 +5655,8 @@
    "12M25": 1
   },
   "by_level": {
-   "L1": 50,
-   "L2": 88,
+   "L1": 51,
+   "L2": 87,
    "L3": 12
   },
   "by_year": {
@@ -5697,8 +5697,8 @@
     "n": 15
    },
    "2021": {
-    "L1": 3,
-    "L2": 10,
+    "L1": 4,
+    "L2": 9,
     "L3": 2,
     "n": 15
    },
@@ -6723,8 +6723,8 @@
    },
    "12M15": {
     "by_level": {
-     "L1": 4,
-     "L2": 6,
+     "L1": 5,
+     "L2": 5,
      "L3": 2
     },
     "by_topic": {
@@ -6772,8 +6772,8 @@
       "n": 2
      },
      "2021": {
-      "L1": 0,
-      "L2": 2,
+      "L1": 1,
+      "L2": 1,
       "L3": 0,
       "n": 2
      },
@@ -6823,8 +6823,8 @@
       "n": 5
      },
      "Properties of Determinants": {
-      "L1": 0,
-      "L2": 1,
+      "L1": 1,
+      "L2": 0,
       "L3": 0,
       "n": 1
      },
@@ -7770,8 +7770,8 @@
     "year": 2022
    },
    {
-    "L1": 3,
-    "L2": 10,
+    "L1": 4,
+    "L2": 9,
     "L3": 2,
     "chapters": 12,
     "date": "2021-09-17-0",
@@ -10961,8 +10961,8 @@
      "Algebra of Events": 1,
      "Bayes’ Theorem": 6,
      "Conditional Probability": 6,
-     "Independent Events": 8,
-     "Mathematical or Classical Definition of Probability": 7,
+     "Independent Events": 9,
+     "Mathematical or Classical Definition of Probability": 6,
      "Multiplication Theorem of Probability": 1,
      "Total Probability Theorem": 3
     },
@@ -11083,15 +11083,15 @@
      },
      "Independent Events": {
       "L1": 2,
-      "L2": 6,
+      "L2": 7,
       "L3": 0,
-      "n": 8
+      "n": 9
      },
      "Mathematical or Classical Definition of Probability": {
       "L1": 1,
-      "L2": 5,
+      "L2": 4,
       "L3": 1,
-      "n": 7
+      "n": 6
      },
      "Multiplication Theorem of Probability": {
       "L1": 0,
@@ -16056,8 +16056,8 @@
    "12M19": 99,
    "12M20": 486,
    "12M21": 258,
-   "12M22": 258,
-   "12M23": 392,
+   "12M22": 257,
+   "12M23": 393,
    "12M24": 237,
    "12M25": 1,
    "12M26": 130,
@@ -16065,9 +16065,9 @@
    "12M28": 41
   },
   "by_level": {
-   "L1": 649,
-   "L2": 4015,
-   "L3": 796
+   "L1": 648,
+   "L2": 4017,
+   "L3": 795
   },
   "by_year": {
    "2013": 150,
@@ -16093,14 +16093,14 @@
     "n": 150
    },
    "2014": {
-    "L1": 25,
+    "L1": 26,
     "L2": 114,
-    "L3": 11,
+    "L3": 10,
     "n": 150
    },
    "2015": {
-    "L1": 16,
-    "L2": 68,
+    "L1": 15,
+    "L2": 69,
     "L3": 6,
     "n": 90
    },
@@ -16165,8 +16165,8 @@
     "n": 475
    },
    "2026": {
-    "L1": 64,
-    "L2": 358,
+    "L1": 63,
+    "L2": 359,
     "L3": 53,
     "n": 475
    }
@@ -16719,8 +16719,8 @@
    },
    "11M12": {
     "by_level": {
-     "L1": 26,
-     "L2": 108,
+     "L1": 25,
+     "L2": 109,
      "L3": 11
     },
     "by_topic": {
@@ -16828,8 +16828,8 @@
       "n": 8
      },
      "2026": {
-      "L1": 5,
-      "L2": 9,
+      "L1": 4,
+      "L2": 10,
       "L3": 1,
       "n": 15
      }
@@ -16861,8 +16861,8 @@
       "n": 2
      },
      "Mean Deviation": {
-      "L1": 2,
-      "L2": 14,
+      "L1": 1,
+      "L2": 15,
       "L3": 2,
       "n": 18
      },
@@ -16882,8 +16882,8 @@
    },
    "11M2": {
     "by_level": {
-     "L1": 15,
-     "L2": 88,
+     "L1": 16,
+     "L2": 87,
      "L3": 6
     },
     "by_topic": {
@@ -16921,8 +16921,8 @@
       "n": 2
      },
      "2014": {
-      "L1": 0,
-      "L2": 3,
+      "L1": 1,
+      "L2": 2,
       "L3": 0,
       "n": 3
      },
@@ -17044,8 +17044,8 @@
       "n": 7
      },
      "Types of Relation": {
-      "L1": 7,
-      "L2": 49,
+      "L1": 8,
+      "L2": 48,
       "L3": 2,
       "n": 58
      },
@@ -17251,8 +17251,8 @@
    "11M4": {
     "by_level": {
      "L1": 8,
-     "L2": 118,
-     "L3": 24
+     "L2": 119,
+     "L3": 23
     },
     "by_topic": {
      "Common Roots": 13,
@@ -17288,8 +17288,8 @@
      },
      "2014": {
       "L1": 0,
-      "L2": 5,
-      "L3": 3,
+      "L2": 6,
+      "L3": 2,
       "n": 8
      },
      "2015": {
@@ -17393,8 +17393,8 @@
      },
      "Quadratic Function": {
       "L1": 0,
-      "L2": 6,
-      "L3": 2,
+      "L2": 7,
+      "L3": 1,
       "n": 8
      },
      "Relation Between Coefficients and Roots of n Degree Equation": {
@@ -19295,14 +19295,14 @@
     "by_topic": {
      "Applications of Maxima and Minima": 32,
      "Concept of Global (Absolute) Maximum and Minimum": 27,
-     "Extremum": 16,
+     "Extremum": 17,
      "Interpretation of dy/dx as a Rate Measure": 13,
      "Mean Value Theorem (Rolle's and Lagrange's)": 17,
      "Mixed Application Problems": 2,
      "Monotonicity": 42,
      "Roots of Equations and Polynomials": 15,
      "Tangents, Normals and Angle Between Curves": 44,
-     "Tests for Local Maximum and Minimum": 31
+     "Tests for Local Maximum and Minimum": 30
     },
     "by_year": {
      "2013": 11,
@@ -19422,9 +19422,9 @@
      },
      "Extremum": {
       "L1": 2,
-      "L2": 11,
+      "L2": 12,
       "L3": 3,
-      "n": 16
+      "n": 17
      },
      "Interpretation of dy/dx as a Rate Measure": {
       "L1": 6,
@@ -19464,9 +19464,9 @@
      },
      "Tests for Local Maximum and Minimum": {
       "L1": 7,
-      "L2": 22,
+      "L2": 21,
       "L3": 2,
-      "n": 31
+      "n": 30
      }
     }
    },
@@ -19962,7 +19962,7 @@
    "12M22": {
     "by_level": {
      "L1": 25,
-     "L2": 216,
+     "L2": 215,
      "L3": 17
     },
     "by_topic": {
@@ -19972,7 +19972,7 @@
      "Direction Cosines": 3,
      "Dot (Scalar) Product": 22,
      "Linear Combination, Linear Independence and Linear Dependence": 32,
-     "Lines and Distances in Vector Form": 4,
+     "Lines and Distances in Vector Form": 3,
      "Scalar Triple Product": 17,
      "Section Formula": 8,
      "Vector (or Cross) Product of Two Vectors": 104,
@@ -19986,7 +19986,7 @@
      "2016": 3,
      "2017": 3,
      "2018": 4,
-     "2019": 16,
+     "2019": 15,
      "2020": 16,
      "2021": 41,
      "2022": 29,
@@ -20034,9 +20034,9 @@
      },
      "2019": {
       "L1": 1,
-      "L2": 15,
+      "L2": 14,
       "L3": 0,
-      "n": 16
+      "n": 15
      },
      "2020": {
       "L1": 0,
@@ -20081,7 +20081,7 @@
       "n": 25
      }
     },
-    "questions": 258,
+    "questions": 257,
     "topics_lv": {
      "Addition of Vectors": {
       "L1": 1,
@@ -20121,9 +20121,9 @@
      },
      "Lines and Distances in Vector Form": {
       "L1": 0,
-      "L2": 4,
+      "L2": 3,
       "L3": 0,
-      "n": 4
+      "n": 3
      },
      "Scalar Triple Product": {
       "L1": 1,
@@ -20160,18 +20160,18 @@
    "12M23": {
     "by_level": {
      "L1": 30,
-     "L2": 347,
+     "L2": 348,
      "L3": 15
     },
     "by_topic": {
      "Angle Between Two Lines": 15,
-     "Direction Cosines and Direction Ratios": 12,
+     "Direction Cosines and Direction Ratios": 11,
      "Distance Formula": 3,
-     "Equation of Straight Line": 78,
+     "Equation of Straight Line": 79,
      "Equation of a Plane and Distance from a Plane": 33,
      "Image, Foot of Perpendicular and Projection": 80,
      "Line and Plane: Intersection and Angle": 63,
-     "Section Formula": 6,
+     "Section Formula": 7,
      "Shortest Distance Between Two Lines": 59,
      "Sphere, Locus and Tetrahedron": 2,
      "Two Planes and Family of Planes": 41
@@ -20183,7 +20183,7 @@
      "2016": 6,
      "2017": 7,
      "2018": 8,
-     "2019": 32,
+     "2019": 33,
      "2020": 17,
      "2021": 63,
      "2022": 52,
@@ -20231,9 +20231,9 @@
      },
      "2019": {
       "L1": 2,
-      "L2": 30,
+      "L2": 31,
       "L3": 0,
-      "n": 32
+      "n": 33
      },
      "2020": {
       "L1": 3,
@@ -20278,7 +20278,7 @@
       "n": 32
      }
     },
-    "questions": 392,
+    "questions": 393,
     "topics_lv": {
      "Angle Between Two Lines": {
       "L1": 2,
@@ -20288,9 +20288,9 @@
      },
      "Direction Cosines and Direction Ratios": {
       "L1": 2,
-      "L2": 9,
+      "L2": 8,
       "L3": 1,
-      "n": 12
+      "n": 11
      },
      "Distance Formula": {
       "L1": 0,
@@ -20300,9 +20300,9 @@
      },
      "Equation of Straight Line": {
       "L1": 1,
-      "L2": 75,
+      "L2": 76,
       "L3": 2,
-      "n": 78
+      "n": 79
      },
      "Equation of a Plane and Distance from a Plane": {
       "L1": 2,
@@ -20324,9 +20324,9 @@
      },
      "Section Formula": {
       "L1": 1,
-      "L2": 5,
+      "L2": 6,
       "L3": 0,
-      "n": 6
+      "n": 7
      },
      "Shortest Distance Between Two Lines": {
       "L1": 13,
@@ -20350,8 +20350,8 @@
    },
    "12M24": {
     "by_level": {
-     "L1": 64,
-     "L2": 162,
+     "L1": 63,
+     "L2": 163,
      "L3": 11
     },
     "by_topic": {
@@ -20397,8 +20397,8 @@
       "n": 6
      },
      "2015": {
-      "L1": 1,
-      "L2": 2,
+      "L1": 0,
+      "L2": 3,
       "L3": 1,
       "n": 4
      },
@@ -20490,8 +20490,8 @@
       "n": 25
      },
      "Binomial and Poisson Distributions": {
-      "L1": 15,
-      "L2": 22,
+      "L1": 14,
+      "L2": 23,
       "L3": 0,
       "n": 37
      },
@@ -21343,8 +21343,8 @@
     "year": 2026
    },
    {
-    "L1": 1,
-    "L2": 21,
+    "L1": 0,
+    "L2": 22,
     "L3": 3,
     "chapters": 18,
     "date": "2026-01-22-2",
@@ -25236,11 +25236,15 @@
     "L1": 5,
     "L2": 25,
     "L3": 0,
-    "chapters": 22,
+    "chapters": 21,
     "date": "2019-04-10-2",
     "n": 30,
     "paper": "10 Apr 2019 Shift 2",
     "top": [
+     [
+      "12M23",
+      3
+     ],
      [
       "11M11",
       3
@@ -25248,10 +25252,6 @@
      [
       "11M6",
       3
-     ],
-     [
-      "12M15",
-      2
      ]
     ],
     "types": {
@@ -25881,8 +25881,8 @@
     "year": 2016
    },
    {
-    "L1": 6,
-    "L2": 20,
+    "L1": 5,
+    "L2": 21,
     "L3": 4,
     "chapters": 21,
     "date": "2015-04-11-1",
@@ -25963,8 +25963,8 @@
    },
    {
     "L1": 6,
-    "L2": 20,
-    "L3": 4,
+    "L2": 21,
+    "L3": 3,
     "chapters": 21,
     "date": "2014-04-19-1",
     "n": 30,
@@ -26043,8 +26043,8 @@
     "year": 2014
    },
    {
-    "L1": 4,
-    "L2": 25,
+    "L1": 5,
+    "L2": 24,
     "L3": 1,
     "chapters": 21,
     "date": "2014-04-09-1",
@@ -26264,8 +26264,8 @@
    "12M26": 6
   },
   "by_level": {
-   "L1": 387,
-   "L2": 213,
+   "L1": 388,
+   "L2": 212,
    "L3": 0
   },
   "by_year": {
@@ -26312,8 +26312,8 @@
     "n": 60
    },
    "2022": {
-    "L1": 36,
-    "L2": 24,
+    "L1": 37,
+    "L2": 23,
     "L3": 0,
     "n": 60
    },
@@ -26645,8 +26645,8 @@
    },
    "11M2": {
     "by_level": {
-     "L1": 9,
-     "L2": 13,
+     "L1": 10,
+     "L2": 12,
      "L3": 0
     },
     "by_topic": {
@@ -26696,8 +26696,8 @@
       "n": 2
      },
      "2022": {
-      "L1": 0,
-      "L2": 3,
+      "L1": 1,
+      "L2": 2,
       "L3": 0,
       "n": 3
      },
@@ -26765,8 +26765,8 @@
       "n": 3
      },
      "Subsets": {
-      "L1": 2,
-      "L2": 4,
+      "L1": 3,
+      "L2": 3,
       "L3": 0,
       "n": 6
      },
@@ -29495,8 +29495,8 @@
     "year": 2023
    },
    {
-    "L1": 36,
-    "L2": 24,
+    "L1": 37,
+    "L2": 23,
     "L3": 0,
     "chapters": 20,
     "date": "2022-06-16-1",
@@ -29960,8 +29960,8 @@
      "Equation of Parabola in Different Cases": 11,
      "Intersection of a Line and a Parabola": 1,
      "Some Important Properties of Ellipse": 1,
-     "Standard Equation of Ellipse": 10,
-     "Standard Equation of Hyperbola": 5
+     "Standard Equation of Ellipse": 9,
+     "Standard Equation of Hyperbola": 6
     },
     "by_year": {
      "2020": 2,
@@ -30044,15 +30044,15 @@
      },
      "Standard Equation of Ellipse": {
       "L1": 7,
-      "L2": 3,
+      "L2": 2,
       "L3": 0,
-      "n": 10
+      "n": 9
      },
      "Standard Equation of Hyperbola": {
       "L1": 3,
-      "L2": 2,
+      "L2": 3,
       "L3": 0,
-      "n": 5
+      "n": 6
      }
     }
    },
@@ -30869,8 +30869,8 @@
      "Combination": 24,
      "Division and Distribution": 1,
      "Factorial Notation": 9,
-     "Fundamental Principle of Counting": 5,
-     "Permutation": 24
+     "Fundamental Principle of Counting": 7,
+     "Permutation": 22
     },
     "by_year": {
      "2020": 3,
@@ -30946,16 +30946,16 @@
       "n": 9
      },
      "Fundamental Principle of Counting": {
-      "L1": 2,
+      "L1": 4,
       "L2": 3,
       "L3": 0,
-      "n": 5
+      "n": 7
      },
      "Permutation": {
-      "L1": 6,
+      "L1": 4,
       "L2": 18,
       "L3": 0,
-      "n": 24
+      "n": 22
      }
     }
    },
@@ -33346,13 +33346,13 @@
     "L3": 103
    },
    "11M12": {
-    "L1": 101,
-    "L2": 169,
+    "L1": 100,
+    "L2": 170,
     "L3": 11
    },
    "11M2": {
-    "L1": 64,
-    "L2": 142,
+    "L1": 66,
+    "L2": 140,
     "L3": 11
    },
    "11M3": {
@@ -33362,8 +33362,8 @@
    },
    "11M4": {
     "L1": 26,
-    "L2": 199,
-    "L3": 33
+    "L2": 200,
+    "L3": 32
    },
    "11M5": {
     "L1": 59,
@@ -33401,8 +33401,8 @@
     "L3": 39
    },
    "12M15": {
-    "L1": 192,
-    "L2": 492,
+    "L1": 193,
+    "L2": 491,
     "L3": 76
    },
    "12M16": {
@@ -33437,17 +33437,17 @@
    },
    "12M22": {
     "L1": 110,
-    "L2": 370,
+    "L2": 369,
     "L3": 38
    },
    "12M23": {
     "L1": 117,
-    "L2": 466,
+    "L2": 467,
     "L3": 25
    },
    "12M24": {
-    "L1": 220,
-    "L2": 332,
+    "L1": 219,
+    "L2": 333,
     "L3": 23
    },
    "12M25": {
@@ -33874,7 +33874,7 @@
      "IAT": 5,
      "IIT": 35,
      "JEE Advanced": 28,
-     "JEE Main": 258,
+     "JEE Main": 257,
      "KCET": 38,
      "NDA": 66
     },
@@ -33893,7 +33893,7 @@
      "IAT": 5,
      "IIT": 19,
      "JEE Advanced": 28,
-     "JEE Main": 392,
+     "JEE Main": 393,
      "KCET": 39,
      "NDA": 67
     },
@@ -34154,7 +34154,7 @@
    },
    "JM-11M11.13": {
     "L1": 15,
-    "L2": 55,
+    "L2": 56,
     "L3": 12
    },
    "JM-11M11.14": {
@@ -34209,7 +34209,7 @@
    },
    "JM-11M11.9": {
     "L1": 32,
-    "L2": 38,
+    "L2": 37,
     "L3": 8
    },
    "JM-11M12.1": {
@@ -34248,8 +34248,8 @@
     "L3": 0
    },
    "JM-11M12.8": {
-    "L1": 5,
-    "L2": 25,
+    "L1": 4,
+    "L2": 26,
     "L3": 2
    },
    "JM-11M12.9": {
@@ -34293,8 +34293,8 @@
     "L3": 0
    },
    "JM-11M2.16": {
-    "L1": 14,
-    "L2": 68,
+    "L1": 15,
+    "L2": 67,
     "L3": 4
    },
    "JM-11M2.17": {
@@ -34323,8 +34323,8 @@
     "L3": 0
    },
    "JM-11M2.5": {
-    "L1": 6,
-    "L2": 12,
+    "L1": 7,
+    "L2": 11,
     "L3": 3
    },
    "JM-11M2.6": {
@@ -34429,8 +34429,8 @@
    },
    "JM-11M4.10": {
     "L1": 2,
-    "L2": 14,
-    "L3": 4
+    "L2": 15,
+    "L3": 3
    },
    "JM-11M4.11": {
     "L1": 1,
@@ -34598,7 +34598,7 @@
     "L3": 0
    },
    "JM-11M7.2": {
-    "L1": 6,
+    "L1": 8,
     "L2": 20,
     "L3": 11
    },
@@ -34608,7 +34608,7 @@
     "L3": 3
    },
    "JM-11M7.4": {
-    "L1": 23,
+    "L1": 21,
     "L2": 98,
     "L3": 20
    },
@@ -34858,8 +34858,8 @@
     "L3": 0
    },
    "JM-12M15.11": {
-    "L1": 31,
-    "L2": 89,
+    "L1": 32,
+    "L2": 88,
     "L3": 8
    },
    "JM-12M15.12": {
@@ -35064,12 +35064,12 @@
    },
    "JM-12M18.5": {
     "L1": 11,
-    "L2": 26,
+    "L2": 27,
     "L3": 6
    },
    "JM-12M18.6": {
     "L1": 9,
-    "L2": 42,
+    "L2": 41,
     "L3": 9
    },
    "JM-12M18.7": {
@@ -35294,7 +35294,7 @@
    },
    "JM-12M22.C": {
     "L1": 0,
-    "L2": 4,
+    "L2": 3,
     "L3": 0
    },
    "JM-12M22.D": {
@@ -35309,7 +35309,7 @@
    },
    "JM-12M23.2": {
     "L1": 16,
-    "L2": 20,
+    "L2": 19,
     "L3": 1
    },
    "JM-12M23.3": {
@@ -35319,12 +35319,12 @@
    },
    "JM-12M23.4": {
     "L1": 5,
-    "L2": 5,
+    "L2": 6,
     "L3": 0
    },
    "JM-12M23.5": {
     "L1": 5,
-    "L2": 93,
+    "L2": 94,
     "L3": 3
    },
    "JM-12M23.6": {
@@ -35364,7 +35364,7 @@
    },
    "JM-12M24.10": {
     "L1": 31,
-    "L2": 38,
+    "L2": 39,
     "L3": 4
    },
    "JM-12M24.11": {
@@ -35394,7 +35394,7 @@
    },
    "JM-12M24.6": {
     "L1": 45,
-    "L2": 121,
+    "L2": 120,
     "L3": 12
    },
    "JM-12M24.7": {
@@ -35413,8 +35413,8 @@
     "L3": 0
    },
    "JM-12M24.A": {
-    "L1": 48,
-    "L2": 35,
+    "L1": 47,
+    "L2": 36,
     "L3": 0
    },
    "JM-12M24.B": {
@@ -36676,7 +36676,7 @@
      "2016": 3,
      "2017": 3,
      "2018": 4,
-     "2019": 16,
+     "2019": 15,
      "2020": 16,
      "2021": 41,
      "2022": 29,
@@ -36729,7 +36729,7 @@
      "2016": 6,
      "2017": 7,
      "2018": 8,
-     "2019": 32,
+     "2019": 33,
      "2020": 17,
      "2021": 63,
      "2022": 52,

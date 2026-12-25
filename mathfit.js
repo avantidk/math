@@ -127,7 +127,7 @@
      formula that would need more than that wraps, with the next lines indented; (2) a "." "," ";" ":" ")" right after a formula never
      starts a line of its own; (3) a fraction inside running text gets a little room above and below, so two lines of fractions do not touch. */
   const CSS = '.katex-display.av-steps{contain:inline-size;text-align:left}.katex-display.av-steps>.katex{white-space:normal;display:block;text-align:left}.katex-display.av-steps>.katex>.katex-html{display:block;white-space:normal;text-align:left}.katex-display.av-steps .av-seg{display:block;white-space:nowrap;text-align:left}.katex-display.av-steps .katex-html .base{margin:.15em 0}' +
-    '.av-lt{border-collapse:collapse;width:100%;table-layout:fixed;margin:.45em 0;font-size:inherit;line-height:1.5}.av-lt th,.av-lt td{border:1px solid #c9d2e3;padding:.35em .6em;text-align:left;vertical-align:top;overflow-wrap:anywhere}.av-lt th{background:#eef2fb;font-weight:700}' +
+    '.katex-display.av-steps.av-sw .av-seg{white-space:normal;padding-left:1.6em;text-indent:-1.6em}.katex-display.av-steps.av-sw .av-seg>.base{white-space:nowrap;text-indent:0;margin:.3em 0}.av-lt{border-collapse:collapse;width:100%;table-layout:fixed;margin:.45em 0;font-size:inherit;line-height:1.5}.av-lt th,.av-lt td{border:1px solid #c9d2e3;padding:.35em .6em;text-align:left;vertical-align:top;overflow-wrap:anywhere}.av-lt th{background:#eef2fb;font-weight:700}' +
     '.katex-display.av-nw{contain:inline-size}.katex-display.av-nw>.katex>.katex-html{white-space:nowrap}' +
     '.katex-display.av-hang{contain:inline-size}.katex-display.av-hang>.katex{white-space:normal;display:block}.katex-display.av-hang>.katex>.katex-html{display:block;white-space:normal;text-align:left;padding-left:1.6em;text-indent:-1.6em}.katex-display.av-hang .katex-html>.base{white-space:nowrap;text-indent:0;margin:.3em 0}' +
     '.av-p{font-family:inherit;font-style:normal}' +
@@ -218,7 +218,11 @@
       const tb = document.createElement('table'); tb.className = 'av-lt';
       const vis = n => n.nodeType !== 1 ? n.textContent : n.classList.contains('katex') ? (n.querySelector('.katex-html') || n).textContent : [...n.childNodes].map(vis).join(''); const wl = g => Math.max(8, ...g.map(x => x.map(l => l.map(vis).join('')).join(' ').trim().length)), la = wl(left), lb = wl(right), wa = Math.max(40, Math.min(70, Math.round(100 * la / (la + lb))));
       const cg = document.createElement('colgroup'); [wa, 100 - wa].forEach(w => { const c = document.createElement('col'); c.style.width = w + '%'; cg.appendChild(c); }); tb.appendChild(cg);
-      const tr0 = document.createElement('tr'); [head(lines[a]), head(lines[b])].forEach(h => { const th = document.createElement('th'); th.textContent = h; tr0.appendChild(th); });
+      const tr0 = document.createElement('tr'); [lines[a], lines[b]].forEach(l => { const th = document.createElement('th');
+        if (l.some(n => n.nodeType === 1 && (n.matches('.katex') || n.querySelector('.katex')))) {   /* a formula in the heading, "List-II (Value of \u0394)": the drawn formula, not its code */
+          l.forEach(n => { if (!(n.nodeType === 1 && n.tagName === 'BR')) th.appendChild(n.cloneNode(true)); }); const e = th.lastChild; if (e && e.nodeType === 3) e.nodeValue = e.nodeValue.replace(/\s*:\s*$/, '');
+        } else th.textContent = head(l);
+        tr0.appendChild(th); });
       const th = document.createElement('thead'); th.appendChild(tr0); tb.appendChild(th); const bd = document.createElement('tbody'); tb.appendChild(bd);
       const fill = (td, grp) => { if (!grp) return; grp.forEach((l, gi) => l.forEach(n => { if (n.nodeType === 1 && n.tagName === 'BR') { if (gi) td.appendChild(document.createTextNode(' ')); n.remove(); } else td.appendChild(n); })); };
       for (let i = 0; i < Math.max(left.length, right.length); i++) { const tr = document.createElement('tr'); const c1 = document.createElement('td'), c2 = document.createElement('td'); fill(c1, left[i]); fill(c2, right[i]); tr.appendChild(c1); tr.appendChild(c2); bd.appendChild(tr); }
@@ -230,6 +234,14 @@
       else if (lines[end] && lines[end][0] && lines[end][0].tagName === 'BR') lines[end][0].remove();   /* the table is a block: no extra empty line under it */
       const pv = tb.previousSibling; if (pv && pv.nodeType === 1 && pv.tagName === 'BR') pv.remove();
     });
+  }
+  /* the size of a formula written step by step: a step that would need less than 75% wraps (next lines indented); then only its widest unbreakable piece decides the size */
+  function stepSize(el, c, pad) {
+    const w = avail(c); if (w <= 0) return; el.classList.remove('av-sw'); el.style.fontSize = '';
+    const most = q => { let m = 0; el.querySelectorAll(q).forEach(g => { m = Math.max(m, g.getBoundingClientRect().width, q === '.av-seg' ? g.scrollWidth : 0); }); return m; };
+    let r = w / Math.max(1, most('.av-seg') + pad); if (r >= 1) return;
+    if (r < .75) { el.classList.add('av-sw'); r = w / Math.max(1, most('.av-seg > .base') + 32); }
+    if (r < 1) el.style.fontSize = Math.max(45, Math.floor(r * 100)) + '%';
   }
   function allSteps(root) { root.querySelectorAll('.katex-display').forEach(el => { if (top(el)) steps(el); }); }
   function glue(root) {
@@ -249,7 +261,7 @@
     /* the KaTeX fonts load late: measured with the narrower stand-in font a long formula looks short enough, so measure again once they are in */
     if (!again && document.fonts && document.fonts.status !== 'loaded') { try { document.fonts.ready.then(() => fit(root, true)); try { lists(root); arrows(root); glue(root); allSteps(root); } catch (e) { /* only a polish */ } return; } catch (e) { /* measure now */ } }
     try { lists(root); arrows(root); glue(root); allSteps(root); } catch (e) { /* only a polish */ }
-    root.querySelectorAll('.katex-display.av-steps').forEach(el => { if (!top(el)) return; const c = box(el); if (!c) return; el.style.fontSize = ''; let wide = 0; el.querySelectorAll('.av-seg').forEach(g => { wide = Math.max(wide, g.scrollWidth); }); const r = avail(c) / Math.max(1, wide + 8); if (r < 1) el.style.fontSize = Math.max(55, Math.floor(r * 100)) + '%'; el.dataset.fit = '1'; });
+    root.querySelectorAll('.katex-display.av-steps').forEach(el => { if (!top(el)) return; const c = box(el); if (!c) return; stepSize(el, c, 8); el.dataset.fit = '1'; });
     root.querySelectorAll('.katex-display').forEach(el => { if (top(el) && !el.classList.contains('av-hang') && !el.classList.contains('av-steps') && !el.style.fontSize) el.classList.add('av-nw'); });
     root.querySelectorAll('.katex-display, .katex').forEach(el => {
       if (el.classList.contains('katex') && el.closest('.katex-display')) return;
@@ -267,8 +279,7 @@
         const need = avail(c) / Math.max(1, right - left);
         if (display) {   /* one line, smaller (font size, measured again), or wrapped with indented next lines when it would get below 85% */
           if (steps(cur)) {   /* new line at an arrow; a step that is still wider than the space is made smaller */
-            let wide = 0; cur.querySelectorAll('.av-seg').forEach(g => { wide = Math.max(wide, g.getBoundingClientRect().width); });
-            const r = avail(c) / Math.max(1, wide + 30); if (r < 1) cur.style.fontSize = Math.max(55, Math.floor(r * 100)) + '%';
+            stepSize(cur, c, 30);
             return;
           }
           for (let k = 0, f = Math.floor(need * 100) - 1; k < 4 && f >= 85; k++, f -= 3) { cur.style.fontSize = f + '%'; if (!tooWide(cur, c)) return; }
@@ -287,11 +298,13 @@
   /* only a real change of width (a phone turned, a window resized; not the address bar of a phone showing or hiding): what was fitted
      for the old width is undone and measured again, so a formula shrunk in portrait is full size in landscape and the other way round */
   let t = null, lastW = window.innerWidth;
-  window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => {
-    if (window.innerWidth === lastW) return; lastW = window.innerWidth;
+  const redo = () => {
     if (!document.querySelector('.ex, .dl, #viewPortal, main')) return;
-    document.querySelectorAll('[data-fit="1"]').forEach(el => { if (el.classList.contains('av-steps')) return; el.style.fontSize = ''; el.style.zoom = ''; if (el.classList.contains('av-hang')) { el.classList.remove('av-hang'); el.classList.add('av-nw'); } });
+    document.querySelectorAll('[data-fit="1"]').forEach(el => { if (el.classList.contains('av-steps') || !el.getClientRects().length) return;   /* a hidden one keeps its size: it cannot be measured */ el.style.fontSize = ''; el.style.zoom = ''; if (el.classList.contains('av-hang')) { el.classList.remove('av-hang'); el.classList.add('av-nw'); } });
     fit(document.body, true);
-  }, 250); });
+  };
+  window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { if (window.innerWidth === lastW) return; lastW = window.innerWidth; redo(); }, 250); });
+  /* document.fonts says "loaded" also BEFORE the first formula has asked for its font: a formula measured then was too wide once the real font came in. Measure again after every font that arrives. */
+  try { let f = null; document.fonts.addEventListener('loadingdone', () => { clearTimeout(f); f = setTimeout(redo, 60); }); } catch (e) { /* only a polish */ }
   window.AvantiMathFit = Object.freeze({ fit, prose });
 })();
