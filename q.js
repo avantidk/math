@@ -1,12 +1,13 @@
 /* /q/<question> pages: draw the formulas (the page holds them as \( \) and \[ \] text) with the site's own KaTeX, then lay the options out;
    fill the sidebar widget "Most Important <exam> Ques" from q/w/<exam>.js (window.QW: up to 11 questions of that exam; the page's own question is left out, 10 are shown). */
 (function () {
-  /* the site's full top bar and footer (q/chrome.js) replace the small static ones; this runs before site.js sets up the menus */
+  /* the site's full top bar and footer (q/chrome.js) replace the small static ones */
   (function () {
     var c = window.QCH; if (!c) return;
     var h = document.querySelector('header.sh'), f = document.querySelector('footer.sf');
     if (h) { h.insertAdjacentHTML('beforebegin', c.h); h.remove(); }
     if (f) { f.insertAdjacentHTML('beforebegin', c.f); f.remove(); }
+    window.dispatchEvent(new Event('avanti-chrome'));   /* site.js has usually run already: it sets up the new top bar and footer now */
   })();
   function widget() {
     var w = document.querySelector('.qp-wid'), d = window.QW;
@@ -63,11 +64,19 @@
   document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.qp-repq'); if (b) { e.preventDefault(); similarPop(b); } });
   function go() {
     widget();
-    if (window.renderMathInElement) document.querySelectorAll('.qp-q,.qp-s,.qp-opt,.qp-ans,.qp-wl li,.qp-simg li').forEach(function (e) {
+    if (window.renderMathInElement) document.querySelectorAll('.qp-q,.qp-s,.qp-opt,.qp-ans,.qp-wl li,.qp-simg li,.ch-top li').forEach(function (e) {
       try { window.renderMathInElement(e, { delimiters: [{ left: '\\[', right: '\\]', display: true }, { left: '\\(', right: '\\)', display: false }], throwOnError: false, strict: 'ignore', trust: false }); } catch (x) { /* the TeX text stays readable */ }
     });
     if (window.AvantiOpts) window.AvantiOpts.layoutAll(document);
     if (window.AvantiMathFit) try { window.AvantiMathFit.fit(document.body); } catch (x) { /* only a polish */ }
   }
+  /* chapter pages: a formula in the "10 most important questions" that is still a little too wide for a phone is written smaller */
+  function tight() {
+    document.querySelectorAll('.ch-top .qt').forEach(function (t) {
+      t.style.fontSize = '';
+      for (var f = 0.95; f > 0.59 && t.scrollWidth > t.clientWidth + 1; f -= 0.05) t.style.fontSize = f.toFixed(2) + 'em';
+    });
+  }
+  var run = go; go = function () { run(); if (document.querySelector('.ch-top')) { tight(); if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', function () { setTimeout(tight, 60); }); window.addEventListener('resize', tight); } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();

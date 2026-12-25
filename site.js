@@ -37,13 +37,6 @@
       Array.prototype.forEach.call(d.querySelectorAll('a[href]'), function (a) { var hr = a.getAttribute('href') || ''; if (hr.charAt(0) !== '#') { a.target = '_blank'; a.rel = 'noopener'; } });
       try { window.parent.postMessage({ embedReady: true }, window.location.origin); } catch (e) { /* the frame's load event does the same */ }
     }
-    if (user) {
-      var meta = user.user_metadata || {};
-      var name = String(meta.full_name || meta.name || user.email || '').trim();
-      var parts = name.split(/[\s@._-]+/).filter(Boolean);
-      var ini = ((parts[0] || '?').charAt(0) + (parts.length > 1 ? parts[1].charAt(0) : '')).toUpperCase();
-      Array.prototype.forEach.call(d.querySelectorAll('[data-av]'), function (el) { el.textContent = ini; el.setAttribute('title', name || 'Your profile'); });
-    }
     /* Signed-in account menu (the same items as the dashboard's name icon). The dashboard saves them in this browser each time it opens
        and tells this script (event "avanti-menu") so the menu on the home page is never out of date. */
     var canHover0 = !!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches);
@@ -73,8 +66,19 @@
         }
       });
     }
-    buildUserMenus();
     window.addEventListener('avanti-menu', buildUserMenus);
+    /* The question pages (/q/) put the full top bar and footer in after this script has run (q.js, event "avanti-chrome"), so everything that belongs to them
+       is set up by these functions: header(), shares() and phoneMenu() do nothing for a part that is already set up. */
+    function header() {
+    var hd = d.querySelector('header.sh'); if (!hd || hd.getAttribute('data-up')) return; hd.setAttribute('data-up', '1');
+    if (user) {
+      var meta = user.user_metadata || {};
+      var name = String(meta.full_name || meta.name || user.email || '').trim();
+      var parts = name.split(/[\s@._-]+/).filter(Boolean);
+      var ini = ((parts[0] || '?').charAt(0) + (parts.length > 1 ? parts[1].charAt(0) : '')).toUpperCase();
+      Array.prototype.forEach.call(d.querySelectorAll('[data-av]'), function (el) { el.textContent = ini; el.setAttribute('title', name || 'Your profile'); });
+    }
+    buildUserMenus();
     /* Header menus (Exams, Maths, Resources): open on hover or keyboard focus (CSS). On touch screens (no hover) a tap opens one, another tap closes it. */
     var canHover = !!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches);
     var dds = Array.prototype.slice.call(d.querySelectorAll('.sh-dd'));
@@ -102,6 +106,8 @@
       d.addEventListener('click', function (e) { if (menu.hasAttribute('open') && !menu.contains(e.target)) menu.removeAttribute('open'); });
       d.addEventListener('keydown', function (e) { if (e.key === 'Escape') menu.removeAttribute('open'); });
     }
+    }
+    header();
     /* carousel of dashboard screens: arrows, tabs, dots, swipe, a pause button and a slow auto-advance that stops when you point at it.
        Screens after the first are fetched only when they are about to be shown (saves mobile data). */
     Array.prototype.forEach.call(d.querySelectorAll('[data-car]'), function (car) {
@@ -138,7 +144,8 @@
       mark(0);
     });
     /* Share icons: WhatsApp and Reddit (direct), Discord and Instagram (copy the link and open the app), Print, and one button that opens every other network. */
-    Array.prototype.forEach.call(d.querySelectorAll('[data-share]'), function (box) {
+    function shares() { Array.prototype.forEach.call(d.querySelectorAll('[data-share]'), function (box) {
+      if (box.firstElementChild) return;
       var canon = d.querySelector('link[rel="canonical"]'), url = canon ? canon.href : window.location.href.split('#')[0].split('?')[0];
       var title = (d.title || 'अंक-IT').replace(/\s*\|\s*अंक-IT\s*$/, ''), text = title + ' | अंक-IT';
       var e = encodeURIComponent, U = e(url), T = e(text);
@@ -177,10 +184,11 @@
       });
       d.addEventListener('click', function (ev) { if (!pp.hidden && !box.contains(ev.target)) close(); });
       d.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !pp.hidden) { close(); more.focus(); } });
-    });
+    }); }
+    shares();
     /* phone menu: built from the main navigation above, so the page itself lists every link only once */
-    (function () {
-      var nav = d.querySelector('.sh-menu nav'), src = d.querySelector('.sh-nav'); if (!nav || !src) return;
+    function phoneMenu() {
+      var nav = d.querySelector('.sh-menu nav'), src = d.querySelector('.sh-nav'); if (!nav || !src || nav.getAttribute('data-up')) return; nav.setAttribute('data-up', '1');
       var mk = function (href, text, img, cls) { var a = d.createElement('a'); a.href = href; if (cls) a.className = cls; if (img) { var im = d.createElement('img'); im.className = 'exlogo'; im.src = img; im.alt = ''; im.width = 26; im.height = 26; a.appendChild(im); } a.appendChild(d.createTextNode(text)); return a; };
       Array.prototype.forEach.call(src.children, function (el) {
         if (el.tagName === 'A') {
@@ -201,7 +209,13 @@
         }
         nav.appendChild(sub);
       });
-    })();
+      /* mobile menu: close it after a link is chosen */
+      Array.prototype.forEach.call(d.querySelectorAll('.sh-menu a'), function (a) {
+        a.addEventListener('click', function () { var m = d.querySelector('.sh-menu'); if (m) m.removeAttribute('open'); });
+      });
+    }
+    phoneMenu();
+    window.addEventListener('avanti-chrome', function () { header(); shares(); phoneMenu(); });
     /* countdown to an exam day (Indian time): <div class="cd" data-cd="2027-05-23"> with spans data-u="d|h|m|s" */
     (function () {
       var boxes = d.querySelectorAll('[data-cd]'); if (!boxes.length) return;
@@ -215,9 +229,5 @@
       };
       tick(); setInterval(tick, 1000);
     })();
-    /* mobile menu: close it after a link is chosen */
-    Array.prototype.forEach.call(d.querySelectorAll('.sh-menu a'), function (a) {
-      a.addEventListener('click', function () { var m = d.querySelector('.sh-menu'); if (m) m.removeAttribute('open'); });
-    });
   });
 })();

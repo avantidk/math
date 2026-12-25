@@ -238,19 +238,7 @@ def importance(work):
     return {x: size[find(x)] for x in par}
 
 
-def snippet(q, limit=230):
-    """The start of a question for the sidebar widget: formulas stay as \\( \\) text (q.js draws them) and are never cut in the middle; tables and pictures are left out."""
-    t = re.sub(r'\{\{(?:figure|solfig)\}\}', '', str(q)); t = re.sub(r'^Para:\s*', '', t); t = t.replace('**', '')   # bold marks are not drawn in a snippet
-    t = re.sub(r'\\\[(?:(?!\\\]).)*?\\begin\{array\}.*?\\end\{array\}\s*\\\]', ' … ', t, flags=re.S)
-    t = re.sub(r'\\\)[ \t]*\n\s*\\\(', r'\\), \\(', t)   # equations on lines of their own: a comma between them in the one-line text
-    t = re.sub(r'\s+', ' ', t).strip()
-    out, n = [], 0
-    for part in re.split(r'(\\\(.*?\\\)|\\\[.*?\\\])', t, flags=re.S):
-        atoms = [part] if part.startswith('\\(') or part.startswith('\\[') else re.findall(r'\s*\S+\s*', part)
-        for a in atoms:
-            if n + len(a) > limit and out: return ''.join(out).rstrip() + ' …'
-            out.append(a); n += len(a)
-    return ''.join(out).strip()
+snippet = B.snippet   # the start of a question, formulas never cut
 
 
 def entry_of(qid, r, slug, imp):

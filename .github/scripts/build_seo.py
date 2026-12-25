@@ -436,8 +436,7 @@ CH_SEARCH = {'11M1': 'Basic Maths', '11M2': 'Sets & Relations', '11M6': 'Sequenc
 QMAN = json.load(open('.github/scripts/q-manifest.json', encoding='utf-8')) if os.path.exists('.github/scripts/q-manifest.json') else {}   # facts of the /q/ pages (build_questions.py)
 TOPQ = 10
 def top_questions(code):
-    """The 10 most important JEE Main / JEE Advanced questions of a chapter (owner's order, 25 Dec 2026): asked again in the most papers first, then the newest; of the copies of one question only one.
-    Titles only: no question text on the chapter page."""
+    """The 10 most important JEE Main / JEE Advanced questions of a chapter (owner's order, 25 Dec 2026): asked again in the most papers first, then the newest; of the copies of one question only one."""
     rows = sorted((k for k, v in QMAN.items() if v['c'] == code and v['e'] in ('JEE Main', 'JEE Advanced')), key=lambda k: (-QMAN[k]['n'], -QMAN[k]['y'], QMAN[k]['id']))
     out, seen = [], set()
     for k in rows:
@@ -448,12 +447,41 @@ def top_questions(code):
         seen.add(k); seen.update(re.findall(r'class="qp-repq" data-q="([^"]+)"', h)); out.append(k)
         if len(out) == TOPQ: break
     return out
+def snippet(q, limit=230):
+    """The start of a question for the sidebar widget: formulas stay as \\( \\) text (q.js draws them) and are never cut in the middle; tables and pictures are left out."""
+    t = re.sub(r'\{\{(?:figure|solfig)\}\}', '', str(q)); t = re.sub(r'^Para:\s*', '', t); t = t.replace('**', '')   # bold marks are not drawn in a snippet
+    t = re.sub(r'\\\[(?:(?!\\\]).)*?\\begin\{array\}.*?\\end\{array\}\s*\\\]', ' … ', t, flags=re.S)
+    t = re.sub(r'\\\)[ \t]*\n\s*\\\(', r'\\), \\(', t)   # equations on lines of their own: a comma between them in the one-line text
+    t = re.sub(r'\s+', ' ', t).strip()
+    out, n = [], 0
+    for part in re.split(r'(\\\(.*?\\\)|\\\[.*?\\\])', t, flags=re.S):
+        atoms = [part] if part.startswith('\\(') or part.startswith('\\[') else re.findall(r'\s*\S+\s*', part)
+        for a in atoms:
+            if n + len(a) > limit and out: return ''.join(out).rstrip() + ' …'
+            out.append(a); n += len(a)
+    return ''.join(out).strip()
+def first_line(k):
+    """The first line of a question, read from its own /q/ page, with the formulas as \\( \\) text (q.js draws them)."""
+    h = open(f'q/{k}.html', encoding='utf-8').read(); i = h.index('<div class="qp-q">') + 18
+    t = h[i:h.index('<div class="qp-opts', i) if '<div class="qp-opts' in h[i:] else h.index('</article>', i)]
+    t = html.unescape(re.sub(r'<[^>]+>', ' ', re.sub(r'\s*<br[^>]*>\s*', '\n', t)))
+    t = re.sub(r'\\[\[(](?:(?!\\[\])]).)*?\\begin\{array\}\{\|.*?\\end\{array\}\s*\\[\])]', ' … ', t, flags=re.S)   # a data table is not part of the first line
+    t = t.replace('\\[', '\\(').replace('\\]', '\\)')
+    for n in (160, 230, 300, 400, 600):   # a long formula near the start: allow more, so the line says something
+        x = snippet(t, n)
+        if len(x) >= 70 or '\u2026' not in x[-1:]: break
+    return x.replace(' \u2026', '\u00a0\u2026')   # the dots never stand alone on a line
 def top_block(c, nm):
     ks = top_questions(c['code'])
     if not ks: return ''
-    li = ''.join(f'<li><a href="../../q/{k}/">{E(QMAN[k]["l"])}</a>' + (f' <span class="qp-times">asked {QMAN[k]["n"]} times</span>' if QMAN[k]['n'] > 1 else '') + '</li>' for k in ks)
-    return (f'<h2>{len(ks)} most important {E(nm)} questions for JEE</h2><p>These JEE Main and JEE Advanced questions, or questions very close to them, came in the most papers. Open one to see the question, its answer and the full solution.</p>'
+    li = ''.join(f'<li><a href="../../q/{k}/"><span class="qt">{E(first_line(k))}</span><small>{E(QMAN[k]["l"])}' + (f' &middot; asked {QMAN[k]["n"]} times' if QMAN[k]['n'] > 1 else '') + '</small></a></li>' for k in ks)
+    return (f'<h2>{len(ks)} most important {E(nm)} questions for JEE</h2><p>These JEE Main and JEE Advanced questions, or questions very close to them, came in the most papers. Click a question to see it in full, with its answer and solution.</p>'
             f'<ol class="qp-hubl ch-top">{li}</ol>')
+def maths_shell(h):
+    """A page with formulas (the first lines of the 10 questions): KaTeX and q.js, and the style permission KaTeX needs (the same as the /q/ pages)."""
+    if 'ch-top' not in h: return h
+    v = f'?v={VER}'
+    return h.replace("style-src 'self';", "style-src 'self' 'unsafe-inline';").replace('</head>', f'<link rel="stylesheet" href="/katex-q.css{v}">\n' + ''.join(f'<script src="/{x}" defer></script>\n' for x in ('vendor/katex-0.16.22.min.js', 'vendor/katex-auto-render-0.16.22.min.js', f'mathfit.js{v}', f'q.js{v}')) + '</head>', 1)
 def chapter_page(i, c):
     n = int(c['no']); prev = CH[i - 1] if i > 0 else None; nxt = CH[i + 1] if i < len(CH) - 1 else None
     name = short(c); cl = cls(c)
@@ -1577,7 +1605,7 @@ def write(path, text):
 
 def main():
     for i, c in enumerate(CH):
-        write(f'maths/{slug(c)}/index.html', chapter_page(i, c))
+        write(f'maths/{slug(c)}/index.html', maths_shell(chapter_page(i, c)))
         write(f'jee-maths/{slug(c)}/index.html', redirect_page(f'maths/{slug(c)}/', 2, f'Math: {short(c)}'))   # the old address keeps working
     write('maths/index.html', hub_page()); write('jee-maths/index.html', redirect_page('maths/', 1, 'All Math Chapters'))
     write('syllabus-priority/index.html', priority_page())
