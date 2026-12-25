@@ -578,7 +578,8 @@ async function callPay(body) {
 async function pay(btn, msg) {
   /* every Premium button of the page waits together (no second payment), and the message is brought into view */
   const busy = on => document.querySelectorAll('.mb-cta').forEach(b => { b.disabled = on; });
-  msg.className = 'pt-msg'; msg.textContent = 'Starting payment…'; busy(true); try { msg.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { /* optional */ }
+  msg.className = 'pt-msg mb-msg'; msg.textContent = 'Starting payment…'; busy(true); try { msg.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { /* optional */ }
+  const still = AU().perm.plan === 'premium' ? ' Your Premium has not changed.' : ' You are still on the Free plan.';   /* a renewal that is not paid leaves the running Premium as it is */
   try {
     if (!rzpP) rzpP = new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'https://checkout.razorpay.com/v1/checkout.js'; s.onload = res; s.onerror = () => { rzpP = null; rej(new Error('Could not load Razorpay. Check your internet connection.')); }; document.head.append(s); });
     await rzpP;
@@ -593,9 +594,9 @@ async function pay(btn, msg) {
         try { const v = await callPay(Object.assign({ action: 'verify' }, resp)); if (v.status === 'failed') throw new Error('the payment failed'); await waitPremium(v.status === 'paid', before); msg.textContent = 'Payment confirmed. Premium is now active.'; msg.classList.add('ok'); toast('Premium is active. Thank you!'); setTimeout(() => location.reload(), 1200); }
         catch (e) { msg.textContent = 'We could not confirm the payment yet: ' + e.message + '. If money was taken, Premium starts automatically within a few minutes.'; msg.classList.add('bad'); busy(false); }
       },
-      modal: { ondismiss: () => { msg.textContent = 'Payment was not completed. You are still on the Free plan.'; busy(false); } }
+      modal: { ondismiss: () => { msg.textContent = 'Payment was not completed.' + still; busy(false); } }
     });
-    rz.on('payment.failed', r => { msg.textContent = 'Payment failed: ' + ((r && r.error && r.error.description) || 'please try again') + '. You are still on the Free plan.'; msg.classList.add('bad'); busy(false); });
+    rz.on('payment.failed', r => { msg.textContent = 'Payment failed: ' + ((r && r.error && r.error.description) || 'please try again').replace(/[.\s]+$/, '') + '.' + still; msg.classList.add('bad'); busy(false); });
     rz.open();
   } catch (e) { msg.textContent = e.message; msg.classList.add('bad'); busy(false); }
 }

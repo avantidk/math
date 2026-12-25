@@ -530,7 +530,7 @@ body.ex-on .ch-fab, body.ex-on .ch-panel, body.hv-on .ch-fab { display: none !im
 
 /* ---------- Membership pricing page ---------- */
 .mb { display: flex; flex-direction: column; gap: 28px; max-width: 1080px; margin: 0 auto; }
-.mb-hero { position: relative; overflow: hidden; display: grid; grid-template-columns: 1.25fr 1fr; align-items: center; gap: 16px 28px; padding: 36px 36px 32px; border-radius: 22px; color: #fff;
+.mb-hero { position: relative; overflow: hidden; overflow: clip; display: grid; grid-template-columns: 1.25fr 1fr; align-items: center; gap: 16px 28px; padding: 36px 36px 32px; border-radius: 22px; color: #fff;
   background: radial-gradient(120% 140% at 100% 0%, #3b5fc4 0%, rgba(59,95,196,0) 55%), linear-gradient(135deg, #0f1f4d 0%, #1b357f 60%, #24449b 100%); box-shadow: 0 18px 40px rgba(15,31,77,.28); }
 .mb-hero::before { content: ""; position: absolute; right: -80px; bottom: -120px; width: 340px; height: 340px; border-radius: 50%; background: radial-gradient(circle, rgba(246,196,69,.35), rgba(246,196,69,0) 70%); pointer-events: none; }
 .mb-hero-text { position: relative; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
@@ -544,7 +544,7 @@ body.ex-on .ch-fab, body.ex-on .ch-panel, body.hv-on .ch-fab { display: none !im
 .mb-per b { font-size: 15px; color: #fff; } .mb-per small { font-size: 13px; color: #b9c6ef; }
 .mb-buy { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
 .btn.mb-cta { min-height: 52px; padding: 12px 28px; font-size: 17px; border-radius: 12px; background: linear-gradient(180deg, #ffe08a, #f0b43a) !important; box-shadow: 0 8px 22px rgba(240,180,58,.45); }
-.mb-msg { margin: 0; color: #ffe2a3; } .mb-msg:empty { display: none; }
+.mb-msg { margin: 0; color: #ffe2a3; } .mb-msg:empty { display: none; } .pt-msg.mb-msg.bad { color: #ffb4b0; } .pt-msg.mb-msg.ok { color: #a6f0c6; }
 .mb-trust { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: #c8d3f5; }
 .mb-trust li { display: flex; align-items: center; gap: 6px; } .mb-trust svg { width: 16px; height: 16px; color: #ffd36b; }
 .mb-hero-art { position: relative; display: flex; justify-content: center; }

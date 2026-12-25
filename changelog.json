@@ -1,5 +1,14 @@
 [
   {
+    "v": "1196",
+    "date": "25 Dec 2026",
+    "items": [
+      "Membership page: the payment message is easier to read, and the banner no longer moves up when a payment starts.",
+      "Renewing Premium: if a payment is not completed, the page now says that your Premium has not changed.",
+      "Security: stronger limits on Avanti ID login tries, and a test submitted early shows no question results before the answers open."
+    ]
+  },
+  {
     "v": "1195",
     "date": "25 Dec 2026",
     "items": [
