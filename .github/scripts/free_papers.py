@@ -4,8 +4,9 @@
   python3 .github/scripts/free_papers.py <work folder>
 
 <work folder> holds copies from the private bucket / database (never committed): papers/<key>.json of every key below, figures.json
-(= qb/data/figures.json) and marking.json (the paper_marking rows: [{paper_key, scheme}, ...]).
-Writes free/<slug>.json (questions, options, answer keys, figures, marks; NO solutions, NO ids) and .github/scripts/free-papers.json (light facts
+(= qb/data/figures.json), sol/<chapter>.json of their chapters and marking.json (the paper_marking rows: [{paper_key, scheme}, ...]).
+Writes free/<slug>.json (questions, options, answer keys, figures, marks; NO ids), free/<slug>-sol.json
+(the full solutions in the same order, read only after Submit; owner's order, 25 Dec 2026) and .github/scripts/free-papers.json (light facts
 for build_seo.py: the tiles). When a newer paper is added to the bank, change its row here, run this, then build_seo.py."""
 import json, os, re, sys
 
@@ -52,10 +53,17 @@ def main(work):
             if t != 'Numerical': o['o'] = r['options']; assert len(r['options']) == 4, r['id']
             if f: o['f'] = {'img': m.group(1)} if m else {'svg': f}
             return o
-        qs, by, secs = [], {}, []
+        sols = {}
+        for c in {r['chapter_code'] for r in rs}: sols.update(json.load(open(f'{work}/sol/{c}.json', encoding='utf-8')))
+        def sol(r):
+            t = sols[r['id']]; o = {'s': re.sub(r'\{\{solfig\}\}', '{{figure}}', t)}; f = (figs.get(r['id'] + '#sol') or {}).get('svg')
+            assert isinstance(t, str) and t.strip() and ('{{figure}}' in o['s']) == bool(f), (r['id'], 'solution figure')
+            if f: m = re.match(r'\s*<img\b[^>]*\ssrc="(data:image/[^"]+)"', f); o['f'] = {'img': m.group(1)} if m else {'svg': f}
+            return o
+        qs, by, secs, ss = [], {}, [], []
         for r in rs:
             m = re.match(r'(CBSE\d+(?:S\d+)?-Q\d+)B$', r['id'])
-            if m and m.group(1) in by: by[m.group(1)]['alt'] = half(r); continue   # the OR half of a CBSE question
+            if m and m.group(1) in by: by[m.group(1)]['alt'] = half(r); ss[-1]['alt'] = sol(r); assert qs[-1] is by[m.group(1)]; continue   # the OR half of a CBSE question
             o = half(r); s = str(r.get('section') or '') if names else ''
             rule = (sch.get('sections') or {}).get(s) or sch['types'][o['t']]
             o['c'], o['w'] = rule['c'], 0 if slug == 'cbse' else rule.get('w', 0)
@@ -64,13 +72,14 @@ def main(work):
             if s:
                 o['s'] = s
                 if s not in [x['k'] for x in secs]: secs.append({'k': s, 'name': names[s], 'note': r.get('section_note') or ''})
-            by[re.sub(r'A$', '', r['id'])] = o; qs.append(o)
+            by[re.sub(r'A$', '', r['id'])] = o; qs.append(o); ss.append(sol(r))
         ch = CHOICE.get(slug, []); taken = [q for q in qs if q.get('s') not in ch[1:]]
         d = {'slug': slug, 'exam': exam, 'when': when, 'mins': mins, 'secs': secs, 'qs': qs}
         if ch: d['choose'] = ch
         json.dump(d, open(f'free/{slug}.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+        json.dump(ss, open(f'free/{slug}-sol.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
         light.append({'slug': slug, 'exam': exam, 'when': when, 'mins': mins, 'n': len(taken), 'max': round(sum(q['c'] for q in taken), 2)})
-        print(light[-1], os.path.getsize(f'free/{slug}.json'))
+        print(light[-1], os.path.getsize(f'free/{slug}.json'), os.path.getsize(f'free/{slug}-sol.json'))
     json.dump(light, open('.github/scripts/free-papers.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
 main(sys.argv[1])

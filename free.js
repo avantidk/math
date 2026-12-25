@@ -1,5 +1,5 @@
-/* /free-paper/<exam> (owner's order, 25 Dec 2026): the latest paper of each exam as a real timed test for everybody, without a login. After Submit only a
-   summary is shown. NOTHING is saved: no account, no database, no browser storage; a refresh starts again. The papers are free/<exam>.json
+/* /free-paper/<exam> (owner's order, 25 Dec 2026): the latest paper of each exam as a real timed test for everybody, without a login. After Submit the
+   full result is shown: marks, answers and solutions (free/<exam>-sol.json, read only then). NOTHING is saved: no account, no database, no browser storage; a refresh starts again. The papers are free/<exam>.json
    (made by .github/scripts/free_papers.py). The marking follows grade_attempt() of supabase/schema.sql: change both together. */
 (function () {
   'use strict';
@@ -24,9 +24,9 @@
     var m = window.AvantiMatch && window.AvantiMatch.parse(t);
     return m ? base(m.pre, true) + window.AvantiMatch.table(m, base, ['mt-wrap', 'mt', 'mt-k']) : base(t, stem);
   }
-  function stem(q) {
-    var fig = q.f ? '<img class="fp-fig" alt="Figure of the question" src="' + esc(q.f.img || 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(q.f.svg)) + '">' : '', s = text(q.q.replace(/^\s*Para:\s*/, ''), true);
-    var box = el('div', 'fp-q'); box.innerHTML = /\{\{figure\}\}/.test(s) ? s.replace(/(?:<br>)?\s*\{\{figure\}\}\s*(?:<br>)?/, function () { return fig; }) : s + fig; return box;
+  function stem(q, cls) {
+    var fig = q.f ? '<img class="fp-fig" alt="' + (cls ? 'Figure of the solution' : 'Figure of the question') + '" src="' + esc(q.f.img || 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(q.f.svg)) + '">' : '', s = text(q.q.replace(/^\s*Para:\s*/, ''), true);
+    var box = el('div', cls || 'fp-q'); box.innerHTML = /\{\{figure\}\}/.test(s) ? s.replace(/(?:<br>)?\s*\{\{figure\}\}\s*(?:<br>)?/, function () { return fig; }) : s + fig; return box;
   }
   function maths(node) {
     if (window.renderMathInElement) try { window.renderMathInElement(node, { delimiters: [{ left: '\\[', right: '\\]', display: true }, { left: '\\(', right: '\\)', display: false }], throwOnError: false, strict: 'ignore', trust: false }); } catch (e) { /* the TeX text stays readable */ }
@@ -88,13 +88,13 @@
       el('div', 'fp-tw', el('table', 'fp-t', [el('thead', '', el('tr', '', th)), tb])), pick,
       el('ul', 'fp-li', ['The clock starts when you press Start. The test is submitted by itself when the time is over.', 'You can submit at any time: you do not have to answer every question.',
         P.slug === 'cbse' ? 'Written questions: solve on paper, then tick all the correct steps. A share of the marks for each correct step, 0 if a wrong step is ticked.' : null,
-        'No login needed. Nothing is saved: you see your summary once, and it is gone when you close or refresh the page.'].filter(Boolean).map(function (t) { return el('li', '', t); })),
+        'No login needed. Nothing is saved: you see your result, with the full solutions, once, and it is gone when you close or refresh the page.'].filter(Boolean).map(function (t) { return el('li', '', t); })),
       btn('sb sb-gold sb-lg fp-start', 'Start the test', function () { run(P, pickQs(P, sec), sec); })]));
   }
 
   /* ---------- page 2: the test ---------- */
   function run(P, qs, sec) {
-    var ans = qs.map(function (q) { return { r: q.t === 'MSQ' ? [] : '', alt: q.alt ? 'A' : '', m: false, v: false }; }), cur = 0, t0 = Date.now(), end = t0 + P.mins * 60000, warned = false;
+    var ans = qs.map(function (q) { return { r: q.t === 'MSQ' ? [] : '', alt: q.alt ? 'A' : '', m: false, v: false, s: 0 }; }), cur = 0, seen = Date.now(), t0 = Date.now(), end = t0 + P.mins * 60000, warned = false;
     var box = attr(el('div', 'fp-ex'), { role: 'region', 'aria-label': 'Test: ' + P.exam }), timer = attr(el('span', 'fp-timer'), { role: 'timer' }), main = attr(el('div', 'fp-main'), { tabindex: '-1' }), pal = el('div', 'fp-grid');
     var side = attr(el('aside', 'fp-side', [pal, el('ul', 'fp-leg', [['ans', 'Answered'], ['na', 'Not answered'], ['nv', 'Not visited'], ['mk', 'Marked for review'], ['am', 'Answered and marked']].map(function (x) { return el('li', '', [el('i', 'fp-p ' + x[0]), x[1]]); }))]), { 'aria-label': 'Question palette' });
     var pb = attr(btn('sb fp-palb', 'Questions', function () { pb.setAttribute('aria-expanded', String(box.classList.toggle('pal'))); }), { 'aria-expanded': 'false' });
@@ -108,7 +108,8 @@
       var b = btn('fp-p nv', String(i + 1), function () { go(i); }); pal.append(b); return b;
     });
     function paint(i) { var s = state(ans[i]); cells[i].className = 'fp-p ' + s + (i === cur ? ' cur' : ''); cells[i].setAttribute('aria-label', 'Question ' + (i + 1) + ': ' + SAY[s]); }
-    function go(i) { var o = cur; cur = Math.max(0, Math.min(qs.length - 1, i)); paint(o); draw(); }
+    function spent() { var n = Math.min(Date.now(), end); ans[cur].s += Math.max(0, n - seen); seen = n; }   /* time on the open question */
+    function go(i) { spent(); var o = cur; cur = Math.max(0, Math.min(qs.length - 1, i)); paint(o); draw(); }
     function input(h, half) {
       var a = ans[cur], i = cur, mine = !half || a.alt === half;
       function claim() { if (half && a.alt !== half) { a.alt = half; a.r = h.t === 'MSQ' ? [] : ''; return true; } return false; }
@@ -154,12 +155,12 @@
       ask('Submit the test?', el('p', '', 'Answered: ' + n + ' \u00b7 Not answered: ' + (qs.length - n) + (m ? ' \u00b7 Marked for review: ' + m : '')), 'Back to test', 'Submit', function () { finish(false); });
     }
     function stop() { clearInterval(T.iv); window.removeEventListener('beforeunload', T.un); box.remove(); d.documentElement.classList.remove('fp-on'); d.querySelectorAll('.fp-dlg').forEach(function (g) { g.remove(); }); T = null; history.back(); }
-    function finish(up) { if (!T) return; var took = Math.round((Math.min(Date.now(), end) - t0) / 1000); stop(); result(P, qs, ans, took, up); }
+    function finish(up) { if (!T) return; spent(); var took = Math.round((Math.min(Date.now(), end) - t0) / 1000); stop(); result(P, qs, ans, took, up); }
     history.pushState(null, ''); T = { stop: stop, un: function (e) { e.preventDefault(); e.returnValue = ''; }, iv: setInterval(tick, 500) };
     window.addEventListener('beforeunload', T.un); d.documentElement.classList.add('fp-on'); d.body.append(box); tick(); draw();
   }
 
-  /* ---------- page 3: the summary (shown once, never saved) ---------- */
+  /* ---------- page 3: the result (shown once, never saved) ---------- */
   function result(P, qs, ans, took, up) {
     var R = qs.map(function (q, i) { return mark(q, ans[i]); }), score = R.reduce(function (a, r) { return a + r[1]; }, 0);
     function cnt(k, list) { return (list || R).filter(function (r) { return k.indexOf(r[0]) >= 0; }).length; }
@@ -171,22 +172,55 @@
       });
       tab = el('div', 'fp-tw', el('table', 'fp-t', [el('thead', '', el('tr', '', ['Section', 'Correct', 'Wrong', 'Left', 'Marks'].map(function (t) { return attr(el('th', '', t), { scope: 'col' }); }))), tab]));
     }
-    var grid = el('div', 'fp-grid fp-res'), SAY = { ok: 'correct', part: 'partly correct', bad: 'wrong', skip: 'not answered' };
-    R.forEach(function (r, i) { grid.append(attr(el('span', 'fp-p r-' + r[0], String(i + 1)), { title: 'Question ' + (i + 1) + ': ' + SAY[r[0]] })); });
-    var up2 = join.cloneNode(true); up2.removeAttribute('id');   /* the sign-up block of the page, now inside the summary */
+    var SAY = { ok: 'Correct', part: 'Partly correct', bad: 'Wrong', skip: 'Not answered' }, grid = el('div', 'fp-grid fp-res'), list = el('div', 'fp-rvs'), SOL = null;
+    var up2 = join.cloneNode(true); up2.removeAttribute('id');   /* the sign-up block of the page, now inside the result */
+    function sols() {   /* the solutions of the paper, read once; a failed try is asked again */
+      return SOL = SOL || fetch('/free/' + P.slug + '-sol.json?v=' + V).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(function (e) { SOL = null; throw e; });
+    }
+    function key(h) { return h.a === 'BONUS' ? 'Bonus' : h.a.replace(/,/g, ', '); }
+    function said(a) { return a.r.length ? (a.alt === 'B' ? '(B) ' : '') + [].concat(a.r).join(', ') : '\u2013'; }
+    function part1(q, h, a, half) {   /* one question (or one half of an OR pair) with its options, answer and solution */
+      var mine = a.r.length && (!half || a.alt === half), box = el('div', 'fp-rvq', [half ? el('b', 'fp-half', 'Question (' + half + ')') : null, stem(h)]), ks = h.a.split(',');
+      if (h.o) {
+        var os = el('div', 'fp-opts');
+        h.o.forEach(function (t, k) { var good = ks.indexOf(L[k]) >= 0, pick = mine && a.r.indexOf(L[k]) >= 0, s = el('span'); s.innerHTML = text(t);
+          os.append(el('div', 'fp-o' + (good ? ' good' : pick ? ' wrong' : ''), [el('b', '', L[k]), s, good || pick ? el('em', '', good ? (pick ? 'Your answer \u2713' : 'Correct') : 'Your answer') : null])); });
+        box.append(os);
+      }
+      box.append(el('p', 'fp-ka', [h.a === 'BONUS' ? 'Bonus question: full marks for everyone.' : el('span', '', ['Correct answer: ', el('b', '', key(h))]), mine ? el('span', '', ['Your answer: ', el('b', '', [].concat(a.r).join(', '))]) : null]));
+      var so = el('div', 'fp-sol', el('h4', '', 'Solution')), hold = el('div', '', 'Loading the solution\u2026'); so.append(hold); box.append(so);
+      (function get() {
+        sols().then(function (all) { var x = all[q.i]; hold.replaceWith(hold = stem({ q: (half === 'B' ? x.alt : x).s, f: (half === 'B' ? x.alt : x).f }, 'fp-q fp-solt')); maths(hold); })
+          .catch(function () { hold.textContent = 'The solution could not be loaded. Check your internet connection. '; hold.append(btn('sb sb-line', 'Try again', get)); });
+      })();
+      return box;
+    }
+    qs.forEach(function (q, i) {
+      var a = ans[i], r = R[i], h = a.alt === 'B' ? q.alt : q;
+      if (q.s && (!i || qs[i - 1].s !== q.s)) list.append(el('h4', 'fp-rvh', P.secs.find(function (x) { return x.k === q.s; }).name));
+      function cell(cls, t, v) { return el('span', cls, [el('small', '', t), el('b', '', v)]); }
+      var row = el('details', 'fp-rv', el('summary', '', [attr(el('i', 'fp-p r-' + r[0], String(i + 1)), { title: SAY[r[0]] }), cell('', 'Your answer', said(a)), cell('', 'Correct', (q.alt && a.alt === 'B' ? '(B) ' : '') + key(h)), cell('', 'Marks', (r[1] > 0 ? '+' : '') + num(r[1]) + ' / ' + num(q.c)), cell('fp-rvt', 'Time', clock(Math.round(a.s / 1000))), el('span', 'fp-rvo', 'Solution')]));
+      row.addEventListener('toggle', function () {
+        if (!row.open || row.children.length > 1) return;
+        var body = el('div', 'fp-rvb', [part1(q, q, a, q.alt ? 'A' : ''), q.alt ? el('div', 'fp-or', el('b', '', 'OR')) : null, q.alt ? part1(q, q.alt, a, 'B') : null]); row.append(body); maths(body);
+      });
+      list.append(row);
+      var c = attr(btn('fp-p r-' + r[0], String(i + 1), function () { row.open = true; row.scrollIntoView({ block: 'start' }); row.firstChild.focus({ preventScroll: true }); }), { 'aria-label': 'Question ' + (i + 1) + ': ' + SAY[r[0]] + '. Open its solution' }); grid.append(c);
+    });
+    var gain = R.reduce(function (a, r) { return a + Math.max(0, r[1]); }, 0), loss = gain - score, max = sum(qs);
     show(el('div', 'fp-card', [back(), top(P), up ? el('p', 'fp-note', 'The time is over: your test was submitted.') : null,
-      el('div', 'fp-score', [el('b', '', num(score)), el('span', '', 'out of ' + num(sum(qs)))]),
+      el('div', 'fp-score', [el('b', '', num(score)), el('span', '', 'out of ' + num(max) + ' (' + num(Math.round(1000 * score / max) / 10) + '%)')]),
       el('div', 'fp-tiles fp-t4', [tile(String(ok), 'Correct' + (part ? ' (' + part + ' partly)' : '')), tile(String(bad), 'Wrong'), tile(String(cnt(['skip'])), 'Not answered'), tile((ok + bad ? Math.round(100 * ok / (ok + bad)) : 0) + '%', 'Accuracy')]),
-      el('p', 'fp-took', 'Time taken: ' + clock(took) + ' of ' + clock(P.mins * 60)), tab,
-      el('h3', '', 'Question by question'), grid, el('p', 'fp-key', [el('i', 'r-ok'), 'Correct ', part ? el('i', 'r-part') : null, part ? 'Partly correct ' : null, el('i', 'r-bad'), 'Wrong ', el('i', 'r-skip'), 'Not answered']),
-up2]));
+      el('p', 'fp-took', 'Marks earned: +' + num(gain) + ' \u00b7 Marks lost: ' + (loss ? num(-loss) : '0') + ' \u00b7 Time taken: ' + clock(took) + ' of ' + clock(P.mins * 60)), tab, up2,
+      el('h3', 'fp-h', 'Answers and solutions'), el('p', 'fp-hint', 'Open a question to see the question, the correct answer and the full solution.'), grid,
+      el('p', 'fp-key', [el('i', 'r-ok'), 'Correct ', part ? el('i', 'r-part') : null, part ? 'Partly correct ' : null, el('i', 'r-bad'), 'Wrong ', el('i', 'r-skip'), 'Not answered']), list]));
     join.hidden = true;
   }
 
   /* ---------- one address per exam (/free-paper/<exam>, made by build_seo.py free_exam_page()); /free-paper only lists them ---------- */
   function open() {
     show(el('p', 'fp-wait', 'Loading the paper\u2026'));
-    fetch('/free/' + root.dataset.p + '.json?v=' + V).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (P) { PAPER = P; intro(P); })
+    fetch('/free/' + root.dataset.p + '.json?v=' + V).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (P) { P.qs.forEach(function (q, i) { q.i = i; }); PAPER = P; intro(P); })
       .catch(function () { show(el('div', 'fp-card', [back(), el('p', '', 'The paper could not be loaded. Check your internet connection.'), btn('sb sb-pri', 'Try again', open)])); });
   }
   /* the browser's Back button while the test runs: stay, and ask (run() added one step to the history for this) */

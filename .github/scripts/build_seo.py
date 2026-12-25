@@ -1283,7 +1283,7 @@ def free_page():
     """/free-paper: the list of the free papers. Each paper has its own address, /free-paper/<exam> (owner's order, 25 Dec 2026)."""
     crumbs = '<a href="./">Home</a> &rsaquo; <span aria-current="page">Free papers</span>'
     body = (band(crumbs, 'Mathematics Exams - Without Login (NTA Style)')
-            + f'<main id="main" class="swrap fp-wrap"><p class="fp-lead">Choose an exam and take its latest math paper as a real timed test. No login is needed, and you see your score as soon as you submit.</p>{free_tiles()}</main>')
+            + f'<main id="main" class="swrap fp-wrap"><p class="fp-lead">Choose an exam and take its latest math paper as a real timed test. No login is needed, and you see your score and the full solutions as soon as you submit.</p>{free_tiles()}</main>')
     return free_shell(page('Free Math Mock Test: Latest Papers | अंक-IT', 'Take the latest JEE Main, JEE Advanced, KCET, NDA, IAT, CBSE and CUET-UG math paper as a free timed test. No login needed, and your score at once.', SITE + '/free-paper', body, 0))
 
 def free_exam_page(f):
@@ -1293,14 +1293,14 @@ def free_exam_page(f):
     parts = f'<p>The sections are {"; ".join(f"<strong>{E(n[0])}</strong> ({E(n[1])}, {k} questions)" for n, k in secs)}.' + (' You choose either Section B1 or Section B2.' if P.get('choose') else '') + '</p>' if secs else ''
     guide = {'cuet-ug': 'cuet'}.get(sl, sl); guide = f' Read more about the exam in our <a href="/exams/{guide}">{E(ex)} guide</a>.' if any(e[2] == guide for e in EXAMS + [CUET]) else ''
     join = ('<section class="fp-up" id="fp-join" aria-label="Create a free account"><div><h2>Save your score and keep practising</h2><p>This test is open to everyone, so your score is not saved. With a free account you can:</p>'
-            '<ul><li>Save every score, with topic-wise analysis</li><li>Take more previous year papers, with answers and solutions</li><li>Take chapter-wise and full-length mock tests</li></ul></div>'
+            '<ul><li>Save every score, with topic-wise analysis</li><li>Take every other previous year paper, with full solutions</li><li>Take chapter-wise and full-length mock tests</li></ul></div>'
             '<div class="fp-go"><a class="sb sb-gold sb-lg when-out" data-login href="#login" rel="nofollow">Create your free account</a><a class="sb sb-gold sb-lg when-in" href="/dashboard">Open your dashboard</a><small class="when-out">Free to join. No credit card required.</small></div></section>')
     about = (f'<section class="fp-about"><h2>About this {E(ex)} math paper</h2><p>This is the Mathematics paper of {E(ex)}, {E(f["when"])}, as an online test: {f["n"]} questions in {f["mins"]} minutes for {f["max"]:g} marks. '
-             f'It is marked by the marking scheme of the exam, and your score, accuracy and marks appear as soon as you submit.{guide}</p>{parts}<h2>Latest papers of other exams</h2>{free_tiles(sl)}</section>')
+             f'It is marked by the marking scheme of the exam, and your result appears as soon as you submit: score, accuracy, marks by section, and the correct answer and full solution of every question.{guide}</p>{parts}<h2>Latest papers of other exams</h2>{free_tiles(sl)}</section>')
     crumbs = f'<a href="/">Home</a> &rsaquo; <a href="/free-paper">Free papers</a> &rsaquo; <span aria-current="page">{E(ex)}</span>'
     body = band(crumbs, h1) + f'<main id="main" class="swrap fp-wrap"><div id="fp" data-p="{sl}"><p class="fp-wait">Loading the paper…</p></div><noscript><p>The test needs JavaScript. Please turn it on in your browser.</p></noscript>{join}{about}</main>'
     ld = [{'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': SITE + u} for i, (n, u) in enumerate((('Home', '/'), ('Free papers', '/free-paper'), (ex, f'/free-paper/{sl}')))]}]
-    html = page(f'{ex} Mathematics Exam {year} - Without Login | अंक-IT', compose(f'Take the {ex} math paper ({f["when"]}) as a free online test without login.', f'{f["n"]} questions, {f["mins"]} minutes, NTA style.', 'Your score at once.', 'No sign-up needed.'), f'{SITE}/free-paper/{sl}', body, 2, jsonld=ld)
+    html = page(f'{ex} Mathematics Exam {year} - Without Login | अंक-IT', compose(f'Take the {ex} math paper ({f["when"]}) as a free online test without login.', f'{f["n"]} questions, {f["mins"]} minutes, NTA style.', 'Score and full solutions at once.'), f'{SITE}/free-paper/{sl}', body, 2, jsonld=ld)
     v = f'?v={VER}'
     return free_shell(html, f'mathfit.js{v}', 'vendor/katex-0.16.22.min.js', 'vendor/katex-auto-render-0.16.22.min.js', f'opts.js{v}', f'match.js{v}')
 
@@ -1385,7 +1385,7 @@ def home_block():
 <section class="stats" aria-label="At a glance"><div class="swrap stats-in">
 <div class="stat"><b>{BANK_N}</b><span>Questions in the bank</span></div><div class="stat"><b>{STATS["_all"]["nonpyq_questions"]:,}</b><span>Non-PYQ practice questions</span></div>
 <div class="stat"><b>{len(CH)}</b><span>Chapters, {D["tot_sub"]} subtopics</span></div><div class="stat"><b>2000–2026</b><span>Past papers</span></div></div></section>
-<section class="sec sec-alt sec-free" id="free-papers"><div class="swrap"><div class="sec-head"><span class="kick">Free &middot; No login</span><h2>Try the latest paper of every exam</h2><p>Take a real paper as a timed test right now and see your score at once.</p></div>{free_tiles()}</div></section>
+<section class="sec sec-alt sec-free" id="free-papers"><div class="swrap"><div class="sec-head"><span class="kick">Free &middot; No login</span><h2>Try the latest paper of every exam</h2><p>Take a real paper as a timed test right now. Your score and the full solutions come at once.</p></div>{free_tiles()}</div></section>
 <section class="sec" id="dashboard"><div class="swrap"><div class="sec-head"><span class="kick">Inside the dashboard</span><h2>See what you get after you log in</h2><p>Real screens from the dashboard: question bank, DPP builder, past papers, handouts and the online test window.</p></div>{showcase}</div></section>
 <section class="sec sec-alt" id="features"><div class="swrap"><div class="sec-head"><span class="kick">Everything in one place</span><h2>Everything you need to practise math</h2><p>Practise, test yourself and track your progress without juggling PDFs, apps and notebooks.</p></div>
 <div class="grid3">{feat_html}</div></div></section>
