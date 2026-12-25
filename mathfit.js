@@ -110,15 +110,18 @@
   /* words inside a formula (\text{such that R has exactly 42 elements}) may break at their spaces: only outside braces, never in a table or a matrix */
   const softText = t => {
     if (/\\begin(?![A-Za-z])/.test(t)) return t;
-    let o = '', d = 0;
+    let o = '', d = 0, p = 0;   /* p: inside how many ( [ \{ ; a line may also break after a comma outside every bracket, and between two brackets that are multiplied: (...)(...) */
     for (let i = 0; i < t.length; i++) {
       if (t[i] === '\\') {
+        if (d === 0 && t[i + 1] === '{') p++; else if (d === 0 && t[i + 1] === '}') p--;
         const m = d === 0 && /^\\text\{([^{}\\$]*\s[^{}\\$]*)\}/.exec(t.slice(i));
         if (m) { o += m[1].match(/\s*\S+\s*/g).map(w => '\\text{' + w + '}').join('\\allowbreak '); i += m[0].length - 1; continue; }
         o += t[i] + (t[i + 1] || ''); i++; continue;
       }
       if (t[i] === '{') d++; else if (t[i] === '}') d--;
+      else if (d === 0 && (t[i] === '(' || t[i] === '[')) p++; else if (d === 0 && (t[i] === ')' || t[i] === ']')) p--;
       o += t[i];
+      if (d === 0 && p === 0 && (t[i] === ',' || (t[i] === ')' && /^\s*\(/.test(t.slice(i + 1))))) o += '\\allowbreak ';
     }
     return o;
   };
@@ -261,7 +264,12 @@
     /* the KaTeX fonts load late: measured with the narrower stand-in font a long formula looks short enough, so measure again once they are in */
     if (!again && document.fonts && document.fonts.status !== 'loaded') { try { document.fonts.ready.then(() => fit(root, true)); try { lists(root); arrows(root); glue(root); allSteps(root); } catch (e) { /* only a polish */ } return; } catch (e) { /* measure now */ } }
     try { lists(root); arrows(root); glue(root); allSteps(root); } catch (e) { /* only a polish */ }
-    root.querySelectorAll('.katex-display.av-steps').forEach(el => { if (!top(el)) return; const c = box(el); if (!c) return; stepSize(el, c, 8); el.dataset.fit = '1'; });
+    root.querySelectorAll('.katex-display.av-steps').forEach(el => { if (!top(el)) return; const c = box(el); if (!c) return; stepSize(el, c, 8); el.dataset.fit = '1';
+      const ann = parseFloat(el.style.fontSize) < 75 && !el.dataset.loose && window.katex && el.querySelector('annotation[encoding="application/x-tex"]');   /* one piece is far too wide: draw it with brackets that can break */
+      if (!ann) return; el.dataset.loose = '1'; const tx = loose(ann.textContent); if (tx === ann.textContent) return;
+      try { const host = document.createElement('span'); noBig = true; try { window.katex.render(tx, host, { displayMode: true, throwOnError: false }); } finally { noBig = false; }
+        const n = host.firstChild; if (!n || host.querySelector('.katex-error') || !n.classList.contains('katex-display')) return;
+        n.dataset.loose = '1'; el.replaceWith(n); arrows(n.parentNode); if (steps(n)) stepSize(n, c, 8); else n.classList.add('av-hang'); n.dataset.fit = '1'; } catch (e) { /* keep the first drawing */ } });
     root.querySelectorAll('.katex-display').forEach(el => { if (top(el) && !el.classList.contains('av-hang') && !el.classList.contains('av-steps') && !el.style.fontSize) el.classList.add('av-nw'); });
     root.querySelectorAll('.katex-display, .katex').forEach(el => {
       if (el.classList.contains('katex') && el.closest('.katex-display')) return;
@@ -291,7 +299,7 @@
           }
           return;
         }
-        const ratio = Math.max(0.55, need); if (ratio < 1) cur.style.zoom = String(ratio);
+        const ratio = Math.max(0.45, need); if (ratio < 1) cur.style.zoom = String(ratio);
       }
     });
   }
