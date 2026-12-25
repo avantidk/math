@@ -3,7 +3,7 @@
    (made by .github/scripts/free_papers.py). The marking follows grade_attempt() of supabase/schema.sql: change both together. */
 (function () {
   'use strict';
-  var d = document, L = 'ABCDEFGH', V = (/[?&]v=(\w+)/.exec(d.currentScript.src) || [])[1] || '', root, home, T = null, load = 0;
+  var d = document, L = 'ABCDEFGH', V = (/[?&]v=(\w+)/.exec(d.currentScript.src) || [])[1] || '', root, home, T = null, load = 0, HEAD = null;
   function el(tag, cls, kids) {
     var e = d.createElement(tag); if (cls) e.className = cls;
     [].concat(kids == null ? [] : kids).forEach(function (k) { if (k != null && k !== '') e.append(k); }); return e;
@@ -63,7 +63,7 @@
   function show(node) { home.hidden = true; root.hidden = false; root.textContent = ''; root.append(node); window.scrollTo(0, 0); }
   function back() { var a = el('a', 'fp-back', '\u2039 All free papers'); a.href = '/free-paper'; a.addEventListener('click', function (e) { e.preventDefault(); location.hash = ''; }); return a; }
   function tile(n, t) { return el('div', '', [el('b', '', n), el('span', '', t)]); }
-  function top(P) { var i = el('img'); attr(i, { src: '/img/exams/' + P.slug + '.webp', alt: '', width: 52, height: 52 }); return el('div', 'fp-hd', [i, el('div', '', [el('h2', '', P.exam + ' Mathematics'), el('p', '', P.when)])]); }
+  function top(P) { var i = el('img'); attr(i, { src: '/img/exams/' + P.slug + '.webp', alt: '', width: 52, height: 52 }); return el('div', 'fp-hd', [i, el('div', '', [el('h2', '', P.exam), el('p', '', P.when)])]); }
   function pickQs(P, sec) { return P.qs.filter(function (q) { return !P.choose || P.choose.indexOf(q.s) < 0 || q.s === sec; }); }
   function sum(qs) { return qs.reduce(function (a, q) { return a + q.c; }, 0); }
   function intro(P) {
@@ -191,8 +191,10 @@
       if (!d.querySelector('.fp-dlg')) ask('Leave the test?', el('p', '', 'Your answers are not saved: they will be lost.'), 'Back to test', 'Leave', function () { if (T !== X) return; X.stop(); if (to === X.hash) route(); else location.hash = to; });
       return;
     }
-    var slug = location.hash.slice(1), me = ++load;
-    if (!d.querySelector('.fpt[data-p="' + (/^[a-z-]+$/.test(slug) ? slug : '-') + '"]')) { root.hidden = true; home.hidden = false; return; }
+    var slug = location.hash.slice(1), me = ++load, t = d.querySelector('.fpt[data-p="' + (/^[a-z-]+$/.test(slug) ? slug : '-') + '"] b'), h1 = d.querySelector('h1');
+    /* the heading names the chosen exam (owner's wording, 25 Dec 2026) */
+    HEAD = HEAD || [h1.textContent, d.title]; h1.textContent = t ? t.textContent + ' Mathematics Exam - Without Login (NTA Style)' : HEAD[0]; d.title = t ? h1.textContent : HEAD[1];
+    if (!t) { root.hidden = true; home.hidden = false; return; }
     show(el('p', 'fp-wait', 'Loading the paper\u2026'));
     fetch('/free/' + slug + '.json?v=' + V).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (P) { if (me === load) intro(P); })

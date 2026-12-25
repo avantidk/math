@@ -1274,7 +1274,7 @@ def free_tiles():
 
 def free_page():
     crumbs = '<a href="./">Home</a> &rsaquo; <span aria-current="page">Free papers</span>'
-    body = (band(crumbs, 'Free math test: the latest paper of every exam')
+    body = (band(crumbs, 'Mathematics Exams - Without Login (NTA Style)')
             + f'<main id="main" class="swrap fp-wrap"><div id="fp-home"><p class="fp-lead">Choose an exam and take its latest math paper as a real timed test. No login is needed, and you see your score as soon as you submit.</p>{free_tiles()}<noscript><p>The test needs JavaScript. Please turn it on in your browser.</p></noscript></div><div id="fp" hidden></div></main>')
     html = page('Free Math Mock Test: Latest Papers | अंक-IT', 'Take the latest JEE Main, JEE Advanced, KCET, NDA, IAT, CBSE and CUET-UG math paper as a free timed test. No login needed, and your score at once.', SITE + '/free-paper', body, 0)
     # opts.js writes a small style element and the papers are read from this site: two additions to the page's security policy (the same as the /q/ pages)
