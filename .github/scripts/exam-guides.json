@@ -1080,180 +1080,180 @@
    },
    {
     "blocks": [
-  {
-   "p": "Admission to central universities like the University of Delhi (DU) and BHU uses normalized CUET-UG scores. Each subject is marked out of 250 (50 questions, +5 / −1), and each programme adds up only the papers it asks for. At DU, B.Com, Economics, Political Science and Mathematics add 4 papers (1000 marks); Physics, Chemistry and Zoology add 3 (750 marks). The table shows the lowest score that got a seat in the first round, from the official lists: DU Round 1 of 2026 and BHU Round 1 of 2025. A range runs from the lowest to the highest cutoff among the colleges or courses named. Later rounds often close a little lower."
-  },
-  {
-   "table": [
-    [
-     "College & Program",
-     "Out of",
-     "General (UR)",
-     "OBC-NCL",
-     "EWS",
-     "SC",
-     "ST"
+     {
+      "p": "Admission to central universities like the University of Delhi (DU) and BHU uses normalized CUET-UG scores. Each subject is marked out of 250 (50 questions, +5 / −1), and each programme adds up only the papers it asks for. At DU, B.Com, Economics, Political Science and Mathematics add 4 papers (1000 marks); Physics, Chemistry and Zoology add 3 (750 marks). The table shows the lowest score that got a seat in the first round, from the official lists: DU Round 1 of 2026 and BHU Round 1 of 2025. A range runs from the lowest to the highest cutoff among the colleges or courses named. Later rounds often close a little lower."
+     },
+     {
+      "table": [
+       [
+        "College & Program",
+        "Out of",
+        "General (UR)",
+        "OBC-NCL",
+        "EWS",
+        "SC",
+        "ST"
+       ],
+       [
+        "DU: B.Com (Hons) at SRCC, Hindu, Hansraj",
+        "1000",
+        "908 – 924",
+        "829 – 849",
+        "875 – 888",
+        "765 – 796",
+        "672 – 724"
+       ],
+       [
+        "DU: BA (Hons) Economics at SRCC, Hindu, Hansraj",
+        "1000",
+        "849 – 897",
+        "713 – 791",
+        "786 – 840",
+        "660 – 733",
+        "584 – 649"
+       ],
+       [
+        "DU: BA (Hons) Political Science at Hindu, Miranda House, Kirori Mal, Ramjas",
+        "1000",
+        "892 – 959",
+        "859 – 931",
+        "852 – 936",
+        "798 – 904",
+        "777 – 871"
+       ],
+       [
+        "DU: B.Com (Hons) at Venkateswara, ARSD, Gargi, DCAC",
+        "1000",
+        "828 – 892",
+        "729 – 811",
+        "787 – 861",
+        "651 – 742",
+        "510 – 635"
+       ],
+       [
+        "DU: BA (Hons) Economics at Venkateswara, ARSD, Gargi, DCAC",
+        "1000",
+        "762 – 827",
+        "593 – 671",
+        "667 – 730",
+        "511 – 613",
+        "288 – 483"
+       ],
+       [
+        "DU: B.Sc (Hons) Mathematics at Hindu, Hansraj, Miranda House, Kirori Mal, Ramjas",
+        "1000",
+        "740 – 819",
+        "592 – 704",
+        "631 – 716",
+        "523 – 627",
+        "397 – 561"
+       ],
+       [
+        "DU: B.Sc (Hons) Physics at Hindu, Hansraj, Miranda House, Kirori Mal, Ramjas",
+        "750",
+        "477 – 568",
+        "407 – 504",
+        "417 – 508",
+        "298 – 421",
+        "223 – 335"
+       ],
+       [
+        "DU: B.Sc (Hons) Chemistry at Hindu, Hansraj, Miranda House, Kirori Mal, Ramjas",
+        "750",
+        "440 – 533",
+        "381 – 462",
+        "395 – 484",
+        "279 – 383",
+        "202 – 294"
+       ],
+       [
+        "DU: B.Sc (Hons) Zoology at Hindu, Hansraj, Miranda House, Kirori Mal, Ramjas",
+        "750",
+        "655 – 707",
+        "619 – 676",
+        "617 – 670",
+        "570 – 639",
+        "511 – 648"
+       ],
+       [
+        "BHU: B.Com (Hons), Faculty of Commerce",
+        "750",
+        "549",
+        "510",
+        "515",
+        "427",
+        "413"
+       ],
+       [
+        "BHU: B.Sc (Hons) Mathematics with Physics, Statistics or Computer Science, Faculty of Science",
+        "750",
+        "487 – 516",
+        "432 – 459",
+        "468 – 487",
+        "337 – 389",
+        "216 – 256"
+       ],
+       [
+        "BHU: BA (Hons) Economics or Political Science, Faculty of Social Sciences",
+        "500",
+        "332 – 374",
+        "314 – 352",
+        "315 – 353",
+        "274 – 348",
+        "232 – 277"
+       ]
+      ]
+     }
     ],
-    [
-     "DU: B.Com (Hons) at SRCC, Hindu, Hansraj",
-     "1000",
-     "908 – 924",
-     "829 – 849",
-     "875 – 888",
-     "765 – 796",
-     "672 – 724"
-    ],
-    [
-     "DU: BA (Hons) Economics at SRCC, Hindu, Hansraj",
-     "1000",
-     "849 – 897",
-     "713 – 791",
-     "786 – 840",
-     "660 – 733",
-     "584 – 649"
-    ],
-    [
-     "DU: BA (Hons) Political Science at Hindu, Miranda House, Kirori Mal, Ramjas",
-     "1000",
-     "892 – 959",
-     "859 – 931",
-     "852 – 936",
-     "798 – 904",
-     "777 – 871"
-    ],
-    [
-     "DU: B.Com (Hons) at Venkateswara, ARSD, Gargi, DCAC",
-     "1000",
-     "828 – 892",
-     "729 – 811",
-     "787 – 861",
-     "651 – 742",
-     "510 – 635"
-    ],
-    [
-     "DU: BA (Hons) Economics at Venkateswara, ARSD, Gargi, DCAC",
-     "1000",
-     "762 – 827",
-     "593 – 671",
-     "667 – 730",
-     "511 – 613",
-     "288 – 483"
-    ],
-    [
-     "DU: B.Sc (Hons) Mathematics at Hindu, Hansraj, Miranda House, Kirori Mal, Ramjas",
-     "1000",
-     "740 – 819",
-     "592 – 704",
-     "631 – 716",
-     "523 – 627",
-     "397 – 561"
-    ],
-    [
-     "DU: B.Sc (Hons) Physics at Hindu, Hansraj, Miranda House, Kirori Mal, Ramjas",
-     "750",
-     "477 – 568",
-     "407 – 504",
-     "417 – 508",
-     "298 – 421",
-     "223 – 335"
-    ],
-    [
-     "DU: B.Sc (Hons) Chemistry at Hindu, Hansraj, Miranda House, Kirori Mal, Ramjas",
-     "750",
-     "440 – 533",
-     "381 – 462",
-     "395 – 484",
-     "279 – 383",
-     "202 – 294"
-    ],
-    [
-     "DU: B.Sc (Hons) Zoology at Hindu, Hansraj, Miranda House, Kirori Mal, Ramjas",
-     "750",
-     "655 – 707",
-     "619 – 676",
-     "617 – 670",
-     "570 – 639",
-     "511 – 648"
-    ],
-    [
-     "BHU: B.Com (Hons), Faculty of Commerce",
-     "750",
-     "549",
-     "510",
-     "515",
-     "427",
-     "413"
-    ],
-    [
-     "BHU: B.Sc (Hons) Mathematics with Physics, Statistics or Computer Science, Faculty of Science",
-     "750",
-     "487 – 516",
-     "432 – 459",
-     "468 – 487",
-     "337 – 389",
-     "216 – 256"
-    ],
-    [
-     "BHU: BA (Hons) Economics or Political Science, Faculty of Social Sciences",
-     "500",
-     "332 – 374",
-     "314 – 352",
-     "315 – 353",
-     "274 – 348",
-     "232 – 277"
-    ]
-   ]
-  }
- ],
     "h": "CUET UG (Common University Entrance Test)",
     "subs": [
      {
       "blocks": [
-  {
-   "p": "Mathematics is marked out of 250 (50 questions, +5 / −1). A practical safe score is 190 – 225+ marks (about 95 – 99+ percentile) for top central universities like Delhi University (DU) North Campus. A score of 150 – 185 marks (about 80 – 94 percentile) usually keeps you in the mix for mid-tier central or state universities."
-  },
-  {
-   "table": [
-    [
-     "Percentile Band",
-     "Marks (/250)",
-     "Typical Score",
-     "Admission Competitiveness"
-    ],
-    [
-     "Near 100 %ile",
-     "240 – 250",
-     "240+",
-     "Top of the list for every maths-based programme."
-    ],
-    [
-     "99+ %ile",
-     "225 – 239",
-     "220 – 235+",
-     "Prime contention for top central universities such as Delhi University (DU) North Campus."
-    ],
-    [
-     "95 – 98 %ile",
-     "200 – 224",
-     "190 – 205",
-     "Practical safe zone for top central universities."
-    ],
-    [
-     "90 – 94 %ile",
-     "175 – 199",
-     "170 – 185",
-     "Strong options in mid-tier central and state universities."
-    ],
-    [
-     "80 – 89 %ile",
-     "150 – 174",
-     "140 – 155",
-     "Usually in the mix for mid-tier central or state universities."
-    ]
-   ]
-  }
- ],
- "h": "CUET UG Mathematics: Marks vs Percentile (Recent Trend)"
+       {
+        "p": "Mathematics is marked out of 250 (50 questions, +5 / −1). A practical safe score is 190 – 225+ marks (about 95 – 99+ percentile) for top central universities like Delhi University (DU) North Campus. A score of 150 – 185 marks (about 80 – 94 percentile) usually keeps you in the mix for mid-tier central or state universities."
+       },
+       {
+        "table": [
+         [
+          "Percentile Band",
+          "Marks (/250)",
+          "Typical Score",
+          "Admission Competitiveness"
+         ],
+         [
+          "Near 100 %ile",
+          "240 – 250",
+          "240+",
+          "Top of the list for every maths-based programme."
+         ],
+         [
+          "99+ %ile",
+          "225 – 239",
+          "220 – 235+",
+          "Prime contention for top central universities such as Delhi University (DU) North Campus."
+         ],
+         [
+          "95 – 98 %ile",
+          "200 – 224",
+          "190 – 205",
+          "Practical safe zone for top central universities."
+         ],
+         [
+          "90 – 94 %ile",
+          "175 – 199",
+          "170 – 185",
+          "Strong options in mid-tier central and state universities."
+         ],
+         [
+          "80 – 89 %ile",
+          "150 – 174",
+          "140 – 155",
+          "Usually in the mix for mid-tier central or state universities."
+         ]
+        ]
+       }
+      ],
+      "h": "CUET UG Mathematics: Marks vs Percentile (Recent Trend)"
      }
     ]
    }
@@ -2640,9 +2640,178 @@
   "title": "Complete Guide to the IIT-JEE Exam"
  },
  "important": {
-  "intro": "Master table-by-table guide to every major Mathematics-based entrance test across Pure Maths & Research, Top Engineering Institutes, Management, Architecture, Maritime, and Defence. Beyond JEE Main, JEE Advanced, NDA, IAT, KCET, and CUET UG, having Mathematics in Class 12 unlocks India's highest-paying and most prestigious undergraduate degrees. Below is the complete, category-wise reference guide of all other important Mathematics exams you can write after Class 12.",
+  "intro": "Every major entrance exam you can write with Mathematics after Class 12, in one place and table by table. It starts with the six main exams (JEE Main, JEE Advanced, NDA, IAT, KCET and CUET-UG), and then covers pure maths and research, engineering institutes, state exams, management, architecture, maritime and defence.",
   "kicker": "COMPLETE CAREER & ENTRANCE ROADMAP FOR CLASS 12 MATHS STUDENTS",
   "sections": [
+   {
+    "blocks": [
+     {
+      "p": "Most Class 12 maths students write one or more of these six exams. The complete guide of each one, with dates, pattern, safe scores, fees, seats and colleges, is on this website: JEE Main, JEE Advanced, NDA, IAT, KCET and CUET-UG."
+     },
+     {
+      "table": [
+       [
+        "Exam Name",
+        "Conducting Body & Colleges",
+        "Maths Weightage & Question Count",
+        "Seats, Eligibility & 2027 Dates"
+       ],
+       [
+        "JEE Main",
+        {
+         "list": [
+          "National Testing Agency (NTA)",
+          "B.E. / B.Tech at 31 NITs, 26 IIITs and 40+ GFTIs",
+          "Also the qualifying exam for JEE Advanced"
+         ]
+        },
+        {
+         "list": [
+          "33% Weightage (100 / 300):",
+          "75 Qs in 3 Hrs: 25 Maths, 25 Physics, 25 Chemistry",
+          "Maths: 20 MCQs + 5 Numerical Qs",
+          "+4 / −1"
+         ]
+        },
+        {
+         "list": [
+          "~61,500 seats (NIT / IIIT / GFTI)",
+          "Held twice a year; the better score counts",
+          "Session 1: 20 to 28 January 2027",
+          "Session 2: 2 to 7 April 2027"
+         ]
+        }
+       ],
+       [
+        "JEE Advanced",
+        {
+         "list": [
+          "One of the IITs, by rotation",
+          "B.Tech, B.S. and dual degrees at the 23 IITs"
+         ]
+        },
+        {
+         "list": [
+          "33% Weightage (120 / 360):",
+          "Two compulsory papers of 3 Hrs each",
+          "Maths: 16 to 18 Qs in each paper",
+          "Single correct, multiple correct, numerical and paragraph based Qs; the marking changes with the section"
+         ]
+        },
+        {
+         "list": [
+          "~18,160 seats",
+          "Only for the top 2,50,000 candidates of JEE Main",
+          "At most 2 attempts in 2 consecutive years",
+          "Exam: 23 May 2027"
+         ]
+        }
+       ],
+       [
+        "NDA & NA",
+        {
+         "list": [
+          "Union Public Service Commission (UPSC)",
+          "National Defence Academy (Army, Navy, Air Force) and Indian Naval Academy"
+         ]
+        },
+        {
+         "list": [
+          "300 / 900 marks of the written exam:",
+          "Maths paper: 120 MCQs in 2.5 Hrs",
+          "+2.5 / −0.83",
+          "General Ability Test: 150 MCQs (600 marks), then the SSB interview (900 marks)"
+         ]
+        },
+        {
+         "list": [
+          "~394 to 404 vacancies in each exam",
+          "Unmarried men and women, about 16.5 to 19.5 years old",
+          "Held twice a year (April and September)",
+          "NDA (I): 11 April 2027"
+         ]
+        }
+       ],
+       [
+        "IAT (IISER Aptitude Test)",
+        {
+         "list": [
+          "The 7 IISERs together",
+          "5-Year BS-MS at the IISERs",
+          "Scores also used by IISc Bangalore, IIT Madras (Medical Sciences) and IACS Kolkata"
+         ]
+        },
+        {
+         "list": [
+          "25% Weightage (60 / 240):",
+          "60 MCQs in 3 Hrs: 15 each of Maths, Physics, Chemistry and Biology",
+          "+4 / −1"
+         ]
+        },
+        {
+         "list": [
+          "2,363 seats in the 7 IISERs",
+          "At most 3 consecutive attempts; no age limit",
+          "Usually held in June",
+          "2027 date: to be announced"
+         ]
+        }
+       ],
+       [
+        "KCET (Karnataka)",
+        {
+         "list": [
+          "Karnataka Examinations Authority (KEA)",
+          "Engineering, pharmacy, farm science and other courses in Karnataka (RVCE, BMSCE, UVCE and more)"
+         ]
+        },
+        {
+         "list": [
+          "33% Weightage (60 / 180 for engineering):",
+          "60 Maths MCQs in 80 minutes, 1 mark each",
+          "No negative marking",
+          "Engineering rank: 50% KCET + 50% Class 12 (II PUC) PCM marks"
+         ]
+        },
+        {
+         "list": [
+          "~66,000 engineering seats",
+          "15 to 17 April 2027",
+          "Maths paper: 17 April 2027"
+         ]
+        }
+       ],
+       [
+        "CUET-UG",
+        {
+         "list": [
+          "National Testing Agency (NTA)",
+          "B.Sc., B.A., B.Com. and other degrees at DU, BHU, JNU, Jamia and 250+ other universities"
+         ]
+        },
+        {
+         "list": [
+          "One paper of 250 marks for each subject:",
+          "Mathematics / Applied Mathematics: 50 MCQs in 60 minutes",
+          "+5 / −1",
+          "Up to 5 subjects (1,250 marks)"
+         ]
+        },
+        {
+         "list": [
+          "~3,20,000 seats in 300+ universities",
+          "No age limit; each university sets its own subjects",
+          "Usually held in May and June",
+          "2027 date: to be announced"
+         ]
+        }
+       ]
+      ]
+     }
+    ],
+    "h": "The Six Main Exams After Class 12 (JEE Main, JEE Advanced, NDA, IAT, KCET, CUET-UG)",
+    "subs": []
+   },
    {
     "blocks": [
      {
@@ -2856,7 +3025,7 @@
           "No negative marking"
          ]
         },
-        "All-India candidates eligible (JEE Main or MHT CET score accepted for All- India quota)"
+        "All-India candidates eligible (JEE Main or MHT CET score accepted for All-India quota)"
        ],
        [
         "WBJEE (West Bengal)",
@@ -2879,7 +3048,7 @@
           "150 MCQs total (75 Maths, 45 Physics, 30 Chemistry) in 180 mins"
          ]
         },
-        "Non-Keralite Category II candidates eligible for private/self- financing seats"
+        "Non-Keralite Category II candidates eligible for private/self-financing seats"
        ],
        [
         "AP & TS EAPCET (Andhra / Telangana)",
@@ -2890,7 +3059,7 @@
           "160 MCQs (80 Maths, 40 Physics, 40 Chemistry); no negative marking"
          ]
         },
-        "15% unreserved seats open to non- local candidates"
+        "15% unreserved seats open to non-local candidates"
        ]
       ]
      }
@@ -2958,7 +3127,7 @@
           "Requires Class 12 PCM (min 60%) + JEE Main CRL Rank"
          ]
         },
-        "Direct shortlist for 5- day SSB Interview; 100% free B.Tech + officer training"
+        "Direct shortlist for 5-day SSB Interview; 100% free B.Tech + officer training"
        ],
        [
         "Indian Navy 10+2 B.Tech Cadet Entry",
@@ -2969,7 +3138,7 @@
           "Requires Class 12 PCM (min 70%) + JEE Main CRL Rank"
          ]
         },
-        "Direct SSB Interview call; 4- year B.Tech degree funded by Indian Navy"
+        "Direct SSB Interview call; 4-year B.Tech degree funded by Indian Navy"
        ]
       ]
      }
@@ -2988,12 +3157,12 @@
        ],
        [
         "January – April",
-        "JEE Main (Sessions 1 & 2), NDA-I, VITEEE, MHT CET, WBJEE, SRMJEEE, AEEE, NATA",
+        "JEE Main (Sessions 1 & 2), NDA-I, KCET, VITEEE, MHT CET, WBJEE, SRMJEEE, AEEE, NATA",
         "Core Engineering (NIT/IIIT/State), Architecture & Armed Forces"
        ],
        [
         "May",
-        "JEE Advanced, BITSAT (Session 1), ISI Admission Test, CMI Entrance Exam, COMEDK, CUET UG, IPMAT Indore/Rohtak, IMU CET",
+        "JEE Advanced, BITSAT (Session 1), ISI Admission Test, CMI Entrance Exam, COMEDK, CUET-UG, IPMAT Indore/Rohtak, IMU CET",
         "IITs, BITS Pilani, ISI/CMI Maths Research, Central Univs, IIM IPM & Merchant Navy"
        ],
        [
@@ -3004,7 +3173,7 @@
       ]
      },
      {
-      "p": "Smart Strategy for a Class 12 Maths Student: Preparing thoroughly for JEE Main + NCERT Class 11– 12 Mathematics automatically covers 85–90% of the syllabus for BITSAT, COMEDK, State CETs, IAT, NEST, CUET UG, IMU CET, and Army/Navy TES. Add Olympiad-style proof practice only if targeting ISI Kolkata/Bengaluru or CMI Chennai."
+      "p": "Smart Strategy for a Class 12 Maths Student: Preparing thoroughly for JEE Main + NCERT Class 11–12 Mathematics automatically covers 85–90% of the syllabus for BITSAT, COMEDK, State CETs, IAT, NEST, CUET-UG, IMU CET, and Army/Navy TES. Add Olympiad-style proof practice only if targeting ISI Kolkata/Bengaluru or CMI Chennai."
      }
     ],
     "h": "Quick Exam Calendar & Priority Checklist for Class 12 Maths Students",

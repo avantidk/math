@@ -912,7 +912,7 @@ def doc_sections(g):
 def important_page():
     g = IMPORTANT; toc, secs = doc_sections(g)
     title = pick_title('Maths Exams After Class 12: Complete Roadmap')
-    desc = 'Every major maths-based entrance exam after Class 12: research, engineering, state exams, management, architecture and defence, with a calendar.'
+    desc = 'JEE Main, JEE Advanced, NDA, IAT, KCET, CUET-UG and every other maths exam after Class 12: colleges, maths pattern, seats, dates and calendar.'
     crumbs = '<a href="../../">Home</a> &rsaquo; <span>Resources</span> &rsaquo; <span aria-current="page">Important exams after Class 12</span>'
     main = f"""<p class="gd-kick">{E(g["kicker"].title())}</p>
 <p class="pg-lead">{E(g["intro"])}</p>
