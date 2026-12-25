@@ -3,6 +3,8 @@
 //   welcome          after someone chooses a role and a school (asks for the school / teacher ID card while the school is pending)
 //   school_changed   when a person's school is changed (by themselves after approval, or by the admin)
 //   school_approved  when the admin verifies a school
+//   premium_given    when the admin gives Premium to a Free account
+//   premium_ending   reminder 7 days before Premium ends (queued by queue_premium_reminders(), called at the start of every run)
 //   membership       thank-you and receipt after a Premium payment
 // The browser cannot write to the queue: the database does it. Anybody may start a run (the website does after a sign-up, the scheduled
 // GitHub job does every 8 hours); a run only sends mail that is already waiting, so it cannot be abused to send anything else.
@@ -105,6 +107,20 @@ export function build(kind: string, p: Record<string, any>, who: Who): Mail {
     const txt = [`Hi ${first(who.full_name)},`, 'Thank you for upgrading to Premium. Your payment was received and your plan is active. This email is your receipt.', rows.map(([k, v]) => `${k}: ${v}`).join('\n'), `Open your dashboard: ${SITE}/dashboard`].join('\n\n');
     return { subject: 'Thank you for going Premium: your receipt', text: txt, html: layout('Payment received', paras, 'Keep this email as your receipt. Reply if anything looks wrong.') };
   }
+  if (kind === 'premium_given') {
+    const paras = [`Hi ${name},`, `Good news: your account on <b>unkganit.com</b> is now <b>Premium ${role === 'teacher' ? 'Teacher' : 'Student'}</b>, until <b>${dateIn(who.premium_until ?? p.until)}</b>. You do not have to pay anything.`,
+      role === 'teacher' ? 'You now have all practice questions, DPPs, handouts and PDF downloads, unlimited test links and the results of your students.'
+        : 'You now have all practice questions, DPPs, handouts and PDF downloads, mocks the way you want them and your rank among all students.',
+      'If the page is open already, refresh it once.', OPEN];
+    return { subject: 'Your account is now Premium', text: plain(paras), html: layout('You are now Premium', paras) };
+  }
+  if (kind === 'premium_ending') {
+    const paras = [`Hi ${name},`, `Your Premium on <b>unkganit.com</b> ends on <b>${dateIn(p.until)}</b>.`,
+      `You can renew for one more year for <b>${rupees(Number(p.price_paise || (role === 'teacher' ? 59900 : 29900)))}</b>. The year is added to the days you have left, so you lose nothing by renewing early.`,
+      'If you do not renew, your account becomes Free. Your tests, results and bookmarks stay. Nothing is charged by itself.',
+      OPEN.replace('/dashboard"', '/dashboard#/membership"').replace('Open your dashboard', 'Renew Premium')];
+    return { subject: `Your Premium ends on ${dateIn(p.until)}`, text: plain(paras), html: layout('Your Premium ends soon', paras) };
+  }
   throw new Error('Unknown email kind ' + kind);
 }
 
@@ -116,6 +132,7 @@ Deno.serve(async (req) => {
   if (req.method !== 'POST') return json({ error: 'POST only' }, 405);
   if (!GMAIL_PASS) return json({ error: 'GMAIL_APP_PASSWORD is not set in the function secrets' }, 500);
   const transport = nodemailer.createTransport({ host: 'smtp.gmail.com', port: 465, secure: true, auth: { user: GMAIL_USER, pass: GMAIL_PASS } });
+  await admin.rpc('queue_premium_reminders');   // a missing function (schema.sql not run yet) only means no reminders
   // the oldest first; one run stops after about 45 seconds, the next run goes on
   const { data: rows, error } = await admin.from('email_queue').select('*').is('sent_at', null).lt('attempts', 5).order('id').limit(100);
   if (error) return json({ error: error.message }, 500);
@@ -131,6 +148,11 @@ Deno.serve(async (req) => {
     try {
       const { data: u } = await admin.from('profiles').select('full_name, email, role, is_staff, is_avanti, premium_until').eq('id', r.user_id).maybeSingle();
       if (!u || !u.email || /\.invalid$/i.test(u.email)) { await admin.from('email_queue').update({ sent_at: new Date().toISOString(), error: 'no email address' }).eq('id', r.id); continue; }
+      // no longer true: the plan was taken back, or renewed before the reminder went out
+      const until = u.premium_until ? new Date(u.premium_until).getTime() : 0;
+      if ((r.kind === 'premium_given' && until <= Date.now()) || (r.kind === 'premium_ending' && (u.is_staff || u.is_avanti || until !== new Date(r.payload?.until).getTime()))) {
+        await admin.from('email_queue').update({ sent_at: new Date().toISOString(), error: 'not needed any more' }).eq('id', r.id); continue;
+      }
       const m = build(r.kind, r.payload || {}, u);
       await transport.sendMail({ from: `"अंक-IT Mathematics" <${GMAIL_USER}>`, replyTo: GMAIL_USER, to: u.email, subject: m.subject, text: m.text, html: m.html });
       await admin.from('email_queue').update({ sent_at: new Date().toISOString(), error: null }).eq('id', r.id);

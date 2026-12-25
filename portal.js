@@ -19,7 +19,7 @@ const STALE = new Error('stale page');
 async function fresh(p) { const tok = NAV, during = LOADING === tok; const r = await p; if (during && tok !== NAV) throw STALE; return r; }
 /* Emails (welcome, school changes, receipts) are queued by the database; right after an action that can queue one, ask the Edge Function send-emails to send it
    (a scheduled job also does this every 8 hours, so a failure here only delays the email). */
-const EMAIL_RPCS = new Set(['update_my_profile', 'request_school_change', 'teacher_update_student', 'admin_set_account', 'admin_update_teacher', 'admin_set_teacher_school', 'admin_school_request', 'admin_rename_school']);
+const EMAIL_RPCS = new Set(['update_my_profile', 'request_school_change', 'teacher_update_student', 'admin_set_account', 'admin_update_teacher', 'admin_set_teacher_school', 'admin_school_request', 'admin_rename_school', 'admin_set_plan', 'admin_add_teacher']);
 let flushT = 0;
 function flushEmails() {
   clearTimeout(flushT);

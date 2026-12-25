@@ -171,7 +171,7 @@ A.signInWithAvantiId = async function (avantiId, dob) {
   if (error) throw new Error('Sign-in failed: ' + error.message);
   store.set(ROLE_KEY, 'student');
 };
-function rememberNext() { if (/^#\/t\//.test(location.hash)) store.set(NEXT_KEY, location.hash); }
+function rememberNext() { if (/^#\/(t\/|membership$)/.test(location.hash)) store.set(NEXT_KEY, location.hash); }
 
 /* ---------- login page ---------- */
 

@@ -2959,13 +2959,18 @@ end $$;
 create table if not exists public.email_queue (
   id         bigserial primary key,
   user_id    uuid references public.profiles(id) on delete cascade,
-  kind       text not null check (kind in ('welcome', 'school_changed', 'school_approved', 'membership')),
+  kind       text not null,
   payload    jsonb not null default '{}'::jsonb,
   created_at timestamptz not null default now(),
   sent_at    timestamptz,
   attempts   integer not null default 0,
   error      text
 );
+alter table public.email_queue drop constraint if exists email_queue_kind_check;
+alter table public.email_queue add constraint email_queue_kind_check
+  check (kind in ('welcome', 'school_changed', 'school_approved', 'membership', 'premium_given', 'premium_ending'));
+-- one reminder for one end date, also when two runs start together
+create unique index if not exists email_queue_ending on public.email_queue (user_id, (payload ->> 'until')) where kind = 'premium_ending';
 create index if not exists email_queue_open on public.email_queue (id) where sent_at is null;
 create index if not exists email_queue_user on public.email_queue (user_id, kind);
 alter table public.email_queue enable row level security;
@@ -2975,6 +2980,13 @@ create or replace function public.profiles_email_events() returns trigger
 language plpgsql security definer set search_path = public as $$
 declare v_welcomed boolean; v_real boolean;
 begin
+  -- the admin gave Premium to an existing Free account (a payment has its own receipt; an invited teacher's welcome email names the plan)
+  if tg_op = 'UPDATE' and coalesce(new.email, '') <> '' and old.role is not null and new.role is not null and not new.is_staff and not new.is_avanti
+     and public.plan_of(old) = 'free' and public.plan_of(new) = 'premium'
+     and not exists (select 1 from public.payments where user_id = new.id and paid_at = now())
+     and not exists (select 1 from public.email_queue where user_id = new.id and kind = 'premium_given' and created_at > now() - interval '1 day') then
+    insert into public.email_queue (user_id, kind, payload) values (new.id, 'premium_given', jsonb_build_object('role', new.role, 'until', new.premium_until));
+  end if;
   if coalesce(new.email, '') = '' or new.role is null or nullif(trim(coalesce(new.school, '')), '') is null then return new; end if;   -- Avanti ID students have no email
   v_real := lower(trim(new.school)) not in ('not in school', 'not working');
   select exists (select 1 from public.email_queue where user_id = new.id and kind = 'welcome') into v_welcomed;
@@ -2990,7 +3002,24 @@ begin
   return new;
 end $$;
 drop trigger if exists profiles_email_events on public.profiles;
-create trigger profiles_email_events after insert or update of role, school, school_approved on public.profiles for each row execute function public.profiles_email_events();
+create trigger profiles_email_events after insert or update of role, school, school_approved, premium_until, is_avanti, is_staff on public.profiles for each row execute function public.profiles_email_events();
+-- Reminder 7 days before Premium ends: the Edge Function send-emails calls this at the start of every run (at least every 8 hours).
+-- Not for a Premium that was given for less than 8 days, and once per end date.
+create or replace function public.queue_premium_reminders() returns integer
+language plpgsql security definer set search_path = public as $$
+declare n integer;
+begin
+  insert into public.email_queue (user_id, kind, payload)
+    select p.id, 'premium_ending', jsonb_build_object('role', p.role, 'until', p.premium_until, 'price_paise', public.price_paise(p.role)) from public.profiles p
+     where coalesce(p.email, '') <> '' and p.role is not null and not p.is_staff and not p.is_avanti
+       and p.premium_until > now() and p.premium_until <= now() + interval '7 days'
+       and coalesce(p.premium_since, p.created_at) < p.premium_until - interval '8 days'
+  on conflict do nothing;
+  get diagnostics n = row_count;
+  return n;
+end $$;
+revoke all on function public.queue_premium_reminders() from public, anon, authenticated;
+do $$ begin if exists (select 1 from pg_roles where rolname = 'service_role') then grant execute on function public.queue_premium_reminders() to service_role; end if; end $$;
 -- people who already finished their profile before this version are marked as welcomed (no old account gets a welcome email now)
 insert into public.email_queue (user_id, kind, payload, sent_at)
   select p.id, 'welcome', '{"backfill":true}'::jsonb, now() from public.profiles p
