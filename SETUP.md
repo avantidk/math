@@ -57,7 +57,7 @@ The database queues the emails; the function `send-emails` sends them from `unkg
 2. In Google: sign in as `unkganit@gmail.com` → Manage your Google Account → Security → turn on **2-Step Verification** → **App passwords** → create one named "unkganit website". Copy the 16 letters.
 3. In Supabase → Edge Functions → Secrets add `GMAIL_APP_PASSWORD` with those 16 letters (never put it in the repository).
 4. Run `supabase/schema.sql` once (creates the queue and the triggers). People who already finished their profile are not emailed.
-5. The website starts a send right after a sign-up or a change; the GitHub job `Send queued emails` (every 15 minutes) sends anything left. Test it from GitHub → Actions → Send queued emails → Run workflow. Gmail allows about 500 emails a day.
+5. The website starts a send right after a sign-up or a change; the GitHub job `Send queued emails` (every 8 hours) sends anything left. Test it from GitHub → Actions → Send queued emails → Run workflow. Gmail allows about 500 emails a day.
 
 Replies (for example a photo of a school ID card) arrive in the `unkganit@gmail.com` inbox.
 

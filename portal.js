@@ -18,8 +18,8 @@ let NAV = 0, LOADING = 0;
 const STALE = new Error('stale page');
 async function fresh(p) { const tok = NAV, during = LOADING === tok; const r = await p; if (during && tok !== NAV) throw STALE; return r; }
 /* Emails (welcome, school changes, receipts) are queued by the database; right after an action that can queue one, ask the Edge Function send-emails to send it
-   (a scheduled job also does this every 15 minutes, so a failure here only delays the email). */
-const EMAIL_RPCS = new Set(['update_my_profile', 'request_school_change', 'teacher_update_student', 'admin_set_account', 'admin_update_teacher', 'admin_set_teacher_school', 'admin_school_request']);
+   (a scheduled job also does this every 8 hours, so a failure here only delays the email). */
+const EMAIL_RPCS = new Set(['update_my_profile', 'request_school_change', 'teacher_update_student', 'admin_set_account', 'admin_update_teacher', 'admin_set_teacher_school', 'admin_school_request', 'admin_rename_school']);
 let flushT = 0;
 function flushEmails() {
   clearTimeout(flushT);
@@ -27,6 +27,12 @@ function flushEmails() {
     try { const a = AU(), { data } = await sb().auth.getSession(), tok = data.session && data.session.access_token; if (!tok) return;
       await fetch(a.url + '/functions/v1/send-emails', { method: 'POST', headers: { apikey: a.key, Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' }, body: '{}' }); } catch (e) { /* the scheduled job sends it */ }
   }, 2500);
+}
+/* an account that the admin or a teacher prepared gets its welcome email queued at its first sign-in, without any action here: ask once to send it */
+function newAccount() {
+  const p = AU().profile || {}, k = 'avanti-mail-' + p.id;
+  try { if (!p.id || !(Date.now() - new Date(p.registered_at) < 864e5) || localStorage.getItem(k)) return; localStorage.setItem(k, '1'); } catch (e) { return; }
+  flushEmails();
 }
 const rpc = (n, a) => fresh(AU().rpc(n, a)).then(r => { if (EMAIL_RPCS.has(n)) flushEmails(); return r; });
 const $ = (s, r) => (r || document).querySelector(s);
@@ -3264,6 +3270,6 @@ async function testRule(examName) {
   const k = schemeExam({ 'CBSE Class 12 Boards': 'CBSE 12', 'CBSE': 'CBSE 12', 'CUET-UG': 'CUET' }[examName] || examName || 'JEE Main'), SC = await schemes(), sc = SC[k] || SC['JEE Main'];
   return Object.assign({ exam: SC[k] ? k : 'JEE Main' }, mcqRule(sc));
 }
-window.AvantiPortal = { exitExam, testRule, guardExam, dropMenu, icons: IC, showChangelog, shareReady, route, leave: () => leave(false), saveWorksheet, createTestFrom, onboard, profileMissing };
+window.AvantiPortal = { exitExam, testRule, guardExam, dropMenu, icons: IC, showChangelog, shareReady, route, leave: () => leave(false), saveWorksheet, createTestFrom, onboard, profileMissing, newAccount };
 if (AU() && AU().profile && TE()) route();
 })();

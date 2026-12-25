@@ -87,7 +87,8 @@ async function webhook(raw: string, signature: string) {
     if (evt.event === 'payment.failed') {
       await admin.rpc('mark_payment_failed', { p_order_id: pay.order_id, p_payment_id: pay.id, p_error: pay.error_description ?? 'failed' });
     } else if (evt.event === 'payment.captured' || evt.event === 'order.paid' || evt.event === 'payment.authorized') {
-      await settle(pay.order_id, pay.id);
+      // the page may be closed already: send the receipt now, not with the next scheduled run
+      if (await settle(pay.order_id, pay.id) === 'paid') await fetch(SUPABASE_URL + '/functions/v1/send-emails', { method: 'POST', body: '{}', signal: AbortSignal.timeout(4000) }).catch(() => {});
     }
   } catch (e) {
     console.error('webhook', (e as Error).message);

@@ -299,7 +299,7 @@ async function start() {
   document.querySelectorAll('[data-av]').forEach(el => { el.textContent = initials(p); el.title = p.full_name || p.email || p.avanti_id || 'Your profile'; });
   if (!started) { started = true; if (document.documentElement.getAttribute('data-page') === 'dash') window.AvantiDash.start(); else window.AvantiBoot.start(); }
   renderMenu();
-  if (window.AvantiPortal) window.AvantiPortal.route();
+  if (window.AvantiPortal) window.AvantiPortal.route(); if (window.AvantiPortal && window.AvantiPortal.newAccount) window.AvantiPortal.newAccount();
 }
 
 (async function init() {

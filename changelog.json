@@ -1,5 +1,14 @@
 [
   {
+    "v": "1199",
+    "date": "25 Dec 2026",
+    "items": [
+      "Emails: clearer and correct wording about what your plan and a verified school give you, with a button to the dashboard.",
+      "Emails are never sent twice, and wait safely if the mail service is not available.",
+      "The welcome email of accounts added by a teacher or the admin, and the Premium receipt, are sent at once."
+    ]
+  },
+  {
     "v": "1198",
     "date": "25 Dec 2026",
     "items": [
