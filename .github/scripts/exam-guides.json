@@ -1080,54 +1080,131 @@
    },
    {
     "blocks": [
-     {
-      "p": "Normalized scores determine admission to central institutions like the University of Delhi (DU), BHU, JNU, and Allahabad University. The primary competitive benchmark evaluates an 800-mark scale (1 Language + 3 Domain Subjects @ 200 marks each) for Commerce and Humanities, and a 600-mark PCM/PCB aggregate for Sciences. Because each subject is normalized across multiple shifts, raw scores can convert differently depending on shift difficulty; high percentiles in domain subjects are critical for top North Campus programmes. Note: the college-wise totals in the table below are on the older 200-marks-per-subject scale (800 or 600 in all). Since 2025 each CUET-UG subject carries 250 marks, so compare percentiles, or multiply a score by 1.25. The Mathematics table after it is on the new 250 scale."
-     },
-     {
-      "table": [
-       [
-        "Target College & Program",
-        "General (Unreserved)",
-        "OBC-NCL",
-        "EWS",
-        "SC Category",
-        "ST Category"
-       ],
-       [
-        "DU North Campus - Tier 1 SRCC, St. Stephen's, Hindu, Hansraj (B.Com Hons, Econ Hons, Pol Sci)",
-        "775 – 796 / 800 (99.7+ %ile)",
-        "730 – 760 / 800 (98.2+ %ile)",
-        "740 – 768 / 800 (98.6+ %ile)",
-        "660 – 700 / 800 (93.5+ %ile)",
-        "620 – 665 / 800 (90.0+ %ile)"
-       ],
-       [
-        "DU South Campus - Tier 1 Venkateswara, ARSD, Gargi, DCAC (Popular Honours)",
-        "720 – 755 / 800 (97.5+ %ile)",
-        "665 – 705 / 800 (94.0+ %ile)",
-        "675 – 715 / 800 (95.0+ %ile)",
-        "585 – 635 / 800 (87.0+ %ile)",
-        "525 – 580 / 800 (81.0+ %ile)"
-       ],
-       [
-        "DU Sciences (B.Sc Hons) Physics, Chemistry, Maths, Zoology (Evaluated out of 600 in PCM/PCB)",
-        "525 – 570 / 600 (North Campus)",
-        "460 – 505 / 600 (North Campus)",
-        "475 – 518 / 600 (North Campus)",
-        "380 – 430 / 600 (North Campus)",
-        "320 – 375 / 600 (North Campus)"
-       ],
-       [
-        "Central Universities BHU, Allahabad University (B.A. / B.Sc / B.Com Core)",
-        "610 – 680 / 800",
-        "540 – 610 / 800",
-        "555 – 625 / 800",
-        "430 – 500 / 800",
-        "370 – 440 / 800"
-       ]
-      ]
-     }
+  {
+   "p": "Admission to central universities like the University of Delhi (DU) and BHU uses normalized CUET-UG scores. Each subject is marked out of 250 (50 questions, +5 / −1), and each programme adds up only the papers it asks for. At DU, B.Com, Economics, Political Science and Mathematics add 4 papers (1000 marks); Physics, Chemistry and Zoology add 3 (750 marks). The table shows the lowest score that got a seat in the first round, from the official lists: DU Round 1 of 2026 and BHU Round 1 of 2025. A range runs from the lowest to the highest cutoff among the colleges or courses named. Later rounds often close a little lower."
+  },
+  {
+   "table": [
+    [
+     "College & Program",
+     "Out of",
+     "General (UR)",
+     "OBC-NCL",
+     "EWS",
+     "SC",
+     "ST"
     ],
+    [
+     "DU: B.Com (Hons) at SRCC, Hindu, Hansraj",
+     "1000",
+     "908 – 924",
+     "829 – 849",
+     "875 – 888",
+     "765 – 796",
+     "672 – 724"
+    ],
+    [
+     "DU: BA (Hons) Economics at SRCC, Hindu, Hansraj",
+     "1000",
+     "849 – 897",
+     "713 – 791",
+     "786 – 840",
+     "660 – 733",
+     "584 – 649"
+    ],
+    [
+     "DU: BA (Hons) Political Science at Hindu, Miranda House, Kirori Mal, Ramjas",
+     "1000",
+     "892 – 959",
+     "859 – 931",
+     "852 – 936",
+     "798 – 904",
+     "777 – 871"
+    ],
+    [
+     "DU: B.Com (Hons) at Venkateswara, ARSD, Gargi, DCAC",
+     "1000",
+     "828 – 892",
+     "729 – 811",
+     "787 – 861",
+     "651 – 742",
+     "510 – 635"
+    ],
+    [
+     "DU: BA (Hons) Economics at Venkateswara, ARSD, Gargi, DCAC",
+     "1000",
+     "762 – 827",
+     "593 – 671",
+     "667 – 730",
+     "511 – 613",
+     "288 – 483"
+    ],
+    [
+     "DU: B.Sc (Hons) Mathematics at Hindu, Hansraj, Miranda House, Kirori Mal, Ramjas",
+     "1000",
+     "740 – 819",
+     "592 – 704",
+     "631 – 716",
+     "523 – 627",
+     "397 – 561"
+    ],
+    [
+     "DU: B.Sc (Hons) Physics at Hindu, Hansraj, Miranda House, Kirori Mal, Ramjas",
+     "750",
+     "477 – 568",
+     "407 – 504",
+     "417 – 508",
+     "298 – 421",
+     "223 – 335"
+    ],
+    [
+     "DU: B.Sc (Hons) Chemistry at Hindu, Hansraj, Miranda House, Kirori Mal, Ramjas",
+     "750",
+     "440 – 533",
+     "381 – 462",
+     "395 – 484",
+     "279 – 383",
+     "202 – 294"
+    ],
+    [
+     "DU: B.Sc (Hons) Zoology at Hindu, Hansraj, Miranda House, Kirori Mal, Ramjas",
+     "750",
+     "655 – 707",
+     "619 – 676",
+     "617 – 670",
+     "570 – 639",
+     "511 – 648"
+    ],
+    [
+     "BHU: B.Com (Hons), Faculty of Commerce",
+     "750",
+     "549",
+     "510",
+     "515",
+     "427",
+     "413"
+    ],
+    [
+     "BHU: B.Sc (Hons) Mathematics with Physics, Statistics or Computer Science, Faculty of Science",
+     "750",
+     "487 – 516",
+     "432 – 459",
+     "468 – 487",
+     "337 – 389",
+     "216 – 256"
+    ],
+    [
+     "BHU: BA (Hons) Economics or Political Science, Faculty of Social Sciences",
+     "500",
+     "332 – 374",
+     "314 – 352",
+     "315 – 353",
+     "274 – 348",
+     "232 – 277"
+    ]
+   ]
+  }
+ ],
     "h": "CUET UG (Common University Entrance Test)",
     "subs": [
      {
