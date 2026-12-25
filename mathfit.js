@@ -100,7 +100,9 @@
       k.__avNorm = true; } catch (e) { /* keep KaTeX as it is */ } return k; };
   if (window.katex) patchKatex(window.katex);
   else { let kk; try { Object.defineProperty(window, 'katex', { configurable: true, get: () => kk, set: v => { kk = patchKatex(v); } }); } catch (e) { /* no patch */ } }
-  const top = el => !el.parentElement || !el.parentElement.closest('.katex');
+  /* the A4 sheets of the downloads (teacher.b870.js) have their own layout: re-measuring the page while a file is being made used to shrink the formulas in it */
+  const paper = el => !!el.closest('.sheet, [data-exphost]');
+  const top = el => !paper(el) && (!el.parentElement || !el.parentElement.closest('.katex'));
   const box = el => el.closest('.dl-fullq, .ex-q, .pt-qt, .ex-opt, .pt-opt, .dl-ot, .dl-sol, .dl-pane, td, li, p, div') || el.parentElement;
   const avail = c => { const s = getComputedStyle(c); return c.clientWidth - (parseFloat(s.paddingLeft) || 0) - (parseFloat(s.paddingRight) || 0); };
   const tooWide = (el, c) => { const r = c.getBoundingClientRect().left + (parseFloat(getComputedStyle(c).paddingLeft) || 0), w = avail(c); if (w <= 0) return false;
@@ -159,6 +161,7 @@
   const brk = () => { const b = document.createElement('br'); b.className = 'av-br'; return b; };
   function arrows(root) {
     root.querySelectorAll('.katex-html').forEach(k => {
+      if (paper(k)) return;
       if (k.dataset.arw || (k.parentElement && k.parentElement.closest('.katex-html'))) return; k.dataset.arw = '1';
       const bases = [...k.children].filter(b => b.classList.contains('base'));
       if (bases[0]) { const f = [...bases[0].children].find(c => !c.classList.contains('strut') && !c.classList.contains('mspace')); if (isArrow(f)) bases[0].dataset.step = '1'; }
@@ -204,7 +207,7 @@
   const LH = n => new RegExp('^\\s*(List|Column)[\\s\\-–]*(' + (n === 1 ? 'I|1' : 'II|2') + ')(?![IVX\\d])\\s*(\\([^)]*\\))?\\s*:?\\s*$', 'i');
   const MARK = /^\s*(\(([A-Za-z]|\d{1,2}|[IVXLCivxlc]{2,5})\)|([A-Za-z]|\d{1,2}|[IVXLCivxlc]{2,5})[.)](\s|$))/;
   function lists(root) {
-    const cands = [...root.querySelectorAll('div, p, span, td, li')].filter(e => !e.dataset.avList && !e.closest('.katex') && [...e.children].some(c => c.tagName === 'BR') && /(List|Column)[\s\-–]*(I|1)\b/i.test(e.textContent) && /(List|Column)[\s\-–]*(II|2)\b/i.test(e.textContent));
+    const cands = [...root.querySelectorAll('div, p, span, td, li')].filter(e => !e.dataset.avList && !paper(e) && !e.closest('.katex') && [...e.children].some(c => c.tagName === 'BR') && /(List|Column)[\s\-–]*(I|1)\b/i.test(e.textContent) && /(List|Column)[\s\-–]*(II|2)\b/i.test(e.textContent));
     cands.filter(e => !cands.some(o => o !== e && e.contains(o))).forEach(box => {
       box.dataset.avList = '1';
       const lines = [[]]; [...box.childNodes].forEach(n => { if (n.nodeType === 1 && n.tagName === 'BR') lines.push([n]); else lines[lines.length - 1].push(n); });

@@ -1,5 +1,14 @@
 [
   {
+    "v": "1197",
+    "date": "25 Dec 2026",
+    "items": [
+      "The dashboard opens more than twice as fast on a slow phone: about 2.5 seconds instead of 6 on the first visit.",
+      "Later visits are faster too, because the device check and the profile now load at the same moment.",
+      "Fixed: the first PDF made after opening a question could show squashed formulas."
+    ]
+  },
+  {
     "v": "1196",
     "date": "25 Dec 2026",
     "items": [

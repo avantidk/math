@@ -59,7 +59,7 @@ function ensureKatex() {
     const load = src => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.append(s); });
     katexP = window.AvantiBoot.katex()
       .then(() => (window.renderMathInElement ? null : load('vendor/katex-auto-render-0.16.22.min.js')))
-      .then(() => { if (!document.getElementById('kcss')) return fetch('katex.css').then(r => r.text()).then(c => { if (!document.getElementById('kcss')) { const st = h('style', { text: c }); st.id = 'kcss'; document.head.append(st); } }); })
+      .then(() => { if (!document.getElementById('kcss') && !document.querySelector('link[href*="katex"]')) return fetch('katex.css').then(r => r.text()).then(c => { if (!document.getElementById('kcss')) { const st = h('style', { text: c }); st.id = 'kcss'; document.head.append(st); } }); })
       .catch(() => { katexP = null; });
   }
   return katexP || Promise.resolve();

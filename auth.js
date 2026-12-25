@@ -271,6 +271,7 @@ let started = false;
 async function retry(fn) { let err; for (const wait of [0, 700, 1800]) { if (wait) await new Promise(r => setTimeout(r, wait)); try { return await fn(); } catch (e) { err = e; } } throw err; }
 async function start() {
   let p;
+  const sess = ensureSession();   /* the device check runs together with the profile request (one wait instead of two); its answer is read below */
   try { p = await retry(() => rpc('my_profile')); }
   catch (e) { fatal('Could not load your profile (' + e.message + '). If this keeps happening, the database setup may not be finished.'); return; }
   if (!p) { fatal('Your account has no profile yet. Sign out and sign in again.'); return; }
@@ -282,7 +283,7 @@ async function start() {
   PROFILE = p; PERM = permsFor(p); applyGuards(PERM);
   /* the Question Bank (/qbank) is the admin's: everyone else goes to the dashboard before any question file is asked for */
   if (!PERM.isAdmin && /\/qbank(\.html)?\/?$/.test(location.pathname)) { location.replace('dashboard' + location.hash); return; }
-  if (!(await ensureSession())) return;
+  if (!(await sess)) return;
   /* right after sign-in: every required detail must be filled before the dashboard opens */
   if (window.AvantiPortal && window.AvantiPortal.profileMissing(p).length) {
     const root = $('#auth'); root.hidden = false; $('#app').hidden = true;

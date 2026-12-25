@@ -32,7 +32,7 @@ function h(tag, props, ...kids) {
 }
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 window.AvantiUtil = Object.freeze({ h, esc });
-const BUILD = '1196';
+const BUILD = '1197';
 const RELEASED = '25 Dec 2026';   /* date of this release, shown in the footer */
 const SB_URL = 'https://usehxhvzhdbcmnmqaxoo.supabase.co';
 const SB_KEY = 'sb_publishable_QQ_N_B6kl416kbGMF0DQtw_9Jg58PoN';
@@ -149,7 +149,7 @@ function loadScript(src) {
 }
 /* KaTeX: one loader for the whole site */
 let katexP = null;
-function katex() { if (window.katex) return Promise.resolve(window.katex); if (!katexP) katexP = loadScript(KATEX_JS).then(() => window.katex).catch(e => { katexP = null; throw e; }); return katexP; }
+function katex() { if (window.katex) return Promise.resolve(window.katex); if (!katexP) { katexP = loadScript(KATEX_JS).then(() => window.katex).catch(e => { katexP = null; throw e; }); try { ['1em KaTeX_Main', 'italic 1em KaTeX_Math', '1em KaTeX_Size1', '1em KaTeX_Size2'].forEach(f => document.fonts.load(f).catch(() => {})); } catch (e) { /* they load with the first formula */ } } return katexP; }
 
 /* Word / PowerPoint export code: only the admin's account can download it (Supabase Storage, admin/...). */
 const adminLoaded = {};
