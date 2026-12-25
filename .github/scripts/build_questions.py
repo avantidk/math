@@ -18,8 +18,12 @@ INDEX = os.environ.get('NOINDEX') != '1'
 CHAPTERS = {c['code']: c for c in B.CH} if 'code' in B.CH[0] else None
 
 
+# chapters without a public chapter page: a question that already had its /q/ page and is moved into one of them keeps the page, shown under this public chapter
+HOME = {'12M25': '11M1', '12M27': '11M3', '12M28': '11M3'}
+
+
 def chapter_of(code):
-    no = int(re.sub(r'^\d+M', '', code))
+    no = int(re.sub(r'^\d+M', '', HOME.get(code, code)))
     c = next((c for c in B.CH if int(c['no']) == no), None)
     if c is None: raise SystemExit(f'Chapter {code} is not in syllabus.json (out of the syllabus?): no /q/ page is made for it.')
     return c
@@ -500,6 +504,9 @@ if __name__ == '__main__':
     if full: ids = [i for fn in sorted(os.listdir(os.path.join(work, 'pyq'))) if fn.endswith('.json') and re.match(r'^\d+M\d+$', fn[:-5]) and any(int(c['no']) == int(re.sub(r'^\d+M', '', fn[:-5])) for c in B.CH) for i in select_ids(work, fn[:-5])]
     elif ids and ids[0] == '--chapter': ids = select_ids(work, ids[1])
     man = load_manifest(); imp = importance(work)
+    if full:   # pages made earlier for questions that were moved to a chapter without a public page
+        got = set(ids); had = {v['id'] for v in man.values()}
+        ids += [i for c in HOME if os.path.exists(os.path.join(work, 'pyq', c + '.json')) for i in select_ids(work, c) if i in had and i not in got]
     old_man = dict(man)
     if full: man = {}
     for i in ids:   # first the facts of every page of this run (so "similar questions" can point to pages built later in the same run)
