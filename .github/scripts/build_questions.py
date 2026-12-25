@@ -215,6 +215,8 @@ def repeat_index(work):
                 for o in it.get('m', []):
                     if it['r'] in rows and o in rows:
                         part.setdefault(it['r'], set()).add(o); part.setdefault(o, set()).add(it['r'])
+            for a, b in ch.get('s', []):   # the same question in another paper; not counted by importance()
+                if a in rows and b in rows: part.setdefault(a, set()).add(b); part.setdefault(b, set()).add(a)
     key = lambda i: (int(rows[i].get('year') or 9999), str(rows[i].get('sort_date') or ''), i)
     return {i: [(short_label(rows[x]), x) for x in sorted(v, key=key)] for i, v in part.items() if v}
 

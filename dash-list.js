@@ -55,27 +55,29 @@ const qLabel = x => { const l = srcLine(x); return x && (x.source === 'PYQ' || !
    Worked out in the browser, once per question, from the chapter (or paper) files already loaded for the screen. Cheap: one pass per new record. */
 const REP = new Map(), REP_SEEN = new Set(), REP_REC = new Map();
 const normQ = t => String(t == null ? '' : t).replace(/\{\{(sol)?figure\}\}/g, '').replace(/\\(?:(?:left|right|displaystyle|textstyle|quad|qquad)(?![a-zA-Z])|[,;:!])/g, '').replace(/\\[dt]frac/g, '\\frac').replace(/\\[()[\]]/g, '').replace(/\*\*/g, '').replace(/[\s.,;:]+/g, '').toLowerCase();
+/* a question whose words say nothing by themselves ("Which of the following statements is a tautology?", "The shaded region in the figure ...") is the same question only when its options are the same too */
+const repKey = x => { const k = normQ(x.question); return /\{\{figure\}\}/.test(x.question || '') || (k.length < 90 && /^whichofthefollowing/.test(k)) ? k + '|' + (x.options || []).map(normQ).join('|') : k; };
 const paperKey = x => [x.exam || '', x.year || '', x.paper || ''].join('|');
 function noteRecords(m) {
   if (!m || typeof m.forEach !== 'function') return;
   m.forEach((x, id) => {
     id = String(id); if (REP_SEEN.has(id)) return; REP_SEEN.add(id);
     if (!x || x.source !== 'PYQ' || !x.paper) return;
-    const k = normQ(x.question); if (k.length < 40) return;   /* very short texts ("Find x.") are not compared */
-    let g = REP.get(k); if (!g) REP.set(k, g = []); g.push(id); REP_REC.set(id, x);
+    if (normQ(x.question).length < 40) return;   /* very short texts ("Find x.") are not compared */
+    const k = repKey(x); let g = REP.get(k); if (!g) REP.set(k, g = []); g.push(id); REP_REC.set(id, x);
   });
 }
 /* the other papers that have this question: labels like "JEE Main 2019 (9 Jan · Shift 2).Q7" */
 function repeatsOf(id, x) {
   x = x || REP_REC.get(String(id)); if (!x) return [];
-  const g = REP.get(normQ(x.question)) || [], mine = paperKey(x), seen = new Set([mine]), out = [];
+  const g = REP.get(repKey(x)) || [], mine = paperKey(x), seen = new Set([mine]), out = [];
   g.forEach(o => { if (o === String(id)) return; const y = REP_REC.get(o); if (!y) return; const pk = paperKey(y); if (seen.has(pk)) return; seen.add(pk); out.push(qLabel(y)); });
   return out;
 }
 /* the same, with the id of each other copy (for the "Similar to" pop-up) */
 function repeatItems(id, x) {
   x = x || REP_REC.get(String(id)); if (!x) return [];
-  const g = REP.get(normQ(x.question)) || [], seen = new Set([paperKey(x)]), out = [];
+  const g = REP.get(repKey(x)) || [], seen = new Set([paperKey(x)]), out = [];
   g.forEach(o => { if (o === String(id)) return; const y = REP_REC.get(o); if (!y) return; const pk = paperKey(y); if (seen.has(pk)) return; seen.add(pk); out.push({ id: o, label: qLabel(y), paper: pk }); });
   return out;
 }
@@ -109,7 +111,7 @@ function render(env, o) {
   /* "Show repeated questions": only the questions asked again in another paper (hand-made links of must.json, and the same text found in the papers loaded so far) */
   const isRep = r => (env.links ? env.links(r.id).length > 0 : false) || repeatsOf(r.id).length > 0;
   /* "Show repeated once": of the copies of one question only the oldest paper's copy stays (by exam date; the first one loaded if the date is the same); the other copies and nothing else are hidden */
-  const copiesOf = id => { const set = new Set([String(id)]), x = REP_REC.get(String(id)); if (x) (REP.get(normQ(x.question)) || []).forEach(o => set.add(String(o))); (env.links ? env.links(id) : []).forEach(y => { if (y && y.id != null) set.add(String(y.id)); }); return set; };
+  const copiesOf = id => { const set = new Set([String(id)]), x = REP_REC.get(String(id)); if (x) (REP.get(repKey(x)) || []).forEach(o => set.add(String(o))); (env.links ? env.links(id) : []).forEach(y => { if (y && y.id != null) set.add(String(y.id)); }); return set; };
   const ageOf = id => { const q = env.D && env.D.byId ? env.D.byId.get(String(id)) : null; return q ? (q.dk || (q.y || 0) * 1e3) || 1e12 : 1e12; };
   const onceCache = new Map();
   const keepOnce = r => {

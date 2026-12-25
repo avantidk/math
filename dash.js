@@ -92,7 +92,8 @@ function load() {
     D.chapters = (chs || []).slice().sort((a, b) => a.order - b.order); D.chapters.forEach(c => { D.chByCode[c.chapter_code] = c; });
     (tops || []).forEach(t => { (D.topics[t.chapter_code] = D.topics[t.chapter_code] || []).push(t); });
     (must || []).forEach(m => { D.must[m.c] = (m.i || []).map(x => x.r); (m.i || []).forEach(x => { D.mustK[x.r] = x.k;
-      (x.m || []).forEach(o => { (D.mustM[x.r] = D.mustM[x.r] || []).push(o); (D.mustM[o] = D.mustM[o] || []).push(x.r); }); }); });   /* "repeated in": both ways */
+      (x.m || []).forEach(o => { (D.mustM[x.r] = D.mustM[x.r] || []).push(o); (D.mustM[o] = D.mustM[o] || []).push(x.r); }); });   /* "repeated in": both ways */
+      (m.s || []).forEach(([a, b]) => { (D.mustM[a] = D.mustM[a] || []).push(b); (D.mustM[b] = D.mustM[b] || []).push(a); }); });   /* "s": the same question in another paper; only for the "Similar to" line, never in the Must Do lists */
     /* every account gets the practice rows of the index (counts, chapters, topics: no text); the questions themselves stay Premium on the server */
     D.rows = []; D.ix = ix; const srcAt = new Map();
     ix.rows.forEach((x, at) => {

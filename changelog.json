@@ -1,5 +1,14 @@
 [
   {
+    "v": "1190",
+    "date": "25 Dec 2026",
+    "items": [
+      "Repeated questions checked in the whole bank: copies of the same question in different papers all give the same answer.",
+      "123 more past-paper questions now show their twin in the \"Similar to\" line; questions that only began with the same words are no longer shown as similar.",
+      "One practice question (Monotonicity) that had two different answers in two sheets is corrected."
+    ]
+  },
+  {
     "v": "1189",
     "date": "25 Dec 2026",
     "items": [
