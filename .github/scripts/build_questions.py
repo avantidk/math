@@ -373,10 +373,10 @@ def build(work, qid, man=None):
     widget = ''
     if ex and os.environ.get('NOWIDGET') != '1':
         widget = (f'<div class="qp-card qp-wid" data-w="{ex[0]}" data-self="{slug}"><h2 class="qp-h"><a href="../../most-important/{ex[0]}/">Most Important {ex[1]} Ques</a></h2><ol class="qp-wl"></ol></div>')
-    side = f'''<aside class="qp-side" aria-label="Most important questions">{widget}<div class="qp-promo" data-k="{1 if r.get('exam') in ('JEE Main', 'AIEEE') else 2}"></div></aside>'''
+    side = f'<aside class="qp-side" aria-label="Most important questions">{widget}</aside>' if widget else ''   # no sidebar without a widget: the question takes the whole width (.qp-one)
     body = f'''<section class="pg-hero"><div class="swrap"><nav class="pg-crumbs" aria-label="Breadcrumb">{crumbs}</nav><h1>{E(h1)}</h1>
 <p class="qp-meta">{E(exam_h)} &middot; {E(where)} &middot; {E(topic or c["name"])} &middot; Level {E(r.get("difficulty", ""))}</p></div></section>
-<div class="swrap qp-wrap"><main id="main" class="qp-main">
+<div class="swrap qp-wrap{"" if side else " qp-one"}"><main id="main" class="qp-main">
 <article class="qp-card qp-qc"><h2 class="qp-h">Question</h2>{rep_html}<div class="qp-q">{qh}</div>
 {f'<div class="qp-opts {opt_mode(opts)}" data-opts style="--opts-n:{len(opts)}">{opt_html}</div>' if opts else ''}</article>
 <article class="qp-card qp-sol"><h2 class="qp-h">Answer and solution</h2><p class="qp-ans">{"Correct answer" if opts else "Answer"}: {f'<b>{ah}</b>' if len(ans) <= 60 and '\n' not in ans else f'<span class="qp-av">{ah}</span>'}</p><div class="qp-s">{sh}</div></article>
@@ -460,9 +460,7 @@ def top_of(man, exam):
 
 def write_chrome():
     """q/chrome.js: the site's full top bar (Dashboard, Exams, Resources, Plans, Help, Login) and footer, shared by every /q/ and /most-important/ page; q.js puts them in place of the small static ones, so a page does not carry them (about 8 KB each)."""
-    # p1 / p2: the Downloads box of the sidebar (the same on every page, so it is not written into 9,000 pages: q.js puts it in .qp-promo)
-    B.write('q/chrome.js', 'window.QCH=' + json.dumps({'h': B.clean_text(B.header(2), 'q/x'), 'f': B.clean_text(B.footer(2, share=True), 'q/x'),
-                                                      'p1': B.clean_text(B.promo_side('../../', 1), 'q/x'), 'p2': B.clean_text(B.promo_side('../../', 2), 'q/x')}, ensure_ascii=False, separators=(',', ':')) + ';\n')
+    B.write('q/chrome.js', 'window.QCH=' + json.dumps({'h': B.clean_text(B.header(2), 'q/x'), 'f': B.clean_text(B.footer(2, share=True), 'q/x')}, ensure_ascii=False, separators=(',', ':')) + ';\n')
 
 
 def write_widgets(man):

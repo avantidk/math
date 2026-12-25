@@ -53,7 +53,10 @@ for exam, rs in by.items():
             'by_year_lv': ylv(cr),
             'topics_lv': {t: dict(n=len(tr), **lv(tr)) for t in {(r.get('topic') or 'Other') for r in cr} for tr in [[r for r in cr if (r.get('topic') or 'Other') == t]]},
         }
-out['_all'] = {'pyq_questions': len(rows), 'nonpyq_questions': len(nonpyq), 'topic_levels': {tc: lv([r for r in rows if r.get('topic_code') == tc]) for tc in {r.get('topic_code') for r in rows if r.get('topic_code')}},
+jee = collections.defaultdict(list)
+for r in rows:
+    if r.get('topic_code') and r['exam'] in ('JEE Main', 'JEE Advanced'): jee[r['topic_code']].append(r)
+out['_all'] = {'pyq_questions': len(rows), 'nonpyq_questions': len(nonpyq), 'topic_levels': {tc: lv(rs) for tc, rs in jee.items()},   # JEE Main and JEE Advanced only (owner, 25 Dec 2026): the subtopic table of a chapter page shows only these two exams
                'chapter_levels': {c: lv([r for r in rows if r.get('chapter_code') == c]) for c in {r.get('chapter_code') for r in rows if r.get('chapter_code')}}}
 # public count pages (/question-counts/, /chapter-wise-count/, /chapter-weightage/): numbers only
 codes = sorted({r.get('chapter_code') for r in rows + nonpyq if r.get('chapter_code')})

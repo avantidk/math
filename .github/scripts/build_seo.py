@@ -91,12 +91,6 @@ PROMOS = [  # (title, line, dashboard address)
 ]
 PROMO_IC = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 12v6M9 15l3 3 3-3"/></svg>'
 
-def promo_side(up, k=None):
-    """One promotion box for a sidebar; k picks which one (default: all three, short)."""
-    items = PROMOS if k is None else [PROMOS[k]]
-    li = ''.join(f'<a class="promo-i" href="{up}{h}"><span class="promo-ic">{PROMO_IC}</span><span><b>{E(t)}</b><small>{E(x)}</small></span></a>' for t, x, h in items)
-    return f'<div class="side-box promo-box"><p class="side-title">Downloads</p>{li}</div>'
-
 def promo_band(up):
     """A wide band of the three promotions (home page and the bottom of chapter and exam pages)."""
     cards = ''.join(f'<a class="promo-c" href="{up}{h}"><span class="promo-ic">{PROMO_IC}</span><b>{E(t)}</b><small>{E(x)}</small><span class="promo-go">Open in your dashboard &rarr;</span></a>' for t, x, h in PROMOS)
@@ -395,7 +389,6 @@ def aside(depth, current=None, up=None):
     chs = ''.join(f'<li><a href="{up}maths/{slug(c)}/"><span>{E(short(c))}</span><small>{c["m"]} Main</small></a></li>' for c in pop)
     return (f'<aside class="pg-side" aria-label="Sidebar"><div class="side-box side-share"><p class="side-title">Share this page</p><div class="share" data-share></div></div><div class="side-cta"><p class="side-title">Practise free</p><p>Question bank, DPPs, past papers and tests, with full solutions.</p>'
             f'<a class="sb sb-gold when-out" data-login href="#login" rel="nofollow">Login or register</a><a class="sb sb-gold when-in" href="{up}dashboard">Open your dashboard</a></div>'
-            f'{promo_side(up)}'
             f'<div class="side-box"><p class="side-title">Exams</p><ul class="side-list">{ex}</ul></div>'
             f'<div class="side-box"><p class="side-title">Popular chapters</p><ul class="side-list side-ch">{chs}</ul><a class="side-more" href="{up}maths/">All chapters &rarr;</a></div>'
             f'<div class="side-box side-help"><p class="side-title">Need help?</p><p>Questions about signing in, plans or a question in the bank?</p><a href="{up}contact/">Contact us &rarr;</a></div><div class="side-box"><p class="side-title">Follow us</p>{social_row('soc soc-side')}</div></aside>')
@@ -471,7 +464,7 @@ def chapter_page(i, c):
 <ul class="pg-stats"><li><b>{c["m"]}</b><span>JEE Main questions tagged ({Y0}–{Y1})</span></li><li><b>{c["a"]}</b><span>JEE Advanced questions tagged</span></li><li><b>{len(c["subs"])}</b><span>subtopics</span></li></ul>
 {focus}
 <h2>Subtopics and how important each one is</h2>
-<p>Counts are the previous-year questions tagged to each subtopic in the अंक-IT question bank. Importance reflects how often the subtopic is asked: High, Medium, Low, or Rare when it has hardly appeared. L1, L2 and L3 show the level of the questions (all exams together).</p>
+<p>Counts are the previous-year questions tagged to each subtopic in the अंक-IT question bank. Importance reflects how often the subtopic is asked: High, Medium, Low, or Rare when it has hardly appeared. L1, L2 and L3 are the easy, medium and hard questions among these JEE Main and JEE Advanced questions.</p>
 {tbl(['Subtopic', 'Main Qs', 'Adv. Qs', 'Main', 'Adv.', LVH], rows, '', (1, 2))}
 {by_exam}
 {related('../../', ('resources/questions-analysis/jee-main/', 'JEE Main chapter-wise analysis'), ('resources/paper-wise-analysis/', 'Paper wise analysis'), ('syllabus-priority/', 'Syllabus priority'), ('chapter-weightage/', 'Chapter weightage'), ('exams/jee-main/', 'JEE Main: everything you should know'))}
@@ -911,13 +904,17 @@ def doc_sections(g):
 
 def important_page():
     g = IMPORTANT; toc, secs = doc_sections(g)
+    for nm, sl in EXAM_LINKS:   # the name of each exam with a guide on this site opens that guide
+        row = f'<th scope="row">{nm}'
+        if row not in secs: raise SystemExit(f'important exams: no row for {nm}')
+        secs = re.sub(re.escape(row) + r'([^<]*)</th>', lambda m: f'<th scope="row"><a class="xl" href="../../exams/{sl}/">{nm}{m.group(1)}</a></th>', secs, count=1)
     title = pick_title('Maths Exams After Class 12: Complete Roadmap')
     desc = 'JEE Main, JEE Advanced, NDA, IAT, KCET, CUET-UG and every other maths exam after Class 12: colleges, maths pattern, seats, dates and calendar.'
     crumbs = '<a href="../../">Home</a> &rsaquo; <span>Resources</span> &rsaquo; <span aria-current="page">Important exams after Class 12</span>'
     main = f"""<p class="gd-kick">{E(g["kicker"].title())}</p>
 <p class="pg-lead">{E(g["intro"])}</p>
 <nav class="gd-toc" aria-label="On this page"><p class="gd-toc-h">On this page</p><div>{toc}</div></nav>
-{autolink(secs, '../../')}
+{secs}
 <p class="pg-fine">Dates, fees and patterns change every year. Always confirm them on the official website of each exam.</p>
 {cta(2, "Practise mathematics chapter by chapter for JEE, KCET, NDA, IAT and more, with full solutions. Starting is free.", cur='resources/important-exams/')}"""
     body = band(crumbs, 'Important Mathematics Exams After Class 12') + '\n' + grid(main, 2)

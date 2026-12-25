@@ -2640,182 +2640,13 @@
   "title": "Complete Guide to the IIT-JEE Exam"
  },
  "important": {
-  "intro": "Every major entrance exam you can write with Mathematics after Class 12, in one place and table by table. It starts with the six main exams (JEE Main, JEE Advanced, NDA, IAT, KCET and CUET-UG), and then covers pure maths and research, engineering institutes, state exams, management, architecture, maritime and defence.",
+  "intro": "Every major entrance exam you can write with Mathematics after Class 12, table by table: research, engineering (JEE Main and JEE Advanced), state exams (KCET and more), management, architecture, maritime and defence (NDA). Click JEE Main, JEE Advanced, KCET, NDA, IAT or CUET-UG in the tables to open its complete guide.",
   "kicker": "COMPLETE CAREER & ENTRANCE ROADMAP FOR CLASS 12 MATHS STUDENTS",
   "sections": [
    {
     "blocks": [
      {
-      "p": "Most Class 12 maths students write one or more of these six exams. The complete guide of each one, with dates, pattern, safe scores, fees, seats and colleges, is on this website: JEE Main, JEE Advanced, NDA, IAT, KCET and CUET-UG."
-     },
-     {
-      "table": [
-       [
-        "Exam Name",
-        "Conducting Body & Colleges",
-        "Maths Weightage & Question Count",
-        "Seats, Eligibility & 2027 Dates"
-       ],
-       [
-        "JEE Main",
-        {
-         "list": [
-          "National Testing Agency (NTA)",
-          "B.E. / B.Tech at 31 NITs, 26 IIITs and 40+ GFTIs",
-          "Also the qualifying exam for JEE Advanced"
-         ]
-        },
-        {
-         "list": [
-          "33% Weightage (100 / 300):",
-          "75 Qs in 3 Hrs: 25 Maths, 25 Physics, 25 Chemistry",
-          "Maths: 20 MCQs + 5 Numerical Qs",
-          "+4 / −1"
-         ]
-        },
-        {
-         "list": [
-          "~61,500 seats (NIT / IIIT / GFTI)",
-          "Held twice a year; the better score counts",
-          "Session 1: 20 to 28 January 2027",
-          "Session 2: 2 to 7 April 2027"
-         ]
-        }
-       ],
-       [
-        "JEE Advanced",
-        {
-         "list": [
-          "One of the IITs, by rotation",
-          "B.Tech, B.S. and dual degrees at the 23 IITs"
-         ]
-        },
-        {
-         "list": [
-          "33% Weightage (120 / 360):",
-          "Two compulsory papers of 3 Hrs each",
-          "Maths: 16 to 18 Qs in each paper",
-          "Single correct, multiple correct, numerical and paragraph based Qs; the marking changes with the section"
-         ]
-        },
-        {
-         "list": [
-          "~18,160 seats",
-          "Only for the top 2,50,000 candidates of JEE Main",
-          "At most 2 attempts in 2 consecutive years",
-          "Exam: 23 May 2027"
-         ]
-        }
-       ],
-       [
-        "NDA & NA",
-        {
-         "list": [
-          "Union Public Service Commission (UPSC)",
-          "National Defence Academy (Army, Navy, Air Force) and Indian Naval Academy"
-         ]
-        },
-        {
-         "list": [
-          "300 / 900 marks of the written exam:",
-          "Maths paper: 120 MCQs in 2.5 Hrs",
-          "+2.5 / −0.83",
-          "General Ability Test: 150 MCQs (600 marks), then the SSB interview (900 marks)"
-         ]
-        },
-        {
-         "list": [
-          "~394 to 404 vacancies in each exam",
-          "Unmarried men and women, about 16.5 to 19.5 years old",
-          "Held twice a year (April and September)",
-          "NDA (I): 11 April 2027"
-         ]
-        }
-       ],
-       [
-        "IAT (IISER Aptitude Test)",
-        {
-         "list": [
-          "The 7 IISERs together",
-          "5-Year BS-MS at the IISERs",
-          "Scores also used by IISc Bangalore, IIT Madras (Medical Sciences) and IACS Kolkata"
-         ]
-        },
-        {
-         "list": [
-          "25% Weightage (60 / 240):",
-          "60 MCQs in 3 Hrs: 15 each of Maths, Physics, Chemistry and Biology",
-          "+4 / −1"
-         ]
-        },
-        {
-         "list": [
-          "2,363 seats in the 7 IISERs",
-          "At most 3 consecutive attempts; no age limit",
-          "Usually held in June",
-          "2027 date: to be announced"
-         ]
-        }
-       ],
-       [
-        "KCET (Karnataka)",
-        {
-         "list": [
-          "Karnataka Examinations Authority (KEA)",
-          "Engineering, pharmacy, farm science and other courses in Karnataka (RVCE, BMSCE, UVCE and more)"
-         ]
-        },
-        {
-         "list": [
-          "33% Weightage (60 / 180 for engineering):",
-          "60 Maths MCQs in 80 minutes, 1 mark each",
-          "No negative marking",
-          "Engineering rank: 50% KCET + 50% Class 12 (II PUC) PCM marks"
-         ]
-        },
-        {
-         "list": [
-          "~66,000 engineering seats",
-          "15 to 17 April 2027",
-          "Maths paper: 17 April 2027"
-         ]
-        }
-       ],
-       [
-        "CUET-UG",
-        {
-         "list": [
-          "National Testing Agency (NTA)",
-          "B.Sc., B.A., B.Com. and other degrees at DU, BHU, JNU, Jamia and 250+ other universities"
-         ]
-        },
-        {
-         "list": [
-          "One paper of 250 marks for each subject:",
-          "Mathematics / Applied Mathematics: 50 MCQs in 60 minutes",
-          "+5 / −1",
-          "Up to 5 subjects (1,250 marks)"
-         ]
-        },
-        {
-         "list": [
-          "~3,20,000 seats in 300+ universities",
-          "No age limit; each university sets its own subjects",
-          "Usually held in May and June",
-          "2027 date: to be announced"
-         ]
-        }
-       ]
-      ]
-     }
-    ],
-    "h": "The Six Main Exams After Class 12 (JEE Main, JEE Advanced, NDA, IAT, KCET, CUET-UG)",
-    "subs": []
-   },
-   {
-    "blocks": [
-     {
-      "p": "These exams lead to elite national research institutes with zero or minimal tuition fees, guaranteed monthly stipends, and top global placements in Quantitative Finance, Data Science, AI, and Academia."
+      "p": "These exams lead to elite national research institutes with zero or minimal tuition fees, guaranteed monthly stipends, and top global placements in Quantitative Finance, Data Science, AI, and Academia. CUET-UG opens the B.Sc. (Hons.) Mathematics and Statistics courses of the central universities."
      },
      {
       "table": [
@@ -2894,6 +2725,56 @@
           "₹60,000/year DISHA scholarship + ₹20,000 summer internship grant"
          ]
         }
+       ],
+       [
+        "IAT (IISER Aptitude Test)",
+        {
+         "list": [
+          "The 7 IISERs together",
+          "5-Year BS-MS at the IISERs",
+          "Scores also used by IISc Bangalore, IIT Madras (Medical Sciences) and IACS Kolkata"
+         ]
+        },
+        {
+         "list": [
+          "25% Weightage (60 / 240):",
+          "60 MCQs in 3 Hrs: 15 each of Maths, Physics, Chemistry and Biology",
+          "+4 / −1"
+         ]
+        },
+        {
+         "list": [
+          "2,363 seats in the 7 IISERs",
+          "At most 3 consecutive attempts; no age limit",
+          "Usually held in June",
+          "2027 date: to be announced"
+         ]
+        }
+       ],
+       [
+        "CUET-UG",
+        {
+         "list": [
+          "National Testing Agency (NTA)",
+          "B.Sc., B.A., B.Com. and other degrees at DU, BHU, JNU, Jamia and 250+ other universities"
+         ]
+        },
+        {
+         "list": [
+          "One paper of 250 marks for each subject:",
+          "Mathematics / Applied Mathematics: 50 MCQs in 60 minutes",
+          "+5 / −1",
+          "Up to 5 subjects (1,250 marks)"
+         ]
+        },
+        {
+         "list": [
+          "~3,20,000 seats in 300+ universities",
+          "No age limit; each university sets its own subjects",
+          "Usually held in May and June",
+          "2027 date: to be announced"
+         ]
+        }
        ]
       ]
      }
@@ -2904,7 +2785,7 @@
    {
     "blocks": [
      {
-      "p": "Top autonomous universities and national private-college consortia conduct their own dedicated computer-based entrance exams where Mathematics plays a decisive role:"
+      "p": "JEE Main and JEE Advanced lead to the NITs, IIITs and IITs. Top autonomous universities and private-college consortia conduct their own computer-based entrance exams. Mathematics plays a decisive role in all of them:"
      },
      {
       "table": [
@@ -2913,6 +2794,33 @@
         "Target Institutes",
         "Question Pattern & Maths Share",
         "Key Advantage"
+       ],
+       [
+        "JEE Main",
+        "31 NITs, 26 IIITs and 40+ GFTIs (B.E. / B.Tech); also the qualifying exam for JEE Advanced",
+        {
+         "list": [
+          "75 Qs (300 Marks, 3 Hrs):",
+          "Maths: 25 Qs (20 MCQs + 5 Numerical)",
+          "Physics: 25 Qs",
+          "Chemistry: 25 Qs",
+          "+4 / −1"
+         ]
+        },
+        "~61,500 seats; held twice a year and the better score counts. 2027: 20 to 28 January and 2 to 7 April"
+       ],
+       [
+        "JEE Advanced",
+        "The 23 IITs (B.Tech, B.S. and dual degrees)",
+        {
+         "list": [
+          "2 compulsory papers (360 Marks, 3 Hrs each):",
+          "Maths: 16 to 18 Qs in each paper (120 Marks in all)",
+          "Physics and Chemistry: the same",
+          "Single correct, multiple correct, numerical and paragraph based Qs"
+         ]
+        },
+        "~18,160 seats; only for the top 2,50,000 candidates of JEE Main; at most 2 attempts in 2 consecutive years. 2027: 23 May"
        ],
        [
         "BITSAT (BITS Admission Test)",
@@ -3004,7 +2912,7 @@
    {
     "blocks": [
      {
-      "p": "Several major state CETs award double weightage (50% of total exam marks) exclusively to Mathematics, making them ideal for students strong in Class 11–12 Maths:"
+      "p": "Every state exam below gives Mathematics a big share, and several award it double weightage (50% of total exam marks), making them ideal for students strong in Class 11–12 Maths:"
      },
      {
       "table": [
@@ -3013,6 +2921,19 @@
         "Premier Colleges Covered",
         "Maths Weightage & Marking",
         "Outside-State Eligibility"
+       ],
+       [
+        "KCET (Karnataka)",
+        "RVCE, BMSCE, MSRIT and UVCE Bengaluru, SJCE and NIE Mysuru",
+        {
+         "list": [
+          "33% Marks (60 / 180 for engineering):",
+          "60 Maths + 60 Physics + 60 Chemistry MCQs × 1 mark",
+          "80 minutes for each paper; no negative marking",
+          "Engineering rank: 50% KCET + 50% Class 12 (II PUC) PCM marks"
+         ]
+        },
+        "Government-quota seats (~66,000 in engineering) are mainly for Karnataka students, by KEA's eligibility rules; others can use COMEDK. 2027: 15 to 17 April (Maths on 17 April)"
        ],
        [
         "MHT CET (Maharashtra)",
@@ -3106,6 +3027,19 @@
         "Target Career & Institutes",
         "Role of Class 12 Maths",
         "Key Details"
+       ],
+       [
+        "NDA & NA (UPSC)",
+        "Officer in the Army, Navy or Air Force through the National Defence Academy and the Indian Naval Academy",
+        {
+         "list": [
+          "300 / 900 marks of the written exam:",
+          "Maths paper: 120 MCQs in 2.5 Hrs (+2.5 / −0.83)",
+          "General Ability Test: 150 MCQs (600 marks)",
+          "Then the SSB interview (900 marks)"
+         ]
+        },
+        "~394 to 404 vacancies in each exam; unmarried men and women, about 16.5 to 19.5 years old; held twice a year. NDA (I) 2027: 11 April"
        ],
        [
         "IMU CET (Indian Maritime Univ)",

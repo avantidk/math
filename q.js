@@ -7,7 +7,6 @@
     var h = document.querySelector('header.sh'), f = document.querySelector('footer.sf');
     if (h) { h.insertAdjacentHTML('beforebegin', c.h); h.remove(); }
     if (f) { f.insertAdjacentHTML('beforebegin', c.f); f.remove(); }
-    var p = document.querySelector('.qp-promo'); if (p && c['p' + p.getAttribute('data-k')]) p.outerHTML = c['p' + p.getAttribute('data-k')];   /* the sidebar's Downloads box (shared, not written into every page) */
   })();
   function widget() {
     var w = document.querySelector('.qp-wid'), d = window.QW;
