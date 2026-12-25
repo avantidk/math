@@ -477,6 +477,9 @@ declare
   v_email text;
 begin
   if v_id is null then return json_build_object('ok', false, 'reason', 'wrong'); end if;
+  -- one try at a time for a network and for an ID: many tries sent at the same moment cannot all pass the limits below before the first is counted
+  if v_ip <> 'unknown' then perform pg_advisory_xact_lock(hashtext('avlogin-ip|' || v_ip)); end if;
+  perform pg_advisory_xact_lock(hashtext('avlogin-id|' || v_id));
   -- a try that is refused because of a block is recorded without the ID, so blocked tries never extend or cause the
   -- block of an ID (one network cannot keep other students locked out)
   if (v_ip <> 'unknown' and (select count(*) from public.login_attempts where ip = v_ip and not ok and at > now() - interval '15 minutes') >= 10)
@@ -876,6 +879,14 @@ language plpgsql security definer set search_path = public as $$
 declare o public.profiles;
 begin
   select * into o from public.profiles where id = new.owner_id;
+  -- limits that no real use reaches, so one account cannot fill the database: 8 MB for one test, 100 new tests in 24 hours (not for the admin)
+  if (tg_op = 'INSERT' or new.questions is distinct from old.questions) and octet_length(new.questions::text) > 8000000 then
+    raise exception 'This test is too large. Please use fewer questions.';
+  end if;
+  if tg_op = 'INSERT' and not public.admin_of(o)
+     and (select count(*) from public.tests x where x.owner_id = o.id and x.created_at > now() - interval '1 day') >= 100 then
+    raise exception 'You made 100 tests in the last 24 hours. Please try again tomorrow.';
+  end if;
   if new.audience in ('self', 'teachers_link', 'all_teachers', 'all_students') then
     -- personal and admin tests are made by create_personal_test(); they belong to no school
     new.school := null; new.schools := null; new.link_only := false;
@@ -2072,6 +2083,8 @@ begin
   if not public.is_premium_teacher() then raise exception 'The teacher list is for Premium teachers'; end if;
   v_school := case when public.admin_of(me) and nullif(trim(p_school), '') is not null then trim(p_school) else public.approved_school(me) end;
   if v_school is null then raise exception 'You can see your school after the admin approves it.'; end if;
+  -- "Not Working" is not a school and needs no approval: its teachers never see each other's names and emails (only the admin does)
+  if public.is_not_working(v_school) and not public.admin_of(me) then return '[]'::json; end if;
   return (select coalesce(json_agg(json_build_object('id', p.id, 'full_name', p.full_name, 'email', p.email, 'plan', public.plan_of(p), 'plan_label', public.plan_label(p),
             'approved', p.school_approved, 'is_staff', p.is_staff, 'created_at', p.created_at,
             'registered_at', p.created_at, 'premium_since', p.premium_since,
@@ -2294,7 +2307,7 @@ begin
   if not public.session_ok() then return false; end if;   -- this device was signed out because the account signed in somewhere else
   if public.admin_of(me) then return true; end if;
   if n like 'admin/backup/%' then return false; end if;   -- copies of live files (may hold the whole bank): the admin only (allowed above)
-  if n like 'admin/%' then return me.is_staff and me.role = 'teacher'; end if;   -- Word / PowerPoint export code: Avanti teachers (the admin is allowed above)
+  if n like 'admin/%' then return me.is_staff and me.role = 'teacher' and n ~ '^admin/[^/]+[.]js$'; end if;   -- Word / PowerPoint export code: Avanti teachers (the admin is allowed above)
   if n = 'handouts/index.json' then return true; end if;
   if n ~ '^handouts/(11M1|12M13)(_|/)' then return true; end if;   -- the first Class 11 and the first Class 12 handout are free for every signed-in account
   if n like 'handouts/%' then return public.plan_of(me) in ('premium', 'staff'); end if;
@@ -2694,7 +2707,10 @@ language sql stable security definer set search_path = public as $$
         from (
           select i.qid, case when i.status = 'correct' then 'c' when i.status = 'wrong' then 'w' else 's' end as st
             from public.attempt_items i join public.attempts a on a.id = i.attempt_id
+             join public.tests t on t.id = a.test_id
            where a.user_id = auth.uid() and a.status = 'submitted'
+             -- only once the answers are open (start + full time), like attempt_report: a test submitted early shows no bank ids and no right / wrong
+             and now() >= a.started_at + make_interval(mins => coalesce(t.duration_min, 180) + t.reading_min)
           union all
           select p.qid, case when p.correct then 'c' else 'w' end from public.practice_answers p where p.user_id = auth.uid()) u
         group by u.qid) r), '{}'::json));

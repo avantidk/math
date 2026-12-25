@@ -5,4 +5,4 @@
 __pycache__/
 *.pyc
 # private content lives only in the Supabase Storage bucket, never here
-content/
+/content/
