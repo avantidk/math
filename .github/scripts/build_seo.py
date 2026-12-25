@@ -627,7 +627,7 @@ RK_CHART = {'jee-main': (1, 0, 2, 300, 'Raw marks (out of 300) and the approxima
             'jee-advanced': (0, 1, 2, 360, 'Marks (equivalent out of 360) and the Common Rank List range', 'CRL '),
             'kcet': (0, 0, 3, 180, 'KCET score (out of 180) and the engineering merit rank', 'Rank '),
             'iat': (0, 0, 1, 240, 'IAT score (out of 240) and the approximate general-category rank', 'AIR '),
-            'cuet': (0, 1, 0, 200, 'Domain subject score (out of 200) and the percentile', '')}
+            'cuet': (0, 1, 0, 250, 'CUET-UG Mathematics marks (out of 250) and the percentile', '')}
 
 def safe_block(e, h2=True, hid=True, lead=True):
     key, name, sl = e[0], e[1], e[2]

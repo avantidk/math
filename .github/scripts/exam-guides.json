@@ -1081,7 +1081,7 @@
    {
     "blocks": [
      {
-      "p": "Normalized scores determine admission to central institutions like the University of Delhi (DU), BHU, JNU, and Allahabad University. The primary competitive benchmark evaluates an 800-mark scale (1 Language + 3 Domain Subjects @ 200 marks each) for Commerce and Humanities, and a 600-mark PCM/PCB aggregate for Sciences. Because each subject is normalized across multiple shifts, raw scores can convert differently depending on shift difficulty; high percentiles in domain subjects are critical for top North Campus programmes. Note: these ranges are on the older 200-marks-per-subject scale. Since 2025 each CUET-UG subject carries 250 marks (50 questions, +5 / −1), so compare percentiles, or multiply a score by 1.25."
+      "p": "Normalized scores determine admission to central institutions like the University of Delhi (DU), BHU, JNU, and Allahabad University. The primary competitive benchmark evaluates an 800-mark scale (1 Language + 3 Domain Subjects @ 200 marks each) for Commerce and Humanities, and a 600-mark PCM/PCB aggregate for Sciences. Because each subject is normalized across multiple shifts, raw scores can convert differently depending on shift difficulty; high percentiles in domain subjects are critical for top North Campus programmes. Note: the college-wise totals in the table below are on the older 200-marks-per-subject scale (800 or 600 in all). Since 2025 each CUET-UG subject carries 250 marks, so compare percentiles, or multiply a score by 1.25. The Mathematics table after it is on the new 250 scale."
      },
      {
       "table": [
@@ -1132,32 +1132,51 @@
     "subs": [
      {
       "blocks": [
-       {
-        "table": [
-         [
-          "Subject Percentile Band",
-          "Typical Domain Score (/200)",
-          "Admission Competitiveness"
-         ],
-         [
-          "99.5 – 100.0 %ile",
-          "192 – 200",
-          "Prime contention for top North Campus colleges (SRCC, Hindu, Miranda, St. Stephen's)."
-         ],
-         [
-          "97.0 – 99.4 %ile",
-          "175 – 191",
-          "Competitive for North/South Campus honours programmes and top central university seats."
-         ],
-         [
-          "90.0 – 96.9 %ile",
-          "145 – 174",
-          "Strong option pool across South/Off Campus DU colleges, BHU, and state/central universities."
-         ]
-        ]
-       }
-      ],
-      "h": "Percentile vs Program Competitiveness (CUET UG)"
+  {
+   "p": "Mathematics is marked out of 250 (50 questions, +5 / −1). A practical safe score is 190 – 225+ marks (about 95 – 99+ percentile) for top central universities like Delhi University (DU) North Campus. A score of 150 – 185 marks (about 80 – 94 percentile) usually keeps you in the mix for mid-tier central or state universities."
+  },
+  {
+   "table": [
+    [
+     "Percentile Band",
+     "Marks (/250)",
+     "Typical Score",
+     "Admission Competitiveness"
+    ],
+    [
+     "Near 100 %ile",
+     "240 – 250",
+     "240+",
+     "Top of the list for every maths-based programme."
+    ],
+    [
+     "99+ %ile",
+     "225 – 239",
+     "220 – 235+",
+     "Prime contention for top central universities such as Delhi University (DU) North Campus."
+    ],
+    [
+     "95 – 98 %ile",
+     "200 – 224",
+     "190 – 205",
+     "Practical safe zone for top central universities."
+    ],
+    [
+     "90 – 94 %ile",
+     "175 – 199",
+     "170 – 185",
+     "Strong options in mid-tier central and state universities."
+    ],
+    [
+     "80 – 89 %ile",
+     "150 – 174",
+     "140 – 155",
+     "Usually in the mix for mid-tier central or state universities."
+    ]
+   ]
+  }
+ ],
+ "h": "CUET UG Mathematics: Marks vs Percentile (Recent Trend)"
      }
     ]
    }
