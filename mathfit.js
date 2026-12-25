@@ -106,14 +106,30 @@
   const tooWide = (el, c) => { const r = c.getBoundingClientRect().left + (parseFloat(getComputedStyle(c).paddingLeft) || 0), w = avail(c); if (w <= 0) return false;
     const bases = el.querySelectorAll('.katex-html > .base'); let right = 0; (bases.length ? bases : [el]).forEach(b => { right = Math.max(right, b.getBoundingClientRect().right); });
     return right - r > w + 1; };
-  const plain = t => t.replace(/\\left\s*\\?\./g, '').replace(/\\right\s*\\?\./g, '').replace(/\\left\s*(\\[{|]|\\lbrace|\\lbrack|\\langle|\\lfloor|\\lceil|[(\[|])/g, '$1').replace(/\\right\s*(\\[}|]|\\rbrace|\\rbrack|\\rangle|\\rfloor|\\rceil|[)\]|])/g, '$1');
+  const plain = t => t.replace(/\\middle\s*(?:\||\\vert(?![A-Za-z]))/g, '\\mid ').replace(/\\middle(?![A-Za-z])/g, '').replace(/\\left\s*\\?\./g, '').replace(/\\right\s*\\?\./g, '').replace(/\\left\s*(\\[{|]|\\lbrace|\\lbrack|\\langle|\\lfloor|\\lceil|[(\[|])/g, '$1').replace(/\\right\s*(\\[}|]|\\rbrace|\\rbrack|\\rangle|\\rfloor|\\rceil|[)\]|])/g, '$1');
+  /* words inside a formula (\text{such that R has exactly 42 elements}) may break at their spaces: only outside braces, never in a table or a matrix */
+  const softText = t => {
+    if (/\\begin(?![A-Za-z])/.test(t)) return t;
+    let o = '', d = 0;
+    for (let i = 0; i < t.length; i++) {
+      if (t[i] === '\\') {
+        const m = d === 0 && /^\\text\{([^{}\\$]*\s[^{}\\$]*)\}/.exec(t.slice(i));
+        if (m) { o += m[1].match(/\s*\S+\s*/g).map(w => '\\text{' + w + '}').join('\\allowbreak '); i += m[0].length - 1; continue; }
+        o += t[i] + (t[i + 1] || ''); i++; continue;
+      }
+      if (t[i] === '{') d++; else if (t[i] === '}') d--;
+      o += t[i];
+    }
+    return o;
+  };
+  const loose = t => softText(plain(t));
   /* Display polish (owner, 5 Dec 2026): (1) a display formula stays on ONE line and is made smaller to fit (never below 85%); only a
      formula that would need more than that wraps, with the next lines indented; (2) a "." "," ";" ":" ")" right after a formula never
      starts a line of its own; (3) a fraction inside running text gets a little room above and below, so two lines of fractions do not touch. */
   const CSS = '.katex-display.av-steps{contain:inline-size;text-align:left}.katex-display.av-steps>.katex{white-space:normal;display:block;text-align:left}.katex-display.av-steps>.katex>.katex-html{display:block;white-space:normal;text-align:left}.katex-display.av-steps .av-seg{display:block;white-space:nowrap;text-align:left}.katex-display.av-steps .katex-html .base{margin:.15em 0}' +
     '.av-lt{border-collapse:collapse;width:100%;table-layout:fixed;margin:.45em 0;font-size:inherit;line-height:1.5}.av-lt th,.av-lt td{border:1px solid #c9d2e3;padding:.35em .6em;text-align:left;vertical-align:top;overflow-wrap:anywhere}.av-lt th{background:#eef2fb;font-weight:700}' +
     '.katex-display.av-nw{contain:inline-size}.katex-display.av-nw>.katex>.katex-html{white-space:nowrap}' +
-    '.katex-display.av-hang>.katex{white-space:normal;display:block}.katex-display.av-hang>.katex>.katex-html{display:block;white-space:normal;text-align:left;padding-left:1.6em;text-indent:-1.6em}.katex-display.av-hang .katex-html>.base{white-space:nowrap;text-indent:0;margin:.3em 0}' +
+    '.katex-display.av-hang{contain:inline-size}.katex-display.av-hang>.katex{white-space:normal;display:block}.katex-display.av-hang>.katex>.katex-html{display:block;white-space:normal;text-align:left;padding-left:1.6em;text-indent:-1.6em}.katex-display.av-hang .katex-html>.base{white-space:nowrap;text-indent:0;margin:.3em 0}' +
     '.av-p{font-family:inherit;font-style:normal}' +
     '.katex:not(.katex-display>.katex) .base:has(.mfrac),.katex:not(.katex-display>.katex) .base:has(.sqrt>.vlist-t>.vlist-r>.vlist>span>.svg-align){margin:.38em 0}';
   const addCss = () => { try { if (document.getElementById('avMathFitCss')) return; const st = document.createElement('style'); st.id = 'avMathFitCss'; st.textContent = CSS; (document.head || document.documentElement).appendChild(st); } catch (e) { /* only a polish */ } };
@@ -242,8 +258,8 @@
       if (!tooWide(el, c)) return;
       const display = el.classList.contains('katex-display'), ann = el.querySelector('annotation[encoding="application/x-tex"]');
       let cur = el;
-      if (ann && window.katex && el.dataset.fit !== '1' && /\\left|\\right/.test(ann.textContent)) {
-        try { const host = document.createElement('span'); noBig = true; try { window.katex.render(plain(ann.textContent), host, { displayMode: display, throwOnError: false }); } finally { noBig = false; } const n = host.firstChild; if (n) { if (display && n.classList) n.classList.add('av-nw'); const pp = el.querySelector('.av-p'); if (pp && !display) { const lb = n.querySelectorAll('.katex-html > .base'); if (lb.length) { lb[lb.length - 1].appendChild(pp); n.dataset.glued = '1'; } } el.replaceWith(n); cur = n; try { arrows(n.parentNode || n); } catch (e) { /* polish */ } } } catch (e) { /* keep the first drawing */ }
+      if (ann && window.katex && el.dataset.fit !== '1' && loose(ann.textContent) !== ann.textContent) {
+        try { const host = document.createElement('span'); noBig = true; try { window.katex.render(loose(ann.textContent), host, { displayMode: display, throwOnError: false }); } finally { noBig = false; } const n = host.firstChild; if (n && !host.querySelector('.katex-error') && !(n.classList && n.classList.contains('katex-error'))) { if (display && n.classList) n.classList.add('av-nw'); const pp = el.querySelector('.av-p'); if (pp && !display) { const lb = n.querySelectorAll('.katex-html > .base'); if (lb.length) { lb[lb.length - 1].appendChild(pp); n.dataset.glued = '1'; } } el.replaceWith(n); cur = n; try { arrows(n.parentNode || n); } catch (e) { /* polish */ } } } catch (e) { /* keep the first drawing */ }
       }
       cur.dataset.fit = '1';
       if (tooWide(cur, c)) {   /* still too wide: smaller, never a scroll bar */
@@ -255,10 +271,14 @@
             const r = avail(c) / Math.max(1, wide + 30); if (r < 1) cur.style.fontSize = Math.max(55, Math.floor(r * 100)) + '%';
             return;
           }
-          if (need < 0.85) { cur.classList.remove('av-nw'); cur.classList.add('av-hang'); if (tooWide(cur, c)) { let w = 0; cur.querySelectorAll('.katex-html > .base').forEach(b => { w = Math.max(w, b.getBoundingClientRect().width); }); const r = avail(c) / Math.max(1, w + 12); if (r < 1) cur.style.fontSize = Math.max(50, Math.floor(r * 100)) + '%'; } return; }   /* one piece that cannot wrap: smaller */
-          let f = Math.floor(need * 100) - 1;
-          for (let k = 0; k < 4 && f >= 85; k++) { cur.style.fontSize = f + '%'; if (!tooWide(cur, c)) return; f -= 3; }
-          cur.style.fontSize = ''; cur.classList.remove('av-nw'); cur.classList.add('av-hang'); return;
+          for (let k = 0, f = Math.floor(need * 100) - 1; k < 4 && f >= 85; k++, f -= 3) { cur.style.fontSize = f + '%'; if (!tooWide(cur, c)) return; }
+          cur.style.fontSize = ''; cur.classList.remove('av-nw'); cur.classList.add('av-hang');
+          if (tooWide(cur, c)) {   /* one piece that cannot wrap (a table, a wide matrix): smaller */
+            let w = 0; cur.querySelectorAll('.katex-html > .base').forEach(b => { w = Math.max(w, b.getBoundingClientRect().width); });
+            const bs = cur.querySelectorAll('.katex-html > .base').length, ht = cur.querySelector('.katex-html'), ind = bs > 1 && ht ? parseFloat(getComputedStyle(ht).paddingLeft) || 0 : 0;   /* the next lines start at the indent */
+            const r = avail(c) / Math.max(1, w + 12 + ind); if (r < 1) cur.style.fontSize = Math.max(45, Math.floor(r * 100)) + '%';
+          }
+          return;
         }
         const ratio = Math.max(0.55, need); if (ratio < 1) cur.style.zoom = String(ratio);
       }

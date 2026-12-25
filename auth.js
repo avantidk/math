@@ -123,6 +123,7 @@ async function checkSession() {
   if (sid && store.get(SID_KEY) !== sid) { await ensureSession(); return; }   /* the first claim failed (offline): claim now instead of asking session_ok, which would wrongly say "replaced" */
   try { if (!(await rpc('session_ok'))) kicked(); } catch (e) { /* offline, or the database step is not done yet */ }
 }
+A.checkSession = checkSession;   /* the test screen asks at once when a save is refused because of a newer sign-in */
 async function ensureSession() {
   const sid = jwtSid(); if (!sid) return true;
   if (store.get(SID_KEY) !== sid) {

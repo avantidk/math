@@ -82,6 +82,8 @@ function matchTable(t) {
   const m = window.AvantiMatch && window.AvantiMatch.parse(t);
   return m ? qBase(m.pre) + window.AvantiMatch.table(m, qBase, ['mt-wrap', 'mt', 'mt-k']) : null;
 }
+/* the first n letters of a question for a one-line preview: never cut inside a formula (that showed raw code), a formula that does not fit is left out whole */
+const cutText = (t, n) => { const s = String(t == null ? '' : t); if (s.length <= n) return s; let out = ''; for (const m of s.matchAll(/\\\(.*?\\\)|\\\[.*?\\\]|[^\\]+|\\/gs)) { const x = m[0], f = /^\\[([]/.test(x) && x.length > 1; if (f && out.length + x.length > n + 200) break; if (!f && out.length + x.length > n) { out += x.slice(0, Math.max(0, n - out.length)); break; } out += x; if (out.length >= n) break; } return out + '…'; };
 const qText = (t, stem) => matchTable(t) || qBase(t, stem);
 function figure(f) {
   if (!f || !f.svg) return null;
@@ -911,7 +913,7 @@ async function pageCreate(arg, r) {
   function drawResults() {
     const tok = ++resTok;
     if (!picked()) {
-      const n = pool().length; resHead.textContent = ''; resHead.append(h('span', { text: n + ' question' + (n === 1 ? '' : 's') + ' match' }), h('span', { class: 'pt-actions' }, h('button', { type: 'button', class: 'btn', text: 'Add 10 random', disabled: !n, onclick: () => add(pool().filter(x => !selIds().has(x.i)).sort(() => Math.random() - 0.5).slice(0, 10)) })));
+      const n = pool().length; resHead.textContent = ''; resHead.append(h('span', { text: n + ' question' + (n === 1 ? '' : 's') + ' match' }), h('span', { class: 'pt-actions' }, h('button', { type: 'button', class: 'btn', text: 'Add 10 random', disabled: !n, onclick: () => add(pool().filter(x => !selIds().has(x.i)).sort(() => Math.random() - 0.5).slice(0, 14), 10) })));
       results.textContent = ''; pager.textContent = '';
       results.append(empty('Pick chapters first', 'Choose one or more chapters (or a past paper) above, and their questions appear here.'));
       return;
@@ -926,7 +928,7 @@ async function pageCreate(arg, r) {
     resHead.append(h('span', { text: P0.length + ' question' + (P0.length === 1 ? '' : 's') + ' match' }),
       h('span', { class: 'pt-actions' },
         h('button', { type: 'button', class: 'btn', text: 'Add this page', disabled: !slice.length, onclick: () => add(slice) }),
-        h('button', { type: 'button', class: 'btn', text: 'Add 10 random', disabled: !P0.length, onclick: () => add(P0.filter(x => !have.has(x.i)).sort(() => Math.random() - 0.5).slice(0, 10)) }),
+        h('button', { type: 'button', class: 'btn', text: 'Add 10 random', disabled: !P0.length, onclick: () => add(P0.filter(x => !have.has(x.i)).sort(() => Math.random() - 0.5).slice(0, 14), 10) }),
         F.paper || F.src === 'ws' ? h('button', { type: 'button', class: 'btn pri', text: F.paper ? 'Add whole paper' : 'Add whole worksheet', disabled: !P0.length, onclick: () => add(P0) }) : null));
     results.textContent = '';
     if (!P0.length) results.append(empty('No questions match', F.src === 'ws' ? 'Pick a worksheet above.' : 'Loosen a filter above. Only MCQ, MSQ and numerical questions with an answer key can be used in online tests.'));
@@ -940,11 +942,11 @@ async function pageCreate(arg, r) {
     if (pages > 1) pager.append(h('button', { type: 'button', class: 'btn', text: '‹ Previous', disabled: F.page === 0, onclick: () => { F.page--; drawResults(); } }), h('span', { text: 'Page ' + (F.page + 1) + ' of ' + pages }), h('button', { type: 'button', class: 'btn', text: 'Next ›', disabled: F.page >= pages - 1, onclick: () => { F.page++; drawResults(); } }));
     mathIn(results);
   }
-  async function add(qs) {
+  async function add(qs, pick) {   /* pick = how many random ones: a BONUS question (faulty, dropped by its exam) is never picked at random */
     if (S.locked) { toast('Students have submitted this test, so its questions cannot change.'); return; }
     try { await fillQs(qs, { paper: paperSlug(qs) }); } catch (e) { toast('Could not load the questions. Check your connection and try again.'); return; }
     const have = selIds(); let n = 0;
-    qs.forEach(q => { if (!have.has(q.i) && S.sel.length < 200) { S.sel.push(snap(q)); have.add(q.i); n++; } });
+    qs.forEach(q => { if (pick && (n >= pick || /^BONUS$/i.test(String(q.a || '').trim()))) return; if (!have.has(q.i) && S.sel.length < 200) { S.sel.push(snap(q)); have.add(q.i); n++; } });
     if (S.sel.length >= 200) toast('A test can have at most 200 questions.');
     if (n) toast(n + ' question' + (n === 1 ? '' : 's') + ' added');
     drawSel(); drawResults(); drawFoot();
@@ -954,7 +956,7 @@ async function pageCreate(arg, r) {
     selHead.textContent = 'Selected questions · ' + S.sel.length + (S.sel.length ? ' · ' + num(S.sel.length * pos, 1) + ' marks' : '');
     selBox.textContent = '';
     if (!S.sel.length) { selBox.append(empty('No questions yet', 'Add questions from the list.')); return; }
-    S.sel.forEach((q, i) => selBox.append(h('div', { class: 'pt-si' }, h('b', { text: i + 1 }), h('span', { class: 'pt-si-t', html: qText(String(q.q).slice(0, 160)) + (String(q.q).length > 160 ? '…' : '') }),
+    S.sel.forEach((q, i) => selBox.append(h('div', { class: 'pt-si' }, h('b', { text: i + 1 }), h('span', { class: 'pt-si-t', html: qText(cutText(q.q, 160)) }),
       h('span', { class: 'pt-hint', text: q.type + (q.tp ? ' · ' + q.tp : '') }),
       S.locked ? null : h('span', { class: 'pt-si-b' },
         h('button', { type: 'button', class: 'pt-ib', title: 'Move up', 'aria-label': 'Move question ' + (i + 1) + ' up', text: '↑', disabled: i === 0, onclick: () => { [S.sel[i - 1], S.sel[i]] = [S.sel[i], S.sel[i - 1]]; drawSel(); } }),
@@ -1162,7 +1164,7 @@ const CUET_SEC = { A: 'Section A · Compulsory', B1: 'Section B1 · Mathematics'
 const tq = (q, exam, altRec, opt) => {
   const x = snap(q), ok = gradable(q), written = q.t === 'Subjective' && !ok;   /* a written question with 4 options (final answer) is marked like an MCQ but keeps its Subjective tag */
   const o = { id: x.id, type: written ? 'WRITTEN' : x.type === 'Subjective' ? (/,/.test(x.a || '') ? 'MSQ' : 'MCQ') : x.type === 'Comprehension' ? (/,/.test(x.a || '') ? 'MSQ' : 'MCQ') : x.type, q: x.q, o: x.o, a: x.a || '', ch: x.ch, chn: x.chn, tp: x.tp, f: x.f || null, s: q.s === 'P' ? 'P' : 'N' };
-  if (q.e === 'CBSE' && /^[A-E]$/i.test(String(q.sec || ''))) o.sec = String(q.sec).toUpperCase();   /* CBSE Class 12: the section decides the marks (B to E are shown as 4 options) */
+  if (exam === 'CBSE 12' && q.e === 'CBSE' && /^[A-E]$/i.test(String(q.sec || ''))) o.sec = String(q.sec).toUpperCase();   /* CBSE Class 12: the section decides the marks (B to E are shown as 4 options) */
   const ownSec = !!(opt && opt.paper && q.sec && !/^Exercise/i.test(q.sec));   /* a past paper: its OWN sections, as stored in its paper_marking row (JEE Advanced 2022 Section 1 is numerical, IIT-JEE uses I to IV) */
   if (exam === 'JEE Advanced' && !ownSec && advSec(q)) o.sec = advSec(q);
   if (opt && opt.sec && !o.sec) o.sec = opt.sec;   /* a section given by the test maker (CBSE Section A filled with one-mark MCQs) */
@@ -1321,22 +1323,40 @@ const PAPER_SHAPE = { 'JEE Main': 'Section A: 20 MCQ \u00b7 Section B: 5 numeric
   'JEE Advanced': 'Section 1: MCQ \u00b7 Section 2: one or more correct \u00b7 Section 3: numerical \u00b7 Section 4: matching / para' };
 /* the same question must not appear twice in one test (the same question can be in two papers, e.g. CBSE Set 1 and Set 2): drop repeats once the text is loaded, and fill up from the spare pool */
 const dupKey = q => String(q.q || '').replace(/\\text\{([^{}]*)\}/g, '$1').replace(/[^0-9a-zA-Z]+/g, '').toLowerCase() + '|' + (q.o || []).map(x => String(x).replace(/[^0-9a-zA-Z]+/g, '').toLowerCase()).join('|');
+/* two records are the same question when text and options agree, or when a long text agrees (the same question asked again with other options) */
+const dupKeys = q => { const k = dupKey(q), stem = k.split('|')[0]; return stem.length > 60 ? [k, '#' + stem] : [k]; };
+/* The questions of a mock or practice test (never an actual past paper): a question that is twice in the pick (the three CBSE sets and re-asked
+   PYQs share questions) or a BONUS question (faulty, dropped by the exam: free marks) gives its place to a new one of the same type and, where possible, the
+   same source, exam and level. With pairs (CBSE) an OR pair is one question; with secs (CBSE, CUET-UG) or pairs the new question comes from the same section. */
 async function noRepeats(o) {
+  const strict = !!(o.pairs || o.secs || o.exam === 'JEE Advanced'), units = l => (o.pairs ? orUnits(l) : l.map(q => ({ a: q, b: null })));
+  const both = u => [u.a, u.b].filter(Boolean), secOf = q => String((o.secs && o.secs[q.i]) || q.sec || '').toUpperCase();
+  const list = units(o.qs), seen = new Set(), used = new Set(o.qs.map(q => q.i));
   await fillQs(o.qs);
-  const seen = new Set(), keep = [];
-  o.qs.forEach(q => { if (q.q == null) { keep.push(q); return; } const k = dupKey(q); if (!seen.has(k)) { seen.add(k); keep.push(q); } });
-  const want = o.qs.length; let spare = shuffled((o.pool || []).filter(q => !o.qs.includes(q))), tries = 0;
-  while (keep.length < want && spare.length && tries++ < 5) {
-    const take = spare.splice(0, (want - keep.length) * 2 + 2); await fillQs(take);
-    take.forEach(q => { if (keep.length >= want || q.q == null) return; const k = dupKey(q); if (!seen.has(k)) { seen.add(k); keep.push(q); } });
+  const ok = u => both(u).every(q => q.q != null && !/^BONUS$/i.test(String(q.a || '').trim()) && !dupKeys(q).some(k => seen.has(k)));
+  const keep = u => both(u).forEach(q => dupKeys(q).forEach(k => seen.add(k)));
+  const gaps = [];
+  list.forEach((u, n) => { if (both(u).some(q => q.q == null) || (!o.pairs && isPara(u.a)) || ok(u)) { if (u.a.q != null) keep(u); } else gaps.push(n); });
+  if (gaps.length) {
+    const spare = shuffled(units((o.pool || []).filter(q => !used.has(q.i))));
+    for (const n of gaps) {
+      const was = list[n].a, sec = secOf(was);
+      const fit = spare.filter(u => (o.pairs || !isPara(u.a)) && (strict ? (o.pairs || o.secs ? secOf(u.a) === sec : typeKey(u.a) === typeKey(was)) : true))
+        .map((u, k) => [u, (typeKey(u.a) === typeKey(was) ? 0 : 8) + (u.a.s === was.s ? 0 : 4) + (u.a.e === was.e ? 0 : 2) + (u.a.d === was.d ? 0 : 1), k]).sort((x, y) => x[1] - y[1] || x[2] - y[2]).map(x => x[0]);
+      list[n] = null;
+      for (let k = 0; k < fit.length && k < 30 && !list[n]; k += 6) {
+        const few = fit.slice(k, k + 6); await fillQs(few.flatMap(both));
+        const u = few.find(ok); if (!u) continue;
+        keep(u); list[n] = u; spare.splice(spare.indexOf(u), 1); if (o.secs && o.secs[was.i]) o.secs[u.a.i] = o.secs[was.i];
+      }
+    }
   }
-  o.qs = keep;
+  o.qs = list.filter(Boolean).flatMap(both);
 }
 async function launchTest(o) {
   const SC = await schemes(), sc = SC[o.exam] || SC['JEE Main'], rule = mcqRule(sc);
-  if (o.pairs || /^full-(cbse|Adv|JEE Advanced)/i.test(String(o.key || ''))) await fillQs(o.qs);
-  else { await noRepeats(o); if (o.order) o.qs = o.order(o.qs); }   /* the questions were picked from the index: now only the chapters that hold them are fetched (and a question that is twice in the pick is kept once);
-     the chosen order (easy to hard, NDA chapter wise, the paper's type order) is applied AFTER that, so the questions put in for repeats sit in their right place, not at the end. Never given for an actual past paper. */
+  await noRepeats(o); if (o.order) o.qs = o.order(o.qs);   /* the questions were picked from the index: now only the chapters that hold them are fetched, and repeats are replaced;
+     the chosen order (easy to hard, NDA chapter wise, the paper's type order) is applied AFTER that. Never given for an actual past paper. */
   const r = await rpc('create_personal_test', { p_title: o.title, p_duration_min: o.mins == null ? null : o.mins, p_marks_correct: rule.c, p_marks_wrong: rule.w,
     p_questions: o.pairs ? orUnits(o.qs).map(u => tq(u.a, o.exam, u.b, o.secs && o.secs[u.a.i] ? { sec: o.secs[u.a.i] } : null)) : o.qs.map(q => tq(q, o.exam, null, o.secs && o.secs[q.i] ? { sec: o.secs[q.i] } : null)), p_paper_key: o.key || null, p_audience: 'self', p_exam: o.exam });
   location.hash = '#/t/' + r.code;   /* the instructions come first; the test starts when you press Start */
@@ -1558,7 +1578,7 @@ async function modeCustom() {
           units.forEach(u => { qs.push(u.a); secs[u.a.i] = k; if (u.b) qs.push(u.b); });
         });
         if (qs.length < 3) throw new Error('Not enough CBSE questions for this choice. Pick CBSE Class 12 under Exams and widen the chapters.');
-        await launchTest({ title: S.title || 'CBSE Class 12 practice: ' + chName, qs, exam: 'CBSE 12', mins: null, key: 'custom', pairs: true, secs });
+        await launchTest({ title: S.title || 'CBSE Class 12 practice: ' + chName, qs, exam: 'CBSE 12', mins: null, key: 'custom', pairs: true, secs, pool: pl.filter(q => q.e === 'CBSE') });
         return;
       }
       if (x) {   /* JEE Advanced Paper 1 or 2 (2026): sections 1 to 4 in order, the questions picked and ordered only inside a section */
@@ -1566,7 +1586,7 @@ async function modeCustom() {
         let qs = compose(pl.filter(q => q.s === 'P'), pl.filter(q => q.s !== 'P'), x.mix, ratio, S.order === 'even', diff.st.tough, 'JEE Advanced');
         if (S.order === 'easy') { const sec = q => Object.keys(x.mix).indexOf(typeKey(q)); qs = qs.map((q, i) => [q, i]).sort((a, b) => sec(a[0]) - sec(b[0]) || (typeKey(a[0]) === 'Comprehension' ? a[1] - b[1] : (a[0].d || 'L2').localeCompare(b[0].d || 'L2') || a[1] - b[1])).map(z => z[0]); }
         if (qs.length < 3) throw new Error('Not enough questions for this choice. Widen the exams, years or chapters.');
-        await launchTest({ title: S.title || x.label + ' practice: ' + chName, qs, exam: 'JEE Advanced', mins: null, key: 'custom' });
+        await launchTest({ title: S.title || x.label + ' practice: ' + chName, qs, exam: 'JEE Advanced', mins: null, key: 'custom', pool: pl });
         return;
       }
       const qs = pickN(pool(), S.n, S.order === 'even', new Set(), diff.st.tough);
@@ -1659,7 +1679,7 @@ async function modeSure() {
   const go = h('button', { type: 'button', class: 'btn pri pt-big', text: 'Start test', onclick: async () => {
     go.disabled = true;
     try { const p = pool(), n = Math.min(sc.n_questions, p.length), qs = compose(p, [], { MCQ: Math.min(20, p.filter(q => q.t === 'MCQ').length), Numerical: Math.min(5, p.filter(q => q.t === 'Numerical').length) }, 1, !cur);
-      const more = pickN(p, n - qs.length, !cur, new Set(qs.map(q => q.i))); await launchTest({ title: 'Must Solve / Similar · ' + (cur ? (CHN.get(cur) || {}).n : 'all chapters'), qs: qs.concat(more), exam: 'JEE Main', mins: Math.max(10, Math.round(sc.duration_min * n / sc.n_questions)), key: 'sure-' + (cur || 'all') }); }
+      const more = pickN(p, n - qs.length, !cur, new Set(qs.map(q => q.i))); await launchTest({ title: 'Must Solve / Similar · ' + (cur ? (CHN.get(cur) || {}).n : 'all chapters'), qs: qs.concat(more), exam: 'JEE Main', mins: Math.max(10, Math.round(sc.duration_min * n / sc.n_questions)), key: 'sure-' + (cur || 'all'), pool: p }); }
     catch (e) { toast(e.message); go.disabled = false; } } });
   function draw() {
     chips.textContent = ''; chips.append(chip('All chapters', cur === '', () => { cur = ''; draw(); }));
@@ -1681,7 +1701,7 @@ async function modeFull() {
       const advReady = !!(sc.rules.sections && sc.rules.sections['4:Matching']);   /* the 2026 two-paper rule is in the database */
       if (pp && !advReady && pp === 1) return;   /* old rule: one Advanced card only (the Paper 2 card) */
       const pmix = pp && advReady ? ADV_MIX[pp] : null, nq = pmix ? Object.values(pmix).reduce((a, x) => a + x, 0) : sc.n_questions, label = pp && advReady ? ex + ' · Paper ' + pp : ex === 'CUET' ? 'CUET-UG' : ex;
-      const pyq = all.filter(q => q.s === 'P' && (code ? q.e === code : q.cc.startsWith('12'))), np = all.filter(q => q.s === 'N' && (code ? true : q.cc.startsWith('12'))), have = mockPool(pyq.concat(np), st).length, off = have < 5;
+      const pyq = all.filter(q => q.s === 'P' && (code ? q.e === code : q.cc.startsWith('12'))), np = all.filter(q => q.s === 'N' && (code ? true : q.cc.startsWith('12'))), have = mockPool(ex === 'CUET' ? pyq : pyq.concat(np), st).length /* CUET-UG: only its own questions have the sections A, B1 and B2 */, off = have < 5;
       grid.append(h('button', { type: 'button', class: 'pp-card' + (off ? ' is-off' : ''), disabled: off, onclick: async e => {
         const b = e.currentTarget; b.disabled = true;
         try {
@@ -1694,7 +1714,7 @@ async function modeFull() {
             secs = {}; qs.forEach(q => { secs[q.i] = secOf(q); });   /* each question's own section (A, B1 or B2): tq() shows the CUET-UG headings; the marks stay +5 / -1 (the CUET scheme has no section rows) */
           } else qs = compose(mockPool(pyq, st), mockPool(np, st), mix, ratio, true, st.tough, ex);
           if (qs.length < 5) throw new Error('Not enough questions for this choice. Widen the difficulty or the source.');
-          await launchTest({ title: label + ' full length mock' + mockTag(st), qs, exam: ex, mins: null, key: 'full-' + ex + (pmix ? '-p' + pp : ''), secs });
+          await launchTest({ title: label + ' full length mock' + mockTag(st), qs, exam: ex, mins: null, key: 'full-' + ex + (pmix ? '-p' + pp : ''), secs, pool: mockPool(ex === 'CUET' ? pyq : pyq.concat(np), st), order: ex === 'NDA' ? ndaOrder : null });
         } catch (err) { toast(err.message); b.disabled = false; } } },
         h('b', { text: label }), h('small', { text: (nq || '') + ' questions · ' + sc.duration_min + ' min · ' + markText(sc) }),
         h('small', { class: 'pt-hint', text: off ? 'Too few questions for this choice' : have + ' matching questions' }),
@@ -1707,7 +1727,7 @@ async function modeFull() {
   cards.push(cbReady ? h('button', { type: 'button', class: 'pp-card', onclick: async e => {
       const b = e.currentTarget; b.disabled = true;
       try { const qs = []; Object.keys(cbMix).forEach(k => shuffled(unitsOf(k)).slice(0, cbMix[k]).forEach(u => { qs.push(u.a); if (u.b) qs.push(u.b); }));   /* sections stay in order A to E, the questions are shuffled only inside a section */
-        await launchTest({ title: 'CBSE Class 12 full length mock', qs, exam: 'CBSE 12', mins: null, key: 'full-cbse', pairs: true });
+        await launchTest({ title: 'CBSE Class 12 full length mock', qs, exam: 'CBSE 12', mins: null, key: 'full-cbse', pairs: true, pool: cbq });
       } catch (err) { toast(err.message); b.disabled = false; } } },
       h('b', { text: 'CBSE Class 12 Boards' }), h('small', { text: '38 questions · ' + (cbse ? cbse.duration_min : 180) + ' min + 5 min reading · 80 marks · no negative marking' }), h('small', { class: 'pt-hint', text: 'Sections A to E. In B to E tick every correct step; OR questions: answer either half.' }), h('span', { class: 'pp-go', text: 'Start ›' }))
     : h('div', { class: 'pp-card is-off', 'aria-disabled': 'true' }, h('b', { text: 'CBSE Class 12 Boards' }), h('small', { text: 'Code 041 · 3 hours · 38 questions · 80 marks · coming soon' })));
@@ -1751,11 +1771,11 @@ async function exportResult(attemptId, title) {
   let mode = 'k';
   const opts = [['q', 'Question paper only'], ['k', 'Question paper + Answer Key'], ['e', 'Question paper + Answer Key + Full Explanations'], ['m', 'Marking scheme and answers (short PDF)']];
   const rows = opts.map(([k, t]) => h('label', { class: 'pt-radio' }, h('input', { type: 'radio', name: 'expmode', value: k, checked: k === mode, onchange: () => { mode = k; } }), h('span', { text: t })));
-  modal('Download "' + title + '"', h('div', { class: 'pt-form' }, h('p', { class: 'pt-hint', text: 'Choose what the PDF should contain. Downloads are available after you finish a test.' }), rows),
+  modal('Download "' + title + '"', h('div', { class: 'pt-form' }, h('p', { class: 'pt-hint', text: 'Choose what the PDF should contain. Downloads are available after the full time of the test is over.' }), rows),
     [{ text: 'Cancel', onclick: () => {} }, { text: 'Download PDF', pri: true, onclick: async () => {
       try {
         const R0 = await rpc('attempt_report', { p_attempt: attemptId });
-        if (mode !== 'q' && R0.answers_at) { toast('Correct answers open at ' + new Date(R0.answers_at).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) + ' (when the full exam time is over). You can download the question paper now.'); return; }
+        if (R0.answers_at) { toast('Downloads and correct answers open at ' + new Date(R0.answers_at).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) + ' (when the full exam time is over).'); return; }
         if (mode === 'm') { await markingSheet(attemptId, title); return; }
         const R = R0, ids = (R.items || []).map(i => i.qid).filter(Boolean);
         if (!ids.length) { toast('The questions of this test are not available.'); return; }
@@ -1817,7 +1837,7 @@ async function pageResults(id) {
   const qs = card(h('div', { class: 'pt-ct' }, h('h2', { text: 'Question-wise correctness' }), can('pdf') ? h('button', { type: 'button', class: 'btn', text: 'Export CSV', onclick: exportQs }) : null),
     h('div', { class: 'pt-legend' }, h('span', { class: 'lg-c', text: 'Correct' }), h('span', { class: 'lg-w', text: 'Wrong' }), h('span', { class: 'lg-s', text: 'Skipped' })),
     h('div', { class: 'pt-qbars' }, (R.questions || []).map(q => h('div', { class: 'pt-qbar' }, h('b', { text: 'Q' + q.pos }),
-      h('span', { class: 'pt-hstack', title: q.correct + ' correct, ' + q.wrong + ' wrong, ' + q.skipped + ' skipped' },
+      h('span', { class: 'pt-stack', title: q.correct + ' correct, ' + q.wrong + ' wrong, ' + q.skipped + ' skipped' },
         h('span', { class: 'c', style: 'width:' + (100 * q.correct / q.total) + '%' }), h('span', { class: 'w', style: 'width:' + (100 * q.wrong / q.total) + '%' }), h('span', { class: 's', style: 'width:' + (100 * q.skipped / q.total) + '%' })),
       h('span', { class: 'pt-num', text: pct(q.correct_pct) }), h('span', { class: 'pt-hint pt-qtp', text: q.topic || '' })))));
   const tps = card(h('h2', { text: 'Topic-wise weak areas' }), h('p', { class: 'pt-hint', text: 'Weakest first: share of all answers in the topic that were correct.' }),
@@ -1923,7 +1943,10 @@ async function pageReports() {
   const [list0, ov] = await Promise.all([rpc('my_attempts'), rpc('personal_overview').catch(e => { if (e === STALE) throw e; return null; })]);
   const O = ov || { mine: [], taken: [], offered: [] }, byAtt = new Map();
   (O.mine || []).concat(O.taken || []).forEach(x => { if (x.attempt_id) byAtt.set(x.attempt_id, x); });
-  const rows = (list0 || []).map(a => { const x = byAtt.get(a.id) || {}; return Object.assign({}, a, { paper_key: a.paper_key || x.paper_key, audience: a.audience || x.audience, test_id: a.test_id || x.test_id || (x.audience ? x.id : null) }); });
+  const rows = (list0 || []).map(a => { const x = byAtt.get(a.id) || {};
+    /* the overview submits a test whose time is over: its row is the newer one */
+    if (x.attempt_status === 'submitted' && a.status !== 'submitted') a = Object.assign({}, a, { status: 'submitted', score: x.score, max_score: x.max_score, correct: x.correct, wrong: x.wrong, skipped: x.skipped, time_taken_sec: x.time_taken_sec, submitted_at: x.submitted_at });
+    return Object.assign({}, a, { paper_key: a.paper_key || x.paper_key, audience: a.audience || x.audience, test_id: a.test_id || x.test_id || (x.audience ? x.id : null) }); });
   const top = head('My Reports', 'Every test you have taken, with its report', link('#/tests', 'Available tests', 'btn'), link('#/modes', '+ Create a new test', 'btn pri'));
   if (!rows.length) { show(top, offeredCard(O.offered), card(empty('No tests taken yet', 'Your reports appear here after you submit a test.', link('#/modes', 'Create a new test', 'btn pri'), link('#/tests', 'See available tests', 'btn')))); return; }
   const done = rows.filter(a => a.status === 'submitted' && a.max_score > 0), ps = done.map(scorePct);
@@ -1962,8 +1985,8 @@ const legend = parts => h('ul', { class: 'pt-lgd' }, parts.map(x => h('li', {}, 
 /* one labelled horizontal bar: value of max */
 const hbar = (label, v, max, cls, valText, sub) => h('div', { class: 'pt-hbr' }, h('span', { class: 'pt-hbr-l' }, label, sub ? h('small', { text: sub }) : null),
   h('span', { class: 'pt-hbr-t' }, h('span', { class: 'pt-hbr-f ' + (cls || ''), style: 'width:' + Math.max(0, Math.min(100, max > 0 ? 100 * v / max : 0)) + '%' })), h('b', { class: 'pt-hbr-v', text: valText }));
-const stack = (c, p, w, s) => { const t = c + p + w + s || 1, seg = (v, k, l) => (v ? h('span', { class: 'pt-stk-' + k, style: 'width:' + (100 * v / t) + '%', title: l + ': ' + v }) : null);
-  return h('span', { class: 'pt-stk' }, seg(c, 'c', 'Correct'), seg(p, 'p', 'Partly correct'), seg(w, 'w', 'Wrong'), seg(s, 's', 'Not answered')); };
+const stack = (c, p, w, s, a = 0) => { const t = c + p + w + s + a || 1, seg = (v, k, l) => (v ? h('span', { class: 'pt-stk-' + k, style: 'width:' + (100 * v / t) + '%', title: l + ': ' + v }) : null);
+  return h('span', { class: 'pt-stk' }, seg(a, 'a', 'Answered'), seg(c, 'c', 'Correct'), seg(p, 'p', 'Partly correct'), seg(w, 'w', 'Wrong'), seg(s, 's', 'Not answered')); };
 /* chapter-wise performance of one test: the topic rows of the report are added up per chapter; every column header sorts (click again to reverse).
    With onPick, a click on a chapter shows only its questions in the review below. */
 function chapterTable(topics, nums, onPick) {
@@ -2103,7 +2126,7 @@ async function pageReport(id) {
   const kindOf = it => (it.sj ? 'Subjective' : isParaText(it.q) ? 'Para' : it.type === 'WRITTEN' ? 'Written' : it.type || 'MCQ');
   const clsOf = it => { const q = QM.get(it.qid), m = q && /^(\d+)M/.exec(q.cc || ''); return m ? m[1] : ''; };
   const lvOf = it => { const q = QM.get(it.qid); return (q && q.d) || ''; };
-  const secOf = it => (it.sec != null && it.sec !== '' ? String(it.sec) : '');
+  const secOf = it => (it.sec != null && it.sec !== '' ? String(it.sec).replace(/^section\s+/i, '') : '');   /* stored as "A" or "Section A" */
   const stOf = it => (keysAt ? (it.status === 'skipped' || !it.response ? 'skipped' : 'answered') : it.status || 'skipped');
   const cnt = k => items.filter(it => it.status === k).length;
   const per = items.length && !keysAt;   /* before the answers open the server sends no right/wrong per question: the totals come from the attempt */
@@ -2155,7 +2178,7 @@ async function pageReport(id) {
       const r = svgEl('rect', { x, y: H0 - B0 - hh, width: Math.max(2, bw * 0.7), height: Math.max(1, hh), rx: 2, class: 'pt-tq-b ' + (ST[s] ? ST[s][1] : 'acc'), tabindex: 0, role: 'button', 'aria-label': 'Question ' + it.pos + ', ' + mmss(v) },
         svgEl('title', {}, 'Q' + it.pos + ' · ' + mmss(v) + (ST[s] ? ' · ' + ST[s][0] : '')));
       r.addEventListener('click', () => jump.fn && jump.fn(it.pos)); r.addEventListener('keydown', e => { if (e.key === 'Enter') jump.fn && jump.fn(it.pos); }); svg.append(r);
-      if (n <= 30 || i % 5 === 4 || i === 0) svg.append(svgEl('text', { x: x + bw * 0.35, y: H0 - 7, class: 'pt-ct-l', 'text-anchor': 'middle' }, String(it.pos))); });
+      if (n <= 20 || i % 5 === 4 || i === 0) svg.append(svgEl('text', { x: x + bw * 0.35, y: H0 - 7, class: 'pt-ct-l', 'text-anchor': 'middle' }, String(it.pos))); });
     timeCard = card(h('h2', { text: 'Time on each question' }), h('div', { class: 'pt-chartwrap' }, svg), keysAt ? h('p', { class: 'pt-hint', text: 'Tap a column to open that question.' }) : legend([{ cls: 'ok', label: 'Correct', v: nC }, { cls: 'bad', label: 'Wrong', v: nW }, { cls: 'mute', label: 'Not answered', v: nS }]));
   }
   /* ----- the question review: filters (only those this test has) and the questions ----- */
@@ -2204,8 +2227,14 @@ async function pageReport(id) {
     h('div', { class: 'pt-hbrs' }, tps.slice(0, 10).map(x => h('button', { type: 'button', class: 'pt-hbr-btn', title: 'Show the questions of this topic', onclick: () => { F.tp = x.topic; F.ch = ''; if (chTab.pick) chTab.pick(''); applyF(); toReview(); } },
       hbar(x.topic, x.acc || 0, 100, tone(x.acc) || 'mute', pct(x.acc), x.correct + ' of ' + x.total + ' correct' + (x.chapter ? ' · ' + x.chapter : ''))))),
     tps.length > 10 ? h('p', { class: 'pt-hint', text: (tps.length - 10) + ' more topics are in the chapter table above.' }) : null) : null;
+  /* "attempt any 5 of 10" (JEE Main 2021 to 2024): the section counts for 5 questions, not 10 */
+  const secMax = {};
+  if (items.length && !keysAt && +a.max_score && items.reduce((x, it) => x + (+it.max || 0), 0) > +a.max_score + 0.01) {
+    try { const info = await fresh(rpc('test_info', { p_code: t.code })); (info.sections || []).forEach(x => { if (+x.mx) { const n = String(x.sec || '').replace(/^section\s+/i, ''), one = items.find(it => secOf(it) === n); if (one) secMax[n] = +x.mx * (+one.max || 0); } }); } catch (e) { if (e === STALE) throw e; }
+  }
   const secRows = secs.map(s => { const its = items.filter(it => secOf(it) === s), c = its.filter(it => it.status === 'correct').length, p = its.filter(it => it.status === 'partial').length, w = its.filter(it => it.status === 'wrong').length, k = its.filter(it => it.status === 'skipped').length;
-    const mk = its.reduce((x, it) => x + (+it.marks || 0), 0), mx = its.reduce((x, it) => x + (+it.max || 0), 0);
+    if (keysAt) return h('div', { class: 'pt-secrow' }, h('b', { text: 'Section ' + s }), stack(0, 0, 0, k, its.length - k), h('span', { class: 'pt-num', text: (its.length - k) + ' of ' + its.length + ' answered' }), h('small', { class: 'pt-hint', text: 'The marks of each section open with the correct answers.' }));
+    const mk = its.reduce((x, it) => x + (+it.marks || 0), 0), mx = secMax[s] || its.reduce((x, it) => x + (+it.max || 0), 0);
     return h('div', { class: 'pt-secrow' }, h('b', { text: 'Section ' + s }), stack(c, p, w, k), h('span', { class: 'pt-num', text: num(mk, 2) + (mx ? ' / ' + num(mx, 2) : '') + ' marks' }), h('small', { class: 'pt-hint', text: its.length + ' questions · ' + c + ' correct' + (p ? ', ' + p + ' partly' : '') + ', ' + w + ' wrong, ' + k + ' not answered' })); });
   const secCard = secs.length > 1 ? card(h('h2', { text: 'Section-wise performance' }), h('div', { class: 'pt-secs' }, secRows)) : null;
   show(top,
@@ -2373,7 +2402,7 @@ function runExam(d) {
       if (!X.dirty) keep(false);
       pauseBar.hidden = true; saved.textContent = 'Saved ' + new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
     }
-    catch (e) { X.dirty = true; saved.textContent = 'Not saved: offline? Retrying…'; saved.className = 'ex-saved bad'; setPaused(true); }
+    catch (e) { X.dirty = true; const out = /signed out on this device/i.test(e.message || ''); if (out && AU().checkSession) AU().checkSession(); saved.textContent = out ? 'Not saved: signed out here' : 'Not saved: offline? Retrying…'; saved.className = 'ex-saved bad'; setPaused(true); }
     X.saving = false;
     if (X.again && !X.done) { X.again = false; return save(true); }
   }

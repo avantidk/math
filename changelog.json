@@ -1,5 +1,17 @@
 [
   {
+    "v": "1188",
+    "date": "25 Dec 2026",
+    "items": [
+      "Tests: all 305 past papers were checked as tests: questions, time, sections and marking are right.",
+      "Mock and practice tests no longer repeat a question, and questions dropped by the exam are no longer picked.",
+      "CBSE questions in a practice test of another exam now carry that exam's marks.",
+      "Report page: the right total for sections where any 5 of 10 questions count, and clearer sections before the correct answers open.",
+      "Teachers: the question-wise bars on the results page are back, and the list of selected questions shows its formulas properly.",
+      "Phone: long formulas, tables and matrices now fit the screen in tests."
+    ]
+  },
+  {
     "v": "1187",
     "date": "24 Dec 2026",
     "items": [
