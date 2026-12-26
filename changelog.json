@@ -1,5 +1,13 @@
 [
   {
+    "v": "1221",
+    "date": "26 Dec 2026",
+    "items": [
+      "Every past paper page now has a sidebar: share icons, the paper analysis (chapters, levels and topics asked more than once) and the links of the latest 20 papers of the same exam. On a phone it stands under the paper.",
+      "The paper on these pages and its \"Download PDF\" now have the same design as the PDF exported from the dashboard: logos and paper name on top, sections, one column of questions, page numbers and the answer key. The file is downloaded directly."
+    ]
+  },
+  {
     "v": "1220",
     "date": "26 Dec 2026",
     "items": [

@@ -15,6 +15,7 @@ import build_seo as B
 import build_questions as Q
 
 E = html.escape
+LATEST = 20   # papers in the sidebar list
 MON = {m[:3]: m for m in B.MONTHS}
 # exam field of the records -> folder, name, key in exam-stats.json, slug of its exam pages, logo, minutes (the same time as the dashboard's test of that paper), is that time only the maths part?
 EXAMS = {
@@ -240,7 +241,11 @@ def sheet(p, slug_of):
     if not note and p['sch'] and not (heads and all(notes.get(s) for s in secs)): note = marking_line(rs, p['sch'])
     if ex == 'CBSE': note = '38 questions in five sections. All questions are compulsory; where a question has an OR, answer only one of the two. There is no negative marking.'
     facts = [('Time', t + (' (Maths part)' if part and t else '')), ('Maximum marks', num(p['max']) if p['max'] else ''), ('Questions', str(p['n']) + (' (answer 50)' if ex == 'CUET-UG' else ' (answer 25)' if ex == 'JEE Main' and p['n'] == 30 and 2021 <= p['y'] <= 2024 else ''))]
-    head = (f'<header class="pq-head"><img src="/img/exams/{logo}.webp" alt="" width="52" height="52"><div><h2>{E(name)} {"" if str(p["y"]) in p["long"] else str(p["y"]) + " "}{E(p["long"])}</h2><p>Mathematics question paper</p></div></header>'
+    # the same head as the dashboard's exported papers (owner's order, 26 Dec 2026, v1221): logos, "JEE Main 2026" over "6 April 2026 · Shift 1", Mathematics
+    small = re.sub(r'^\((.*)\)$', r'\1', re.sub(rf'^{p["y"]}\b,?\s*', '', p['long']).strip()); small = re.sub(r'(\d{4}) (Shift|\()', r'\1 · \2', small)
+    small = re.sub(r'^(\d(?: & \d)?) \d{4} · \((.*)\)$', r'NDA \1 · \2', small) if ex == 'NDA' else small
+    head = (f'<header class="pq-head"><span class="pq-br"><img src="/img/ankit-logo-light.png" alt="अंक-IT" width="108" height="40"><img class="pq-ex" src="/img/exams/{logo}.webp" alt="" width="40" height="40"></span>'
+            f'<div><h2>{E(name)} {p["y"]}</h2><p>{E(small or "Question paper")}</p></div><b class="pq-sub">Mathematics</b></header>'
             '<dl class="pq-facts">' + ''.join(f'<div><dt>{a}</dt><dd>{E(b)}</dd></div>' for a, b in facts if b) + '</dl>' + (f'<p class="pq-inst">{E(note)}</p>' if note else ''))
     ks = '<p class="pq-note">Bonus: every student gets the marks of this question.</p>' if any('Bonus' in x for x in key) else ''
     if ex == 'CBSE': ks += '<p class="pq-note">Questions 21 to 38 are written answers: open the step-by-step solution of each one on the website.</p>'
@@ -265,7 +270,8 @@ def paper_page(p, allp, slug_of, free):
     nav = lambda x, t: f'<a href="/{x["path"]}"><small>{t}</small><b>{E(x["head"])}</b></a>' if x else '<span></span>'
     lv = lambda v: ''.join(f'<td class="num lc l{k[1]}">{v[k]}</td>' for k in ('L1', 'L2', 'L3'))
     rows = ''.join(f'<tr><td>{ch_link(c, v["name"], ex)}</td><td class="num"><b>{v["n"]}</b></td>{lv(v)}</tr>' for c, v in p['by'].items())
-    trows = ''.join(f'<tr><td>{E(t)}</td><td>{E(n)}</td><td class="num">{k}</td></tr>' for t, c, n, k in p['top'])
+    tops = ''.join(f'<li><span>{E(t)}<small>{E(n)}</small></span><b>{k}</b></li>' for t, c, n, k in p['top'])
+    latest = ''.join(f'<li><a href="/{x["path"]}"{" aria-current=\"page\"" if x is p else ""}>{E(x["head"])}</a></li>' for x in same[:LATEST])
     lead = list(p['by'].items())[:3]; names = [f'{ch_link(c, v["name"], ex)} ({v["n"]})' for c, v in lead]
     ts = tough(p); av = sum(map(tough, same)) / len(same)
     say = f'<p>Most questions came from {", ".join(names[:-1]) + " and " + names[-1] if len(names) > 1 else names[0]}. {p["L1"]} questions were easy (L1), {p["L2"]} medium (L2) and {p["L3"]} hard (L3).'
@@ -283,18 +289,25 @@ def paper_page(p, allp, slug_of, free):
 <div class="pq-bar"><p class="qp-btns"><button type="button" class="sb sb-pri sb-lg" data-pq="pdf">Download PDF</button><button type="button" class="sb sb-lg pq-alt" data-pq="share">Share</button>{go}</p>
 <p class="pq-hint"><label><input type="checkbox" data-pq="key" checked> Answer key in the PDF</label> {hint}</p></div>
 {sheet(p, slug_of)}
-<section class="qp-card pq-more"><h2 class="qp-h">Paper analysis</h2>{say}
-{B.tbl(["Chapter", "Questions", B.LVH], rows, "", (1,))}
-{("<h3>Topics asked more than once</h3>" + B.tbl(["Topic", "Chapter", "Questions"], trows, "", (2,))) if trows else ""}
-<h3>Are these the official answers?</h3><p>{who}</p></section>
+<section class="qp-card pq-more"><h2 class="qp-h">Are these the official answers?</h2><p>{who}</p></section>
 <section class="qp-cta"><h2>Practise more of this</h2><p>{prem}</p><p class="qp-btns">{go}<a class="sb sb-pri sb-lg qp-alt" href="/{hub}">More {E(name)} papers</a></p></section>
 <nav class="pq-pn" aria-label="Other papers">{nav(same[i + 1] if i + 1 < len(same) else None, "Older paper")}{nav(same[i - 1] if i else None, "Newer paper")}</nav>
 <p class="relb"><b>Related:</b> {" &middot; ".join(links)}</p>
-</main></div>'''
+</main>
+{side(name, hub, say, rows, tops, latest, min(LATEST, len(same)))}
+</div>'''
     cu = f'{B.SITE}/{p["path"]}'
     ld = [{'@context': 'https://schema.org', '@type': 'LearningResource', 'name': title, 'url': cu, 'description': desc, 'inLanguage': B.LANG, 'learningResourceType': 'Question paper', 'isAccessibleForFree': True, 'about': 'Mathematics', 'isPartOf': {'@type': 'WebSite', 'name': 'अंक-IT Mathematics Dashboard', 'url': B.SITE + '/'}},
           B.crumb_ld(('Home', '/'), ('Question papers', '/question-papers'), (name, '/' + hub), (p['when'], '/' + p['path']))]
     return Q.lean_page(title, desc, cu, body, ld, False)
+
+
+def side(name, hub, say, rows, tops, latest, k):
+    """The sidebar of a paper (owner's order, 26 Dec 2026, v1221): share icons, the paper analysis, the latest 20 papers of the same exam. On a phone it stands under the paper."""
+    return (f'<aside class="pg-side pq-side" aria-label="Sidebar"><div class="side-box side-share"><h2 class="side-title">Share this paper</h2><div class="share" data-share></div></div>'
+            f'<div class="side-box pq-an"><h2 class="side-title">Paper analysis</h2>{say}{B.tbl(["Chapter", "Qs", B.LVH], rows, "", (1,))}'
+            + (f'<h3>Topics asked more than once</h3><ul class="pq-tp">{tops}</ul>' if tops else '') + '</div>'
+            f'<div class="side-box pq-lt"><h2 class="side-title">{f"Latest {k}" if k == LATEST else "All"} {E(name)} papers</h2><ul>{latest}</ul><a class="side-more" href="/{hub}">Full list of {E(name)} papers &rarr;</a></div></aside>')
 
 
 def exam_hub(ex, allp):

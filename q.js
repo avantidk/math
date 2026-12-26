@@ -63,10 +63,14 @@
   }
   document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.qp-repq'); if (b) { e.preventDefault(); similarPop(b); } });
   /* Question paper pages (/<exam>/maths-...): 15 to 120 questions, so the formulas are drawn in slices (the page stays usable on a phone), and
-     "Download PDF" prints the paper alone: every formula is drawn first and the options are laid out again for the width of an A4 page. */
+     "Download PDF" makes the file with paper-pdf.js (the design of the dashboard's export); the browser's own print also gives the paper alone. */
   var PQ = null;
+  var LOADED = {};
+  function load(src) {
+    return LOADED[src] || (LOADED[src] = new Promise(function (ok, no) { var x = document.createElement('script'); x.src = src; x.onload = ok; x.onerror = function () { delete LOADED[src]; x.remove(); no(new Error(src)); }; document.head.appendChild(x); }));
+  }
   function paper() {
-    var sheet = document.querySelector('.pq-sheet'), left = [].slice.call(sheet.querySelectorAll('.pq-para,.pq-q,.pq-kl')), H = document.documentElement;
+    var sheet = document.querySelector('.pq-sheet'), left = [].slice.call(sheet.querySelectorAll('.pq-para,.pq-q,.pq-kl')), H = document.documentElement, RAW = sheet.innerHTML;
     function one(e) {
       if (/^pq-kl/.test(e.className)) try { window.renderMathInElement(e, MATH); } catch (x) { /* the TeX text stays readable */ }
       else drawMath(e);
@@ -77,6 +81,10 @@
     function a4() { if (H.classList.contains('pq-print')) return; all(); H.classList.add('pq-print'); relay(); }
     window.addEventListener('beforeprint', a4);
     window.addEventListener('afterprint', function () { H.classList.remove('pq-print'); relay(); });
+    /* the sidebar scrolls along until its last box is in view, then stays there */
+    var side = document.querySelector('.pq-side');
+    function stick() { side.style.setProperty('--pq-top', Math.min(88, window.innerHeight - side.offsetHeight - 16) + 'px'); }
+    if (side) { stick(); window.addEventListener('resize', stick); if (window.ResizeObserver) new ResizeObserver(stick).observe(side); }
     var bar = document.querySelector('.pq-bar');
     bar.addEventListener('change', function (e) { if (e.target.getAttribute('data-pq') === 'key') H.classList.toggle('pq-nokey', !e.target.checked); });
     bar.addEventListener('click', function (e) {
@@ -88,14 +96,11 @@
         return;
       }
       b.disabled = true; b.textContent = 'Preparing your file\u2026';   /* owner's rule: something happens at once */
-      setTimeout(function () {
-        all();
-        var imgs = [].slice.call(sheet.querySelectorAll('img')).map(function (i) { i.loading = 'eager'; return i.complete ? 0 : new Promise(function (r) { i.onload = i.onerror = r; }); });
-        var fonts = document.fonts ? document.fonts.ready : 0;
-        Promise.race([Promise.all(imgs.concat(fonts)), new Promise(function (r) { setTimeout(r, 6000); })]).then(function () {
-          a4(); setTimeout(function () { window.print(); b.disabled = false; b.textContent = 'Download PDF'; }, 150);
-        });
-      }, 30);
+      var done = function () { b.disabled = false; b.textContent = 'Download PDF'; };
+      var tag = document.querySelector('script[data-v]'), ver = tag ? '?v=' + tag.getAttribute('data-v') : '';
+      load('/paper-pdf.js' + ver).then(function () {
+        return window.AvantiPaperPdf({ html: RAW, key: !H.classList.contains('pq-nokey'), path: location.pathname, ver: ver, math: MATH, load: load, say: function (t) { b.textContent = t; } });
+      }).then(done, function () { all(); a4(); setTimeout(function () { window.print(); done(); }, 150); });   /* the file could not be made: the browser's own print window */
     });
   }
   function go() {
