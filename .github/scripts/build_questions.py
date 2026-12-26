@@ -427,8 +427,8 @@ def best_pages(slugs, man):
     jee = ('JEE Main', 'JEE Advanced')
     def paper(v): return v['cp'].rsplit(' · Q', 1)[0]
     last = {}
-    for v in man.values():   # newest paper of an exam: the last id of its newest year
-        if v['e'] not in jee and v['e'] not in ('AIEEE', 'IIT') and (v['y'], v['id']) > last.get(v['e'], (0, '', ''))[:2]: last[v['e']] = (v['y'], v['id'], paper(v))
+    for v in man.values():   # newest paper of an exam: the last id of its newest year (CBSE has 16 sets a year: the first one, 65/1/1)
+        if v['e'] not in jee and v['e'] not in ('AIEEE', 'IIT') and not re.match(r'CBSE\d+S', v['id']) and (v['y'], v['id']) > last.get(v['e'], (0, '', ''))[:2]: last[v['e']] = (v['y'], v['id'], paper(v))
     def group(k):
         v = man[k]
         if k in first: return 0

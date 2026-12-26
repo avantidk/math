@@ -137,7 +137,7 @@ CUET = ('CUET', 'CUET-UG', 'cuet', 'The Common University Entrance Test for DU, 
 CUET_IN = [CUET] if CUET[0] in STATS else []   # CUET-UG analysis pages exist once its papers are in the stats
 ALL_EXAMS = EXAMS + [CUET]
 BANK_EXAMS = EXAMS + CUET_IN   # every exam with questions in the bank
-CBSE = ('CBSE', 'CBSE Class 12', 'cbse', 'The Class 12 Mathematics board papers of 2026 (sets 65/1/1, 65/1/2 and 65/1/3).', '')   # board papers: chapter pages and questions analysis (owner, 26 Dec 2026), but no exam guide and no paper wise page: has_page()
+CBSE = ('CBSE', 'CBSE Class 12', 'cbse', 'The Class 12 Mathematics board papers of 2026 (all 16 sets: 65/1/1 to 65/5/3 and 65(B)).', '')   # board papers: chapter pages and questions analysis (owner, 26 Dec 2026), but no exam guide and no paper wise page: has_page()
 CH_EXAMS = BANK_EXAMS + ([CBSE] if 'CBSE' in STATS else [])   # exams in 'Questions by exam' and 'Year-wise trend' of a chapter page (owner, 25 Dec 2026); IIT JAM has its own syllabus and is never here
 def has_page(path): return not (path.startswith('exams/cbse/') or path.startswith('resources/paper-wise-analysis/cbse/'))
 def yr_span(s, dash='–'): return str(s['first']) if s['first'] == s['last'] else f"{s['first']}{dash}{s['last']}"   # "2026", never "2026–2026"

@@ -907,7 +907,7 @@ async function pageCreate(arg, r) {
       const exSel = h('select', { class: 'pt-in', 'aria-label': 'Exam', onchange: e => { F.exam = e.target.value; F.paper = ''; F.page = 0; drawFilters(); drawResults(); } }, h('option', { value: '', text: 'All exams' }), [['Main', 'JEE Main / AIEEE'], ['Adv', 'JEE Advanced / IIT'], ['KCET', 'KCET'], ['IAT', 'IAT'], ['NDA', 'NDA']].map(([v, t]) => h('option', { value: v, text: t })));
       exSel.value = F.exam;
       const pm = new Map(); all.forEach(x => { if (x.s === 'P' && x.p && (!F.exam || x.e === F.exam)) { const k = paperKey(x); if (!pm.has(k)) pm.set(k, paperInfo(x)); } });
-      const papers = [...pm.values()].sort((a, b) => b.t - a.t || a.sh - b.sh || a.label.localeCompare(b.label));
+      const papers = [...pm.values()].sort((a, b) => b.t - a.t || a.sh - b.sh || byLabel(a, b));
       const pSel = h('select', { class: 'pt-in', 'aria-label': 'Paper', onchange: e => { F.paper = e.target.value; F.page = 0; drawFilters(); drawResults(); } }, h('option', { value: '', text: 'Any paper (newest first)' }), papers.map(p => h('option', { value: p.key, text: (F.exam ? '' : (EXN[p.e] || p.e) + ' · ') + p.label.replace(/^JEE (Main|Advanced) (?=\d{4} ·)/, '') })));
       pSel.value = F.paper;
       row.append(exSel, pSel);
@@ -1198,10 +1198,11 @@ const tq = (q, exam, altRec, opt) => {
 };
 const shuffled = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const AUD_NAME = { self: 'Only me', teachers_link: 'Link for Premium teachers', all_teachers: 'All teachers', all_students: 'All students' };
+const byLabel = (a, b) => /65\(B\)/.test(a.label) - /65\(B\)/.test(b.label) || a.label.localeCompare(b.label);   /* CBSE 65(B), the paper for visually impaired candidates, comes after the regular sets */
 function papersOf(B, exam) {
   const pm = new Map();
   B.qs.forEach(x => { if (x.s === 'P' && x.p && examOfQ(x) === exam) { const k = paperKey(x); if (!pm.has(k)) pm.set(k, Object.assign(paperInfo(x), { exam, qs: [] })); pm.get(k).qs.push(x); } });
-  return [...pm.values()].sort((a, b) => b.t - a.t || a.sh - b.sh || a.label.localeCompare(b.label));
+  return [...pm.values()].sort((a, b) => b.t - a.t || a.sh - b.sh || byLabel(a, b));
 }
 async function showMyRank(testId) {
   try {
