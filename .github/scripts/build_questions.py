@@ -40,18 +40,17 @@ def _json(path):
     return json.load(open(path, encoding='utf-8'))
 
 
-@functools.lru_cache(maxsize=None)
+_AT = {}   # work folder -> {question id: (record, solution file)}; so a page does not search the whole bank
 def load(work, qid):
-    for q_dir, s_dir in (('pyq', 'sol'), ('np', 'sol-np')):
-        d = os.path.join(work, q_dir)
-        for fn in sorted(os.listdir(d)) if os.path.isdir(d) else []:
-            rows = _json(os.path.join(d, fn))
-            for r in rows:
-                if r['id'] == qid:
-                    sp = os.path.join(work, s_dir, fn)
-                    sol = _json(sp).get(qid, '') if os.path.exists(sp) else ''
-                    return r, sol
-    raise SystemExit(f'question {qid} not found in {work}')
+    if work not in _AT:
+        at = _AT[work] = {}
+        for q_dir, s_dir in (('pyq', 'sol'), ('np', 'sol-np')):
+            d = os.path.join(work, q_dir)
+            for fn in sorted(os.listdir(d)) if os.path.isdir(d) else []:
+                for r in _json(os.path.join(d, fn)): at.setdefault(r['id'], (r, os.path.join(work, s_dir, fn)))
+    if qid not in _AT[work]: raise SystemExit(f'question {qid} not found in {work}')
+    r, sp = _AT[work][qid]
+    return r, (_json(sp).get(qid, '') if os.path.exists(sp) else '')
 
 
 
