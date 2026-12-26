@@ -357,6 +357,7 @@ def similar_of(qid, man):
     return same[:4]
 
 
+Q_TITLE_MAX = 80   # a title that starts with the question may be longer than B.TITLE_MAX: Google reads all of it and shows about the first 60 characters
 PAPER_ORDER = {}
 def neighbours(slug, man):
     """(previous, next) built page of the same paper, in the paper's own numbering (owner, 26 Dec 2026, v1223); None at the ends."""
@@ -412,8 +413,9 @@ def build(work, qid, man=None):
         # the question's own words (owner, 26 Dec 2026, v1223): students paste the question into Google, so the description starts with it, and a very short question is the title
         lab = f"{exam_h} ({ps}, Q{qn})"; tail_q = f"{lab}: answer with step-by-step solution."
         qt, whole = plain_start(r['question'], B.DESC_MAX - len(tail_q) - 3)
-        st, all_ = plain_start(r['question'], B.TITLE_MAX)
-        if all_ and len(st) >= 12 and len(f'{st} | {exam_h} {ps} Q{qn}{B.BRAND}') <= B.TITLE_MAX: title = f'{st} | {exam_h} {ps} Q{qn}{B.BRAND}'
+        # title and heading start with the question itself (owner's order, 26 Dec 2026, v1224); the brand is left out of such a title to give the question its room
+        end = f' | {exam_h} {ps} Q{qn}'; st, all_ = plain_start(r['question'], Q_TITLE_MAX - len(end) - 2)
+        if len(st) >= (12 if all_ else 25) and len(st) <= Q_TITLE_MAX - len(end) - 2: title = f"{st}{'' if all_ else ' …'}{end}"
         tail = f"Practise {c['name']} PYQs free on अंक-IT."
         desc = B.compose(f"{exam_h} math question ({paper_name(r)}, Q{r['qno']}) on {topic or c['name']}, with the answer and a step-by-step solution.", tail)
         if len(desc) > B.DESC_MAX:   # a very long topic name: say the chapter instead
@@ -425,6 +427,10 @@ def build(work, qid, man=None):
         title = B.pick_title(f"{short}: {topic} Practice Question" if topic else f"{short} Practice Question", f"{short} Practice Question Solution", f"{short} Practice Question")
         desc = B.compose(f"{c['name']} practice question on {topic or c['name']} ({r.get('difficulty', '')}) with the answer and a step-by-step solution.",
                          f"Practise {c['name']} questions free on अंक-IT.")
+    h1_html = E(h1)
+    if is_pyq:
+        ht, hw = plain_start(r['question'], 120)
+        if 18 <= len(ht) <= 120: h1_html = f'<small class="qp-k">{E(h1)}</small> {E(ht)}{"" if hw else " …"}'
     cu = f"{B.SITE}/q/{slug}/"
     canon = canonical_of(work).get(qid) if is_pyq else None
     canon_u = f"{B.SITE}/q/{make_slug(*canon)}/" if canon and canon[0] != qid else cu   # a copy points to the oldest copy's page
@@ -459,7 +465,7 @@ def build(work, qid, man=None):
     # sidebar (owner's order, 26 Dec 2026, v1223): share icons, the latest 10 papers of the exam, the 5 most important questions of all time. The two lists are filled by q.js from q/w/<exam>.js.
     widget = paper_dir(r.get('exam')) if is_pyq and os.environ.get('NOWIDGET') != '1' else ''
     side = (f'<aside class="qp-side" aria-label="Sidebar" data-self="{slug}"><div class="side-box side-share"><h2 class="side-title">Share this question</h2><div class="share" data-share></div></div></aside>') if widget else ''   # practice pages: no sidebar, the question takes the whole width (.qp-one)
-    body = f'''<section class="pg-hero"><div class="swrap"><nav class="pg-crumbs" aria-label="Breadcrumb">{crumbs}</nav><h1>{E(h1)}</h1>
+    body = f'''<section class="pg-hero"><div class="swrap"><nav class="pg-crumbs" aria-label="Breadcrumb">{crumbs}</nav><h1>{h1_html}</h1>
 <p class="qp-meta">{E(exam_h)} &middot; {where_h} &middot; {E(topic or c["name"])} &middot; Level {E(r.get("difficulty", ""))}</p></div></section>
 <div class="swrap qp-wrap{"" if side else " qp-one"}"><main id="main" class="qp-main">
 <article class="qp-card qp-qc"><h2 class="qp-h">Question</h2>{rep_html}<div class="qp-q">{qh}</div>
@@ -480,8 +486,8 @@ def build(work, qid, man=None):
 
 def lean_page(title, desc, canon, body, ld, noindex, widget=''):
     """A /q/ page is made small on purpose (about 5 KB): a short head, a compact top bar and footer, the question; the shared site.css, katex css, KaTeX and q.js are cached by the browser."""
-    if len(title) > B.TITLE_MAX or not title.endswith(B.BRAND): B.ERRORS.append(f'title must end with "{B.BRAND}" and fit {B.TITLE_MAX} characters: {title!r}')
-    if '…' in title or len(desc) > B.DESC_MAX: B.ERRORS.append(f'description longer than {B.DESC_MAX} characters or cut short ({len(desc)}): {desc!r}')
+    if not (len(title) <= B.TITLE_MAX and title.endswith(B.BRAND) or len(title) <= Q_TITLE_MAX and re.search(r' \| .* Q[0-9]+[^|]*$', title)): B.ERRORS.append(f'title must end with "{B.BRAND}" and fit {B.TITLE_MAX} characters: {title!r}')
+    if len(desc) > B.DESC_MAX: B.ERRORS.append(f'description longer than {B.DESC_MAX} characters or cut short ({len(desc)}): {desc!r}')
     csp = B.CSP.replace("style-src 'self';", "style-src 'self' 'unsafe-inline';").replace("font-src 'self';", "font-src 'self' data:;").replace("; manifest-src 'self'; worker-src 'self'", '').replace('connect-src ', "connect-src 'self' ")   # 'self': the Similar-question pop-up reads that question's own page
     ldj = '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@graph': [{k: v for k, v in j.items() if k != '@context'} for j in ld]}, ensure_ascii=False, separators=(',', ':')) + '</script>'
     robots = 'noindex, follow' if noindex else 'index, follow, max-image-preview:large'
