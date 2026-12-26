@@ -20,6 +20,7 @@ const EXAMS = [
   { slug: 'nda', name: 'NDA', short: 'NDA', tone: '#b45309', banks: ['NDA'], logo: 'img/exams/nda.webp' },
   { slug: 'iat', name: 'IAT', short: 'IAT', tone: '#db2777', banks: ['IAT'], logo: 'img/exams/iat.webp' },
   { slug: 'cbse-12', name: 'CBSE Class 12 Boards', label: 'CBSE Class 12', short: 'CBSE', tone: '#dc2626', banks: ['CBSE', 'CBSE 12'], logo: 'img/exams/cbse.webp', note: 'Code 041' },
+  { slug: 'isc-12', name: 'ISC Class 12 Boards', label: 'ISC Class 12', short: 'ISC', tone: '#1e3a8a', banks: ['ISC'], logo: 'img/exams/isc.webp', note: 'Code 860' },
   { slug: 'cuet', name: 'CUET-UG', short: 'CUET-UG', tone: '#0891b2', banks: ['CUET', 'CUET-UG', 'CUET UG'], logo: 'img/exams/cuet-ug.webp' },
   /* IIT JAM Mathematics (MA): a masters-level exam with its OWN syllabus (chapters JAM1 to JAM9, qb/data/jam/), kept apart from every other exam */
   { slug: 'iit-jam', name: 'IIT JAM', label: 'IIT JAM (Mathematics)', short: 'JAM', tone: '#3b2f8f', banks: ['IIT JAM', 'JAM'], logo: 'img/exams/iit-jam.webp', note: 'Mathematics (MA)', own: true }
@@ -533,7 +534,7 @@ function chapterCards(mode, slug) {
       h('div', { class: 'ov-chip' }, mode === 'pyq' && e ? h('span', { class: 'ov-ex' }, logo(e), e.name + ' · Previous year questions') : h('span', { class: 'ov-ex', text: 'Practice questions · Premium' })),
       h('h2', { text: mode === 'pyq' ? (e ? e.name : 'PYQs') + ': chapter by chapter' : 'Practice questions: chapter by chapter' }),
       h('p', { text: mode === 'pyq' ? 'Pick a chapter to see its previous year questions by topic, level and year.' + (e && e.old ? '' : ' The last five years show how often a chapter is asked right now.') : 'Questions from books and sheets, chapter by chapter, with levels and topics.' })),
-    h('div', { class: 'ov-facts' }, fact(num(rowsAll.length), 'questions'), fact(String(all.length), 'chapters'), mode === 'pyq' && ys.length ? fact(Math.min(...ys) + '–' + Math.max(...ys), 'years covered') : fact(String(Object.keys(srcs).length), 'sources'), mode === 'pyq' ? (e && e.old ? null : fact(num(last5(rowsAll).length), 'in the last 5 years')) : fact(num(rowsAll.filter(r => D.sum.results[r.id]).length), 'attempted')));
+    h('div', { class: 'ov-facts' }, fact(num(rowsAll.length), 'questions'), fact(String(all.length), 'chapters'), mode === 'pyq' && ys.length ? fact(Math.min(...ys) === Math.max(...ys) ? String(ys[0]) : Math.min(...ys) + '–' + Math.max(...ys), Math.min(...ys) === Math.max(...ys) ? 'year covered' : 'years covered') : fact(String(Object.keys(srcs).length), 'sources'), mode === 'pyq' ? (e && e.old ? null : fact(num(last5(rowsAll).length), 'in the last 5 years')) : fact(num(rowsAll.filter(r => D.sum.results[r.id]).length), 'attempted')));
   draw();
   return [hero, h('div', { class: 'cc-bar' }, seg, search, h('label', { class: 'dl-sortw cc-sortw' }, h('span', { html: svg('<path d="M7 4v16M7 20l-3-3M7 20l3-3M17 20V4M17 4l-3 3M17 4l3 3"/>') }), sort)), grid, none];
 }
@@ -640,7 +641,7 @@ function viewChapter(mode, slug, ch, section, extra) {
       h('h2', { text: c.chapter }),
       h('p', { text: total ? 'Everything asked from this chapter, in one place: practise by topic or level, or take a timed test.' : 'Questions for this chapter are coming soon.' }),
       h('div', { class: 'ov-cta' }, h('a', { class: 'btn ov-gold', href: '#' + base + 'all', text: 'Practise all questions' }), startBtn, h('small', { text: '25 questions · 75 min' }))),
-    h('div', { class: 'ov-facts' }, fact(num(total), mode === 'pyq' ? 'questions' : 'practice questions'), mode === 'pyq' && ys.length ? fact(Math.min(...ys) + '–' + Math.max(...ys), 'years covered') : null, fact(String(tops.length), 'topics'), mode === 'pyq' && !(e && e.old) ? fact(num(last5(rows).length), 'in the last 5 years') : null));
+    h('div', { class: 'ov-facts' }, fact(num(total), mode === 'pyq' ? 'questions' : 'practice questions'), mode === 'pyq' && ys.length ? fact(Math.min(...ys) === Math.max(...ys) ? String(ys[0]) : Math.min(...ys) + '–' + Math.max(...ys), Math.min(...ys) === Math.max(...ys) ? 'year covered' : 'years covered') : null, fact(String(tops.length), 'topics'), mode === 'pyq' && !(e && e.old) ? fact(num(last5(rows).length), 'in the last 5 years') : null));
   /* progress: a ring and the numbers behind it */
   const R = 46, C = 2 * Math.PI * R, pAtt = total ? solved / total : 0;
   const ring = h('div', { class: 'ov-ring', role: 'img', 'aria-label': Math.round(pAtt * 100) + ' percent attempted', html: '<svg viewBox="0 0 120 120" width="132" height="132"><circle cx="60" cy="60" r="' + R + '" fill="none" stroke="currentColor" stroke-opacity=".12" stroke-width="11"/><circle cx="60" cy="60" r="' + R + '" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="' + (pAtt > 0 ? 'round' : 'butt') + '" stroke-dasharray="' + (C * pAtt).toFixed(1) + ' ' + C.toFixed(1) + '" transform="rotate(-90 60 60)"/></svg><div><b>' + Math.round(pAtt * 100) + '%</b><span>attempted</span></div>' });
@@ -760,7 +761,7 @@ async function viewQuestion(id) {
   /* an unknown id that does not look like a PYQ may be a practice question that is not in this account's index */
   const premiumCard = () => main(h('section', { class: 'd-lockcard' }, h('span', { html: IC.lock }), h('h2', { text: 'Practice questions are part of Premium' }), h('p', { text: 'Premium gives you every practice question with solutions, other students’ solutions and comments.' }), h('a', { class: 'btn pri', href: '#/membership', text: 'Purchase Premium' })));
   side({ back: '', title: 'Question', sub: r ? (pyq ? 'Previous year question' : 'Practice question') : '', items: homeItems('') });
-  if (!r && locked() && !/^(JM|JA|IIT|AIEEE|KCET|NDA|IAT|CBSE|JEE)/i.test(id)) { premiumCard(); return; }
+  if (!r && locked() && !/^(JM|JA|IIT|AIEEE|KCET|NDA|IAT|CBSE|ISC|JEE)/i.test(id)) { premiumCard(); return; }
   if (!r) { main(h('section', { class: 'd-lockcard' }, h('h2', { text: 'Question not found' }), h('p', { text: 'This question is not in the dashboard (any more).' }), h('a', { class: 'btn pri', href: '#d/', text: 'Go to dashboard' }))); return; }
   if (!pyq && locked()) { premiumCard(); return; }
   const tok = NAV;
@@ -811,7 +812,7 @@ async function route() {
 }
 /* The Tests pages (portal.js) ask the Question Bank engine for the questions. On the dashboard that engine is not loaded, so the same list is built here from
    the dashboard's own data. Downloads (PDF of a paper or an answer sheet) are made by the Question Bank, so those open there. */
-const QB_EXAM = { 'JEE Main': 'Main', 'AIEEE': 'Main', 'JEE Advanced': 'Adv', 'IIT': 'Adv', 'KCET': 'KCET', 'IAT': 'IAT', 'NDA': 'NDA', 'CBSE': 'CBSE', 'CBSE 12': 'CBSE', 'CUET-UG': 'CUET', 'CUET UG': 'CUET', 'CUET': 'CUET', 'IIT JAM': 'JAM', 'JAM': 'JAM' };
+const QB_EXAM = { 'JEE Main': 'Main', 'AIEEE': 'Main', 'JEE Advanced': 'Adv', 'IIT': 'Adv', 'KCET': 'KCET', 'IAT': 'IAT', 'NDA': 'NDA', 'CBSE': 'CBSE', 'CBSE 12': 'CBSE', 'ISC': 'ISC', 'CUET-UG': 'CUET', 'CUET UG': 'CUET', 'CUET': 'CUET', 'IIT JAM': 'JAM', 'JAM': 'JAM' };
 const TE_EXAMS = { Main: 1, Adv: 1, KCET: 1, IAT: 1, NDA: 1 };   /* the exams of the Question Bank engine (teacher.b870.js) */
 /* one question of the test pages, from its index entry: no text yet (q, o, a, f are filled in by AvantiContent.fill when needed) */
 function qbLight(x) {
@@ -838,7 +839,7 @@ const dashBank = () => BANKP || (BANKP = (async () => {
   BANKQ = qs;
   /* the Question Bank engine (Own DPP Maker, PDF / Word / PowerPoint) uses the same light questions */
   window.__BANK = { chapters: meta.chapters, syl: meta.syl, qs: qs.filter(q => TE_EXAMS[q.e]) };
-  window.__BANK.extra = qs.filter(q => q.e === 'CBSE' || q.e === 'CUET' || q.e === 'JAM');   /* board-paper questions: not in the engine's own lists, but exports (PDF, Word, PowerPoint) must find them */
+  window.__BANK.extra = qs.filter(q => q.e === 'CBSE' || q.e === 'ISC' || q.e === 'CUET' || q.e === 'JAM');   /* board-paper questions: not in the engine's own lists, but exports (PDF, Word, PowerPoint) must find them */
   return { qs, byId, chapters };
 })().catch(e => { BANKP = null; throw e; }));
 /* PDF / Word / PowerPoint exports are made by the Question Bank engine: it is loaded here, in the background, the first time a download is asked for */

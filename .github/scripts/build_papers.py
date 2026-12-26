@@ -23,6 +23,7 @@ EXAMS = {
     'JEE Advanced': ('jee-advanced', 'JEE Advanced', 'JEE Advanced', 'jee-advanced', 'jee-advanced', 65, True),
     'CUET-UG': ('cuet-ug', 'CUET-UG', 'CUET', 'cuet', 'cuet-ug', 60, False),
     'CBSE': ('cbse', 'CBSE Class 12', 'CBSE', 'cbse', 'cbse', 180, False),
+    'ISC': ('isc', 'ISC Class 12', 'ISC', 'isc', 'isc', 180, False),
     'NDA': ('nda', 'NDA', 'NDA', 'nda', 'nda', 150, False),
     'KCET': ('kcet', 'KCET', 'KCET', 'kcet', 'kcet', 80, False),
     'IAT': ('iat', 'IAT', 'IAT', 'iat', 'iat', 50, True),
@@ -50,7 +51,7 @@ def label_of(r, alone):
         return f'{k} {y}', f'{k} {y} ({d[1]} {MON[d[2]]} {y})', f'{y}-nda-' + k.replace(' & ', '-and-')
     if e == 'JEE Advanced' or (e == 'IIT' and re.search(r'Paper|Screening|Mains', rest)):
         return f'{y} {rest}', f'{y} {rest}' + (f' ({d[1]} {MON[d[2]]} {y})' if d else ''), f'{y}-' + re.sub(r'\W+', '-', rest).lower()
-    if alone and e in ('IIT', 'AIEEE', 'KCET', 'IAT', 'IIT JAM'):
+    if alone and e in ('IIT', 'AIEEE', 'KCET', 'IAT', 'IIT JAM', 'ISC'):
         return y, y + (f' ({d[1]} {MON[d[2]]} {y})' if d else ''), y
     return f'{d[1]} {d[2]} {y}' + (f' {rest}' if rest else ''), f'{d[1]} {MON[d[2]]} {y}' + (f' {rest}' if rest else ''), re.sub(r'\W+', '-', f'{y}-{d[1]}-{MON[d[2]]} {rest}'.strip()).lower()
 
@@ -70,6 +71,7 @@ def rule_of(r, sch):
 
 def max_marks(rs, sch):
     if rs[0]['exam'] == 'CUET-UG': return 250.0 if rs[0]['year'] >= 2025 else 200.0   # 2023 and 2024: 15 + any 25 of 35 = 40 answers
+    if rs[0]['exam'] == 'ISC': return 80.0   # Section A 65 + Section B or C 15
     tot, cnt, seen = 0, {}, set()
     for r in rs:
         k = re.sub(r'(Q\d+)[AB]$', r'\1', r['id']) if r['exam'] == 'CBSE' else r['id']
@@ -159,7 +161,7 @@ def load(work):
         p['when'], p['long'], a = label_of(p['rs'][0], cnt[p['exam'], p['rs'][0]['year']] == 1); p['path'] = f'{d}/maths-{a}'
         if p['path'] in paths: raise SystemExit(f'build_papers: two papers with the address {p["path"]}')
         paths.add(p['path']); p['head'] = f'{name} {p["when"]}'; p['headl'] = f'{name} {p["long"]}'
-        units = {re.sub(r'(Q\d+)[AB]$', r'\1', r['id']) if p['exam'] == 'CBSE' else r['id'] for r in p['rs']}; p['n'] = len(units)
+        units = {re.sub(r'(Q\d+)[AB]$', r'\1', r['id']) if p['exam'] == 'CBSE' else r['qno'] if p['exam'] == 'ISC' else r['id'] for r in p['rs']}; p['n'] = len(units)
         p['written'] = p['exam'] != 'CBSE' and any(r['type'] == 'Subjective' for r in p['rs'])
         p['max'] = max_marks(p['rs'], p['sch']) if p['sch'] and p['path'] != 'iit-jee/maths-2001-mains' else None   # 2001 Mains: parts (a), (b) share marks in a way the stored scheme does not say
         for l in ('L1', 'L2', 'L3'): p[l] = sum(r.get('difficulty') == l for r in p['rs'])
@@ -176,9 +178,12 @@ def tough(p): return B.tough_score({'L1': p['L1'], 'L2': p['L2'], 'L3': p['L3'],
 
 
 def time_text(p):
-    if p['written']: return ''   # written papers of 2000 to 2005: no tested time of our own
+    if p['written'] and p['exam'] != 'ISC': return ''   # written papers of 2000 to 2005: no tested time of our own
     m = EXAMS[p['exam']][5]
     return '3 hours' if m == 180 else f'{m} minutes' if m % 60 else f'{m // 60} hour{"s" if m > 60 else ""}'
+
+
+def nos_part(r, n, k): return f'{n}{Q.isc_part(r["id"])}' if r['exam'] == 'ISC' else f'{n}({"abcdefgh"[k]})'   # 1(a) in every exam, 1(i) in ISC
 
 
 def sheet(p, slug_of):
@@ -220,13 +225,13 @@ def sheet(p, slug_of):
         fig = Q.figure_img(svg, 'Figure for this question') if svg else ''
         qh = qh.replace('{{figure}}', fig, 1).replace('{{figure}}', '') if '{{figure}}' in qh else qh + fig
         same = [j for j in range(len(rs)) if nos[j] == nos[i]] if own else [i]; k = same.index(i)
-        lab = f'{nos[i]}.' if len(same) == 1 or (ex == 'CBSE' and not k) else '' if ex == 'CBSE' else f'{nos[i]}({"abcdefgh"[k]})'
+        lab = f'{nos[i]}.' if len(same) == 1 or (ex == 'CBSE' and not k) else '' if ex == 'CBSE' else nos_part(r, nos[i], k)
         written = ex == 'CBSE' and s in 'BCDE'
         opts = [] if written else [str(o) for o in r.get('options') or []]
         oh = ''.join(f'<div class="qp-opt"><b>{L[j]}</b><span>{text(o)}</span></div>' for j, o in enumerate(opts))
         sl = slug_of.get(r['id'])
-        if ex == 'CBSE' and k: out.append('<div class="pq-or">OR</div>')
-        out.append(f'<div class="pq-q" id="q{nos[i]}{"abcdefgh"[k] if len(same) > 1 else ""}"><b class="pq-n">{lab}</b><div class="pq-b"><div class="qp-q">{qh}</div>'
+        if (ex == 'CBSE' and k) or (ex == 'ISC' and r['id'].endswith('B')): out.append('<div class="pq-or">OR</div>')
+        out.append(f'<div class="pq-q" id="q{nos[i]}{"abcdefghijklmnop"[k] if len(same) > 1 else ""}"><b class="pq-n">{lab}</b><div class="pq-b"><div class="qp-q">{qh}</div>'
                    + (f'<div class="qp-opts {Q.opt_mode(opts)}" data-opts style="--opts-n:{len(opts)}">{oh}</div>' if opts else '')
                    + (f'<a class="pq-sol" href="/q/{sl}" target="_blank" rel="noopener">Solution<span class="pq-vh"> of question {nos[i]}</span> &rsaquo;</a>' if sl else '') + '</div></div>')
         klab = lab.rstrip('.') or f'{nos[i]} OR'
@@ -240,7 +245,7 @@ def sheet(p, slug_of):
     t = time_text(p); note = str(rs[0].get('paper_note') or '')
     if not note and p['sch'] and not (heads and all(notes.get(s) for s in secs)): note = marking_line(rs, p['sch'])
     if ex == 'CBSE': note = '38 questions in five sections. All questions are compulsory; where a question has an OR, answer only one of the two. There is no negative marking.'
-    facts = [('Time', t + (' (Maths part)' if part and t else '')), ('Maximum marks', num(p['max']) if p['max'] else ''), ('Questions', str(p['n']) + (f" (answer {50 if p['y'] >= 2025 else 40})" if ex == 'CUET-UG' else ' (answer 25)' if ex == 'JEE Main' and p['n'] == 30 and 2021 <= p['y'] <= 2024 else ''))]
+    facts = [('Time', t + (' (Maths part)' if part and t else '')), ('Maximum marks', num(p['max']) if p['max'] else ''), ('Questions', str(p['n']) + (f" (answer {50 if p['y'] >= 2025 else 40})" if ex == 'CUET-UG' else ' (answer 18)' if ex == 'ISC' else ' (answer 25)' if ex == 'JEE Main' and p['n'] == 30 and 2021 <= p['y'] <= 2024 else ''))]
     # the same head as the dashboard's exported papers (owner's order, 26 Dec 2026, v1221): logos, "JEE Main 2026" over "6 April 2026 · Shift 1", Mathematics
     small = re.sub(r'^\((.*)\)$', r'\1', re.sub(rf'^{p["y"]}\b,?\s*', '', p['long']).strip()); small = re.sub(r'(\d{4}) (Shift|\()', r'\1 · \2', small)
     small = re.sub(r'^(\d(?: & \d)?) \d{4} · \((.*)\)$', r'NDA \1 · \2', small) if ex == 'NDA' else small
@@ -278,9 +283,10 @@ def paper_page(p, allp, slug_of, free):
     if len(same) > 2: say += f' With an average level of {ts:.2f} out of 3 it is {"tougher than" if ts > av + .03 else "easier than" if ts < av - .03 else "about as tough as"} the average of our {len(same)} {name} papers ({av:.2f}).'
     say += '</p>'
     if ex == 'CUET-UG': who = 'Every answer is worked out by us. For the official key, use the <a href="https://cuet.nta.nic.in/" target="_blank" rel="noopener">NTA CUET-UG website</a>.'
+    elif ex == 'ISC': who = 'Every answer is worked out by us. CISCE does not print an answer key with the paper: this key has not been compared with an official one.'
     else: who = 'Every question was worked out again by us and compared with the official or published answer key. Where a key is clearly wrong, the page of that question says so.'
     prem = 'A PDF of the paper <b>with full solutions</b>, practice questions, DPPs and handouts are part of Premium.'
-    links = [] if jam else [f'<a href="/{B.ANA}/{sl}">{name} chapter-wise analysis</a>'] + ([f'<a href="/exams/{sl}">{name}: pattern, cutoff and dates</a>'] if ex != 'CBSE' else [])
+    links = [] if jam else [f'<a href="/{B.ANA}/{sl}">{name} chapter-wise analysis</a>'] + ([f'<a href="/exams/{sl}">{name}: {"pattern, marks" if ex in ("CBSE", "ISC") else "pattern, cutoff"} and dates</a>'])
     links = [f'<a href="/{hub}">All {name} maths question papers</a>', '<a href="/question-papers">Question papers of every exam</a>'] + links
     crumbs = f'<a href="/">Home</a> &rsaquo; <a href="/question-papers">Question papers</a> &rsaquo; <a href="/{hub}">{E(name)}</a> &rsaquo; <span aria-current="page">{E(p["when"])}</span>'
     body = f'''<section class="pg-hero"><div class="swrap"><nav class="pg-crumbs" aria-label="Breadcrumb">{crumbs}</nav><h1>{E(p["headl"])} {M} Question Paper</h1>
@@ -314,25 +320,27 @@ def exam_hub(ex, allp):
     d, name, stat, sl, logo, mins, part = EXAMS[ex]; ps = [p for p in allp if p['exam'] == ex]; jam = ex == 'IIT JAM'; M = 'Mathematics' if jam else 'Maths'
     y1, y0 = ps[0]['y'], ps[-1]['y']; yr = str(y1) if y0 == y1 else f'{y0}–{y1}'; tot = sum(len(p['rs']) for p in ps)
     title = B.pick_title(f'{name} {M} Question Papers {yr} with Answer Key', f'{name} {M} Question Papers {yr}', f'{name} {M} Question Papers')
-    desc = B.compose(f'{name} {M} question papers of {yr.replace("–", " to ")}: {len(ps)} papers, {tot:,} questions, each on one page with its answer key.', 'Read online, download the PDF or take a timed test.', 'Free, no login needed.')
+    desc = B.compose(f'{name} {M} question papers of {yr.replace("–", " to ")}: {f"{len(ps)} papers, {tot:,} questions, each" if len(ps) > 1 else f"the whole paper, {tot:,} questions and parts,"} on one page with its answer key.', 'Read online or download the PDF.' if ex == 'ISC' else 'Read online, download the PDF or take a timed test.', 'Free, no login needed.')
     years = list(dict.fromkeys(p['y'] for p in ps)); lab = 'Set' if ex == 'CBSE' else 'Paper'
-    def rows(q): return ''.join(f'<tr><td><a href="/{p["path"]}"><b>{E(p["head"])}</b></a></td><td class="num">{p["n"]}</td><td class="num">{num(p["max"]) if p["max"] else "&ndash;"}</td><td class="num">{p["L1"]}</td><td class="num">{p["L2"]}</td><td class="num">{p["L3"]}</td><td>{", ".join(f"{E(v["name"])} ({v["n"]})" for v in list(p["by"].values())[:2])}</td></tr>' for p in q)
+    def rows(q): return ''.join(f'<tr data-y="{p["y"]}"><td><a href="/{p["path"]}"><b>{E(p["head"])}</b></a></td><td class="num">{p["n"]}</td><td class="num">{num(p["max"]) if p["max"] else "&ndash;"}</td><td class="num">{p["L1"]}</td><td class="num">{p["L2"]}</td><td class="num">{p["L3"]}</td><td>{", ".join(f"{E(v["name"])} ({v["n"]})" for v in list(p["by"].values())[:2])}</td></tr>' for p in q)
     head = [lab, 'Questions', 'Marks', B.LVH, 'Most-asked chapters']
     split = len(ps) > 40   # JEE Main: one table a year
-    if split: tables = '<nav class="qlinks" aria-label="Year">' + ''.join(f'<a href="#y{y}">{y}</a>' for y in years) + '</nav>' + ''.join(f'<h2 id="y{y}">{name} {y} {M} question papers</h2>' + B.tbl(head, rows([p for p in ps if p['y'] == y]), 'pq-t', (1, 2)) for y in years)
-    else: tables = f'<h2 id="papers">All papers: {len(ps)}, {yr}</h2>' + B.tbl(head, rows(ps), 'pq-t', (1, 2))
+    # the year filter (owner, 26 Dec 2026, v1234): buttons on the list page of EVERY exam with more than one year; site.js shows only the rows (or, for JEE Main, the tables) of that year
+    pick = '<div class="yrs" data-yrs role="group" aria-label="Year" hidden><b>Choose year</b><button type="button" aria-pressed="true" data-y="">All years</button>' + ''.join(f'<button type="button" aria-pressed="false" data-y="{y}">{y}</button>' for y in years) + '</div>' if len(years) > 1 else ''
+    if split: tables = pick + ''.join(f'<section data-y="{y}"><h2 id="y{y}">{name} {y} {M} question papers</h2>' + B.tbl(head, rows([p for p in ps if p['y'] == y]), 'pq-t', (1, 2)) + '</section>' for y in years)
+    else: tables = f'<h2 id="papers">{"All papers: " + str(len(ps)) + ", " + yr if len(ps) > 1 else "The " + yr + " paper"}</h2>' + pick + B.tbl(head, rows(ps), 'pq-t', (1, 2))
     by = {}
     for p in ps:
         for c, v in p['by'].items(): e = by.setdefault(c, [0, v['name']]); e[0] += v['n']
     crows = ''.join(f'<tr><td>{ch_link(c, n, ex)}</td><td class="num">{v}</td><td class="num">{v / len(ps):.1f}</td><td class="num">{100 * v / tot:.1f}%</td></tr>' for c, (v, n) in sorted(by.items(), key=lambda kv: (-kv[1][0], kv[0])))
     old = {'AIEEE': ' AIEEE became JEE Main in 2013.', 'IIT': ' IIT-JEE became JEE Advanced in 2013.'}.get(ex, '')
-    rel = [('question-papers', 'Question papers of every exam')] + ([] if jam else [(f'{B.ANA}/{sl}', f'{name} chapter-wise analysis')] + ([(f'exams/{sl}', f'{name}: pattern, cutoff and dates')] if ex != 'CBSE' else []))
-    main = f'''<p class="pg-lead">{len(ps)} {E(name)} {M} question papers{" of " + yr if y0 == y1 else f" from {y0} to {y1}"}, each on one page with its marking scheme and answer key.{old} Open a paper to read it, share it or save it as a PDF: no login needed.</p>
-<div class="know"><div><b>Try the latest {E(name)} paper as a real test</b><span>With the clock, your score and full solutions at the end. No login needed.</span></div><a class="know-btn" href="/free-paper/{logo}">{B.BOOK}Start the free paper{B.ARROW}</a></div>
+    rel = [('question-papers', 'Question papers of every exam')] + ([] if jam else [(f'{B.ANA}/{sl}', f'{name} chapter-wise analysis')] + ([(f'exams/{sl}', f'{name}: {"pattern, marks" if ex in ("CBSE", "ISC") else "pattern, cutoff"} and dates')]))
+    main = f'''<p class="pg-lead">{f"{len(ps)} {E(name)} {M} question papers" if len(ps) > 1 else f"The {E(name)} {M} question paper"}{" of " + yr if y0 == y1 else f" from {y0} to {y1}"}, {"each " if len(ps) > 1 else ""}on one page with its marking scheme and answer key.{old} Open {"a" if len(ps) > 1 else "the"} paper to read it, share it or save it as a PDF: no login needed.</p>
+{'' if ex == 'ISC' else f'''<div class="know"><div><b>Try the latest {E(name)} paper as a real test</b><span>With the clock, your score and full solutions at the end. No login needed.</span></div><a class="know-btn" href="/free-paper/{logo}">{B.BOOK}Start the free paper{B.ARROW}</a></div>'''}
 <p class="pg-fine">L1 easy, L2 medium, L3 hard: our level of every question.</p>
 {tables}
 <h2 id="chapters">Which chapters {E(name)} asks most</h2>
-<p>Counted over these {len(ps)} papers ({tot:,} questions).</p>
+<p>Counted over {f"these {len(ps)} papers" if len(ps) > 1 else "this paper"} ({tot:,} questions).</p>
 {B.tbl(["Chapter", "Questions", "Per paper", "Share"], crows, "", (1, 2, 3))}
 {B.related("/", *rel)}'''
     e = next((x for x in B.CH_EXAMS if x[0] == stat), None)

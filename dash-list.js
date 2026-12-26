@@ -5,7 +5,9 @@
 'use strict';
 const { h, esc } = window.AvantiUtil;
 const PAGE = 20;
-const EXAM_NAME = { 'JEE Main': 'JEE Main', 'JEE Advanced': 'JEE Advanced', 'AIEEE': 'AIEEE', 'IIT': 'IIT-JEE', 'KCET': 'KCET', 'IAT': 'IAT', 'NDA': 'NDA' };
+const EXAM_NAME = { 'JEE Main': 'JEE Main', 'JEE Advanced': 'JEE Advanced', 'AIEEE': 'AIEEE', 'IIT': 'IIT-JEE', 'KCET': 'KCET', 'IAT': 'IAT', 'NDA': 'NDA', 'ISC': 'ISC Class 12' };
+/* ISC: the parts of one question (ISC2026-Q01-04) and the two halves of an OR (ISC2026-Q03A / Q03B) are printed as 1(iv), 3(i), 3(ii) */
+const iscPart = x => { const m = /^ISC\d{4}-Q\d+(?:-(\d+)|([AB]))$/.exec(String((x && (x.id || x.i)) || '')); return m ? '(' + ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x', 'xi', 'xii', 'xiii', 'xiv', 'xv'][m[1] ? +m[1] - 1 : m[2] === 'B' ? 1 : 0] + ')' : ''; };
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
 const svg = d => '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
 const ICON = { bm: svg('<path d="M6 3.5h12v17l-6-4.2-6 4.2z"/>'), warn: svg('<path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5"/><path d="M12 17.3h.01"/>'), more: svg('<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>'),
@@ -50,7 +52,7 @@ const srcLine = x => {
   return name + (x.year ? ' ' + x.year : '') + (p ? ' (' + p + ')' : '');
 };
 /* the label of a question with its number in the paper: CBSE.12.2026.65/1/1.Q2, JEE Main 2024 (9 Apr · Shift 1).Q4 */
-const qLabel = x => { const l = srcLine(x); return x && (x.source === 'PYQ' || !x.source) && x.qno != null && String(x.qno).trim() !== '' && !/\.Q[\w-]+$/.test(l) ? l + '.Q' + String(x.qno).trim() : l; };
+const qLabel = x => { const l = srcLine(x); return x && (x.source === 'PYQ' || !x.source) && x.qno != null && String(x.qno).trim() !== '' && !/\.Q[\w-]+$/.test(l) ? l + '.Q' + String(x.qno).trim() + iscPart(x) : l; };
 /* ---------- repeated questions across papers: the same question text in PYQs of two different papers ----------
    Worked out in the browser, once per question, from the chapter (or paper) files already loaded for the screen. Cheap: one pass per new record. */
 const REP = new Map(), REP_SEEN = new Set(), REP_REC = new Map();

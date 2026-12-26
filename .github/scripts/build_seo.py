@@ -139,7 +139,7 @@ CUET_IN = [CUET] if CUET[0] in STATS else []   # CUET-UG analysis pages exist on
 BANK_EXAMS = EXAMS + CUET_IN   # every exam with questions in the bank
 CBSE = ('CBSE', 'CBSE Class 12', 'cbse', 'The Class 12 Mathematics board papers of 2026 (all 16 sets) and 2025 (19 sets).',
   'The CBSE Class 12 board examination is conducted by the Central Board of Secondary Education (CBSE). Its Mathematics paper (code 041) has 38 questions in five sections: 80 marks in three hours, with no negative marking.')   # exam page since v1233; no paper wise page: has_page()
-ISC = ('ISC', 'ISC Class 12', 'isc', 'The Class 12 Mathematics board examination of CISCE schools.',
+ISC = ('ISC', 'ISC Class 12', 'isc', 'The Class 12 Mathematics board paper of CISCE schools (2026).',
   'The ISC (Indian School Certificate) is the Class 12 board examination of the Council for the Indian School Certificate Examinations (CISCE). Its Mathematics paper (code 860) carries 80 marks in three hours, and project work carries 20 more.')
 BOARDS = [CBSE, ISC]   # Class 12 board exams: exam pages /exams/cbse and /exams/isc (owner, 26 Dec 2026, v1233), but no cutoffs, seats or colleges
 ALL_EXAMS = EXAMS + [CUET] + BOARDS
@@ -200,7 +200,14 @@ def exam_meta(e):
     if e[0] not in STATS: return 'Date, pattern and unit-wise marks' if e in BOARDS else 'Guide, dates and safe scores · questions coming soon'
     s = STATS[e[0]]
     yrs = f"{s['first']}" if s['first'] == s['last'] else f"{s['first']}–{s['last']}"
-    return f"{s['questions']:,} questions · {yrs} · {s['papers']} papers"
+    return f"{s['questions']:,} questions · {yrs} · {s['papers']} paper{'' if s['papers'] == 1 else 's'}"
+
+def menu_meta(e):
+    """The two short lines of a card in the Exams menu (owner, 26 Dec 2026, v1234): ten compact cards in two rows of five; the long description is on /exams."""
+    s = STATS.get(e[0])
+    if not s: return '<span class="mc-tag">Date and pattern</span>'
+    yrs = f"{s['first']}" if s['first'] == s['last'] else f"{s['first']}–{s['last']}"
+    return f'<span class="mc-meta">{s["questions"]:,} questions</span><span class="mc-tag">{yrs} · {s["papers"]} paper{"" if s["papers"] == 1 else "s"}</span>'
 
 # ---------- shared pieces ----------
 def head(title, desc, canon, depth, jsonld=None, og_title=None, index=False):
@@ -349,7 +356,7 @@ def header(depth, up=None):
         return f'<div class="sh-dd {cls}"><a class="sh-ddb" href="{href}" aria-haspopup="true" aria-expanded="false">{label} {chev}</a>{panel}</div>'
     def item(href, title, sub):
         return f'<a role="menuitem" href="{up}{href}"><b>{E(title)}</b><small>{E(sub)}</small></a>'
-    cards = ''.join(f'<div class="mega-card" role="none">{exlogo(e, up, 44)}<span class="mc-body"><a class="stretch" role="menuitem" href="{up}exams/{e[2]}/">{E(e[1])}</a><span class="mc-tag">{E(e[3])}</span><span class="mc-meta">{E(exam_meta(e))}</span></span></div>' for e in ALL_EXAMS)
+    cards = ''.join(f'<div class="mega-card" role="none">{exlogo(e, up, 44)}<span class="mc-body"><a class="stretch" role="menuitem" href="{up}exams/{e[2]}/">{E(e[1])}</a>{menu_meta(e)}</span></div>' for e in ALL_EXAMS)
     exams_panel = (f'<div class="sh-mega" role="menu"><div class="mega-in"><p class="mega-h">Exams we cover <span>previous-year math questions, dates and safe scores</span></p><div class="mega-grid">{cards}</div>'
                    f'<div class="mega-foot"><a class="mega-all" href="{up}exams/">View all exams &rarr;</a></div></div></div>')
     res_panel = ('<div class="sh-panel sh-panel-w" role="menu"><div class="pn-in pn-2"><div class="pn-col"><p class="pn-h">Analysis</p>'
@@ -1501,7 +1508,7 @@ def home_block():
 # ---------- public number pages: question counts, chapter-wise count, chapter weightage ----------
 ALL = STATS['_all']
 PYQ_N, NP_N = ALL['pyq_questions'], ALL['nonpyq_questions']
-GROUP_ORDER = [('JEE Main', 'h-main'), ('JEE Advanced', 'h-adv'), ('AIEEE', 'h-old'), ('IIT', 'h-old'), ('KCET', 'h-kcet'), ('IAT', 'h-iat'), ('NDA', 'h-nda'), ('CUET', 'h-main'), ('CBSE', 'h-kcet')]
+GROUP_ORDER = [('JEE Main', 'h-main'), ('JEE Advanced', 'h-adv'), ('AIEEE', 'h-old'), ('IIT', 'h-old'), ('KCET', 'h-kcet'), ('IAT', 'h-iat'), ('NDA', 'h-nda'), ('CUET', 'h-main'), ('CBSE', 'h-kcet')] + ([('ISC', 'h-nda')] if 'ISC' in STATS else [])
 EXAM_BY_KEY = {e[0]: e for e in CH_EXAMS}
 
 def num(n): return f'{int(n):,}'
@@ -1539,6 +1546,7 @@ def chapter_counts_part():
             ('JEE Adv', lambda c: c['exams'].get('JEE Advanced', 0) + c['exams'].get('IIT', 0), 'All JEE Advanced questions, including IIT-JEE (the exam before 2013)'),
             ('CUET-UG', lambda c: c['exams'].get('CUET-UG', 0), 'CUET-UG Mathematics, a separate exam'),
             ('CBSE', lambda c: c['exams'].get('CBSE', 0), 'CBSE Class 12 board papers'),
+            ('ISC', lambda c: c['exams'].get('ISC', 0), 'ISC Class 12 board paper'),
             ('KCET', lambda c: c['exams'].get('KCET', 0), 'KCET (Karnataka CET), a separate exam'),
             ('IAT', lambda c: c['exams'].get('IAT', 0), 'IAT (IISER Aptitude Test), math section, a separate exam'),
             ('NDA', lambda c: c['exams'].get('NDA', 0), 'NDA (National Defence Academy), mathematics paper, a separate exam'),
@@ -1611,7 +1619,7 @@ def papers_box(e):
     """Banner at the TOP of the exam, analysis and paper-wise pages (owner, 26 Dec 2026)."""
     ps = papers_of(e[0])
     if not ps: return ''
-    return (f'<div class="know"><div><b>{E(e[1])} maths question papers with answer key</b><span>{len(ps)} papers of {papers_span(ps)}, each on one page: read it, share it or save it as a PDF. No login needed.</span></div>'
+    return (f'<div class="know"><div><b>{E(e[1])} maths question papers with answer key</b><span>{f"{len(ps)} papers of {papers_span(ps)}, each" if len(ps) > 1 else f"The {papers_span(ps)} paper"} on one page: read it, share it or save it as a PDF. No login needed.</span></div>'
             f'<a class="know-btn" href="/{ps[0]["dir"]}/maths-question-papers">{BOOK}{E(e[1])} question papers{ARROW}</a></div>')
 
 def paper_tiles():
@@ -1624,8 +1632,8 @@ def paper_tiles():
 
 def papers_hub_page():
     """/question-papers: the exams that have papers, with their number and years."""
-    dirs = list(dict.fromkeys(x['dir'] for x in PAPERS)); order = ['jee-main', 'jee-advanced', 'cuet-ug', 'cbse', 'nda', 'kcet', 'iat', 'aieee', 'iit-jee', 'iit-jam']; dirs.sort(key=lambda d: order.index(d) if d in order else 99)
-    tot = len(PAPERS); names = {f['slug']: f['exam'] for f in FREE}
+    dirs = list(dict.fromkeys(x['dir'] for x in PAPERS)); order = ['jee-main', 'jee-advanced', 'cuet-ug', 'cbse', 'isc', 'nda', 'kcet', 'iat', 'aieee', 'iit-jee', 'iit-jam']; dirs.sort(key=lambda d: order.index(d) if d in order else 99)
+    tot = len(PAPERS); names = {**{f['slug']: f['exam'] for f in FREE}, 'isc': 'ISC Class 12'}
     title = pick_title('Maths Question Papers with Answer Key (PDF), All Exams', 'Maths Question Papers with Answer Key')
     desc = compose(f'{tot} maths question papers with answer keys: JEE Main, JEE Advanced, CUET-UG, CBSE Class 12, NDA, KCET, IAT and more.', 'Each paper on one page, free to read and to save as a PDF.')
     def card(d):
@@ -1734,9 +1742,10 @@ def main():
     if CUET[0] in STATS:   # CUET-UG papers are in the bank (2026): its analysis pages, like the other exams
         write(f'resources/paper-wise-analysis/{CUET[2]}/index.html', paper_wise_page(CUET)); write(f'{ANA}/{CUET[2]}/index.html', analysis_page(CUET))
         for code in STATS[CUET[0]]['chapters']: write(f'{ANA}/{CUET[2]}/{ANY_SLUG[code]}/index.html', exam_chapter_page(CUET, code))
-    if CBSE in CH_EXAMS:
-        write(f'{ANA}/cbse/index.html', analysis_page(CBSE))
-        for code in STATS['CBSE']['chapters']: write(f'{ANA}/cbse/{ANY_SLUG[code]}/index.html', exam_chapter_page(CBSE, code))
+    for b in BOARDS:
+        if b not in CH_EXAMS: continue
+        write(f'{ANA}/{b[2]}/index.html', analysis_page(b))
+        for code in STATS[b[0]]['chapters']: write(f'{ANA}/{b[2]}/{ANY_SLUG[code]}/index.html', exam_chapter_page(b, code))
     if PAPERS: write('question-papers.html', papers_hub_page())   # the papers themselves and their lists: build_papers.py
     for e in EXAMS:
         write(f'exams/{e[2]}/index.html', exam_page(e)); write(f'{ANA}/{e[2]}/index.html', analysis_page(e))

@@ -151,7 +151,7 @@ function pyqLabel(q) {
   if (q.e === 'Adv') { const m = /Paper\s*(\d)/i.exec(p); return (exOf(q) === 'IIT' ? 'IIT-JEE' : 'JEE ADV') + (m ? ' P' + m[1] : '') + (y ? ' ' + y : ''); }
   if (q.e === 'NDA') { const m = /\((NDA[^)]*)\)/.exec(p); return (m ? m[1] : 'NDA') + (y ? ' ' + y : ''); }
   if (q.e === 'CBSE') return 'CBSE Class 12 ' + (y || '') + (p ? ' (' + p.replace(/^CBSE\.12\.\d{4}\./, '') + ')' : '');
-  return ({ CUET: 'CUET-UG', JAM: 'IIT JAM' }[q.e] || q.e) + (y ? ' ' + y : '');
+  return ({ CUET: 'CUET-UG', JAM: 'IIT JAM', ISC: 'ISC Class 12' }[q.e] || q.e) + (y ? ' ' + y : '');
 }
 function tagText(q) { if (q._srcOnly && q.s !== 'P') return '';   /* dashboard list exports: only past-paper questions carry their paper (exam, date, shift) */
   if (q._lvOnly) return '[L' + practiceLevel(q) + ']';   /* PYQ question paper: every question is from the same paper, so only the level is shown */
@@ -367,7 +367,7 @@ function layoutSheet(p, host, minFs) {
 function keySheets(pp, host) {
   const base = pp[0], groups = [];
   pp.forEach(p => {
-    const lab = String(p.badge || p.title).replace(/\s*\u00b7\s*Page \d+ of \d+$/, ''), g = groups[groups.length - 1], items = p.qs.map((q, i) => ({ n: q._no || i + 1 + (p.start || 0), a: q.a || '\u2014' }));
+    const lab = String(p.badge || p.title).replace(/\s*\u00b7\s*Page \d+ of \d+$/, ''), g = groups[groups.length - 1], items = p.qs.map((q, i) => ({ n: q._lab || q._no || i + 1 + (p.start || 0), a: q.a || q.w || '\u2014' }));
     if (g && g.lab === lab) g.items.push(...items); else groups.push({ lab, items });
   });
   const labelled = groups.length > 1, sheets = [];
@@ -670,7 +670,7 @@ function paperQs(list, noPara) {
        every other paper shows its instructions once, at the very start (paper_note, on its first question). Both come from the paper's records. */
     { const rec = recOf(q.i); if (rec) { if (c.head && rec.section_note) c.note = String(rec.section_note); if (rec.paper_note && !k) c.pnote = String(rec.paper_note); } }
     if (q.e === 'CBSE' && /^[B-E]$/.test(String(q.sec || '').trim())) { c.o = []; c.a = 'solution'; }   /* their "answers" are letters of those steps: the key says "solution", also for linear programming (owner, 26 Dec 2026) */
-    if (own) { c._no = nos[k]; if (k && nos[k] === nos[k - 1]) { if (q.e === 'CBSE') c._or = 1; else c._sub = 1; } }   /* an OR choice only in CBSE; elsewhere the same number is the parts (a), (b) of one question */
+    if (own) { c._no = nos[k]; if (k && nos[k] === nos[k - 1]) { if (q.e === 'CBSE' || (q.e === 'ISC' && /[AB]$/.test(q.i))) c._or = 1; else c._sub = 1; } }   /* an OR choice only in CBSE and ISC (ids ending in A / B); elsewhere the same number is the parts (a), (b) of one question */
     return c;
   });
   return (noPara ? out.map(noParaWord) : paraGroups(out)).map(orLabels);   /* PowerPoint shows one question per slide, so each slide keeps its own para */
@@ -681,7 +681,7 @@ function orLabels(c, k, all) {
   const prev = all[k - 1], next = all[k + 1], inGroup = (prev && prev._no === c._no) || (next && next._no === c._no);
   if (!inGroup) return c;
   let i = 0; for (let j = k - 1; j >= 0 && all[j]._no === c._no; j--) i++;
-  c._lab = c.e === 'CBSE' ? c._no + String.fromCharCode(65 + i) : c._no + '(' + String.fromCharCode(97 + i) + ')'; return c;
+  c._lab = c.e === 'ISC' ? c._no + '(' + ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x', 'xi', 'xii', 'xiii', 'xiv', 'xv'][i] + ')' : c.e === 'CBSE' ? c._no + String.fromCharCode(65 + i) : c._no + '(' + String.fromCharCode(97 + i) + ')'; return c;
 }
 /* PARA questions in an exported paper (owner's rule): the website repeats the para above every one of its questions, but a question paper shows it ONCE, as
    "PARA" followed by all its questions together, exactly as the paper was uploaded. The first question of a group carries "PARA" + the para; the next ones of the
@@ -717,7 +717,7 @@ function paraGroups(all) {
 /* the exam's logo for the paper header, when every question is from one exam (img/exams/<exam>.webp) */
 function examLogoOf(qs) {
   if (qs.some(q => q && q.s !== 'P')) return '';   /* practice sheets (Cengage, BB, Ln ...) carry no exam logo */
-  const ex = new Set(qs.filter(Boolean).map(q => q.e === 'Main' ? (q.y && q.y < 2013 ? 'aieee' : 'jee-main') : q.e === 'Adv' ? (q.y && q.y < 2013 ? 'iit-jee' : 'jee-advanced') : q.e === 'CBSE' ? 'cbse' : /^CUET/i.test(q.e || '') ? 'cuet-ug' : q.e === 'KCET' ? 'kcet' : q.e === 'IAT' ? 'iat' : q.e === 'NDA' ? 'nda' : q.e === 'JAM' ? 'iit-jam' : ''));
+  const ex = new Set(qs.filter(Boolean).map(q => q.e === 'Main' ? (q.y && q.y < 2013 ? 'aieee' : 'jee-main') : q.e === 'Adv' ? (q.y && q.y < 2013 ? 'iit-jee' : 'jee-advanced') : q.e === 'CBSE' ? 'cbse' : q.e === 'ISC' ? 'isc' : /^CUET/i.test(q.e || '') ? 'cuet-ug' : q.e === 'KCET' ? 'kcet' : q.e === 'IAT' ? 'iat' : q.e === 'NDA' ? 'nda' : q.e === 'JAM' ? 'iit-jam' : ''));
   return ex.size === 1 && !ex.has('') ? 'img/exams/' + [...ex][0] + '.webp' : '';
 }
 const imgData = async src => { const rs = await fetch(src); if (!rs.ok) throw new Error(src); const bl = await rs.blob(), bm = await createImageBitmap(bl), c = document.createElement('canvas'); c.width = bm.width; c.height = bm.height; c.getContext('2d').drawImage(bm, 0, 0);
@@ -731,8 +731,8 @@ function idPages(ids, title, label, info, subLine, kind, topics) {
 /* EXPORT COLUMNS PER EXAM (owner's rule): AIEEE, KCET, NDA and IAT = 2 columns; IIT-JEE, JEE Advanced, JEE Main and CBSE = NO columns (one column, their questions are long).
    Every other exam: ASK THE OWNER which layout to use before adding it here. Until then a paper of an unlisted exam keeps the old default (2 columns). A page that mixes exams uses one column
    if any of its questions comes from a one-column exam. Practice / DPP worksheets (no past-paper questions) keep 2 columns. */
-const EXPORT_COLS = { 'KCET': 2, 'NDA': 2, 'AIEEE': 2, 'IAT': 2, 'IIT': 1, 'JEE Advanced': 1, 'JEE Main': 1, 'CBSE': 1 };
-const examKey = q => q.e === 'CBSE' ? 'CBSE' : exOf(q);
+const EXPORT_COLS = { 'KCET': 2, 'NDA': 2, 'AIEEE': 2, 'IAT': 2, 'IIT': 1, 'JEE Advanced': 1, 'JEE Main': 1, 'CBSE': 1, 'ISC': 1 };
+const examKey = q => q.e === 'CBSE' || q.e === 'ISC' ? q.e : exOf(q);
 function colsOf(qs) {
   const ks = [...new Set((qs || []).filter(q => q && q.e).map(examKey))]; if (!ks.length) return 2;
   return ks.some(k => EXPORT_COLS[k] === 1) ? 1 : 2;
@@ -1112,7 +1112,7 @@ function exportLib(kind) {
 }
 /* ---------- "PYQ ChapterWise PDF" and "Shift Wise PDF" tabs ---------- */
 const PDFT = { cw: { bucket: 'Main', sel: null, page: 0, v: 0, years: [], key: false }, sw: { bucket: 'Main', sel: null, page: 0, v: 0, year: 'all', key: false } };
-const BUCKET_NAME = { Main: 'JEE Main', Adv: 'JEE Advanced', KCET: 'KCET', IAT: 'IAT', NDA: 'NDA', CBSE: 'CBSE Class 12', CUET: 'CUET-UG', JAM: 'IIT JAM' };
+const BUCKET_NAME = { Main: 'JEE Main', Adv: 'JEE Advanced', KCET: 'KCET', IAT: 'IAT', NDA: 'NDA', CBSE: 'CBSE Class 12', ISC: 'ISC Class 12', CUET: 'CUET-UG', JAM: 'IIT JAM' };
 const chOrder = cc => { const c = CHMAP.get(cc); return c.cl * 100 + c.o; };
 function pyqOf(bucket) { return BANK.qs.filter(q => q.s === 'P' && q.e === bucket); }
 const cwYearOk = q => !PDFT.cw.years.length || PDFT.cw.years.includes(String(q.y));
@@ -1197,12 +1197,12 @@ function qbJson(n) {
   }
   return QBJ[n];
 }
-const QB_EXAM = { 'JEE Main': 'Main', 'AIEEE': 'Main', 'JEE Advanced': 'Adv', 'IIT': 'Adv', 'KCET': 'KCET', 'IAT': 'IAT', 'NDA': 'NDA', 'CBSE': 'CBSE', 'CBSE 12': 'CBSE', 'CUET-UG': 'CUET', 'CUET UG': 'CUET', 'CUET': 'CUET', 'IIT JAM': 'JAM', 'JAM': 'JAM' };   /* same list as split_content.py and dash.js */
+const QB_EXAM = { 'JEE Main': 'Main', 'AIEEE': 'Main', 'JEE Advanced': 'Adv', 'IIT': 'Adv', 'KCET': 'KCET', 'IAT': 'IAT', 'NDA': 'NDA', 'CBSE': 'CBSE', 'CBSE 12': 'CBSE', 'ISC': 'ISC', 'CUET-UG': 'CUET', 'CUET UG': 'CUET', 'CUET': 'CUET', 'IIT JAM': 'JAM', 'JAM': 'JAM' };   /* same list as split_content.py and dash.js */
 function qbCompact(r, withKcet) {
   const e = QB_EXAM[r.exam]; if (!e) return null;
   const P = r.source === 'PYQ';
   let o = r.options || []; if (typeof o === 'string') { try { o = JSON.parse(o); } catch (x) { o = []; } }
-  const q = { i: String(r.id), s: P ? 'P' : 'N', e, y: P && r.year != null && r.year !== '' ? Number(r.year) : null, p: r.paper, t: r.type, cc: r.chapter_code, tc: String(r.topic_code || '').replace(/^JM-/, ''), tp: r.topic || '', d: r.difficulty, q: r.question || '', o, a: r.answer == null ? '' : String(r.answer) };
+  const q = { i: String(r.id), s: P ? 'P' : 'N', e, y: P && r.year != null && r.year !== '' ? Number(r.year) : null, p: r.paper, t: r.type, cc: r.chapter_code, tc: String(r.topic_code || '').replace(/^JM-/, ''), tp: r.topic || '', d: r.difficulty, q: r.question || '', o, a: r.answer == null ? '' : String(r.answer) }; if (r.written) q.w = r.written;
   if (!P) { q.pb = r.publisher || 'Practice'; q.sec = r.section || ''; if (r.pyq) q.pq = r.pyq_ref || ''; }
   else { if (r.section) q.sec = r.section; if (/^\d{1,3}$/.test(String(r.qno == null ? '' : r.qno).trim())) q.qn = +String(r.qno).trim(); }   /* a paper's own order */
   if (r.oos) q.oo = 1;

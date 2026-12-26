@@ -248,7 +248,7 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:76px}
 .mega-in{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 26px 60px rgba(12,26,61,.2);padding:22px 22px 16px}
 .mega-h{margin:0 0 14px!important;font:600 18px var(--head);color:var(--navy)}
 .mega-h span{margin-left:8px;font:400 14px var(--body);color:var(--mute)}
-.mega-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mega-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}   /* ten exams: two rows of five (v1234) */
 .mega-card{display:flex;flex-direction:column;gap:3px;padding:13px 15px;border:1px solid var(--line);border-radius:13px;text-decoration:none!important;color:var(--ink)!important;transition:border-color .12s,box-shadow .12s,background .12s}
 .mega-card:hover,.mega-card:focus-within{border-color:var(--blue);background:#f6f9ff;box-shadow:0 8px 20px rgba(36,80,200,.12)}
 .mega-card .stretch{font-size:16px;font-weight:700;color:var(--navy)!important;text-decoration:none!important}
@@ -298,14 +298,16 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:76px}
 .pg-table td.bar{width:34%;padding-right:16px}
 .pg-table td.bar svg{display:block;width:100%;height:8px}.bar-bg{fill:#e6ebf6}.bar-fg{fill:#2450c8}
 .exam-list li span+span{color:var(--blue);font-weight:600}
-@media (max-width:960px){.mega-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:1100px){.mega-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 /* ---------- header: Exams link (hover on desktop, tap on touch) ---------- */
 .sh-nav{align-self:stretch;align-items:center}
 .sh-ddb{text-decoration:none}
 .sh-ddb:focus-visible{outline:3px solid #8fb0ff;outline-offset:2px}
 .exlogo{flex:none;display:block;border-radius:12px}
-.mega-card{position:relative;flex-direction:row;align-items:flex-start;gap:12px}
+.mega-card{position:relative;flex-direction:row;align-items:center;gap:11px;padding:12px}
+.sh-mega .mega-card .stretch{padding:0;font-size:15.5px;line-height:1.25}
+.mega-card .mc-meta,.mega-card .mc-tag{font-size:12.5px;line-height:1.35}
 .mega-card .exlogo{margin-top:2px}
 .mc-body{display:flex;flex-direction:column;gap:3px;min-width:0}
 /* mobile menu: Exams is collapsed until tapped */
@@ -945,3 +947,11 @@ html.qp-pop-on{overflow:hidden}
 .qp-side .share,.pq-side .share{flex-wrap:nowrap;gap:5px}
 /* a small graph inside an option (CBSE linear programming) */
 .opt-fig { display: block; width: 230px; max-width: 100%; height: auto; margin: 6px 0 2px; border-radius: 6px; background: #fff; }
+
+/* year filter above the list of papers of an exam (/<exam>/maths-question-papers; site.js) */
+.yrs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+.yrs[hidden],[data-y][hidden]{display:none}
+.yrs b{margin-right:4px;font-size:14px;color:var(--mute)}
+.yrs button{padding:8px 15px;border:1px solid var(--line);border-radius:99px;background:#fff;color:var(--navy);font:600 14px var(--body);cursor:pointer}
+.yrs button:hover{border-color:var(--blue);background:#f4f7ff}
+.yrs button[aria-pressed=true]{border-color:var(--navy);background:var(--navy);color:#fff}

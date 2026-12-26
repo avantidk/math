@@ -822,10 +822,10 @@ function paperInfo(x) {
   const t = m && MON[m[2].toLowerCase()] != null ? Date.UTC(+m[3], MON[m[2].toLowerCase()], +m[1]) : y ? Date.UTC(+y, 4, 15) : 0;
   const sh = +((/shift\s*(\d)/i.exec(p) || /paper\s*(\d)/i.exec(p) || [])[1] || 0);
   /* the paper's name in every list: the exam first, then the date ("JEE Main 8 Apr 2026 Shift 2", like "JEE Advanced 2025 Paper 1") */
-  const exL = examOfQ(x) === 'CBSE 12' ? 'CBSE Class 12' : (examOfQ(x) || EXN[x.e] || x.e), hasEx = new RegExp('^' + exL.replace(/[-.\s]/g, '.?'), 'i').test(p) || /^(JEE|IIT|AIEEE|KCET|IAT|NDA|CBSE)/i.test(p);
+  const exL = /^(CBSE|ISC) 12$/.test(examOfQ(x)) ? examOfQ(x).replace(' 12', ' Class 12') : (examOfQ(x) || EXN[x.e] || x.e), hasEx = new RegExp('^' + exL.replace(/[-.\s]/g, '.?'), 'i').test(p) || /^(JEE|IIT|AIEEE|KCET|IAT|NDA|CBSE)/i.test(p);
   const label = (exL === 'CBSE Class 12' && /^CBSE\.12\.\d{4}\./.test(p) ? 'CBSE Class 12 ' + (x.y || '') + ' (' + p.replace(/^CBSE\.12\.\d{4}\./, '') + ')' : /\b(19|20)\d{2}\b/.test(p) ? (hasEx ? p : exL + ' ' + p) : exL + ' ' + (x.y || '') + ' · ' + p).trim();
   /* the heading of an export: the NAME of the paper (exam + year, e.g. "JEE Main 2024") and below it the date line (e.g. "9 Apr 2024 · Shift 2"); never the words "Question paper" */
-  const ex = examOfQ(x), exName = ex === 'CBSE 12' ? 'CBSE Class 12' : (ex || EXN[x.e] || x.e), yr = y || '';
+  const ex = examOfQ(x), exName = /^(CBSE|ISC) 12$/.test(ex) ? ex.replace(' 12', ' Class 12') : (ex || EXN[x.e] || x.e), yr = y || '';
   const dateTxt = m ? (+m[1] + ' ' + m[2].charAt(0).toUpperCase() + m[2].slice(1, 3).toLowerCase() + ' ' + m[3]) : '';
   const title = (exName + (yr ? ' ' + yr : '')).trim();
   /* what is left of the paper's name after the exam, the year and the date: "Shift 2", "Paper 1", "Offline", "Screening", "NDA I", "65/1/1" */
@@ -1126,11 +1126,11 @@ async function pageMyTests() {
 }
 
 /* ---------- My Performance: every account takes past papers for itself ---------- */
-const PAPER_EXAMS = ['JEE Main', 'JEE Advanced', 'IIT-JEE', 'AIEEE', 'KCET', 'NDA', 'IAT', 'CBSE 12', 'CUET-UG', 'IIT JAM'];
-const PAPER_LABEL = { 'JEE Main': 'JEE Main', 'JEE Advanced': 'JEE Advanced', 'IIT-JEE': 'IIT-JEE (2000–2012)', 'AIEEE': 'AIEEE (2002–2012)', 'KCET': 'KCET', 'NDA': 'NDA', 'IAT': 'IAT', 'CBSE 12': 'CBSE Class 12', 'CUET-UG': 'CUET-UG', 'IIT JAM': 'IIT JAM (Mathematics)' };
+const PAPER_EXAMS = ['JEE Main', 'JEE Advanced', 'IIT-JEE', 'AIEEE', 'KCET', 'NDA', 'IAT', 'CBSE 12', 'ISC 12', 'CUET-UG', 'IIT JAM'];
+const PAPER_LABEL = { 'JEE Main': 'JEE Main', 'JEE Advanced': 'JEE Advanced', 'IIT-JEE': 'IIT-JEE (2000–2012)', 'AIEEE': 'AIEEE (2002–2012)', 'KCET': 'KCET', 'NDA': 'NDA', 'IAT': 'IAT', 'CBSE 12': 'CBSE Class 12', 'ISC 12': 'ISC Class 12', 'CUET-UG': 'CUET-UG', 'IIT JAM': 'IIT JAM (Mathematics)' };
 /* the exam logos of the paper picker (img/exams/<name>.webp); a missing logo falls back to the exam's initials */
-const PAPER_LOGO = { 'JEE Main': 'jee-main', 'JEE Advanced': 'jee-advanced', 'IIT-JEE': 'iit-jee', 'AIEEE': 'aieee', 'KCET': 'kcet', 'NDA': 'nda', 'IAT': 'iat', 'CBSE 12': 'cbse', 'CUET-UG': 'cuet-ug', 'IIT JAM': 'iit-jam' };
-const examOfQ = x => x.e === 'JAM' ? 'IIT JAM' : x.e === 'CBSE' ? 'CBSE 12' : /^CUET/.test(x.e || '') ? 'CUET-UG' : x.e === 'KCET' ? 'KCET' : x.e === 'IAT' ? 'IAT' : x.e === 'NDA' ? 'NDA' : x.e === 'Adv' ? (x.y < 2013 ? 'IIT-JEE' : 'JEE Advanced') : (x.y < 2013 ? 'AIEEE' : 'JEE Main');
+const PAPER_LOGO = { 'JEE Main': 'jee-main', 'JEE Advanced': 'jee-advanced', 'IIT-JEE': 'iit-jee', 'AIEEE': 'aieee', 'KCET': 'kcet', 'NDA': 'nda', 'IAT': 'iat', 'CBSE 12': 'cbse', 'ISC 12': 'isc', 'CUET-UG': 'cuet-ug', 'IIT JAM': 'iit-jam' };
+const examOfQ = x => x.e === 'JAM' ? 'IIT JAM' : x.e === 'CBSE' ? 'CBSE 12' : x.e === 'ISC' ? 'ISC 12' : /^CUET/.test(x.e || '') ? 'CUET-UG' : x.e === 'KCET' ? 'KCET' : x.e === 'IAT' ? 'IAT' : x.e === 'NDA' ? 'NDA' : x.e === 'Adv' ? (x.y < 2013 ? 'IIT-JEE' : 'JEE Advanced') : (x.y < 2013 ? 'AIEEE' : 'JEE Main');
 /* a past paper in its real order: by the printed question number when every question has one (the bank order otherwise). Never shuffled. */
 const qnoOf = q => { const v = q && (q.qn != null ? q.qn : q.n), m = /^\s*(\d+)/.exec(String(v != null ? v : '')); return m ? +m[1] : null; };   /* qn: the paper's own number (the bank's light rows carry qn, full records n) */
 const paperOrder = list => {
@@ -1151,6 +1151,7 @@ const SCHEME_FALLBACK = {
   'IAT': { duration_min: 50, n_questions: 15, rules: { types: { MCQ: { c: 4, w: 1 } }, mix: { MCQ: 15 } } },
   'CUET': { duration_min: 60, n_questions: 50, rules: { types: { MCQ: { c: 5, w: 1 } }, mix: { MCQ: 50 } } },
   'IIT JAM': { duration_min: 180, n_questions: 60, rules: { types: { MCQ: { c: 1, w: 0.33 }, MSQ: { c: 2, w: 0 }, Numerical: { c: 1, w: 0 } }, sections: { A1: { c: 1, w: 0.33 }, A2: { c: 2, w: 0.67 }, B: { c: 2, w: 0 }, C1: { c: 1, w: 0 }, C2: { c: 2, w: 0 } }, mix: { MCQ: 30, MSQ: 10, Numerical: 20 } } },
+  'ISC 12': { duration_min: 180, n_questions: 22, rules: { types: { MCQ: { c: 1, w: 0 } }, sections: { A: { c: 2, w: 0 } }, reading_min: 15, mix: { MCQ: 14 } } },   /* a written paper: read and download only, never a test */
   'CBSE 12': { duration_min: 180, n_questions: 38, rules: { types: { MCQ: { c: 1, w: 0 }, MSQ: { c: 1, w: 0 } }, sections: { A: { c: 1, w: 0 }, B: { c: 2, w: 0, pp: true }, C: { c: 3, w: 0, pp: true }, D: { c: 5, w: 0, pp: true }, E: { c: 4, w: 0, pp: true } }, reading_min: 5, mix: { A: 20, B: 5, C: 6, D: 4, E: 3 } } } };
 let SCHEMES = null;
 async function schemes() {
@@ -1254,7 +1255,7 @@ function ppToggles() {
 }
 /* the years that have papers, drawn before the question list has arrived (afterwards the years come from the papers themselves) */
 const yrs = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => b - i);
-const PAPER_YEARS = { 'JEE Main': yrs(2013, 2026), 'JEE Advanced': yrs(2013, 2026), 'IIT-JEE': yrs(2000, 2012), 'AIEEE': yrs(2002, 2012), 'KCET': yrs(2017, 2026), 'NDA': yrs(2020, 2026), 'IAT': yrs(2017, 2026), 'CBSE 12': yrs(2025, 2026), 'CUET-UG': [2026, 2024, 2023], 'IIT JAM': yrs(2020, 2026) };
+const PAPER_YEARS = { 'JEE Main': yrs(2013, 2026), 'JEE Advanced': yrs(2013, 2026), 'IIT-JEE': yrs(2000, 2012), 'AIEEE': yrs(2002, 2012), 'KCET': yrs(2017, 2026), 'NDA': yrs(2020, 2026), 'IAT': yrs(2017, 2026), 'CBSE 12': yrs(2025, 2026), 'ISC 12': [2026], 'CUET-UG': [2026, 2024, 2023], 'IIT JAM': yrs(2020, 2026) };
 let PP_SEL = { exam: 'JEE Main', year: 0 };   /* the exam and year last chosen in this visit (0 = none, or all years) */
 async function pagePersonal(arg) {
   const onlyPicker = /^pyq(\/|$)/.test(arg || ''), want = (onlyPicker && arg.slice(4)) || '';   /* #/modes/pyq: the paper picker alone (Previous Year Papers); #/modes/pyq/<paper key> (from the public page of a paper) shows that paper first */
@@ -1320,7 +1321,7 @@ async function pagePersonal(arg) {
     papers(exam).filter(pp => !year || yOf(pp) === year).forEach(pp => { const nm = pp.qs.filter(q => !gradable(q) && !subjNoQuiz(q)).length, sj = exam !== 'CBSE 12' && pp.qs.some(q => q.t === 'Subjective');   /* a paper with subjective questions (not CBSE) cannot be a quiz: download only */
       paperBox[isWanted(pp) ? 'prepend' : 'append'](h('div', { class: 'pp-row' + (isWanted(pp) ? ' pp-want' : '') },
         h('div', { class: 'pp-rinfo' }, h('b', { text: pp.label }),
-          h('small', { text: (isCuetPaper(pp) ? cuetAny25(pp) ? '40 questions (Section A: 15 + any 25 of 35 in B1 or B2, your choice)' : '50 questions (Section A + B1 or B2, your choice)' : anyFive(pp) ? '30 questions (Section A: 20, Section B: any 5 of 10)' : orUnits(pp.qs).length + ' questions') + ' · ' + sc.duration_min + ' min' + (sc.rules && +sc.rules.reading_min ? ' + ' + sc.rules.reading_min + ' min reading' : '') + ' · ' + paperMarks(exam, pp.qs[0].y, pp.qs[0].p, sc) }), sj ? h('small', { class: 'pp-note', text: 'This paper contains subjective questions and can\u2019t be used as a quiz test. Download this paper.' }) : nm ? h('small', { class: 'pp-note', text: nm + ' not auto-marked (no answer key to mark)' }) : null),
+          h('small', { text: (isCuetPaper(pp) ? cuetAny25(pp) ? '40 questions (Section A: 15 + any 25 of 35 in B1 or B2, your choice)' : '50 questions (Section A + B1 or B2, your choice)' : anyFive(pp) ? '30 questions (Section A: 20, Section B: any 5 of 10)' : exam === 'ISC 12' ? new Set(pp.qs.map(qnoOf)).size + ' questions (18 to answer)' : orUnits(pp.qs).length + ' questions') + ' · ' + sc.duration_min + ' min' + (sc.rules && +sc.rules.reading_min ? ' + ' + sc.rules.reading_min + ' min reading' : '') + ' · ' + paperMarks(exam, pp.qs[0].y, pp.qs[0].p, sc) }), sj ? h('small', { class: 'pp-note', text: 'This paper contains subjective questions and can\u2019t be used as a quiz test. Download this paper.' }) : nm ? h('small', { class: 'pp-note', text: nm + ' not auto-marked (no answer key to mark)' }) : null),
         h('div', { class: 'pp-ract' },
           h('button', { type: 'button', class: 'pp-pdf', title: 'Download or share this paper', 'aria-label': 'Download or share ' + pp.label, 'aria-haspopup': 'menu', html: IC.share, onclick: e => paperMenu(e.currentTarget, pp) }),
           sj ? null : h('button', { type: 'button', class: 'btn pri pp-att', title: 'Opens the instructions first; the timer starts when you press Start', onclick: e => startPaper(pp, e.currentTarget) }, 'Attempt Now')))); });
@@ -1556,7 +1557,7 @@ async function modeCustom() {
   const [B, SC] = await Promise.all([fresh(TE().bank()), schemes()]); CHN = B.chapters;
   let done = {}; try { const d = await rpc('dash_summary'); done = (d && d.results) || {}; } catch (e) { done = {}; }
   const free = isFree(), all = B.qs.filter(gradable);
-  const EXN = { Main: 'JEE Main', AIEEE: 'AIEEE (2002\u20132012)', Adv: 'JEE Advanced', IIT: 'IIT-JEE (2000\u20132012)', KCET: 'KCET', NDA: 'NDA', IAT: 'IAT', CBSE: 'CBSE Class 12', CUET: 'CUET-UG', JAM: 'IIT JAM' };
+  const EXN = { Main: 'JEE Main', AIEEE: 'AIEEE (2002\u20132012)', Adv: 'JEE Advanced', IIT: 'IIT-JEE (2000\u20132012)', KCET: 'KCET', NDA: 'NDA', IAT: 'IAT', CBSE: 'CBSE Class 12', ISC: 'ISC Class 12', CUET: 'CUET-UG', JAM: 'IIT JAM' };
   /* the exam of a question as the picker lists it: AIEEE and IIT-JEE are the pre-2013 papers kept under the JEE Main / JEE Advanced codes */
   const exKey = q => q.e === 'Main' ? (q.y && q.y < 2013 ? 'AIEEE' : 'Main') : q.e === 'Adv' ? (q.y && q.y < 2013 ? 'IIT' : 'Adv') : q.e;
   const exOf = q => q.s === 'P' ? exKey(q) : null, bookOf = q => q.s === 'N' ? (q.pb || 'Practice') : null;
@@ -1567,7 +1568,7 @@ async function modeCustom() {
   const types = Object.keys(TYPE_NICE).filter(t => count(q => q.t === t)).concat([...new Set(all.map(q => q.t))].filter(t => !TYPE_NICE[t] && t !== 'Subjective'));
   const src0 = free ? 'P' : 'M';   /* the admin and Premium accounts start with Mix; Free accounts have PYQ only */
   const S = { src: src0, ex: new Set(['Main']), bk: new Set(src0 === 'P' ? [] : books), ch: new Set(), lv: new Set(['L1', 'L2', 'L3']), tough: 2, ty: new Set(types), y1: yMin, y2: yMax, skip: true, order: 'random', n: 25, mins: 75, auto: true, per: 3, scheme: 'JEE Main', st: '', title: '' };
-  const schemeNames = Object.keys(SC).filter(k => SC[k] && SC[k].rules && k !== 'JEE Advanced' && k !== 'CBSE 12');
+  const schemeNames = Object.keys(SC).filter(k => SC[k] && SC[k].rules && k !== 'JEE Advanced' && k !== 'CBSE 12' && k !== 'ISC 12');
   const struct = () => STRUCTS[S.st] || null;
   const pool = () => all.filter(q => (q.s === 'P' ? S.src !== 'N' && S.ex.has(exKey(q)) && (!q.y || (q.y >= S.y1 && q.y <= S.y2)) : S.src !== 'P' && S.bk.has(bookOf(q)) && !free) && (!S.ch.size || S.ch.has(q.cc)) && (diff.st.tough === 0 ? q.d === 'L1' : diff.st.tough === 4 ? q.d === 'L3' : true) && (S.st || S.ty.has(q.t)) && (!S.skip || done[q.i] !== 'c'));
   /* CBSE Class 12: Sections B to E come from the board questions of that section (an OR pair is one question); Section A also takes one-mark MCQs of Class 12 */
@@ -1922,8 +1923,8 @@ function pastTable(list) {
 }
 /* ---------- Results lists (My Reports for students, My Performance for teachers): filters PYQ / Non-PYQ, exam, class and test type; 20 per page ---------- */
 const RES_PAGE = 20;
-const KEY_EXAM = { Main: 'JEE Main', Adv: 'JEE Advanced', KCET: 'KCET', NDA: 'NDA', IAT: 'IAT', CBSE: 'CBSE 12', CUET: 'CUET', JAM: 'IIT JAM' };
-const EXAM_RE = [[/jee\s*adv|advanced/i, 'JEE Advanced'], [/iit-?jee/i, 'IIT-JEE'], [/aieee/i, 'AIEEE'], [/jee\s*main/i, 'JEE Main'], [/kcet|karnataka cet/i, 'KCET'], [/\bnda\b/i, 'NDA'], [/\biat\b|iiser/i, 'IAT'], [/cbse/i, 'CBSE 12'], [/cuet/i, 'CUET'], [/\bjam\b/i, 'IIT JAM']];
+const KEY_EXAM = { Main: 'JEE Main', Adv: 'JEE Advanced', KCET: 'KCET', NDA: 'NDA', IAT: 'IAT', CBSE: 'CBSE 12', ISC: 'ISC 12', CUET: 'CUET', JAM: 'IIT JAM' };
+const EXAM_RE = [[/jee\s*adv|advanced/i, 'JEE Advanced'], [/iit-?jee/i, 'IIT-JEE'], [/aieee/i, 'AIEEE'], [/jee\s*main/i, 'JEE Main'], [/kcet|karnataka cet/i, 'KCET'], [/\bnda\b/i, 'NDA'], [/\biat\b|iiser/i, 'IAT'], [/cbse/i, 'CBSE 12'], [/\bisc\b/i, 'ISC 12'], [/cuet/i, 'CUET'], [/\bjam\b/i, 'IIT JAM']];
 const SRC_NAME = { P: 'PYQ', PYQ: 'PYQ', N: 'Non-PYQ', 'Non-PYQ': 'Non-PYQ', Practice: 'Non-PYQ', M: 'Mixed', Mix: 'Mixed', Mixed: 'Mixed' };
 /* what kind of test a result is: the database's own fields when it sends them (test_type, source, exam, class), otherwise read from the paper key and the title */
 function resMeta(x) {

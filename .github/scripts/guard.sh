@@ -70,7 +70,7 @@ done
 python3 - <<'PY' || bad "a question paper page breaks the rules (see above)."
 import json, re, os, sys, glob
 P = json.load(open('.github/scripts/papers.json')); known = {x['path'] + '.html' for x in P}; no = []
-for d in sorted({x['dir'] for x in P} | {'jee-main', 'jee-advanced', 'iit-jee', 'aieee', 'kcet', 'nda', 'iat', 'cuet-ug', 'cbse', 'iit-jam'}):
+for d in sorted({x['dir'] for x in P} | {'jee-main', 'jee-advanced', 'iit-jee', 'aieee', 'kcet', 'nda', 'iat', 'cuet-ug', 'cbse', 'isc', 'iit-jam'}):
     for f in glob.glob(d + '/*.html'):
         h = open(f, encoding='utf-8').read(); hub = f.endswith('/maths-question-papers.html')
         if f not in known and not hub: no.append(f + ' is not a known past paper')

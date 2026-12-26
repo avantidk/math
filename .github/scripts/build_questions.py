@@ -230,8 +230,16 @@ def opt_mode(opts):
     return 'opts-2x2'
 
 
+ROMAN = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x', 'xi', 'xii', 'xiii', 'xiv', 'xv']
+def isc_part(qid):
+    """ISC papers: the parts of one question (ISC2026-Q01-04) and the two halves of an OR (ISC2026-Q03A, Q03B) are printed as 1(iv), 3(i), 3(ii). '' for every other id."""
+    m = re.match(r'^ISC\d{4}-Q\d+(?:-(\d+)|([AB]))$', str(qid))
+    return f"({ROMAN[int(m[1]) - 1 if m[1] else 'AB'.index(m[2])]})" if m else ''
+
+
 def paper_short(r):
     """The paper in a few characters for titles: "10 Apr 2019 Shift 1" -> "10 Apr S1", "Paper 2" -> "P2", "16 Apr 2023 (NDA I)" -> "16 Apr NDA I", "CBSE.12.2026.65/1/1" -> "65/1/1"."""
+    if r.get('exam') == 'ISC': return 'Class 12'   # one paper a year
     p = str(r.get('paper') or '')
     m = re.match(r'^CBSE\.\d+\.\d{4}\.(.+)$', p)
     if m: return m.group(1)
@@ -271,12 +279,12 @@ def canonical_of(work):
 
 def paper_name(r):
     """The paper as shown to visitors: "CBSE.12.2026.65/1/1" -> "65/1/1", every other paper as it is stored."""
-    return re.sub(r'^CBSE\.\d+\.\d{4}\.', '', str(r.get('paper') or ''))
+    return 'Class 12' if r.get('exam') == 'ISC' else re.sub(r'^CBSE\.\d+\.\d{4}\.', '', str(r.get('paper') or ''))
 
 
 def paper_label(r):
     if r.get('source') == 'PYQ' or r.get('year'):
-        return f"{r['exam']} {r['year']}", f"{paper_name(r)}, Q{r['qno']}"
+        return f"{r['exam']} {r['year']}", f"{paper_name(r)}, Q{r['qno']}{isc_part(r['id'])}"
     return 'Practice question', f"{r.get('section') or r.get('book', '')}, Q{r['qno']}"
 
 
@@ -355,8 +363,8 @@ def entry_of(qid, r, slug, imp):
     exam_h, where = paper_label(r)
     topic = r.get('topic') or ''
     paper = re.sub(r'\s+', ' ', re.sub(r'[()]', ' ', re.sub(r'\b(19|20)\d\d\b', '', paper_name(r)))).strip()   # "65/1/1", "25 Jan Shift 1", "16 Apr NDA I"
-    lab = f"{exam_h}" + (f" ({paper})" if paper else '') + f" Q{r['qno']}" + (f": {topic}" if topic else '')
-    cap = f"{exam_h}" + (f" · {paper}" if paper else '') + f" · Q{r['qno']}"
+    lab = f"{exam_h}" + (f" ({paper})" if paper else '') + f" Q{r['qno']}{isc_part(qid)}" + (f": {topic}" if topic else '')
+    cap = f"{exam_h}" + (f" · {paper}" if paper else '') + f" · Q{r['qno']}{isc_part(qid)}"
     e = {'id': qid, 'e': r.get('exam'), 'y': int(r.get('year') or 0), 'c': r['chapter_code'], 'tc': r.get('topic_code') or '', 'l': lab, 'n': imp.get(qid, 0), 'o': c['no']}
     e['cp'] = cap
     if imp.get(qid): e['x'] = snippet(r['question'], 130)   # the widget shows the question; the "Similar questions" block takes its text from the chapter file of the same run
@@ -378,7 +386,7 @@ def neighbours(slug, man):
     """(previous, next) built page of the same paper, in the paper's own numbering (owner, 26 Dec 2026, v1223); None at the ends."""
     if PAPER_ORDER.get('of') != id(man):
         PAPER_ORDER.clear(); PAPER_ORDER['of'] = id(man); by = {}
-        for k, v in man.items(): by.setdefault((v['e'], v['y'], v['cp'].rsplit(' · Q', 1)[0]), []).append((int(v['cp'].rsplit(' · Q', 1)[1]), v['id'], k))
+        for k, v in man.items(): by.setdefault((v['e'], v['y'], v['cp'].rsplit(' · Q', 1)[0]), []).append((int(re.match(r'\d+', v['cp'].rsplit(' · Q', 1)[1])[0]), v['id'], k))
         for g in by.values():
             g = [k for _, _, k in sorted(g)]
             for i, k in enumerate(g): PAPER_ORDER[k] = (g[i - 1] if i else None, g[i + 1] if i + 1 < len(g) else None)
@@ -397,7 +405,7 @@ def build(work, qid, man=None):
     exam_h, where = paper_label(r)
     ps = paper_short(r) if is_pyq else ''
     sub = re.search(r'\d([a-z])$', qid); orb = r.get('exam') == 'CBSE' and re.search(r'Q\d+B$', qid)
-    qn = f"{r['qno']}({sub.group(1)})" if sub else f"{r['qno']} (OR)" if orb else f"{r['qno']}"   # sub-parts 1(a), 1(b) and the OR choice of a CBSE question get their own label
+    qn = f"{r['qno']}({sub.group(1)})" if sub else f"{r['qno']} (OR)" if orb else f"{r['qno']}{isc_part(qid)}"   # sub-parts 1(a), 1(b) and the OR choice of a CBSE question get their own label
     opts = r.get('options') or []
     slug = make_slug(qid, r)
     opts = [str(o) for o in opts]
@@ -450,7 +458,7 @@ def build(work, qid, man=None):
     canon = canonical_of(work).get(qid) if is_pyq else None
     canon_u = f"{B.SITE}/q/{make_slug(*canon)}/" if canon and canon[0] != qid else cu   # a copy points to the oldest copy's page
     pp = B.paper_path(r) if is_pyq else ''
-    where_h = f'<a href="/{pp}">{E(paper_name(r))}</a>, Q{E(str(r["qno"]))}' if pp else E(where)   # the paper's own page
+    where_h = f'<a href="/{pp}">{E(paper_name(r))}</a>, Q{E(str(r["qno"]) + isc_part(qid))}' if pp else E(where)   # the paper's own page
     paper_btn = f'<a class="sb sb-pri sb-lg qp-alt" href="/{pp}">See the whole paper</a>' if pp else ''
     crumbs = f'<a href="../../">Home</a> &rsaquo; <a href="../../maths/">Maths</a> &rsaquo; <a href="/{ch_path}">{E(c["name"])}</a>'
     dash_label = 'Open this exact question in your dashboard'
@@ -666,7 +674,7 @@ if __name__ == '__main__':
         got = set(ids); had = {v['id'] for v in man.values()}
         ids += [i for c in HOME if os.path.exists(os.path.join(work, 'pyq', c + '.json')) for i in select_ids(work, c) if i in had and i not in got]
     if full: ids += [i for c in CUET_ONLY if os.path.exists(os.path.join(work, 'pyq', c + '.json')) for i in select_ids(work, c) if i.startswith('CUET') and i not in set(ids)]
-    if full: ids += [i for i in select_ids(work, '12M25') if i.startswith('CBSE') and i not in set(ids)]   # CBSE linear programming: every question of a CBSE paper has its Solution page (owner, 26 Dec 2026)
+    if full: ids += [i for i in select_ids(work, '12M25') if i.startswith(('CBSE', 'ISC')) and i not in set(ids)]   # CBSE linear programming: every question of a CBSE paper has its Solution page (owner, 26 Dec 2026)
     old_man = dict(man)
     if full: man = {}
     for i in ids:   # first the facts of every page of this run (so "similar questions" can point to pages built later in the same run)

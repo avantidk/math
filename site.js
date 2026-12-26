@@ -216,6 +216,17 @@
     }
     phoneMenu();
     window.addEventListener('avanti-chrome', function () { header(); shares(); phoneMenu(); });
+    /* year filter of a list of question papers: rows and tables carry data-y; #y2025 in the address opens that year */
+    Array.prototype.forEach.call(d.querySelectorAll('[data-yrs]'), function (bar) {
+      var bs = bar.querySelectorAll('button'), items = d.querySelectorAll('tr[data-y],section[data-y]');
+      var set = function (y) {
+        Array.prototype.forEach.call(bs, function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-y') === y)); });
+        Array.prototype.forEach.call(items, function (it) { it.hidden = !!y && it.getAttribute('data-y') !== y; });
+      };
+      Array.prototype.forEach.call(bs, function (b) { b.addEventListener('click', function () { set(b.getAttribute('data-y')); }); });
+      bar.hidden = false;
+      var m = /^#y(\d{4})$/.exec(location.hash); if (m && bar.querySelector('[data-y="' + m[1] + '"]')) set(m[1]);
+    });
     /* countdown to an exam day (Indian time): <div class="cd" data-cd="2027-05-23"> with spans data-u="d|h|m|s" */
     (function () {
       var boxes = d.querySelectorAll('[data-cd]'); if (!boxes.length) return;
