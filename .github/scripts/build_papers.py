@@ -192,7 +192,7 @@ def sheet(p, slug_of):
         s = str(r.get('section') or '')
         if r.get('section_note'): notes.setdefault(s, r['section_note'])
     heads = len(secs) > 1 or any(notes.values())
-    box, own_t = shared_para(rs); out, key, last = [], [], None; L = 'ABCDE'
+    box, own_t = shared_para(rs); out, key, longk, last = [], [], [], None; L = 'ABCDE'
     boxfig = {}
     for i, (t, k) in box.items():   # a picture shared by all questions of a paragraph is shown once, inside the box
         f = {Q.figure_of(p['work'], rs[j]['id']) for j in range(i, i + k)}
@@ -233,9 +233,9 @@ def sheet(p, slug_of):
         if written:
             if sl: key.append(f'<li><b>{klab}</b><a href="/q/{sl}" target="_blank" rel="noopener">solution</a></li>')
             else:   # no page of its own (linear programming): the final results, i.e. the correct statements stored with the question
-                key.append(f'<li class="w"><b>{klab}</b><span>{"; ".join(text(r["options"]["ABCDEFGH".index(c)]) for c in str(r["answer"]).replace(" ", "").split(","))}</span></li>')
+                longk.append(f'<li><b>{klab}</b><span>{"; ".join(text(r["options"]["ABCDEFGH".index(c)]) for c in str(r["answer"]).replace(" ", "").split(","))}</span></li>')
         else:
-            a = key_text(r); key.append(f'<li{" class=\"w\"" if len(a) > 24 else ""}><b>{klab}</b><span>{text(a)}</span></li>')
+            a = key_text(r); (longk if p['written'] or len(Q.plain_start(a, 999)[0]) > 16 or len(a) > 60 else key).append(f'<li><b>{klab}</b><span>{text(a)}</span></li>')
     if heads: out.append('</section>')
     t = time_text(p); note = str(rs[0].get('paper_note') or '')
     if not note and p['sch'] and not (heads and all(notes.get(s) for s in secs)): note = marking_line(rs, p['sch'])
@@ -247,9 +247,9 @@ def sheet(p, slug_of):
     head = (f'<header class="pq-head"><span class="pq-br"><img src="/img/ankit-logo-light.png" alt="अंक-IT" width="108" height="40"><img class="pq-ex" src="/img/exams/{logo}.webp" alt="" width="40" height="40"></span>'
             f'<div><h2>{E(name)} {p["y"]}</h2><p>{E(small or "Question paper")}</p></div><b class="pq-sub">Mathematics</b></header>'
             '<dl class="pq-facts">' + ''.join(f'<div><dt>{a}</dt><dd>{E(b)}</dd></div>' for a, b in facts if b) + '</dl>' + (f'<p class="pq-inst">{E(note)}</p>' if note else ''))
-    ks = '<p class="pq-note">Bonus: every student gets the marks of this question.</p>' if any('Bonus' in x for x in key) else ''
+    ks = '<p class="pq-note">Bonus: every student gets the marks of this question.</p>' if any('Bonus' in x for x in key + longk) else ''
     if ex == 'CBSE': ks += '<p class="pq-note">Questions 21 to 38 are written answers: open the step-by-step solution of each one on the website.</p>'
-    return (f'<article class="pq-sheet">{head}{"".join(out)}<section class="pq-key" id="answers"><h2>Answer key</h2>{ks}<ol class="pq-kl{" pq-klw" if p["written"] else ""}">{"".join(key)}</ol></section>'
+    return (f'<article class="pq-sheet">{head}{"".join(out)}<section class="pq-key" id="answers"><h2>Answer key</h2>{ks}{f'<ol class="pq-kl">{"".join(key)}</ol>' if key else ""}{f'<ol class="pq-kl pq-klw">{"".join(longk)}</ol>' if longk else ""}</section>'
             f'<p class="pq-foot">unkganit.com/{p["path"]}</p></article>')
 
 

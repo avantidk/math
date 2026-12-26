@@ -1452,7 +1452,7 @@ def home_block():
 <section class="stats" aria-label="At a glance"><div class="swrap stats-in">
 <div class="stat"><b>{BANK_N}</b><span>Questions in the bank</span></div><div class="stat"><b>{STATS["_all"]["nonpyq_questions"]:,}</b><span>Non-PYQ practice questions</span></div>
 <div class="stat"><b>{len(CH)}</b><span>Chapters, {D["tot_sub"]} subtopics</span></div><div class="stat"><b>2000–2026</b><span>Past papers</span></div></div></section>
-<section class="sec sec-alt sec-free" id="free-papers"><div class="swrap"><div class="sec-head"><span class="kick">Free &middot; No login</span><h2>Try the latest paper of every exam</h2><p>Take a real paper as a timed test right now. Your score and the full solutions come at once.</p></div>{free_tiles()}</div></section>
+<section class="sec sec-alt sec-free" id="free-papers"><div class="swrap"><div class="sec-head"><span class="kick">Free &middot; No login</span><h2>Previous year papers of every exam</h2><p>Open any paper with its answer key. The latest one of each exam is also a free timed test, with your score and full solutions at once.</p></div>{paper_tiles()}</div></section>
 <section class="sec" id="dashboard"><div class="swrap"><div class="sec-head"><span class="kick">Inside the dashboard</span><h2>See what you get after you log in</h2><p>Real screens from the dashboard: question bank, DPP builder, past papers, handouts and the online test window.</p></div>{showcase}</div></section>
 <section class="sec sec-alt" id="features"><div class="swrap"><div class="sec-head"><span class="kick">Everything in one place</span><h2>Everything you need to practise math</h2><p>Practise, test yourself and track your progress without juggling PDFs, apps and notebooks.</p></div>
 <div class="grid3">{feat_html}</div></div></section>
@@ -1588,6 +1588,14 @@ def papers_box(e):
     if not ps: return ''
     return (f'<div class="know"><div><b>{E(e[1])} maths question papers with answer key</b><span>{len(ps)} papers of {papers_span(ps)}, each on one page: read it, share it or save it as a PDF. No login needed.</span></div>'
             f'<a class="know-btn" href="/{ps[0]["dir"]}/maths-question-papers">{BOOK}{E(e[1])} question papers{ARROW}</a></div>')
+
+def paper_tiles():
+    """Home page: every card opens the list of all papers of its exam; the free test of the latest paper is the first button there (owner's order, 26 Dec 2026, v1226)."""
+    out = ''
+    for f in FREE:
+        ps = [x for x in PAPERS if x['dir'] == f['slug']]
+        out += f'<a class="fpt" data-p="{f["slug"]}" href="/{f["slug"]}/maths-question-papers"><img class="exlogo" src="/img/exams/{f["slug"]}.webp?v={VER}" alt="" width="52" height="52" loading="lazy"><b>{E(f["exam"])}</b><span>{len(ps)} papers</span><small>{papers_span(ps)}</small><i>See all papers &rarr;</i></a>'
+    return f'<div class="fpt-grid">{out}</div>'
 
 def papers_hub_page():
     """/question-papers: the exams that have papers, with their number and years."""

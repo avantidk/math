@@ -362,8 +362,8 @@ function layoutSheet(p, host, minFs) {
   const slack = overflow ? 0 : (avail - best.m) / avail;
   return { sheet, nodes, groups, fs: best.fs, overflow, slack, avail, gap: best.fs * 0.7, n: nodes.length };
 }
-/* answer key: one plain, continuous list (no boxes); pages of the same sheet read as one run, and it only
-   spills onto a second page when the answers really do not fit on one */
+/* answer key (owner's order, 26 Dec 2026, v1226): a ruled grid with 10 answers in a row, the number in a shaded strip above the answer; answers too long for a cell stand in a
+   "Q. No. | Answer" table below it. Pages of the same sheet read as one run; a second page only when the answers do not fit on one. The same in site.css (.pq-kl) and admin/office.js */
 function keySheets(pp, host) {
   const base = pp[0], groups = [];
   pp.forEach(p => {
@@ -371,21 +371,32 @@ function keySheets(pp, host) {
     if (g && g.lab === lab) g.items.push(...items); else groups.push({ lab, items });
   });
   const labelled = groups.length > 1, sheets = [];
-  let body = null, head = null, flow = null;
+  let body = null, head = null, flow = null, wide = false;
+  const isLong = a => /\\\[|\n|\\begin/.test(a) || String(a).replace(/\\\(|\\\)|\\[a-zA-Z]+|[{}$\s]/g, '').length > 14;
   const fresh = () => { const sh = skeleton(Object.assign({}, base, { qs: [], badge: '' }), true); sh.style.boxShadow = 'none'; body = $('.sh-body', sh); body.style.display = 'block'; host.append(sh); sheets.push(sh); };
-  const open = g => { head = labelled ? h('div', { class: 'keyhead', text: g.lab }) : null; flow = h('div', { class: 'keyflow' }); if (head) body.append(head); body.append(flow); };
+  const open = g => { head = labelled ? h('div', { class: 'keyhead', text: g.lab }) : null; flow = h('div', { class: 'keyflow' + (wide ? ' keywide' : '') }); if (head) body.append(head); body.append(flow); };
   const over = () => body.scrollHeight > body.clientHeight + 1;
   fresh();
   for (const g of groups) {
-    open(g);
-    for (const it of g.items) {
-      const el = h('span', { class: 'kitem' }, h('b', { text: it.n + '.' }), h('span', { text: ' ' + it.a }));
+    const long = [];
+    const put = it => {
+      const el = h('div', { class: 'kitem' }, h('b', { text: it.n }), h('span', { text: it.a }));
       flow.append(el); math(el);
+      if (!wide && el.scrollWidth > el.clientWidth + 1) { el.remove(); long.push(it); return; }   /* a formula wider than its cell */
       if (over()) {
         el.remove();
         if (!flow.children.length) { flow.remove(); if (head) head.remove(); }
         fresh(); open(g); flow.append(el);
       }
+    };
+    wide = false; open(g);
+    const all = g.items.filter(it => isLong(it.a)).length * 3 >= g.items.length;   /* mostly written answers: one table */
+    for (const it of g.items) if (all || isLong(it.a)) long.push(it); else put(it);
+    if (long.length) {
+      const none = !flow.children.length; if (none) { flow.remove(); if (head) head.remove(); }
+      wide = true; long.sort((a, b) => g.items.indexOf(a) - g.items.indexOf(b));
+      if (none) open(g); else { flow = h('div', { class: 'keyflow keywide' }); body.append(flow); }
+      long.forEach(put);
     }
   }
   return sheets;

@@ -56,13 +56,16 @@ window.AvantiPaperPdf = function (o) {
       qs.forEach(function (e) { e.style.marginTop = (parseFloat(getComputedStyle(e).marginTop) || 0) + g + 'px'; });
     });
     if (!o.key) return;
-    var src = meas.querySelector('.pq-kl'); if (!src) return;
-    var notes = [].slice.call(meas.querySelectorAll('.pq-key .pq-note')), k = page('key'), ol, web = 0;
+    var srcs = [].slice.call(meas.querySelectorAll('.pq-kl')); if (!srcs.length) return;
+    var notes = [].slice.call(meas.querySelectorAll('.pq-key .pq-note')), k = page('key'), ol;
     notes.forEach(function (x) { k.body.appendChild(x); if (/written answers/.test(x.textContent)) x.textContent = x.textContent.replace(/:.*$/, '. The step-by-step solution of each one is free on unkganit.com' + o.path + '.'); });
-    function list() { ol = mk(src.className, 'ol'); k.body.appendChild(ol); } list();
-    [].slice.call(src.children).forEach(function (li) {
-      if (li.querySelector('a')) { web++; return; }
-      ol.appendChild(li); if (over(k.body) && ol.children.length > 1) { li.remove(); k = page('key'); list(); ol.appendChild(li); }
+    srcs.forEach(function (src) {   /* the grid of short answers, then the table of long ones */
+      function list() { ol = mk(src.className, 'ol'); k.body.appendChild(ol); }
+      var items = [].slice.call(src.children).filter(function (li) { return !li.querySelector('a'); }); if (!items.length) return; list();
+      items.forEach(function (li) {
+        ol.appendChild(li); if (!over(k.body) || (ol.children.length < 2 && ol === k.body.firstElementChild)) return;
+        li.remove(); if (!ol.children.length) ol.remove(); k = page('key'); list(); ol.appendChild(li);
+      });
     });
   }
   d.body.appendChild(host);

@@ -114,9 +114,11 @@ textarea{min-height:90px;resize:vertical}
 .sq .ans{margin-top:.5em;font-size:.9em;color:var(--sheet-muted)}
 .sq .katex{font-size:1.2em}
 .measure{position:absolute;left:-10000px;top:0;visibility:hidden;display:flex;flex-direction:column;--fs:12px}
-.keyflow{font-size:13px;line-height:1.9;color:var(--sheet-ink);margin-top:6px}
-.kitem{display:inline-block;margin:0 20px 0 0;white-space:nowrap}
-.kitem b{color:var(--sheet-accent);font-weight:700}
+.keyflow{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));font-size:13px;line-height:1.45;color:var(--sheet-ink);margin-top:10px;border-left:1px solid #aab6d3;text-align:center}
+.kitem{display:flex;flex-direction:column;min-width:0;border:solid #aab6d3;border-width:0 1px 1px 0;overflow-wrap:anywhere}.kitem:nth-child(-n+10){border-top-width:1px}
+.kitem>b{flex:none;padding:3px 2px;background:#e8eefc;border-bottom:1px solid #d3dbed;color:var(--sheet-accent);font-weight:700;font-size:11.5px}
+.kitem>span{flex:1;min-width:0;padding:5px 2px;font-weight:600}
+.keyflow.keywide{display:block;text-align:left}.keywide .kitem{flex-direction:row}.keywide .kitem:nth-child(n+2){border-top-width:0}.keywide .kitem>b{flex:0 0 64px;padding:6px 4px;border-bottom:0;border-right:1px solid #d3dbed;text-align:center}.keywide .kitem>span{padding:6px 12px;font-weight:400}
 .keyhead{font-weight:700;font-size:12.5px;color:var(--sheet-accent);margin-top:14px}
 .sq .mtab{width:100%;border-collapse:collapse;table-layout:fixed;margin:.4em 0 .2em;font-size:.95em}
 .sq .mtab th,.sq .mtab td{border:1px solid #9AA3B8;padding:.2em .45em;text-align:left;vertical-align:top;overflow-wrap:anywhere;white-space:normal}
