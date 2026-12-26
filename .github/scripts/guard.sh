@@ -65,11 +65,21 @@ for f in maths/*.html; do
   [ "$(grep -o 'href="/q/[^"]*"' "$f" | sort -u | wc -l)" -le 10 ] || bad "$f links to more than 10 question pages."
 done
 
-# CUET-UG paper pages (/cuet-ug/...): analysis and numbers only, no links to question pages.
-for f in cuet-ug/*.html; do
-  [ -f "$f" ] || continue
-  grep -q 'href="/q/' "$f" && bad "$f links to question pages."
-done
+# Question paper pages (/<exam>/maths-..., build_papers.py; owner's order, 26 Dec 2026): the third place where a public page may hold a list of questions, and
+# only of PAST PAPERS: a paper must be listed in papers.json, holds no worked solution and nothing of the practice bank or the handouts.
+python3 - <<'PY' || bad "a question paper page breaks the rules (see above)."
+import json, re, os, sys, glob
+P = json.load(open('.github/scripts/papers.json')); known = {x['path'] + '.html' for x in P}; no = []
+for d in sorted({x['dir'] for x in P} | {'jee-main', 'jee-advanced', 'iit-jee', 'aieee', 'kcet', 'nda', 'iat', 'cuet-ug', 'cbse', 'iit-jam'}):
+    for f in glob.glob(d + '/*.html'):
+        h = open(f, encoding='utf-8').read(); hub = f.endswith('/maths-question-papers.html')
+        if f not in known and not hub: no.append(f + ' is not a known past paper')
+        if hub and 'class="pq-q"' in h: no.append(f + ' holds questions')
+        if 'qp-sol' in h or '{{sol' in h: no.append(f + ' holds a worked solution')
+        if re.search(r'\b(CG|BB|AL)-\d|nonpyq|sol-np|handouts/|"/np/', h): no.append(f + ' names practice content')
+no += [f + ' is missing' for f in known if not os.path.exists(f)]
+print('\n'.join(no)); sys.exit(1 if no else 0)
+PY
 
 # Single-question pages (/q/<slug>/): one question only. Owner's order (29 Nov 2026): the ONLY links to other questions are the "Similar questions" block
 # (at most 4 links, class qp-sim) and the sidebar widget heading (a link to /most-important/<exam>/); a page never lists questions otherwise.

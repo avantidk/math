@@ -27,9 +27,6 @@ def paper_list(rs):   # one entry per paper (year, session, paper): size, levels
         ch = collections.Counter(r.get('chapter_code') for r in v if r.get('chapter_code'))
         out.append({'year': int(y), 'paper': pp, 'date': max((r.get('sort_date') or '') for r in v), 'n': len(v), **lv(v),
                     'types': dict(collections.Counter(r.get('type') for r in v)), 'chapters': len(ch), 'top': ch.most_common(3)})
-        if v[0]['exam'] == 'CUET-UG':   # every CUET-UG paper has its own public page (/cuet-ug/maths-<year>-<day>-<month>-shift-<n>): numbers per chapter, section and topic, never questions
-            out[-1]['by_ch'] = {c: dict(n=k, **lv([r for r in v if r.get('chapter_code') == c]), **collections.Counter(r.get('section') for r in v if r.get('chapter_code') == c)) for c, k in ch.most_common()}
-            out[-1]['topics'] = [[t, c, k] for (t, c), k in collections.Counter((r.get('topic') or '', r.get('chapter_code')) for r in v).most_common(8) if t]
     return sorted(out, key=lambda x: (x['date'], x['paper'] or ''), reverse=True)
 by = collections.defaultdict(list)
 for r in rows: by[r['exam']].append(r)

@@ -62,7 +62,44 @@
       .catch(function () { delete CACHE[slug]; body.textContent = ''; body.appendChild(el('p', 'qp-pop-msg', 'Could not load this question. Check your connection and try again.')); });
   }
   document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.qp-repq'); if (b) { e.preventDefault(); similarPop(b); } });
+  /* Question paper pages (/<exam>/maths-...): 15 to 120 questions, so the formulas are drawn in slices (the page stays usable on a phone), and
+     "Download PDF" prints the paper alone: every formula is drawn first and the options are laid out again for the width of an A4 page. */
+  var PQ = null;
+  function paper() {
+    var sheet = document.querySelector('.pq-sheet'), left = [].slice.call(sheet.querySelectorAll('.pq-para,.pq-q,.pq-kl')), H = document.documentElement;
+    function one(e) {
+      if (/^pq-kl/.test(e.className)) try { window.renderMathInElement(e, MATH); } catch (x) { /* the TeX text stays readable */ }
+      else drawMath(e);
+    }
+    function all() { while (left.length) one(left.shift()); }
+    (function slice() { var t = Date.now(); while (left.length && Date.now() - t < 40) one(left.shift()); if (left.length) setTimeout(slice, 0); })();
+    function relay() { if (window.AvantiOpts) window.AvantiOpts.layoutAll(sheet); if (window.AvantiMathFit) try { window.AvantiMathFit.fit(sheet); } catch (x) { /* only a polish */ } }
+    function a4() { if (H.classList.contains('pq-print')) return; all(); H.classList.add('pq-print'); relay(); }
+    window.addEventListener('beforeprint', a4);
+    window.addEventListener('afterprint', function () { H.classList.remove('pq-print'); relay(); });
+    var bar = document.querySelector('.pq-bar');
+    bar.addEventListener('change', function (e) { if (e.target.getAttribute('data-pq') === 'key') H.classList.toggle('pq-nokey', !e.target.checked); });
+    bar.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-pq]'); if (!b) return;
+      if (b.getAttribute('data-pq') === 'share') {
+        var u = location.origin + location.pathname, t = document.querySelector('h1').textContent, say = function (x) { b.textContent = x; setTimeout(function () { b.textContent = 'Share'; }, 2200); };
+        if (navigator.share) navigator.share({ title: t, url: u }).catch(function () { /* closed */ });
+        else if (navigator.clipboard) navigator.clipboard.writeText(u).then(function () { say('Link copied'); }, function () { say('Copy the address above'); });
+        return;
+      }
+      b.disabled = true; b.textContent = 'Preparing your file\u2026';   /* owner's rule: something happens at once */
+      setTimeout(function () {
+        all();
+        var imgs = [].slice.call(sheet.querySelectorAll('img')).map(function (i) { i.loading = 'eager'; return i.complete ? 0 : new Promise(function (r) { i.onload = i.onerror = r; }); });
+        var fonts = document.fonts ? document.fonts.ready : 0;
+        Promise.race([Promise.all(imgs.concat(fonts)), new Promise(function (r) { setTimeout(r, 6000); })]).then(function () {
+          a4(); setTimeout(function () { window.print(); b.disabled = false; b.textContent = 'Download PDF'; }, 150);
+        });
+      }, 30);
+    });
+  }
   function go() {
+    if (document.querySelector('.pq-sheet')) { if (!PQ) { PQ = 1; paper(); } return; }
     widget();
     if (window.renderMathInElement) document.querySelectorAll('.qp-q,.qp-s,.qp-opt,.qp-ans,.qp-wl li,.qp-simg li,.ch-top li').forEach(function (e) {
       try { window.renderMathInElement(e, { delimiters: [{ left: '\\[', right: '\\]', display: true }, { left: '\\(', right: '\\)', display: false }], throwOnError: false, strict: 'ignore', trust: false }); } catch (x) { /* the TeX text stays readable */ }

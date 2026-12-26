@@ -99,6 +99,27 @@ def figure_of(work, key):
     return None
 
 
+def figure_img(svg, alt):
+    """<img> of a figure. The picture is saved ONCE as a shared file q/f/<hash> (identical pictures share it); '' when it cannot be shown."""
+    m = re.search(r'(?:href|src)="data:image/(png|jpeg|webp);base64,([^"]+)"', svg); dm = re.search(r'<svg[^>]*?width="(\d+)"[^>]*?height="(\d+)"', svg)
+    os.makedirs('q/f', exist_ok=True); wh = f' width="{dm.group(1)}" height="{dm.group(2)}"' if dm else ''
+    if m:
+        data = base64.b64decode(m.group(2)); ext = {'jpeg': 'jpg'}.get(m.group(1), m.group(1)); size = None
+        try:
+            from PIL import Image
+            im = Image.open(io.BytesIO(data)); size = im.size
+            if ext == 'png':   # figures are stored as lossless WebP (owner's rule), also the old PNG ones
+                b = io.BytesIO(); im.save(b, 'WEBP', lossless=True, method=6); data, ext = b.getvalue(), 'webp'
+        except Exception: pass
+        if not dm and size:   # always give the size, so the page does not jump while the picture loads (shown at most 300 px wide)
+            w = min(size[0], 300); wh = f' width="{w}" height="{round(size[1] * w / size[0])}"'
+    elif svg.lstrip().startswith('<svg') and 'xmlns=' in svg and not re.search(r'<script|<foreignObject|\son\w+=|href=', svg, re.I): data, ext = svg.strip().encode('utf-8'), 'svg'   # a drawn (vector) figure
+    else: return ''
+    fn = hashlib.sha1(data).hexdigest()[:12] + '.' + ext
+    if not os.path.exists('q/f/' + fn): open('q/f/' + fn, 'wb').write(data)
+    return f'<img class="qp-fig" src="/q/f/{fn}"{wh} alt="{alt}" loading="lazy">'
+
+
 def raw_html(strings):
     """LEAN pages: the formulas stay as \\( \\) / \\[ \\] text (escaped) and q.js draws them with the site's own KaTeX in the browser; a page is a few KB, not 50 KB of pre-drawn maths."""
     out = []
@@ -296,32 +317,8 @@ def build(work, qid, man=None):
     for key, tag in ((qid, 'fig'), (qid + '#sol', 'solfig')):
         svg = (sol_svg if tag == 'solfig' and sol_svg else None) or figure_of(work, key)
         if svg:
-            m = re.search(r'(?:href|src)="data:image/(png|jpeg|webp);base64,([^"]+)"', svg); dm = re.search(r'<svg[^>]*?width="(\d+)"[^>]*?height="(\d+)"', svg)
-            if m:   # the picture is saved ONCE as a shared file (identical pictures share it) and the page only links to it
-                data = base64.b64decode(m.group(2)); ext = {'jpeg': 'jpg'}.get(m.group(1), m.group(1))
-                size = None
-                try:
-                    from PIL import Image
-                    im = Image.open(io.BytesIO(data)); size = im.size
-                    if ext == 'png':   # figures are stored as lossless WebP (owner's rule), also the old PNG ones
-                        b = io.BytesIO(); im.save(b, 'WEBP', lossless=True, method=6); data, ext = b.getvalue(), 'webp'
-                except Exception: pass
-                fn = hashlib.sha1(data).hexdigest()[:12] + '.' + ext
-                os.makedirs('q/f', exist_ok=True)
-                if not os.path.exists('q/f/' + fn): open('q/f/' + fn, 'wb').write(data)
-                if dm: wh = f' width="{dm.group(1)}" height="{dm.group(2)}"'
-                elif size:   # always give the size, so the page does not jump while the picture loads (shown at most 300 px wide)
-                    w = min(size[0], 300); wh = f' width="{w}" height="{round(size[1] * w / size[0])}"'
-                else: wh = ''
-                alt = 'Figure for this question' if tag == 'fig' else 'Figure for the solution'
-                figs[tag] = f'<img class="qp-fig" src="../f/{fn}"{wh} alt="{alt}" loading="lazy">'
-            elif svg.lstrip().startswith('<svg') and 'xmlns=' in svg and not re.search(r'<script|<foreignObject|\son\w+=|href=', svg, re.I):   # a drawn (vector) figure: saved as a shared .svg file
-                data = svg.strip().encode('utf-8'); fn = hashlib.sha1(data).hexdigest()[:12] + '.svg'
-                os.makedirs('q/f', exist_ok=True)
-                if not os.path.exists('q/f/' + fn): open('q/f/' + fn, 'wb').write(data)
-                wh = f' width="{dm.group(1)}" height="{dm.group(2)}"' if dm else ''
-                alt = 'Figure for this question' if tag == 'fig' else 'Figure for the solution'
-                figs[tag] = f'<img class="qp-fig" src="../f/{fn}"{wh} alt="{alt}" loading="lazy">'
+            im = figure_img(svg, 'Figure for this question' if tag == 'fig' else 'Figure for the solution')
+            if im: figs[tag] = im
             else: print(f'WARNING: the {tag} picture of {qid} is not shown on its page')
     if '{{figure}}' in qh: qh = qh.replace('{{figure}}', figs.get('fig', ''))
     elif 'fig' in figs: qh += figs['fig']
@@ -334,7 +331,7 @@ def build(work, qid, man=None):
     topic = r.get('topic') or ''
     short = B.CH_SHORT.get(c['code'], c['name'])
     h1 = f"{exam_h} {c['name']} question · {ps} Q{qn}" if is_pyq else f"{c['name']} practice question"
-    if cuet: h1 = f"{exam_h} Maths {c['name']} question · {B.cuet_when(r['paper'])[4].replace(' ' + str(r['year']), '')} Q{qn}"
+    if cuet: h1 = f"{exam_h} Maths {c['name']} question · {re.sub(r' *[(]Slot.*', '', r['paper']).replace(' ' + str(r['year']), '')} Q{qn}"
     if is_pyq:   # every title names the paper and the question number, so no two pages share a title
         title = B.pick_title(*([f"CUET-UG Maths {r['year']} {short} Q{qn} ({ps})", f"CUET-UG Maths {r['year']} Q{qn} ({ps}) Solution"] if cuet else []), f"{exam_h} {short} Q{qn} ({ps}) Solution", f"{exam_h} {short} Q{qn} ({ps})", f"{exam_h} {ps} Q{qn} {short}",
                              f"{exam_h} {ps} Q{qn} Solution", f"{exam_h} {ps} Q{qn}", f"{exam_h} {short} Question", f"{exam_h} {short}")
@@ -351,8 +348,9 @@ def build(work, qid, man=None):
     cu = f"{B.SITE}/q/{slug}/"
     canon = canonical_of(work).get(qid) if is_pyq else None
     canon_u = f"{B.SITE}/q/{make_slug(*canon)}/" if canon and canon[0] != qid else cu   # a copy points to the oldest copy's page
-    where_h = f'<a href="/{B.cuet_path(r["paper"])}">{E(paper_name(r))}</a>, Q{E(str(r["qno"]))}' if cuet else E(where)   # the paper's own page (analysis, no questions)
-    paper_btn = f'<a class="sb sb-pri sb-lg qp-alt" href="/{B.cuet_path(r["paper"])}">About this paper</a>' if cuet else ''
+    pp = B.paper_path(r) if is_pyq else ''
+    where_h = f'<a href="/{pp}">{E(paper_name(r))}</a>, Q{E(str(r["qno"]))}' if pp else E(where)   # the paper's own page
+    paper_btn = f'<a class="sb sb-pri sb-lg qp-alt" href="/{pp}">See the whole paper</a>' if pp else ''
     crumbs = f'<a href="../../">Home</a> &rsaquo; <a href="../../maths/">Maths</a> &rsaquo; <a href="/{ch_path}">{E(c["name"])}</a>'
     dash_label = 'Open this exact question in your dashboard'
     dash_btns = (f'<a class="sb sb-gold sb-lg when-in" href="../../dashboard#d/q/{E(qid)}">{dash_label}</a>'
@@ -392,7 +390,7 @@ def build(work, qid, man=None):
           {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u} for i, (n, u) in enumerate(
               [('Home', B.SITE + '/'), ('Maths', B.SITE + '/maths/'), (c['name'], f'{B.SITE}/{ch_path}/'), (f'{exam_h} Q{r["qno"]}', cu)])]}]
     out = lean_page(title, desc, canon_u, body, ld, not INDEX, widget=ex[0] if widget else '')
-    B.write(f'q/{slug}/index.html', out)
+    B.write(f'q/{slug}/index.html', out, keep=True)
     print('wrote', f'q/{slug}/index.html', '|', title, '|', len(desc), 'char description', '| figures:', ', '.join(figs) or 'none')
     return slug
 
@@ -475,6 +473,9 @@ def sitemap(slugs, man):
     for x in best_pages(slugs - cuet, man): by.setdefault(man[x]['e'], []).append((x, '0.5'))
     urls = {e: [f'<url><loc>{B.SITE}/q/{x}/</loc><priority>{pr}</priority></url>' for x, pr in sorted(v)] for e, v in by.items()}
     for e, (xs, _) in EXAMS.items(): urls.setdefault(e, []).append(f'<url><loc>{B.SITE}/most-important/{xs}/</loc><priority>0.6</priority></url>')
+    for d in dict.fromkeys(x['dir'] for x in B.PAPERS):   # the question papers of each exam (build_papers.py): its list page and every paper
+        ps = [x for x in B.PAPERS if x['dir'] == d]
+        urls.setdefault(ps[0]['e'], [])[:0] = [f'<url><loc>{B.SITE}/{d}/maths-question-papers</loc><priority>0.9</priority></url>'] + [f'<url><loc>{B.SITE}/{x["path"]}</loc><priority>0.8</priority></url>' for x in ps]
     names = {}
     for e in sorted(urls):
         names[e] = 'sitemap-' + (EXAMS[e][0] if e in EXAMS else e.lower().replace(' ', '-')) + '.xml'
@@ -565,7 +566,7 @@ if __name__ == '__main__':
             if k not in man and v['id'] in now: moved[k] = v['id']
         moved = {k: i for k, i in moved.items() if i in now and k != now[i] and k not in keep}
         for k, i in sorted(moved.items()):
-            B.write(f'q/{k}/index.html', B.redirect_page(f'q/{now[i]}/', 2, 'This question')); keep.add(k)
+            B.write(f'q/{k}/index.html', B.redirect_page(f'q/{now[i]}/', 2, 'This question'), keep=True); keep.add(k)
         json.dump(moved, open(REDIRECTS, 'w', encoding='utf-8'), ensure_ascii=False, indent=0, sort_keys=True)
         print(len(moved), 'moved addresses redirect to their new page')
         for fn in os.listdir('q'):
@@ -573,6 +574,8 @@ if __name__ == '__main__':
         used = set()
         for fn in os.listdir('q'):
             if fn.endswith('.html'): used.update(re.findall(r'/q/f/([0-9a-f]+\.\w+)', open(os.path.join('q', fn), encoding='utf-8').read()))
+        for x in B.PAPERS:   # figures of the question paper pages
+            if os.path.exists(x['path'] + '.html'): used.update(re.findall(r'/q/f/([0-9a-f]+\.\w+)', open(x['path'] + '.html', encoding='utf-8').read()))
         for fn in os.listdir('q/f'):
             if fn not in used: os.remove(os.path.join('q/f', fn))
     save_manifest(man); write_chrome(); write_widgets(man); write_hubs(man)

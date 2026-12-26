@@ -1,0 +1,98 @@
+[
+{
+"ex": "CUET",
+"e": "CUET-UG",
+"dir": "cuet-ug",
+"p": "20 May 2026 Shift 1",
+"y": 2026,
+"path": "cuet-ug/maths-2026-20-may-shift-1",
+"head": "CUET-UG 20 May 2026 Shift 1",
+"n": 85,
+"q": 85,
+"key": "CUET-2026-20-May-2026-Shift-1-8dc9b3"
+},
+{
+"ex": "CUET",
+"e": "CUET-UG",
+"dir": "cuet-ug",
+"p": "19 May 2026 Shift 1",
+"y": 2026,
+"path": "cuet-ug/maths-2026-19-may-shift-1",
+"head": "CUET-UG 19 May 2026 Shift 1",
+"n": 85,
+"q": 85,
+"key": "CUET-2026-19-May-2026-Shift-1-3d71ee"
+},
+{
+"ex": "CUET",
+"e": "CUET-UG",
+"dir": "cuet-ug",
+"p": "19 May 2026 Shift 2",
+"y": 2026,
+"path": "cuet-ug/maths-2026-19-may-shift-2",
+"head": "CUET-UG 19 May 2026 Shift 2",
+"n": 85,
+"q": 85,
+"key": "CUET-2026-19-May-2026-Shift-2-c3edab"
+},
+{
+"ex": "CUET",
+"e": "CUET-UG",
+"dir": "cuet-ug",
+"p": "18 May 2026 Shift 1",
+"y": 2026,
+"path": "cuet-ug/maths-2026-18-may-shift-1",
+"head": "CUET-UG 18 May 2026 Shift 1",
+"n": 85,
+"q": 85,
+"key": "CUET-2026-18-May-2026-Shift-1-72590f"
+},
+{
+"ex": "CUET",
+"e": "CUET-UG",
+"dir": "cuet-ug",
+"p": "18 May 2026 Shift 2",
+"y": 2026,
+"path": "cuet-ug/maths-2026-18-may-shift-2",
+"head": "CUET-UG 18 May 2026 Shift 2",
+"n": 85,
+"q": 85,
+"key": "CUET-2026-18-May-2026-Shift-2-21e95d"
+},
+{
+"ex": "CUET",
+"e": "CUET-UG",
+"dir": "cuet-ug",
+"p": "15 May 2026 Shift 1",
+"y": 2026,
+"path": "cuet-ug/maths-2026-15-may-shift-1",
+"head": "CUET-UG 15 May 2026 Shift 1",
+"n": 85,
+"q": 85,
+"key": "CUET-2026-15-May-2026-Shift-1-c89a50"
+},
+{
+"ex": "CUET",
+"e": "CUET-UG",
+"dir": "cuet-ug",
+"p": "14 May 2026 Shift 2 (Slot 2)",
+"y": 2026,
+"path": "cuet-ug/maths-2026-14-may-shift-2",
+"head": "CUET-UG 14 May 2026 Shift 2",
+"n": 85,
+"q": 85,
+"key": "CUET-2026-14-May-2026-Shift-2-Slot-2-62ea55"
+},
+{
+"ex": "CUET",
+"e": "CUET-UG",
+"dir": "cuet-ug",
+"p": "12 May 2026 Shift 2 (Slot 1)",
+"y": 2026,
+"path": "cuet-ug/maths-2026-12-may-shift-2",
+"head": "CUET-UG 12 May 2026 Shift 2",
+"n": 85,
+"q": 85,
+"key": "CUET-2026-12-May-2026-Shift-2-Slot-1-1522aa"
+}
+]

@@ -6,6 +6,7 @@
   'use strict';
   var SUPABASE_URL = 'https://usehxhvzhdbcmnmqaxoo.supabase.co';
   var SUPABASE_KEY = 'sb_publishable_QQ_N_B6kl416kbGMF0DQtw_9Jg58PoN';
+  var NEXT_OK = /^#(d\/q\/[A-Za-z0-9_#-]+|\/modes\/pyq\/[A-Za-z0-9-]+)$/;   /* what a public page may ask the dashboard to open after the login: one question, one past paper */
   var ROLE_KEY = 'avanti-md-role', NEXT_KEY = 'avanti-md-next';   /* same keys as auth.js */
   /* Telegram sign-in (owner's order, 5 Dec 2026): the NUMBER before the ":" of the login bot's token (public; the token itself is a
      Supabase secret of the Edge Function telegram-login and never goes here). Empty = the Telegram button is not shown. */
@@ -219,7 +220,7 @@
          browser by an earlier visitor. With none, a new account is asked on the dashboard (auth.js, rolePage). */
       store.set(ROLE_KEY, asked || null); rememberNext();
       var qb = document.querySelector('.qp-btns [data-next], [data-login][data-next]'), nx = qb && qb.getAttribute('data-next');
-      if (/^\/q\//.test(location.pathname) && nx && /^#d\/q\/[A-Za-z0-9_#-]+$/.test(nx)) store.set(NEXT_KEY, nx);   /* a question page: the dashboard opens this question */
+      if (nx && (/^\/q\//.test(location.pathname) || document.querySelector('.pq-sheet')) && NEXT_OK.test(nx)) store.set(NEXT_KEY, nx);   /* a question page or a past paper: the dashboard opens it */
       location.href = base + 'dashboard';
     } catch (e) {
       var t = document.querySelector('.lg-toast'); if (t) t.classList.remove('on');
@@ -275,6 +276,6 @@
       e.preventDefault(); var t = document.querySelector('.lg-toast') || document.body.appendChild(Object.assign(document.createElement('div'), { className: 'lg-toast', role: 'status' }));
       t.textContent = 'You are already logged in.'; t.classList.add('on'); clearTimeout(t._t); t._t = setTimeout(function () { t.classList.remove('on'); }, 3000); return;
     }
-    if (l) { e.preventDefault(); var nx = l.getAttribute('data-next'); if (nx && /^#d\/q\/[A-Za-z0-9_#-]+$/.test(nx)) store.set(NEXT_KEY, nx); open(); }
+    if (l) { e.preventDefault(); var nx = l.getAttribute('data-next'); if (nx && NEXT_OK.test(nx)) store.set(NEXT_KEY, nx); open(); }
   });
 })();

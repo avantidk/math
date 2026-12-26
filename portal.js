@@ -1256,7 +1256,7 @@ const yrs = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => b - i);
 const PAPER_YEARS = { 'JEE Main': yrs(2013, 2026), 'JEE Advanced': yrs(2013, 2026), 'IIT-JEE': yrs(2000, 2012), 'AIEEE': yrs(2002, 2012), 'KCET': yrs(2017, 2026), 'NDA': yrs(2020, 2026), 'IAT': yrs(2017, 2026), 'CBSE 12': [2026], 'CUET-UG': [2026], 'IIT JAM': yrs(2020, 2026) };
 let PP_SEL = { exam: 'JEE Main', year: 0 };   /* the exam and year last chosen in this visit (0 = none, or all years) */
 async function pagePersonal(arg) {
-  const onlyPicker = arg === 'pyq';   /* #/modes/pyq: the paper picker alone (Previous Year Papers) */
+  const onlyPicker = /^pyq(\/|$)/.test(arg || ''), want = (onlyPicker && arg.slice(4)) || '';   /* #/modes/pyq: the paper picker alone (Previous Year Papers); #/modes/pyq/<paper key> (from the public page of a paper) shows that paper first */
   if (!onlyPicker && P().role === 'student') { location.replace('#/reports'); return; }   /* students have one results page: My Reports */
   /* the paper picker opens at once (exams and years); the question list loads behind it while the student chooses the year */
   let ov = { mine: [], taken: [], offered: [] }, B = null, SC = SCHEME_FALLBACK;
@@ -1300,6 +1300,7 @@ async function pagePersonal(arg) {
     const img = h('img', { src: 'img/exams/' + (PAPER_LOGO[e] || 'x') + '.webp', alt: '', width: 40, height: 40, loading: 'lazy', decoding: 'async' });
     img.addEventListener('error', () => { img.remove(); ini.hidden = false; });
     return h('span', { class: 'pp-exlogo', 'aria-hidden': 'true' }, img, ini); };
+  const keyOf = pp => (pp.qs.find(q => q.ps) || {}).ps || pp.key, isWanted = pp => !!want && keyOf(pp) === want;
   const drawPapers = () => {
     examBar.textContent = '';
     PAPER_EXAMS.forEach(e => { const n = B ? papers(e).length : -1;
@@ -1316,7 +1317,7 @@ async function pagePersonal(arg) {
     if (!B) { paperBox.append(loading('Loading the papers…')); return; }
     const sc = SC[schemeExam(exam)] || SC['JEE Main'];
     papers(exam).filter(pp => !year || yOf(pp) === year).forEach(pp => { const nm = pp.qs.filter(q => !gradable(q) && !subjNoQuiz(q)).length, sj = exam !== 'CBSE 12' && pp.qs.some(q => q.t === 'Subjective');   /* a paper with subjective questions (not CBSE) cannot be a quiz: download only */
-      paperBox.append(h('div', { class: 'pp-row' },
+      paperBox[isWanted(pp) ? 'prepend' : 'append'](h('div', { class: 'pp-row' + (isWanted(pp) ? ' pp-want' : '') },
         h('div', { class: 'pp-rinfo' }, h('b', { text: pp.label }),
           h('small', { text: (isCuetPaper(pp) ? '50 questions (Section A + B1 or B2, your choice)' : anyFive(pp) ? '30 questions (Section A: 20, Section B: any 5 of 10)' : orUnits(pp.qs).length + ' questions') + ' · ' + sc.duration_min + ' min' + (sc.rules && +sc.rules.reading_min ? ' + ' + sc.rules.reading_min + ' min reading' : '') + ' · ' + paperMarks(exam, pp.qs[0].y, pp.qs[0].p, sc) }), sj ? h('small', { class: 'pp-note', text: 'This paper contains subjective questions and can\u2019t be used as a quiz test. Download this paper.' }) : nm ? h('small', { class: 'pp-note', text: nm + ' not auto-marked (no answer key to mark)' }) : null),
         h('div', { class: 'pp-ract' },
@@ -1341,7 +1342,9 @@ async function pagePersonal(arg) {
   drawPapers();
   const startCard = card(h('h2', { text: 'Choose a paper' }), h('p', { class: 'pt-hint', text: 'Pick the exam, then the year and the paper. You see the instructions and the marking scheme first; the timer starts only when you press Start.' }), examBar, yearBar, paperBox);
   if (onlyPicker) { show(modeBanner('PYP', 'Previous Year Papers', 'Every question of the real paper, with the real time and marking.'), startCard);
-    try { const [b, s] = await Promise.all([TE().bank(), schemes()]); B = b; SC = s; CHN = B.chapters; if (paperBox.isConnected) drawPapers(); }
+    try { const [b, s] = await Promise.all([TE().bank(), schemes()]); B = b; SC = s; CHN = B.chapters;
+      if (want) { const e = PAPER_EXAMS.find(x => papers(x).some(isWanted)); if (e) { exam = e; year = +papers(e).find(isWanted).qs[0].y || 0; } }
+      if (paperBox.isConnected) { drawPapers(); const w = paperBox.querySelector('.pp-want'); if (w) w.scrollIntoView({ block: 'center' }); } }
     catch (e) { if (paperBox.isConnected) { paperBox.textContent = ''; paperBox.append(errorBox((e && e.message) || 'Check your connection and try again.', () => pagePersonal(arg))); } }
     return;
   }
@@ -1491,7 +1494,7 @@ const MODES = [
   { k: 'full', t: 'Full Length Mock', d: 'A whole exam: chapters mixed, with the official duration, question count and marking.', tags: ['Official timing', 'All chapters'], tone: 'rose' }];
 const modeBanner = (kick, title, sub, ...actions) => h('section', { class: 'tx-banner' }, h('div', { class: 'tx-b-in' }, h('span', { class: 'tx-kick', text: kick }), h('h1', { text: title }), sub ? h('p', { text: sub }) : null), h('div', { class: 'tx-b-act' }, link('#/modes', '‹ All tests', 'btn tx-ghost'), actions));
 async function pageModes(arg) {
-  if (arg === 'pyq') return pagePersonal('pyq');
+  if (/^pyq(\/|$)/.test(arg)) return pagePersonal(arg);
   if (arg === 'custom') return modeCustom();
   if (arg === 'chapter') return modeChapter();
   if (arg === 'sure') return modeSure();
