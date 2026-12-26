@@ -1,6 +1,6 @@
 {
 "about": [
-"f050475d01cc",
+"7cbc1bcde8dd",
 "2026-12-26"
 ],
 "aieee/maths-2002": [
@@ -65,6 +65,82 @@
 ],
 "aieee/maths-question-papers": [
 "4dccd680dab0",
+"2026-12-26"
+],
+"cbse/maths-2025-65-1-1": [
+"32438e1b069d",
+"2026-12-26"
+],
+"cbse/maths-2025-65-1-2": [
+"0521bfd6b24e",
+"2026-12-26"
+],
+"cbse/maths-2025-65-1-3": [
+"9771ebc4f216",
+"2026-12-26"
+],
+"cbse/maths-2025-65-2-1": [
+"bf8473e2d6a8",
+"2026-12-26"
+],
+"cbse/maths-2025-65-2-2": [
+"73fb4c5da6c7",
+"2026-12-26"
+],
+"cbse/maths-2025-65-2-3": [
+"c500ba50cd41",
+"2026-12-26"
+],
+"cbse/maths-2025-65-4-1": [
+"db81a41ce4fa",
+"2026-12-26"
+],
+"cbse/maths-2025-65-4-2": [
+"63b1e9ba98b6",
+"2026-12-26"
+],
+"cbse/maths-2025-65-4-3": [
+"009368c950ef",
+"2026-12-26"
+],
+"cbse/maths-2025-65-5-1": [
+"077a0d66d260",
+"2026-12-26"
+],
+"cbse/maths-2025-65-5-2": [
+"3c695a7c4f3e",
+"2026-12-26"
+],
+"cbse/maths-2025-65-5-3": [
+"d8e22f2e5bb2",
+"2026-12-26"
+],
+"cbse/maths-2025-65-6-1": [
+"f01fc69f4170",
+"2026-12-26"
+],
+"cbse/maths-2025-65-6-2": [
+"2ae203616ea9",
+"2026-12-26"
+],
+"cbse/maths-2025-65-6-3": [
+"43f6b6cc59fc",
+"2026-12-26"
+],
+"cbse/maths-2025-65-7-1": [
+"04282a80da99",
+"2026-12-26"
+],
+"cbse/maths-2025-65-7-2": [
+"24f22a5f0bbc",
+"2026-12-26"
+],
+"cbse/maths-2025-65-7-3": [
+"789c7940a5fb",
+"2026-12-26"
+],
+"cbse/maths-2025-65-b": [
+"0506df96dee6",
 "2026-12-26"
 ],
 "cbse/maths-2026-65-1-1": [
@@ -132,11 +208,11 @@
 "2026-12-26"
 ],
 "cbse/maths-question-papers": [
-"9d9b556089a7",
+"a14123a9dee7",
 "2026-12-26"
 ],
 "chapter-weightage": [
-"11443fc47747",
+"b7137fede6f7",
 "2026-12-26"
 ],
 "contact": [
@@ -216,7 +292,7 @@
 "2026-12-26"
 ],
 "exams": [
-"474d30ad6c13",
+"e0bbab437b48",
 "2026-12-26"
 ],
 "exams/aieee": [
@@ -472,7 +548,7 @@
 "2026-12-26"
 ],
 "index": [
-"f2412924e399",
+"52cc8cd40e3f",
 "2026-12-26"
 ],
 "jee-advanced/maths-2013-paper-1": [
@@ -1408,7 +1484,7 @@
 "2026-12-26"
 ],
 "maths/application-of-derivatives": [
-"bc8f75ff1a1d",
+"aacf37707e77",
 "2026-12-26"
 ],
 "maths/binomial-theorem": [
@@ -1428,19 +1504,19 @@
 "2026-12-26"
 ],
 "maths/continuity-and-differentiability": [
-"b01777e3e15b",
+"b038a790126e",
 "2026-12-26"
 ],
 "maths/definite-integration": [
-"fa39f93763f1",
+"d58004a6d94c",
 "2026-12-26"
 ],
 "maths/differential-equations": [
-"7b474842e45f",
+"2ed125ccf7b0",
 "2026-12-26"
 ],
 "maths/functions": [
-"4e6070c88c7f",
+"c3d9645e4557",
 "2026-12-26"
 ],
 "maths/fundamentals-of-mathematics": [
@@ -1448,11 +1524,11 @@
 "2026-12-26"
 ],
 "maths/indefinite-integration": [
-"444e77c8c7f6",
+"e52964b3cd3e",
 "2026-12-26"
 ],
 "maths/inverse-trigonometric-functions": [
-"1a6a393bfe64",
+"65fc8429c8d6",
 "2026-12-26"
 ],
 "maths/limits": [
@@ -1460,7 +1536,7 @@
 "2026-12-26"
 ],
 "maths/matrices-and-determinants": [
-"7b53ea003e9a",
+"e4e59b43c492",
 "2026-12-26"
 ],
 "maths/permutations-and-combinations": [
@@ -1468,7 +1544,7 @@
 "2026-12-26"
 ],
 "maths/probability": [
-"8aa24af817c6",
+"b285a9345f32",
 "2026-12-26"
 ],
 "maths/quadratic-equations": [
@@ -1480,7 +1556,7 @@
 "2026-12-26"
 ],
 "maths/sets-relations-and-functions": [
-"db824a53f338",
+"201428e12359",
 "2026-12-26"
 ],
 "maths/statistics": [
@@ -1492,7 +1568,7 @@
 "2026-12-26"
 ],
 "maths/three-dimensional-geometry": [
-"a3c479cbf1da",
+"c5846408f24c",
 "2026-12-26"
 ],
 "maths/trigonometry": [
@@ -1500,7 +1576,7 @@
 "2026-12-26"
 ],
 "maths/vectors": [
-"2aedd907d83a",
+"1a5c70b22c07",
 "2026-12-26"
 ],
 "most-important/aieee": [
@@ -1640,7 +1716,7 @@
 "2026-12-26"
 ],
 "q/an-electric-company-has-transistors-capacitors-and-inductors-on-this-data-are-f5dd5b": [
-"96062a82daa2",
+"a7eea9b6a631",
 "2026-12-26"
 ],
 "q/an-electric-scooter-costs-and-has-useful-life-of-linear-method-of-depreciation-is-8bb0b9": [
@@ -2128,7 +2204,7 @@
 "2026-12-26"
 ],
 "q/consider-the-points-and-which-of-the-following-statements-is-true-02c1f1": [
-"49738d2c2eaf",
+"c5600defa7eb",
 "2026-12-26"
 ],
 "q/consider-the-quadratic-equation-let-be-the-minimum-value-the-common-ratio-is-is-2a7cf7": [
@@ -2352,7 +2428,7 @@
 "2026-12-26"
 ],
 "q/find-the-vector-of-magnitude-in-the-direction-of-are-the-points-and-respectively-771f05": [
-"019e14f5326c",
+"9459f000413c",
 "2026-12-26"
 ],
 "q/firm-anticipates-an-expenditure-of-for-plant-modernization-at-at-per-annum-is-use-52ad6c": [
@@ -2484,7 +2560,7 @@
 "2026-12-26"
 ],
 "q/for-matrix-whose-element-is-given-by-what-is-the-element-86a6ce": [
-"18ac1b310ce2",
+"fce85d042aba",
 "2026-12-26"
 ],
 "q/for-matrix-whose-elements-are-real-numbers-denote-by-statements-is-true-for-all-2dd68b": [
@@ -3484,7 +3560,7 @@
 "2026-12-26"
 ],
 "q/if-and-then-the-unit-vector-in-the-direction-of-is-e82c3a": [
-"05746197e042",
+"4d5be61ed19c",
 "2026-12-26"
 ],
 "q/if-and-then-the-unit-vector-in-the-direction-of-is-equal-to-bdb33d": [
@@ -4172,7 +4248,7 @@
 "2026-12-26"
 ],
 "q/if-is-square-matrix-where-then-the-value-of-is-6c7c78": [
-"cb522d09ddd3",
+"60d2352029fd",
 "2026-12-26"
 ],
 "q/if-is-symmetric-matrix-and-then-is-211a6e": [
@@ -7116,7 +7192,7 @@
 "2026-12-26"
 ],
 "q/let-be-matrix-such-that-then-is-a1b7f6": [
-"6d8b44f69a0f",
+"f60a60d55421",
 "2026-12-26"
 ],
 "q/let-be-matrix-such-that-then-is-equal-to-a5e222": [
@@ -7604,7 +7680,7 @@
 "2026-12-26"
 ],
 "q/let-be-the-solution-of-the-differential-equation-satisfying-then-the-value-of-is-ca208b": [
-"97ac7cff2fbd",
+"8957e86552ed",
 "2026-12-26"
 ],
 "q/let-be-the-solution-of-the-differential-equation-such-if-then-is-equal-to-0199c4": [
@@ -8348,7 +8424,7 @@
 "2026-12-26"
 ],
 "q/let-the-set-of-all-relations-on-the-set-number-of-elements-in-is-97f607": [
-"7aeb27ffcb4f",
+"800b502fa201",
 "2026-12-26"
 ],
 "q/let-the-set-of-all-such-that-the-equation-and-then-is-equal-to-3d0f6c": [
@@ -8688,7 +8764,7 @@
 "2026-12-26"
 ],
 "q/manufacturing-company-makes-two-models-and-of-product-each-problem-lpp-is-given-by-3da1d4": [
-"4c9e085eaf9e",
+"eca71399c6bb",
 "2026-12-26"
 ],
 "q/manufacturing-company-makes-two-models-and-of-product-each-will-be-at-the-point-fd76c7": [
@@ -9500,7 +9576,7 @@
 "2026-12-26"
 ],
 "q/person-wants-to-invest-an-amount-of-he-has-in-plan-and-plan-respectively-c8bf7c": [
-"6cbf2c8b94c9",
+"58f860eeefbe",
 "2026-12-26"
 ],
 "q/pipe-alone-can-empty-half-filled-tank-in-hours-the-pipes-are-opened-together-0ae82b": [
@@ -11472,7 +11548,7 @@
 "2026-12-26"
 ],
 "q/the-owner-of-wholesale-computer-shop-plans-to-sell-of-the-following-is-correct-629c8e": [
-"23f2c243d051",
+"965eac676c7f",
 "2026-12-26"
 ],
 "q/the-particular-solution-of-the-differential-equation-given-that-when-is-bcabdd": [
@@ -11532,11 +11608,11 @@
 "2026-12-26"
 ],
 "q/the-position-vector-of-point-which-divides-the-line-internally-in-the-ratio-is-d93f5a": [
-"42307d6c4614",
+"21c205ac08aa",
 "2026-12-26"
 ],
 "q/the-position-vector-of-the-point-which-divides-the-externally-in-the-ratio-is-d4821c": [
-"bb4a45bee75e",
+"e88175e55fc0",
 "2026-12-26"
 ],
 "q/the-position-vectors-of-the-points-and-are-and-the-area-of-triangle-is-e5ec6f": [
@@ -11680,7 +11756,7 @@
 "2026-12-26"
 ],
 "q/the-probability-of-occurrence-of-at-least-one-of-is-find-the-value-of-10bb33": [
-"9428fec5a422",
+"0521ca5245c8",
 "2026-12-26"
 ],
 "q/the-probability-of-shooter-hitting-target-is-what-is-least-once-is-more-than-8306a8": [
@@ -11864,7 +11940,7 @@
 "2026-12-26"
 ],
 "q/the-set-of-values-of-for-which-the-angle-vectors-and-is-obtuse-is-2caa14": [
-"29cb6bd0b938",
+"ad2826cfd384",
 "2026-12-26"
 ],
 "q/the-set-of-values-of-for-which-the-system-equations-gives-unique-solution-is-5884d9": [
@@ -12440,7 +12516,7 @@
 "2026-12-26"
 ],
 "q/the-value-of-int-cos-x-1-sin-x-2-sin-x-dx-is-29a3f6": [
-"912a92f934f9",
+"9f65344d22b4",
 "2026-12-26"
 ],
 "q/the-value-of-int-dx-1-sqrt-x-is-39853a": [
@@ -12752,7 +12828,7 @@
 "2026-12-26"
 ],
 "q/the-vectors-and-are-the-sides-of-the-length-of-the-median-through-is-439da2": [
-"b906b1218c15",
+"a654800dbda8",
 "2026-12-26"
 ],
 "q/the-vectors-are-the-sides-of-triangle-the-length-of-the-median-through-is-15f1ea": [
@@ -13152,7 +13228,7 @@
 "2026-12-26"
 ],
 "q/which-of-the-following-cannot-be-the-order-of-row-matrix-afd215": [
-"2a7f3d5bbc67",
+"4063b53da317",
 "2026-12-26"
 ],
 "q/which-of-the-following-differential-equations-are-of-from-the-options-given-below-258af9": [
@@ -13360,7 +13436,7 @@
 "2026-12-26"
 ],
 "question-papers": [
-"f73434af8e33",
+"ae2678f563c3",
 "2026-12-26"
 ],
 "refund-policy": [
@@ -13408,7 +13484,7 @@
 "2026-12-26"
 ],
 "resources/questions-analysis": [
-"9ebf2b129aa8",
+"b2ef7cfd7a6e",
 "2026-12-26"
 ],
 "resources/questions-analysis/aieee": [
@@ -13416,7 +13492,7 @@
 "2026-12-26"
 ],
 "resources/questions-analysis/cbse": [
-"62a1c1a9bb87",
+"be9bf7cca74b",
 "2026-12-26"
 ],
 "resources/questions-analysis/cuet": [
@@ -13436,7 +13512,7 @@
 "2026-12-26"
 ],
 "resources/questions-analysis/cuet/linear-programming-problem": [
-"c5cb715eb7b9",
+"2c63f7509cbd",
 "2026-12-26"
 ],
 "resources/questions-analysis/cuet/numbers-quantification-and-numerical-applications": [
@@ -13456,7 +13532,7 @@
 "2026-12-26"
 ],
 "resources/questions-analysis/jee-advanced/application-of-derivatives": [
-"ff6d2ed529aa",
+"410b31db8b13",
 "2026-12-26"
 ],
 "resources/questions-analysis/jee-advanced/circle": [
@@ -13472,23 +13548,23 @@
 "2026-12-26"
 ],
 "resources/questions-analysis/jee-advanced/continuity-and-differentiability": [
-"fed1bb86d8b5",
+"9bf81fd4eed2",
 "2026-12-26"
 ],
 "resources/questions-analysis/jee-advanced/definite-integration": [
-"7a39f19bc330",
+"c093da11c45d",
 "2026-12-26"
 ],
 "resources/questions-analysis/jee-advanced/differential-equations": [
-"9dc63f49fe01",
+"5c91060a7dac",
 "2026-12-26"
 ],
 "resources/questions-analysis/jee-advanced/functions": [
-"283d06833b27",
+"ea3bc558f568",
 "2026-12-26"
 ],
 "resources/questions-analysis/jee-advanced/inverse-trigonometric-functions": [
-"8793194d0b70",
+"aa948da5763e",
 "2026-12-26"
 ],
 "resources/questions-analysis/jee-advanced/limits": [
@@ -13496,7 +13572,7 @@
 "2026-12-26"
 ],
 "resources/questions-analysis/jee-advanced/matrices-and-determinants": [
-"8c8da43de732",
+"9894afe0fe8f",
 "2026-12-26"
 ],
 "resources/questions-analysis/jee-advanced/permutations-and-combinations": [
@@ -13504,7 +13580,7 @@
 "2026-12-26"
 ],
 "resources/questions-analysis/jee-advanced/probability": [
-"d88bed3f1111",
+"aa7c25de4634",
 "2026-12-26"
 ],
 "resources/questions-analysis/jee-advanced/quadratic-equations": [
@@ -13520,7 +13596,7 @@
 "2026-12-26"
 ],
 "resources/questions-analysis/jee-advanced/three-dimensional-geometry": [
-"c27627b274d6",
+"fa3d0de6772a",
 "2026-12-26"
 ],
 "resources/questions-analysis/jee-advanced/trigonometry": [
@@ -13528,7 +13604,7 @@
 "2026-12-26"
 ],
 "resources/questions-analysis/jee-advanced/vectors": [
-"e87600e078f0",
+"e12581efb51d",
 "2026-12-26"
 ],
 "resources/questions-analysis/jee-main": [
@@ -13536,7 +13612,7 @@
 "2026-12-26"
 ],
 "resources/questions-analysis/jee-main/application-of-derivatives": [
-"3ff12b73f641",
+"f154e3486ef0",
 "2026-12-26"
 ],
 "resources/questions-analysis/jee-main/binomial-theorem": [
@@ -13556,19 +13632,19 @@
 "2026-12-26"
 ],
 "resources/questions-analysis/jee-main/continuity-and-differentiability": [
-"4de2d6730feb",
+"a779df274298",
 "2026-12-26"
 ],
 "resources/questions-analysis/jee-main/definite-integration": [
-"026cd6f38d27",
+"0719bc6264b1",
 "2026-12-26"
 ],
 "resources/questions-analysis/jee-main/differential-equations": [
-"db64eb7a88f7",
+"8a1f0b79b0ca",
 "2026-12-26"
 ],
 "resources/questions-analysis/jee-main/functions": [
-"de89a4fb6b40",
+"31a7704f60f2",
 "2026-12-26"
 ],
 "resources/questions-analysis/jee-main/fundamentals-of-mathematics": [
@@ -13580,11 +13656,11 @@
 "2026-12-26"
 ],
 "resources/questions-analysis/jee-main/indefinite-integration": [
-"0867c0ce1887",
+"28f83616d129",
 "2026-12-26"
 ],
 "resources/questions-analysis/jee-main/inverse-trigonometric-functions": [
-"24d963bce36c",
+"9542af9a231b",
 "2026-12-26"
 ],
 "resources/questions-analysis/jee-main/limits": [
@@ -13596,7 +13672,7 @@
 "2026-12-26"
 ],
 "resources/questions-analysis/jee-main/matrices-and-determinants": [
-"32de46ed5fbe",
+"5ea1fffacbfa",
 "2026-12-26"
 ],
 "resources/questions-analysis/jee-main/permutations-and-combinations": [
@@ -13604,7 +13680,7 @@
 "2026-12-26"
 ],
 "resources/questions-analysis/jee-main/probability": [
-"3025a070d796",
+"da70144ddd9b",
 "2026-12-26"
 ],
 "resources/questions-analysis/jee-main/quadratic-equations": [
@@ -13616,7 +13692,7 @@
 "2026-12-26"
 ],
 "resources/questions-analysis/jee-main/sets-relations-and-functions": [
-"becc282ab641",
+"a48d0850e1d7",
 "2026-12-26"
 ],
 "resources/questions-analysis/jee-main/solution-of-triangle": [
@@ -13632,7 +13708,7 @@
 "2026-12-26"
 ],
 "resources/questions-analysis/jee-main/three-dimensional-geometry": [
-"04e41f9d510b",
+"02379f3c5580",
 "2026-12-26"
 ],
 "resources/questions-analysis/jee-main/trigonometry": [
@@ -13640,7 +13716,7 @@
 "2026-12-26"
 ],
 "resources/questions-analysis/jee-main/vectors": [
-"9403b0e365d0",
+"db5d2603fcd1",
 "2026-12-26"
 ],
 "resources/questions-analysis/kcet": [

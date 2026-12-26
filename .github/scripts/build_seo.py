@@ -137,7 +137,7 @@ CUET = ('CUET', 'CUET-UG', 'cuet', 'The Common University Entrance Test for DU, 
 CUET_IN = [CUET] if CUET[0] in STATS else []   # CUET-UG analysis pages exist once its papers are in the stats
 ALL_EXAMS = EXAMS + [CUET]
 BANK_EXAMS = EXAMS + CUET_IN   # every exam with questions in the bank
-CBSE = ('CBSE', 'CBSE Class 12', 'cbse', 'The Class 12 Mathematics board papers of 2026 (all 16 sets: 65/1/1 to 65/5/3 and 65(B)).', '')   # board papers: chapter pages and questions analysis (owner, 26 Dec 2026), but no exam guide and no paper wise page: has_page()
+CBSE = ('CBSE', 'CBSE Class 12', 'cbse', 'The Class 12 Mathematics board papers of 2026 (all 16 sets) and 2025 (19 sets).', '')   # board papers: chapter pages and questions analysis (owner, 26 Dec 2026), but no exam guide and no paper wise page: has_page()
 CH_EXAMS = BANK_EXAMS + ([CBSE] if 'CBSE' in STATS else [])   # exams in 'Questions by exam' and 'Year-wise trend' of a chapter page (owner, 25 Dec 2026); IIT JAM has its own syllabus and is never here
 def has_page(path): return not (path.startswith('exams/cbse/') or path.startswith('resources/paper-wise-analysis/cbse/'))
 def yr_span(s, dash='–'): return str(s['first']) if s['first'] == s['last'] else f"{s['first']}{dash}{s['last']}"   # "2026", never "2026–2026"
@@ -1105,7 +1105,7 @@ def exams_hub():
     cds = ''.join(f'<div class="cd-card"><h3><a href="{e[2]}/#dates">{exlogo(e, "../", 30)} {E(e[1])}</a></h3>{countdown(e)}</div>' for e in ALL_EXAMS if e[2] not in ('aieee', 'iit-jee'))
     crumbs = '<a href="../">Home</a> &rsaquo; <span aria-current="page">Exams</span>'
     main = f"""<p class="pg-lead">{len(CH_EXAMS)} exams · {total:,} previous-year math questions</p>
-<p>Every previous-year math question in the bank, grouped by exam. The table compares the exams at a glance. Open an exam for its date and countdown, safe scores, pattern, fees, seats and colleges. CBSE Class 12 opens its 2026 board papers.</p>
+<p>Every previous-year math question in the bank, grouped by exam. The table compares the exams at a glance. Open an exam for its date and countdown, safe scores, pattern, fees, seats and colleges. CBSE Class 12 opens its 2025 and 2026 board papers.</p>
 <h2>Exams compared</h2>
 <div class="pg-table"><table class="wide"><thead><tr><th scope="col">Exam</th><th scope="col">Conducted by</th><th scope="col">For admission to</th><th scope="col">Mode</th><th scope="col" class="num">Questions</th><th scope="col">Years</th></tr></thead><tbody>{rows}</tbody></table></div>
 <p class="pg-fine">Exam patterns change from year to year. Always check the official notification for the latest rules and dates.</p>
