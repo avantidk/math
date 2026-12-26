@@ -936,6 +936,18 @@
 "key": "IAT-2024-9-Jun-2024-9b891b"
 },
 {
+"ex": "CUET",
+"e": "CUET-UG",
+"dir": "cuet-ug",
+"p": "16 May 2024 Shift 1",
+"y": 2024,
+"path": "cuet-ug/maths-2024-16-may-shift-1",
+"head": "CUET-UG 16 May 2024 Shift 1",
+"n": 85,
+"q": 85,
+"key": "CUET-2024-16-May-2024-Shift-1-1aedaf"
+},
+{
 "ex": "NDA",
 "e": "NDA",
 "dir": "nda",

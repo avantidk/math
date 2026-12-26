@@ -151,11 +151,12 @@ function modal(title, body, buttons) {
   return close;
 }
 /* CUET-UG: a student does Section A (15 questions, compulsory) and EITHER Section B1 (Mathematics) OR Section B2 (Applied Mathematics): ask first */
-function askCuetSection() {
+function askCuetSection(any25) {
   return new Promise(res => { let done = false; const pick = (k, close) => { done = true; res(k); close(); return false; };
-    modal('Which section will you attempt?', h('p', { text: 'Section A (15 questions) is compulsory. Then choose ONE of the two sections below (35 questions each): you attempt either Section B1 or Section B2, never both.' }),
+    modal('Which section will you attempt?', h('p', { text: 'Section A (15 questions) is compulsory. Then choose ONE of the two sections below (35 questions each' + (any25 ? ', of which you answer any 25, as in the exams of 2023 and 2024' : '') + '): you attempt either Section B1 or Section B2, never both.' }),
       [{ text: 'Section B1 · Mathematics', pri: true, onclick: close => pick('B1', close) }, { text: 'Section B2 · Applied Mathematics', pri: true, onclick: close => pick('B2', close) }, { text: 'Cancel', onclick: () => { if (!done) res(null); } }]); });
 }
+const cuetAny25 = pp => +pp.qs[0].y < 2025;   /* CUET-UG 2023 and 2024: Section A (15) + any 25 of the 35 questions of B1 or B2 = 200 marks (the limit itself is "max" in the paper's paper_marking row); from 2025 all 50 are compulsory */
 const isCuetPaper = pp => pp.exam === 'CUET-UG' || pp.exam === 'CUET UG' || pp.exam === 'CUET' || /^CUET/i.test(String(pp.key || ''));
 function confirmBox(title, text, okText, bad) { return new Promise(res => modal(title, h('p', { text }), [{ text: 'Cancel', onclick: () => res(false) }, { text: okText, pri: !bad, bad, onclick: () => res(true) }])); }
 function promptBox(title, label, value) {
@@ -1253,7 +1254,7 @@ function ppToggles() {
 }
 /* the years that have papers, drawn before the question list has arrived (afterwards the years come from the papers themselves) */
 const yrs = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => b - i);
-const PAPER_YEARS = { 'JEE Main': yrs(2013, 2026), 'JEE Advanced': yrs(2013, 2026), 'IIT-JEE': yrs(2000, 2012), 'AIEEE': yrs(2002, 2012), 'KCET': yrs(2017, 2026), 'NDA': yrs(2020, 2026), 'IAT': yrs(2017, 2026), 'CBSE 12': [2026], 'CUET-UG': [2026], 'IIT JAM': yrs(2020, 2026) };
+const PAPER_YEARS = { 'JEE Main': yrs(2013, 2026), 'JEE Advanced': yrs(2013, 2026), 'IIT-JEE': yrs(2000, 2012), 'AIEEE': yrs(2002, 2012), 'KCET': yrs(2017, 2026), 'NDA': yrs(2020, 2026), 'IAT': yrs(2017, 2026), 'CBSE 12': [2026], 'CUET-UG': [2026, 2024], 'IIT JAM': yrs(2020, 2026) };
 let PP_SEL = { exam: 'JEE Main', year: 0 };   /* the exam and year last chosen in this visit (0 = none, or all years) */
 async function pagePersonal(arg) {
   const onlyPicker = /^pyq(\/|$)/.test(arg || ''), want = (onlyPicker && arg.slice(4)) || '';   /* #/modes/pyq: the paper picker alone (Previous Year Papers); #/modes/pyq/<paper key> (from the public page of a paper) shows that paper first */
@@ -1271,7 +1272,7 @@ async function pagePersonal(arg) {
     const ex = schemeExam(paper.exam), sc = SC[ex] || SC['JEE Main'], rule = mcqRule(sc);
     let qs = [], list = paper.qs, label = paper.label;   /* the real paper: its own numbering, sections and order, never shuffled or regrouped */
     if (isCuetPaper(paper)) {   /* CUET: Section A + the one B section the student chose */
-      const pick = await askCuetSection(); if (!pick) return;
+      const pick = await askCuetSection(cuetAny25(paper)); if (!pick) return;
       list = paper.qs.filter(q => { const k = String(q.sec || '').toUpperCase(); return k === 'A' || k === pick; }); label = paper.label + ' · Section A + ' + pick;
     }
     btn.disabled = true;
@@ -1319,7 +1320,7 @@ async function pagePersonal(arg) {
     papers(exam).filter(pp => !year || yOf(pp) === year).forEach(pp => { const nm = pp.qs.filter(q => !gradable(q) && !subjNoQuiz(q)).length, sj = exam !== 'CBSE 12' && pp.qs.some(q => q.t === 'Subjective');   /* a paper with subjective questions (not CBSE) cannot be a quiz: download only */
       paperBox[isWanted(pp) ? 'prepend' : 'append'](h('div', { class: 'pp-row' + (isWanted(pp) ? ' pp-want' : '') },
         h('div', { class: 'pp-rinfo' }, h('b', { text: pp.label }),
-          h('small', { text: (isCuetPaper(pp) ? '50 questions (Section A + B1 or B2, your choice)' : anyFive(pp) ? '30 questions (Section A: 20, Section B: any 5 of 10)' : orUnits(pp.qs).length + ' questions') + ' · ' + sc.duration_min + ' min' + (sc.rules && +sc.rules.reading_min ? ' + ' + sc.rules.reading_min + ' min reading' : '') + ' · ' + paperMarks(exam, pp.qs[0].y, pp.qs[0].p, sc) }), sj ? h('small', { class: 'pp-note', text: 'This paper contains subjective questions and can\u2019t be used as a quiz test. Download this paper.' }) : nm ? h('small', { class: 'pp-note', text: nm + ' not auto-marked (no answer key to mark)' }) : null),
+          h('small', { text: (isCuetPaper(pp) ? cuetAny25(pp) ? '40 questions (Section A: 15 + any 25 of 35 in B1 or B2, your choice)' : '50 questions (Section A + B1 or B2, your choice)' : anyFive(pp) ? '30 questions (Section A: 20, Section B: any 5 of 10)' : orUnits(pp.qs).length + ' questions') + ' · ' + sc.duration_min + ' min' + (sc.rules && +sc.rules.reading_min ? ' + ' + sc.rules.reading_min + ' min reading' : '') + ' · ' + paperMarks(exam, pp.qs[0].y, pp.qs[0].p, sc) }), sj ? h('small', { class: 'pp-note', text: 'This paper contains subjective questions and can\u2019t be used as a quiz test. Download this paper.' }) : nm ? h('small', { class: 'pp-note', text: nm + ' not auto-marked (no answer key to mark)' }) : null),
         h('div', { class: 'pp-ract' },
           h('button', { type: 'button', class: 'pp-pdf', title: 'Download or share this paper', 'aria-label': 'Download or share ' + pp.label, 'aria-haspopup': 'menu', html: IC.share, onclick: e => paperMenu(e.currentTarget, pp) }),
           sj ? null : h('button', { type: 'button', class: 'btn pri pp-att', title: 'Opens the instructions first; the timer starts when you press Start', onclick: e => startPaper(pp, e.currentTarget) }, 'Attempt Now')))); });

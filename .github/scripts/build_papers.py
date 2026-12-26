@@ -69,7 +69,7 @@ def rule_of(r, sch):
 
 
 def max_marks(rs, sch):
-    if rs[0]['exam'] == 'CUET-UG': return 250.0
+    if rs[0]['exam'] == 'CUET-UG': return 250.0 if rs[0]['year'] >= 2025 else 200.0   # 2023 and 2024: 15 + any 25 of 35 = 40 answers
     tot, cnt, seen = 0, {}, set()
     for r in rs:
         k = re.sub(r'(Q\d+)[AB]$', r'\1', r['id']) if r['exam'] == 'CBSE' else r['id']
@@ -240,7 +240,7 @@ def sheet(p, slug_of):
     t = time_text(p); note = str(rs[0].get('paper_note') or '')
     if not note and p['sch'] and not (heads and all(notes.get(s) for s in secs)): note = marking_line(rs, p['sch'])
     if ex == 'CBSE': note = '38 questions in five sections. All questions are compulsory; where a question has an OR, answer only one of the two. There is no negative marking.'
-    facts = [('Time', t + (' (Maths part)' if part and t else '')), ('Maximum marks', num(p['max']) if p['max'] else ''), ('Questions', str(p['n']) + (' (answer 50)' if ex == 'CUET-UG' else ' (answer 25)' if ex == 'JEE Main' and p['n'] == 30 and 2021 <= p['y'] <= 2024 else ''))]
+    facts = [('Time', t + (' (Maths part)' if part and t else '')), ('Maximum marks', num(p['max']) if p['max'] else ''), ('Questions', str(p['n']) + (f" (answer {50 if p['y'] >= 2025 else 40})" if ex == 'CUET-UG' else ' (answer 25)' if ex == 'JEE Main' and p['n'] == 30 and 2021 <= p['y'] <= 2024 else ''))]
     # the same head as the dashboard's exported papers (owner's order, 26 Dec 2026, v1221): logos, "JEE Main 2026" over "6 April 2026 · Shift 1", Mathematics
     small = re.sub(r'^\((.*)\)$', r'\1', re.sub(rf'^{p["y"]}\b,?\s*', '', p['long']).strip()); small = re.sub(r'(\d{4}) (Shift|\()', r'\1 · \2', small)
     small = re.sub(r'^(\d(?: & \d)?) \d{4} · \((.*)\)$', r'NDA \1 · \2', small) if ex == 'NDA' else small
