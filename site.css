@@ -666,7 +666,7 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:76px}
 .cd-done .cd-n{display:none}
 .cd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px;margin:12px 0 22px}
 .cd-card h3{margin:0 0 6px;font:700 16px var(--body)}.cd-card h3 a{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy)}
-.cd-card .cd{margin:0;height:calc(100% - 34px)}
+.cd-card{display:flex;flex-direction:column}.cd-card .cd{margin:0;flex:1}
 .dt-h{margin:20px 0 8px!important;font:700 17px var(--body)!important}
 .dt-tbl td b{color:var(--navy)}
 .bulletin{margin:14px 0!important}

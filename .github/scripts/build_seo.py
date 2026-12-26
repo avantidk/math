@@ -1091,17 +1091,21 @@ def redirect_page(to, depth, name, alt=None):
 
 def exams_hub():
     total = sum(STATS[e[0]]['questions'] for e in CH_EXAMS)
-    title = pick_title('Exams: JEE Main, JEE Advanced, KCET, NDA, IAT, CUET-UG', 'Exams: JEE Main, Advanced, KCET, NDA, IAT, CUET-UG')
-    desc = compose('Compare JEE Main, JEE Advanced, IIT-JEE, AIEEE, KCET, NDA, IAT and CUET-UG: who conducts each exam, what it is for and the mode.',
+    title = pick_title('Exams: JEE Main, Advanced, KCET, NDA, IAT, CUET-UG, CBSE', 'Exams: JEE Main, Advanced, KCET, NDA, IAT, CUET-UG')
+    desc = compose('Compare JEE Main, JEE Advanced, IIT-JEE, AIEEE, KCET, NDA, IAT, CUET-UG and CBSE: who conducts each exam, what it is for and the mode.',
                    f'{total:,} past math questions.', 'Free on अंक-IT.')
     rows = ''.join(f'<tr><td class="exn">{exlogo(e, "../", 38)}<a href="{e[2]}/">{E(e[1])}</a></td><td>{E(SHORT[e[0]][0])}</td><td>{E(SHORT[e[0]][1])}</td><td>{E(SHORT[e[0]][2])}</td>'
                    f'<td class="num">{STATS[e[0]]["questions"]:,}</td><td>{STATS[e[0]]["first"]}–{STATS[e[0]]["last"]}</td></tr>' for e in EXAMS)
     rows += f'<tr><td class="exn">{exlogo(CUET, "../", 38)}<a href="cuet/">{E(CUET[1])}</a></td><td>{E(SHORT["CUET"][0])}</td><td>{E(SHORT["CUET"][1])}</td><td>{E(SHORT["CUET"][2])}</td><td class="num">{STATS["CUET"]["questions"]:,}</td><td>{yr_span(STATS["CUET"])}</td></tr>' if CUET_IN else ''
     cards = ''.join(f'<li><a href="{e[2]}/">{E(e[1])}</a><span>{E(e[3])}</span><span>{E(exam_meta(e))}</span></li>' for e in ALL_EXAMS)
+    if CBSE in CH_EXAMS:   # no exam guide: CBSE opens its question papers (owner, 26 Dec 2026)
+        c = STATS['CBSE']; pp = '../cbse/maths-question-papers/'
+        rows += f'<tr><td class="exn">{exlogo(CBSE, "../", 38)}<a href="{pp}">{E(CBSE[1])}</a></td><td>CBSE</td><td>Class 12 board certificate</td><td>Pen and paper</td><td class="num">{c["questions"]:,}</td><td>{yr_span(c)}</td></tr>'
+        cards += f'<li><a href="{pp}">{E(CBSE[1])}</a><span>{E(CBSE[3])}</span><span>{E(exam_meta(CBSE))}</span></li>'
     cds = ''.join(f'<div class="cd-card"><h3><a href="{e[2]}/#dates">{exlogo(e, "../", 30)} {E(e[1])}</a></h3>{countdown(e)}</div>' for e in ALL_EXAMS if e[2] not in ('aieee', 'iit-jee'))
     crumbs = '<a href="../">Home</a> &rsaquo; <span aria-current="page">Exams</span>'
-    main = f"""<p class="pg-lead">{len(ALL_EXAMS)} exams · {total:,} previous-year math questions</p>
-<p>Every previous-year math question in the bank, grouped by exam. The table compares the exams at a glance. Open an exam for its date and countdown, safe scores, pattern, fees, seats and colleges.</p>
+    main = f"""<p class="pg-lead">{len(CH_EXAMS)} exams · {total:,} previous-year math questions</p>
+<p>Every previous-year math question in the bank, grouped by exam. The table compares the exams at a glance. Open an exam for its date and countdown, safe scores, pattern, fees, seats and colleges. CBSE Class 12 opens its 2026 board papers.</p>
 <h2>Exams compared</h2>
 <div class="pg-table"><table class="wide"><thead><tr><th scope="col">Exam</th><th scope="col">Conducted by</th><th scope="col">For admission to</th><th scope="col">Mode</th><th scope="col" class="num">Questions</th><th scope="col">Years</th></tr></thead><tbody>{rows}</tbody></table></div>
 <p class="pg-fine">Exam patterns change from year to year. Always check the official notification for the latest rules and dates.</p>
@@ -1113,7 +1117,7 @@ def exams_hub():
 {cta(1, "Pick an exam, open its papers shift by shift and practise with full solutions. Starting is free.", cur='exams/')}"""
     body = band(crumbs, "Exams we cover") + '\n' + grid(main, 1)
     ld = [{'@context': 'https://schema.org', '@type': 'ItemList', 'name': 'Exams', 'itemListElement': [
-            {'@type': 'ListItem', 'position': k + 1, 'name': e[1], 'url': exam_url(e)} for k, e in enumerate(ALL_EXAMS)]}]
+            {'@type': 'ListItem', 'position': k + 1, 'name': e[1], 'url': f'{SITE}/cbse/maths-question-papers/' if e is CBSE else exam_url(e)} for k, e in enumerate(CH_EXAMS)]}]
     return page(title, desc, f'{SITE}/exams/', body, 1, ld)
 
 # ---------- About, Contact, Privacy, Terms ----------

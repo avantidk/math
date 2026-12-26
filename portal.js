@@ -1254,7 +1254,7 @@ function ppToggles() {
 }
 /* the years that have papers, drawn before the question list has arrived (afterwards the years come from the papers themselves) */
 const yrs = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => b - i);
-const PAPER_YEARS = { 'JEE Main': yrs(2013, 2026), 'JEE Advanced': yrs(2013, 2026), 'IIT-JEE': yrs(2000, 2012), 'AIEEE': yrs(2002, 2012), 'KCET': yrs(2017, 2026), 'NDA': yrs(2020, 2026), 'IAT': yrs(2017, 2026), 'CBSE 12': [2026], 'CUET-UG': [2026, 2024], 'IIT JAM': yrs(2020, 2026) };
+const PAPER_YEARS = { 'JEE Main': yrs(2013, 2026), 'JEE Advanced': yrs(2013, 2026), 'IIT-JEE': yrs(2000, 2012), 'AIEEE': yrs(2002, 2012), 'KCET': yrs(2017, 2026), 'NDA': yrs(2020, 2026), 'IAT': yrs(2017, 2026), 'CBSE 12': [2026], 'CUET-UG': [2026, 2024, 2023], 'IIT JAM': yrs(2020, 2026) };
 let PP_SEL = { exam: 'JEE Main', year: 0 };   /* the exam and year last chosen in this visit (0 = none, or all years) */
 async function pagePersonal(arg) {
   const onlyPicker = /^pyq(\/|$)/.test(arg || ''), want = (onlyPicker && arg.slice(4)) || '';   /* #/modes/pyq: the paper picker alone (Previous Year Papers); #/modes/pyq/<paper key> (from the public page of a paper) shows that paper first */

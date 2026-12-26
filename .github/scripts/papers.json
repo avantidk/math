@@ -1272,6 +1272,54 @@
 "key": "IAT-2023-17-Jun-2023-3e15fd"
 },
 {
+"ex": "CUET",
+"e": "CUET-UG",
+"dir": "cuet-ug",
+"p": "15 Jun 2023 Shift 2",
+"y": 2023,
+"path": "cuet-ug/maths-2023-15-june-shift-2",
+"head": "CUET-UG 15 Jun 2023 Shift 2",
+"n": 85,
+"q": 85,
+"key": "CUET-2023-15-Jun-2023-Shift-2-1fdfa4"
+},
+{
+"ex": "CUET",
+"e": "CUET-UG",
+"dir": "cuet-ug",
+"p": "30 May 2023 Shift 3",
+"y": 2023,
+"path": "cuet-ug/maths-2023-30-may-shift-3",
+"head": "CUET-UG 30 May 2023 Shift 3",
+"n": 85,
+"q": 85,
+"key": "CUET-2023-30-May-2023-Shift-3-f4195b"
+},
+{
+"ex": "CUET",
+"e": "CUET-UG",
+"dir": "cuet-ug",
+"p": "23 May 2023 Shift 3",
+"y": 2023,
+"path": "cuet-ug/maths-2023-23-may-shift-3",
+"head": "CUET-UG 23 May 2023 Shift 3",
+"n": 85,
+"q": 85,
+"key": "CUET-2023-23-May-2023-Shift-3-8d8479"
+},
+{
+"ex": "CUET",
+"e": "CUET-UG",
+"dir": "cuet-ug",
+"p": "22 May 2023 Shift 3",
+"y": 2023,
+"path": "cuet-ug/maths-2023-22-may-shift-3",
+"head": "CUET-UG 22 May 2023 Shift 3",
+"n": 85,
+"q": 85,
+"key": "CUET-2023-22-May-2023-Shift-3-3d3f8d"
+},
+{
 "ex": "KCET",
 "e": "KCET",
 "dir": "kcet",
