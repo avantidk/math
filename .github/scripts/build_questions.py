@@ -127,6 +127,7 @@ def raw_html(strings):
         t = re.sub(r'\\\(.*?\\\)|\\\[.*?\\\]', lambda m: re.sub(r'\s*\n\s*', ' ', m.group(0)), str(t or ''), flags=re.S)   # a formula stored over several lines stays one formula (a <br> inside it would break it)
         t = html.escape(re.sub(r'^\s*Para(graph)?:\s*', '', str(t or '')), quote=False)   # the bank's internal "Para:" marker is never shown (owner: no PARA word outside the box)
         t = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', t)
+        t = re.sub(r'\{\{graph:([a-z0-9-]+)\}\}', r'<img class="opt-fig" src="/img/opt/\1.svg" width="230" height="170" alt="Graph">', t)   # a small graph inside an option
         out.append(t.replace('\n', '<br>'))
     return out
 
@@ -651,6 +652,7 @@ if __name__ == '__main__':
         got = set(ids); had = {v['id'] for v in man.values()}
         ids += [i for c in HOME if os.path.exists(os.path.join(work, 'pyq', c + '.json')) for i in select_ids(work, c) if i in had and i not in got]
     if full: ids += [i for c in CUET_ONLY if os.path.exists(os.path.join(work, 'pyq', c + '.json')) for i in select_ids(work, c) if i.startswith('CUET') and i not in set(ids)]
+    if full: ids += [i for i in select_ids(work, '12M25') if i.startswith('CBSE') and i not in set(ids)]   # CBSE linear programming: every question of a CBSE paper has its Solution page (owner, 26 Dec 2026)
     old_man = dict(man)
     if full: man = {}
     for i in ids:   # first the facts of every page of this run (so "similar questions" can point to pages built later in the same run)

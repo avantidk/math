@@ -231,9 +231,10 @@ def sheet(p, slug_of):
                    + (f'<a class="pq-sol" href="/q/{sl}" target="_blank" rel="noopener">Solution<span class="pq-vh"> of question {nos[i]}</span> &rsaquo;</a>' if sl else '') + '</div></div>')
         klab = lab.rstrip('.') or f'{nos[i]} OR'
         if written:
-            if sl: key.append(f'<li><b>{klab}</b><a href="/q/{sl}" target="_blank" rel="noopener">solution</a></li>')
-            else:   # no page of its own (linear programming): the final results, i.e. the correct statements stored with the question
-                longk.append(f'<li><b>{klab}</b><span>{"; ".join(text(r["options"]["ABCDEFGH".index(c)]) for c in str(r["answer"]).replace(" ", "").split(","))}</span></li>')
+            # linear programming: the maximum / minimum value itself stands in the key (owner, 26 Dec 2026); same rule as lppValue() in teacher.b870.js
+            lp = re.search(r'(?:value of .*? is|relation is) (\\\(.*?\\\))', str(r['options']['ABCD'.index(r['answer'])])) if r['chapter_code'] == '12M25' and str(r['answer']) in tuple('ABCD') else None
+            if not sl and not lp: raise SystemExit(f'build_papers: {r["id"]} has neither a page nor a value for the answer key')
+            key.append(f'<li><b>{klab}</b><span>{text(lp[1])}</span></li>' if lp else f'<li><b>{klab}</b><a href="/q/{sl}" target="_blank" rel="noopener">solution</a></li>')
         else:
             a = key_text(r); (longk if p['written'] or len(Q.plain_start(a, 999)[0]) > 16 or len(a) > 60 else key).append(f'<li><b>{klab}</b><span>{text(a)}</span></li>')
     if heads: out.append('</section>')

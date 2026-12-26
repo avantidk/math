@@ -68,67 +68,67 @@
 "2026-12-26"
 ],
 "cbse/maths-2026-65-1-1": [
-"74c6f45a7321",
+"9f85a648ced5",
 "2026-12-26"
 ],
 "cbse/maths-2026-65-1-2": [
-"c8241cc2bf03",
+"068bf543a926",
 "2026-12-26"
 ],
 "cbse/maths-2026-65-1-3": [
-"286a595030b1",
+"db49e13e79be",
 "2026-12-26"
 ],
 "cbse/maths-2026-65-2-1": [
-"d7babd617028",
+"f4f68fc4e2be",
 "2026-12-26"
 ],
 "cbse/maths-2026-65-2-2": [
-"60528e730748",
+"46b85fd6a913",
 "2026-12-26"
 ],
 "cbse/maths-2026-65-2-3": [
-"9eaa4e5c5969",
+"dc4c85d4191b",
 "2026-12-26"
 ],
 "cbse/maths-2026-65-3-1": [
-"8f83b7b0b121",
+"09ef32e40e98",
 "2026-12-26"
 ],
 "cbse/maths-2026-65-3-2": [
-"69e8818e7af3",
+"f42b0c0ac60b",
 "2026-12-26"
 ],
 "cbse/maths-2026-65-3-3": [
-"e980d7c454f7",
+"176a3886a6bf",
 "2026-12-26"
 ],
 "cbse/maths-2026-65-4-1": [
-"8de1a5997934",
+"65e25970add6",
 "2026-12-26"
 ],
 "cbse/maths-2026-65-4-2": [
-"352a95c1bd7a",
+"d875dc440439",
 "2026-12-26"
 ],
 "cbse/maths-2026-65-4-3": [
-"c66c3b529b73",
+"5d63a178e2a7",
 "2026-12-26"
 ],
 "cbse/maths-2026-65-5-1": [
-"daf548d425ca",
+"23125c1fa508",
 "2026-12-26"
 ],
 "cbse/maths-2026-65-5-2": [
-"9d23c2d9d488",
+"09af8af18735",
 "2026-12-26"
 ],
 "cbse/maths-2026-65-5-3": [
-"48214a84b235",
+"952789b8106a",
 "2026-12-26"
 ],
 "cbse/maths-2026-65-b": [
-"08c046cbad95",
+"5abeb1fc48e0",
 "2026-12-26"
 ],
 "cbse/maths-question-papers": [
@@ -1984,7 +1984,7 @@
 "2026-12-26"
 ],
 "q/consider-the-following-system-of-linear-inequalities-and-the-inequalities-lies-in-8e0219": [
-"37d7e506ff88",
+"3cecf035d46d",
 "2026-12-26"
 ],
 "q/consider-the-following-three-statements-for-the-function-iii-is-decreasing-in-then-b9d17f": [
@@ -2801,10 +2801,6 @@
 ],
 "q/if-3-x-4-7-x-6-3-2-1-then-67aa0c": [
 "61367fba7df1",
-"2026-12-26"
-],
-"q/if-3-x-x-1-3-2-4-1-then-x-is-equal-to-e7a58f": [
-"ed504835e2a6",
 "2026-12-26"
 ],
 "q/if-a-0-1-0-0-then-a-1999-is-equal-to-dd396a": [
@@ -3783,10 +3779,6 @@
 "69a6b72934e6",
 "2026-12-26"
 ],
-"q/if-is-square-matrix-of-order-then-is-equal-to-f3b2a5": [
-"05817440f763",
-"2026-12-26"
-],
 "q/if-is-square-matrix-of-order-then-match-list-from-the-options-given-below-ededd3": [
 "06dd072144bb",
 "2026-12-26"
@@ -3945,10 +3937,6 @@
 ],
 "q/if-matrix-has-elements-then-it-can-be-scalar-from-the-options-given-below-08e796": [
 "c0ba00adc465",
-"2026-12-26"
-],
-"q/if-matrix-is-both-symmetric-and-skew-symmetric-then-230d5b": [
-"034e5776bfe4",
 "2026-12-26"
 ],
 "q/if-matrix-is-expressed-as-the-sum-of-symmetric-the-symmetric-matrix-will-be-2b2581": [
@@ -8991,6 +8979,10 @@
 "b05c94d5a4f4",
 "2026-12-26"
 ],
+"q/solve-the-following-linear-programming-problem-graphically-minimize-subject-to-the-7b5192": [
+"663b10af3625",
+"2026-12-26"
+],
 "q/spherical-iron-ball-in-radius-is-coated-with-layer-thickness-of-ice-decreases-is-9f81ed": [
 "61cb779d453f",
 "2026-12-26"
@@ -9495,6 +9487,10 @@
 "11fac3d5a09d",
 "2026-12-26"
 ],
+"q/the-degree-of-an-objective-function-of-linear-programming-problem-is-32f5df": [
+"dfd2aa34ea71",
+"2026-12-26"
+],
 "q/the-degree-of-the-differential-equation-is-a16432": [
 "0df118ac4ad0",
 "2026-12-26"
@@ -9693,6 +9689,10 @@
 ],
 "q/the-feasible-region-of-an-lpp-is-bounded-region-from-the-options-given-below-f7a5d6": [
 "af9eed2c0c5b",
+"2026-12-26"
+],
+"q/the-feasible-region-of-linear-programming-problem-with-the-minimum-value-of-is-27cb58": [
+"7f8cb7d6d370",
 "2026-12-26"
 ],
 "q/the-feasible-region-represented-by-the-constraints-of-an-lpp-is-53e8be": [

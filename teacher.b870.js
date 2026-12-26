@@ -655,6 +655,8 @@ const synPos = q => { const s = ((typeof BANK !== 'undefined' && BANK && BANK.sy
 const topicOrder = qs => { const L = qs.filter(Boolean); return L.map((q, i) => ({ q, i })).sort((a, b) => chOrder(a.q.cc) - chOrder(b.q.cc) || (topicName(a.q) === 'Other topics') - (topicName(b.q) === 'Other topics') || synPos(a.q) - synPos(b.q) || topicName(a.q).localeCompare(topicName(b.q)) || a.i - b.i).map(x => x.q); };
 function topicHeads(out) { let last = null; out.forEach(c => { const t = topicName(c); if (t !== last) { last = t; if (!c.head) c.head = t; } delete c._no; delete c._lab; }); return out; }
 const noParaWord = c => Object.assign(c, { q: String(c.q == null ? '' : c.q).replace(/^\s*Para(graph)?:\s*/i, '') });   /* PowerPoint (one question per slide): the stem stays on the slide, the internal "Para:" marker never (office.js prints the text as it is) */   /* never printed: the "Para:" marker; JEE Advanced and practice questions get the box */
+/* CBSE linear programming (written answer): the answer key prints the maximum / minimum value itself (owner, 26 Dec 2026); same rule in build_papers.py */
+const lppValue = c => { const L = 'ABCD'.indexOf(String(c.a || '').trim()); if (c.cc !== '12M25' || L < 0) return ''; const m = /(?:value of .*? is|relation is) (\\\(.*?\\\))/.exec(String((c.o || [])[L] || '')); return m ? m[1] : ''; };
 function paperQs(list, noPara) {
   const qs = list.filter(Boolean);
   const ps = new Set(qs.map(q => q.ps || q.p || '')), paperSec = ps.size === 1 && !ps.has('') && qs.some(q => q.s === 'P' && q.sec),   /* section headings only in ONE whole paper (a mix of papers has no sections) */ nos = qs.map(q => { const r = recOf(q.i); const v = r && r.qno != null ? String(r.qno).trim() : (q.qn != null ? String(q.qn) : String(q.n == null ? '' : q.n).trim());   /* the record, else the number the question list carries */ return /^\d{1,3}$/.test(v) ? +v : NaN; });
@@ -669,7 +671,7 @@ function paperQs(list, noPara) {
     /* INSTRUCTIONS (owner's order): a JEE Advanced paper shows each section's instructions under that section's heading (section_note, on the first question of the section);
        every other paper shows its instructions once, at the very start (paper_note, on its first question). Both come from the paper's records. */
     { const rec = recOf(q.i); if (rec) { if (c.head && rec.section_note) c.note = String(rec.section_note); if (rec.paper_note && !k) c.pnote = String(rec.paper_note); } }
-    if (q.e === 'CBSE' && /^[B-E]$/.test(String(q.sec || '').trim())) { c.o = []; c.a = ''; }   /* their "answers" are letters of those steps */
+    if (q.e === 'CBSE' && /^[B-E]$/.test(String(q.sec || '').trim())) { const lp = lppValue(c); c.o = []; c.a = lp; }   /* their "answers" are letters of those steps */
     if (own) { c._no = nos[k]; if (k && nos[k] === nos[k - 1]) { if (q.e === 'CBSE') c._or = 1; else c._sub = 1; } }   /* an OR choice only in CBSE; elsewhere the same number is the parts (a), (b) of one question */
     return c;
   });
@@ -1795,7 +1797,7 @@ function solPart(q, sv, F) {
   const id = q.i;
   let t = String((typeof sv === 'string' ? sv : sv.t) || ''), f = typeof sv === 'string' ? null : (sv.f || null);
   if (/\{\{solfig\}\}/.test(t)) { const v = F[id + '#sol'], ok = hasFig(v); let n = 0; if (ok) f = v; t = t.replace(/\s*\{\{solfig\}\}\s*/g, () => (ok && !n++ ? '\n{{figure}}\n' : '\n')); }
-  if (q.e === 'CBSE' && !(q.o || []).length) t = t.replace(/\s*Hence, statements? [^\n]* (?:is|are) correct\.\s*$/, '');   /* written-answer sections are printed without the statements (A) to (D) of the online test */
+  if (q.e === 'CBSE' && !(q.o || []).length) t = t.replace(/\s*Hence, (?:statements? [^\n]* (?:is|are) correct|option \([A-D]\) is correct)\.\s*$/, '');   /* written-answer sections are printed without the statements (A) to (D) of the online test */
   return { t: t.trim(), f };
 }
 async function explItems(pages) {

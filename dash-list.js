@@ -14,7 +14,7 @@ const ICON = { bm: svg('<path d="M6 3.5h12v17l-6-4.2-6 4.2z"/>'), warn: svg('<pa
   test: svg('<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4"/>'), sort: svg('<path d="M7 4v16M7 20l-3-3M7 20l3-3M17 20V4M17 4l-3 3M17 4l3 3"/>') };
 
 /* ---------- maths in text: \( inline \) and \[ display \], line breaks kept ---------- */
-const plainTxt = x => esc(x).replace(/\n/g, '<br>');
+const plainTxt = x => esc(x).replace(/\{\{graph:([a-z0-9-]+)\}\}/g, '<img class="opt-fig" src="/img/opt/$1.svg" width="230" height="170" alt="Graph">').replace(/\n/g, '<br>');   /* {{graph:name}} in an option = the small picture img/opt/name.svg (CBSE linear programming, owner, 26 Dec 2026) */
 const prose = (t, stem) => window.AvantiMathFit && window.AvantiMathFit.prose ? window.AvantiMathFit.prose(t, stem) : t;
 function richBase(t, stem) {
   /* a display formula stands on its own line: no extra empty line before or after it */
