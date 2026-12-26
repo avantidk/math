@@ -371,7 +371,7 @@ function buildQuestion(env, x, o) {
   o = o || {}; x = x || {};
   if (x.question == null && x.q != null) x = { id: x.id || x.i, question: x.q, options: x.o, answer: x.a, type: x.type || x.t, figure: x.f || x.figure };
   const id = String(o.id || x.id || ''), box = h('div', { class: 'dl-d' }), type = x.type || 'MCQ', onAnswer = typeof o.onAnswer === 'function' ? o.onAnswer : () => {};
-  /* SUBJECTIVE questions (proofs, expressions, written answers): no answer box. A CBSE written question (Sections B to E) keeps its made-up options only in the online test (a report keeps them
+  /* SUBJECTIVE questions (proofs, expressions, written answers): no answer box. A CBSE written question (Sections B to E) had made-up options until 26 Dec 2026 (a report of an old test keeps them
      too, it shows what the student ticked); in the lists it is shown without options. Nothing here changes the test screen. */
   const cbseWritten = x.exam === 'CBSE' || /^CBSE/i.test(String(x.exam || '')) ? /^[B-E]$/i.test(String(x.section || '')) : false;
   const hideOpts = !o.reveal && cbseWritten, noBox = (x.type || x.t) === 'Subjective' || (x.type || x.t) === 'Comprehension' && cbseWritten || hideOpts;

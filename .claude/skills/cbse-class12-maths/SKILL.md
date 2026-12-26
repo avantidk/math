@@ -51,6 +51,5 @@ Internal assessment: 20 marks (outside the 80).
 - 20% (16 marks): Analysing, Evaluating and Creating (includes case-based and Assertion-Reason questions)
 
 ## How this site uses it
-- The database scheme `CBSE 12` in `supabase/schema.sql` (table `marking_schemes`): sections A 20 x 1, B 5 x 2, C 6 x 3, D 4 x 5, E 3 x 4 = 38 questions, 80 marks, 180 minutes, no negative marking. Questions carry `sec` = A to E.
-- In a CBSE mock the sections stay in order A, B, C, D, E, and questions are shuffled only inside a section (see `portal.js`, `modeFull`).
-- Sections B to E are written-answer sections; on this site they are shown as 4 options (or several correct options) made from the solutions, and each question keeps its section letter.
+- The database scheme `CBSE 12` in `supabase/schema.sql` (table `marking_schemes`): a TEST is Section A only: 20 MCQs, 20 marks, 30 minutes, no negative marking (owner, 26 Dec 2026). Questions carry `sec` = A to E.
+- Sections B to E are written questions: stored as `Subjective` without options, never part of a test; the whole paper is a download.

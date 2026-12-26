@@ -837,7 +837,7 @@ function paperInfo(x) {
    options with letters A to D, or A to E when the question has 5 options (MSQ can have up to 5 correct) */
 const NUM_ANS = /^(-?\d+(?:\.\d+)?(\s+or\s+-?\d+(?:\.\d+)?)*|-?\d+(?:\.\d+)?\s*to\s*-?\d+(?:\.\d+)?)$/i;
 const GRADE_T = ['MCQ', 'MSQ', 'Matching', 'Comprehension', 'Subjective'];
-const subjNoQuiz = q => !!q && q.t === 'Subjective' && !/^CBSE/i.test(String(q.ex || q.exam || q.e || ''));   /* owner's rule: only CBSE gets made-up options, so only CBSE subjective questions can be marked */
+const subjNoQuiz = q => !!q && q.t === 'Subjective';   /* owner's rule (26 Dec 2026): written questions are never part of a test, in CBSE and ISC too */
 const gradable = q => { if (subjNoQuiz(q)) return false; if (q && q.g != null) return !!q.g && (q.t === 'Numerical' || GRADE_T.includes(q.t));   /* from the index: g = the answer key can be marked (same rule) */
   if (!q || !q.a) return false; const a = String(q.a).trim(), n = (q.o || []).length; if (/^BONUS$/i.test(a)) return true; if (q.t === 'Numerical') return NUM_ANS.test(a);
   return (q.t === 'MCQ' || q.t === 'MSQ' || q.t === 'Matching' || q.t === 'Comprehension' || q.t === 'Subjective') && n > 0 && (n >= 5 ? /^[A-E](,[A-E])*$/ : /^[A-D](,[A-D])*$/).test(a.replace(/\s+/g, '')); };
@@ -1151,8 +1151,8 @@ const SCHEME_FALLBACK = {
   'IAT': { duration_min: 50, n_questions: 15, rules: { types: { MCQ: { c: 4, w: 1 } }, mix: { MCQ: 15 } } },
   'CUET': { duration_min: 60, n_questions: 50, rules: { types: { MCQ: { c: 5, w: 1 } }, mix: { MCQ: 50 } } },
   'IIT JAM': { duration_min: 180, n_questions: 60, rules: { types: { MCQ: { c: 1, w: 0.33 }, MSQ: { c: 2, w: 0 }, Numerical: { c: 1, w: 0 } }, sections: { A1: { c: 1, w: 0.33 }, A2: { c: 2, w: 0.67 }, B: { c: 2, w: 0 }, C1: { c: 1, w: 0 }, C2: { c: 2, w: 0 } }, mix: { MCQ: 30, MSQ: 10, Numerical: 20 } } },
-  'ISC 12': { duration_min: 180, n_questions: 22, rules: { types: { MCQ: { c: 1, w: 0 } }, sections: { A: { c: 2, w: 0 } }, reading_min: 15, mix: { MCQ: 14 } } },   /* a written paper: read and download only, never a test */
-  'CBSE 12': { duration_min: 180, n_questions: 38, rules: { types: { MCQ: { c: 1, w: 0 }, MSQ: { c: 1, w: 0 } }, sections: { A: { c: 1, w: 0 }, B: { c: 2, w: 0, pp: true }, C: { c: 3, w: 0, pp: true }, D: { c: 5, w: 0, pp: true }, E: { c: 4, w: 0, pp: true } }, reading_min: 5, mix: { A: 20, B: 5, C: 6, D: 4, E: 3 } } } };
+  'ISC 12': { duration_min: 24, n_questions: 16, rules: { types: { MCQ: { c: 1, w: 0 } }, mix: { MCQ: 16 } } },   /* CBSE and ISC: the test is the MCQs of the paper (owner, 26 Dec 2026); the whole paper is a download */
+  'CBSE 12': { duration_min: 30, n_questions: 20, rules: { types: { MCQ: { c: 1, w: 0 } }, sections: { A: { c: 1, w: 0 } }, mix: { A: 20 } } } };
 let SCHEMES = null;
 async function schemes() {
   if (SCHEMES) return SCHEMES;
@@ -1174,6 +1174,7 @@ const markText = sc => {
 const paperMarks = (exam, year, paper, sc) => {
   const y = +year, m = (c, w) => '+' + c + (w ? ' / \u2212' + w : ''), p = String(paper || '');
   if (exam === 'AIEEE') return [2005, 2006, 2009, 2010].includes(y) ? 'marks differ by question' : y <= 2008 ? m(3, 1) : m(4, 1);
+  if (exam === 'CBSE 12' || exam === 'ISC 12') return '1 mark each';   /* the online test: the MCQs */
   if (exam === 'IAT' && y <= 2022) return m(3, 0.75);
   if (exam === 'JEE Main' && (y === 2020 || y === 2021)) return m(4, 1) + ' (numerical ' + m(4) + ')';
   if (exam === 'IIT-JEE') {
@@ -1269,6 +1270,7 @@ async function pagePersonal(arg) {
   let exam = PP_SEL.exam, year = PP_SEL.year; const byExam = {}, papers = e => byExam[e] || (byExam[e] = papersOf(B, e));
   const paperBox = h('div', { class: 'pp-rows' }), examBar = h('div', { class: 'pp-exgrid', role: 'group', 'aria-label': 'Exam' }), yearBar = h('div', { class: 'pp-years', role: 'group', 'aria-label': 'Year' });
   const anyFive = pp => pp.qs.length === 30 && pp.qs[0].y >= 2021 && pp.qs[0].y <= 2024 && schemeExam(exam) === 'JEE Main';   /* JEE Main 2021 to 2024: 20 MCQ + any 5 of 10 numerical questions = 100 marks (the paper's own scheme sets the limit) */
+  const mcqOnly = pp => pp.exam === 'CBSE 12' || pp.exam === 'ISC 12', mcqsOf = pp => pp.qs.filter(q => q.t === 'MCQ' && gradable(q));   /* board papers (owner, 26 Dec 2026): the online test has only the MCQs; the whole paper is a download */
   const startPaper = async (paper, btn) => {
     const ex = schemeExam(paper.exam), sc = SC[ex] || SC['JEE Main'], rule = mcqRule(sc);
     let qs = [], list = paper.qs, label = paper.label;   /* the real paper: its own numbering, sections and order, never shuffled or regrouped */
@@ -1276,11 +1278,12 @@ async function pagePersonal(arg) {
       const pick = await askCuetSection(cuetAny25(paper)); if (!pick) return;
       list = paper.qs.filter(q => { const k = String(q.sec || '').toUpperCase(); return k === 'A' || k === pick; }); label = paper.label + ' · Section A + ' + pick;
     }
+    if (mcqOnly(paper)) list = mcqsOf(paper);
     btn.disabled = true;
     try {
       await fillQs(list, { paper: (paper.qs.find(q => q.ps) || {}).ps });   /* only this paper's file */
       qs = orUnits(paperOrder(list)).map(u => tq(u.a, ex, u.b, { paper: true }));
-      const r = await rpc('create_personal_test', { p_title: ex === 'CBSE 12' ? 'Class 12 CBSE Math Exam ' + (paper.qs[0].y || '') + ' (' + String(paper.qs[0].p).replace(/^CBSE\.12\.\d{4}\./, '') + ')' : label, p_duration_min: null, p_marks_correct: rule.c, p_marks_wrong: rule.w, p_questions: qs, p_paper_key: (paper.qs.find(q => q.ps) || {}).ps || paper.key, p_audience: 'self', p_exam: ex });
+      const r = await rpc('create_personal_test', { p_title: ex === 'CBSE 12' ? 'Class 12 CBSE Math Exam ' + (paper.qs[0].y || '') + ' (' + String(paper.qs[0].p).replace(/^CBSE\.12\.\d{4}\./, '') + ') MCQs' : mcqOnly(paper) ? label + ' MCQs' : label, p_duration_min: null, p_marks_correct: rule.c, p_marks_wrong: rule.w, p_questions: qs, p_paper_key: (paper.qs.find(q => q.ps) || {}).ps || paper.key, p_audience: 'self', p_exam: ex });
       location.hash = '#/t/' + r.code;   /* the test opens on its instructions: it starts only when you press Start */
     } catch (e) { toast(e.message); btn.disabled = false; }
   };
@@ -1318,13 +1321,13 @@ async function pagePersonal(arg) {
     if (must && !year) { paperBox.append(h('p', { class: 'pp-pick', text: 'Choose a year above to see its JEE Main papers.' })); return; }
     if (!B) { paperBox.append(loading('Loading the papers…')); return; }
     const sc = SC[schemeExam(exam)] || SC['JEE Main'];
-    papers(exam).filter(pp => !year || yOf(pp) === year).forEach(pp => { const nm = pp.qs.filter(q => !gradable(q) && !subjNoQuiz(q)).length, sj = exam !== 'CBSE 12' && pp.qs.some(q => q.t === 'Subjective');   /* a paper with subjective questions (not CBSE) cannot be a quiz: download only */
+    papers(exam).filter(pp => !year || yOf(pp) === year).forEach(pp => { const nm = pp.qs.filter(q => !gradable(q) && !subjNoQuiz(q)).length, board = mcqOnly(pp), nq = board ? mcqsOf(pp).length : 0, sj = board ? !nq : pp.qs.some(q => q.t === 'Subjective');   /* a paper with written questions cannot be a quiz: download only; CBSE and ISC papers: their MCQs are the quiz */
       paperBox[isWanted(pp) ? 'prepend' : 'append'](h('div', { class: 'pp-row' + (isWanted(pp) ? ' pp-want' : '') },
         h('div', { class: 'pp-rinfo' }, h('b', { text: pp.label }),
-          h('small', { text: (isCuetPaper(pp) ? cuetAny25(pp) ? '40 questions (Section A: 15 + any 25 of 35 in B1 or B2, your choice)' : '50 questions (Section A + B1 or B2, your choice)' : anyFive(pp) ? '30 questions (Section A: 20, Section B: any 5 of 10)' : exam === 'ISC 12' ? new Set(pp.qs.map(qnoOf)).size + ' questions (18 to answer)' : orUnits(pp.qs).length + ' questions') + ' · ' + sc.duration_min + ' min' + (sc.rules && +sc.rules.reading_min ? ' + ' + sc.rules.reading_min + ' min reading' : '') + ' · ' + paperMarks(exam, pp.qs[0].y, pp.qs[0].p, sc) }), sj ? h('small', { class: 'pp-note', text: 'This paper contains subjective questions and can\u2019t be used as a quiz test. Download this paper.' }) : nm ? h('small', { class: 'pp-note', text: nm + ' not auto-marked (no answer key to mark)' }) : null),
+          h('small', { text: board && nq ? 'Online test: ' + nq + ' MCQs \u00b7 ' + sc.duration_min + ' min \u00b7 ' + nq + ' marks' : (isCuetPaper(pp) ? cuetAny25(pp) ? '40 questions (Section A: 15 + any 25 of 35 in B1 or B2, your choice)' : '50 questions (Section A + B1 or B2, your choice)' : anyFive(pp) ? '30 questions (Section A: 20, Section B: any 5 of 10)' : orUnits(pp.qs).length + ' questions') + ' · ' + sc.duration_min + ' min' + (sc.rules && +sc.rules.reading_min ? ' + ' + sc.rules.reading_min + ' min reading' : '') + ' · ' + paperMarks(exam, pp.qs[0].y, pp.qs[0].p, sc) }), board && nq ? h('small', { class: 'pp-note', text: 'The whole paper (' + (exam === 'CBSE 12' ? orUnits(pp.qs).length : new Set(pp.qs.map(qnoOf)).size) + ' questions, 80 marks, 3 hours) has written answers: download it.' }) : sj ? h('small', { class: 'pp-note', text: 'This paper contains subjective questions and can\u2019t be used as a quiz test. Download this paper.' }) : nm ? h('small', { class: 'pp-note', text: nm + ' not auto-marked (no answer key to mark)' }) : null),
         h('div', { class: 'pp-ract' },
           h('button', { type: 'button', class: 'pp-pdf', title: 'Download or share this paper', 'aria-label': 'Download or share ' + pp.label, 'aria-haspopup': 'menu', html: IC.share, onclick: e => paperMenu(e.currentTarget, pp) }),
-          sj ? null : h('button', { type: 'button', class: 'btn pri pp-att', title: 'Opens the instructions first; the timer starts when you press Start', onclick: e => startPaper(pp, e.currentTarget) }, 'Attempt Now')))); });
+          sj ? null : h('button', { type: 'button', class: 'btn pri pp-att', title: 'Opens the instructions first; the timer starts when you press Start', onclick: e => startPaper(pp, e.currentTarget) }, board ? 'Attempt MCQs' : 'Attempt Now')))); });
   };
   const status = x => !x.attempt_id ? badge('Not started', 'mute') : x.attempt_status === 'submitted' ? badge('Submitted', 'ok') : badge('In progress', 'mid');
   ov.mine = ov.mine.filter(x => x.audience !== 'self' || x.attempt_id);   /* a test you never started is not a test: only started or submitted ones are listed */
@@ -1362,7 +1365,7 @@ async function pagePersonal(arg) {
 const isFree = () => { const p = AU().perm; return !(p.premium || p.staff || p.isAdmin); };
 /* the sections of each exam's latest paper, shown in the summary of a test */
 const PAPER_SHAPE = { 'JEE Main': 'Section A: 20 MCQ \u00b7 Section B: 5 numerical value questions, all compulsory', 'KCET': '60 MCQ, no negative marking', 'NDA': '120 MCQ', 'IAT': '15 MCQ', 'IIT JAM': 'Section A: 30 MCQ (1 or 2 marks, \u22121/3 or \u22122/3) \u00b7 Section B: 10 MSQ (2 marks, no negative) \u00b7 Section C: 20 numerical (1 or 2 marks, no negative)',
-  'CUET': 'Section A: 15 compulsory questions \u00b7 then Section B1 (Mathematics) or Section B2 (Applied Mathematics): 35 questions, your choice', 'CBSE 12': 'Section A: 20 MCQ \u00b7 B: 2-mark \u00b7 C: 3-mark \u00b7 D: 5-mark \u00b7 E: 4-mark case studies',
+  'CUET': 'Section A: 15 compulsory questions \u00b7 then Section B1 (Mathematics) or Section B2 (Applied Mathematics): 35 questions, your choice', 'CBSE 12': 'Section A of the board paper: 20 MCQ, no negative marking',
   'JEE Advanced': 'Section 1: MCQ \u00b7 Section 2: one or more correct \u00b7 Section 3: numerical \u00b7 Section 4: matching / para' };
 /* the same question must not appear twice in one test (the same question can be in two papers, e.g. CBSE Set 1 and Set 2): drop repeats once the text is loaded, and fill up from the spare pool */
 const dupKey = q => String(q.q || '').replace(/\\text\{([^{}]*)\}/g, '$1').replace(/[^0-9a-zA-Z]+/g, '').toLowerCase() + '|' + (q.o || []).map(x => String(x).replace(/[^0-9a-zA-Z]+/g, '').toLowerCase()).join('|');
@@ -1548,9 +1551,9 @@ function dd(label, groups, set, onChange, o) {   /* groups: [{ h, items: [[value
   box.append(btn, panel); paint(); box.paint = paint;
   return box;
 }
-/* the official section structure a practice test can follow strictly (latest papers): JEE Advanced 2026 Paper 1 / Paper 2 (sections 1 to 4), CBSE Class 12 (Sections A to E) */
-const CBSE_MIX = { A: 20, B: 5, C: 6, D: 4, E: 3 };
-const STRUCTS = { adv1: { exam: 'JEE Advanced', label: 'JEE Advanced Paper 1', mix: ADV_MIX[1] }, adv2: { exam: 'JEE Advanced', label: 'JEE Advanced Paper 2', mix: ADV_MIX[2] }, cbse: { exam: 'CBSE 12', label: 'CBSE Class 12', mix: CBSE_MIX } };
+/* the official section structure a practice test can follow strictly (latest papers): JEE Advanced 2026 Paper 1 / Paper 2 (sections 1 to 4), CBSE Class 12 (Section A: the MCQs; Sections B to E are written answers and never part of a test) */
+const CBSE_MIX = { A: 20 };
+const STRUCTS = { adv1: { exam: 'JEE Advanced', label: 'JEE Advanced Paper 1', mix: ADV_MIX[1] }, adv2: { exam: 'JEE Advanced', label: 'JEE Advanced Paper 2', mix: ADV_MIX[2] }, cbse: { exam: 'CBSE 12', label: 'CBSE Class 12 (Section A)', mix: CBSE_MIX } };
 const ADV_SEC_NAME = { MCQ: 'Section 1 · Single correct', MSQ: 'Section 2 · One or more correct', Numerical: 'Section 3 · Numerical value', Matching: 'Section 4 · Matching', Comprehension: 'Section 4 · Paragraph Based Questions' };
 async function modeCustom() {
   show(modeHead('Create Your Practice Test', 'Choose what to practise.'), loading('Loading the question bank…'));
@@ -1597,7 +1600,7 @@ async function modeCustom() {
   const scOpts = schemeNames.map(k => [k, k + ' (' + markText(SC[k]) + ')']).concat(Object.entries(STRUCTS).map(([k, x]) => ['#' + k, x.label + ' (marks differ by question type)']));
   const scSel = h('select', { class: 'pt-in', 'aria-label': 'Marking scheme', onchange: e => {
     const v = e.target.value, was = S.st; S.st = v[0] === '#' ? v.slice(1) : ''; const x = struct();
-    if (x) { S.scheme = x.exam; S.n = Object.values(x.mix).reduce((a, n) => a + n, 0); const sc = SC[x.exam] || {}; S.mins = sc.duration_min || (x.exam === 'CBSE 12' ? 180 : 65); S.auto = false; nIn.value = S.n; minIn.value = S.mins;
+    if (x) { S.scheme = x.exam; S.n = Object.values(x.mix).reduce((a, n) => a + n, 0); const sc = SC[x.exam] || {}; S.mins = sc.duration_min || (x.exam === 'CBSE 12' ? 30 : 65); S.auto = false; nIn.value = S.n; minIn.value = S.mins;
       if (S.st === 'cbse' && exams.includes('CBSE') && !S.ex.has('CBSE')) { S.ex.add('CBSE'); exBox.paint && exBox.paint(); }
       if (/^adv/.test(S.st) && exams.includes('Adv') && !S.ex.has('Adv')) { S.ex.add('Adv'); exBox.paint && exBox.paint(); }
       fixNote.hidden = false; fixNote.textContent = 'Follows the latest ' + x.label + ' paper strictly: ' + S.n + ' questions in its official sections, ' + S.mins + ' minutes' + (x.exam === 'CBSE 12' && SC['CBSE 12'] && SC['CBSE 12'].rules && +SC['CBSE 12'].rules.reading_min ? ' + ' + SC['CBSE 12'].rules.reading_min + ' min reading' : '') + '. "Random" shuffles only inside a section.';
@@ -1663,7 +1666,7 @@ async function modeCustom() {
 const CH_EXAMS = [
   { k: 'JEE Main', e: 'Main', n: 25, m: 70, tough: null, mix: { MCQ: 20, Numerical: 5 } },
   { k: 'JEE Advanced', e: 'Adv', n: 18, m: 70, tough: 3, mix: { MCQ: 6, MSQ: 6, Numerical: 6 } },
-  { k: 'CBSE 12', label: 'CBSE', e: 'CBSE', n: 20, m: 40, tough: 1, mix: { MCQ: 20 } },
+  { k: 'CBSE 12', label: 'CBSE', e: 'CBSE', n: 20, m: 30, tough: 1, mix: { MCQ: 20 } },
   { k: 'KCET', e: 'KCET', n: 20, m: 30, tough: 1, mix: { MCQ: 20 } },
   { k: 'NDA', e: 'NDA', n: 30, m: 40, tough: 1, mix: { MCQ: 30 } },
   { k: 'IAT', e: 'IAT', n: 15, m: 50, tough: null, mix: { MCQ: 15 } },
@@ -1764,16 +1767,16 @@ async function modeFull() {
         sc.rules.notes && ex === 'JEE Advanced' && !advReady && !(sc.rules.mix && sc.rules.mix.Comprehension) ? h('small', { class: 'pt-hint', text: '14 questions today: Section 4 needs Para questions.' }) : null, h('span', { class: 'pp-go', text: off ? '' : 'Start ›' }))); });
     cards.forEach(c => grid.append(c));
   }
-  /* CBSE Class 12 (Code 041): 38 questions, 80 marks, 3 hours. Section A is MCQ; sections B to E are written-answer questions that the bank holds as 4 options (or several correct options), made from the uploaded solutions. */
+  /* CBSE Class 12 (Code 041): the mock is Section A of the paper, 20 MCQs in 30 minutes (owner, 26 Dec 2026). Sections B to E are written answers: never part of a test. */
   const cbse = SC['CBSE 12'], cbq = B.qs.filter(q => q.e === 'CBSE' && gradable(q)), unitsOf = k => orUnits(cbq.filter(q => String(q.sec || '').toUpperCase() === k));   /* an OR pair is one question */
-  const cbMix = (cbse && cbse.rules && cbse.rules.mix) || { A: 20, B: 5, C: 6, D: 4, E: 3 }, cbReady = Object.keys(cbMix).every(k => unitsOf(k).length >= cbMix[k]);
+  const cbMix = (cbse && cbse.rules && cbse.rules.mix) || CBSE_MIX, cbReady = Object.keys(cbMix).every(k => unitsOf(k).length >= cbMix[k]);
   cards.push(cbReady ? h('button', { type: 'button', class: 'pp-card', onclick: async e => {
       const b = e.currentTarget; b.disabled = true;
-      try { const qs = []; Object.keys(cbMix).forEach(k => shuffled(unitsOf(k)).slice(0, cbMix[k]).forEach(u => { qs.push(u.a); if (u.b) qs.push(u.b); }));   /* sections stay in order A to E, the questions are shuffled only inside a section */
-        await launchTest({ title: 'CBSE Class 12 full length mock', qs, exam: 'CBSE 12', mins: null, key: 'full-cbse', pairs: true, pool: cbq });
+      try { const qs = []; Object.keys(cbMix).forEach(k => shuffled(unitsOf(k)).slice(0, cbMix[k]).forEach(u => { qs.push(u.a); if (u.b) qs.push(u.b); }));   
+        await launchTest({ title: 'CBSE Class 12 mock (Section A, MCQs)', qs, exam: 'CBSE 12', mins: null, key: 'full-cbse', pairs: true, pool: cbq });
       } catch (err) { toast(err.message); b.disabled = false; } } },
-      h('b', { text: 'CBSE Class 12 Boards' }), h('small', { text: '38 questions · ' + (cbse ? cbse.duration_min : 180) + ' min + 5 min reading · 80 marks · no negative marking' }), h('small', { class: 'pt-hint', text: 'Sections A to E. In B to E tick every correct step; OR questions: answer either half.' }), h('span', { class: 'pp-go', text: 'Start ›' }))
-    : h('div', { class: 'pp-card is-off', 'aria-disabled': 'true' }, h('b', { text: 'CBSE Class 12 Boards' }), h('small', { text: 'Code 041 · 3 hours · 38 questions · 80 marks · coming soon' })));
+      h('b', { text: 'CBSE Class 12 Boards' }), h('small', { text: '20 MCQs · ' + (cbse ? cbse.duration_min : 30) + ' min · 20 marks · no negative marking' }), h('small', { class: 'pt-hint', text: 'Section A of the board paper. For the written sections, download a whole paper under Previous Year Papers.' }), h('span', { class: 'pp-go', text: 'Start ›' }))
+    : h('div', { class: 'pp-card is-off', 'aria-disabled': 'true' }, h('b', { text: 'CBSE Class 12 Boards' }), h('small', { text: 'Code 041 · 20 MCQs · 30 min · coming soon' })));
   draw();
   show(modeHead('Full Length Mock', 'Choose the source and the difficulty, then an exam.'), bar.el, note, grid);
 }

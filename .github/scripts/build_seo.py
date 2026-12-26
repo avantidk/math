@@ -14,7 +14,7 @@ D = json.load(open('syllabus.json', encoding='utf-8'))
 CH = D['chapters']
 Y0, Y1 = D['from'], D['to']
 # Chapters that are no longer in the JEE syllabus. They are listed (not given pages of their own: there is no syllabus data for them).
-OOS = [('12M25', 'Linear Programming Problem'), ('12M26', 'Mathematical Reasoning'), ('12M27', 'Solution of Triangle'), ('12M28', 'Height and Distance')]
+OOS = [('12M25', 'Linear Programming'), ('12M26', 'Mathematical Reasoning'), ('12M27', 'Solution of Triangle'), ('12M28', 'Height and Distance')]
 CONTACT_EMAIL = os.environ.get('CONTACT_EMAIL', 'unkganit@gmail.com')   # public contact address shown on the Contact, Privacy and Terms pages
 UPDATED = '25 December 2026'
 
@@ -290,7 +290,7 @@ def page(title, desc, canon, body, depth, jsonld=None, og_title=None, up=None, n
 '''
 
 
-OOS_INTRO = {'12M25': 'Forming linear constraints, drawing the feasible region and finding the best value of an objective function. These problems are no longer part of the current JEE syllabus.',
+OOS_INTRO = {'12M25': 'Forming linear constraints, drawing the feasible region and finding the best value of an objective function. A chapter of the CBSE, ISC and CUET-UG syllabus; it is no longer part of the JEE syllabus.',
              '12M26': 'Statements, logical connectives, truth tables, tautologies and contradictions. This chapter is no longer part of the current JEE syllabus.',
              '12M27': 'Sine and cosine rules, area, half-angle formulae and the circles related to a triangle. This chapter is no longer part of the current JEE syllabus.',
              '12M28': 'Angles of elevation and depression, and finding heights and distances with trigonometry. This chapter is no longer part of the current JEE syllabus.'}
@@ -1023,7 +1023,7 @@ def important_page():
 
 THIN = 10   # an exam-chapter page with fewer questions than this is kept for visitors but not offered to search engines
 INDEXED_CH = ('jee-main', 'jee-advanced')   # owner, 26 Dec 2026 (v1223): only these exams' chapter analysis pages are offered to search engines; the others repeat the chapter page
-def hidden(e, code): d = STATS[e[0]]['chapters'][code]; return d['questions'] < THIN or not (e[2] in INDEXED_CH or (e[2] == 'cuet' and code not in CH_SLUG))   # CUET-UG chapters without a /maths page (linear programming, Applied Mathematics) stay: that page is their only one
+def hidden(e, code): d = STATS[e[0]]['chapters'][code]; return d['questions'] < THIN or not (e[2] in INDEXED_CH or (e[2] in ('cuet', 'cbse', 'isc') and code not in CH_SLUG))   # CUET-UG chapters without a /maths page (linear programming, Applied Mathematics) stay: that page is their only one
 
 def exam_chapter_page(e, code):
     key, name, sl, tag, about = e
@@ -1389,7 +1389,7 @@ def free_exam_page(f):
         c, w = (f'{float(v):.2f}'.rstrip('0').rstrip('.') for v in k[2:])
         rows_.append(f'<tr><td>{E(nm + ": " if nm else "") + kinds[k[1]]}</td><td class="num">{n}</td><td class="num">+{c}</td><td class="num">{"0" if w == "0" else "&minus;" + w}</td></tr>')
     chl = lambda c, nm: f'<a href="/maths/{CH_SLUG[c]}">{E(nm)}</a>' if c in CH_SLUG else E(nm)
-    ab = next((e[4] for e in EXAMS + [CUET] if e[2] == {'cuet-ug': 'cuet'}.get(sl, sl)), {'cbse': 'The CBSE Class 12 Mathematics (041) board paper has 38 questions in five sections: 80 marks in three hours, with no negative marking.', 'iit-jam': 'IIT JAM is the entrance test for the MSc programmes of the IITs and the IISc. Its Mathematics (MA) paper covers real analysis, multivariable calculus, differential equations, linear algebra and algebra.'}[sl] if sl in ('cbse', 'iit-jam') else '')
+    ab = next((e[4] for e in EXAMS + [CUET] if e[2] == {'cuet-ug': 'cuet'}.get(sl, sl)), {'cbse': 'The CBSE Class 12 Mathematics (041) board paper has 38 questions in five sections: 80 marks in three hours, with no negative marking. This online test has the 20 multiple choice questions of Section A in 30 minutes; the written questions of Sections B to E are in the whole paper, which you can read and download.', 'iit-jam': 'IIT JAM is the entrance test for the MSc programmes of the IITs and the IISc. Its Mathematics (MA) paper covers real analysis, multivariable calculus, differential equations, linear algebra and algebra.'}[sl] if sl in ('cbse', 'iit-jam') else '')
     facts = (f'<h2>{E(ex)} maths pattern and marking in this paper</h2><p>{E(ab)}</p>' + tbl(['Type of question', 'Questions', 'Correct', 'Wrong'], ''.join(rows_), 'pg-narrow', (1, 2, 3))
              + f'<h2>Chapters asked in this {E(ex)} paper</h2><p>{f["lv"][0]} questions are easy, {f["lv"][1]} medium and {f["lv"][2]} hard by our levels.</p>' + tbl(['Chapter', 'Questions'], ''.join(f'<tr><td>{chl(c, nm)}</td><td class="num">{n}</td></tr>' for c, nm, n in f['ch']), 'pg-narrow', (1,)))
     parts = f'<p>The sections are {"; ".join(f"<strong>{E(n[0])}</strong> ({E(n[1])}, {k} questions)" for n, k in secs)}.' + (' You choose either Section B1 or Section B2.' if P.get('choose') else '') + '</p>' if secs else ''
@@ -1398,7 +1398,7 @@ def free_exam_page(f):
     join = ('<section class="fp-up" id="fp-join" aria-label="Create a free account"><div><h2>Save your score and keep practising</h2><p>This test is open to everyone, so your score is not saved. With a free account you can:</p>'
             '<ul><li>Save every score, with topic-wise analysis</li><li>Take every other previous year paper, with full solutions</li><li>Take chapter-wise and full-length mock tests</li></ul></div>'
             '<div class="fp-go"><a class="sb sb-gold sb-lg when-out" data-login href="#login" rel="nofollow">Create your free account</a><a class="sb sb-gold sb-lg when-in" href="/dashboard">Open your dashboard</a><small class="when-out">Free to join. No credit card required.</small></div></section>')
-    about = (f'<section class="fp-about"><h2>About this {E(ex)} math paper</h2><p>This is the Mathematics paper of {E(ex)}, {E(f["when"])}, as an online test: {f["n"]} questions in {f["mins"]} minutes for {f["max"]:g} marks. '
+    about = (f'<section class="fp-about"><h2>About this {E(ex)} math paper</h2><p>This is the Mathematics paper of {E(ex)}, {E(f["when"])}{" (its multiple choice questions)" if sl == "cbse" else ""}, as an online test: {f["n"]} questions in {f["mins"]} minutes for {f["max"]:g} marks. '
              f'It is marked by the marking scheme of the exam, and your result appears as soon as you submit: score, accuracy, marks by section, and the correct answer and full solution of every question.{guide}{more}</p>{parts}{facts}<h2>Latest papers of other exams</h2>{free_tiles(sl)}</section>')
     crumbs = f'<a href="/">Home</a> &rsaquo; <a href="/free-paper">Free papers</a> &rsaquo; <span aria-current="page">{E(ex)}</span>'
     body = band(crumbs, h1) + f'<main id="main" class="swrap fp-wrap"><div id="fp" data-p="{sl}"><p class="fp-wait">Loading the paper…</p></div><noscript><p>The test needs JavaScript. Please turn it on in your browser.</p></noscript>{join}{about}</main>'

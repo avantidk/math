@@ -32,7 +32,7 @@ function h(tag, props, ...kids) {
 }
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 window.AvantiUtil = Object.freeze({ h, esc });
-const BUILD = '1234';
+const BUILD = '1235';
 const RELEASED = '26 Dec 2026';   /* date of this release, shown in the footer */
 const SB_URL = 'https://usehxhvzhdbcmnmqaxoo.supabase.co';
 const SB_KEY = 'sb_publishable_QQ_N_B6kl416kbGMF0DQtw_9Jg58PoN';
@@ -185,10 +185,10 @@ function keyOk(r) {
   if (r.type === 'Numerical') return NUMA.test(a);
   const n = optsOf(r).length; return n > 0 && (n >= 5 ? /^[A-E](,[A-E])*$/ : /^[A-D](,[A-D])*$/).test(a.replace(/\s+/g, ''));
 }
-/* owner's rule: only CBSE gets made-up options. Every other subjective question is shown exactly as it is (no options, no letter answer) and is never part of a test. */
+/* owner's rule (26 Dec 2026, CBSE and ISC too): a written question is shown exactly as it is (no made-up options, no letter answer) and is never part of a test. */
 /* A question whose stored type is wrong in the question bank (fix the file in the bucket too, then remove the line). JM20260405126 (JEE Main 5 Apr 2026 Shift 1, Q25) is a fill-in-the-blank number question: its key is the text "Any Non-Negative Integer", which made it look Subjective. */
 const TYPE_FIX = { 'JM20260405126': 'Numerical' };
-const asIs = r => { if (r && TYPE_FIX[r.id]) r.type = TYPE_FIX[r.id]; if (r && r.type === 'Subjective' && !/^CBSE/i.test(String(r.exam || ''))) { if (r.answer) r.written = String(r.answer); r.options = []; r.answer = ''; } return r; };   /* written = the final answer in words, only for the answer key of a download */
+const asIs = r => { if (r && TYPE_FIX[r.id]) r.type = TYPE_FIX[r.id]; if (r && r.type === 'Subjective') { if (r.answer) r.written = String(r.answer); r.options = []; r.answer = ''; } return r; };   /* written = the final answer in words, only for the answer key of a download */
 const isParaRec = r => r.type === 'Comprehension' || (r.type === 'Numerical' && /^\s*Para:/i.test(r.question || ''));
 const paraKey = r => { const t = String(r.question == null ? '' : r.question); return t.slice(0, Math.max(0, t.lastIndexOf('\n'))) || t; };
 /* "mix-breed" PYQs: concepts of 3 or more of these families in the question and its options */
@@ -199,7 +199,7 @@ const isMix = r => { const t = ((r.question || '') + ' ' + optsOf(r).join(' ')).
 function light(r, P) {
   const para = isParaRec(r), y = r.year != null && r.year !== '' ? Number(r.year) : null;
   return { i: String(r.id), s: P ? 'P' : 'N', cc: r.chapter_code || '', tc: String(r.topic_code || ''), tp: r.topic || '', ex: r.exam || '', y: P && y ? y : null, p: r.paper || '', ps: '', n: r.qno == null ? '' : String(r.qno),
-    t: TYPE_FIX[r.id] || r.type || '', d: r.difficulty || '', g: keyOk(r) && !(r.type === 'Subjective' && !/^CBSE/i.test(String(r.exam || ''))), oo: !!r.oos, pa: para, mx: P && isMix(r), bk: P ? '' : (r.publisher || r.book || ''), sec: r.section || '', pg: para ? paraKey(r) : '', pq: !P && r.pyq ? (r.pyq_ref || '') : '' };
+    t: TYPE_FIX[r.id] || r.type || '', d: r.difficulty || '', g: keyOk(r) && r.type !== 'Subjective', oo: !!r.oos, pa: para, mx: P && isMix(r), bk: P ? '' : (r.publisher || r.book || ''), sec: r.section || '', pg: para ? paraKey(r) : '', pq: !P && r.pyq ? (r.pyq_ref || '') : '' };
 }
 /* index/questions.json: columns + rows, text values as numbers into "dict" (see split_content.py) */
 function expand(j) {
@@ -207,7 +207,7 @@ function expand(j) {
   return (j.rows || []).map(a => {
     const v = k => (ix[k] == null ? undefined : a[ix[k]]), f = v('f') || 0, P = !(f & 1), tt = (D.tt || [])[v('tt') || 0] || ['', ''], pp = (D.pp || [])[v('k') || 0] || ['', 0, '', ''], code = String(tt[0] || '');
     return { i: String(a[0]), s: P ? 'P' : 'N', cc: (D.c || [])[v('c') || 0] || '', tc: code[0] === '=' ? code.slice(1) : 'JM-' + code, tp: tt[1] || '', ex: pp[0] || '', y: P && pp[1] ? Number(pp[1]) : null, p: pp[2] || '', ps: pp[3] || '', n: v('n') == null ? '' : String(v('n')),
-      t: (D.t || [])[v('t') || 0] || '', d: (D.d || [])[v('d') || 0] || '', g: !!(f & 2) && !(((D.t || [])[v('t') || 0] || '') === 'Subjective' && !/^CBSE/i.test(pp[0] || '')), oo: !!(f & 4), pa: !!(f & 8), mx: !!(f & 16), bk: P ? '' : (D.b || [])[v('b') || 0] || '', sec: (D.sec || [])[v('sec') || 0] || '', pg: v('pg') || '', pq: v('pq') || '' };
+      t: (D.t || [])[v('t') || 0] || '', d: (D.d || [])[v('d') || 0] || '', g: !!(f & 2) && (D.t || [])[v('t') || 0] !== 'Subjective', oo: !!(f & 4), pa: !!(f & 8), mx: !!(f & 16), bk: P ? '' : (D.b || [])[v('b') || 0] || '', sec: (D.sec || [])[v('sec') || 0] || '', pg: v('pg') || '', pq: v('pq') || '' };
   });
 }
 function fullFiles() {

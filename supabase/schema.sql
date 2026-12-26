@@ -2379,9 +2379,7 @@ insert into public.marking_schemes (exam, effective_year, label, duration_min, n
  ('IIT JAM', 2027, 'IIT JAM Mathematics (MA)', 180, 60, 100, '{"types":{"MCQ":{"c":1,"w":0.33},"MSQ":{"c":2,"w":0},"Numerical":{"c":1,"w":0}},"sections":{"A1":{"c":1,"w":0.33},"A2":{"c":2,"w":0.67},"B":{"c":2,"w":0},"C1":{"c":1,"w":0},"C2":{"c":2,"w":0}},"mix":{"MCQ":30,"MSQ":10,"Numerical":20},"notes":"Section A MCQ (A1 1 mark, A2 2 marks, -1/3 of the marks for a wrong answer), Section B MSQ (no negative, no partial marks), Section C NAT (no negative)."}'),
  ('CBSE 12', 2027, 'CBSE Class 12 Maths (Code 041)', 180, 38, 80, '{"types":{"MCQ":{"c":1,"w":0}},"sections":{"A":{"c":1,"w":0},"B":{"c":2,"w":0},"C":{"c":3,"w":0},"D":{"c":5,"w":0},"E":{"c":4,"w":0}},"mix":{"A":20,"B":5,"C":6,"D":4,"E":3},"notes":"Sections B to E use the 8-choice Expand Options answer."}')
 on conflict (exam, effective_year) do nothing;
--- CBSE Class 12: Section A 20 x 1, B 5 x 2, C 6 x 3, D 4 x 5, E 3 x 4 = 38 questions, 80 marks, 3 hours, no negative marking. In a test, Sections B to E
--- (written-answer sections) are shown as 4 options (or several correct options) made from the uploaded solutions.
-update public.marking_schemes set rules = '{"types":{"MCQ":{"c":1,"w":0},"MSQ":{"c":1,"w":0}},"sections":{"A":{"c":1,"w":0},"B":{"c":2,"w":0},"C":{"c":3,"w":0},"D":{"c":5,"w":0},"E":{"c":4,"w":0}},"mix":{"A":20,"B":5,"C":6,"D":4,"E":3},"notes":"Sections B to E are written-answer sections: in a test they are shown as 4 options (or several correct options)."}'::jsonb where exam = 'CBSE 12' and effective_year = 2027;
+-- CBSE Class 12: the paper has 38 questions and 80 marks, but a test is only its Section A (owner, 26 Dec 2026): see the update of this row further down.
 
 create or replace function public.marking_schemes() returns json
 language sql stable security definer set search_path = public as $$
@@ -3210,10 +3208,9 @@ update public.marking_schemes set n_questions = 18, max_marks = 60,
   rules = '{"types":{"MCQ":{"c":3,"w":1},"MSQ":{"c":4,"w":1,"p":true},"Numerical":{"c":4,"w":0}},"sections":{"4":{"c":2,"w":0},"4:Matching":{"c":4,"w":1}},"mix":{"MCQ":4,"MSQ":5,"Numerical":5,"Comprehension":4},"notes":"Paper 1: Section 4 is matching (+4/-1). Paper 2: Section 4 is 2 Para questions with 2 parts each (+2, no negative marking)."}'::jsonb
  where exam = 'JEE Advanced';
 
--- CBSE Class 12 Mathematics (2026 pattern). Section A: single correct (MCQ, no negative marking). Sections B to E (written-answer sections) are
--- multi-select step questions: 2 or 3 of the 4 options are correct steps; each correct option ticked earns an equal share of the marks,
--- all correct options earn the full marks, and ticking any wrong option gives 0 for that question ("pp" = step marking). A question with an
--- OR choice is one question: the student answers either half. Safe to run again.
-update public.marking_schemes set
-  rules = '{"types":{"MCQ":{"c":1,"w":0},"MSQ":{"c":1,"w":0}},"sections":{"A":{"c":1,"w":0},"B":{"c":2,"w":0,"pp":true},"C":{"c":3,"w":0,"pp":true},"D":{"c":5,"w":0,"pp":true},"E":{"c":4,"w":0,"pp":true}},"reading_min":5,"mix":{"A":20,"B":5,"C":6,"D":4,"E":3},"notes":"Sections B to E: tick all the correct steps. A share of the marks for each correct step; 0 if a wrong step is ticked. OR questions: answer either half."}'::jsonb
+-- CBSE Class 12 Mathematics (owner, 26 Dec 2026): a test is Section A of the paper only: 20 MCQs, 1 mark each, 30 minutes, no negative marking.
+-- Sections B to E are written answers and are never part of a test. The rows of paper_marking keep the marks of the sections for the printed paper,
+-- with "duration_min": 30 and "reading_min": 0 for the test. (Tests made before this date keep the marks stamped on them.) Safe to run again.
+update public.marking_schemes set duration_min = 30, n_questions = 20, max_marks = 20,
+  rules = '{"types":{"MCQ":{"c":1,"w":0}},"sections":{"A":{"c":1,"w":0}},"reading_min":0,"mix":{"A":20},"notes":"Section A of the board paper: 20 MCQs. Sections B to E are written answers and are not part of a test."}'::jsonb
  where exam = 'CBSE 12';

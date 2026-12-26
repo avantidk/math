@@ -19,7 +19,7 @@ PAPERS = [
     ('kcet', 'KCET', 'KCET-2026-24-Apr-2026-038e29', '24 Apr 2026', 80),
     ('nda', 'NDA', 'NDA-2026-13-Sep-2026-NDA-II-2bb2e5', '13 Sep 2026, NDA II', 150),
     ('iat', 'IAT', 'IAT-2026-7-Jun-2026-ad6b94', '7 Jun 2026', 50),
-    ('cbse', 'CBSE Class 12', 'CBSE-2026-CBSE-12-2026-65-1-1-475368', '2026, Set 65/1/1', 180),
+    ('cbse', 'CBSE Class 12', 'CBSE-2026-CBSE-12-2026-65-1-1-475368', '2026, Set 65/1/1', 30),
     ('cuet-ug', 'CUET-UG', 'CUET-2026-14-May-2026-Shift-2-Slot-2-62ea55', '14 May 2026, Shift 2', 60),
     ('iit-jam', 'IIT JAM', 'JAM-2026-15-Feb-2026-Forenoon-2333dd', '15 Feb 2026, Forenoon', 180),
 ]
@@ -27,7 +27,7 @@ SEC = {
     'jee-main': {'A': 'Section A · Multiple choice', 'B': 'Section B · Numerical value'},
     'jee-advanced': {'1': 'Section 1 · One correct option', '2': 'Section 2 · One or more correct', '3': 'Section 3 · Numerical value', '4': 'Section 4 · Paragraph Based Questions'},
     'iit-jee': {'I': 'Section I · One correct option', 'II': 'Section II · Paragraph questions', 'III': 'Section III · One or more correct'},
-    'cbse': {'A': 'Section A · 1 mark each', 'B': 'Section B · 2 marks each', 'C': 'Section C · 3 marks each', 'D': 'Section D · 5 marks each', 'E': 'Section E · Case studies, 4 marks each'},
+    'cbse': {'A': 'Section A · 1 mark each'},
     'cuet-ug': {'A': 'Section A · Compulsory', 'B1': 'Section B1 · Mathematics', 'B2': 'Section B2 · Applied Mathematics'},
     'iit-jam': {'A1': 'Section A · MCQ, 1 mark each', 'A2': 'Section A · MCQ, 2 marks each', 'B': 'Section B · MSQ, 2 marks each', 'C1': 'Section C · Numerical, 1 mark each', 'C2': 'Section C · Numerical, 2 marks each'},
 }
@@ -40,6 +40,7 @@ def main(work):
     for slug, exam, key, when, mins in PAPERS:
         rs = json.load(open(f'{work}/papers/{key}.json', encoding='utf-8')); sch = marks[key]; names = SEC.get(slug, {})
         rs.sort(key=lambda r: (int(r['qno']), r['id']))
+        if slug == 'cbse': rs = [r for r in rs if r['section'] == 'A']   # board paper: the test is its 20 MCQs (owner, 26 Dec 2026); the written sections are for reading and download
         def half(r):
             a = str(r['answer']).strip()
             t = {'Matching': 'MCQ'}.get(r['type'], r['type'])

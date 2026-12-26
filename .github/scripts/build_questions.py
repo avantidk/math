@@ -9,7 +9,7 @@ another question and never lists questions; "practice more" / "next" lead to the
 <work folder> holds the private files exactly as they are in the bucket (pyq/<chapter>.json, sol/<chapter>.json, np/..., sol-np/...);
 it is never committed. Only the generated q/<slug>/index.html (+ the figure) and sitemap-q.xml are.
 The address is q/<first words>-<last words>-<6 letters of the id's hash>/ (owner's choice); NOINDEX=1 makes a page noindex."""
-import base64, functools, hashlib, io, json, os, re, subprocess, sys, html
+import collections, base64, functools, hashlib, io, json, os, re, subprocess, sys, html
 sys.path.insert(0, os.path.dirname(__file__))
 import build_seo as B
 
@@ -19,9 +19,12 @@ CHAPTERS = {c['code']: c for c in B.CH} if 'code' in B.CH[0] else None
 
 
 # chapters without a public chapter page: a question that already had its /q/ page and is moved into one of them keeps the page, shown under this public chapter
-HOME = {'12M25': '11M1', '12M27': '11M3', '12M28': '11M3'}
+HOME = {'12M27': '11M3', '12M28': '11M3'}
 
 
+# Linear Programming (12M25) has no /maths page (it left the JEE syllabus). In the board exams and CUET-UG, KCET, NDA, IAT it is a chapter of its own (owner, 26 Dec 2026):
+# such a question says "Linear Programming" and links to that exam's page of the chapter (/resources/questions-analysis/<exam>/linear-programming-problem).
+LPP_EXAMS = {'CUET-UG': 'cuet', 'CBSE': 'cbse', 'ISC': 'isc', 'KCET': 'kcet', 'IAT': 'iat', 'NDA': 'nda'}
 # CUET-UG also asks Linear Programming and the four Applied Mathematics chapters, which have no /maths page: their CUET-UG questions get pages too (owner's order for CUET-UG SEO,
 # 26 Dec 2026), shown under the CUET-UG page of that chapter (/resources/questions-analysis/cuet/<chapter>)
 CUET_ONLY = ['12M25'] + [c for c, _, _ in B.APPLIED]
@@ -29,6 +32,7 @@ CUET_ONLY = ['12M25'] + [c for c, _, _ in B.APPLIED]
 
 def chapter_of(code):
     if code in CUET_ONLY and code != '12M25': return {'code': code, 'no': re.sub(r'^\d+M', '', code), 'name': B.CH_NAME[code]}
+    if code == '12M25': return {'code': code, 'no': '25', 'name': B.CH_NAME[code]}
     no = int(re.sub(r'^\d+M', '', HOME.get(code, code)))
     c = next((c for c in B.CH if int(c['no']) == no), None)
     if c is None: raise SystemExit(f'Chapter {code} is not in syllabus.json (out of the syllabus?): no /q/ page is made for it.')
@@ -256,6 +260,9 @@ def same_text(r):
     return re.sub(r'\s+', '', t)
 
 
+def answered(r): return r.get('answer') not in (None, '') or (r.get('exam') == 'CBSE' and r.get('type') == 'Subjective')   # the written questions of a CBSE paper: the solution is the answer
+
+
 @functools.lru_cache(maxsize=None)
 def canonical_of(work):
     """id -> id of the OLDEST copy of the same question (same text and options, every copy has its own page by the owner's order): the copies point
@@ -264,7 +271,7 @@ def canonical_of(work):
     d = os.path.join(work, 'pyq')
     for fn in sorted(os.listdir(d)):
         for r in _json(os.path.join(d, fn)):
-            if r.get('source') == 'PYQ' and r.get('year') and r.get('answer') not in (None, ''): rows[r['id']] = r
+            if r.get('source') == 'PYQ' and r.get('year') and answered(r): rows[r['id']] = r
     norm = same_text
     groups = {}
     for i, r in rows.items(): groups.setdefault((norm(r), str(r.get('answer')).strip().upper()), []).append(i)   # an exact copy also has the same answer
@@ -399,8 +406,7 @@ def build(work, qid, man=None):
     if isinstance(sol, dict):   # a solution stored with its own picture: {"t": text, "f": {"svg": ...}}
         sol_svg = (sol.get('f') or {}).get('svg'); sol = sol.get('t') or ''
     c = chapter_of(r['chapter_code']); cuet = r.get('exam') == 'CUET-UG'
-    if cuet and r['chapter_code'] == '12M25': c = {'code': '12M25', 'no': '25', 'name': B.CH_NAME['12M25']}
-    ch_path = f"{B.ANA}/cuet/{B.ANY_SLUG[r['chapter_code']]}" if cuet and r['chapter_code'] in CUET_ONLY else f'maths/{B.slug(c)}'
+    ch_path = f"{B.ANA}/cuet/{B.ANY_SLUG[r['chapter_code']]}" if cuet and r['chapter_code'] in CUET_ONLY else f"{B.ANA}/{LPP_EXAMS.get(r.get('exam'), 'jee-main')}/{B.ANY_SLUG['12M25']}" if c['code'] == '12M25' else f'maths/{B.slug(c)}'
     is_pyq = bool(r.get('year'))
     exam_h, where = paper_label(r)
     ps = paper_short(r) if is_pyq else ''
@@ -493,7 +499,7 @@ def build(work, qid, man=None):
 <div class="swrap qp-wrap{"" if side else " qp-one"}"><main id="main" class="qp-main">
 <article class="qp-card qp-qc"><h2 class="qp-h">Question</h2>{rep_html}<div class="qp-q">{qh}</div>
 {f'<div class="qp-opts {opt_mode(opts)}" data-opts style="--opts-n:{len(opts)}">{opt_html}</div>' if opts else ''}</article>
-<article class="qp-card qp-sol"><h2 class="qp-h">Answer and solution</h2><p class="qp-ans">{"Correct answer" if opts else "Answer"}: {f'<b>{ah}</b>' if len(ans) <= 60 and '\n' not in ans else f'<span class="qp-av">{ah}</span>'}</p><div class="qp-s">{sh}</div></article>
+<article class="qp-card qp-sol"><h2 class="qp-h">{"Answer and solution" if ans else "Solution"}</h2>{f'''<p class="qp-ans">{"Correct answer" if opts else "Answer"}: {f'<b>{ah}</b>' if len(ans) <= 60 and '\n' not in ans else f'<span class="qp-av">{ah}</span>'}</p>''' if ans else ''}<div class="qp-s">{sh}</div></article>
 {pn_html}{sim_html}
 <section class="qp-cta"><h2>Want more questions like this?</h2><p>Practise this chapter with full solutions, DPPs and online tests. Your progress is saved when you sign in.</p>
 <p class="qp-btns">{dash_btns}<a class="sb sb-pri sb-lg qp-alt" href="/{ch_path}">{E(c["name"])}: {"weightage" if ch_path.startswith("res") else "chapter guide"}</a>{paper_btn}</p></section>
@@ -601,7 +607,7 @@ def select_ids(work, chapter):
     rows = json.load(open(os.path.join(work, 'pyq', chapter + '.json'), encoding='utf-8'))
     keep, skipped = [], {'no answer': 0}
     for r in sorted((x for x in rows if x.get('source') == 'PYQ'), key=lambda x: (int(x.get('year') or 9999), str(x.get('sort_date') or ''), str(x['paper']), int(x['qno']))):
-        if r.get('answer') in (None, ''): skipped['no answer'] += 1; continue
+        if not answered(r): skipped['no answer'] += 1; continue
         keep.append(r['id'])
     print('chapter', chapter, ':', len(keep), 'pages;', 'skipped', skipped)
     return keep
@@ -619,20 +625,26 @@ def write_chrome():
 def paper_dir(exam): return next((x['dir'] for x in B.PAPERS if x['e'] == exam), '')
 
 
-def write_widgets(man):
+def rows_y(work, qid): return load(work, qid)[0].get('year')
+
+
+def write_widgets(man, work):
     """q/w/<exam>.js: what the sidebar of the exam's question pages shows (q.js): the latest 10 papers and the 5 (+1 spare, in case the page itself is one of them) most important
-    questions of that exam. At most one question per topic (the top of the list is otherwise the same question again and again); an exam with fewer than 6 is filled up from all exams."""
+    questions of that exam. At most one question per topic (the top of the list is otherwise the same question again and again). ONLY questions of that exam (owner, 26 Dec 2026): an exam with fewer than 6 repeated or sure-shot ones is
+    filled up with its own questions, those asked in the most years first (board papers: the written ones before the one-mark MCQs), then those of its most asked topics."""
     os.makedirs('q/w', exist_ok=True); names = {f['slug']: f['exam'] for f in B.FREE}
-    every = sorted((s for s, v in man.items() if v['n'] > 0), key=lambda s: (-man[s]['n'], -man[s]['y'], man[s]['id']))
+    rep = repeat_index(work)
     for exam in dict.fromkeys(v['e'] for v in man.values()):
         d = paper_dir(exam)
         if not d: continue
         pick, seen = [], set()
-        for k in top_of(man, exam) + every:
+        own = [k for k, v in man.items() if v['e'] == exam]; tc = collections.Counter(man[k]['tc'] for k in own)
+        rest = sorted((k for k in own if not man[k]['n']), key=lambda k: (-len({rows_y(work, i) for _, i in rep.get(man[k]['id'], [])} | {man[k]['y']}), exam in ('CBSE', 'ISC') and load(work, man[k]['id'])[0]['type'] == 'MCQ', -tc[man[k]['tc']], -len(rep.get(man[k]['id'], [])), -man[k]['y'], man[k]['id']))
+        for k in top_of(man, exam) + rest:
             if len(pick) == 6: break
             if man[k]['tc'] not in seen: pick.append(k); seen.add(man[k]['tc'])
         B.write(f'q/w/{d}.js', 'window.QW=' + json.dumps({'e': names.get(d, exam), 'd': d, 'h': f'/most-important/{EXAMS[exam][0]}' if exam in EXAMS else '', 'p': [[x['path'], x['head']] for x in B.PAPERS if x['dir'] == d][:10],
-                 'i': [[k, man[k]['cp'], man[k].get('x', '')] for k in pick]}, ensure_ascii=False, separators=(',', ':')) + ';\n')
+                 'i': [[k, man[k]['cp'], man[k].get('x') or snippet(load(work, man[k]['id'])[0]['question'], 130)] for k in pick]}, ensure_ascii=False, separators=(',', ':')) + ';\n')
 
 
 def write_hubs(man):
@@ -674,7 +686,7 @@ if __name__ == '__main__':
         got = set(ids); had = {v['id'] for v in man.values()}
         ids += [i for c in HOME if os.path.exists(os.path.join(work, 'pyq', c + '.json')) for i in select_ids(work, c) if i in had and i not in got]
     if full: ids += [i for c in CUET_ONLY if os.path.exists(os.path.join(work, 'pyq', c + '.json')) for i in select_ids(work, c) if i.startswith('CUET') and i not in set(ids)]
-    if full: ids += [i for i in select_ids(work, '12M25') if i.startswith(('CBSE', 'ISC')) and i not in set(ids)]   # CBSE linear programming: every question of a CBSE paper has its Solution page (owner, 26 Dec 2026)
+    if full: ids += [i for i in select_ids(work, '12M25') if i not in set(ids) and (i.startswith(('CBSE', 'ISC')) or i in had)]   # CBSE linear programming: every question of a CBSE paper has its Solution page (owner, 26 Dec 2026)
     old_man = dict(man)
     if full: man = {}
     for i in ids:   # first the facts of every page of this run (so "similar questions" can point to pages built later in the same run)
@@ -702,6 +714,6 @@ if __name__ == '__main__':
             if os.path.exists(x['path'] + '.html'): used.update(re.findall(r'/q/f/([0-9a-f]+\.\w+)', open(x['path'] + '.html', encoding='utf-8').read()))
         for fn in os.listdir('q/f'):
             if fn not in used: os.remove(os.path.join('q/f', fn))
-    save_manifest(man); write_chrome(); write_widgets(man); write_hubs(man)
+    save_manifest(man); write_chrome(); write_widgets(man, work); write_hubs(man)
     sitemap(slugs + [], man); B.stamp_sitemaps()
     if B.ERRORS: raise SystemExit('\n'.join(B.ERRORS))

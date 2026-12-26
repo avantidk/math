@@ -129,8 +129,8 @@ def key_text(r):
 def analysis(rs):
     by, top = {}, {}
     for r in rs:
-        d = by.setdefault(r['chapter_code'], {'n': 0, 'name': r['chapter'], 'L1': 0, 'L2': 0, 'L3': 0}); d['n'] += 1; d[r.get('difficulty') or 'L2'] += 1
-        k = (r.get('topic') or '', r['chapter_code'], r['chapter'])
+        d = by.setdefault(r['chapter_code'], {'n': 0, 'name': B.CH_NAME['12M25'] if r['chapter_code'] == '12M25' else r['chapter'], 'L1': 0, 'L2': 0, 'L3': 0}); d['n'] += 1; d[r.get('difficulty') or 'L2'] += 1
+        k = (r.get('topic') or '', r['chapter_code'], by[r['chapter_code']]['name'])
         if k[0]: top[k] = top.get(k, 0) + 1
     return dict(sorted(by.items(), key=lambda kv: (-kv[1]['n'], kv[0]))), sorted(((t, c, n, k) for (t, c, n), k in top.items() if k > 1), key=lambda x: (-x[3], x[0]))[:8]
 
@@ -163,6 +163,7 @@ def load(work):
         paths.add(p['path']); p['head'] = f'{name} {p["when"]}'; p['headl'] = f'{name} {p["long"]}'
         units = {re.sub(r'(Q\d+)[AB]$', r'\1', r['id']) if p['exam'] == 'CBSE' else r['qno'] if p['exam'] == 'ISC' else r['id'] for r in p['rs']}; p['n'] = len(units)
         p['written'] = p['exam'] != 'CBSE' and any(r['type'] == 'Subjective' for r in p['rs'])
+        p['mcq'] = sum(r['type'] == 'MCQ' for r in p['rs']) if p['exam'] in ('CBSE', 'ISC') else 0   # board papers (owner, 26 Dec 2026): the online test has only the MCQs, the whole paper is a download
         p['max'] = max_marks(p['rs'], p['sch']) if p['sch'] and p['path'] != 'iit-jee/maths-2001-mains' else None   # 2001 Mains: parts (a), (b) share marks in a way the stored scheme does not say
         for l in ('L1', 'L2', 'L3'): p[l] = sum(r.get('difficulty') == l for r in p['rs'])
         p['by'], p['top'] = analysis(p['rs'])
@@ -263,15 +264,16 @@ def paper_page(p, allp, slug_of, free):
     M = 'Mathematics' if jam else 'Maths'; nq = p['n']
     title = B.pick_title(f'{p["head"]} {M} Question Paper & Answer Key', f'{p["head"]} {M} Paper with Answer Key', f'{p["head"]} {M} Paper & Answers', f'{p["head"]} {M} Question Paper', f'{p["head"]} {M} Paper')
     mk = f'{num(p["max"])} marks' if p['max'] else ''
-    desc = B.compose(f'{p["head"]} {M} question paper with answer key: all {nq} questions on one page{", " + mk if mk else ""}.', 'Read it free, download the PDF or take it as a timed test.', 'No login needed to read.', 'Solutions included.')
+    desc = B.compose(f'{p["head"]} {M} question paper with answer key: all {nq} questions on one page{", " + mk if mk else ""}.', 'Read it free, download the PDF or take ' + ('its MCQs' if p['mcq'] else 'it') + ' as a timed test.', 'No login needed to read.', 'Solutions included.')
     if len(desc) < B.DESC_MIN: desc = B.compose(desc, 'Step-by-step solution of every question.')
     hub = f'{d}/maths-question-papers'
-    if p['written']: go = ''
-    elif p['key'] in free: go = f'<a class="sb sb-gold sb-lg" href="{free[p["key"]]}">Take it as a timed test, free</a>'
+    if p['written'] and not p['mcq']: go = ''
+    elif p['key'] in free: go = f'<a class="sb sb-gold sb-lg" href="{free[p["key"]]}">{f"Take the {p['mcq']} MCQs as a test, free" if p["mcq"] else "Take it as a timed test, free"}</a>'
     else:
         nx = f'#/modes/pyq/{p["key"]}'
         go = (f'<a class="sb sb-gold sb-lg when-in" href="/dashboard{nx}">Attempt this paper online</a><a class="sb sb-gold sb-lg when-out" data-login data-next="{nx}" href="/?login=1" rel="nofollow">Attempt this paper online</a>')
-    hint = 'Reading, sharing and the PDF are free, without a login.' + ('' if p['written'] else ' The timed test of this paper is free too, without a login.' if p['key'] in free else ' To attempt it as a timed test with your score, sign up (free).')
+        if p['mcq']: go = go.replace('Attempt this paper online', f'Attempt the {p["mcq"]} MCQs online')
+    hint = 'Reading, sharing and the PDF are free, without a login.' + ('' if p['written'] and not p['mcq'] else ' The test of its MCQs is free too, without a login.' if p['mcq'] and p['key'] in free else ' To attempt its MCQs as a test with your score, sign up (free). The written questions are for reading and download.' if p['mcq'] else ' The timed test of this paper is free too, without a login.' if p['key'] in free else ' To attempt it as a timed test with your score, sign up (free).')
     nav = lambda x, t: f'<a href="/{x["path"]}"><small>{t}</small><b>{E(x["head"])}</b></a>' if x else '<span></span>'
     lv = lambda v: ''.join(f'<td class="num lc l{k[1]}">{v[k]}</td>' for k in ('L1', 'L2', 'L3'))
     rows = ''.join(f'<tr><td>{ch_link(c, v["name"], ex)}</td><td class="num"><b>{v["n"]}</b></td>{lv(v)}</tr>' for c, v in p['by'].items())

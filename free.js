@@ -87,7 +87,7 @@
       el('div', 'fp-tiles', [tile(String(qs.length), 'Questions'), tile(P.mins + ' min', 'Time'), tile(num(sum(qs)), 'Maximum marks')]),
       el('div', 'fp-tw', el('table', 'fp-t', [el('thead', '', el('tr', '', th)), tb])), pick,
       el('ul', 'fp-li', ['The clock starts when you press Start. The test is submitted by itself when the time is over.', 'You can submit at any time: you do not have to answer every question.',
-        P.slug === 'cbse' ? 'Written questions: solve on paper, then tick all the correct steps. A share of the marks for each correct step, 0 if a wrong step is ticked.' : null,
+        P.slug === 'cbse' ? 'These are the 20 multiple choice questions (Section A) of the paper. Sections B to E have written answers: read or download the whole paper.' : null,
         'No login needed. Nothing is saved: you see your result, with the full solutions, once, and it is gone when you close or refresh the page.'].filter(Boolean).map(function (t) { return el('li', '', t); })),
       btn('sb sb-gold sb-lg fp-start', 'Start the test', function () { run(P, pickQs(P, sec), sec); })]));
   }

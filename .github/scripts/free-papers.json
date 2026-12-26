@@ -758,78 +758,63 @@
   "slug": "cbse",
   "exam": "CBSE Class 12",
   "when": "2026, Set 65/1/1",
-  "mins": 180,
-  "n": 38,
-  "max": 80,
+  "mins": 30,
+  "n": 20,
+  "max": 20,
   "lv": [
-   22,
-   23,
+   18,
+   2,
    0
   ],
   "ch": [
    [
     "12M15",
     "Matrices and Determinants",
-    7
-   ],
-   [
-    "12M20",
-    "Definite Integration and Area Under the Curve",
     5
    ],
    [
     "12M22",
     "Vectors",
-    5
+    3
+   ],
+   [
+    "12M20",
+    "Definite Integration and Area Under the Curve",
+    2
    ],
    [
     "12M21",
     "Differential Equations",
-    4
-   ],
-   [
-    "12M24",
-    "Probability",
-    4
-   ],
-   [
-    "12M14",
-    "Inverse Trigonometric Functions",
-    3
-   ],
-   [
-    "12M17",
-    "Continuity and Differentiability",
-    3
-   ],
-   [
-    "12M18",
-    "Application of Derivative",
-    3
-   ],
-   [
-    "12M19",
-    "Indefinite Integration",
-    3
+    2
    ],
    [
     "12M23",
     "Three Dimensional Geometry",
-    3
+    2
    ],
    [
     "12M25",
     "Linear Programming Problem",
-    3
+    2
    ],
    [
-    "11M2",
-    "Sets, Relations and Functions",
+    "12M14",
+    "Inverse Trigonometric Functions",
     1
    ],
    [
-    "12M13",
-    "Functions",
+    "12M18",
+    "Application of Derivative",
+    1
+   ],
+   [
+    "12M19",
+    "Indefinite Integration",
+    1
+   ],
+   [
+    "12M24",
+    "Probability",
     1
    ]
   ]
