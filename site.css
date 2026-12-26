@@ -915,7 +915,7 @@ html.qp-pop-on{overflow:hidden}
 @media(max-width:980px){.pq-wrap{grid-template-columns:minmax(0,1fr)}.pq-side,.pq-side:not([style]){position:static;padding:0}}
 .pq-foot{margin:18px 0 0;text-align:center;color:#46527a;font-size:.88rem}
 .pq-more h3{margin:18px 0 8px;font-size:1.02rem}.pq-more p{line-height:1.65}.pq-more .pg-table{margin:12px 0}
-.pq-pn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pq-pn a{display:block;padding:12px 16px;border:1px solid #dfe5f2;border-radius:12px;background:#fff;color:inherit}.pq-pn a:last-child{text-align:right}.pq-pn small{display:block;color:#5b6785}.pq-pn a:hover{border-color:#f0a500}
+.qp-pn{margin-top:18px}.pq-pn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pq-pn a{display:block;padding:12px 16px;border:1px solid #dfe5f2;border-radius:12px;background:#fff;color:inherit}.pq-pn a:last-child{text-align:right}.pq-pn small{display:block;color:#5b6785}.pq-pn a:hover{border-color:#f0a500}
 /* a line break after a displayed formula or a figure would leave an empty line */
 .pq-sheet span:has(>.katex-display)+br,.pq-sheet .katex-display+br,.pq-sheet .qp-fig+br,.pq-sheet br:has(+.qp-fig){display:none}.pq-sheet .pq-inst{margin-top:14px}.pq-bar .pq-hint{margin-top:12px}
 @media(max-width:600px){.pq-bar .qp-btns{gap:8px}.pq-bar .sb{flex:1 1 40%;padding:12px 10px}.pq-wrap{padding-left:12px;padding-right:12px}.pq-sheet:not(.pq-a4){padding:16px 14px}.pq-sheet:not(.pq-a4) .pq-n{min-width:1.7em}.pq-sheet:not(.pq-a4) .pq-q{gap:6px}.pq-sheet:not(.pq-a4) .pq-head{flex-wrap:wrap;justify-content:space-between}.pq-sheet:not(.pq-a4) .pq-br{flex:0 0 auto}.pq-sheet:not(.pq-a4) .pq-sub{flex:0 0 auto}.pq-sheet:not(.pq-a4) .pq-head div{flex:0 0 100%;order:3}}
@@ -935,3 +935,7 @@ html.qp-pop-on{overflow:hidden}
 .pq-a4 .pq-head{flex:none}.pq-a4 .pq-head h2{font-size:18px}.pq-a4 .pq-head p{font-size:14px}.pq-a4 .pq-sub{font-size:12px}.pq-a4 .pq-facts{font-size:12.5px;padding:0 0 6px}.pq-a4 .pq-inst,.pq-a4 .pq-note{font-size:13px;line-height:1.45}.pq-a4 .pq-inst{margin-top:8px}.pq-a4 .pq-sh>h2{font-size:14.8px;margin:4px 0 2px}
 .pq-a4 .qp-q,.pq-a4 .pq-b .qp-q,.pq-a4 .pq-n{font-size:14.5px;line-height:1.45}.pq-a4 .pq-q{padding:4px 0;gap:7px}.pq-a4 .pq-para{margin:2px 0}.pq-a4 .qp-fig{margin:6px 0}.pq-a4 .pq-kl{font-size:13px;gap:2px 20px;line-height:1.9}.pq-a4 .pq-kl li.w{line-height:1.6}
 .pq-a4 .pq-ft{flex:none;display:flex;justify-content:space-between;margin-top:6px;padding-top:5px;border-top:1px solid #cbd2e0;color:#5b6478;font-size:9px;line-height:1.4}
+/* sidebar of the question pages (v1223): share icons, latest papers, most important questions */
+.qp-side{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;min-width:0}.qp-side .side-title{margin:0 0 10px;font:600 18px var(--head);color:var(--navy);letter-spacing:-.01em}
+.qp-wid .side-more{color:#8a5a00}.qp-meta a{color:#ffd277;text-decoration:none}.qp-meta a:hover{color:#fff}
+#main>.know:first-child{margin-top:0;margin-bottom:20px}

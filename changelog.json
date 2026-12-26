@@ -1,5 +1,17 @@
 [
   {
+    "v": "1223",
+    "date": "26 Dec 2026",
+    "items": [
+      "Chapter weightage, Syllabus priority, Chapter-wise count and Question counts are now one page: /chapter-weightage. The old addresses lead to it, and the four dashboard menu items open their part of it.",
+      "Question pages have Previous and Next links to the neighbouring questions of the same paper, and their search description starts with the question itself.",
+      "Every question page has a sidebar: share icons, the latest 10 papers of the same exam and the 5 most important questions of all time.",
+      "The link to the question papers with answer key now stands at the top of every exam and analysis page.",
+      "The free test pages show the pattern, the marking and the chapters of their paper.",
+      "One question total everywhere: CBSE Class 12 questions are now counted on the home page and the exams page too."
+    ]
+  },
+  {
     "v": "1222",
     "date": "26 Dec 2026",
     "items": [

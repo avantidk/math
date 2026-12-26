@@ -54,7 +54,8 @@ def main(work):
             if f: o['f'] = {'img': m.group(1)} if m else {'svg': f}
             return o
         sols = {}
-        for c in {r['chapter_code'] for r in rs}: sols.update(json.load(open(f'{work}/sol/{c}.json', encoding='utf-8')))
+        for c in sorted({r['chapter_code'] for r in rs}):   # only the copy in the question's own chapter file: files can still hold old copies of moved questions
+            d_ = json.load(open(f'{work}/sol/{c}.json', encoding='utf-8')); sols.update({r['id']: d_[r['id']] for r in rs if r['chapter_code'] == c})
         def sol(r):
             t = sols[r['id']]; o = {'s': re.sub(r'\{\{solfig\}\}', '{{figure}}', t)}; f = (figs.get(r['id'] + '#sol') or {}).get('svg')
             assert isinstance(t, str) and t.strip() and ('{{figure}}' in o['s']) == bool(f), (r['id'], 'solution figure')
@@ -78,7 +79,10 @@ def main(work):
         if ch: d['choose'] = ch
         json.dump(d, open(f'free/{slug}.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
         json.dump(ss, open(f'free/{slug}-sol.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-        light.append({'slug': slug, 'exam': exam, 'when': when, 'mins': mins, 'n': len(taken), 'max': round(sum(q['c'] for q in taken), 2)})
+        cnt = {}
+        for r in rs: cnt.setdefault(r['chapter_code'], [r['chapter_code'], r['chapter'], 0])[2] += 1
+        lv = [sum(1 for r in rs if r.get('difficulty') == k) for k in ('L1', 'L2', 'L3')]; assert sum(lv) == len(rs), slug
+        light.append({'slug': slug, 'exam': exam, 'when': when, 'mins': mins, 'n': len(taken), 'max': round(sum(q['c'] for q in taken), 2), 'lv': lv, 'ch': sorted(cnt.values(), key=lambda x: (-x[2], x[0]))})
         print(light[-1], os.path.getsize(f'free/{slug}.json'), os.path.getsize(f'free/{slug}-sol.json'))
     json.dump(light, open('.github/scripts/free-papers.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 

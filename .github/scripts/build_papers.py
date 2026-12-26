@@ -362,7 +362,7 @@ def main(work):
             if fn.endswith('.html') and f'{d}/{fn[:-5]}' not in keep: print('removed old page', f'{d}/{fn}'); os.remove(f'{d}/{fn}')
     rows = [{'ex': EXAMS[p['exam']][2] or p['exam'], 'e': p['exam'], 'dir': EXAMS[p['exam']][0], 'p': p['rs'][0]['paper'], 'y': p['y'], 'path': p['path'], 'head': p['head'], 'n': p['n'], 'q': len(p['rs']), 'key': p['key']} for p in allp]
     json.dump(rows, open(B.PAPERS_FILE, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
-    B.PAPERS[:] = rows; Q.sitemap([], Q.load_manifest())
+    B.PAPERS[:] = rows; Q.sitemap([], Q.load_manifest()); B.stamp_sitemaps()
     print(len(allp), 'paper pages,', len(exs), 'exam lists')
     if B.ERRORS: raise SystemExit('\n'.join(B.ERRORS))
 

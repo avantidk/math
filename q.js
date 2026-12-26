@@ -1,5 +1,5 @@
 /* /q/<question> pages: draw the formulas (the page holds them as \( \) and \[ \] text) with the site's own KaTeX, then lay the options out;
-   fill the sidebar widget "Most Important <exam> Ques" from q/w/<exam>.js (window.QW: up to 11 questions of that exam; the page's own question is left out, 10 are shown). */
+   fill the sidebar from q/w/<exam>.js (window.QW: the latest 10 papers of the exam and 6 most important questions; the page's own question is left out, 5 are shown). */
 (function () {
   /* the site's full top bar and footer (q/chrome.js) replace the small static ones */
   (function () {
@@ -9,17 +9,30 @@
     if (f) { f.insertAdjacentHTML('beforebegin', c.f); f.remove(); }
     window.dispatchEvent(new Event('avanti-chrome'));   /* site.js has usually run already: it sets up the new top bar and footer now */
   })();
+  /* sidebar (owner's order, 26 Dec 2026): under the share icons the latest 10 papers of the exam and the 5 most important questions of all time */
   function widget() {
-    var w = document.querySelector('.qp-wid'), d = window.QW;
+    var w = document.querySelector('.qp-side'), d = window.QW;
     if (!w || !d) return;
-    var self = w.getAttribute('data-self'), ol = w.querySelector('.qp-wl'), n = 0;
+    var self = w.getAttribute('data-self'), own = document.querySelector('.qp-meta a'), n = 0;
+    function mk(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+    if ((d.p || []).length) {
+      var box = mk('div', 'side-box pq-lt'), ul = mk('ul'), more = mk('a', 'side-more', 'Full list of ' + d.e + ' papers \u2192');
+      box.appendChild(mk('h2', 'side-title', (d.p.length === 10 ? 'Latest 10 ' : 'All ') + d.e + ' papers'));
+      d.p.forEach(function (x) {
+        var li = mk('li'), a = mk('a', null, x[1]); a.href = '/' + x[0]; if (own && own.getAttribute('href') === a.getAttribute('href')) a.setAttribute('aria-current', 'true');   /* the paper this question is from */
+        li.appendChild(a); ul.appendChild(li);
+      });
+      more.href = '/' + d.d + '/maths-question-papers'; box.appendChild(ul); box.appendChild(more); w.appendChild(box);
+    }
+    var card = mk('div', 'qp-card qp-wid'), ol = mk('ol', 'qp-wl'); card.appendChild(mk('h2', 'qp-h', '5 most important questions of all time'));
     (d.i || []).forEach(function (x) {
-      if (x[0] === self || n >= 10) return;
-      var li = document.createElement('li'), a = document.createElement('a');
-      a.href = '/q/' + x[0]; var c = document.createElement('small'), t = document.createElement('div'); t.className = 'qt';
-      c.textContent = x[1]; t.textContent = x[2] || ''; a.appendChild(c); a.appendChild(t); li.appendChild(a); ol.appendChild(li); n++;
+      if (x[0] === self || n >= 5) return;
+      var li = mk('li'), a = mk('a'); a.href = '/q/' + x[0]; a.appendChild(mk('small', null, x[1])); a.appendChild(mk('div', 'qt', x[2] || '')); li.appendChild(a); ol.appendChild(li); n++;
     });
-    if (!n) w.hidden = true;
+    if (!n) return;
+    card.appendChild(ol);
+    if (d.h) { var all = mk('a', 'side-more', 'All important ' + d.e + ' questions \u2192'); all.href = d.h; card.appendChild(all); }
+    w.appendChild(card);
   }
   /* "Similar question · similar to <paper Qn>" (owner's order, 4 Dec 2026): each label is a button; it opens THAT question in a pop-up on this page
      (read from its own public /q/ page: question, figure, options, then answer and solution behind a button), so nobody has to search for it. */

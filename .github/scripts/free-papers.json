@@ -5,7 +5,109 @@
   "when": "8 Apr 2026, Shift 2",
   "mins": 75,
   "n": 25,
-  "max": 100
+  "max": 100,
+  "lv": [
+   2,
+   18,
+   5
+  ],
+  "ch": [
+   [
+    "12M20",
+    "Definite Integration and Area Under the Curve",
+    4
+   ],
+   [
+    "11M11",
+    "Conic Sections",
+    2
+   ],
+   [
+    "12M15",
+    "Matrices and Determinants",
+    2
+   ],
+   [
+    "12M23",
+    "Three Dimensional Geometry",
+    2
+   ],
+   [
+    "11M1",
+    "Fundamental of Mathematics",
+    1
+   ],
+   [
+    "11M10",
+    "Circle",
+    1
+   ],
+   [
+    "11M12",
+    "Statistics",
+    1
+   ],
+   [
+    "11M2",
+    "Sets, Relations and Functions",
+    1
+   ],
+   [
+    "11M5",
+    "Complex Numbers",
+    1
+   ],
+   [
+    "11M6",
+    "Sequences and Series",
+    1
+   ],
+   [
+    "11M7",
+    "Permutations and Combinations",
+    1
+   ],
+   [
+    "11M8",
+    "Binomial Theorem",
+    1
+   ],
+   [
+    "11M9",
+    "Straight Lines",
+    1
+   ],
+   [
+    "12M13",
+    "Functions",
+    1
+   ],
+   [
+    "12M14",
+    "Inverse Trigonometric Functions",
+    1
+   ],
+   [
+    "12M18",
+    "Application of Derivative",
+    1
+   ],
+   [
+    "12M21",
+    "Differential Equations",
+    1
+   ],
+   [
+    "12M22",
+    "Vectors",
+    1
+   ],
+   [
+    "12M24",
+    "Probability",
+    1
+   ]
+  ]
  },
  {
   "slug": "jee-advanced",
@@ -13,7 +115,79 @@
   "when": "2026, Paper 2",
   "mins": 65,
   "n": 18,
-  "max": 60
+  "max": 60,
+  "lv": [
+   1,
+   12,
+   5
+  ],
+  "ch": [
+   [
+    "11M11",
+    "Conic Sections",
+    3
+   ],
+   [
+    "12M20",
+    "Definite Integration and Area Under the Curve",
+    3
+   ],
+   [
+    "12M21",
+    "Differential Equations",
+    2
+   ],
+   [
+    "11M12",
+    "Statistics",
+    1
+   ],
+   [
+    "11M3",
+    "Trigonometry",
+    1
+   ],
+   [
+    "11M4",
+    "Quadratic Equations",
+    1
+   ],
+   [
+    "11M7",
+    "Permutations and Combinations",
+    1
+   ],
+   [
+    "11M8",
+    "Binomial Theorem",
+    1
+   ],
+   [
+    "12M15",
+    "Matrices and Determinants",
+    1
+   ],
+   [
+    "12M17",
+    "Continuity and Differentiability",
+    1
+   ],
+   [
+    "12M22",
+    "Vectors",
+    1
+   ],
+   [
+    "12M23",
+    "Three Dimensional Geometry",
+    1
+   ],
+   [
+    "12M24",
+    "Probability",
+    1
+   ]
+  ]
  },
  {
   "slug": "iit-jee",
@@ -21,7 +195,79 @@
   "when": "8 Apr 2012, Paper 2",
   "mins": 65,
   "n": 20,
-  "max": 66
+  "max": 66,
+  "lv": [
+   1,
+   16,
+   3
+  ],
+  "ch": [
+   [
+    "11M10",
+    "Circle",
+    2
+   ],
+   [
+    "11M7",
+    "Permutations and Combinations",
+    2
+   ],
+   [
+    "12M15",
+    "Matrices and Determinants",
+    2
+   ],
+   [
+    "12M18",
+    "Application of Derivative",
+    2
+   ],
+   [
+    "12M20",
+    "Definite Integration and Area Under the Curve",
+    2
+   ],
+   [
+    "12M23",
+    "Three Dimensional Geometry",
+    2
+   ],
+   [
+    "12M24",
+    "Probability",
+    2
+   ],
+   [
+    "11M6",
+    "Sequences and Series",
+    1
+   ],
+   [
+    "12M13",
+    "Functions",
+    1
+   ],
+   [
+    "12M16",
+    "Limits",
+    1
+   ],
+   [
+    "12M17",
+    "Continuity and Differentiability",
+    1
+   ],
+   [
+    "12M22",
+    "Vectors",
+    1
+   ],
+   [
+    "12M27",
+    "Solution of Triangle",
+    1
+   ]
+  ]
  },
  {
   "slug": "aieee",
@@ -29,7 +275,124 @@
   "when": "26 May 2012, Online",
   "mins": 75,
   "n": 30,
-  "max": 120
+  "max": 120,
+  "lv": [
+   12,
+   17,
+   1
+  ],
+  "ch": [
+   [
+    "12M23",
+    "Three Dimensional Geometry",
+    3
+   ],
+   [
+    "11M11",
+    "Conic Sections",
+    2
+   ],
+   [
+    "11M6",
+    "Sequences and Series",
+    2
+   ],
+   [
+    "11M9",
+    "Straight Lines",
+    2
+   ],
+   [
+    "12M15",
+    "Matrices and Determinants",
+    2
+   ],
+   [
+    "12M18",
+    "Application of Derivative",
+    2
+   ],
+   [
+    "12M20",
+    "Definite Integration and Area Under the Curve",
+    2
+   ],
+   [
+    "11M10",
+    "Circle",
+    1
+   ],
+   [
+    "11M12",
+    "Statistics",
+    1
+   ],
+   [
+    "11M3",
+    "Trigonometry",
+    1
+   ],
+   [
+    "11M4",
+    "Quadratic Equations",
+    1
+   ],
+   [
+    "11M5",
+    "Complex Numbers",
+    1
+   ],
+   [
+    "11M7",
+    "Permutations and Combinations",
+    1
+   ],
+   [
+    "11M8",
+    "Binomial Theorem",
+    1
+   ],
+   [
+    "12M13",
+    "Functions",
+    1
+   ],
+   [
+    "12M16",
+    "Limits",
+    1
+   ],
+   [
+    "12M17",
+    "Continuity and Differentiability",
+    1
+   ],
+   [
+    "12M19",
+    "Indefinite Integration",
+    1
+   ],
+   [
+    "12M21",
+    "Differential Equations",
+    1
+   ],
+   [
+    "12M22",
+    "Vectors",
+    1
+   ],
+   [
+    "12M24",
+    "Probability",
+    1
+   ],
+   [
+    "12M26",
+    "Mathematical Reasoning",
+    1
+   ]
+  ]
  },
  {
   "slug": "kcet",
@@ -37,7 +400,124 @@
   "when": "24 Apr 2026",
   "mins": 80,
   "n": 60,
-  "max": 60
+  "max": 60,
+  "lv": [
+   46,
+   14,
+   0
+  ],
+  "ch": [
+   [
+    "12M15",
+    "Matrices and Determinants",
+    8
+   ],
+   [
+    "12M17",
+    "Continuity and Differentiability",
+    5
+   ],
+   [
+    "12M24",
+    "Probability",
+    5
+   ],
+   [
+    "11M2",
+    "Sets, Relations and Functions",
+    4
+   ],
+   [
+    "12M20",
+    "Definite Integration and Area Under the Curve",
+    4
+   ],
+   [
+    "12M22",
+    "Vectors",
+    4
+   ],
+   [
+    "12M18",
+    "Application of Derivative",
+    3
+   ],
+   [
+    "12M19",
+    "Indefinite Integration",
+    3
+   ],
+   [
+    "11M1",
+    "Fundamental of Mathematics",
+    2
+   ],
+   [
+    "11M6",
+    "Sequences and Series",
+    2
+   ],
+   [
+    "11M7",
+    "Permutations and Combinations",
+    2
+   ],
+   [
+    "11M9",
+    "Straight Lines",
+    2
+   ],
+   [
+    "12M13",
+    "Functions",
+    2
+   ],
+   [
+    "12M14",
+    "Inverse Trigonometric Functions",
+    2
+   ],
+   [
+    "12M16",
+    "Limits",
+    2
+   ],
+   [
+    "12M21",
+    "Differential Equations",
+    2
+   ],
+   [
+    "12M23",
+    "Three Dimensional Geometry",
+    2
+   ],
+   [
+    "12M25",
+    "Linear Programming Problem",
+    2
+   ],
+   [
+    "11M11",
+    "Conic Sections",
+    1
+   ],
+   [
+    "11M12",
+    "Statistics",
+    1
+   ],
+   [
+    "11M3",
+    "Trigonometry",
+    1
+   ],
+   [
+    "11M5",
+    "Complex Numbers",
+    1
+   ]
+  ]
  },
  {
   "slug": "nda",
@@ -45,7 +525,149 @@
   "when": "13 Sep 2026, NDA II",
   "mins": 150,
   "n": 120,
-  "max": 300.0
+  "max": 300.0,
+  "lv": [
+   50,
+   70,
+   0
+  ],
+  "ch": [
+   [
+    "12M24",
+    "Probability",
+    15
+   ],
+   [
+    "12M15",
+    "Matrices and Determinants",
+    11
+   ],
+   [
+    "11M2",
+    "Sets, Relations and Functions",
+    8
+   ],
+   [
+    "11M3",
+    "Trigonometry",
+    7
+   ],
+   [
+    "11M9",
+    "Straight Lines",
+    7
+   ],
+   [
+    "12M17",
+    "Continuity and Differentiability",
+    7
+   ],
+   [
+    "11M12",
+    "Statistics",
+    5
+   ],
+   [
+    "11M5",
+    "Complex Numbers",
+    5
+   ],
+   [
+    "12M20",
+    "Definite Integration and Area Under the Curve",
+    5
+   ],
+   [
+    "12M22",
+    "Vectors",
+    5
+   ],
+   [
+    "12M23",
+    "Three Dimensional Geometry",
+    5
+   ],
+   [
+    "11M6",
+    "Sequences and Series",
+    4
+   ],
+   [
+    "12M16",
+    "Limits",
+    4
+   ],
+   [
+    "12M21",
+    "Differential Equations",
+    4
+   ],
+   [
+    "12M27",
+    "Solution of Triangle",
+    4
+   ],
+   [
+    "11M4",
+    "Quadratic Equations",
+    3
+   ],
+   [
+    "12M13",
+    "Functions",
+    3
+   ],
+   [
+    "12M18",
+    "Application of Derivative",
+    3
+   ],
+   [
+    "11M11",
+    "Conic Sections",
+    2
+   ],
+   [
+    "11M7",
+    "Permutations and Combinations",
+    2
+   ],
+   [
+    "11M8",
+    "Binomial Theorem",
+    2
+   ],
+   [
+    "12M14",
+    "Inverse Trigonometric Functions",
+    2
+   ],
+   [
+    "12M19",
+    "Indefinite Integration",
+    2
+   ],
+   [
+    "12M28",
+    "Height and Distance",
+    2
+   ],
+   [
+    "11M1",
+    "Fundamental of Mathematics",
+    1
+   ],
+   [
+    "11M10",
+    "Circle",
+    1
+   ],
+   [
+    "12M25",
+    "Linear Programming Problem",
+    1
+   ]
+  ]
  },
  {
   "slug": "iat",
@@ -53,7 +675,84 @@
   "when": "7 Jun 2026",
   "mins": 50,
   "n": 15,
-  "max": 60
+  "max": 60,
+  "lv": [
+   4,
+   9,
+   2
+  ],
+  "ch": [
+   [
+    "12M17",
+    "Continuity and Differentiability",
+    2
+   ],
+   [
+    "11M12",
+    "Statistics",
+    1
+   ],
+   [
+    "11M2",
+    "Sets, Relations and Functions",
+    1
+   ],
+   [
+    "11M4",
+    "Quadratic Equations",
+    1
+   ],
+   [
+    "11M5",
+    "Complex Numbers",
+    1
+   ],
+   [
+    "11M6",
+    "Sequences and Series",
+    1
+   ],
+   [
+    "11M7",
+    "Permutations and Combinations",
+    1
+   ],
+   [
+    "11M8",
+    "Binomial Theorem",
+    1
+   ],
+   [
+    "12M13",
+    "Functions",
+    1
+   ],
+   [
+    "12M15",
+    "Matrices and Determinants",
+    1
+   ],
+   [
+    "12M20",
+    "Definite Integration and Area Under the Curve",
+    1
+   ],
+   [
+    "12M22",
+    "Vectors",
+    1
+   ],
+   [
+    "12M23",
+    "Three Dimensional Geometry",
+    1
+   ],
+   [
+    "12M24",
+    "Probability",
+    1
+   ]
+  ]
  },
  {
   "slug": "cbse",
@@ -61,7 +760,79 @@
   "when": "2026, Set 65/1/1",
   "mins": 180,
   "n": 38,
-  "max": 80
+  "max": 80,
+  "lv": [
+   22,
+   23,
+   0
+  ],
+  "ch": [
+   [
+    "12M15",
+    "Matrices and Determinants",
+    7
+   ],
+   [
+    "12M20",
+    "Definite Integration and Area Under the Curve",
+    5
+   ],
+   [
+    "12M22",
+    "Vectors",
+    5
+   ],
+   [
+    "12M21",
+    "Differential Equations",
+    4
+   ],
+   [
+    "12M24",
+    "Probability",
+    4
+   ],
+   [
+    "12M14",
+    "Inverse Trigonometric Functions",
+    3
+   ],
+   [
+    "12M17",
+    "Continuity and Differentiability",
+    3
+   ],
+   [
+    "12M18",
+    "Application of Derivative",
+    3
+   ],
+   [
+    "12M19",
+    "Indefinite Integration",
+    3
+   ],
+   [
+    "12M23",
+    "Three Dimensional Geometry",
+    3
+   ],
+   [
+    "12M25",
+    "Linear Programming Problem",
+    3
+   ],
+   [
+    "11M2",
+    "Sets, Relations and Functions",
+    1
+   ],
+   [
+    "12M13",
+    "Functions",
+    1
+   ]
+  ]
  },
  {
   "slug": "cuet-ug",
@@ -69,7 +840,99 @@
   "when": "14 May 2026, Shift 2",
   "mins": 60,
   "n": 50,
-  "max": 250
+  "max": 250,
+  "lv": [
+   46,
+   39,
+   0
+  ],
+  "ch": [
+   [
+    "12M15",
+    "Matrices and Determinants",
+    14
+   ],
+   [
+    "12M24",
+    "Probability",
+    9
+   ],
+   [
+    "12M18",
+    "Application of Derivative",
+    8
+   ],
+   [
+    "12M20",
+    "Definite Integration and Area Under the Curve",
+    7
+   ],
+   [
+    "12M21",
+    "Differential Equations",
+    6
+   ],
+   [
+    "12M29",
+    "Numbers, Quantification and Numerical Applications",
+    6
+   ],
+   [
+    "12M32",
+    "Financial Mathematics",
+    6
+   ],
+   [
+    "12M17",
+    "Continuity and Differentiability",
+    5
+   ],
+   [
+    "12M22",
+    "Vectors",
+    5
+   ],
+   [
+    "12M25",
+    "Linear Programming Problem",
+    5
+   ],
+   [
+    "12M19",
+    "Indefinite Integration",
+    3
+   ],
+   [
+    "12M23",
+    "Three Dimensional Geometry",
+    3
+   ],
+   [
+    "12M31",
+    "Inferential Statistics",
+    3
+   ],
+   [
+    "12M30",
+    "Index Numbers and Time Based Data",
+    2
+   ],
+   [
+    "11M2",
+    "Sets, Relations and Functions",
+    1
+   ],
+   [
+    "12M13",
+    "Functions",
+    1
+   ],
+   [
+    "12M14",
+    "Inverse Trigonometric Functions",
+    1
+   ]
+  ]
  },
  {
   "slug": "iit-jam",
@@ -77,6 +940,58 @@
   "when": "15 Feb 2026, Forenoon",
   "mins": 180,
   "n": 60,
-  "max": 100
+  "max": 100,
+  "lv": [
+   20,
+   26,
+   14
+  ],
+  "ch": [
+   [
+    "JAM2",
+    "Functions of One Real Variable",
+    12
+   ],
+   [
+    "JAM1",
+    "Sequences and Series of Real Numbers",
+    9
+   ],
+   [
+    "JAM5",
+    "Differential Equations",
+    7
+   ],
+   [
+    "JAM7",
+    "Matrices",
+    7
+   ],
+   [
+    "JAM4",
+    "Integral Calculus",
+    6
+   ],
+   [
+    "JAM8",
+    "Finite Dimensional Vector Spaces",
+    6
+   ],
+   [
+    "JAM3",
+    "Functions of Two or Three Real Variables",
+    5
+   ],
+   [
+    "JAM9",
+    "Groups",
+    5
+   ],
+   [
+    "JAM6",
+    "Basic Algebra",
+    3
+   ]
+  ]
  }
 ]

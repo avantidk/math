@@ -144,6 +144,68 @@ def plain(t):
     return re.sub(r'\s+', ' ', re.sub(r'[{}^_]', '', t)).strip()
 
 
+GREEK = dict(zip('alpha beta gamma delta epsilon varepsilon zeta eta theta vartheta iota kappa lambda mu nu xi pi rho sigma tau upsilon phi varphi chi psi omega Gamma Delta Theta Lambda Xi Pi Sigma Phi Psi Omega'.split(),
+                 'α β γ δ ε ε ζ η θ θ ι κ λ μ ν ξ π ρ σ τ υ φ φ χ ψ ω Γ Δ Θ Λ Ξ Π Σ Φ Ψ Ω'.split()))
+SYM = {'int': '∫', 'iint': '∬', 'oint': '∮', 'sum': 'Σ', 'prod': '∏', 'infty': '∞', 'times': '×', 'cdot': '·', 'div': '÷', 'pm': '±', 'mp': '∓', 'le': '≤', 'leq': '≤', 'leqslant': '≤', 'ge': '≥', 'geq': '≥', 'geqslant': '≥', 'ne': '≠', 'neq': '≠', 'in': '∈',
+       'notin': '∉', 'to': '→', 'rightarrow': '→', 'Rightarrow': '⇒', 'implies': '⇒', 'Leftrightarrow': '⇔', 'iff': '⇔', 'cup': '∪', 'cap': '∩', 'subset': '⊂', 'subseteq': '⊆', 'circ': '°', 'angle': '∠', 'triangle': '△', 'perp': '⊥', 'parallel': '∥', 'ldots': '...', 'dots': '...', 'cdots': '...',
+       'forall': '∀', 'exists': '∃', 'emptyset': '∅', 'phi': 'φ', 'mid': '|', 'vert': '|', 'lvert': '|', 'rvert': '|', 'approx': '≈', 'equiv': '≡', 'sim': '~', 'wedge': '∧', 'vee': '∨', 'neg': '¬', 'lbrace': '{', 'rbrace': '}', 'langle': '<', 'rangle': '>', 'prime': "'", 'partial': '∂', 'colon': ':', 'land': '∧', 'lor': '∨', 'sim': '~', 'setminus': '\\'}
+FUNCS = set('sin cos tan cot sec csc cosec log ln lim max min det adj arg exp sgn gcd arcsin arccos arctan Re Im deg'.split())
+SUP = str.maketrans('0123456789+-=()ni', '⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁿⁱ'); SUB = str.maketrans('0123456789+-=()', '₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎')
+BLACKB = {'R': 'ℝ', 'N': 'ℕ', 'Z': 'ℤ', 'Q': 'ℚ', 'C': 'ℂ'}
+
+
+def tex_words(t):
+    """A formula in one line of plain characters, as a search result can show it: \\frac{x^{2}}{3} -> x²/3, \\sqrt{x+1} -> √(x+1). None when it cannot be written like that (matrices, tables, cases)."""
+    if re.search(r'\\begin|\\\\|\\binom|\\overset|\\underset|\\stackrel|&', t): return None
+    t = re.sub(r'\\(left|right|[bB]igg?[lrm]?|displaystyle|textstyle|limits|nolimits)(?![A-Za-z])\s*\.?', '', t); t = re.sub(r'\\[,;:! ]|\\q?quad\b|~', ' ', t)
+    t = t.replace('\\{', '\x01').replace('\\}', '\x02').replace('\\|', '|').replace('\\%', '%').replace('\\_', '_')
+    grp = r'\{((?:[^{}])*)\}'
+    par = lambda x: x if re.fullmatch(r"[\w'²³ⁿ√.α-ωΑ-Ω]+|\([^()]*\)", x) else f'({x})'
+    def cmd(m): k = m.group(1); return GREEK.get(k) or SYM.get(k) or (' ' + k + ' ' if k in FUNCS else '\x03')
+    t = re.sub(r'\\([A-Za-z]+)', lambda m: GREEK.get(m.group(1), m.group(0)), t)
+    for _ in range(12):
+        o = t
+        t = re.sub(r'([\^_])\s*(\d)', lambda m: m.group(2).translate(SUP if m.group(1) == '^' else SUB), t)
+        t = re.sub(r'\\(?:text|textbf|mathrm|mathbf|mathit|operatorname|textit|rm|vec|hat|widehat|bar|overline|overrightarrow|boldsymbol|mathcal|underline)\s*' + grp, r'\1', t)
+        t = re.sub(r'\\(?:vec|hat|bar|overline)\s*(\w)', r'\1', t); t = re.sub(r'\\mathbb\s*\{?(\w)\}?', lambda m: BLACKB.get(m.group(1), m.group(1)), t)
+        t = re.sub(r'\^\{?\s*\\circ\s*\}?', '°', t); t = re.sub(r"\^\{?\s*\\prime\s*\}?", "'", t)
+        t = re.sub(r'\\sqrt\s*\[([^\]{}]*)\]\s*' + grp, lambda m: ('∛' if m.group(1) == '3' else f'{m.group(1)}√') + par(m.group(2).strip()), t)
+        t = re.sub(r'\\sqrt\s*' + grp, lambda m: '√' + par(m.group(1).strip()), t); t = re.sub(r'\\sqrt\s*(\w)', r'√\1', t)
+        t = re.sub(r'\\[dtc]?frac\s*(\w)\s*(\w)', r'\1/\2', t); t = re.sub(r'\\[dtc]?frac\s*' + grp + r'\s*' + grp, lambda m: par(m.group(1).strip()) + '/' + par(m.group(2).strip()), t)
+        def script(m):
+            b = re.sub(r'\\([A-Za-z]+)', cmd, m.group(2)).strip(); tab = SUP if m.group(1) == '^' else SUB; ok = '0123456789+-=()' + ('ni' if m.group(1) == '^' else '')
+            if b and all(c in ok for c in b): return b.translate(tab)
+            return (m.group(1) if m.group(1) == '^' or len(b) > 1 else '') + (b if len(b) == 1 else f'({b})')
+        t = re.sub(r'([\^_])\s*' + grp, script, t)
+        if t == o: break
+    t = re.sub(r'([\^_])\s*(\w)', lambda m: m.group(2).translate(SUP if m.group(1) == '^' else SUB) if m.group(2).isdigit() or (m.group(1) == '^' and m.group(2) in 'ni') else ('^' if m.group(1) == '^' else '') + m.group(2), t)
+    t = re.sub(r'\\([A-Za-z]+)', cmd, t); t = re.sub(r'[{}]', '', t).replace('\x01', '{').replace('\x02', '}')
+    if '\x03' in t or re.search(r'\\[A-Za-z]', t): return None
+    t = re.sub(r'\b(' + '|'.join(FUNCS) + r')\s+(?=[⁰¹²³⁴-⁹⁻ⁿ₀-₉_^])', r'\1', t)   # sin²x, log₂(x), not sin ²x
+    return re.sub(r'\s+', ' ', t).strip()
+
+
+def plain_start(q, limit):
+    """(text, whole): the first words of a question as plain text of at most `limit` characters, cut only between words; it stops before a formula that plain text cannot show."""
+    q = re.sub(r'^\s*Para(graph)?:\s*', '', str(q)); q = re.sub(r'\{\{.*?\}\}', ' ', q).replace('**', '')
+    out = ''; whole = True; gaps = 0
+    for part in re.split(r'(\\\(.*?\\\)|\\\[.*?\\\])', q, flags=re.S):
+        if part.startswith(('\\(', '\\[')):
+            w = tex_words(part[2:-2].strip())
+            if w is None:   # shown as dots; after the third one the text would say nothing any more
+                whole = False; gaps += 1
+                if gaps > 2: break
+                w = ' … '
+            out += w
+        else: out += part.replace('\n', ' ')
+    t = re.sub(r'\\_|(?:_\s*){2,}', ' ', out); t = re.sub(r'([(\[|])\s+(?=\S)', lambda m: m.group(1) if m.group(1) != '|' else m.group(0), t)
+    t = re.sub(r'\s+([,.;:?)])', r'\1', re.sub(r'\s+', ' ', t)).strip()
+    if len(t) > limit: t = t[:limit + 1].rsplit(' ', 1)[0]; whole = False
+    if whole: t = re.sub(r'\s*:$', '', t)
+    if not whole: t = re.sub(r'[\s,;:(=+\-…]+$', '', t)
+    return t, whole
+
+
 def opt_mode(opts):
     """Same rule as opts.js (which refines it in the browser): 4 short = 1 row, any very long = 4 rows, else 2x2. Never 3 rows."""
     if not opts: return ''   # numerical / subjective: no options
@@ -295,6 +357,18 @@ def similar_of(qid, man):
     return same[:4]
 
 
+PAPER_ORDER = {}
+def neighbours(slug, man):
+    """(previous, next) built page of the same paper, in the paper's own numbering (owner, 26 Dec 2026, v1223); None at the ends."""
+    if PAPER_ORDER.get('of') != id(man):
+        PAPER_ORDER.clear(); PAPER_ORDER['of'] = id(man); by = {}
+        for k, v in man.items(): by.setdefault((v['e'], v['y'], v['cp'].rsplit(' · Q', 1)[0]), []).append((int(v['cp'].rsplit(' · Q', 1)[1]), v['id'], k))
+        for g in by.values():
+            g = [k for _, _, k in sorted(g)]
+            for i, k in enumerate(g): PAPER_ORDER[k] = (g[i - 1] if i else None, g[i + 1] if i + 1 < len(g) else None)
+    return PAPER_ORDER.get(slug, (None, None))
+
+
 def build(work, qid, man=None):
     r, sol = load(work, qid)
     sol_svg = None
@@ -335,12 +409,18 @@ def build(work, qid, man=None):
     if is_pyq:   # every title names the paper and the question number, so no two pages share a title
         title = B.pick_title(*([f"CUET-UG Maths {r['year']} {short} Q{qn} ({ps})", f"CUET-UG Maths {r['year']} Q{qn} ({ps}) Solution"] if cuet else []), f"{exam_h} {short} Q{qn} ({ps}) Solution", f"{exam_h} {short} Q{qn} ({ps})", f"{exam_h} {ps} Q{qn} {short}",
                              f"{exam_h} {ps} Q{qn} Solution", f"{exam_h} {ps} Q{qn}", f"{exam_h} {short} Question", f"{exam_h} {short}")
+        # the question's own words (owner, 26 Dec 2026, v1223): students paste the question into Google, so the description starts with it, and a very short question is the title
+        lab = f"{exam_h} ({ps}, Q{qn})"; tail_q = f"{lab}: answer with step-by-step solution."
+        qt, whole = plain_start(r['question'], B.DESC_MAX - len(tail_q) - 3)
+        st, all_ = plain_start(r['question'], B.TITLE_MAX)
+        if all_ and len(st) >= 12 and len(f'{st} | {exam_h} {ps} Q{qn}{B.BRAND}') <= B.TITLE_MAX: title = f'{st} | {exam_h} {ps} Q{qn}{B.BRAND}'
         tail = f"Practise {c['name']} PYQs free on अंक-IT."
         desc = B.compose(f"{exam_h} math question ({paper_name(r)}, Q{r['qno']}) on {topic or c['name']}, with the answer and a step-by-step solution.", tail)
         if len(desc) > B.DESC_MAX:   # a very long topic name: say the chapter instead
             desc = B.compose(f"{exam_h} math question ({paper_name(r)}, Q{r['qno']}) on {c['name']}, with the answer and a step-by-step solution.", tail)
         if len(desc) > B.DESC_MAX:   # still too long (long paper name and chapter): the short paper name
             desc = B.compose(f"{exam_h} math question ({ps}, Q{r['qno']}) on {c['name']}, with the answer and a step-by-step solution.", tail)
+        if len(qt) >= 25: desc = f"{qt}{'' if whole and qt[-1] in '.?!:' else '' if whole else ' …'}{'' if whole and qt[-1] in '.?!' else '.' if whole else ''} {tail_q}"
     else:
         title = B.pick_title(f"{short}: {topic} Practice Question" if topic else f"{short} Practice Question", f"{short} Practice Question Solution", f"{short} Practice Question")
         desc = B.compose(f"{c['name']} practice question on {topic or c['name']} ({r.get('difficulty', '')}) with the answer and a step-by-step solution.",
@@ -371,25 +451,28 @@ def build(work, qid, man=None):
             rr, _ = load(work, man[x]['id'])
             return f'<li><a href="../{x}/"><small>{E(man[x].get("cp", man[x]["l"]))}</small><div class="qt">{E(snippet(rr["question"], 170))}</div></a></li>'
         sim_html = '<section class="qp-card qp-sim"><h2 class="qp-h">Similar questions</h2><ul class="qp-simg">' + ''.join(li(x) for x in sim) + '</ul></section>'
-    ex = EXAMS.get(r.get('exam')) if is_pyq else None
-    widget = ''
-    if ex and os.environ.get('NOWIDGET') != '1':
-        widget = (f'<div class="qp-card qp-wid" data-w="{ex[0]}" data-self="{slug}"><h2 class="qp-h"><a href="../../most-important/{ex[0]}/">Most Important {ex[1]} Ques</a></h2><ol class="qp-wl"></ol></div>')
-    side = f'<aside class="qp-side" aria-label="Most important questions">{widget}</aside>' if widget else ''   # no sidebar without a widget: the question takes the whole width (.qp-one)
+    pn = neighbours(slug, man) if is_pyq else (None, None)
+    pn_html = ''
+    if any(pn):
+        cell = lambda k, t: f'<a href="../{k}/" rel="{t[:4].lower()}"><small>{t} question of this paper</small><b>{E(man[k]["cp"].rsplit(" · ", 1)[1])}{" (OR)" if man[k]["cp"] == man[slug]["cp"] and re.search(r"Q[0-9]+[AB]$", qid) else ""}</b></a>' if k else '<span></span>'
+        pn_html = f'<nav class="qp-pn pq-pn" aria-label="Questions of this paper">{cell(pn[0], "Previous")}{cell(pn[1], "Next")}</nav>\n'
+    # sidebar (owner's order, 26 Dec 2026, v1223): share icons, the latest 10 papers of the exam, the 5 most important questions of all time. The two lists are filled by q.js from q/w/<exam>.js.
+    widget = paper_dir(r.get('exam')) if is_pyq and os.environ.get('NOWIDGET') != '1' else ''
+    side = (f'<aside class="qp-side" aria-label="Sidebar" data-self="{slug}"><div class="side-box side-share"><h2 class="side-title">Share this question</h2><div class="share" data-share></div></div></aside>') if widget else ''   # practice pages: no sidebar, the question takes the whole width (.qp-one)
     body = f'''<section class="pg-hero"><div class="swrap"><nav class="pg-crumbs" aria-label="Breadcrumb">{crumbs}</nav><h1>{E(h1)}</h1>
 <p class="qp-meta">{E(exam_h)} &middot; {where_h} &middot; {E(topic or c["name"])} &middot; Level {E(r.get("difficulty", ""))}</p></div></section>
 <div class="swrap qp-wrap{"" if side else " qp-one"}"><main id="main" class="qp-main">
 <article class="qp-card qp-qc"><h2 class="qp-h">Question</h2>{rep_html}<div class="qp-q">{qh}</div>
 {f'<div class="qp-opts {opt_mode(opts)}" data-opts style="--opts-n:{len(opts)}">{opt_html}</div>' if opts else ''}</article>
 <article class="qp-card qp-sol"><h2 class="qp-h">Answer and solution</h2><p class="qp-ans">{"Correct answer" if opts else "Answer"}: {f'<b>{ah}</b>' if len(ans) <= 60 and '\n' not in ans else f'<span class="qp-av">{ah}</span>'}</p><div class="qp-s">{sh}</div></article>
-{sim_html}
+{pn_html}{sim_html}
 <section class="qp-cta"><h2>Want more questions like this?</h2><p>Practise this chapter with full solutions, DPPs and online tests. Your progress is saved when you sign in.</p>
 <p class="qp-btns">{dash_btns}<a class="sb sb-pri sb-lg qp-alt" href="/{ch_path}">{E(c["name"])}: {"weightage" if ch_path.startswith("res") else "chapter guide"}</a>{paper_btn}</p></section>
 </main>{side}</div>'''
     ld = [{'@context': 'https://schema.org', '@type': 'WebPage', 'name': title, 'url': cu, 'description': desc, 'inLanguage': B.LANG, 'isPartOf': {'@type': 'WebSite', 'name': 'अंक-IT Mathematics Dashboard', 'url': B.SITE + '/'}},
           {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u} for i, (n, u) in enumerate(
               [('Home', B.SITE + '/'), ('Maths', B.SITE + '/maths/'), (c['name'], f'{B.SITE}/{ch_path}/'), (f'{exam_h} Q{r["qno"]}', cu)])]}]
-    out = lean_page(title, desc, canon_u, body, ld, not INDEX, widget=ex[0] if widget else '')
+    out = lean_page(title, desc, canon_u, body, ld, not INDEX, widget=widget)
     B.write(f'q/{slug}/index.html', out, keep=True)
     print('wrote', f'q/{slug}/index.html', '|', title, '|', len(desc), 'char description', '| figures:', ', '.join(figs) or 'none')
     return slug
@@ -398,7 +481,7 @@ def build(work, qid, man=None):
 def lean_page(title, desc, canon, body, ld, noindex, widget=''):
     """A /q/ page is made small on purpose (about 5 KB): a short head, a compact top bar and footer, the question; the shared site.css, katex css, KaTeX and q.js are cached by the browser."""
     if len(title) > B.TITLE_MAX or not title.endswith(B.BRAND): B.ERRORS.append(f'title must end with "{B.BRAND}" and fit {B.TITLE_MAX} characters: {title!r}')
-    if '…' in title + desc or len(desc) > B.DESC_MAX: B.ERRORS.append(f'description longer than {B.DESC_MAX} characters or cut short ({len(desc)}): {desc!r}')
+    if '…' in title or len(desc) > B.DESC_MAX: B.ERRORS.append(f'description longer than {B.DESC_MAX} characters or cut short ({len(desc)}): {desc!r}')
     csp = B.CSP.replace("style-src 'self';", "style-src 'self' 'unsafe-inline';").replace("font-src 'self';", "font-src 'self' data:;").replace("; manifest-src 'self'; worker-src 'self'", '').replace('connect-src ', "connect-src 'self' ")   # 'self': the Similar-question pop-up reads that question's own page
     ldj = '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@graph': [{k: v for k, v in j.items() if k != '@context'} for j in ld]}, ensure_ascii=False, separators=(',', ':')) + '</script>'
     robots = 'noindex, follow' if noindex else 'index, follow, max-image-preview:large'
@@ -504,12 +587,23 @@ def write_chrome():
     B.write('q/chrome.js', 'window.QCH=' + json.dumps({'h': B.clean_text(B.header(2), 'q/x'), 'f': B.clean_text(B.footer(2, share=True), 'q/x')}, ensure_ascii=False, separators=(',', ':')) + ';\n')
 
 
+def paper_dir(exam): return next((x['dir'] for x in B.PAPERS if x['e'] == exam), '')
+
+
 def write_widgets(man):
-    """q/w/<exam>.js: the 10 (+1 spare, in case the page itself is one of them) most important questions of one exam, for the sidebar widget (q.js). Always written for the four exams."""
-    os.makedirs('q/w', exist_ok=True)
-    for exam, (xs, xh) in EXAMS.items():
-        items = [[s, man[s].get('cp', man[s]['l']), man[s].get('x', '')] for s in top_of(man, exam)[:11]]
-        B.write(f'q/w/{xs}.js', 'window.QW=' + json.dumps({'t': f'Most Important {xh} Ques', 'i': items}, ensure_ascii=False, separators=(',', ':')) + ';\n')
+    """q/w/<exam>.js: what the sidebar of the exam's question pages shows (q.js): the latest 10 papers and the 5 (+1 spare, in case the page itself is one of them) most important
+    questions of that exam. At most one question per topic (the top of the list is otherwise the same question again and again); an exam with fewer than 6 is filled up from all exams."""
+    os.makedirs('q/w', exist_ok=True); names = {f['slug']: f['exam'] for f in B.FREE}
+    every = sorted((s for s, v in man.items() if v['n'] > 0), key=lambda s: (-man[s]['n'], -man[s]['y'], man[s]['id']))
+    for exam in dict.fromkeys(v['e'] for v in man.values()):
+        d = paper_dir(exam)
+        if not d: continue
+        pick, seen = [], set()
+        for k in top_of(man, exam) + every:
+            if len(pick) == 6: break
+            if man[k]['tc'] not in seen: pick.append(k); seen.add(man[k]['tc'])
+        B.write(f'q/w/{d}.js', 'window.QW=' + json.dumps({'e': names.get(d, exam), 'd': d, 'h': f'/most-important/{EXAMS[exam][0]}' if exam in EXAMS else '', 'p': [[x['path'], x['head']] for x in B.PAPERS if x['dir'] == d][:10],
+                 'i': [[k, man[k]['cp'], man[k].get('x', '')] for k in pick]}, ensure_ascii=False, separators=(',', ':')) + ';\n')
 
 
 def write_hubs(man):
@@ -579,5 +673,5 @@ if __name__ == '__main__':
         for fn in os.listdir('q/f'):
             if fn not in used: os.remove(os.path.join('q/f', fn))
     save_manifest(man); write_chrome(); write_widgets(man); write_hubs(man)
-    sitemap(slugs + [], man)
+    sitemap(slugs + [], man); B.stamp_sitemaps()
     if B.ERRORS: raise SystemExit('\n'.join(B.ERRORS))

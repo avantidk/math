@@ -83,18 +83,25 @@ PY
 
 # Single-question pages (/q/<slug>/): one question only. Owner's order (29 Nov 2026): the ONLY links to other questions are the "Similar questions" block
 # (at most 4 links, class qp-sim) and the sidebar widget heading (a link to /most-important/<exam>/); a page never lists questions otherwise.
-for f in q/*.html; do
-  [ -f "$f" ] || continue
-  grep -q 'http-equiv="refresh"' "$f" && continue   # a moved-address stub that only points to the new page of the same question
-  me=$(basename "$f" .html)
-  rest=$(sed -e 's#<section class="qp-card qp-sim">.*</section>##' "$f")
-  printf '%s' "$rest" | grep -E -o 'href="/q/[^"#]*"' | grep -v -F "href=\"/q/$me\"" | grep -q . && bad "$f links to another question page outside the Similar questions block."
-  [ "$(grep -o 'qp-simg' "$f" | wc -l)" -le 1 ] || bad "$f has more than one Similar questions block."
-  # the "Similar question" tag opens the other copy in a pop-up (q.js): buttons with data-q, at most 3, and only inside the tag
-  [ "$(grep -o 'class="qp-repq"' "$f" | wc -l)" -le 3 ] || bad "$f has more than 3 Similar-question pop-up buttons."
-  [ "$(sed -n 's#.*<ul class="qp-simg">\(.*\)</ul>.*#\1#p' "$f" | grep -o '<a ' | wc -l)" -le 4 ] || bad "$f has more than 4 Similar questions links."
-  [ "$(grep -c 'class="qp-card qp-qc"\|class="qp-card"' "$f")" -le 3 ] || bad "$f shows more than one question card."
-done
+# Since 26 Dec 2026 also one "previous / next question of this paper" block (class qp-pn, at most 2 links). One Python pass: a loop of greps over 10,000 pages took minutes.
+python3 - <<'PY' || fail=1
+import glob, os, re
+bad = []
+for f in sorted(glob.glob('q/*.html')):
+    t = open(f, encoding='utf-8').read()
+    if 'http-equiv="refresh"' in t: continue   # a moved-address stub that only points to the new page of the same question
+    me = os.path.basename(f)[:-5]; navs = re.findall(r'<nav class="qp-pn pq-pn".*?</nav>', t, re.S); sims = re.findall(r'<section class="qp-card qp-sim">.*?</section>', t, re.S)
+    rest = t
+    for x in navs + sims: rest = rest.replace(x, '')
+    if len(navs) > 1 or sum(x.count('<a ') for x in navs) > 2: bad.append(f'{f} has more than a previous and a next question link.')
+    if any(x != me for x in re.findall(r'href="/q/([^"#]*)"', rest)): bad.append(f'{f} links to another question page outside the Similar questions block.')
+    if t.count('qp-simg') > 1 or len(sims) > 1: bad.append(f'{f} has more than one Similar questions block.')
+    if sum(x.count('<a ') for x in sims) > 4: bad.append(f'{f} has more than 4 Similar questions links.')
+    if t.count('class="qp-repq"') > 3: bad.append(f'{f} has more than 3 Similar-question pop-up buttons.')   # opens the other copy in a pop-up (q.js), never a link
+    if len(re.findall(r'class="qp-card(?: qp-qc)?"', t)) > 3: bad.append(f'{f} shows more than one question card.')
+for b in bad[:40]: print('GUARD:', b)
+raise SystemExit(1 if bad else 0)
+PY
 
 if [ "$fail" = 1 ]; then
   echo "Guard FAILED: this version is not published. See SETUP.md, section 'Protecting the live site'."

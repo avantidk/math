@@ -173,7 +173,7 @@ function shell() {
   });
 }
 /* the four chart buttons of the top bar open the matching public page (no question in them) inside a pop-up, for every plan */
-const PANELS = { heroov: ['Mathematics Bank: Question Counts', 'question-counts'], overview: ['Chapter-wise Count', 'chapter-wise-count'], syl: ['Syllabus Priority', 'syllabus-priority'], wchart: ['Chapter Weightage', 'chapter-weightage'] };
+const PANELS = { heroov: ['Mathematics Bank: Question Counts', 'chapter-weightage#question-counts'], overview: ['Chapter-wise Count', 'chapter-weightage#chapter-count'], syl: ['Syllabus Priority', 'chapter-weightage#priority'], wchart: ['Chapter Weightage', 'chapter-weightage'] };   /* one public page with four sections */
 let COLL = false; try { COLL = localStorage.getItem('d-side-collapsed') === '1'; } catch (e) { /* default open */ }
 const PANEL_IC = svg('<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M9.5 4.5v15"/>');
 function applyColl() { const b = $('.d-body'); if (b) b.classList.toggle('d-collapsed', COLL); document.querySelectorAll('.d-colbtn').forEach(x => { x.setAttribute('aria-pressed', String(COLL)); x.title = COLL ? 'Show the menu' : 'Hide the menu'; x.setAttribute('aria-label', x.title); }); }
@@ -340,7 +340,7 @@ function presetSources(host, preset) {
 /* a page of the site shown in a pop-up (cross at the top right), so nobody leaves the dashboard */
 function popPage(title, path) {
   const old = document.getElementById('dPop'); if (old) old.remove();
-  const frame = h('iframe', { class: 'dpop-f', title, src: '/' + path + '?embed=1', loading: 'eager' }), load = h('div', { class: 'dpop-load' }, h('div', { class: 'spin' }), h('p', { text: 'Loading…' }));
+  const frame = h('iframe', { class: 'dpop-f', title, src: '/' + path.replace(/(#.*)?$/, '?embed=1$1'), loading: 'eager' }), load = h('div', { class: 'dpop-load' }, h('div', { class: 'spin' }), h('p', { text: 'Loading…' }));
   const ready = e => { if (e.origin === location.origin && e.data && e.data.embedReady) { load.remove(); window.removeEventListener('message', ready); clearTimeout(slow); } };
   const slow = setTimeout(() => { if (!load.isConnected) return; load.textContent = ''; load.append(h('p', { text: 'This is taking longer than usual. Check your connection and try again.' }), h('a', { class: 'btn', href: '/' + path, target: '_blank', rel: 'noopener', text: 'Open the page in a new tab' })); }, 30000);
   window.addEventListener('message', ready); frame.addEventListener('load', () => { load.remove(); clearTimeout(slow); });
