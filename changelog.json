@@ -1,9 +1,16 @@
 [
   {
+    "v": "1225",
+    "date": "26 Dec 2026",
+    "items": [
+      "Question pages: the exam, date and question number stand only once, below the heading."
+    ]
+  },
+  {
     "v": "1224",
     "date": "26 Dec 2026",
     "items": [
-      "The heading and the browser title of every question page now start with the question itself; the exam, chapter and question number stand above it.",
+      "The heading and the browser title of every question page now start with the question itself.",
       "The share icons in the sidebar stay in one row."
     ]
   },

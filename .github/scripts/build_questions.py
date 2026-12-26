@@ -430,7 +430,7 @@ def build(work, qid, man=None):
     h1_html = E(h1)
     if is_pyq:
         ht, hw = plain_start(r['question'], 120)
-        if 18 <= len(ht) <= 120: h1_html = f'<small class="qp-k">{E(h1)}</small> {E(ht)}{"" if hw else " …"}'
+        if 18 <= len(ht) <= 120: h1_html = f'<span class="qp-k">{E(ht)}{"" if hw else " …"}</span>'   # exam, date, number, topic and level stand once, in the line below
     cu = f"{B.SITE}/q/{slug}/"
     canon = canonical_of(work).get(qid) if is_pyq else None
     canon_u = f"{B.SITE}/q/{make_slug(*canon)}/" if canon and canon[0] != qid else cu   # a copy points to the oldest copy's page
