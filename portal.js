@@ -503,34 +503,34 @@ const HERO_ART = `<svg viewBox="0 0 320 240" role="img" aria-label="PDF workshee
 function membershipContent(teacher) {
   return teacher ? {
     eyebrow: 'Premium for teachers', title: 'Teach more. Prepare less.',
-    lead: 'Practice questions, DPPs and handouts as ready-to-print PDFs, your whole school\'s students in one place, and results you can act on.',
+    lead: 'Practice questions, DPPs, handouts and solved PDFs, your whole school\'s students in one place, and results you can act on.',
     feats: [
-      ['pdf', 'Every PDF, print-ready', 'DPPs, chapterwise and shift-wise PYQ papers and handouts, with answer keys and full explanations.'],
-      ['folder', 'Non-PYQs, DPPs and the Own DPP Maker', 'All practice questions from books and sheets, ready-made DPPs, and a maker to build your own practice sheet.'],
+      ['folder', 'Practice questions, DPPs and the Own DPP Maker', 'All practice questions from books and sheets, ready-made DPPs, and a maker to build your own practice sheet as a print-ready PDF.'],
+      ['pdf', 'Every handout and solved PDFs', 'All handwritten handouts, and PDFs of papers, chapters and DPPs with worked solutions.'],
       ['share', 'Unlimited test links', 'Make tests for your class, batch or school and share one link with your students.'],
       ['users', 'Students/Teachers', 'Every student of your school by class, stream and session, with sign-in status, tests taken, average and last test.'],
       ['chart', 'Deeper results', 'Open any student\'s test history and report, and export your results to CSV.'],
       ['copy', 'Saved worksheets', 'Keep the question sets you build and reuse them for tests or downloads whenever you need them.']
     ],
-    rows: [['All previous year questions with answers and solutions', 1, 1], ['PDF download of previous year questions', 1, 1], ['Past papers, mocks and your own tests', 1, 1], ['First Class 11 and Class 12 handouts to view', 1, 1], ['Create online tests for your school (one test link as a trial)', 1, 1], ['Results of your own tests', 1, 1],
-      ['Non-PYQ practice questions (books and sheets)', 0, 1], ['DPPs and the Own DPP Maker', 0, 1], ['Other students’ solutions and comments under each question', 0, 1], ['All handouts to view and download', 0, 1], ['Download and print every PDF', 0, 1], ['Saved worksheets', 0, 1], ['Students/Teachers with performance', 0, 1],
+    rows: [['All previous year questions with answers and solutions', 1, 1], ['PDFs of past papers and previous year questions, with answer key', 1, 1], ['Past papers, mocks and your own tests', 1, 1], ['First Class 11 and Class 12 handouts to view', 1, 1], ['Create online tests for your school (one test link as a trial)', 1, 1], ['Results of your own tests', 1, 1],
+      ['Practice questions from books and sheets, with solutions', 0, 1], ['DPPs and the Own DPP Maker, with PDFs', 0, 1], ['PDFs with worked solutions (papers, chapters, DPPs)', 0, 1], ['Other students’ solutions and comments under each question', 0, 1], ['All handouts to view and download', 0, 1], ['Saved worksheets', 0, 1], ['Students/Teachers with performance', 0, 1],
       ['Unlimited test links for your school', 0, 1], ['Student-wise test history', 0, 1], ['Export results to CSV', 0, 1]],
-    faq: [['Do my students need Premium to take my tests?', 'Yes. Only Premium students of your school, class and batch can take tests made by teachers. Free students can take past papers and mocks from the Tests page.'], ['Can I use it on my phone?', 'Yes. Everything works on phones, and PDFs open in any PDF app.'], ['Is the payment refundable?', 'No. A payment is final once it goes through, so try the Free plan first.']]
+    faq: [['Which PDFs are free?', 'Past papers and previous year questions, with the answer key. PDFs with worked solutions, practice questions, DPPs and handouts are part of Premium.'], ['Do my students need Premium to take my tests?', 'Yes. Only Premium students of your school, class and batch can take tests made by teachers. Free students can take past papers and mocks from the Tests page.'], ['Can I use it on my phone?', 'Yes. Everything works on phones, and PDFs open in any PDF app.'], ['Is the payment refundable?', 'No. A payment is final once it goes through, so try the Free plan first.']]
   } : {
     eyebrow: 'Premium for students', title: 'Practise anywhere. Know where you stand.',
-    lead: 'Practice questions, DPPs and every handout, mocks with the source and difficulty you choose, and your rank among every student who took the test.',
+    lead: 'Practice questions, DPPs, every handout and solved PDFs, mocks with the source and difficulty you choose, and your rank among every student who took the test.',
     feats: [
-      ['pdf', 'Non-PYQs and DPPs', 'All practice questions from books and sheets, ready-made DPPs and the Own DPP Maker, with answer keys and full explanations.'],
+      ['pdf', 'Practice questions and DPPs', 'All practice questions from books and sheets, ready-made DPPs and the Own DPP Maker, with answer keys and full solutions.'],
       ['target', 'Mocks your way', 'Chapter-wise and full-length mocks and your own tests with PYQ, practice or a mix, a difficulty slider and JEE Advanced Paper 1 and 2.'],
       ['phone', 'Every handout, offline', 'View all handwritten handouts and keep the PDFs on your phone to practise without the internet.'],
-      ['print', 'Print every PDF', 'Print DPPs, papers and handouts for your notebook.'],
+      ['print', 'Solved PDFs', 'Papers, chapters and DPPs as PDFs with worked solutions, ready to print.'],
       ['trophy', 'Rank among all students', 'See where you stand among everyone who took the test, not just your school.'],
       ['chart', 'Compare with the top', 'See the average and the top score of all students on every test you take.']
     ],
-    rows: [['All previous year questions with answers and solutions', 1, 1], ['Every test: past papers, chapter-wise and full-length mocks, must-solve tests (from PYQs)', 1, 1], ['Your own tests from previous year questions', 1, 1], ['Question-wise review and topic analysis', 1, 1], ['Rank in your school', 1, 1], ['PDF download of previous year questions', 1, 1], ['First Class 11 and Class 12 handouts to view', 1, 1],
-      ['Non-PYQ practice questions (books and sheets)', 0, 1], ['DPPs and the Own DPP Maker', 0, 1], ['Other students’ solutions and comments under each question', 0, 1], ['Non-PYQ or Mix questions in any test (Free: PYQ only)', 0, 1], ['All handouts to view and download', 0, 1], ['Take your school\'s tests', 0, 1], ['Download and print every PDF', 0, 1],
+    rows: [['All previous year questions with answers and solutions', 1, 1], ['Every test: past papers, chapter-wise and full-length mocks, must-solve tests (from PYQs)', 1, 1], ['Your own tests from previous year questions', 1, 1], ['Question-wise review and topic analysis', 1, 1], ['Rank in your school', 1, 1], ['PDFs of past papers and previous year questions, with answer key', 1, 1], ['First Class 11 and Class 12 handouts to view', 1, 1],
+      ['Practice questions from books and sheets, with solutions', 0, 1], ['DPPs and the Own DPP Maker, with PDFs', 0, 1], ['PDFs with worked solutions (papers, chapters, DPPs)', 0, 1], ['Other students’ solutions and comments under each question', 0, 1], ['Non-PYQ or Mix questions in any test (Free: PYQ only)', 0, 1], ['All handouts to view and download', 0, 1], ['Take your school\'s tests', 0, 1],
       ['Rank among all students', 0, 1], ['Average and top score of all students', 0, 1]],
-    faq: [['I am on the Avanti list. Do I need to pay?', 'No. Students on the Avanti list get Premium free. Sign in with your Avanti ID.'], ['Can I use it on my phone?', 'Yes. Everything works on phones, and PDFs open in any PDF app.'], ['Is the payment refundable?', 'No. A payment is final once it goes through, so try the Free plan first.']]
+    faq: [['Which PDFs are free?', 'Past papers and previous year questions, with the answer key. PDFs with worked solutions, practice questions, DPPs and handouts are part of Premium.'], ['I am on the Avanti list. Do I need to pay?', 'No. Students on the Avanti list get Premium free. Sign in with your Avanti ID.'], ['Can I use it on my phone?', 'Yes. Everything works on phones, and PDFs open in any PDF app.'], ['Is the payment refundable?', 'No. A payment is final once it goes through, so try the Free plan first.']]
   };
 }
 async function pageMembership() {
@@ -1100,7 +1100,7 @@ async function pageMyTests() {
   /* "Solutions / explanations" (the same switch as the past-paper menu): adds the answer key and the full solutions to the export */
   const xo = () => ppOpts(), xl = () => ppLabel('Test paper');
   const exp = (t, kind) => async () => { const ids = await idsOf(t); if (ids) TE().exportIds(ids, t.title, kind, xl(), infoOf(t), subOf(t), xo()); };
-  const exportBtn = t => can('pdf') ? h('button', { type: 'button', class: 'btn pt-split', 'aria-haspopup': 'menu', 'aria-expanded': 'false', onclick: e => dropMenu(e.currentTarget, [
+  const exportBtn = t => can('pdfPyq') ? h('button', { type: 'button', class: 'btn pt-split', 'aria-haspopup': 'menu', 'aria-expanded': 'false', onclick: e => dropMenu(e.currentTarget, [
       ...ppToggles(),
       '-',
       { icon: IC.pdf, text: 'Download PDF', sub: 'Print-ready', onclick: exp(t, 'pdf') },
@@ -1241,7 +1241,7 @@ async function showLinkRanking(testId, title) {
 let PP_EXPLAIN = false;   /* the "Explanation" switch of every download menu (full solutions; they carry the answer key too) */
 let PP_KEY = false;       /* the "Answer key" switch of every download menu */
 /* the two switches of a download menu: Answer key and Explanation. Explanation always includes the answer key, so switching it on also switches the key on, and switching the key off switches the explanation off. */
-const ppSub = k => k === 'key' ? (PP_KEY || PP_EXPLAIN ? 'On: the answer key is added' : 'Off: no answers') : (PP_EXPLAIN ? 'On: full solutions are added' : 'Off: no solutions');
+const ppSub = k => k === 'key' ? (PP_KEY || PP_EXPLAIN ? 'On: the answer key is added' : 'Off: no answers') : !can('pdf') ? 'Premium: worked solutions in the PDF' : (PP_EXPLAIN ? 'On: full solutions are added' : 'Off: no solutions');
 const ppOn = k => k === 'key' ? (PP_KEY || PP_EXPLAIN) : PP_EXPLAIN;
 const ppOpts = () => (PP_KEY || PP_EXPLAIN ? { key: true, exp: PP_EXPLAIN, explain: PP_EXPLAIN } : undefined);
 const ppLabel = what => what + (PP_EXPLAIN ? ' with solutions' : PP_KEY ? ' with answer key' : '');
@@ -1249,7 +1249,7 @@ function ppToggles() {
   const paint = el => { const m = el.closest('.pt-dmenu'); if (m) m.querySelectorAll('[data-pp]').forEach(b => { b.setAttribute('aria-checked', String(ppOn(b.dataset.pp))); const sm = b.querySelector('small'); if (sm) sm.textContent = ppSub(b.dataset.pp); }); };
   return [
     { keep: true, pp: 'key', check: () => ppOn('key'), icon: IC.key, text: 'Answer key', sub: ppSub('key'), onclick: el => { if (ppOn('key')) { PP_KEY = false; PP_EXPLAIN = false; } else PP_KEY = true; paint(el); } },
-    { keep: true, pp: 'exp', check: () => ppOn('exp'), icon: IC.eye, text: 'Explanation', sub: ppSub('exp'), onclick: el => { PP_EXPLAIN = !PP_EXPLAIN; if (PP_EXPLAIN) PP_KEY = true; paint(el); } }];
+    { keep: true, pp: 'exp', check: () => ppOn('exp'), icon: IC.eye, text: 'Explanation', sub: ppSub('exp'), onclick: el => { if (!can('pdf')) { toast('PDFs with worked solutions are part of Premium. The PDF with the answer key is free.'); return; } PP_EXPLAIN = !PP_EXPLAIN; if (PP_EXPLAIN) PP_KEY = true; paint(el); } }];
 }
 /* the years that have papers, drawn before the question list has arrived (afterwards the years come from the papers themselves) */
 const yrs = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => b - i);
@@ -1294,7 +1294,7 @@ async function pagePersonal(arg) {
       can('docx') ? { icon: IC.docx, text: 'Download Word', sub: 'Editable question paper', onclick: () => load().then(() => TE().exportIds(ids(), pp.title, 'docx', lbl(), '', '', opts())).catch(fail('Word file')) } : null,
       can('pptx') ? { icon: IC.pptx, text: 'Download PowerPoint', sub: 'One question per slide', onclick: () => load().then(() => TE().exportIds(ids(), pp.title, 'pptx', lbl(), '', '', opts())).catch(fail('PowerPoint')) } : null,
       can('share') ? { icon: IC.share, text: 'Share PDF…', sub: 'WhatsApp, email or your phone’s apps', onclick: async () => { toast('Preparing the PDF…'); try { await load(); const r = await TE().pdfIds(ids(), pp.title, lbl(), '', '', opts()); if (r) shareReady(r.blob, r.file, pp.label); } catch (x) { fail('PDF')(x); } } } : null,
-      { icon: IC.link, text: 'Copy link to this page', sub: 'The page link, not the PDF', onclick: () => copy(location.origin + '/dashboard#/modes/pyq', 'Page link copied') }]);
+      { icon: IC.link, text: 'Copy link to this page', sub: 'The page link, not the PDF', onclick: () => copy(location.origin + '/dashboard#/modes/pyq/' + keyOf(pp), 'Link of this paper copied') }]);
   };
   const exLogo = e => { const ini = h('span', { class: 'pp-exini', text: (PAPER_LABEL[e] || e).replace(/\(.*\)/, '').split(/\s+/).filter(Boolean).map(w => w[0]).join('').slice(0, 4).toUpperCase(), hidden: true });
     const img = h('img', { src: 'img/exams/' + (PAPER_LOGO[e] || 'x') + '.webp', alt: '', width: 40, height: 40, loading: 'lazy', decoding: 'async' });
@@ -1810,7 +1810,7 @@ async function markingSheet(attemptId, title) {
 /* Export of a finished test (My Performance): the paper, with the answer key, with the explanations, or the marking scheme and answers */
 async function exportResult(attemptId, title) {
   let mode = 'k';
-  const opts = [['q', 'Question paper only'], ['k', 'Question paper + Answer Key'], ['e', 'Question paper + Answer Key + Full Explanations'], ['m', 'Marking scheme and answers (short PDF)']];
+  const opts = [['q', 'Question paper only'], ['k', 'Question paper + Answer Key'], ['e', 'Question paper + Answer Key + Full Explanations' + (can('pdf') ? '' : ' (Premium)')], ['m', 'Marking scheme and answers (short PDF)']];
   const rows = opts.map(([k, t]) => h('label', { class: 'pt-radio' }, h('input', { type: 'radio', name: 'expmode', value: k, checked: k === mode, onchange: () => { mode = k; } }), h('span', { text: t })));
   modal('Download "' + title + '"', h('div', { class: 'pt-form' }, h('p', { class: 'pt-hint', text: 'Choose what the PDF should contain. Downloads are available after the full time of the test is over.' }), rows),
     [{ text: 'Cancel', onclick: () => {} }, { text: 'Download PDF', pri: true, onclick: async () => {
@@ -2176,7 +2176,7 @@ async function pageReport(id) {
   const usedSec = +a.time_taken_sec || 0, totSec = (+t.duration_min || 0) * 60;
   /* ----- actions: Print, Share, PDF ----- */
   const doPrint = () => {
-    if (document.documentElement.classList.contains('plan-free')) { toast('Printing is part of Premium. Use PDF to download the paper.'); return; }
+    if (document.documentElement.classList.contains('plan-free')) { toast('Printing the report is part of Premium. Use PDF to download the paper.'); return; }
     const root = document.documentElement, done = () => { root.classList.remove('pt-printing'); window.removeEventListener('afterprint', done); };
     root.classList.add('pt-printing'); window.addEventListener('afterprint', done); window.print(); setTimeout(done, 1500);
   };
@@ -2814,7 +2814,7 @@ function planPicker(cur, until, canPremium, years, teacher) {
   const hint = h('small', {});
   const sync = () => {
     dtRow.hidden = sel.value !== 'premium';
-    hint.textContent = sel.value === 'free' ? 'Free: view only, no downloads or printing. Signs in with Google.' : sel.value === 'avanti' ? (teacher ? 'Avanti Teacher: Premium included, no end date. Signs in with Google.' : 'Avanti student: signs in with Avanti ID + date of birth; Premium included, no end date.') : 'Premium: PDF downloads and printing until this date. Signs in with Google.';
+    hint.textContent = sel.value === 'free' ? 'Free: PYQs and past papers with PDFs. Signs in with Google.' : sel.value === 'avanti' ? (teacher ? 'Avanti Teacher: Premium included, no end date. Signs in with Google.' : 'Avanti student: signs in with Avanti ID + date of birth; Premium included, no end date.') : 'Premium: practice questions, DPPs, handouts and solved PDFs until this date. Signs in with Google.';
     const o = [...sel.options].find(x => x.value === 'premium'); if (o) o.disabled = canPremium === false;
   };
   sel.addEventListener('change', sync); sync();
@@ -2837,7 +2837,7 @@ function accountPicker(role, planLabel, until, opt) {
   const dt = h('input', { type: 'date', class: 'pt-in', id: 'acUntil', min: new Date().toISOString().slice(0, 10), value: until ? String(until).slice(0, 10) : oneYear() });
   const dtRow = h('label', { class: 'pt-fld', for: 'acUntil' }, h('span', { text: 'Premium until' }), dt);
   const hint = h('small', {});
-  const HINT = { free: 'Free: view only, no downloads or printing.', premium: 'Premium: PDF downloads and printing until the date below (one year from today unless you change it).', avanti: 'Avanti: Premium included, no end date.' };
+  const HINT = { free: 'Free: PYQs and past papers with PDFs.', premium: 'Premium: practice questions, DPPs, handouts and solved PDFs until the date below (one year from today unless you change it).', avanti: 'Avanti: Premium included, no end date.' };
   const sync = () => {
     const kind = sel.value, plan = kind.split('_')[0], r = kind.split('_')[1];
     dtRow.hidden = plan !== 'premium';

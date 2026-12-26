@@ -46,17 +46,18 @@ let BANK = null, BYID = new Map(), CHMAP = new Map(), downloads = { save: o => n
 
 /* ---------- permissions ----------
    The plan (Free, Premium, Staff) and role come from the user's Supabase profile, read by auth.js.
-   Free: view only. Premium (and Avanti teachers): PDF download and print. The admin: everything, including Word / PowerPoint,
+   Owner's rule, 26 Dec 2026. Every account: PDF and print of PYQs, with the answer key. Premium: also PDFs with worked solutions, practice questions, DPPs and handouts.
+   Word / PowerPoint: Avanti teachers and the admin only, never Premium. The admin: everything, including
    share and copy. Every download, print, share and copy path below checks G() / need() as well as hiding its button, and the
    Word / PowerPoint code itself (admin/ in the bucket) is sent by the server only to the admin and Avanti staff teachers (content_allowed). */
 const PERM = () => (window.AvantiAuth && window.AvantiAuth.perm) || {};
 function G(what) { return PERM()[what] === true || (what === 'pdf' && PYQ_PDF_OK); }
-/* Free accounts may download PDFs of past-year questions (PYQs) only: allowed while an export made of PYQs alone is running. */
+/* Free accounts may download PDFs of past-year questions (PYQs) only, without the worked solutions: allowed while an export made of PYQs alone is running. */
 let PYQ_PDF_OK = false;
 const pyqOnly = pages => !!pages.length && pages.every(pg => (pg.qs || []).length && pg.qs.every(x => x && x.s === 'P'));
 function need(what) {
   if (G(what)) return true;
-  toast(['docx', 'pptx', 'share', 'copy'].includes(what) && G('pdf') ? 'Your plan includes PDF downloads and printing only.' : 'This needs a Premium membership. Open the profile menu and choose Purchase membership.');
+  toast(what === 'docx' || what === 'pptx' ? 'Word and PowerPoint files are only for Avanti teachers.' : ['share', 'copy'].includes(what) && G('pdf') ? 'Your plan includes PDF downloads and printing only.' : 'This needs a Premium membership. Open the profile menu and choose Purchase membership.');
   return false;
 }
 const extPerm = f => { const e = String(f || '').split('.').pop().toLowerCase(); return e === 'pdf' ? 'pdf' : e === 'pptx' ? 'pptx' : 'docx'; };
@@ -1051,7 +1052,7 @@ function shareFrom(btn, title, get) {
     .then(() => { if (btn) btn.disabled = false; });
 }
 function printFrom(get) {
-  if (!need('print')) return;
+  if (!PERM().pdfPyq && !need('print')) return;   /* the PDF behind it is checked in doExport: PYQs only for a Free account */
   const w = window.open('', '_blank');
   if (!w) { toast('This view does not allow a print window. Use Download PDF, then print the file.'); return; }
   try { w.document.write('<!doctype html><title>Preparing…</title><body style="font-family:sans-serif;padding:24px">Preparing the PDF for printing…</body>'); } catch (e) { /* ignore */ }
@@ -1092,7 +1093,7 @@ function pdfSource(t) {
 }
 function exportLib(kind) {
   const pgs = currentPages();
-  if (kind === 'pdf' && PERM().pdfPyq && !PERM().pdf && !pyqOnly(pgs)) { toast('Free accounts can download PDFs of past-year questions (PYQs) only. Premium unlocks the rest.'); return; }
+  if (kind === 'pdf' && PERM().pdfPyq && !PERM().pdf && !pyqOnly(pgs)) { toast('PDFs of practice questions are part of Premium. PDFs of previous year questions are free.'); return; }
   if (!(kind === 'pdf' && PERM().pdfPyq && pyqOnly(pgs)) && !need(kind)) return;
   const pages = pgs; if (!pages.length) { toast('No questions here yet'); return; }
   if (pages.length === 1) { doExport(kind, Object.assign({}, pages[0], { file: pages[0].file })); return; }
@@ -1600,7 +1601,7 @@ function onAct(e) {
   if (e.type === 'change' && t.tagName !== 'INPUT' && t.tagName !== 'SELECT') return;
   if (e.type === 'click' && t.tagName === 'INPUT') return;
   const gate = { lexp: k, pdfdl: t.dataset.f || 'pdf', xprint: 'print', xshare: 'share', pdfshare: 'share' }[a];
-  if (gate && !(gate === 'pdf' && a === 'lexp' && PERM().pdfPyq) && !need(gate)) return;
+  if (gate && !((a === 'xprint' || (gate === 'pdf' && a === 'lexp')) && PERM().pdfPyq) && !need(gate)) return;
   switch (a) {
     case 'lexp': libThen(() => exportLib(k)); break;
     case 'theme': themeToggle(); break;
@@ -1630,7 +1631,7 @@ function onAct(e) {
     case 'libpage': LS.page = +k; showLibPrev(); break;
     case 'pdfkey': PDFT[t.dataset.t].key = t.checked; if (PDFT[t.dataset.t].sel) showPdfPrev(t.dataset.t); break;
     case 'pdfexp': PDFT[t.dataset.t].exp = t.checked; if (PDFT[t.dataset.t].sel) showPdfPrev(t.dataset.t); break;
-    case 'libexp': LS.exp = $('#libExpl').checked; if (LS.shown) showLibPrev(); break;
+    case 'libexp': if ($('#libExpl').checked && !PERM().pdf) { $('#libExpl').checked = false; toast('PDFs with worked solutions are part of Premium. The PDF with the answer key is free.'); } LS.exp = $('#libExpl').checked; if (LS.shown) showLibPrev(); break;
     case 'libkey': LS.key = $('#libKey').checked; if (LS.shown) showLibPrev(); break;
   }
 }
@@ -1723,6 +1724,8 @@ async function doExport1(kind, p0) {
   if (!p0) return;
   const pages = p0.pages ? p0.pages : [p0], pk = p0 && p0.pages ? p0 : pages[0];
   const freePyq = kind === 'pdf' && !PERM().pdf && PERM().pdfPyq && pyqOnly(pages);
+  if (kind === 'pdf' && !PERM().pdf && pages.some(p => p.exp)) { toast('PDFs with worked solutions are part of Premium. The PDF with the answer key is free.'); return; }   /* worked solutions in a file: Premium (owner's order, 26 Dec 2026) */
+  if (kind === 'pdf' && !PERM().pdf && !freePyq) { toast('PDFs of practice questions are part of Premium. PDFs of previous year questions are free.'); return; }
   if (!freePyq && !need(kind)) return;
   if (freePyq) PYQ_PDF_OK = true;
   if (!pages.length || !pages[0].qs.length) { toast('Add some questions first'); return; }
@@ -2033,7 +2036,7 @@ const GUIDE_HTML = () => `
 <div id="gd-dates-box" style="max-height:340px;overflow:auto;border:1px solid var(--color-border-line,#ccc);border-radius:8px">Loading…</div>
 <h3 id="gd-exp">Downloads</h3>
 <ul>
-<li>PYQ PDFs: every account. DPPs, papers, handouts, printing and PDFs of Non-PYQs: Premium. Sharing and editable Word or PowerPoint files are for Avanti teachers.</li>
+<li>PDFs of previous year questions and whole past papers, with the answer key: every account, free. PDFs with worked solutions, practice questions, DPPs and handouts: Premium. Sharing files and editable Word or PowerPoint files: Avanti teachers only.</li>
 <li>Question papers use two columns; equations are drawn as proper maths.</li>
 <li>If your browser blocks a download, allow downloads for this page and try again.</li>
 </ul>

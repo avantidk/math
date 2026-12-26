@@ -8,7 +8,7 @@ html.plan-free #libDl, html.plan-free .exp, html.plan-free .rowbtns[id$="Exp"],
 html.plan-free .qb-exp, html.plan-free .qb-tglrow, html.plan-free .qb-fname { display: none !important; }
 html.plan-premium [data-act="lexp"][data-k="docx"], html.plan-premium [data-act="lexp"][data-k="pptx"],
 html.plan-premium [data-f="docx"], html.plan-premium [data-f="pptx"], html.plan-premium [data-mexp="docx"], html.plan-premium [data-mexp="pptx"],
-html.plan-premium .qb-docx, html.plan-premium .qb-ppt { display: none !important; }
+html.plan-premium .qb-docx, html.plan-premium .qb-ppt, html.plan-premium [data-act="xshare"] { display: none !important; }
 html:not(.is-admin) .qb-attnf, html:not(.is-admin) .qb-tag.attn, html:not(.is-admin) .qb-attn, html:not(.is-admin) .qb-rep { display: none !important; }
 html.plan-free .main :not(input):not(textarea):not(select) { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 @media print { html.plan-free body { display: none !important; } }
@@ -1088,7 +1088,7 @@ button.pt-linkcopy:hover { border-color: var(--accent); background: var(--panel,
 .pp-card:disabled { opacity: .6; cursor: wait; }
 
 /* Free accounts: PDF download of PYQs only (checked again in the code) */
-html.plan-free [data-act="lexp"][data-k="pdf"] { display: inline-flex !important; }
+html.plan-free [data-act="lexp"][data-k="pdf"], html.plan-free .dmk [data-act="xprint"] { display: inline-flex !important; }
 
 /* DPP seven blocks (v973) */
 .dpph { max-width: 1100px; margin: 0 auto; padding: 8px clamp(10px, 2vw, 20px) 24px; display: flex; flex-direction: column; gap: 16px; }

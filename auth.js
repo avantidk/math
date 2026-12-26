@@ -27,8 +27,8 @@ function permsFor(p) {
   const staff = plan === 'staff', paid = staff || plan === 'premium', admin = !!p.is_admin, avTeacher = staff && p.role === 'teacher';
   return Object.freeze({
     plan, staff, premium: paid, role: p.role || null,
-    pdfPyq: true,                                          // every account: PDF download of PYQs only
-    pdf: paid, print: paid,                                // Premium (and Avanti teachers): PDF download and print
+    pdfPyq: true,                                          // every account: PDF download and print of PYQs, with the answer key
+    pdf: paid, print: paid,                                // Premium (and Avanti teachers): every PDF (worked solutions, practice, DPPs, handouts) and print
     share: admin || avTeacher, copy: admin, docx: admin || avTeacher, pptx: admin || avTeacher,   // sharing and editable Word / PowerPoint: the admin and Avanti teachers; copying: the admin only
     attention: admin,                                      // the Attention list (error reports): the admin only
     createTests: !!p.can_create_tests,                     // every teacher and Staff (decided by the database)
@@ -64,8 +64,8 @@ function applyGuards(perm) {
   const ec = document.execCommand.bind(document);
   document.execCommand = function (cmd) { if (!P().copy && /^(copy|cut)$/i.test(String(cmd))) return false; return ec.apply(document, arguments); };
   const pr = window.print.bind(window);
-  window.print = function () { if (P().print) return pr(); if (window.AvantiTeacher) window.AvantiTeacher.toast('Printing needs a Premium membership.'); };
-  document.addEventListener('keydown', e => { if (P().print) return; if ((e.ctrlKey || e.metaKey) && /^[ps]$/i.test(e.key)) { e.preventDefault(); if (window.AvantiTeacher) window.AvantiTeacher.toast('Printing and saving need a Premium membership.'); } }, true);
+  window.print = function () { if (P().print) return pr(); if (window.AvantiTeacher) window.AvantiTeacher.toast('Printing this page needs a Premium membership. PDFs of previous year questions are free: use Download PDF.'); };
+  document.addEventListener('keydown', e => { if (P().print) return; if ((e.ctrlKey || e.metaKey) && /^[ps]$/i.test(e.key)) { e.preventDefault(); if (window.AvantiTeacher) window.AvantiTeacher.toast('Printing this page needs a Premium membership. PDFs of previous year questions are free: use Download PDF.'); } }, true);
   if (navigator.share) try { const sh = navigator.share.bind(navigator); Object.defineProperty(navigator, 'share', { value: function () { return P().share && sh ? sh.apply(null, arguments) : Promise.reject(new Error('Sharing is not part of your plan')); }, configurable: true }); } catch (e) { /* share buttons are hidden and gated */ }
 }
 let GUARDS = false;
@@ -234,7 +234,7 @@ function renderMenu() {
   const planLabel = perm.isAdmin ? 'Admin · Full access' : perm.plan === 'staff' ? 'Avanti teacher' : p.is_avanti ? 'Avanti · Premium' : perm.plan === 'premium' ? 'Premium' : 'Free';
   const upgrade = perm.plan === 'free' ? h('a', { class: 'pf-up', role: 'menuitem', href: pre + '#/membership', onclick: close },
     h('span', { class: 'pf-up-ic', html: CROWN }),
-    h('span', { class: 'pf-up-t' }, h('b', { text: 'Upgrade to Premium' }), h('small', { text: rupees(p.price_paise) + ' a year · ' + (teacher ? 'PDFs, student list & bulk upload' : 'PDFs & all-India comparison') })),
+    h('span', { class: 'pf-up-t' }, h('b', { text: 'Upgrade to Premium' }), h('small', { text: rupees(p.price_paise) + ' a year · ' + (teacher ? 'Practice questions, DPPs, solved PDFs' : 'Practice questions, DPPs, handouts') })),
     h('span', { class: 'pf-up-go', 'aria-hidden': 'true', text: '›' })) : null;
   const drop = h('div', { class: 'tb-drop pf-drop', id: 'pfDrop', role: 'menu', hidden: true },
     h('div', { class: 'pf-who' }, h('strong', { text: p.full_name || p.avanti_id || 'Your account' }),
@@ -256,7 +256,7 @@ function renderMenu() {
   /* the public pages show the same account menu: keep a small copy (names and links only, no tokens) */
   store.set('avanti-md-menu', JSON.stringify({ n: p.full_name || p.avanti_id || 'Your account', e: p.email || p.avanti_id || '',
     pl: perm.isAdmin || perm.plan === 'staff' ? planLabel : planLabel + ' · ' + (teacher ? 'Teacher' : 'Student'), g: perm.plan !== 'free', t: teacher ? 't' : 's',
-    up: perm.plan === 'free' ? { t: 'Upgrade to Premium', s: rupees(p.price_paise) + ' a year · ' + (teacher ? 'PDFs, student list & bulk upload' : 'PDFs & all-India comparison') } : null, items }));
+    up: perm.plan === 'free' ? { t: 'Upgrade to Premium', s: rupees(p.price_paise) + ' a year · ' + (teacher ? 'Practice questions, DPPs, solved PDFs' : 'Practice questions, DPPs, handouts') } : null, items }));
   try { window.dispatchEvent(new Event('avanti-menu')); } catch (e) { /* optional */ }
   rpc('menu_counts').then(c => drop.querySelectorAll('[data-count]').forEach(a => { const n = c && c[a.dataset.count]; if (n != null) a.querySelector('.pf-count').textContent = '(' + n + ')'; })).catch(() => {});
   if (!renderMenu.bound) {

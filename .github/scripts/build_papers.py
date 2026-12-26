@@ -231,6 +231,8 @@ def sheet(p, slug_of):
         klab = lab.rstrip('.') or f'{nos[i]} OR'
         if written:
             if sl: key.append(f'<li><b>{klab}</b><a href="/q/{sl}">solution</a></li>')
+            else:   # no page of its own (linear programming): the final results, i.e. the correct statements stored with the question
+                key.append(f'<li class="w"><b>{klab}</b><span>{"; ".join(text(r["options"]["ABCDEFGH".index(c)]) for c in str(r["answer"]).replace(" ", "").split(","))}</span></li>')
         else:
             a = key_text(r); key.append(f'<li{" class=\"w\"" if len(a) > 24 else ""}><b>{klab}</b><span>{text(a)}</span></li>')
     if heads: out.append('</section>')

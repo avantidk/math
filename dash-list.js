@@ -295,7 +295,7 @@ function render(env, o) {
     const P = window.AvantiPortal, T = () => window.AvantiTeacher, can = k => !!(A().perm && A().perm[k]), S = { key: false, exp: false };
     const ids = () => list.map(r => r.id), need = () => { if (!list.length) { env.toast('There are no questions to export.'); return false; } return true; };
     expCount = h('b', { text: String(list.length) });
-    const sw = (label, key) => h('label', { class: 'dl-switch dl-xsw' }, h('input', { type: 'checkbox', role: 'switch', onchange: e => { S[key] = e.target.checked; } }), h('span', { class: 'dl-track', 'aria-hidden': 'true' }), h('span', { text: label }));
+    const sw = (label, key) => h('label', { class: 'dl-switch dl-xsw' }, h('input', { type: 'checkbox', role: 'switch', onchange: e => { if (key === 'exp' && e.target.checked && !can('pdf')) { e.target.checked = false; env.toast('PDFs with worked solutions are part of Premium. The PDF with the answer key is free.'); return; } S[key] = e.target.checked; } }), h('span', { class: 'dl-track', 'aria-hidden': 'true' }), h('span', { text: label }));
     /* the head of EVERY exported file (owner, 21 Dec 2026): "Chapter | Exam" as the title, what the file holds (Confidence Booster · Level 1 (Easy), a topic, ...) below it */
     const expHead = () => {
       const L = ids().map(i => D.byId && D.byId.get(i)).filter(Boolean), uniq = a => [...new Set(a.filter(Boolean))];
@@ -306,7 +306,7 @@ function render(env, o) {
       return { title, label, file: title.replace(/\s*\|\s*/g, ' - ') + ' - ' + label };
     };
     const run = kind => () => { if (!need()) return; env.toast('Preparing the download…'); const x = expHead(); T().exportIds(ids(), x.title, kind, x.label, '', '', { key: S.key, exp: S.exp, topics: !!o.expTopics, file: x.file }).catch(e => env.toast('Could not make the file: ' + ((e && e.message) || 'try again'))); };
-    const pdfBlob = async () => { if (!need()) return null; env.toast('Preparing the PDF…'); const x = expHead(); try { return await T().pdfIds(ids(), x.title, x.label, '', '', { file: x.file, topics: !!o.expTopics }); } catch (e) { env.toast('Could not make the PDF: ' + ((e && e.message) || 'try again')); return null; } };
+    const pdfBlob = async () => { if (!need()) return null; env.toast('Preparing the PDF…'); const x = expHead(); try { return await T().pdfIds(ids(), x.title, x.label, '', '', { key: S.key, exp: S.exp, file: x.file, topics: !!o.expTopics }); } catch (e) { env.toast('Could not make the PDF: ' + ((e && e.message) || 'try again')); return null; } };
     const exp = h('button', { type: 'button', class: 'btn pri dl-xbtn', 'aria-haspopup': 'menu', 'aria-expanded': 'false', html: ICON.down + '<span>Export</span><i aria-hidden="true">▾</i>', onclick: e => P.dropMenu(e.currentTarget, [
       { icon: P.icons.pdf, text: 'Download PDF', sub: 'Print-ready', onclick: run('pdf') },
       can('docx') ? { icon: P.icons.docx, text: 'Download Word', sub: 'Editable document', onclick: run('docx') } : null,
@@ -317,7 +317,7 @@ function render(env, o) {
       { icon: P.icons.link, text: 'Copy link to this page', sub: 'The page link, not the PDF', onclick: () => { try { navigator.clipboard.writeText(location.href).then(() => env.toast('Page link copied')); } catch (x) { env.toast(location.href); } } }]) });
     return h('section', { class: 'dl-export', 'aria-label': 'Export these questions' },
       h('div', { class: 'dl-x-l' }, h('div', { class: 'dl-x-n' }, expCount, h('span', { text: ' questions selected' })), h('small', { text: 'Exactly the questions of this list (after your filters) are exported.' })),
-      h('div', { class: 'dl-x-sw' }, tog, sw('Answer key', 'key'), sw('Explanation', 'exp')),
+      h('div', { class: 'dl-x-sw' }, tog, sw('Answer key', 'key'), sw(can('pdf') ? 'Explanation' : 'Explanation (Premium)', 'exp')),
       h('div', { class: 'dl-x-b' }, exp,
         can('worksheets') ? h('button', { type: 'button', class: 'btn', text: 'Save as worksheet', onclick: () => { if (need()) P.saveWorksheet(ids(), o.title); } }) : null,
         can('createTests') ? h('button', { type: 'button', class: 'btn', text: 'Create test', onclick: () => { if (need()) P.createTestFrom(ids(), o.title); } }) : null));

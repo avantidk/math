@@ -83,17 +83,17 @@ def social_row(cls='soc', labels=False):
                 + (f'<span>{E(lab)}</span>' if labels else '') + '</a>')
     return f'<div class="{cls}">' + ''.join(one(*x) for x in SOCIAL) + '</div>'
 
-# ---------- self-promotion (owner's order, 5 Dec 2026): downloads live in the dashboard (Premium); a public page only points there, never lists questions ----------
+# ---------- self-promotion (owner's order, 5 Dec 2026): PYQ PDFs are free (26 Dec 2026); a public page only points there, never lists questions ----------
 PROMOS = [  # (title, line, dashboard address)
-    ('We provide the cleanest PDFs, PPTs and DOCX files', 'Print-ready papers, DPPs and slides with neat equations and full solutions.', 'dashboard#d/pyq'),
-    ('Download PDF of JEE Main Previous Year Questions', 'Every JEE Main paper (2013 to 2026) and AIEEE paper (2002 to 2012) as a clean PDF, with answer key and solutions.', 'dashboard#d/pyq/jee-main'),
+    ('Every past paper on one page, free PDF', 'Read a whole paper with its marks, sections and answer key, and save it as a PDF. No login needed.', 'question-papers'),
+    ('Download PDF of JEE Main Previous Year Questions', 'Every JEE Main paper from 2013 to 2026 as a clean PDF with the answer key.', 'jee-main/maths-question-papers'),
     ('Download chapterwise, topicwise, yearwise PDF of any question paper', 'Choose an exam, then a chapter, a topic or a year, and download it in one click.', 'dashboard#d/pyq'),
 ]
 PROMO_IC = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 12v6M9 15l3 3 3-3"/></svg>'
 
 def promo_band(up):
     """A wide band of the three promotions (home page and the bottom of chapter and exam pages)."""
-    cards = ''.join(f'<a class="promo-c" href="{up}{h}"><span class="promo-ic">{PROMO_IC}</span><b>{E(t)}</b><small>{E(x)}</small><span class="promo-go">Open in your dashboard &rarr;</span></a>' for t, x, h in PROMOS)
+    cards = ''.join(f'<a class="promo-c" href="{up}{h}"><span class="promo-ic">{PROMO_IC}</span><b>{E(t)}</b><small>{E(x)}</small><span class="promo-go">{"Open in your dashboard" if h.startswith("dashboard") else "Open the papers"} &rarr;</span></a>' for t, x, h in PROMOS)
     return f'<section class="promo-band" aria-label="Downloads"><div class="promo-grid">{cards}</div></section>'
 
 
@@ -1163,7 +1163,7 @@ def about_page():
     who_html = ''.join(f'<article class="ab-who"><span class="ab-wi">{I(d, 22)}</span><div><h3>{E(t)}</h3><p>{E(x)}</p></div></article>' for t, x, d in who)
     vals = [('Accuracy first', 'Every question has an answer and a worked solution. If something looks wrong, tell us and we correct it.'),
             ('Clear, not clever', 'Solutions are written to be followed step by step, in the order a student would think.'),
-            ('Free to start', 'You can begin without paying. Premium adds extras such as PDFs, handouts and all-India ranks.')]
+            ('Free to start', 'You can begin without paying. Premium adds practice questions, DPPs, all handouts and PDFs with worked solutions.')]
     vals_html = ''.join(f'<div class="ab-val"><h3>{E(t)}</h3><p>{E(x)}</p></div>' for t, x in vals)
     inner = f"""<p class="ab-lead">अंक-IT Mathematics Dashboard exists to make serious JEE-level math practice <b>free to start</b> and easy to follow, for every student and for the teachers who coach them.</p>
 <ul class="pg-stats ab-stats"><li><b>{BANK_N}</b><span>questions in the bank</span></li><li><b>{nprac:,}</b><span>Non-PYQ practice questions</span></li><li><b>{len(CH)} + {len(OOS)}</b><span>chapters in the syllabus, plus out-of-syllabus</span></li><li><b>{len(BANK_EXAMS)}</b><span>exams, with papers from 2000 to 2026</span></li></ul>
@@ -1314,9 +1314,9 @@ def refund_page():
     return info_page('refund-policy', 'Refund Policy | अंक-IT', 'Refund Policy', 'Refund policy of अंक-IT Mathematics Dashboard: once a Premium payment goes through it is not refunded, so try the free plan first. Help if a payment fails.', inner)
 
 FAQ = [
- ('Is the Mathematics Dashboard free?', 'Yes, you can start free. Sign in with Google to practise every previous year question with its answer and solution, sit past papers and mock tests, and see your reports. Premium adds the practice (Non-PYQ) questions, DPPs and the Own DPP Maker, all handouts, PDF downloads and printing, and your rank among all students.'),
+ ('Is the Mathematics Dashboard free?', 'Yes, you can start free. Sign in with Google to practise every previous year question with its answer and solution, sit past papers and mock tests, and see your reports. PDFs of past papers with the answer key are free too. Premium adds the practice questions from books and sheets, DPPs and the Own DPP Maker, all handouts, PDFs with worked solutions, and your rank among all students.'),
  ('Who is it for?', 'Students of Class 11, Class 12 and droppers preparing for math in JEE Main, JEE Advanced, KCET, NDA, IAT and similar exams. Teachers can use it to make tests and track their students.'),
- ('What is in the Free plan and what is in Premium?', 'Free: all previous year questions with solutions, PYQ PDFs, past papers, chapter-wise and full-length mocks made from PYQs, your own tests, reports with your school rank, and the first Class 11 and Class 12 handouts. Premium adds Non-PYQ practice questions, DPPs, the Own DPP Maker, mocks with a PYQ, practice or mixed source, all handouts, PDF download and printing, and all-India ranks.'),
+ ('What is in the Free plan and what is in Premium?', 'Free: all previous year questions with solutions, every past paper with a free PDF and answer key, chapter-wise and full-length mocks made from PYQs, your own tests, reports with your school rank, and the first Class 11 and Class 12 handouts. Premium adds practice questions from books and sheets, DPPs, the Own DPP Maker, all handouts, PDFs with worked solutions, mocks with a PYQ, practice or mixed source, and all-India ranks.'),
  ('How much does Premium cost?', 'Premium is ₹299 a year for students and ₹599 a year for teachers. Avanti students get Premium free. A payment is not refunded once made, so try the Free plan first.'),
  ('What tests can I take?', 'Previous year papers shift by shift, chapter-wise mocks, must-solve similar questions, full-length mocks with the official duration and marking (JEE Main, JEE Advanced Paper 1 and Paper 2, KCET, NDA, IAT), and your own tests with the chapters, difficulty and time you choose.'),
  ('When do I see the correct answers after a test?', 'You see your score, ranks, right and wrong answers, marks and topic analysis as soon as you submit. The correct answers open when the time of the paper is over, for example 3 hours after you started a 3-hour paper, even if you submitted early, so answers cannot be passed on while others are still writing.'),
@@ -1430,12 +1430,12 @@ def home_block():
                     f'<ul>{tick(p["items"])}</ul><a class="{btn_cls}" data-login href="#login" rel="nofollow">{E(p["cta"])}</a></div>')
         return f'<div class="plans {cls_}">{card(free)}{card(prem, True)}{card(av)}</div>'
     stu = plan_set('plans-s',
-        {'name': 'Free', 'price': '&#8377;0', 'for': 'For every student', 'cta': 'Start free as a student', 'items': ['All previous year questions (JEE Main, JEE Advanced, KCET, NDA, IAT) with answers and solutions', 'Past papers, chapter-wise and full-length mocks from PYQs, and your own tests', 'Reports with your school rank and topic analysis', 'PDF download of previous year questions', 'First Class 11 and Class 12 handouts to view']},
-        {'name': 'Premium', 'price': '&#8377;299 <small>a year</small>', 'for': 'For students who want it all', 'cta': 'Get Premium for students', 'items': ['Everything in Free', 'All Non-PYQ practice questions from books and sheets', 'DPPs and the Own DPP Maker', 'Mocks and own tests with PYQ, practice or a mix, and a difficulty slider', 'All handouts to view and download', 'PDF download and printing', 'Rank among all students and the all-India average and top score']},
+        {'name': 'Free', 'price': '&#8377;0', 'for': 'For every student', 'cta': 'Start free as a student', 'items': ['All previous year questions (JEE Main, JEE Advanced, KCET, NDA, IAT) with answers and solutions', 'Past papers, chapter-wise and full-length mocks from PYQs, and your own tests', 'Reports with your school rank and topic analysis', 'PDFs of past papers and previous year questions, with answer key', 'First Class 11 and Class 12 handouts to view']},
+        {'name': 'Premium', 'price': '&#8377;299 <small>a year</small>', 'for': 'For students who want it all', 'cta': 'Get Premium for students', 'items': ['Everything in Free', 'All practice questions from books and sheets, with solutions', 'DPPs and the Own DPP Maker, with PDFs', 'All handouts to view and download', 'PDFs with worked solutions', 'Mocks and own tests with PYQ, practice or a mix, and a difficulty slider', 'Rank among all students and the all-India average and top score']},
         {'name': 'Avanti', 'price': 'Free <small>with Avanti</small>', 'for': 'For Avanti students', 'cta': 'Login with Student ID', 'items': ['Premium included at no cost', 'Sign in with your Student ID', 'School tests from your teacher', 'Rank in school and among all students']})
     tea = plan_set('plans-t',
-        {'name': 'Free', 'price': '&#8377;0', 'for': 'For every teacher', 'cta': 'Start free as a teacher', 'items': ['All previous year questions with answers and solutions', 'PDF download of previous year questions', 'Past papers, mocks and your own tests', 'One test link for your school as a free trial', 'First Class 11 and Class 12 handouts to view']},
-        {'name': 'Premium', 'price': '&#8377;599 <small>a year</small>', 'for': 'For teachers who run a class', 'cta': 'Get Premium for teachers', 'items': ['Everything in Free', 'Non-PYQ practice questions, DPPs and the Own DPP Maker', 'Unlimited test links for your class and batch', 'All handouts and PDF downloads, printing', 'Saved worksheets', 'My Students with performance and test history', 'Results export and My School']},
+        {'name': 'Free', 'price': '&#8377;0', 'for': 'For every teacher', 'cta': 'Start free as a teacher', 'items': ['All previous year questions with answers and solutions', 'PDFs of past papers and previous year questions, with answer key', 'Past papers, mocks and your own tests', 'One test link for your school as a free trial', 'First Class 11 and Class 12 handouts to view']},
+        {'name': 'Premium', 'price': '&#8377;599 <small>a year</small>', 'for': 'For teachers who run a class', 'cta': 'Get Premium for teachers', 'items': ['Everything in Free', 'Practice questions from books and sheets, with solutions', 'DPPs and the Own DPP Maker, with PDFs', 'All handouts and PDFs with worked solutions', 'Unlimited test links for your class and batch', 'Saved worksheets', 'My Students with performance and test history', 'Results export and My School']},
         {'name': 'Avanti', 'price': 'Free <small>with Avanti</small>', 'for': 'For Avanti teachers', 'cta': 'Avanti teacher login', 'items': ['Full teaching tools at no cost', 'Create tests for your school', 'All handouts and PDFs, also Word and PowerPoint', 'Student list and bulk upload']})
     plans = (f'<div class="who"><input type="radio" name="who" id="who-s" class="sr" checked><input type="radio" name="who" id="who-t" class="sr">'
              f'<div class="who-bar" role="radiogroup" aria-label="Plans for"><label for="who-s">Student</label><label for="who-t">Teacher</label></div>{stu}{tea}</div>')
@@ -1470,7 +1470,7 @@ def home_block():
 <ul class="ticks">{tick(['Create tests from DPPs, PYQs or your own selection', 'One link for the whole class, with an exam window', 'Ranks, averages and question-wise analysis', 'Students register themselves and choose your school'])}</ul>
 <a class="sb sb-pri when-out" data-login href="#login" rel="nofollow">Login as a teacher</a><a class="sb sb-pri when-in" href="dashboard">Go to my dashboard</a></div>
 <div class="report" aria-hidden="true"><p class="report-h">Class result · Mock Test 3</p><small>Top scorers · example</small>{rep}</div></div></section>
-<section class="sec sec-promo"><div class="swrap"><div class="sec-head"><span class="kick">Downloads</span><h2>Clean PDFs, PPTs and DOCX files</h2><p>Download any question paper chapterwise, topicwise or yearwise from your dashboard.</p></div>{promo_band('')}</div></section>
+<section class="sec sec-promo"><div class="swrap"><div class="sec-head"><span class="kick">Downloads</span><h2>Free PDFs of every past paper</h2><p>Each paper on one page with its answer key. Chapterwise, topicwise and yearwise PDFs are in your dashboard.</p></div>{promo_band('')}</div></section>
 <section class="sec" id="plans"><div class="swrap"><div class="sec-head"><span class="kick">Plans</span><h2>Start free. Upgrade when you are ready.</h2><p>Premium is a one-year membership. Avanti students and teachers get it free.</p></div>{plans}</div></section>
 <section class="sec sec-alt" id="faq"><div class="swrap"><div class="sec-head"><span class="kick">FAQ</span><h2>Frequently asked questions</h2></div><div class="faq">{faq_html}</div></div></section>
 <section class="cta"><h2>Ready to practise smarter?</h2><p>Create your free account and start with any chapter today.</p><a class="sb sb-gold sb-lg when-out" data-login href="#login" rel="nofollow">Login or register</a><a class="sb sb-gold sb-lg when-in" href="dashboard">Continue to the dashboard</a></section>
@@ -1487,7 +1487,7 @@ EXAM_KEY = {'JEE Main': 'JEE Main', 'JEE Advanced': 'JEE Advanced', 'AIEEE': 'AI
 def num(n): return f'{int(n):,}'
 
 def upgrade_block():
-    return ('<section class="upg"><div><h2>Want to know more, in depth?</h2><p>Get a one-year Premium membership: PDF downloads and printing, all handouts and all-India ranks, on top of the free question bank, DPPs and past papers. '
+    return ('<section class="upg"><div><h2>Want to know more, in depth?</h2><p>Get a one-year Premium membership: practice questions, DPPs, all handouts, PDFs with worked solutions and all-India ranks, on top of the free previous year questions and past papers. '
             'Students pay &#8377;299 a year and teachers &#8377;599 a year. Avanti students and teachers get Premium free.</p></div>'
             '<div class="upg-go"><a class="upg-btn when-in" href="../dashboard#/membership">Purchase Premium</a><a class="upg-btn when-out" data-login href="#login" rel="nofollow">Purchase Premium</a>'
             '<small>Login or register first, then choose Premium in your profile menu.</small></div></section>')

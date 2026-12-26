@@ -239,7 +239,7 @@ function viewDpp() {
     quick('np', '#d9961a', IC.list, 'Create Non-PYQs DPPs chapterwise', 'Practice questions from books and sheets', free));
   const maker = h('a', { class: 'dpp-mk', href: free ? '#/membership' : '#d/dpp/maker' },
     h('span', { class: 'dpp-mk-ic', html: penIc }),
-    h('span', { class: 'dpp-mk-t' }, h('b', { text: 'Own DPP Maker' }), h('small', { text: 'Build a practice sheet of your own: pick chapters and subtopics, choose BB Ex, Ln DY, Ln Ex and PYQs, set the toughness, and get a ready A4 sheet with a live preview.' }), h('small', { text: 'Download it as PDF, Word or PowerPoint, print it or share it, with the answer key and explanations if you want them.' })),
+    h('span', { class: 'dpp-mk-t' }, h('b', { text: 'Own DPP Maker' }), h('small', { text: 'Build a practice sheet of your own: pick chapters and subtopics, choose BB Ex, Ln DY, Ln Ex and PYQs, set the toughness, and get a ready A4 sheet with a live preview.' }), h('small', { text: 'Download it as a PDF or print it, with the answer key and explanations if you want them.' })),
     free ? h('span', { class: 'dpp-lock', html: lockIc + ' Premium' }) : h('span', { class: 'dpp-mk-go' }, 'Open the maker ', h('i', { html: IC.chev })));
   main(h('div', { class: 'dpp-head' }, h('h2', { text: 'DPPs/Exercises' }), h('p', { text: 'Pick a source, then the chapter and the exercise, and practise its questions.' })), quick2, maker,
     h('h3', { class: 'dpp-h' }, 'Source Wise DPPs/Exercises ', h('small', { text: '(Exercises, Do Yourself, Practice Problems)' })), h('div', { class: 'dpp-grid' }, cards));
@@ -307,7 +307,7 @@ async function viewDppMaker(preset) {
   if (locked() && preset !== 'pyq') return dppLocked();   /* Free accounts: the PYQ maker only (the practice questions are Premium on the server too) */
   side({ back: 'd/dpp', title: 'Own DPP Maker', sub: preset === 'pyq' ? 'PYQs DPPs chapterwise' : preset === 'np' ? 'Non-PYQs DPPs chapterwise' : 'Build a sheet of your own', items: homeItems('dpp') });
   const host = h('div', { class: 'dmk' }), tok = NAV;
-  main(h('div', { class: 'd-head' }, crumb('DPPs/Exercises', 'Own DPP Maker'), h('h2', { text: preset === 'pyq' ? 'Create PYQs DPPs chapterwise' : preset === 'np' ? 'Create Non-PYQs DPPs chapterwise' : 'Own DPP Maker' }), h('p', { text: 'Choose chapters, subtopics and sources, then set the toughness. Your sheet is made below: download it as PDF, Word or PowerPoint, print it or share it.' })),
+  main(h('div', { class: 'd-head' }, crumb('DPPs/Exercises', 'Own DPP Maker'), h('h2', { text: preset === 'pyq' ? 'Create PYQs DPPs chapterwise' : preset === 'np' ? 'Create Non-PYQs DPPs chapterwise' : 'Own DPP Maker' }), h('p', { text: 'Choose chapters, subtopics and sources, then set the toughness. Your sheet is made below: download it as a PDF or print it.' })),
     h('div', { class: 'dmk-note', role: 'note' }, h('span', { class: 'dmk-note-ic', html: svg('<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4"/>') }), h('div', {}, h('b', { text: 'Your DPP is 2 pages (A4 size)' }), h('small', { text: 'The maker fits as many questions as will go on 2 A4 pages, at a readable 11 to 12 pt, in topic order. A short list stays on 1 page. Every question shows its level (L1, L2 or L3).' }))), loadingBox('Loading the question bank…'));
   try {
     const t = await realTE(true); if (tok !== NAV) return;
@@ -425,8 +425,8 @@ function viewHome() {
   const arrow = (dir, ic) => h('button', { type: 'button', class: 'dh-ar dh-ar-' + dir, 'aria-label': dir === 'l' ? 'Previous' : 'Next', html: ic, onclick: () => track.scrollBy({ left: dir === 'l' ? -280 : 280, behavior: 'smooth' }) });
   car.append(arrow('l', IC.back), track, arrow('r', IC.chev));
   /* self-promotion (owner's order, 5 Dec 2026): the downloads that live in the PYQ pages */
-  const PROMO = [['We provide the cleanest PDFs, PPTs and DOCX files', 'Print-ready papers, DPPs and slides with neat equations and full solutions.', '#d/pyq'],
-    ['Download PDF of JEE Main Previous Year Questions', 'Every JEE Main paper as a clean PDF, with answer key and solutions.', '#d/pyq/jee-main'],
+  const PROMO = [['Clean PDFs of every past paper, free', 'Print-ready papers with neat equations, figures and the answer key.', '#/modes/pyq'],
+    ['Download PDF of JEE Main Previous Year Questions', 'Every JEE Main paper as a clean PDF with the answer key.', '#d/pyq/jee-main'],
     ['Download chapterwise, topicwise, yearwise PDF of any question paper', 'Pick an exam, then a chapter, a topic or a year, and download it in one click.', '#d/pyq']];
   const promo = h('section', { class: 'dh-promo', 'aria-label': 'Downloads' }, PROMO.map(([t, x, href]) => h('a', { class: 'dh-pr', href }, h('span', { class: 'dh-pr-ic', html: IC.down || IC.list }), h('b', { text: t }), h('small', { text: x }), h('span', { class: 'dh-pr-go', text: 'Open ›' }))));
   main(hero, strip, h('h3', { class: 'dh-h', text: 'Special picks' }), car, h('h3', { class: 'dh-h', text: 'Practise' }), cards, h('h3', { class: 'dh-h', text: 'Downloads' }), promo, h('div', { class: 'dh-two' }, prog, rec));
