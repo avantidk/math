@@ -292,39 +292,47 @@
 "2026-12-26"
 ],
 "exams": [
-"e0bbab437b48",
+"96964763a271",
 "2026-12-26"
 ],
 "exams/aieee": [
-"b9fc7a51c875",
+"190fbd888ba8",
+"2026-12-26"
+],
+"exams/cbse": [
+"beadf4218cdc",
 "2026-12-26"
 ],
 "exams/cuet": [
-"94c75a8ef697",
+"aecdfe4a2a54",
 "2026-12-26"
 ],
 "exams/iat": [
-"ad0ba3918946",
+"dcfe802837fa",
 "2026-12-26"
 ],
 "exams/iit-jee": [
-"70ed402cad4f",
+"5098eadeab6f",
+"2026-12-26"
+],
+"exams/isc": [
+"58dfd41228d8",
 "2026-12-26"
 ],
 "exams/jee-advanced": [
-"da7094ff1176",
+"5ed35675f981",
 "2026-12-26"
 ],
 "exams/jee-main": [
-"ca7501e7fa04",
+"520e6df21e83",
 "2026-12-26"
 ],
 "exams/kcet": [
-"4e41e8f34734",
+"4b59bd26974a",
 "2026-12-26"
 ],
 "exams/nda": [
-"c6e22ba481cf",
+"723e91fb020a",
 "2026-12-26"
 ],
 "free-paper": [
@@ -336,7 +344,7 @@
 "2026-12-26"
 ],
 "free-paper/cbse": [
-"579b4a337184",
+"7f43d501a9ce",
 "2026-12-26"
 ],
 "free-paper/cuet-ug": [
@@ -13492,7 +13500,7 @@
 "2026-12-26"
 ],
 "resources/questions-analysis/cbse": [
-"be9bf7cca74b",
+"c5e297c5b54d",
 "2026-12-26"
 ],
 "resources/questions-analysis/cuet": [

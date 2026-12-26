@@ -101,6 +101,7 @@ def promo_band(up):
 STATS = json.load(open('.github/scripts/exam-stats.json', encoding='utf-8'))
 if 'CUET-UG' in STATS and 'CUET' not in STATS: STATS['CUET'] = STATS['CUET-UG']   # the bank stores the exam as CUET-UG (owner's name); the pages use the short key CUET
 GUIDES = json.load(open('.github/scripts/exam-guides.json', encoding='utf-8')) if os.path.exists('.github/scripts/exam-guides.json') else {}   # text of the exam guides (guides_from_pdf.py)
+if os.path.exists('.github/scripts/board-guides.json'): GUIDES.update(json.load(open('.github/scripts/board-guides.json', encoding='utf-8')))   # CBSE and ISC Class 12 (written by hand: guides_from_pdf.py never touches this file)
 # The size of the bank in words ("16,700+"): the real total, rounded down to a hundred, so the pages never overstate it.
 BANK_N = f"{(STATS['_all']['pyq_questions'] + STATS['_all']['nonpyq_questions']) // 100 * 100:,}+"
 CH_NAME = {c['code']: c['name'] for c in CH}
@@ -135,11 +136,15 @@ EXAMS = [   # (key in the stats, name shown, url slug, short line, about)
 CUET = ('CUET', 'CUET-UG', 'cuet', 'The Common University Entrance Test for DU, BHU and other central universities.',
   'CUET-UG, the Common University Entrance Test (UG), is conducted by the National Testing Agency (NTA) for admission to undergraduate programmes of the University of Delhi, BHU, JNU, Allahabad University and many other central, state and private universities. Mathematics is one of its domain subjects.')
 CUET_IN = [CUET] if CUET[0] in STATS else []   # CUET-UG analysis pages exist once its papers are in the stats
-ALL_EXAMS = EXAMS + [CUET]
 BANK_EXAMS = EXAMS + CUET_IN   # every exam with questions in the bank
-CBSE = ('CBSE', 'CBSE Class 12', 'cbse', 'The Class 12 Mathematics board papers of 2026 (all 16 sets) and 2025 (19 sets).', '')   # board papers: chapter pages and questions analysis (owner, 26 Dec 2026), but no exam guide and no paper wise page: has_page()
-CH_EXAMS = BANK_EXAMS + ([CBSE] if 'CBSE' in STATS else [])   # exams in 'Questions by exam' and 'Year-wise trend' of a chapter page (owner, 25 Dec 2026); IIT JAM has its own syllabus and is never here
-def has_page(path): return not (path.startswith('exams/cbse/') or path.startswith('resources/paper-wise-analysis/cbse/'))
+CBSE = ('CBSE', 'CBSE Class 12', 'cbse', 'The Class 12 Mathematics board papers of 2026 (all 16 sets) and 2025 (19 sets).',
+  'The CBSE Class 12 board examination is conducted by the Central Board of Secondary Education (CBSE). Its Mathematics paper (code 041) has 38 questions in five sections: 80 marks in three hours, with no negative marking.')   # exam page since v1233; no paper wise page: has_page()
+ISC = ('ISC', 'ISC Class 12', 'isc', 'The Class 12 Mathematics board examination of CISCE schools.',
+  'The ISC (Indian School Certificate) is the Class 12 board examination of the Council for the Indian School Certificate Examinations (CISCE). Its Mathematics paper (code 860) carries 80 marks in three hours, and project work carries 20 more.')
+BOARDS = [CBSE, ISC]   # Class 12 board exams: exam pages /exams/cbse and /exams/isc (owner, 26 Dec 2026, v1233), but no cutoffs, seats or colleges
+ALL_EXAMS = EXAMS + [CUET] + BOARDS
+CH_EXAMS = BANK_EXAMS + [e for e in BOARDS if e[0] in STATS]   # exams in 'Questions by exam' and 'Year-wise trend' of a chapter page (owner, 25 Dec 2026); IIT JAM has its own syllabus and is never here
+def has_page(path): return not re.match(r'resources/paper-wise-analysis/(cbse|isc)/', path)
 def yr_span(s, dash='–'): return str(s['first']) if s['first'] == s['last'] else f"{s['first']}{dash}{s['last']}"   # "2026", never "2026–2026"
 def nyrs(n): return f"{n} year{'' if n == 1 else 's'}"
 COMP = GUIDES.get('compendium'); IMPORTANT = GUIDES.get('important')
@@ -185,12 +190,14 @@ SHORT = {'JEE Main': ('NTA', 'NITs, IIITs and other institutes; qualifier for JE
          'KCET': ('KEA, Karnataka', 'Professional courses in Karnataka', 'Pen and paper (OMR)'),
          'NDA': ('UPSC', 'National Defence Academy and Naval Academy', 'Pen and paper (OMR)'),
          'IAT': ('IISERs', 'BS-MS programmes of the IISERs', 'Computer-based'),
+         'CBSE': ('CBSE', 'Class 12 board certificate', 'Pen and paper'),
+         'ISC': ('CISCE', 'Class 12 board certificate', 'Pen and paper'),
          'CUET': ('NTA', 'Central universities (DU, BHU, JNU and more)', 'Computer-based')}
 def exam_logo(e, size=44):
     return f'<img class="exlogo" src="{{up}}img/exams/{e[2]}.svg" alt="" width="{size}" height="{size}" loading="lazy">'
 def exam_url(e): return f"{SITE}/exams/{e[2]}/"
 def exam_meta(e):
-    if e[0] not in STATS: return 'Guide, dates and safe scores · questions coming soon'
+    if e[0] not in STATS: return 'Date, pattern and unit-wise marks' if e in BOARDS else 'Guide, dates and safe scores · questions coming soon'
     s = STATS[e[0]]
     yrs = f"{s['first']}" if s['first'] == s['last'] else f"{s['first']}–{s['last']}"
     return f"{s['questions']:,} questions · {yrs} · {s['papers']} papers"
@@ -383,7 +390,7 @@ def footer(depth, up=None, share=False):
 def aside(depth, current=None, up=None):
     up = '../' * depth if up is None else up
     cur = ' aria-current="page"'
-    ex = ''.join(f'<li><a href="{up}exams/{e[2]}/"{cur if e[2] == current else ""}>{exlogo(e, up, 34)}<span><b>{E(e[1])}</b><small>{STATS[e[0]]["questions"]:,} questions</small></span></a></li>' for e in EXAMS) + f'<li><a href="{up}exams/cuet/"{cur if current == "cuet" else ""}>{exlogo(CUET, up, 34)}<span><b>CUET-UG</b><small>{STATS["CUET"]["questions"]:,} questions</small></span></a></li>'
+    ex = ''.join(f'<li><a href="{up}exams/{e[2]}/"{cur if e[2] == current else ""}>{exlogo(e, up, 34)}<span><b>{E(e[1])}</b><small>{STATS[e[0]]["questions"]:,} questions</small></span></a></li>' for e in EXAMS + CUET_IN + [CBSE]) + (f'<li><a href="{up}exams/isc/"{cur if current == "isc" else ""}>{exlogo(ISC, up, 34)}<span><b>{ISC[1]}</b><small>{f"{STATS['ISC']['questions']:,} questions" if "ISC" in STATS else "Date, pattern and marks"}</small></span></a></li>')
     pop = sorted(CH, key=lambda c: -c['m'])[:8]
     chs = ''.join(f'<li><a href="{up}maths/{slug(c)}/"><span>{E(short(c))}</span><small>{c["m"]} Main</small></a></li>' for c in pop)
     return (f'<aside class="pg-side" aria-label="Sidebar"><div class="side-box side-share"><p class="side-title">Share this page</p><div class="share" data-share></div></div><div class="side-cta"><p class="side-title">Practise free</p><p>Question bank, DPPs, past papers and tests, with full solutions.</p>'
@@ -408,7 +415,7 @@ def cta(depth, text, cur=None, exam=None):
     pool = []
     if exam and exam[2] == 'cbse': pool.append(('free-paper/cbse/', 'Free CBSE Class 12 maths paper', 'Take the latest board paper as a timed test, with solutions. No login.', 'book'))
     if exam:
-        pool.append((f'exams/{exam[2]}/', f'{exam[1]}: everything you should know', 'Dates, countdown, safe scores, pattern, fees and colleges.', 'book'))
+        pool.append((f'exams/{exam[2]}/', f'{exam[1]}: everything you should know', 'Date, countdown, pattern, unit-wise marks and pass marks.' if exam in BOARDS else 'Dates, countdown, safe scores, pattern, fees and colleges.', 'book'))
         if exam[0] in STATS: pool.append((f'resources/questions-analysis/{exam[2]}/', f'{exam[1]}: math PYQs analysis', 'Chapter-wise and year-wise counts with levels.', 'chart'))
     pool += [('chapter-weightage/', 'Chapter weightage', 'Which chapters and topics are asked the most.', 'chart'),
              ('maths/', 'All math chapters', f'{len(CH)} chapters and {D["tot_sub"]} subtopics, with question counts.', 'list'),
@@ -625,6 +632,15 @@ NEXT_DATE = {'jee-main': ('2027-01-20', 'JEE Main 2027 · Session 1', 'Wednesday
 BULLETIN = {'jee-main': ('NTA JEE Main', 'https://jeemain.nta.nic.in/'), 'jee-advanced': ('JEE Advanced', 'https://jeeadv.ac.in/'),
             'kcet': ('Karnataka Examinations Authority', 'https://cetonline.karnataka.gov.in/kea/'), 'nda': ('UPSC', 'https://upsc.gov.in/'),
             'iat': ('IISER admissions', 'https://iiseradmission.in/'), 'cuet': ('NTA CUET-UG', 'https://cuet.nta.nic.in/')}
+BULLETIN.update({'cbse': ('CBSE', 'https://www.cbse.gov.in/'), 'isc': ('CISCE', 'https://cisce.org/')})
+OFFICIAL.update({'cbse': [('CBSE (date sheet and results)', 'https://www.cbse.gov.in/'), ('CBSE Academic (syllabus and sample papers)', 'https://cbseacademic.nic.in/')], 'isc': [('CISCE (timetable, syllabus and specimen papers)', 'https://cisce.org/')]})
+DATES.update({'cbse': {'title': 'CBSE Class 12 board exams 2027: date sheet', 'cols': ['Event', 'Date and time'], 'bold': ('Mathematics (041)',),
+    'rows': [('Class 12 examinations begin', 'Tuesday, 16 February 2027'), ('Mathematics (041)', 'Tuesday, 9 March 2027, 10:30 A.M. to 1:30 P.M.'), ('Applied Mathematics (241)', 'Tuesday, 9 March 2027, 10:30 A.M. to 1:30 P.M.'), ('Class 12 examinations end', 'Friday, 9 April 2027')],
+    'note': 'From the CBSE date sheet of November 2026, as reported in the press. Dates can change, so confirm on the CBSE website.'},
+ 'isc': {'title': 'ISC Class 12 board exams 2027: timetable', 'cols': ['Event', 'Date and time'], 'bold': ('Mathematics (860)',),
+    'rows': [('ISC examinations begin', 'Tuesday, 9 February 2027'), ('Applied Mathematics (885)', 'Friday, 12 February 2027'), ('Mathematics (860)', 'Monday, 1 March 2027, 2:00 P.M. (3 hours)'), ('ISC examinations end', 'Thursday, 8 April 2027')],
+    'note': 'From the CISCE timetable of November 2026, as reported in the press. Dates can change, so confirm on the CISCE website.'}})
+NEXT_DATE.update({'cbse': ('2027-03-09', 'CBSE Class 12 Mathematics 2027', 'Tuesday, 9 March 2027'), 'isc': ('2027-03-01', 'ISC Class 12 Mathematics 2027', 'Monday, 1 March 2027')})   # dates given by the owner
 OFFICIAL['cuet'] = [('NTA CUET-UG (official site)', 'https://cuet.nta.nic.in/')]
 PDF_ICO = svg('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 14h6M9 17h4"/>', 20)
 
@@ -653,7 +669,7 @@ def dates_block(e, cd=True):
         out += f'<h3 class="dt-h">{E(d["title"])}</h3><div class="pg-table gd-tbl dt-tbl"><table><thead><tr>{th}</tr></thead><tbody>{rows}</tbody></table></div><p class="pg-fine">{E(d["note"])}</p>'
     bl = BULLETIN.get(sl)
     if bl:
-        out += (f'<p class="bulletin"><a class="bl-btn" href="{bl[1]}" target="_blank" rel="noopener noreferrer">{PDF_ICO}<span>Official information bulletin<small>{E(bl[0])}: the original bulletin (PDF) is published here</small></span></a></p>')
+        out += (f'<p class="bulletin"><a class="bl-btn" href="{bl[1]}" target="_blank" rel="noopener noreferrer">{PDF_ICO}<span>{'Official date sheet and syllabus' if sl in ('cbse', 'isc') else 'Official information bulletin'}<small>{E(bl[0])}: {'the original documents are published here' if sl in ('cbse', 'isc') else 'the original bulletin (PDF) is published here'}</small></span></a></p>')
     return out
 
 def rank_range(txt, vmax):
@@ -697,7 +713,7 @@ def safe_block(e, h2=True, hid=True, lead=True):
 
 ANA = 'resources/questions-analysis'
 
-EXAM_LINKS = [('JEE Advanced', 'jee-advanced'), ('JEE Main', 'jee-main'), ('KCET', 'kcet'), ('NDA', 'nda'), ('IAT', 'iat'), ('CUET-UG', 'cuet')]
+EXAM_LINKS = [('JEE Advanced', 'jee-advanced'), ('JEE Main', 'jee-main'), ('KCET', 'kcet'), ('NDA', 'nda'), ('IAT', 'iat'), ('CUET-UG', 'cuet')]   # board names are not linked: they stand in too many running texts
 def autolink(html_, up, skip=''):
     """Link the first mention of each exam name in running text to that exam's page (never inside links, headings, buttons or table headers)."""
     done = {skip}; out = []; blocked = 0
@@ -721,8 +737,11 @@ def related(up, *links):
 # search titles of the exam guides (owner's order, 25 Dec 2026). Change the year here when the next cycle starts; never promise a date that is not announced (IAT, CUET-UG).
 EXAM_TITLE = {'jee-main': 'JEE Main 2027 Exam Date, Cutoff, Pattern & Fees', 'jee-advanced': 'JEE Advanced 2027 Date, Cutoff, Pattern & Seats', 'nda': 'NDA 1 2027 Exam Date, Pattern, Cutoff & Salary',
               'kcet': 'KCET 2027 Exam Date, Cutoff, Pattern & Colleges', 'iat': 'IAT 2027 (IISER): Pattern, Cutoff, Seats & Fees', 'cuet': 'CUET-UG 2027: Pattern, Cutoff, Fees & Colleges',
+              'cbse': 'CBSE Class 12 Maths 2027: Exam Date & Pattern', 'isc': 'ISC Class 12 Maths 2027: Exam Date & Pattern',
               'aieee': 'AIEEE Full Form, Exam Pattern & Past Papers', 'iit-jee': 'IIT-JEE Full Form, Exam Pattern & Past Papers'}
-EXAM_LEAD = {'aieee': 'AIEEE full form: All India Engineering Entrance Examination, replaced by JEE Main in 2013. Its pattern, marking and maths papers from 2002 to 2012.',
+EXAM_LEAD = {'cbse': 'CBSE Class 12 Maths (041) 2027: exam on 9 March, countdown, paper pattern, unit-wise marks, pass marks and paper codes.',
+             'isc': 'ISC Class 12 Maths (860) 2027: exam on 1 March, countdown, the new paper pattern, unit-wise marks, project work and pass marks.',
+             'aieee': 'AIEEE full form: All India Engineering Entrance Examination, replaced by JEE Main in 2013. Its pattern, marking and maths papers from 2002 to 2012.',
              'iit-jee': 'IIT-JEE full form: Indian Institute of Technology Joint Entrance Examination, now JEE Advanced. Its pattern, marking and maths papers.',
              'kcet': 'KCET (UGCET), the Karnataka Common Entrance Test: 2027 exam date and countdown, pattern, fees, safe scores, cutoffs, seats and colleges.'}
 GUIDE_DROP = {'jee-main': ['Recent JEE Main Qualifying Cutoff Percentiles (Paper 1)'], 'iat': ['Safe Target Scores & Expected Rank Range (Out of 240 Marks)']}
@@ -752,7 +771,7 @@ def exam_page(e):
         tl = [x for x in secs if re.search(r'timeline', x['h'], re.I)]
         head_secs = secs[:pi + 1]; rest = [x for x in secs[pi + 1:] if x not in tl]
         items += [(x['h'], gsec(x)) for x in head_secs]
-        if items: items[-1] = (items[-1][0], items[-1][1] + related('../../', *([(f'{ANA}/{sl}/', f'{name}: chapter-wise analysis')] if s else []) + ([(f'resources/paper-wise-analysis/{sl}/', f'{name}: paper wise analysis')] if s else []) + [('chapter-weightage/', 'Chapter weightage'), ('maths/', 'All maths chapters')]))
+        if items: items[-1] = (items[-1][0], items[-1][1] + related('../../', *([(f'{ANA}/{sl}/', f'{name}: chapter-wise analysis')] if s else []) + ([(f'resources/paper-wise-analysis/{sl}/', f'{name}: paper wise analysis')] if s else []) + [('chapter-weightage/', 'Chapter weightage'), ('maths/', 'All maths chapters')] + ([('exams/isc/' if sl == 'cbse' else 'exams/cbse/', 'ISC Class 12' if sl == 'cbse' else 'CBSE Class 12')] if e in BOARDS else [])))
         d = dates_block(e, cd=False) if has_dates else ''
         if d and ('<table' in d or 'bulletin' in d): items.append((f'{name}: important dates', d.split('</h2>', 1)[1]))
         items += [(x['h'], gsec(x)) for x in tl]
@@ -778,6 +797,9 @@ def exam_page(e):
                  f'<a class="know-btn" href="../../{ANA}/{sl}/">{BOOK}{E(name)}: Math PYQs, DPPs Analysis{ARROW}</a></div>')
     else:
         qline = '<div class="soon"><b>Math questions for this exam are coming.</b><span>Practise the Class 12 chapters from the dashboard until then.</span></div>' if sl == 'cuet' else ''
+    if sl == 'cbse':
+        qline += (f'<div class="know"><div><b>Want to try the latest board paper?</b><span>Take it as a timed test, with your score and every solution at the end. No login needed.</span></div>'
+                  f'<a class="know-btn" href="../../free-paper/cbse/">{BOOK}Free CBSE Class 12 maths paper{ARROW}</a></div>')
     others = ''.join(f'<li><a href="../{x[2]}/">{exlogo(x, "../../", 32)}<span>{E(x[1])}: everything you should know</span></a></li>' for x in ALL_EXAMS if x[2] != sl and (x[2] in GUIDES))
     official = ('<p class="gd-off"><b>Official websites (the exam\'s information bulletin is published there):</b> ' + ' &middot; '.join(f'<a href="{u}" target="_blank" rel="noopener">{E(t)}</a>' for t, u in OFFICIAL[sl]) + '</p>') if sl in OFFICIAL else ''
     cd_top = f'<div id="dates">{countdown(e)}</div>' if has_dates else ''
@@ -825,7 +847,7 @@ def analysis_page(e):
             f'<a class="know-btn" href="../../../exams/{sl}/">{BOOK}{E(name)}: Everything you should know{ARROW}</a></div>')
     if sl == 'cbse':
         basis += ' An "OR" choice is counted as a question of its own, and a question printed in two sets is counted in each.'
-        know = (f'<div class="know"><div><b>Want to try the latest board paper?</b><span>Take it as a timed test, with your score and every solution at the end. No login needed.</span></div>'
+        know = know.replace('Want the dates, safe scores and pattern', 'Want the date and pattern').replace('Countdown, cutoffs, fees, seats, top colleges and the timeline are', 'Countdown, paper pattern, unit-wise marks, pass marks and paper codes are') + (f'<div class="know"><div><b>Want to try the latest board paper?</b><span>Take it as a timed test, with your score and every solution at the end. No login needed.</span></div>'
                 f'<a class="know-btn" href="../../../free-paper/cbse/">{BOOK}Free CBSE Class 12 maths paper{ARROW}</a></div>')
     crumbs = f'<a href="../../../">Home</a> &rsaquo; <a href="../">Questions Analysis</a> &rsaquo; <span aria-current="page">{E(name)}</span>'
     main = f"""{papers_box(e)}
@@ -922,7 +944,7 @@ def paper_wise_hub():
     desc = 'Paper by paper math analysis for JEE Main, JEE Advanced, IIT-JEE, AIEEE, KCET, NDA and IAT: the L1, L2 and L3 questions in every paper and its toughness.'
     rows = ''; cards = ''
     for e in ALL_EXAMS:
-        if e[0] not in STATS: continue
+        if e[0] not in STATS or e in BOARDS: continue
         ps = STATS[e[0]]['paper_list']; avg = sum(tough_score(p) for p in ps) / len(ps); n = sum(p['n'] for p in ps)
         rows += (f'<tr><td class="exn">{exlogo(e, "../../", 38)}<a href="{e[2]}/">{E(e[1])}</a></td><td class="num">{len(ps)}</td><td class="num">{n:,}</td>'
                  f'<td class="num">{round(100 * sum(p["L1"] for p in ps) / n)}%</td><td class="num">{round(100 * sum(p["L2"] for p in ps) / n)}%</td><td class="num">{round(100 * sum(p["L3"] for p in ps) / n)}%</td><td class="num">{avg:.2f}/3</td></tr>')
@@ -1098,26 +1120,25 @@ def exams_hub():
                    f'<td class="num">{STATS[e[0]]["questions"]:,}</td><td>{STATS[e[0]]["first"]}–{STATS[e[0]]["last"]}</td></tr>' for e in EXAMS)
     rows += f'<tr><td class="exn">{exlogo(CUET, "../", 38)}<a href="cuet/">{E(CUET[1])}</a></td><td>{E(SHORT["CUET"][0])}</td><td>{E(SHORT["CUET"][1])}</td><td>{E(SHORT["CUET"][2])}</td><td class="num">{STATS["CUET"]["questions"]:,}</td><td>{yr_span(STATS["CUET"])}</td></tr>' if CUET_IN else ''
     cards = ''.join(f'<li><a href="{e[2]}/">{E(e[1])}</a><span>{E(e[3])}</span><span>{E(exam_meta(e))}</span></li>' for e in ALL_EXAMS)
-    if CBSE in CH_EXAMS:   # no exam guide: CBSE opens its question papers (owner, 26 Dec 2026)
-        c = STATS['CBSE']; pp = '../cbse/maths-question-papers/'
-        rows += f'<tr><td class="exn">{exlogo(CBSE, "../", 38)}<a href="{pp}">{E(CBSE[1])}</a></td><td>CBSE</td><td>Class 12 board certificate</td><td>Pen and paper</td><td class="num">{c["questions"]:,}</td><td>{yr_span(c)}</td></tr>'
-        cards += f'<li><a href="{pp}">{E(CBSE[1])}</a><span>{E(CBSE[3])}</span><span>{E(exam_meta(CBSE))}</span></li>'
+    for e in BOARDS:
+        c = STATS.get(e[0])
+        rows += f'<tr><td class="exn">{exlogo(e, "../", 38)}<a href="{e[2]}/">{E(e[1])}</a></td><td>{E(SHORT[e[0]][0])}</td><td>{E(SHORT[e[0]][1])}</td><td>{E(SHORT[e[0]][2])}</td><td class="num">{f"{c['questions']:,}" if c else "&ndash;"}</td><td>{yr_span(c) if c else "&ndash;"}</td></tr>'
     cds = ''.join(f'<div class="cd-card"><h3><a href="{e[2]}/#dates">{exlogo(e, "../", 30)} {E(e[1])}</a></h3>{countdown(e)}</div>' for e in ALL_EXAMS if e[2] not in ('aieee', 'iit-jee'))
     crumbs = '<a href="../">Home</a> &rsaquo; <span aria-current="page">Exams</span>'
-    main = f"""<p class="pg-lead">{len(CH_EXAMS)} exams · {total:,} previous-year math questions</p>
-<p>Every previous-year math question in the bank, grouped by exam. The table compares the exams at a glance. Open an exam for its date and countdown, safe scores, pattern, fees, seats and colleges. CBSE Class 12 opens its 2025 and 2026 board papers.</p>
+    main = f"""<p class="pg-lead">{len(ALL_EXAMS)} exams · {total:,} previous-year math questions</p>
+<p>Every previous-year math question in the bank, grouped by exam. The table compares the exams at a glance. Open an exam for its date and countdown, safe scores, pattern, fees, seats and colleges. The pages of the two Class 12 boards, CBSE and ISC, have the maths exam date, the paper pattern and the unit-wise marks.</p>
 <h2>Exams compared</h2>
 <div class="pg-table"><table class="wide"><thead><tr><th scope="col">Exam</th><th scope="col">Conducted by</th><th scope="col">For admission to</th><th scope="col">Mode</th><th scope="col" class="num">Questions</th><th scope="col">Years</th></tr></thead><tbody>{rows}</tbody></table></div>
 <p class="pg-fine">Exam patterns change from year to year. Always check the official notification for the latest rules and dates.</p>
 <h2 id="dates">Exam dates and countdown</h2>
-<p>The next exam of each entrance test. A live countdown appears for every exam whose date has been announced.</p>
+<p>The next date of each exam; for CBSE and ISC Class 12 it is the day of the Mathematics paper. A live countdown appears for every exam whose date has been announced.</p>
 <div class="cd-grid">{cds}</div>
 <h2>Open an exam</h2>
 <ul class="pg-chlist exam-list">{cards}</ul>
 {cta(1, "Pick an exam, open its papers shift by shift and practise with full solutions. Starting is free.", cur='exams/')}"""
     body = band(crumbs, "Exams we cover") + '\n' + grid(main, 1)
     ld = [{'@context': 'https://schema.org', '@type': 'ItemList', 'name': 'Exams', 'itemListElement': [
-            {'@type': 'ListItem', 'position': k + 1, 'name': e[1], 'url': f'{SITE}/cbse/maths-question-papers/' if e is CBSE else exam_url(e)} for k, e in enumerate(CH_EXAMS)]}]
+            {'@type': 'ListItem', 'position': k + 1, 'name': e[1], 'url': exam_url(e)} for k, e in enumerate(ALL_EXAMS)]}]
     return page(title, desc, f'{SITE}/exams/', body, 1, ld)
 
 # ---------- About, Contact, Privacy, Terms ----------
@@ -1365,7 +1386,7 @@ def free_exam_page(f):
     facts = (f'<h2>{E(ex)} maths pattern and marking in this paper</h2><p>{E(ab)}</p>' + tbl(['Type of question', 'Questions', 'Correct', 'Wrong'], ''.join(rows_), 'pg-narrow', (1, 2, 3))
              + f'<h2>Chapters asked in this {E(ex)} paper</h2><p>{f["lv"][0]} questions are easy, {f["lv"][1]} medium and {f["lv"][2]} hard by our levels.</p>' + tbl(['Chapter', 'Questions'], ''.join(f'<tr><td>{chl(c, nm)}</td><td class="num">{n}</td></tr>' for c, nm, n in f['ch']), 'pg-narrow', (1,)))
     parts = f'<p>The sections are {"; ".join(f"<strong>{E(n[0])}</strong> ({E(n[1])}, {k} questions)" for n, k in secs)}.' + (' You choose either Section B1 or Section B2.' if P.get('choose') else '') + '</p>' if secs else ''
-    guide = {'cuet-ug': 'cuet'}.get(sl, sl); guide = f' Read more about the exam in our <a href="/exams/{guide}">{E(ex)} guide</a>.' if any(e[2] == guide for e in EXAMS + [CUET]) else ''
+    guide = {'cuet-ug': 'cuet'}.get(sl, sl); guide = f' Read more about the exam in our <a href="/exams/{guide}">{E(ex)} guide</a>.' if any(e[2] == guide for e in ALL_EXAMS) else ''
     more = f' See also <a href="/{sl}/maths-question-papers">all {f["exam"]} maths question papers</a>.' if any(x['dir'] == sl for x in PAPERS) else ''
     join = ('<section class="fp-up" id="fp-join" aria-label="Create a free account"><div><h2>Save your score and keep practising</h2><p>This test is open to everyone, so your score is not saved. With a free account you can:</p>'
             '<ul><li>Save every score, with topic-wise analysis</li><li>Take every other previous year paper, with full solutions</li><li>Take chapter-wise and full-length mock tests</li></ul></div>'
@@ -1622,7 +1643,7 @@ def papers_hub_page():
     return page(title, desc, f'{SITE}/question-papers', body, 1, ld)
 
 def sitemap():
-    urls = [(SITE + '/', '1.0'), (SITE + '/maths/', '0.9'), (SITE + '/chapter-weightage/', '0.9'), (SITE + '/free-paper/', '0.8')] + [(f'{SITE}/free-paper/{f["slug"]}/', '0.8') for f in FREE] + [(url(c), '0.8') for c in CH] + [(SITE + '/exams/', '0.9'), (SITE + f'/{ANA}/', '0.8'), (SITE + '/resources/important-exams/', '0.8'), (SITE + '/resources/paper-wise-analysis/', '0.8')] + [(f'{SITE}/resources/paper-wise-analysis/{e[2]}/', '0.7') for e in EXAMS + CUET_IN] + [ (SITE + '/exams/cuet/', '0.9')] + ([(f'{SITE}/question-papers', '0.9')] if PAPERS else []) + [(exam_url(e), '0.9') for e in EXAMS] + [(f'{SITE}/{ANA}/{e[2]}/', '0.8') for e in CH_EXAMS] + [(f'{SITE}/{ANA}/{e[2]}/{ANY_SLUG[c]}/', '0.6') for e in CH_EXAMS for c in STATS[e[0]]['chapters'] if not hidden(e, c)] + [(f'{SITE}/{p}/', '0.3') for p in ('about', 'contact', 'privacy', 'terms', 'refund-policy')]
+    urls = [(SITE + '/', '1.0'), (SITE + '/maths/', '0.9'), (SITE + '/chapter-weightage/', '0.9'), (SITE + '/free-paper/', '0.8')] + [(f'{SITE}/free-paper/{f["slug"]}/', '0.8') for f in FREE] + [(url(c), '0.8') for c in CH] + [(SITE + '/exams/', '0.9'), (SITE + f'/{ANA}/', '0.8'), (SITE + '/resources/important-exams/', '0.8'), (SITE + '/resources/paper-wise-analysis/', '0.8')] + [(f'{SITE}/resources/paper-wise-analysis/{e[2]}/', '0.7') for e in EXAMS + CUET_IN] + [(exam_url(e), '0.9') for e in [CUET] + BOARDS] + ([(f'{SITE}/question-papers', '0.9')] if PAPERS else []) + [(exam_url(e), '0.9') for e in EXAMS] + [(f'{SITE}/{ANA}/{e[2]}/', '0.8') for e in CH_EXAMS] + [(f'{SITE}/{ANA}/{e[2]}/{ANY_SLUG[c]}/', '0.6') for e in CH_EXAMS for c in STATS[e[0]]['chapters'] if not hidden(e, c)] + [(f'{SITE}/{p}/', '0.3') for p in ('about', 'contact', 'privacy', 'terms', 'refund-policy')]
     body = ''.join(f'<url><loc>{u}</loc><priority>{p}</priority></url>\n' for u, p in urls)   # the dates are put in by stamp_sitemaps()
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}</urlset>\n'
 
@@ -1709,6 +1730,7 @@ def main():
     write(f'{ANA}/index.html', analysis_hub())
     write('exams/important-exams/index.html', redirect_page('resources/important-exams/', 2, 'Important Exams After Class 12')); write('exams/safe-scores/index.html', redirect_page('exams/', 2, 'Exams We Cover'))   # old addresses keep working
     write('exams/cuet/index.html', exam_page(CUET)); write('exams/cuet/about/index.html', redirect_page('exams/cuet/', 3, 'CUET-UG: Everything You Should Know'))
+    for e in BOARDS: write(f'exams/{e[2]}/index.html', exam_page(e))
     if CUET[0] in STATS:   # CUET-UG papers are in the bank (2026): its analysis pages, like the other exams
         write(f'resources/paper-wise-analysis/{CUET[2]}/index.html', paper_wise_page(CUET)); write(f'{ANA}/{CUET[2]}/index.html', analysis_page(CUET))
         for code in STATS[CUET[0]]['chapters']: write(f'{ANA}/{CUET[2]}/{ANY_SLUG[code]}/index.html', exam_chapter_page(CUET, code))

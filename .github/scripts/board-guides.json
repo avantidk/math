@@ -1,0 +1,602 @@
+{
+ "cbse": {
+  "kicker": "CLASS 12 BOARD EXAM",
+  "title": "CBSE Class 12 Mathematics",
+  "intro": "CBSE Class 12 Mathematics (041) at a glance. The CBSE Class 12 Mathematics (041) board paper carries 80 marks for 38 compulsory questions in three hours, with 20 marks more for internal assessment.",
+  "sections": [
+   {
+    "h": "Exam Overview & Basic Facts",
+    "blocks": [
+     {
+      "table": [
+       [
+        "Particular",
+        "Details"
+       ],
+       [
+        "Exam",
+        "CBSE Class 12 board examination (Senior School Certificate Examination)"
+       ],
+       [
+        "Conducted by",
+        "Central Board of Secondary Education (CBSE)"
+       ],
+       [
+        "Subject and code",
+        "Mathematics (041). Applied Mathematics (241) is a separate subject with its own paper."
+       ],
+       [
+        "Marks",
+        "100: theory paper 80 + internal assessment 20"
+       ],
+       [
+        "Time",
+        "3 hours, 10:30 A.M. to 1:30 P.M., with 15 minutes before it to read the paper"
+       ],
+       [
+        "Mode",
+        "Pen and paper, written answers"
+       ],
+       [
+        "Negative marking",
+        "None"
+       ],
+       [
+        "Official websites",
+        "cbse.gov.in (date sheet, results) and cbseacademic.nic.in (syllabus, sample papers)"
+       ]
+      ]
+     }
+    ],
+    "subs": []
+   },
+   {
+    "h": "Who Can Appear & Pass Marks",
+    "blocks": [
+     {
+      "table": [
+       [
+        "Point",
+        "Rule"
+       ],
+       [
+        "Who can appear",
+        "Class 12 students whose school has registered them with CBSE; private candidates as allowed by the board"
+       ],
+       [
+        "Attendance",
+        "At least 75%"
+       ],
+       [
+        "Pass marks",
+        "33% in the subject. In a subject with a practical, 33% is needed in theory and in practical separately, and in the total."
+       ],
+       [
+        "Not passed in one subject",
+        "The supplementary examination, normally held in July"
+       ]
+      ]
+     }
+    ],
+    "subs": []
+   },
+   {
+    "h": "Paper Pattern & Number of Questions",
+    "blocks": [
+     {
+      "p": "All 38 questions are compulsory. There is no overall choice, but 9 questions of Sections B to E have an internal choice (OR)."
+     }
+    ],
+    "subs": [
+     {
+      "h": "Section-wise pattern (38 questions, 80 marks)",
+      "blocks": [
+       {
+        "table": [
+         [
+          "Section",
+          "Type of question",
+          "Questions",
+          "Marks each",
+          "Total",
+          "Internal choice"
+         ],
+         [
+          "A",
+          "18 multiple choice + 2 assertion-reason",
+          "20",
+          "1",
+          "20",
+          "None"
+         ],
+         [
+          "B",
+          "Very short answer",
+          "5",
+          "2",
+          "10",
+          "In 2 questions"
+         ],
+         [
+          "C",
+          "Short answer",
+          "6",
+          "3",
+          "18",
+          "In 3 questions"
+         ],
+         [
+          "D",
+          "Long answer",
+          "4",
+          "5",
+          "20",
+          "In 2 questions"
+         ],
+         [
+          "E",
+          "Case study, with parts",
+          "3",
+          "4",
+          "12",
+          "In 2 questions"
+         ],
+         [
+          "Total",
+          "–",
+          "38",
+          "–",
+          "80",
+          "9 questions"
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "h": "Internal assessment (20 marks)",
+      "blocks": [
+       {
+        "table": [
+         [
+          "Part",
+          "Marks"
+         ],
+         [
+          "Periodic tests",
+          "10"
+         ],
+         [
+          "Mathematics activities",
+          "10"
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "h": "Unit-Wise Marks (Theory, 80)",
+    "blocks": [
+     {
+      "table": [
+       [
+        "Unit",
+        "Chapters",
+        "Marks"
+       ],
+       [
+        "Relations and Functions",
+        "Relations and Functions, Inverse Trigonometric Functions",
+        "8"
+       ],
+       [
+        "Algebra",
+        "Matrices, Determinants",
+        "10"
+       ],
+       [
+        "Calculus",
+        "Continuity and Differentiability, Applications of Derivatives, Integrals, Applications of Integrals, Differential Equations",
+        "35"
+       ],
+       [
+        "Vectors and 3D Geometry",
+        "Vector Algebra, Three-Dimensional Geometry",
+        "14"
+       ],
+       [
+        "Linear Programming",
+        "Linear Programming",
+        "5"
+       ],
+       [
+        "Probability",
+        "Conditional probability, Bayes' theorem, independent events",
+        "8"
+       ],
+       [
+        "Total",
+        "–",
+        "80"
+       ]
+      ]
+     },
+     {
+      "p": "Calculus and Vectors with 3D Geometry together carry 49 of the 80 marks, so finish these two units first."
+     }
+    ],
+    "subs": []
+   },
+   {
+    "h": "Question Paper Codes: 65/1/1 and the Others",
+    "blocks": [
+     {
+      "p": "CBSE prints several versions of the paper. The code at the top right of your paper tells you which one you have."
+     },
+     {
+      "table": [
+       [
+        "Part of the code",
+        "Meaning"
+       ],
+       [
+        "65",
+        "Mathematics, Class 12"
+       ],
+       [
+        "Second number (65/1, 65/2 ...)",
+        "The version. Different groups of regions get different versions."
+       ],
+       [
+        "Third number (65/1/1, 65/1/2, 65/1/3)",
+        "The set inside one exam hall. The three sets share most questions, in a different order."
+       ],
+       [
+        "65(B)",
+        "The paper for visually impaired candidates"
+       ]
+      ]
+     }
+    ],
+    "subs": []
+   },
+   {
+    "h": "Step-by-Step Timeline & Study Plan",
+    "blocks": [
+     {
+      "table": [
+       [
+        "Step",
+        "When",
+        "What to do"
+       ],
+       [
+        "1",
+        "Until January",
+        "Finish the syllabus and the NCERT exercises and examples of every chapter."
+       ],
+       [
+        "2",
+        "January to February",
+        "Solve the official sample paper and past board papers in 3 hours each, with written steps."
+       ],
+       [
+        "3",
+        "Last two weeks",
+        "Revise formulas, theorems and definitions. Practise the graphs of linear programming and area questions."
+       ],
+       [
+        "4",
+        "Exam day",
+        "Use the reading time to pick your OR choices. Write every step: marks are given step by step."
+       ]
+      ]
+     }
+    ],
+    "subs": []
+   }
+  ]
+ },
+ "isc": {
+  "kicker": "CLASS 12 BOARD EXAM",
+  "title": "ISC Class 12 Mathematics",
+  "intro": "ISC Class 12 Mathematics (860) at a glance. The ISC Class 12 Mathematics (860) theory paper carries 80 marks in three hours, with 20 marks more for project work.",
+  "sections": [
+   {
+    "h": "Exam Overview & Basic Facts",
+    "blocks": [
+     {
+      "table": [
+       [
+        "Particular",
+        "Details"
+       ],
+       [
+        "Exam",
+        "ISC: Indian School Certificate examination (Class 12)"
+       ],
+       [
+        "Conducted by",
+        "Council for the Indian School Certificate Examinations (CISCE)"
+       ],
+       [
+        "Subject and code",
+        "Mathematics (860). Applied Mathematics (885) is a separate subject with its own paper."
+       ],
+       [
+        "Marks",
+        "100: Paper I (theory) 80 + Paper II (project work) 20"
+       ],
+       [
+        "Time",
+        "3 hours, with 15 minutes more to read the paper"
+       ],
+       [
+        "Mode",
+        "Pen and paper, written answers"
+       ],
+       [
+        "Negative marking",
+        "None"
+       ],
+       [
+        "Official website",
+        "cisce.org (timetable, syllabus, specimen papers, results)"
+       ]
+      ]
+     }
+    ],
+    "subs": []
+   },
+   {
+    "h": "Who Can Appear & Pass Marks",
+    "blocks": [
+     {
+      "table": [
+       [
+        "Point",
+        "Rule"
+       ],
+       [
+        "Who can appear",
+        "Students of schools affiliated to CISCE who are registered for the ISC examination"
+       ],
+       [
+        "Attendance",
+        "At least 75% of the working days in each year of the two-year course. CISCE can excuse a shortage in special cases."
+       ],
+       [
+        "Pass mark",
+        "35% in each subject"
+       ],
+       [
+        "Pass certificate",
+        "A pass in four or more subjects including English, and a pass grade in SUPW and Community Service"
+       ],
+       [
+        "Improvement examination",
+        "Open to candidates of the main examination, in at most two subjects in 2027. The higher of the two marks counts."
+       ]
+      ]
+     }
+    ],
+    "subs": []
+   },
+   {
+    "h": "Paper Pattern & Number of Questions",
+    "blocks": [
+     {
+      "p": "The pattern changes in 2027. The old choice between Section B and Section C is gone: every question is compulsory for everyone."
+     }
+    ],
+    "subs": [
+     {
+      "h": "New pattern: 2027 specimen paper (20 questions, 80 marks)",
+      "blocks": [
+       {
+        "table": [
+         [
+          "Section",
+          "Questions",
+          "Marks each",
+          "Total"
+         ],
+         [
+          "A",
+          "1 question with 20 short parts: multiple choice, assertion-reason and very short answer",
+          "1 for each part",
+          "20"
+         ],
+         [
+          "B",
+          "7",
+          "2",
+          "14"
+         ],
+         [
+          "C",
+          "7",
+          "3",
+          "21"
+         ],
+         [
+          "D",
+          "5",
+          "5",
+          "25"
+         ],
+         [
+          "Total",
+          "20",
+          "–",
+          "80"
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "h": "Old pattern: up to the 2026 paper (22 questions printed, 80 marks)",
+      "blocks": [
+       {
+        "table": [
+         [
+          "Section",
+          "What it had",
+          "Marks"
+         ],
+         [
+          "A",
+          "Questions 1 to 14, compulsory",
+          "65"
+         ],
+         [
+          "B or C",
+          "Four questions from the section you chose. B: vectors, 3D geometry and area. C: cost and revenue, regression and linear programming.",
+          "15"
+         ],
+         [
+          "Total",
+          "–",
+          "80"
+         ]
+        ]
+       },
+       {
+        "p": "Past papers are still good practice for Section A topics. Leave out the cost, revenue and regression questions of the old Section C: they are not in the 2027 syllabus."
+       }
+      ]
+     },
+     {
+      "h": "Project work (20 marks): two projects of 10 marks each",
+      "blocks": [
+       {
+        "table": [
+         [
+          "Part of a project",
+          "Marks"
+         ],
+         [
+          "Overall format",
+          "1"
+         ],
+         [
+          "Content",
+          "4"
+         ],
+         [
+          "Findings",
+          "2"
+         ],
+         [
+          "Viva voce",
+          "3"
+         ],
+         [
+          "Total for one project",
+          "10"
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "h": "Unit-Wise Marks for 2027 (Theory, 80)",
+    "blocks": [
+     {
+      "table": [
+       [
+        "Unit",
+        "Marks in 2027",
+        "Marks until 2026"
+       ],
+       [
+        "Relations and Functions",
+        "10",
+        "10"
+       ],
+       [
+        "Algebra",
+        "10",
+        "10"
+       ],
+       [
+        "Calculus",
+        "35",
+        "32 (and 4 for area in Section B)"
+       ],
+       [
+        "Vector Algebra",
+        "5",
+        "5 (Section B)"
+       ],
+       [
+        "Three-Dimensional Geometry",
+        "6",
+        "6 (Section B)"
+       ],
+       [
+        "Linear Programming",
+        "5",
+        "4 (Section C)"
+       ],
+       [
+        "Probability",
+        "9",
+        "13"
+       ],
+       [
+        "Total",
+        "80",
+        "–"
+       ]
+      ]
+     },
+     {
+      "p": "Calculus alone carries 35 of the 80 marks. Vectors, 3D geometry and linear programming are now compulsory for every student."
+     }
+    ],
+    "subs": []
+   },
+   {
+    "h": "Step-by-Step Timeline & Study Plan",
+    "blocks": [
+     {
+      "table": [
+       [
+        "Step",
+        "When",
+        "What to do"
+       ],
+       [
+        "1",
+        "Until January",
+        "Finish the 2027 syllabus, including vectors, 3D geometry and linear programming, and both projects."
+       ],
+       [
+        "2",
+        "January to February",
+        "Solve the 2027 specimen paper and past ISC papers in 3 hours each, with written steps."
+       ],
+       [
+        "3",
+        "Last two weeks",
+        "Revise formulas and theorems, and practise the one-mark questions of Section A with a clock."
+       ],
+       [
+        "4",
+        "Exam day",
+        "Use the 15 minutes of reading time to plan your order. Show every step of your working."
+       ]
+      ]
+     }
+    ],
+    "subs": []
+   }
+  ]
+ }
+}
