@@ -417,7 +417,32 @@ def lean_page(title, desc, canon, body, ld, noindex, widget=''):
 '''
 
 
-def sitemap(slugs):
+SITEMAP_TOP = 1500   # owner's order, 26 Dec 2026: Google reads about 100 addresses a day here, so sitemap-q.xml offers only the best pages; raise this number step by step once they are indexed
+def best_pages(slugs, man):
+    """The SITEMAP_TOP best question pages: (1) the 10 most important of every chapter page, (2) questions asked again in 3 or more papers,
+    (3) the newest JEE Main and JEE Advanced year, (4) the newest paper of every other running exam, (5) questions asked in 2 papers, (6) then JEE Main / JEE Advanced, newest first."""
+    B.QMAN = man
+    first = {k for c in B.CH for k in B.top_questions(c['code'])}
+    top = max(v['y'] for v in man.values() if v['e'] == 'JEE Main')
+    jee = ('JEE Main', 'JEE Advanced')
+    def paper(v): return v['cp'].rsplit(' · Q', 1)[0]
+    last = {}
+    for v in man.values():   # newest paper of an exam: the last id of its newest year
+        if v['e'] not in jee and v['e'] not in ('AIEEE', 'IIT') and (v['y'], v['id']) > last.get(v['e'], (0, '', ''))[:2]: last[v['e']] = (v['y'], v['id'], paper(v))
+    def group(k):
+        v = man[k]
+        if k in first: return 0
+        if v['n'] >= 3: return 1
+        if v['e'] in jee and v['y'] == top: return 2
+        if v['e'] in last and paper(v) == last[v['e']][2]: return 3
+        if v['n'] == 2: return 4
+        return 5 if v['e'] in jee else 6
+    rank = sorted((k for k in slugs if k in man), key=lambda k: (group(k), -man[k]['n'], -man[k]['y'], man[k]['id']))
+    best = rank[:SITEMAP_TOP]; cnt = [sum(1 for k in best if group(k) == g) for g in range(7)]
+    print('sitemap-q.xml:', len(best), 'of', len(slugs), 'pages; by group', cnt)
+    return best
+
+def sitemap(slugs, man):
     # every /q/ page already on disk stays listed (one run builds only the ids it is given); redirect stubs and noindex pages are left out
     slugs = set(slugs)
     if os.path.isdir('q'):
@@ -427,7 +452,8 @@ def sitemap(slugs):
                 cm = re.search(r'<link rel="canonical" href="([^"]*)"', t)
                 if cm and not cm.group(1).rstrip('/').endswith('/q/' + fn[:-5]): slugs.discard(fn[:-5]); continue   # a copy: its canonical is another page
                 if 'http-equiv="refresh"' not in t and 'noindex' not in t: slugs.add(fn[:-5])
-    body = ''.join(f'<url><loc>{B.SITE}/q/{x}/</loc><priority>0.5</priority></url>\n' for x in sorted(slugs))
+    body = ''.join(f'<url><loc>{B.SITE}/q/{x}/</loc><priority>0.5</priority></url>\n' for x in sorted(best_pages(slugs, man)))
+    body += ''.join(f'<url><loc>{B.SITE}/most-important/{xs}/</loc><priority>0.6</priority></url>\n' for xs, _ in EXAMS.values())
     B.write('sitemap-q.xml', f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}</urlset>\n')
 
 
@@ -487,6 +513,8 @@ def write_hubs(man):
 
 
 if __name__ == '__main__':
+    if sys.argv[1:] == ['--sitemap']:   # only write sitemap-q.xml again (after SITEMAP_TOP is changed)
+        sitemap([], json.load(open('.github/scripts/q-manifest.json', encoding='utf-8'))); raise SystemExit
     work, ids = sys.argv[1], sys.argv[2:]
     full = bool(ids) and ids[0] == '--all'   # every chapter in one run; pages, manifest rows and figures no longer made are removed
     if full: ids = [i for fn in sorted(os.listdir(os.path.join(work, 'pyq'))) if fn.endswith('.json') and re.match(r'^\d+M\d+$', fn[:-5]) and any(int(c['no']) == int(re.sub(r'^\d+M', '', fn[:-5])) for c in B.CH) for i in select_ids(work, fn[:-5])]
@@ -521,6 +549,5 @@ if __name__ == '__main__':
         for fn in os.listdir('q/f'):
             if fn not in used: os.remove(os.path.join('q/f', fn))
     save_manifest(man); write_chrome(); write_widgets(man); write_hubs(man)
-    sitemap(slugs + [])
-    B.write('sitemap-q.xml', open('sitemap-q.xml', encoding='utf-8').read().replace('</urlset>', ''.join(f'<url><loc>{B.SITE}/most-important/{xs}/</loc><priority>0.6</priority></url>\n' for xs, _ in EXAMS.values()) + '</urlset>'))
+    sitemap(slugs + [], man)
     if B.ERRORS: raise SystemExit('\n'.join(B.ERRORS))
