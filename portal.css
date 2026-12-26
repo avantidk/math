@@ -1089,6 +1089,7 @@ button.pt-linkcopy:hover { border-color: var(--accent); background: var(--panel,
 
 /* Free accounts: PDF download of PYQs only (checked again in the code) */
 html.plan-free [data-act="lexp"][data-k="pdf"], html.plan-free .dmk [data-act="xprint"] { display: inline-flex !important; }
+html.plan-free .dmk #libExp { display: flex !important; }   /* the PYQ sheet maker: its PDF is free too (v1220) */
 
 /* DPP seven blocks (v973) */
 .dpph { max-width: 1100px; margin: 0 auto; padding: 8px clamp(10px, 2vw, 20px) 24px; display: flex; flex-direction: column; gap: 16px; }
