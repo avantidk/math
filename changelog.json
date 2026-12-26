@@ -1,5 +1,14 @@
 [
   {
+    "v": "1210",
+    "date": "26 Dec 2026",
+    "items": [
+      "New: CBSE Class 12 questions analysis, with a page for each chapter; the chapter pages link to it.",
+      "Chapter pages: an exam that has never asked a chapter is now shown with 0 instead of being left out.",
+      "Chapter pages on a phone: the table \"Questions by exam\" fits the screen with all three levels."
+    ]
+  },
+  {
     "v": "1209",
     "date": "25 Dec 2026",
     "items": [

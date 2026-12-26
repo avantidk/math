@@ -887,3 +887,4 @@ html.qp-pop-on{overflow:hidden}
 .sec-free{padding:60px 0}.sec-free .sec-head{margin-bottom:32px}
 @media (max-width:1000px){.fpt-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:560px){.fpt-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fpt b{font-size:17px}}
+@media(max-width:480px){.ex-t th:last-child,.ex-t td:last-child{display:none}.ex-t th,.ex-t td{padding-left:4px;padding-right:5px;font-size:.84rem}.ex-t th:first-child,.ex-t td:first-child{padding-left:10px}.ex-t .num:nth-last-child(2){padding-right:12px}.ex-t .exn .exlogo{width:24px;height:24px;margin-right:6px;border-radius:6px}}   /* Questions by exam on a phone: all the levels fit; the years are in the trend table below it */
