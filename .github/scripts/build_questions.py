@@ -22,7 +22,13 @@ CHAPTERS = {c['code']: c for c in B.CH} if 'code' in B.CH[0] else None
 HOME = {'12M25': '11M1', '12M27': '11M3', '12M28': '11M3'}
 
 
+# CUET-UG also asks Linear Programming and the four Applied Mathematics chapters, which have no /maths page: their CUET-UG questions get pages too (owner's order for CUET-UG SEO,
+# 26 Dec 2026), shown under the CUET-UG page of that chapter (/resources/questions-analysis/cuet/<chapter>)
+CUET_ONLY = ['12M25'] + [c for c, _, _ in B.APPLIED]
+
+
 def chapter_of(code):
+    if code in CUET_ONLY and code != '12M25': return {'code': code, 'no': re.sub(r'^\d+M', '', code), 'name': B.CH_NAME[code]}
     no = int(re.sub(r'^\d+M', '', HOME.get(code, code)))
     c = next((c for c in B.CH if int(c['no']) == no), None)
     if c is None: raise SystemExit(f'Chapter {code} is not in syllabus.json (out of the syllabus?): no /q/ page is made for it.')
@@ -273,7 +279,9 @@ def build(work, qid, man=None):
     sol_svg = None
     if isinstance(sol, dict):   # a solution stored with its own picture: {"t": text, "f": {"svg": ...}}
         sol_svg = (sol.get('f') or {}).get('svg'); sol = sol.get('t') or ''
-    c = chapter_of(r['chapter_code'])
+    c = chapter_of(r['chapter_code']); cuet = r.get('exam') == 'CUET-UG'
+    if cuet and r['chapter_code'] == '12M25': c = {'code': '12M25', 'no': '25', 'name': B.CH_NAME['12M25']}
+    ch_path = f"{B.ANA}/cuet/{B.ANY_SLUG[r['chapter_code']]}" if cuet and r['chapter_code'] in CUET_ONLY else f'maths/{B.slug(c)}'
     is_pyq = bool(r.get('year'))
     exam_h, where = paper_label(r)
     ps = paper_short(r) if is_pyq else ''
@@ -326,8 +334,9 @@ def build(work, qid, man=None):
     topic = r.get('topic') or ''
     short = B.CH_SHORT.get(c['code'], c['name'])
     h1 = f"{exam_h} {c['name']} question · {ps} Q{qn}" if is_pyq else f"{c['name']} practice question"
+    if cuet: h1 = f"{exam_h} Maths {c['name']} question · {B.cuet_when(r['paper'])[4].replace(' ' + str(r['year']), '')} Q{qn}"
     if is_pyq:   # every title names the paper and the question number, so no two pages share a title
-        title = B.pick_title(f"{exam_h} {short} Q{qn} ({ps}) Solution", f"{exam_h} {short} Q{qn} ({ps})", f"{exam_h} {ps} Q{qn} {short}",
+        title = B.pick_title(*([f"CUET-UG Maths {r['year']} {short} Q{qn} ({ps})", f"CUET-UG Maths {r['year']} Q{qn} ({ps}) Solution"] if cuet else []), f"{exam_h} {short} Q{qn} ({ps}) Solution", f"{exam_h} {short} Q{qn} ({ps})", f"{exam_h} {ps} Q{qn} {short}",
                              f"{exam_h} {ps} Q{qn} Solution", f"{exam_h} {ps} Q{qn}", f"{exam_h} {short} Question", f"{exam_h} {short}")
         tail = f"Practise {c['name']} PYQs free on अंक-IT."
         desc = B.compose(f"{exam_h} math question ({paper_name(r)}, Q{r['qno']}) on {topic or c['name']}, with the answer and a step-by-step solution.", tail)
@@ -342,7 +351,9 @@ def build(work, qid, man=None):
     cu = f"{B.SITE}/q/{slug}/"
     canon = canonical_of(work).get(qid) if is_pyq else None
     canon_u = f"{B.SITE}/q/{make_slug(*canon)}/" if canon and canon[0] != qid else cu   # a copy points to the oldest copy's page
-    crumbs = f'<a href="../../">Home</a> &rsaquo; <a href="../../maths/">Maths</a> &rsaquo; <a href="../../maths/{B.slug(c)}/">{E(c["name"])}</a>'
+    where_h = f'<a href="/{B.cuet_path(r["paper"])}">{E(paper_name(r))}</a>, Q{E(str(r["qno"]))}' if cuet else E(where)   # the paper's own page (analysis, no questions)
+    paper_btn = f'<a class="sb sb-pri sb-lg qp-alt" href="/{B.cuet_path(r["paper"])}">About this paper</a>' if cuet else ''
+    crumbs = f'<a href="../../">Home</a> &rsaquo; <a href="../../maths/">Maths</a> &rsaquo; <a href="/{ch_path}">{E(c["name"])}</a>'
     dash_label = 'Open this exact question in your dashboard'
     dash_btns = (f'<a class="sb sb-gold sb-lg when-in" href="../../dashboard#d/q/{E(qid)}">{dash_label}</a>'
                  f'<a class="sb sb-gold sb-lg when-out" data-login data-next="#d/q/{E(qid)}" href="../../?login=1" rel="nofollow">{dash_label}</a>')
@@ -368,18 +379,18 @@ def build(work, qid, man=None):
         widget = (f'<div class="qp-card qp-wid" data-w="{ex[0]}" data-self="{slug}"><h2 class="qp-h"><a href="../../most-important/{ex[0]}/">Most Important {ex[1]} Ques</a></h2><ol class="qp-wl"></ol></div>')
     side = f'<aside class="qp-side" aria-label="Most important questions">{widget}</aside>' if widget else ''   # no sidebar without a widget: the question takes the whole width (.qp-one)
     body = f'''<section class="pg-hero"><div class="swrap"><nav class="pg-crumbs" aria-label="Breadcrumb">{crumbs}</nav><h1>{E(h1)}</h1>
-<p class="qp-meta">{E(exam_h)} &middot; {E(where)} &middot; {E(topic or c["name"])} &middot; Level {E(r.get("difficulty", ""))}</p></div></section>
+<p class="qp-meta">{E(exam_h)} &middot; {where_h} &middot; {E(topic or c["name"])} &middot; Level {E(r.get("difficulty", ""))}</p></div></section>
 <div class="swrap qp-wrap{"" if side else " qp-one"}"><main id="main" class="qp-main">
 <article class="qp-card qp-qc"><h2 class="qp-h">Question</h2>{rep_html}<div class="qp-q">{qh}</div>
 {f'<div class="qp-opts {opt_mode(opts)}" data-opts style="--opts-n:{len(opts)}">{opt_html}</div>' if opts else ''}</article>
 <article class="qp-card qp-sol"><h2 class="qp-h">Answer and solution</h2><p class="qp-ans">{"Correct answer" if opts else "Answer"}: {f'<b>{ah}</b>' if len(ans) <= 60 and '\n' not in ans else f'<span class="qp-av">{ah}</span>'}</p><div class="qp-s">{sh}</div></article>
 {sim_html}
 <section class="qp-cta"><h2>Want more questions like this?</h2><p>Practise this chapter with full solutions, DPPs and online tests. Your progress is saved when you sign in.</p>
-<p class="qp-btns">{dash_btns}<a class="sb sb-pri sb-lg qp-alt" href="../../maths/{B.slug(c)}/">{E(c["name"])}: chapter guide</a></p></section>
+<p class="qp-btns">{dash_btns}<a class="sb sb-pri sb-lg qp-alt" href="/{ch_path}">{E(c["name"])}: {"weightage" if ch_path.startswith("res") else "chapter guide"}</a>{paper_btn}</p></section>
 </main>{side}</div>'''
     ld = [{'@context': 'https://schema.org', '@type': 'WebPage', 'name': title, 'url': cu, 'description': desc, 'inLanguage': B.LANG, 'isPartOf': {'@type': 'WebSite', 'name': 'अंक-IT Mathematics Dashboard', 'url': B.SITE + '/'}},
           {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u} for i, (n, u) in enumerate(
-              [('Home', B.SITE + '/'), ('Maths', B.SITE + '/maths/'), (c['name'], B.url(c)), (f'{exam_h} Q{r["qno"]}', cu)])]}]
+              [('Home', B.SITE + '/'), ('Maths', B.SITE + '/maths/'), (c['name'], f'{B.SITE}/{ch_path}/'), (f'{exam_h} Q{r["qno"]}', cu)])]}]
     out = lean_page(title, desc, canon_u, body, ld, not INDEX, widget=ex[0] if widget else '')
     B.write(f'q/{slug}/index.html', out)
     print('wrote', f'q/{slug}/index.html', '|', title, '|', len(desc), 'char description', '| figures:', ', '.join(figs) or 'none')
@@ -449,7 +460,7 @@ def best_pages(slugs, man):
 
 def sitemap(slugs, man):
     # every /q/ page already on disk stays listed (one run builds only the ids it is given); redirect stubs and noindex pages are left out
-    slugs = set(slugs)
+    slugs = set(slugs); cuet = {k for k, v in man.items() if v['e'] == 'CUET-UG'}
     if os.path.isdir('q'):
         for fn in os.listdir('q'):
             if fn.endswith('.html'):
@@ -457,9 +468,19 @@ def sitemap(slugs, man):
                 cm = re.search(r'<link rel="canonical" href="([^"]*)"', t)
                 if cm and not cm.group(1).rstrip('/').endswith('/q/' + fn[:-5]): slugs.discard(fn[:-5]); continue   # a copy: its canonical is another page
                 if 'http-equiv="refresh"' not in t and 'noindex' not in t: slugs.add(fn[:-5])
-    body = ''.join(f'<url><loc>{B.SITE}/q/{x}/</loc><priority>0.5</priority></url>\n' for x in sorted(best_pages(slugs, man)))
-    body += ''.join(f'<url><loc>{B.SITE}/most-important/{xs}/</loc><priority>0.6</priority></url>\n' for xs, _ in EXAMS.values())
-    B.write('sitemap-q.xml', f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}</urlset>\n')
+    # One sitemap per exam (owner's order, 26 Dec 2026), so Search Console shows how many pages of each exam are indexed. sitemap-q.xml (the address already given to Google) is the index
+    # of these files. CUET-UG offers ALL its pages; the other exams share the SITEMAP_TOP best pages.
+    by = {}
+    for x in slugs & cuet: by.setdefault('CUET-UG', []).append((x, '0.6'))
+    for x in best_pages(slugs - cuet, man): by.setdefault(man[x]['e'], []).append((x, '0.5'))
+    urls = {e: [f'<url><loc>{B.SITE}/q/{x}/</loc><priority>{pr}</priority></url>' for x, pr in sorted(v)] for e, v in by.items()}
+    for e, (xs, _) in EXAMS.items(): urls.setdefault(e, []).append(f'<url><loc>{B.SITE}/most-important/{xs}/</loc><priority>0.6</priority></url>')
+    names = {}
+    for e in sorted(urls):
+        names[e] = 'sitemap-' + (EXAMS[e][0] if e in EXAMS else e.lower().replace(' ', '-')) + '.xml'
+        B.write(names[e], '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(urls[e]) + '\n</urlset>\n')
+    B.write('sitemap-q.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<sitemap><loc>{B.SITE}/{n}</loc></sitemap>\n' for n in names.values()) + '</sitemapindex>\n')
+    print('sitemaps:', {n: len(urls[e]) for e, n in names.items()})
 
 
 def select_ids(work, chapter):
@@ -528,6 +549,7 @@ if __name__ == '__main__':
     if full:   # pages made earlier for questions that were moved to a chapter without a public page
         got = set(ids); had = {v['id'] for v in man.values()}
         ids += [i for c in HOME if os.path.exists(os.path.join(work, 'pyq', c + '.json')) for i in select_ids(work, c) if i in had and i not in got]
+    if full: ids += [i for c in CUET_ONLY if os.path.exists(os.path.join(work, 'pyq', c + '.json')) for i in select_ids(work, c) if i.startswith('CUET') and i not in set(ids)]
     old_man = dict(man)
     if full: man = {}
     for i in ids:   # first the facts of every page of this run (so "similar questions" can point to pages built later in the same run)

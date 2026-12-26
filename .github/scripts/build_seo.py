@@ -793,6 +793,7 @@ def exam_page(e):
 {secs_html}
 {official}<p class="pg-fine">The figures here are rounded or approximate and are compiled from the official notifications and public reports. They change from year to year, so always confirm the latest rules, dates and fees on the official website of the exam.</p>
 {qline}
+{(f'<div class="know"><div><b>CUET-UG maths question papers, shift by shift</b><span>{STATS["CUET"]["papers"]} papers of {yr_span(STATS["CUET"], "&ndash;")} with chapter-wise analysis, each as a timed test with solutions.</span></div><a class="know-btn" href="/{CUET_HUB}">{BOOK}CUET-UG Maths question papers{ARROW}</a></div>' if sl == 'cuet' and CUET_IN else '')}
 {('<h2 class="gd-more-h">Other exams</h2><ul class="side-list gd-more">' + others + '</ul>') if others else ''}
 {cta(2, f"Practise {name} math questions chapter-wise with full solutions, build DPPs and open whole papers. Everything is inside after you sign in.", cur=f'exams/{sl}/', exam=e)}"""
     crumbs = f'<a href="../../">Home</a> &rsaquo; <a href="../">Exams</a> &rsaquo; <span aria-current="page">{E(name)}</span>'
@@ -842,6 +843,7 @@ def analysis_page(e):
 <h2 id="years">Year-wise questions</h2>
 <p class="pg-fine">Each row is one year of {E(name)}: how many questions were asked and their level (L1 easy, L2 medium, L3 hard).</p>
 {yr_strip}
+{(f'<div class="know"><div><b>CUET-UG maths question papers, shift by shift</b><span>{STATS["CUET"]["papers"]} papers of {yr_span(STATS["CUET"], "&ndash;")} with chapter-wise analysis, each as a timed test with solutions.</span></div><a class="know-btn" href="/{CUET_HUB}">{BOOK}CUET-UG Maths question papers{ARROW}</a></div>' if sl == 'cuet' and CUET_IN else '')}
 {know}
 {related('../../../', (f'resources/paper-wise-analysis/{sl}/', f'{name} paper wise analysis'), ('syllabus-priority/', 'Syllabus priority'), ('chapter-weightage/', 'Chapter weightage'), (f'exams/{sl}/#dates', f'{name} dates and countdown'), ('resources/important-exams/', 'Important exams after Class 12'))}
 {cta(3, f"Practise {name} questions chapter-wise with full solutions, build DPPs and open whole papers in exam format. Everything is inside after you sign in.", cur=f'{ANA}/{sl}/', exam=e)}"""
@@ -863,7 +865,7 @@ def paper_wise_page(e):
         r = sum(1 for x in sc if x < v) / len(sc)
         return ('Easy', 'e') if r < .2 else ('Moderately easy', 'me') if r < .4 else ('Moderate', 'm') if r < .6 else ('Tough', 't') if r < .8 else ('Very tough', 'vt')
     title = pick_title(f'{name} Paper Wise Analysis: Levels & Toughness', f'{name} Paper Wise Analysis & Toughness', f'{name} Paper Wise Analysis')
-    desc = compose(f'{name} math, paper by paper: the L1, L2 and L3 questions in each of the {len(papers)} papers from {papers[-1]["year"]} to {papers[0]["year"]}, and how tough each one was.',
+    desc = compose(f'{name} math, paper by paper: the L1, L2 and L3 questions in each of the {len(papers)} papers {'of ' + str(papers[0]["year"]) if papers[-1]["year"] == papers[0]["year"] else f'from {papers[-1]["year"]} to {papers[0]["year"]}'}, and how tough each one was.',
                    'Year-wise averages too.', 'Free on अंक-IT.')
     tot = sum(p['n'] for p in papers); t1 = sum(p['L1'] for p in papers); t2 = sum(p['L2'] for p in papers); t3 = sum(p['L3'] for p in papers)
     avg = sum(tough_score(p) for p in papers) / len(papers)
@@ -878,7 +880,7 @@ def paper_wise_page(e):
     def row(p):
         short = p['paper'] or f'{p["year"]} paper'
         # compact rows (this page lists every paper): number alignment and column widths come from .pw-t in site.css, not per-cell classes
-        return (f'<tr><td><b>{E(short)}</b></td><td>{p["n"]}</td><td>{p["L1"]}</td><td>{p["L2"]}</td><td>{p["L3"]}</td><td>{bar(p)}</td>{tough_cell(p)}<td>{top_ch(p)}</td></tr>')
+        return (f'<tr><td><b>' + (f'<a href="/{cuet_path(p["paper"])}">{E(short)}</a>' if sl == 'cuet' else E(short)) + f'</b></td><td>{p["n"]}</td><td>{p["L1"]}</td><td>{p["L2"]}</td><td>{p["L3"]}</td><td>{bar(p)}</td>{tough_cell(p)}<td>{top_ch(p)}</td></tr>')
     head = '<thead><tr><th scope="col">Paper</th><th scope="col" class="num">Qs</th><th scope="col" class="num lh l1">L1</th><th scope="col" class="num lh l2">L2</th><th scope="col" class="num lh l3">L3</th><th scope="col">Mix</th><th scope="col">Toughness</th><th scope="col">Most-asked chapters</th></tr></thead>'
     by_year = {}
     for p in papers: by_year.setdefault(p['year'], []).append(p)
@@ -910,6 +912,7 @@ def paper_wise_page(e):
 <p class="pg-fine">Planning your preparation? See the <a href="../../../syllabus-priority/">syllabus priority</a> to know which chapters to start with, and the <a href="../../../exams/{sl}/">{E(name)} exam page</a> for dates, safe scores and the paper pattern.</p>
 <h2>All papers</h2>
 {secs}
+{(f'<div class="know"><div><b>CUET-UG maths question papers, shift by shift</b><span>{STATS["CUET"]["papers"]} papers of {yr_span(STATS["CUET"], "&ndash;")} with chapter-wise analysis, each as a timed test with solutions.</span></div><a class="know-btn" href="/{CUET_HUB}">{BOOK}CUET-UG Maths question papers{ARROW}</a></div>' if sl == 'cuet' and CUET_IN else '')}
 {cta(3, "Practise any of these papers in exam format, with the real time and marking, and see your own analysis. Starting is free.", cur=f'resources/paper-wise-analysis/{sl}/', exam=e)}"""
     body = band(crumbs, f'{exlogo(e, "../../../", 44)} {name}: Paper Wise Analysis') + '\n' + grid(main, 3, sl)
     ld = [{'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
@@ -1031,7 +1034,7 @@ def exam_chapter_page(e, code):
 {tbl(['Topic', 'Questions', LVH], topics, 'pg-narrow', (1,))}
 {('<h2>The same chapter in other exams</h2>' + tbl(['Exam', 'Questions', LVH], others, 'pg-narrow', (1,))) if others else ''}
 {general}
-{related('../../../../', (f'exams/{sl}/', f'{name}: everything you should know'), (f'{ANA}/{sl}/', f'{name} chapter-wise analysis'), ('syllabus-priority/', 'Syllabus priority'), (f'resources/paper-wise-analysis/{sl}/', f'{name} paper wise analysis'))}
+{related('../../../../', (f'exams/{sl}/', f'{name}: everything you should know'), (f'{ANA}/{sl}/', f'{name} chapter-wise analysis'), *([(CUET_HUB, 'CUET-UG maths question papers')] if sl == 'cuet' else []), ('syllabus-priority/', 'Syllabus priority'), (f'resources/paper-wise-analysis/{sl}/', f'{name} paper wise analysis'))}
 {cta(4, f"Practise {name} {ch} questions with full solutions, build a DPP for this chapter and open whole papers. Everything is inside after you sign in.", exam=e)}"""
     body = band(crumbs, f'{exlogo(e, "../../../../", 40)} {E(name)}: {E(ch)}') + '\n' + grid(main, 4, sl)
     url_ = f'{SITE}/{ANA}/{sl}/{cs}/'
@@ -1362,11 +1365,12 @@ def free_exam_page(f):
     secs = [(s['name'].split(' · ', 1), sum(1 for q in P['qs'] if q['s'] == s['k'])) for s in P['secs']]
     parts = f'<p>The sections are {"; ".join(f"<strong>{E(n[0])}</strong> ({E(n[1])}, {k} questions)" for n, k in secs)}.' + (' You choose either Section B1 or Section B2.' if P.get('choose') else '') + '</p>' if secs else ''
     guide = {'cuet-ug': 'cuet'}.get(sl, sl); guide = f' Read more about the exam in our <a href="/exams/{guide}">{E(ex)} guide</a>.' if any(e[2] == guide for e in EXAMS + [CUET]) else ''
+    more = f' See also <a href="/{CUET_HUB}">all CUET-UG maths question papers</a>.' if sl == 'cuet-ug' and CUET_IN else ''
     join = ('<section class="fp-up" id="fp-join" aria-label="Create a free account"><div><h2>Save your score and keep practising</h2><p>This test is open to everyone, so your score is not saved. With a free account you can:</p>'
             '<ul><li>Save every score, with topic-wise analysis</li><li>Take every other previous year paper, with full solutions</li><li>Take chapter-wise and full-length mock tests</li></ul></div>'
             '<div class="fp-go"><a class="sb sb-gold sb-lg when-out" data-login href="#login" rel="nofollow">Create your free account</a><a class="sb sb-gold sb-lg when-in" href="/dashboard">Open your dashboard</a><small class="when-out">Free to join. No credit card required.</small></div></section>')
     about = (f'<section class="fp-about"><h2>About this {E(ex)} math paper</h2><p>This is the Mathematics paper of {E(ex)}, {E(f["when"])}, as an online test: {f["n"]} questions in {f["mins"]} minutes for {f["max"]:g} marks. '
-             f'It is marked by the marking scheme of the exam, and your result appears as soon as you submit: score, accuracy, marks by section, and the correct answer and full solution of every question.{guide}</p>{parts}<h2>Latest papers of other exams</h2>{free_tiles(sl)}</section>')
+             f'It is marked by the marking scheme of the exam, and your result appears as soon as you submit: score, accuracy, marks by section, and the correct answer and full solution of every question.{guide}{more}</p>{parts}<h2>Latest papers of other exams</h2>{free_tiles(sl)}</section>')
     crumbs = f'<a href="/">Home</a> &rsaquo; <a href="/free-paper">Free papers</a> &rsaquo; <span aria-current="page">{E(ex)}</span>'
     body = band(crumbs, h1) + f'<main id="main" class="swrap fp-wrap"><div id="fp" data-p="{sl}"><p class="fp-wait">Loading the paper…</p></div><noscript><p>The test needs JavaScript. Please turn it on in your browser.</p></noscript>{join}{about}</main>'
     ld = [{'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': SITE + u} for i, (n, u) in enumerate((('Home', '/'), ('Free papers', '/free-paper'), (ex, f'/free-paper/{sl}')))]}]
@@ -1460,7 +1464,7 @@ def home_block():
 <h3 class="chc-h">Class 12 <small>{sum(1 for c in CH if cls(c) == "12")} chapters</small></h3><div class="chc-grid">{c12}</div>
 <h3 class="chc-h">Out of syllabus <small>no longer in the current JEE syllabus, but still in the question bank</small></h3><div class="chc-grid">{oos}</div>
 <p class="chp-note"><a class="sb sb-line" href="maths/">See all chapters with question counts</a></p></div></section>
-<section class="sec" id="exams"><div class="swrap"><div class="sec-head"><span class="kick">Exams</span><h2>Built for the exams you are preparing for</h2><p>{sum(STATS[e[0]]["questions"] for e in BANK_EXAMS):,} previous-year math questions, paper by paper. Open an exam to see its questions by chapter and year.</p></div><div class="exc-grid">{exam_cards}</div><p class="home-more"><a href="exams/#dates">All exam dates and countdowns</a> &middot; <a href="resources/questions-analysis/">Questions analysis</a> &middot; <a href="resources/important-exams/">Important exams after Class 12</a> &middot; <a href="exams/cuet/">CUET-UG guide</a></p></div></section>
+<section class="sec" id="exams"><div class="swrap"><div class="sec-head"><span class="kick">Exams</span><h2>Built for the exams you are preparing for</h2><p>{sum(STATS[e[0]]["questions"] for e in BANK_EXAMS):,} previous-year math questions, paper by paper. Open an exam to see its questions by chapter and year.</p></div><div class="exc-grid">{exam_cards}</div><p class="home-more"><a href="exams/#dates">All exam dates and countdowns</a> &middot; <a href="/{CUET_HUB}">CUET-UG maths question papers</a> &middot; <a href="resources/questions-analysis/">Questions analysis</a> &middot; <a href="resources/important-exams/">Important exams after Class 12</a> &middot; <a href="exams/cuet/">CUET-UG guide</a></p></div></section>
 <section class="sec sec-alt" id="teachers"><div class="swrap split"><div><span class="kick">For teachers</span><h2>Set a test in minutes. See every result.</h2><p>Build an online test from the question bank, share one link with your class and get a ranked report the moment students finish.</p>
 <ul class="ticks">{tick(['Create tests from DPPs, PYQs or your own selection', 'One link for the whole class, with an exam window', 'Ranks, averages and question-wise analysis', 'Students register themselves and choose your school'])}</ul>
 <a class="sb sb-pri when-out" data-login href="#login" rel="nofollow">Login as a teacher</a><a class="sb sb-pri when-in" href="dashboard">Go to my dashboard</a></div>
@@ -1573,8 +1577,107 @@ def weightage_page():
         'Which math chapters matter most: how many previous-year questions came from each chapter. Choose the exam and the period.', inner, 'Chapter weightage')
 
 
+# ---------- CUET-UG maths papers (owner's order, 26 Dec 2026: the best SEO for CUET-UG) ----------
+# /cuet-ug/maths-question-papers lists the papers; every paper has its own page /cuet-ug/maths-<year>-<day>-<month>-shift-<n>. Numbers and analysis only, NO questions and no links to
+# question pages (guard.sh). They are made from the counts (exam_stats.py), so a newly added paper gets its page, its place in the list and its sitemap rows by itself.
+MONTHS = ('January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December')
+def cuet_when(paper):
+    """"19 May 2026 Shift 2 (Slot 1)" -> (2026, month number, 19, 2, "19 May 2026 Shift 2")"""
+    m = re.match(r'(\d+) (\w+) (\d{4}) Shift (\d)', paper or '')
+    if not m: raise SystemExit(f'build_seo: CUET-UG paper label not understood: {paper!r}')
+    mo = next(i for i, x in enumerate(MONTHS, 1) if x.startswith(m[2][:3]))
+    return int(m[3]), mo, int(m[1]), int(m[4]), m.group(0)
+def cuet_path(paper):
+    y, mo, d, s, _ = cuet_when(paper)
+    return f'cuet-ug/maths-{y}-{d}-{MONTHS[mo - 1].lower()}-shift-{s}'
+CUET_HUB = 'cuet-ug/maths-question-papers'
+def cuet_papers(): return sorted(STATS['CUET']['paper_list'], key=lambda p: cuet_when(p['paper'])[:4], reverse=True) if CUET_IN else []
+def cuet_free(paper): return next((f for f in FREE if f['slug'] == 'cuet-ug' and re.sub(r'\W+', ' ', f['when']).startswith(re.sub(r'\W+', ' ', cuet_when(paper)[4]))), None)
+def ch_link(code): return f'<a href="/{ANA}/cuet/{ANY_SLUG[code]}">{E(CH_NAME[code])}</a>'
+def cuet_ld(*items): return [{'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': SITE + u} for i, (n, u) in enumerate(items)]}]
+CUET_PATTERN = ('<div class="pg-table"><table><thead><tr><th scope="col">Section</th><th scope="col" class="num">Questions</th><th scope="col" class="num">Marks</th><th scope="col">Who attempts it</th></tr></thead><tbody>'
+    '<tr><td><b>A</b></td><td class="num">15</td><td class="num">75</td><td>Everyone (compulsory)</td></tr><tr><td><b>B1</b> Mathematics</td><td class="num">35</td><td class="num">175</td><td>Either B1 or B2</td></tr>'
+    '<tr><td><b>B2</b> Applied Mathematics</td><td class="num">35</td><td class="num">175</td><td>Either B1 or B2</td></tr></tbody></table></div>'
+    '<p>You answer 50 questions in 60 minutes for 250 marks: +5 for a correct answer, &minus;1 for a wrong answer and 0 for a question left blank.</p>')
+
+def cuet_paper_page(p):
+    y, mo, d, s, when = cuet_when(p['paper']); path = cuet_path(p['paper']); allp = cuet_papers(); n = p['n']
+    title = pick_title(f'CUET-UG Maths {when} Paper & Solutions', f'CUET-UG Maths {when} Question Paper', f'CUET-UG Maths Paper {when}')
+    lead_c = list(p['by_ch'])[:3]
+    desc = compose(f'CUET-UG Mathematics question paper of {when}: chapter-wise analysis, level of all {n} questions, pattern and marking.', 'Take it as a timed test.', 'Solutions included.')
+    free = cuet_free(p['paper'])
+    avg = lambda c: sum(x['by_ch'].get(c, {}).get('n', 0) for x in allp) / len(allp)
+    diff = sorted(((v['n'] - avg(c), c) for c, v in p['by_ch'].items()), reverse=True)
+    more = [(c, v) for v, c in diff if v >= 1.5][:2]
+    rank = sorted(allp, key=tough_score, reverse=True).index(p) + 1; av = sum(map(tough_score, allp)) / len(allp); ts = tough_score(p)
+    names = lambda cs: ' and '.join([', '.join(cs[:-1]), cs[-1]]) if len(cs) > 1 else cs[0]
+    say = f'<p>{names([f"{ch_link(c)} ({p["by_ch"][c]["n"]} questions)" for c in lead_c])} had the most questions in this shift. '
+    say += f'{p["L1"]} of the {n} questions were easy (L1), {p["L2"]} medium (L2) and {p["L3"]} hard (L3). '
+    if len(allp) > 2: say += f'With an average level of {ts:.2f} out of 3 it was {"tougher than" if ts > av + .03 else "easier than" if ts < av - .03 else "about as tough as"} the average of the {len(allp)} CUET-UG maths papers we have analysed ({av:.2f}).'
+    say += '</p>'
+    if more and len(allp) > 2: say += '<p>Compared with the other shifts, it asked more from ' + names([f'{ch_link(c)} ({p["by_ch"][c]["n"]} here, {avg(c):.1f} on average)' for c, _ in more]) + '.</p>'
+    z = lambda v: v or '&ndash;'
+    rows = ''.join(f'<tr><td>{ch_link(c)}</td><td class="num"><b>{v["n"]}</b></td><td class="num">{z(v.get("A"))}</td><td class="num">{z(v.get("B1"))}</td><td class="num">{z(v.get("B2"))}</td>{lvcells(v)}</tr>' for c, v in p['by_ch'].items())
+    trows = ''.join(f'<tr><td>{E(t)}</td><td>{E(CH_NAME[c])}</td><td class="num">{k}</td></tr>' for t, c, k in p['topics'])
+    i = allp.index(p); near = [x for x in (allp[i - 1] if i else None, allp[i + 1] if i + 1 < len(allp) else None) if x]
+    others = ''.join(f'<li><a href="/{cuet_path(x["paper"])}"><span>CUET-UG Maths {cuet_when(x["paper"])[4]}</span></a></li>' for x in allp if x is not p)
+    go = (f'<a class="know-btn" href="/free-paper/cuet-ug">{BOOK}Take this paper free, without login{ARROW}</a>' if free else
+          f'<a class="know-btn when-out" data-login data-next="#/modes/pyq" href="/?login=1" rel="nofollow">{BOOK}Take this paper free{ARROW}</a><a class="know-btn when-in" href="/dashboard#/modes/pyq">{BOOK}Open it in your dashboard{ARROW}</a>')
+    crumbs = f'<a href="/">Home</a> &rsaquo; <a href="/exams/cuet">CUET-UG</a> &rsaquo; <a href="/{CUET_HUB}">Maths question papers</a> &rsaquo; <span aria-current="page">{when}</span>'
+    main = f"""<p class="pg-lead">The CUET-UG Mathematics paper (NTA subject code 319) of {d} {MONTHS[mo - 1]} {y}, Shift {s}: which chapters it asked, how tough it was, and a timed test of the same paper with step-by-step solutions.</p>
+<div class="know"><div><b>Practise this paper as a real test</b><span>50 questions, 60 minutes, +5 / &minus;1. After you submit you see your score, the answers and every solution. {"No login needed." if free else "Free with an account."}</span></div>{go}</div>
+<div class="gd-tiles"><div><b>{n}</b><span>questions in the paper</span></div><div><b>50</b><span>questions you attempt</span></div><div><b>250</b><span>maximum marks</span></div><div><b>{p["L1"]} · {p["L2"]} · {p["L3"]}</b><span>easy · medium · hard</span></div></div>
+<nav class="qlinks" aria-label="On this page"><a href="#analysis">Paper analysis</a><a href="#chapters">Chapter-wise questions</a><a href="#topics">Most-asked topics</a><a href="#pattern">Pattern and marking</a><a href="#faq">FAQ</a></nav>
+<h2 id="analysis">CUET-UG Maths {when}: paper analysis</h2>
+{say}
+<h2 id="chapters">Chapter-wise questions</h2>
+<p class="pg-fine">Section A is compulsory, B1 is Mathematics and B2 is Applied Mathematics. L1 easy, L2 medium, L3 hard.</p>
+{tbl(['Chapter', 'Questions', '<th scope="col" class="num">A</th>', '<th scope="col" class="num">B1</th>', '<th scope="col" class="num">B2</th>', LVH], rows, '', (1,))}
+<h2 id="topics">Most-asked topics in this shift</h2>
+{tbl(['Topic', 'Chapter', 'Questions'], trows, '', (2,))}
+<h2 id="pattern">Pattern and marking scheme</h2>
+{CUET_PATTERN}
+<h2 id="faq">Questions students ask</h2>
+<h3>How can I solve the CUET-UG Maths {when} paper online?</h3>
+<p>{"Take it on our free paper page: no login is needed." if free else "Create a free account, open Tests and choose this paper."} You choose Section B1 or B2 first, then the 60-minute clock starts. The score and the solutions open after you submit.</p>
+<h3>Are these the official NTA answers?</h3>
+<p>No. Every answer and solution here is worked out by us. For the official key, use the <a href="https://cuet.nta.nic.in/" target="_blank" rel="noopener">NTA CUET-UG website</a>.</p>
+<h3>Which chapter had the most questions?</h3>
+<p>{E(CH_NAME[lead_c[0]])}, with {p["by_ch"][lead_c[0]]["n"]} of the {n} questions.</p>
+<h2>Other CUET-UG Maths papers</h2>
+<ul class="side-list gd-more">{others}</ul>
+{related('/', (CUET_HUB, 'All CUET-UG maths question papers'), (f'{ANA}/cuet', 'CUET-UG chapter-wise weightage'), ('exams/cuet', 'CUET-UG pattern, cutoff and colleges'))}"""
+    body = band(crumbs, f'CUET-UG Maths Question Paper {when} with Solutions') + '\n' + grid(main, 2, 'cuet')
+    return page(title, desc, f'{SITE}/{path}', body, 2, cuet_ld(('Home', '/'), ('CUET-UG', '/exams/cuet'), ('Maths question papers', '/' + CUET_HUB), (when, '/' + path)))
+
+def cuet_hub_page():
+    ps = cuet_papers(); s = STATS['CUET']; yr = yr_span(s)
+    title = pick_title(f'CUET-UG Maths Question Papers {yr} with Solutions', f'CUET-UG Maths Question Papers with Solutions')
+    desc = compose(f'CUET-UG Mathematics question papers of {yr}, shift by shift: {len(ps)} papers, {s["questions"]:,} questions, chapter-wise analysis and levels.', 'Solve them online with solutions.')
+    rows = ''.join(f'<tr><td><a href="/{cuet_path(p["paper"])}"><b>{cuet_when(p["paper"])[4]}</b></a></td><td class="num">{p["n"]}</td>{lvcells(p)}<td>{", ".join(f"{E(CH_NAME[c])} ({k})" for c, k in p["top"])}</td></tr>' for p in ps)
+    tot = s['questions']
+    crows = ''.join(f'<tr><td>{ch_link(c)}</td><td class="num">{v}</td><td class="num">{v / len(ps):.1f}</td><td class="num">{100 * v / tot:.1f}%</td></tr>' for c, v in sorted(s['by_chapter'].items(), key=lambda kv: (-kv[1], kv[0])))
+    crumbs = f'<a href="/">Home</a> &rsaquo; <a href="/exams/cuet">CUET-UG</a> &rsaquo; <span aria-current="page">Maths question papers</span>'
+    main = f"""<p class="pg-lead">CUET-UG Mathematics (NTA subject code 319) question papers, shift by shift. Open a paper to see its chapter-wise analysis and to solve it as a timed test with step-by-step solutions.</p>
+<div class="know"><div><b>Try one CUET-UG maths paper now</b><span>50 questions in 60 minutes, with your score and full solutions at the end. No login needed.</span></div><a class="know-btn" href="/free-paper/cuet-ug">{BOOK}Start the free paper{ARROW}</a></div>
+<h2 id="papers">All papers: {len(ps)} shifts of {yr}</h2>
+<p class="pg-fine">Each paper has 85 questions: Section A (15), Section B1 Mathematics (35) and Section B2 Applied Mathematics (35). L1 easy, L2 medium, L3 hard. More shifts are being added.</p>
+{tbl(['Paper', 'Questions', LVH, 'Most-asked chapters'], rows, '', (1,))}
+<h2 id="chapters">Which chapters CUET-UG Maths asks most</h2>
+<p>Counted over these {len(ps)} papers ({tot:,} questions). Sections B1 and B2 are both counted, although a student attempts only one of them.</p>
+{tbl(['Chapter', 'Questions', 'Per paper', 'Share'], crows, '', (1, 2, 3))}
+<h2 id="pattern">Pattern and marking scheme</h2>
+{CUET_PATTERN}
+{related('/', (f'{ANA}/cuet', 'CUET-UG chapter-wise weightage'), ('resources/paper-wise-analysis/cuet', 'CUET-UG paper wise analysis'), ('exams/cuet', 'CUET-UG pattern, cutoff and colleges'))}
+{cta(2, "Practise CUET-UG questions chapter-wise with full solutions and take whole papers in exam format. Starting is free.", exam=CUET)}"""
+    body = band(crumbs, f'CUET-UG Maths Question Papers {yr} with Solutions') + '\n' + grid(main, 2, 'cuet')
+    ld = cuet_ld(('Home', '/'), ('CUET-UG', '/exams/cuet'), ('Maths question papers', '/' + CUET_HUB))
+    ld.append({'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': title, 'url': f'{SITE}/{CUET_HUB}', 'description': desc, 'inLanguage': LANG,
+               'mainEntity': {'@type': 'ItemList', 'numberOfItems': len(ps), 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': f'CUET-UG Maths {cuet_when(p["paper"])[4]}', 'url': f'{SITE}/{cuet_path(p["paper"])}'} for i, p in enumerate(ps)]}})
+    return page(title, desc, f'{SITE}/{CUET_HUB}', body, 2, ld)
+
 def sitemap():
-    urls = [(SITE + '/', '1.0'), (SITE + '/maths/', '0.9'), (SITE + '/syllabus-priority/', '0.8'), (SITE + '/question-counts/', '0.6'), (SITE + '/chapter-wise-count/', '0.6'), (SITE + '/chapter-weightage/', '0.7'), (SITE + '/free-paper/', '0.8')] + [(f'{SITE}/free-paper/{f["slug"]}/', '0.8') for f in FREE] + [(url(c), '0.8') for c in CH] + [(SITE + '/exams/', '0.9'), (SITE + f'/{ANA}/', '0.8'), (SITE + '/resources/important-exams/', '0.8'), (SITE + '/resources/paper-wise-analysis/', '0.8')] + [(f'{SITE}/resources/paper-wise-analysis/{e[2]}/', '0.7') for e in EXAMS + CUET_IN] + [ (SITE + '/exams/cuet/', '0.8')] + [(exam_url(e), '0.9') for e in EXAMS] + [(f'{SITE}/{ANA}/{e[2]}/', '0.8') for e in CH_EXAMS] + [(f'{SITE}/{ANA}/{e[2]}/{ANY_SLUG[c]}/', '0.6') for e in CH_EXAMS for c, d in STATS[e[0]]['chapters'].items() if not thin(d)] + [(f'{SITE}/{p}/', '0.3') for p in ('about', 'contact', 'privacy', 'terms', 'refund-policy')]
+    urls = [(SITE + '/', '1.0'), (SITE + '/maths/', '0.9'), (SITE + '/syllabus-priority/', '0.8'), (SITE + '/question-counts/', '0.6'), (SITE + '/chapter-wise-count/', '0.6'), (SITE + '/chapter-weightage/', '0.7'), (SITE + '/free-paper/', '0.8')] + [(f'{SITE}/free-paper/{f["slug"]}/', '0.8') for f in FREE] + [(url(c), '0.8') for c in CH] + [(SITE + '/exams/', '0.9'), (SITE + f'/{ANA}/', '0.8'), (SITE + '/resources/important-exams/', '0.8'), (SITE + '/resources/paper-wise-analysis/', '0.8')] + [(f'{SITE}/resources/paper-wise-analysis/{e[2]}/', '0.7') for e in EXAMS + CUET_IN] + [ (SITE + '/exams/cuet/', '0.9')] + ([(f'{SITE}/{CUET_HUB}', '0.9')] + [(f'{SITE}/{cuet_path(p["paper"])}', '0.8') for p in cuet_papers()] if CUET_IN else []) + [(exam_url(e), '0.9') for e in EXAMS] + [(f'{SITE}/{ANA}/{e[2]}/', '0.8') for e in CH_EXAMS] + [(f'{SITE}/{ANA}/{e[2]}/{ANY_SLUG[c]}/', '0.6') for e in CH_EXAMS for c, d in STATS[e[0]]['chapters'].items() if not thin(d)] + [(f'{SITE}/{p}/', '0.3') for p in ('about', 'contact', 'privacy', 'terms', 'refund-policy')]
     body = ''.join(f'<url><loc>{u}</loc><priority>{p}</priority></url>\n' for u, p in urls)   # no lastmod: a build date on every URL tells search engines nothing
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}</urlset>\n'
 
@@ -1634,6 +1737,9 @@ def main():
     if CBSE in CH_EXAMS:
         write(f'{ANA}/cbse/index.html', analysis_page(CBSE))
         for code in STATS['CBSE']['chapters']: write(f'{ANA}/cbse/{ANY_SLUG[code]}/index.html', exam_chapter_page(CBSE, code))
+    if CUET_IN:
+        write(f'{CUET_HUB}.html', cuet_hub_page())
+        for p in cuet_papers(): write(cuet_path(p['paper']) + '.html', cuet_paper_page(p))
     for e in EXAMS:
         write(f'exams/{e[2]}/index.html', exam_page(e)); write(f'{ANA}/{e[2]}/index.html', analysis_page(e))
         if e[2] in GUIDES: write(f'exams/{e[2]}/about/index.html', redirect_page(f'exams/{e[2]}/', 3, f'{e[1]}: Everything You Should Know'))
@@ -1647,7 +1753,7 @@ def main():
     for slug_, fn in (('about', about_page), ('contact', contact_page), ('privacy', privacy_page), ('terms', terms_page), ('refund-policy', refund_page)): write(f'{slug_}/index.html', fn())
     # folders that have no page of their own get one that sends the visitor on: without it GitHub answers /resources with a redirect to /resources/,
     # Cloudflare's slash rule serves /resources for that again, and the browser loops ("too many redirects")
-    for folder, to, name in (('resources', f'{ANA}/', 'Resources'), ('most-important', 'most-important/jee-main/', 'Most Important Questions'), ('q', 'maths/', 'Math Questions'), ('qb', 'dashboard', 'Question Bank')):
+    for folder, to, name in (('resources', f'{ANA}/', 'Resources'), ('most-important', 'most-important/jee-main/', 'Most Important Questions'), ('q', 'maths/', 'Math Questions'), ('qb', 'dashboard', 'Question Bank'), ('cuet-ug', CUET_HUB, 'CUET-UG Maths Question Papers')):
         write(f'{folder}/index.html', redirect_page(to, 1, name))
     write('free-paper.html', free_page())
     for f in FREE: write(f'free-paper/{f["slug"]}/index.html', free_exam_page(f))

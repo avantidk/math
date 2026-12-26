@@ -65,6 +65,12 @@ for f in maths/*.html; do
   [ "$(grep -o 'href="/q/[^"]*"' "$f" | sort -u | wc -l)" -le 10 ] || bad "$f links to more than 10 question pages."
 done
 
+# CUET-UG paper pages (/cuet-ug/...): analysis and numbers only, no links to question pages.
+for f in cuet-ug/*.html; do
+  [ -f "$f" ] || continue
+  grep -q 'href="/q/' "$f" && bad "$f links to question pages."
+done
+
 # Single-question pages (/q/<slug>/): one question only. Owner's order (29 Nov 2026): the ONLY links to other questions are the "Similar questions" block
 # (at most 4 links, class qp-sim) and the sidebar widget heading (a link to /most-important/<exam>/); a page never lists questions otherwise.
 for f in q/*.html; do
