@@ -231,10 +231,9 @@ def sheet(p, slug_of):
                    + (f'<a class="pq-sol" href="/q/{sl}" target="_blank" rel="noopener">Solution<span class="pq-vh"> of question {nos[i]}</span> &rsaquo;</a>' if sl else '') + '</div></div>')
         klab = lab.rstrip('.') or f'{nos[i]} OR'
         if written:
-            # linear programming: the maximum / minimum value itself stands in the key (owner, 26 Dec 2026); same rule as lppValue() in teacher.b870.js
-            lp = re.search(r'(?:value of .*? is|relation is) (\\\(.*?\\\))', str(r['options']['ABCD'.index(r['answer'])])) if r['chapter_code'] == '12M25' and str(r['answer']) in tuple('ABCD') else None
-            if not sl and not lp: raise SystemExit(f'build_papers: {r["id"]} has neither a page nor a value for the answer key')
-            key.append(f'<li><b>{klab}</b><span>{text(lp[1])}</span></li>' if lp else f'<li><b>{klab}</b><a href="/q/{sl}" target="_blank" rel="noopener">solution</a></li>')
+            # every written answer, linear programming too (the graph matters as much as the value: owner, 26 Dec 2026), is a link to its solution page
+            if not sl: raise SystemExit(f'build_papers: {r["id"]} has no page for the answer key')
+            key.append(f'<li><b>{klab}</b><a href="/q/{sl}" target="_blank" rel="noopener">solution</a></li>')
         else:
             a = key_text(r); (longk if p['written'] or len(Q.plain_start(a, 999)[0]) > 16 or len(a) > 60 else key).append(f'<li><b>{klab}</b><span>{text(a)}</span></li>')
     if heads: out.append('</section>')

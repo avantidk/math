@@ -1,5 +1,14 @@
 [
   {
+    "v": "1230",
+    "date": "26 Dec 2026",
+    "items": [
+      "New CUET-UG paper: 17 June 2023 Shift 3, all 85 questions with our own solutions, on its public page and as an online test.",
+      "The answer key of the CBSE papers shows \"solution\" for the linear programming questions too, because the graph is part of the answer; in the dashboard PDF every written question now says \"solution\".",
+      "The pages of the CBSE linear programming questions start with the problem itself in the title and the address (\"Minimize Z = 13x - 15y subject to the constraints ...\"); the old addresses lead to the new ones."
+    ]
+  },
+  {
     "v": "1229",
     "date": "26 Dec 2026",
     "items": [

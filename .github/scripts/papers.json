@@ -1260,6 +1260,18 @@
 "key": "NDA-2023-3-Sep-2023-NDA-II-4198bf"
 },
 {
+"ex": "CUET",
+"e": "CUET-UG",
+"dir": "cuet-ug",
+"p": "17 Jun 2023 Shift 3",
+"y": 2023,
+"path": "cuet-ug/maths-2023-17-june-shift-3",
+"head": "CUET-UG 17 Jun 2023 Shift 3",
+"n": 85,
+"q": 85,
+"key": "CUET-2023-17-Jun-2023-Shift-3-5c2cc1"
+},
+{
 "ex": "IAT",
 "e": "IAT",
 "dir": "iat",

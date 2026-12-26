@@ -73,10 +73,25 @@ def math_words(text):
     return re.findall(r'[a-z]+|\d+', t.lower())
 
 
+LPP_LEAD = re.compile(r'^\s*Solve the following linear programming problem(?:\s*\(LPP\))? graphically\s*[:.,]?\s*', re.I)
+
+
+def lead(q):
+    """The question without "Solve the following linear programming problem graphically:", so title, heading, description and address start with the real
+    problem ("Minimize Z=13x-15y subject to the constraints ..."): owner's order, 26 Dec 2026, v1230."""
+    q = str(q); m = LPP_LEAD.match(q)
+    return re.sub(r'\\\)[ \t]*\n\s*\\\(', r'\\), \\(', re.sub(r'(\\\))\s*\n\s*Subject', r'\1 subject', q[m.end():])) if m else q   # constraints on lines of their own: commas between them
+
+
 def make_slug(qid, r):
     """first ~9 and last ~5 prose words of the question (maths left out) + 6 letters of the id's hash; at most ~90 characters.
     A question that is mostly formula (fewer than 6 plain words) is named by its whole text with the letters and numbers of its formulas
     (math_words), never by its topic name: "/q/if-f-x-x-e-x-1-x-then-f-x-is-2ffcea", not "/q/monotonicity-if-then-is-2ffcea"."""
+    if LPP_LEAD.match(str(r['question'])):   # a graphical LPP: "minimize-z-13x-15y-subject-to-the-constraints-x-y-7-..."
+        q = re.sub(r'\\\(\s*(?:[xy]\s*,?\s*)+\\geq?\s*0(?:\s*,\s*y\s*\\geq?\s*0)?\s*\\\)', ' ', lead(r['question']))   # x >= 0, y >= 0 says nothing in an address
+        t = ' '.join(re.sub(r'(\d) (?=[xy]\b)', r'\1', ' '.join(math_words(p))) for p in re.split(r'(\\\(.*?\\\))', q)); t = re.sub(r'\s+', ' ', t).strip()
+        s = t.replace(' ', '-'); s = s if len(s) <= 82 else s[:83].rsplit('-', 1)[0]
+        return s + '-' + hashlib.sha1(qid.encode()).hexdigest()[:6]
     w = words_of(r['question'])
     if len(w) < 6:
         m = math_words(re.sub(r'^Para:\s*', '', r['question']))
@@ -188,7 +203,7 @@ def tex_words(t):
 
 def plain_start(q, limit):
     """(text, whole): the first words of a question as plain text of at most `limit` characters, cut only between words; it stops before a formula that plain text cannot show."""
-    q = re.sub(r'^\s*Para(graph)?:\s*', '', str(q)); q = re.sub(r'\{\{.*?\}\}', ' ', q).replace('**', '')
+    q = lead(re.sub(r'^\s*Para(graph)?:\s*', '', str(q))); q = re.sub(r'\{\{.*?\}\}', ' ', q).replace('**', '')
     out = ''; whole = True; gaps = 0
     for part in re.split(r'(\\\(.*?\\\)|\\\[.*?\\\])', q, flags=re.S):
         if part.startswith(('\\(', '\\[')):
