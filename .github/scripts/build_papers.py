@@ -228,10 +228,10 @@ def sheet(p, slug_of):
         if ex == 'CBSE' and k: out.append('<div class="pq-or">OR</div>')
         out.append(f'<div class="pq-q" id="q{nos[i]}{"abcdefgh"[k] if len(same) > 1 else ""}"><b class="pq-n">{lab}</b><div class="pq-b"><div class="qp-q">{qh}</div>'
                    + (f'<div class="qp-opts {Q.opt_mode(opts)}" data-opts style="--opts-n:{len(opts)}">{oh}</div>' if opts else '')
-                   + (f'<a class="pq-sol" href="/q/{sl}">Solution<span class="pq-vh"> of question {nos[i]}</span> &rsaquo;</a>' if sl else '') + '</div></div>')
+                   + (f'<a class="pq-sol" href="/q/{sl}" target="_blank" rel="noopener">Solution<span class="pq-vh"> of question {nos[i]}</span> &rsaquo;</a>' if sl else '') + '</div></div>')
         klab = lab.rstrip('.') or f'{nos[i]} OR'
         if written:
-            if sl: key.append(f'<li><b>{klab}</b><a href="/q/{sl}">solution</a></li>')
+            if sl: key.append(f'<li><b>{klab}</b><a href="/q/{sl}" target="_blank" rel="noopener">solution</a></li>')
             else:   # no page of its own (linear programming): the final results, i.e. the correct statements stored with the question
                 key.append(f'<li class="w"><b>{klab}</b><span>{"; ".join(text(r["options"]["ABCDEFGH".index(c)]) for c in str(r["answer"]).replace(" ", "").split(","))}</span></li>')
         else:
