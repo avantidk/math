@@ -1162,8 +1162,25 @@ const schemeExam = e => ({ 'IIT-JEE': 'JEE Advanced', 'AIEEE': 'JEE Main', 'CUET
 const mcqRule = sc => (sc.rules && sc.rules.types && sc.rules.types.MCQ) || { c: 4, w: 1 };
 const markText = sc => {
   const t = (sc.rules && sc.rules.types) || {}, ks = Object.keys(t), sig = k => (t[k].c || 0) + '/' + (t[k].w || 0) + '/' + (t[k].p ? 1 : 0);
+  const sr = Object.values((sc.rules && sc.rules.sections) || {});
+  if (ks.length && sr.some(r => (r.c || 0) !== (t[ks[0]].c || 0)) && new Set(ks.map(sig)).size === 1) return 'marks differ by question';   /* CBSE: 1, 2, 3, 5 and 4 marks by section */
   if (ks.length > 1 && new Set(ks.map(sig)).size > 1) return 'marks differ by question type';
   const r = mcqRule(sc); return '+' + num(r.c, 2) + (r.w ? ' / −' + num(r.w, 2) : '');
+};
+/* the marks line of ONE past paper in the list. The exam's scheme above is the latest one; older papers had their own (the rows of paper_marking,
+   which also grade the test on the server). Add a line here when a paper's row differs from the exam's latest scheme. */
+const paperMarks = (exam, year, paper, sc) => {
+  const y = +year, m = (c, w) => '+' + c + (w ? ' / \u2212' + w : ''), p = String(paper || '');
+  if (exam === 'AIEEE') return [2005, 2006, 2009, 2010].includes(y) ? 'marks differ by question' : y <= 2008 ? m(3, 1) : m(4, 1);
+  if (exam === 'IAT' && y <= 2022) return m(3, 0.75);
+  if (exam === 'JEE Main' && (y === 2020 || y === 2021)) return m(4, 1) + ' (numerical ' + m(4) + ')';
+  if (exam === 'IIT-JEE') {
+    if (/Mains/i.test(p) && (y === 2001 || y === 2002)) return m(5);
+    if (/Screening/i.test(p) && y !== 2001) return y === 2000 ? m(1) : m(3, 1);
+    return 'marks differ by question';
+  }
+  if (exam === 'JEE Advanced' && (y === 2014 || (y === 2013 && /Paper.?2/i.test(p)))) return /Paper.?1/i.test(p) ? m(3) : m(3, 1);
+  return markText(sc);
 };
 /* a question as it is stored inside a test (the answer key stays on the server; students never get ids or keys) */
 /* JEE Advanced 2026 sections (used for every paper): 1 single correct, 2 one or more correct, 3 numerical, 4 Para questions (Paper 2) or matching (Paper 1).
@@ -1301,7 +1318,7 @@ async function pagePersonal(arg) {
     papers(exam).filter(pp => !year || yOf(pp) === year).forEach(pp => { const nm = pp.qs.filter(q => !gradable(q) && !subjNoQuiz(q)).length, sj = exam !== 'CBSE 12' && pp.qs.some(q => q.t === 'Subjective');   /* a paper with subjective questions (not CBSE) cannot be a quiz: download only */
       paperBox.append(h('div', { class: 'pp-row' },
         h('div', { class: 'pp-rinfo' }, h('b', { text: pp.label }),
-          h('small', { text: (isCuetPaper(pp) ? '50 questions (Section A + B1 or B2, your choice)' : anyFive(pp) ? '30 questions (Section A: 20, Section B: any 5 of 10)' : orUnits(pp.qs).length + ' questions') + ' · ' + sc.duration_min + ' min' + (sc.rules && +sc.rules.reading_min ? ' + ' + sc.rules.reading_min + ' min reading' : '') + ' · ' + markText(sc) }), sj ? h('small', { class: 'pp-note', text: 'This paper contains subjective questions and can\u2019t be used as a quiz test. Download this paper.' }) : nm ? h('small', { class: 'pp-note', text: nm + ' not auto-marked (no answer key to mark)' }) : null),
+          h('small', { text: (isCuetPaper(pp) ? '50 questions (Section A + B1 or B2, your choice)' : anyFive(pp) ? '30 questions (Section A: 20, Section B: any 5 of 10)' : orUnits(pp.qs).length + ' questions') + ' · ' + sc.duration_min + ' min' + (sc.rules && +sc.rules.reading_min ? ' + ' + sc.rules.reading_min + ' min reading' : '') + ' · ' + paperMarks(exam, pp.qs[0].y, pp.qs[0].p, sc) }), sj ? h('small', { class: 'pp-note', text: 'This paper contains subjective questions and can\u2019t be used as a quiz test. Download this paper.' }) : nm ? h('small', { class: 'pp-note', text: nm + ' not auto-marked (no answer key to mark)' }) : null),
         h('div', { class: 'pp-ract' },
           h('button', { type: 'button', class: 'pp-pdf', title: 'Download or share this paper', 'aria-label': 'Download or share ' + pp.label, 'aria-haspopup': 'menu', html: IC.share, onclick: e => paperMenu(e.currentTarget, pp) }),
           sj ? null : h('button', { type: 'button', class: 'btn pri pp-att', title: 'Opens the instructions first; the timer starts when you press Start', onclick: e => startPaper(pp, e.currentTarget) }, 'Attempt Now')))); });
