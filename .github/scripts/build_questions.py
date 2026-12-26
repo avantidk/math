@@ -165,9 +165,14 @@ def canonical_of(work):
     return out
 
 
+def paper_name(r):
+    """The paper as shown to visitors: "CBSE.12.2026.65/1/1" -> "65/1/1", every other paper as it is stored."""
+    return re.sub(r'^CBSE\.\d+\.\d{4}\.', '', str(r.get('paper') or ''))
+
+
 def paper_label(r):
     if r.get('source') == 'PYQ' or r.get('year'):
-        return f"{r['exam']} {r['year']}", f"{r['paper']}, Q{r['qno']}"
+        return f"{r['exam']} {r['year']}", f"{paper_name(r)}, Q{r['qno']}"
     return 'Practice question', f"{r.get('section') or r.get('book', '')}, Q{r['qno']}"
 
 
@@ -189,7 +194,7 @@ def save_manifest(m):
 
 
 def short_label(r):
-    paper = re.sub(r'\s+', ' ', re.sub(r'[()]', ' ', re.sub(r'\b(19|20)\d\d\b', '', str(r.get('paper') or '')))).strip()
+    paper = re.sub(r'\s+', ' ', re.sub(r'[()]', ' ', re.sub(r'\b(19|20)\d\d\b', '', paper_name(r)))).strip()
     return f"{r['exam']} {r['year']}" + (f" ({paper})" if paper else '') + f" Q{r['qno']}"
 
 
@@ -245,7 +250,7 @@ def entry_of(qid, r, slug, imp):
     c = chapter_of(r['chapter_code'])
     exam_h, where = paper_label(r)
     topic = r.get('topic') or ''
-    paper = re.sub(r'\s+', ' ', re.sub(r'[()]', ' ', re.sub(r'\b(19|20)\d\d\b', '', str(r.get('paper') or '')))).strip()   # "25 Jan Shift 1", "16 Apr NDA I"
+    paper = re.sub(r'\s+', ' ', re.sub(r'[()]', ' ', re.sub(r'\b(19|20)\d\d\b', '', paper_name(r)))).strip()   # "65/1/1", "25 Jan Shift 1", "16 Apr NDA I"
     lab = f"{exam_h}" + (f" ({paper})" if paper else '') + f" Q{r['qno']}" + (f": {topic}" if topic else '')
     cap = f"{exam_h}" + (f" · {paper}" if paper else '') + f" · Q{r['qno']}"
     e = {'id': qid, 'e': r.get('exam'), 'y': int(r.get('year') or 0), 'c': r['chapter_code'], 'tc': r.get('topic_code') or '', 'l': lab, 'n': imp.get(qid, 0), 'o': c['no']}
@@ -325,9 +330,9 @@ def build(work, qid, man=None):
         title = B.pick_title(f"{exam_h} {short} Q{qn} ({ps}) Solution", f"{exam_h} {short} Q{qn} ({ps})", f"{exam_h} {ps} Q{qn} {short}",
                              f"{exam_h} {ps} Q{qn} Solution", f"{exam_h} {ps} Q{qn}", f"{exam_h} {short} Question", f"{exam_h} {short}")
         tail = f"Practise {c['name']} PYQs free on अंक-IT."
-        desc = B.compose(f"{exam_h} math question ({r['paper']}, Q{r['qno']}) on {topic or c['name']}, with the answer and a step-by-step solution.", tail)
+        desc = B.compose(f"{exam_h} math question ({paper_name(r)}, Q{r['qno']}) on {topic or c['name']}, with the answer and a step-by-step solution.", tail)
         if len(desc) > B.DESC_MAX:   # a very long topic name: say the chapter instead
-            desc = B.compose(f"{exam_h} math question ({r['paper']}, Q{r['qno']}) on {c['name']}, with the answer and a step-by-step solution.", tail)
+            desc = B.compose(f"{exam_h} math question ({paper_name(r)}, Q{r['qno']}) on {c['name']}, with the answer and a step-by-step solution.", tail)
         if len(desc) > B.DESC_MAX:   # still too long (long paper name and chapter): the short paper name
             desc = B.compose(f"{exam_h} math question ({ps}, Q{r['qno']}) on {c['name']}, with the answer and a step-by-step solution.", tail)
     else:
