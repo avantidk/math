@@ -840,6 +840,76 @@
   ]
  },
  {
+  "slug": "isc",
+  "exam": "ISC Class 12",
+  "when": "2026 Improvement",
+  "mins": 24,
+  "n": 16,
+  "max": 16,
+  "lv": [
+   16,
+   0,
+   0
+  ],
+  "ch": [
+   [
+    "12I22",
+    "Vectors (Continued)",
+    2
+   ],
+   [
+    "12I4",
+    "Inverse Trigonometric Functions",
+    2
+   ],
+   [
+    "12I5",
+    "Determinants",
+    2
+   ],
+   [
+    "12I6",
+    "Matrices",
+    2
+   ],
+   [
+    "12I7",
+    "Continuity and Differentiability of Functions",
+    2
+   ],
+   [
+    "12I1",
+    "Relations",
+    1
+   ],
+   [
+    "12I16",
+    "Definite Integrals",
+    1
+   ],
+   [
+    "12I18",
+    "Probability",
+    1
+   ],
+   [
+    "12I21",
+    "Vectors",
+    1
+   ],
+   [
+    "12I26",
+    "Application of Calculus in Commerce and Economics",
+    1
+   ],
+   [
+    "12I27",
+    "Linear Regression",
+    1
+   ]
+  ]
+ },
+ {
   "slug": "cuet-ug",
   "exam": "CUET-UG",
   "when": "14 May 2026, Shift 2",

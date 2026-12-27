@@ -324,7 +324,7 @@ def exam_hub(ex, allp):
     d, name, stat, sl, logo, mins, part = EXAMS[ex]; ps = [p for p in allp if p['exam'] == ex]; jam = ex == 'IIT JAM'; M = 'Mathematics' if jam else 'Maths'
     y1, y0 = ps[0]['y'], ps[-1]['y']; yr = str(y1) if y0 == y1 else f'{y0}–{y1}'; tot = sum(len(p['rs']) for p in ps)
     title = B.pick_title(f'{name} {M} Question Papers {yr} with Answer Key', f'{name} {M} Question Papers {yr}', f'{name} {M} Question Papers')
-    desc = B.compose(f'{name} {M} question papers of {yr.replace("–", " to ")}: {f"{len(ps)} papers, {tot:,} questions, each" if len(ps) > 1 else f"the whole paper, {tot:,} questions and parts,"} on one page with its answer key.', 'Read online or download the PDF.' if ex == 'ISC' else 'Read online, download the PDF or take a timed test.', 'Free, no login needed.')
+    desc = B.compose(f'{name} {M} question papers of {yr.replace("–", " to ")}: {f"{len(ps)} papers, {tot:,} questions, each" if len(ps) > 1 else f"the whole paper, {tot:,} questions and parts,"} on one page with its answer key.', 'Read online, download the PDF or take a timed test.', 'Free, no login needed.')
     years = list(dict.fromkeys(p['y'] for p in ps)); lab = 'Set' if ex == 'CBSE' else 'Paper'
     def rows(q): return ''.join(f'<tr data-y="{p["y"]}"><td><a href="/{p["path"]}"><b>{E(p["head"])}</b></a></td><td class="num">{p["n"]}</td><td class="num">{num(p["max"]) if p["max"] else "&ndash;"}</td><td class="num">{p["L1"]}</td><td class="num">{p["L2"]}</td><td class="num">{p["L3"]}</td><td>{", ".join(f"{E(v["name"])} ({v["n"]})" for v in list(p["by"].values())[:2])}</td></tr>' for p in q)
     head = [lab, 'Questions', 'Marks', B.LVH, 'Most-asked chapters']
@@ -340,7 +340,7 @@ def exam_hub(ex, allp):
     old = {'AIEEE': ' AIEEE became JEE Main in 2013.', 'IIT': ' IIT-JEE became JEE Advanced in 2013.'}.get(ex, '')
     rel = [('question-papers', 'Question papers of every exam')] + ([] if jam else [(f'{B.ANA}/{sl}', f'{name} chapter-wise analysis')] + ([(f'exams/{sl}', f'{name}: {"pattern, marks" if ex in ("CBSE", "ISC") else "pattern, cutoff"} and dates')]))
     main = f'''<p class="pg-lead">{f"{len(ps)} {E(name)} {M} question papers" if len(ps) > 1 else f"The {E(name)} {M} question paper"}{" of " + yr if y0 == y1 else f" from {y0} to {y1}"}, {"each " if len(ps) > 1 else ""}on one page with its marking scheme and answer key.{old} Open {"a" if len(ps) > 1 else "the"} paper to read it, share it or save it as a PDF: no login needed.</p>
-{'' if ex == 'ISC' else f'''<div class="know"><div><b>Try the latest {E(name)} paper as a real test</b><span>With the clock, your score and full solutions at the end. No login needed.</span></div><a class="know-btn" href="/free-paper/{logo}">{B.BOOK}Start the free paper{B.ARROW}</a></div>'''}
+{f'''<div class="know"><div><b>Try the latest {E(name)} paper as a real test</b><span>With the clock, your score and full solutions at the end. No login needed.</span></div><a class="know-btn" href="/free-paper/{logo}">{B.BOOK}Start the free paper{B.ARROW}</a></div>'''}
 <p class="pg-fine">L1 easy, L2 medium, L3 hard: our level of every question.</p>
 {tables}
 <h2 id="chapters">Which chapters {E(name)} asks most</h2>
