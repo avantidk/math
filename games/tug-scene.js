@@ -154,7 +154,7 @@ P.draw = function () {
 /* the rope: one rendered piece, 74 units long, repeated; lying on the grass it bends a little */
 P.rope = function (a, b, down) {
   const i = this.ropeImg; if (!i) return; const g = this.g, w = i.naturalWidth, h = i.naturalHeight, th = GAP * h / w, step = down ? 4 : GAP, x0 = this.x - 45 - 22;
-  for (let x = a; x < b - .01;) { const o = mod(x - x0, GAP), l = Math.min(step, GAP - o, b - x), y = down ? Math.sin((x - this.x) / 26) * 1.6 + Math.sin((x - this.x) / 61) * 2 : 0; g.drawImage(i, o / GAP * w, 0, l / GAP * w, h, x, -this.ropeY - th / 2 + y, l + .15, th); x += l; }
+  for (let x = a; x < b - .01;) { const o = mod(x - x0, GAP), l = Math.max(.05, Math.min(step, GAP - o, b - x)), y = down ? Math.sin((x - this.x) / 26) * 1.6 + Math.sin((x - this.x) / 61) * 2 : 0; g.drawImage(i, o / GAP * w, 0, l / GAP * w, h, x, -this.ropeY - th / 2 + y, l + .15, th); x += l; }
 };
 P.flag = function (down) {   /* the red marker in the middle */
   const g = this.g, x = this.x, y = -this.ropeY, w = Math.sin(this.t * 3.1) * 1.8 + Math.sin(this.t * 7.3) * .6 - this.vel * 5, l = down ? 9 : 25, q = g.createLinearGradient(x - 6 + w, 0, x + 7 + w, 0); q.addColorStop(0, '#8f1420'); q.addColorStop(.3, '#d3283a'); q.addColorStop(.55, '#a91a2a'); q.addColorStop(.8, '#df3546'); q.addColorStop(1, '#9c1725');
