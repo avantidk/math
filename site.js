@@ -190,7 +190,7 @@
     function phoneMenu() {
       var nav = d.querySelector('.sh-menu nav'), src = d.querySelector('.sh-nav'); if (!nav || !src || nav.getAttribute('data-up')) return; nav.setAttribute('data-up', '1');
       var mk = function (href, text, img, cls) { var a = d.createElement('a'); a.href = href; if (cls) a.className = cls; if (img) { var im = d.createElement('img'); im.className = 'exlogo'; im.src = img; im.alt = ''; im.width = 26; im.height = 26; a.appendChild(im); } a.appendChild(d.createTextNode(text)); return a; };
-      Array.prototype.forEach.call(src.children, function (el) {
+      Array.prototype.slice.call(d.querySelectorAll('.sh-end>.sh-dash')).concat(Array.prototype.slice.call(src.children)).forEach(function (el) {
         if (el.tagName === 'A') {
           var a = mk(el.href, el.textContent.trim(), '', el.classList.contains('sh-dash') ? 'mm-dash' : '');
           if (el.classList.contains('sh-dash') && el.querySelector('svg')) a.insertAdjacentHTML('afterbegin', el.querySelector('svg').outerHTML);

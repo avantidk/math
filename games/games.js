@@ -38,6 +38,7 @@ const uuid = () => crypto.randomUUID ? crypto.randomUUID() : '10000000-1000-4000
 /* save(r): r = {game, mode, points, won: true | false | null, detail}. Gives an element that says what happened to the score. */
 function save(r) {
   r.key = uuid(); const box = h('div', { class: 'gm-save', role: 'status' });
+  if (window.AVANTI_OFFLINE) { box.append(h('span', { text: 'This is the offline game, so the score is not saved. Play on unkganit.com to keep your scores.' })); return box; }
   if (!signedIn()) {
     box.append(h('span', { text: 'Want to keep this score?' }), h('button', { type: 'button', class: 'sb sb-gold', text: 'Log in or sign up to save it', onclick: () => {
       write(read().filter(x => x.key !== r.key).concat(r)); login(); } }));

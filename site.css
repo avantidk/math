@@ -633,10 +633,10 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:76px}
 .sh-nav>a:hover,.sh-dd:hover>.sh-ddb,.sh-dd:focus-within>.sh-ddb,.sh-dd.open>.sh-ddb{background:var(--bg);color:var(--blue)}
 .sh-nav>a.on,.sh-ddb.on{color:var(--blue)}
 .sh-nav>a.on::after,.sh-ddb.on::after{content:"";position:absolute;left:13px;right:13px;bottom:1px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--gold),var(--gold-d))}
-.sh-nav>a.sh-dash{margin-right:8px;padding:9px 16px 9px 13px;background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff!important;box-shadow:0 5px 14px rgba(12,26,61,.28)}
-.sh-nav>a.sh-dash:hover{background:linear-gradient(135deg,#142a63,#1d3d96);color:#fff!important;transform:translateY(-1px)}
-.sh-nav>a.sh-dash svg{color:var(--gold)}
-.sh-nav>a.sh-dash.on::after{display:none}
+.sh-dash{display:inline-flex;align-items:center;gap:8px;padding:10px 16px 10px 13px;border-radius:10px;font:600 15px var(--body);text-decoration:none!important;white-space:nowrap;background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff!important;box-shadow:0 5px 14px rgba(12,26,61,.28)}
+.sh-dash:hover{background:linear-gradient(135deg,#142a63,#1d3d96);color:#fff!important;transform:translateY(-1px)}
+.sh-dash svg{color:var(--gold)}
+@media (max-width:860px){.sh-dash{display:none}}   /* phones: it stands in the menu */
 .sh-dd.rel{position:relative}
 .sh-panel{display:none;position:absolute;left:0;top:100%;z-index:60;padding-top:8px;min-width:310px}
 .sh-dd:hover .sh-panel,.sh-dd:focus-within .sh-panel,.sh-dd.open .sh-panel{display:block}
@@ -652,7 +652,7 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:76px}
 .sh-menu nav a.mm-dash{display:flex;align-items:center;gap:10px;margin-bottom:6px;padding:12px;border-radius:12px;background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff!important;font-weight:700}
 .sh-menu nav a.mm-dash svg{color:var(--gold)}
 .sh-menu nav .sh-sub .mm-more{font-weight:700;color:var(--blue)}
-@media (max-width:1060px){.sh-nav>a,.sh-ddb{padding:9px 9px;font-size:14.5px}.sh-nav>a.sh-dash{padding:9px 12px 9px 10px}}
+@media (max-width:1060px){.sh-nav>a,.sh-ddb{padding:9px 9px;font-size:14.5px}.sh-dash{padding:9px 12px 9px 10px;font-size:14.5px}}
 /* ---------- exam dates, countdown, charts ---------- */
 .qlinks{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
 .qlinks a{padding:7px 14px;border-radius:99px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:14px;text-decoration:none}

@@ -77,7 +77,7 @@ function setup() {
     const now = S.mode + S.team; if (prev && now !== was) prev.teams(sides()); was = now; keep();
   }
   paint(); note.textContent = 'Loading the questions…';
-  const load = () => fetch('/games/l1.json' + (V ? '?v=' + V : '')).then(r => { if (!r.ok) throw 0; return r.json(); }).then(v => { DATA = v; paint(); }).catch(() => { note.textContent = ''; note.append('The questions could not be loaded. ', h('button', { type: 'button', class: 'gm-link', text: 'Try again', onclick: load })); });
+  const load = () => (window.AVANTI_OFFLINE ? Promise.resolve(window.AVANTI_OFFLINE.json) : fetch('/games/l1.json' + (V ? '?v=' + V : '')).then(r => { if (!r.ok) throw 0; return r.json(); })).then(v => { DATA = v; paint(); }).catch(() => { note.textContent = ''; note.append('The questions could not be loaded. ', h('button', { type: 'button', class: 'gm-link', text: 'Try again', onclick: load })); });
   load();
 }
 
@@ -186,7 +186,7 @@ function play() {
     if (solo && w === 'a') pts += 25;
     const res = w === 'd' ? 'Draw' : solo ? (w === 'a' ? 'You won' : 'Computer won') : T[w].name + ' won', fast = s => st[s].best ? Math.max(1, Math.round(st[s].best)) + ' s' : '–', row = (t, a, b) => h('tr', {}, h('td', { text: a }), h('th', { scope: 'row', text: t }), h('td', { text: b }));
     const saved = save({ game: 'tug-of-war', mode: solo ? 'solo' : 'teams', points: solo ? pts : 0, won: solo ? (w === 'd' ? null : w === 'a') : null, detail: { a: T.a.name, b: T.b.name, sa: st.a.ok, sb: st.b.ok, n: log.length, result: res, level: solo ? S.bot : null, exam: S.exam || null, ch: S.ch || null } });
-    const list = h('ol', { class: 'tg-rev' }, log.map(x => h('li', {}, h('div', { html: text(x.q[2], true) }), h('p', {}, h('b', { text: 'Answer ' + L[x.q[4]] + ': ' }), h('span', { html: text(x.q[3][x.q[4]]) })), h('p', { class: 'tg-src' }, h('span', { text: x.q[6] + ' · ' + (x.s ? 'Answered by ' + T[x.s].name : 'Nobody answered') }), h('a', { href: '/q/' + x.q[5], target: '_blank', rel: 'noopener', text: 'Full solution →' })))));
+    const list = h('ol', { class: 'tg-rev' }, log.map(x => h('li', {}, h('div', { html: text(x.q[2], true) }), h('p', {}, h('b', { text: 'Answer ' + L[x.q[4]] + ': ' }), h('span', { html: text(x.q[3][x.q[4]]) })), h('p', { class: 'tg-src' }, h('span', { text: x.q[6] + ' · ' + (x.s ? 'Answered by ' + T[x.s].name : 'Nobody answered') }), h('a', { href: 'https://unkganit.com/q/' + x.q[5], target: '_blank', rel: 'noopener', text: 'Full solution →' })))));
     card.style.fontSize = ''; card.className = 'tg-end'; card.textContent = '';
     card.append(h('div', { class: 'tg-res' }, h('h2', { class: w, text: w === 'd' ? 'It is a draw!' : solo && w === 'b' ? 'The computer won this time' : (solo ? 'You win!' : T[w].name + ' win!') }), solo ? h('p', { class: 'tg-big', text: pts + ' points' }) : null,
       h('table', { class: 'tg-tb' }, h('thead', {}, h('tr', {}, h('th', { scope: 'col', class: 'a', text: T.a.name }), h('td'), h('th', { scope: 'col', class: 'b', text: T.b.name }))), h('tbody', {}, row('Correct answers', st.a.ok, st.b.ok), row('Fastest answer', fast('a'), fast('b')))), saved,

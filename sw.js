@@ -1,7 +1,7 @@
 /* अंक-IT service worker. It only makes the site installable and gives a friendly page when there is no internet.
    Never cached here: sign-in, the database and the private question files (they are cross-origin, so this worker does not see them;
    boot.js keeps its own per-account copy of the content). Pages are always fetched fresh first, so a new release shows at once. */
-const VER = 'avanti-sw-v1247';   /* bump with every release (boot.js BUILD): the offline page and shell are fetched again and old caches are dropped */
+const VER = 'avanti-sw-v1248';   /* bump with every release (boot.js BUILD): the offline page and shell are fetched again and old caches are dropped */
 const MAX_PAGES = 120;   /* pages kept for offline use (the newest visits); there are about 9,000 question pages, the cache must not grow with every visit */
 const OFFLINE = '/offline.html';
 const SHELL = [OFFLINE, '/img/icon/pwa-192.png', '/vendor/fonts/inter-latin.woff2'];
@@ -16,7 +16,7 @@ self.addEventListener('activate', e => {
 function trimPages(c) {
   return c.keys().then(ks => { const pages = ks.filter(k => !STATIC.test(new URL(k.url).pathname) && new URL(k.url).pathname !== OFFLINE); return Promise.all(pages.slice(0, Math.max(0, pages.length - MAX_PAGES)).map(k => c.delete(k))); }).catch(() => {});
 }
-const STATIC = /\.(?:css|js|woff2|png|webp|jpg|jpeg|svg|ico)$/i;
+const STATIC = /\.(?:css|js|woff2|png|webp|jpg|jpeg|svg|ico)$|^\/games\/\w+\.json$/i;
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;

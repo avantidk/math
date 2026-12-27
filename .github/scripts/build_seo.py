@@ -377,8 +377,8 @@ def header(depth, up=None):
                  + '</div><div class="pn-col"><p class="pn-h">Maths and planning</p>'
                  + item('maths/', f'All {len(CH)} maths chapters', 'Topics, subtopics and question counts')
                  + item('resources/important-exams/', 'Important exams after Class 12', 'A roadmap of every maths-based exam') + '</div></div></div>')
-    nav = (f'<a class="sh-dash" href="{up}dashboard">{grid_ico}<span>Dashboard</span></a>'
-           + dd('Exams', f'{up}exams/', exams_panel) + dd('Resources', f'{up}resources/questions-analysis/', res_panel, 'rel')
+    dash = f'<a class="sh-dash" href="{up}dashboard">{grid_ico}<span>Dashboard</span></a>'   # on the right, beside Login / the round profile icon (owner's order, 27 Dec 2026)
+    nav = (dd('Exams', f'{up}exams/', exams_panel) + dd('Resources', f'{up}resources/questions-analysis/', res_panel, 'rel')
            + f'<a href="{up}games/">Games</a><a href="{up}#plans">Plans</a><a href="{up}contact/">Help</a>')
     login = f'<a class="sb sb-pri when-out" data-login href="#login" rel="nofollow">Login</a>'
     user = (f'<div class="sh-user when-in"><div class="sh-pf"><a class="sh-av" data-av data-profile href="{up}dashboard#/profile" aria-label="Your account" aria-haspopup="true" aria-expanded="false">&nbsp;</a><div class="pfm" role="menu"></div></div></div>')
@@ -387,7 +387,7 @@ def header(depth, up=None):
 <header class="sh"><div class="swrap sh-in">
 <a class="sh-logo" href="{home}" aria-label="अंक-IT Mathematics Dashboard, home"><img src="{up}{LOGO}?v={VER}" alt="अंक-IT Mathematics Dashboard logo" width="220" height="81"></a>
 <nav class="sh-nav" aria-label="Main">{nav}</nav>
-<div class="sh-end">{login}{user}
+<div class="sh-end">{dash}{login}{user}
 <details class="sh-menu"><summary aria-label="Menu">{burger}</summary><nav aria-label="Menu" data-built="js"></nav></details></div>
 </div></header>"""
 
@@ -1397,7 +1397,13 @@ def free_page():
 def games_shell(html, *scripts):
     v = f'?v={VER}'
     html = html.replace("style-src 'self';", "style-src 'self' 'unsafe-inline';").replace("connect-src https", "connect-src 'self' https")   # as in free_shell()
-    return html.replace('</head>', (f'<link rel="stylesheet" href="/katex-q.css{v}">\n' if scripts else '') + f'<link rel="stylesheet" href="/games/games.css{v}">\n' + ''.join(f'<script src="/{x}" defer></script>\n' for x in ('games/games.js' + v,) + scripts) + '</head>', 1)
+    return html.replace('</head>', (f'<link rel="stylesheet" href="/katex-q.css{v}">\n' if scripts else '') + f'<link rel="stylesheet" href="/games/games.css{v}">\n' + ''.join(f'<script src="/{x}" defer></script>\n' for x in ('games/games.js' + v,) + scripts + ('games/offline.js' + v,)) + '</head>', 1)
+
+def free_note():
+    tick = svg('<path d="m5 12.5 4.5 4.5L19 7.5"/>', 20)
+    return ('<section class="gm-free"><p>Learn by playing, in the classroom or at home.</p><ul>' + ''.join(f'<li>{tick}{t}</li>' for t in ('100% free', 'No login needed', 'No app to install', 'Works offline too')) + '</ul><small>Log in only if you want to save your scores.</small></section>')
+def offline_btn(g):   # games/offline.js puts the whole game into one file in the visitor's browser
+    return f'<button type="button" class="sb gm-dl" data-offline="{g["slug"]}">{svg("<path d=\'M12 4v11m-5-4.5 5 5 5-5M5 20h14\'/>", 20)}<span>Download to play offline</span></button>'
 
 def tug_page(g):
     n = len(json.load(open('games/l1.json', encoding='utf-8'))['q']); steps = [
@@ -1407,23 +1413,24 @@ def tug_page(g):
         ('Pull the flag over your line', 'Five steps win the match at once. After the last question the team in the lead wins. A level match goes to a golden question.')]
     how = ''.join(f'<li><b>{E(a)}</b><span>{E(b)}</span></li>' for a, b in steps)
     crumbs = '<a href="/">Home</a> &rsaquo; <a href="/games">Games</a> &rsaquo; <span aria-current="page">Tug of War</span>'
-    body = f"""<section class="gm-hero"><div class="swrap"><nav class="pg-crumbs" aria-label="Breadcrumb">{crumbs}</nav><h1>Tug of War: Maths Game</h1><p>Two teams, one rope and easy maths questions from real CBSE, ISC, KCET and NDA papers. Play on the classroom smart board, or alone against the computer.</p><a class="sb sb-gold sb-lg" href="#setup">Play now</a></div><canvas id="tugPreview" role="img" aria-label="Two teams of students pulling a rope"></canvas></section>
+    body = f"""<section class="gm-hero"><div class="swrap"><nav class="pg-crumbs" aria-label="Breadcrumb">{crumbs}</nav><h1>Tug of War: Maths Game</h1><p>Two teams, one rope and easy maths questions from real CBSE, ISC, KCET and NDA papers. Play on the classroom smart board, or alone against the computer.</p><p class="gm-badges"><b>No login needed</b><b>100% free</b></p><div class="gm-act"><a class="sb sb-gold sb-lg" href="#setup">Play now</a>{offline_btn(g)}</div></div><canvas id="tugPreview" role="img" aria-label="Two teams of students pulling a rope"></canvas></section>
 <main id="main" class="swrap gm-wrap">
 <section class="gm-card"><h2>How to play</h2><ol class="gm-how">{how}</ol>
 <ul class="gm-tips"><li><b>Power pull:</b> three correct answers in a row pull two steps.</li><li><b>Against the computer:</b> press the answer itself. A correct answer gives 10 points and up to 10 more for speed; a win gives 25.</li><li><b>Keyboard:</b> left team A S D F, right team J K L ; for the answers A to D. Alone: 1 to 4. P pauses the game.</li></ul></section>
 <section class="gm-card" id="setup"><h2>Set up your match</h2><div id="tugSetup"><p class="gm-mute">Loading the game&hellip;</p></div></section>
+<section class="gm-card gm-off"><div><h2>Play without internet</h2><p>Download the whole game as one file. Copy it to the smart board, a laptop or a pen drive and open it with a double click: all questions and pictures are inside.</p></div>{offline_btn(g)}</section>
 <section class="gm-card"><h2>Your scores</h2><div data-scores="tug-of-war"></div></section>
 <section class="gm-card gm-about"><h2>About the questions</h2><p>All {n:,} questions are Level 1 (one idea, one or two steps) multiple choice questions of real past papers. Choose one exam or one chapter, or mix everything. After the match you see every question with its answer and a link to the full solution.</p></section></main>"""
     ld = [crumb_ld(('Home', '/'), ('Games', '/games'), ('Tug of War', '/games/tug-of-war')), {'@context': 'https://schema.org', '@type': 'VideoGame', 'name': 'Tug of War: Maths Game', 'url': f'{SITE}/games/tug-of-war', 'image': f'{SITE}/img/games/tug-of-war.webp', 'gamePlatform': 'Web browser', 'applicationCategory': 'Game', 'operatingSystem': 'Any', 'isAccessibleForFree': True, 'inLanguage': LANG, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'INR'}}]
     v = f'?v={VER}'
     return games_shell(page('Tug of War Maths Game for Class 11, 12 | अंक-IT', 'Free maths tug of war for the classroom smart board: two teams answer easy CBSE, ISC, KCET and NDA questions and pull the rope. No login needed.', f'{SITE}/games/tug-of-war', body, 0, jsonld=ld),
-                       f'mathfit.js{v}', 'vendor/katex-0.16.22.min.js', 'vendor/katex-auto-render-0.16.22.min.js', f'opts.js{v}', f'games/tug-scene.js{v}', f'games/tug.js{v}')
+                       f'mathfit.js{v}', 'vendor/katex-0.16.22.min.js', 'vendor/katex-auto-render-0.16.22.min.js', f'opts.js{v}', f'games/tug-art.js{v}', f'games/tug-scene.js{v}', f'games/tug.js{v}')
 
 GAMES = [{'slug': 'tug-of-war', 'name': 'Tug of War', 'text': 'The first team with the correct answer pulls the rope. Pull the flag over your line to win.', 'tags': ('2 teams or 1 player', 'Smart board', 'Easy questions'), 'page': tug_page}]
 def games_page():
-    cards = ''.join(f'<a class="gm-game" href="/games/{g["slug"]}"><img src="/img/games/{g["slug"]}.webp?v={VER}" alt="" width="960" height="480"><span class="gm-gt"><b>{E(g["name"])}</b><span>{E(g["text"])}</span><small>{"".join(f"<i>{E(t)}</i>" for t in g["tags"])}</small><em>Play free &rarr;</em></span></a>' for g in GAMES)
+    cards = ''.join(f'<div class="gm-item"><a class="gm-game" href="/games/{g["slug"]}"><img src="/img/games/{g["slug"]}.webp?v={VER}" alt="" width="960" height="480"><span class="gm-gt"><b>{E(g["name"])}</b><span>{E(g["text"])}</span><small>{"".join(f"<i>{E(t)}</i>" for t in g["tags"])}</small><em>Play free &rarr;</em></span></a>{offline_btn(g)}</div>' for g in GAMES)
     body = (band('<a href="/">Home</a> &rsaquo; <span aria-current="page">Games</span>', 'Maths Games')
-            + f'<main id="main" class="swrap gm-wrap"><p class="gm-lead">Learn by playing, in the classroom or at home. Every game is free and needs no login. Log in only if you want to save your scores.</p><div class="gm-grid">{cards}<div class="gm-game gm-soon"><b>More games are coming</b><span>New games will appear here.</span></div></div>'
+            + f'<main id="main" class="swrap gm-wrap">{free_note()}<div class="gm-grid">{cards}<div class="gm-game gm-soon"><b>More games are coming</b><span>New games will appear here.</span></div></div>'
             + '<section class="gm-card"><h2>Your scores</h2><div data-scores=""></div></section></main>')
     return games_shell(page('Free Maths Games for Class 11 and 12 | अंक-IT', 'Free maths games for the classroom smart board and for home, with real CBSE, ISC, KCET and NDA questions. Play without a login; log in to save scores.', SITE + '/games', body, 0, [crumb_ld(('Home', '/'), ('Games', '/games'))]))
 
