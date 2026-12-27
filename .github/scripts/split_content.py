@@ -147,6 +147,8 @@ def copies(pyq, must):
 
     def key(r):
         q, k = js_str(r.get('question')), norm_q(r.get('question'))
+        if len(k) < 40:   # a short text ("Find x."): only with the same options, never when it rests on a figure
+            return '' if '{{figure}}' in q or len(k) < 12 else k + '|' + '|'.join(sorted(norm_q(o) for o in options(r)))
         return k + '|' + '|'.join(norm_q(o) for o in options(r)) if '{{figure}}' in q or (len(k) < 90 and k.startswith('whichofthefollowing')) else k
 
     def right(r):
@@ -161,8 +163,9 @@ def copies(pyq, must):
                 and difflib.SequenceMatcher(None, x, y, False).ratio() >= least)
     first = {}
     for i, r in rec.items():
-        if r.get('paper') and len(norm_q(r.get('question'))) >= 40:
-            join(first.setdefault(key(r), i), i)
+        k = key(r) if r.get('paper') else ''
+        if k:
+            join(first.setdefault(k, i), i)
     for c in must or []:
         for a, b in c.get('s') or []:
             if same(a, b, 0):

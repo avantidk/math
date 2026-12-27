@@ -1972,12 +1972,12 @@ function themeInit() { let m = null; try { m = localStorage.getItem(THEME_KEY); 
 function themeToggle() { const m = themeNow() === 'dark' ? 'light' : 'dark'; themeApply(m); try { localStorage.setItem(THEME_KEY, m); } catch (e) { /* optional */ } }
 const GUIDE_HTML = () => `
 <p class="gd-lead">The Mathematics Dashboard is अंक-IT's one place for JEE Maths practice: previous year questions (PYQs) with solutions, practice questions, DPPs, handwritten handouts and online tests with reports. It also covers KCET, NDA and IAT papers.</p>
-<nav class="gd-toc" aria-label="Guide sections"><a href="#gd-start">Getting started</a><a href="#gd-plans">Free and Premium</a><a href="#gd-home">Dashboard</a><a href="#gd-pyq">PYQs</a><a href="#gd-np">Non-PYQs</a><a href="#gd-dpp">DPPs</a><a href="#gd-test">Tests</a><a href="#gd-take">Taking a test</a><a href="#gd-rep">Reports and answers</a><a href="#gd-ho">Handouts</a><a href="#gd-dates">Exam dates</a><a href="#gd-exp">Downloads</a><a href="#gd-tips">Tips</a></nav>
+<nav class="gd-toc" aria-label="Guide sections"><a href="#gd-start">Getting started</a><a href="#gd-plans">Free and Premium</a><a href="#gd-home">Dashboard</a><a href="#gd-pyq">PYQs</a><a href="#gd-np">Non-PYQs</a><a href="#gd-dpp">DPPs</a><a href="#gd-test">Tests/Exams</a><a href="#gd-take">Taking a test</a><a href="#gd-rep">Reports and answers</a><a href="#gd-ho">Handouts</a><a href="#gd-dates">Exam dates</a><a href="#gd-exp">Downloads</a><a href="#gd-tips">Tips</a></nav>
 <h3 id="gd-start">Getting started</h3>
 <ul>
 <li><b>Sign in</b> with Google, or with your Student ID if you are an Avanti student. Your choice of Student or Teacher is saved the first time you sign in.</li>
 <li><b>One computer, one phone and one tablet at a time.</b> Your account can be open on one of each at the same time. If you sign in on another device of the same kind (for example a second phone), the older one is signed out. Teachers' schools are approved by अंक-IT before students and tests become visible.</li>
-<li><b>Top bar:</b> Dashboard, PYQs, DPPs, Tests and Handouts. The round icon on the right is your profile menu (profile, membership, My Performance, tests, students, help and logout). The home icon opens the public home page, the question mark opens this guide, and the moon/sun switches light and dark.</li>
+<li><b>Top bar:</b> Dashboard, PYQs, DPPs, Tests/Exams and Handouts. The round icon on the right is your profile menu (profile, membership, My Performance, tests, students, help and logout). The home icon opens the public home page, the question mark opens this guide, and the moon/sun switches light and dark.</li>
 <li><b>Exam countdown:</b> the days left for JEE Main and JEE Advanced are on your dashboard and at the top of the home page.</li>
 </ul>
 <h3 id="gd-plans">Free, Premium and Avanti</h3>
@@ -1999,7 +1999,7 @@ const GUIDE_HTML = () => `
 </tbody></table></div>
 <p>Upgrade from the profile menu &rarr; Membership. The Help &amp; Support page compares the plans for you.</p>
 <h3 id="gd-home">Dashboard</h3>
-<p>Your home screen: a greeting with your numbers, the exam countdowns, <b>Special picks</b> (similar questions, sure-shot questions, mix-breed questions), cards for PYQs, Non-PYQs, DPPs, Tests, Handouts and Bookmarks, <b>Your progress</b> (PYQs and Non-PYQs attempted, correct answers) and your recent tests. The left menu always takes you to the same places, plus Bookmarked Qs and Test History.</p>
+<p>Your home screen: a greeting with your numbers, the exam countdowns, <b>Special picks</b> (similar questions, sure-shot questions, mix-breed questions), cards for PYQs, Non-PYQs, DPPs, Tests/Exams, Handouts and Bookmarks, <b>Your progress</b> (PYQs and Non-PYQs attempted, correct answers) and your recent tests. The left menu always takes you to the same places, plus Bookmarked Qs and Test History.</p>
 <h3 id="gd-pyq">PYQs</h3>
 <ul>
 <li><b>Path:</b> PYQs &rarr; choose an exam &rarr; choose a chapter. The chapter page has an <b>Overview</b> (your progress, difficulty split, year-wise graph for the last 5 years, table from 2013 and the 5 most important subtopics), <b>All PYQs</b>, <b>Topic-wise Qs</b>, <b>Must Do</b> (high-yield repeated questions), <b>Bookmarked</b> and Test History.</li>
@@ -2016,8 +2016,8 @@ const GUIDE_HTML = () => `
 <li><b>Chapterwise DPPs</b> from BB Ex, Ln DY, Ln Ex and more, for PYQs and for Non-PYQs.</li>
 <li><b>Own DPP Maker:</b> pick chapters and subtopics, choose the sources (books and PYQs), set the toughness (easy, mixed, tough) and the mix of practice and PYQs. The sheet is made as A4 pages with live preview; turn on Answer Key and Explanation, shuffle, then download, print or share.</li>
 </ul>
-<h3 id="gd-test">Tests</h3>
-<p>Open Tests. Every test has marks and instructions shown before you start, and your result stays in your own account.</p>
+<h3 id="gd-test">Tests/Exams</h3>
+<p>Open Tests/Exams. Every test has marks and instructions shown before you start, and your result stays in your own account.</p>
 <ul>
 <li><b>Previous Year Papers:</b> sit a real paper, shift by shift (JEE Main, JEE Advanced, KCET, NDA, IAT), with the real time and real marking.</li>
 <li><b>Chapter Wise Mock:</b> pick a chapter for a mixed test.</li>

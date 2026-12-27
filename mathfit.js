@@ -90,7 +90,7 @@
     const parts = s.split(/(\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\])/), many = stem && (s.match(new RegExp('(?:^|\\s)\\(' + ROM + '\\)(?=[\\s,.;:]|$)', 'g')) || []).length >= 2;
     return parts.map((p, n) => {
       if (n % 2) return p;
-      p = p.replace(/\b(Assertion|Reason)\s*\((A|R)\)\s*:/g, '**$1 ($2):**');
+      p = p.replace(/(\*\*)?\b(Assertion|Reason)\s*\((A|R)\)\s*:(\*\*)?/g, (m, b, w, l, e) => (b && !e ? m : '**' + w + ' (' + l + '):**' + (e && !b ? '**' : '')));   /* many papers store the label in bold already */
       p = p.replace(new RegExp('(^|\\s+)\\((' + ROM + ')\\)(?=[\\s,.;:]|$)(\\s+\\(([a-d])\\)(?=\\s))?', 'g'), (mm, pre, r, lt, l, off) => (many && (n > 0 || off > 0 && p.slice(0, off).trim()) ? '\n' : pre) + '**(' + r + ')**' + (lt ? ' **(' + l + ')**' : ''));
       return p;
     }).join('').replace(/\n{2,}/g, '\n');

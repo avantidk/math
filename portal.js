@@ -516,7 +516,7 @@ function membershipContent(teacher) {
     rows: [['All previous year questions with answers and solutions', 1, 1], ['PDFs of past papers and previous year questions, with answer key', 1, 1], ['Past papers, mocks and your own tests', 1, 1], ['First Class 11 and Class 12 handouts to view', 1, 1], ['Create online tests for your school (one test link as a trial)', 1, 1], ['Results of your own tests', 1, 1],
       ['Practice questions from books and sheets, with solutions', 0, 1], ['DPPs and the Own DPP Maker, with PDFs', 0, 1], ['PDFs with worked solutions (papers, chapters, DPPs)', 0, 1], ['Other students’ solutions and comments under each question', 0, 1], ['All handouts to view and download', 0, 1], ['Saved worksheets', 0, 1], ['Students/Teachers with performance', 0, 1],
       ['Unlimited test links for your school', 0, 1], ['Student-wise test history', 0, 1], ['Export results to CSV', 0, 1]],
-    faq: [['Which PDFs are free?', 'Past papers and previous year questions, with the answer key. PDFs with worked solutions, practice questions, DPPs and handouts are part of Premium.'], ['Do my students need Premium to take my tests?', 'Yes. Only Premium students of your school, class and batch can take tests made by teachers. Free students can take past papers and mocks from the Tests page.'], ['Can I use it on my phone?', 'Yes. Everything works on phones, and PDFs open in any PDF app.'], ['Is the payment refundable?', 'No. A payment is final once it goes through, so try the Free plan first.']]
+    faq: [['Which PDFs are free?', 'Past papers and previous year questions, with the answer key. PDFs with worked solutions, practice questions, DPPs and handouts are part of Premium.'], ['Do my students need Premium to take my tests?', 'Yes. Only Premium students of your school, class and batch can take tests made by teachers. Free students can take past papers and mocks from the Tests/Exams page.'], ['Can I use it on my phone?', 'Yes. Everything works on phones, and PDFs open in any PDF app.'], ['Is the payment refundable?', 'No. A payment is final once it goes through, so try the Free plan first.']]
   } : {
     eyebrow: 'Premium for students', title: 'Practise anywhere. Know where you stand.',
     lead: 'Practice questions, DPPs, every handout and solved PDFs, mocks with the source and difficulty you choose, and your rank among every student who took the test.',
@@ -1355,7 +1355,7 @@ async function pagePersonal(arg) {
   }
   show(head('My Performance', 'Your tests and results stay in your own account.', link('#/modes', 'Start a new test', 'btn pri')),
     offeredCard(ov.offered),
-    card(h('h2', { text: 'My tests and results' }), ov.mine.length ? resTable(ov.mine, ['Test', 'Status', 'Score', ''], mineRow, { label: 'My tests and results' }) : empty('No tests yet', 'Open Tests to start your first one.', link('#/modes', 'Tests', 'btn pri'))),
+    card(h('h2', { text: 'My tests and results' }), ov.mine.length ? resTable(ov.mine, ['Test', 'Status', 'Score', ''], mineRow, { label: 'My tests and results' }) : empty('No tests yet', 'Open Tests/Exams to start your first one.', link('#/modes', 'Tests/Exams', 'btn pri'))),
     ov.taken.length ? card(h('h2', { text: 'Tests I took by link' }), resTable(ov.taken, ['Test', 'Status', 'Score', ''], takenRow, { label: 'Tests I took by link' })) : null);
 }
 /* ---------- Tests: five ways to start a test (v975) ----------
@@ -1497,7 +1497,7 @@ const MODES = [
   { k: 'sure', t: 'Must Solve / Similar Questions', d: 'Only the questions that came again and again in JEE, plus the sure-shot ones.', tags: ['High yield', 'All chapters or one'], tone: 'gold' },
   { k: 'custom', t: 'Create Your Practice Test', d: 'You decide the chapters, the source, the difficulty, the number of questions and the time.', tags: ['Your own mix', 'Any chapter'], tone: 'violet' },
   { k: 'full', t: 'Full Length Mock', d: 'A whole exam: chapters mixed, with the official duration, question count and marking.', tags: ['Official timing', 'All chapters'], tone: 'rose' }];
-const modeBanner = (kick, title, sub, ...actions) => h('section', { class: 'tx-banner' }, h('div', { class: 'tx-b-in' }, h('span', { class: 'tx-kick', text: kick }), h('h1', { text: title }), sub ? h('p', { text: sub }) : null), h('div', { class: 'tx-b-act' }, link('#/modes', '‹ All tests', 'btn tx-ghost'), actions));
+const modeBanner = (kick, title, sub, ...actions) => h('section', { class: 'tx-banner' }, h('div', { class: 'tx-b-in' }, h('span', { class: 'tx-kick', text: kick }), h('h1', { text: title }), sub ? h('p', { text: sub }) : null), h('div', { class: 'tx-b-act' }, link('#/modes', '‹ Tests/Exams', 'btn tx-ghost'), actions));
 async function pageModes(arg) {
   if (/^pyq(\/|$)/.test(arg)) return pagePersonal(arg);
   if (arg === 'custom') return modeCustom();
@@ -1507,7 +1507,7 @@ async function pageModes(arg) {
   /* every kind of test is open to every plan; only the choice of Non-PYQ or Mix questions inside a test is part of Premium */
   const free = isFree();
   let n = null; try { const c = await rpc('menu_counts'); n = c && c.personal; } catch (e) { n = null; }
-  show(head('Tests', 'Choose how you want to be tested. Every result stays in your own account.', P().role === 'student' ? link('#/reports', 'My Reports', 'btn pri') : link('#/personal', 'My Performance' + (n != null ? ' (' + n + ')' : ''), 'btn pri')),
+  show(head('Tests/Exams', 'Choose how you want to be tested. Every result stays in your own account.', P().role === 'student' ? link('#/reports', 'My Reports', 'btn pri') : link('#/personal', 'My Performance' + (n != null ? ' (' + n + ')' : ''), 'btn pri')),
     free ? h('p', { class: 'pt-hint', html: 'Every test is free. Free accounts use previous year questions (PYQ); <a href="#/membership">Premium</a> adds Non-PYQ and Mix questions.' }) : null,
     h('div', { class: 'tx-grid' }, MODES.map((m, i) => h('a', { class: 'tx-card tx-' + m.tone + (i < 3 ? ' tx-top' : ' tx-low'), href: '#/modes/' + m.k, 'aria-label': m.t },
         h('span', { class: 'tx-ic', html: TXI[m.k] }), h('h2', { text: m.t }), h('p', { text: m.d }),
@@ -2496,11 +2496,13 @@ function runExam(d) {
       if (window.AvantiOpts && input.classList && input.classList.contains('ex-opts')) { const el = input; requestAnimationFrame(() => { try { window.AvantiOpts.layout(el); } catch (e) { /* the built-in layout stays */ } }); }   /* the shared option layout (4 in a row, 2x2 or one per row) */
       return input;
     };
-    if (q0.sec) { const inSec = qs.filter(z => z.sec === q0.sec), k = inSec.indexOf(q0) + 1;
-      main.append(h('div', { class: 'ex-sech', role: 'heading', 'aria-level': '2' }, h('b', { text: secLabel(q0) }), h('span', { text: 'Question ' + k + ' of ' + inSec.length + ' in this section' + (+q0.mx ? ' \u00b7 attempt any ' + q0.mx : '') }))); }
-    main.append(h('div', { class: 'ex-qh' }, h('strong', { text: 'Question ' + (X.cur + 1) + ' of ' + qs.length }), badge(q.sj ? 'Subjective' : isParaText(q.q) ? 'Para' : /^[1-4]$/.test(String(q.sec || '')) ? secLabel(q) : (q.sec ? (/^section\b/i.test(String(q.sec)) ? q.sec : 'Section ' + q.sec) + ' · ' : '') + (q.type === 'WRITTEN' ? 'Written question' : q.type === 'MSQ' ? 'MSQ: one or more correct' : q.type === 'Numerical' ? 'Numerical answer' : q.type === 'SUBJ' ? 'Written question: pick the final answer' : 'MCQ: one correct')),
-      h('span', { class: 'pt-hint', text: (q.mc != null && +q.mc === 0) ? 'Not auto-marked' : '+' + num(q.mc != null ? q.mc : d.marks_correct, 2) + (() => { const w = q.mw != null ? +q.mw : (q.type === 'MCQ' ? +d.marks_wrong : 0); return w ? ' / −' + num(w, 2) : ''; })() + (q.mp ? ' · partial marks' : '') + (q0.mpp ? ' · step marks: tick every correct step, a wrong tick gives 0' : '') }),
-      X.qtEl = h('span', { class: 'ex-qtime', title: 'Time spent on this question', 'aria-label': 'Time on this question' })),
+    /* owner's order (27 Dec 2026): above a question only the section name, then "Question n of N" with its clock right beside it; no "Question k of n in this section", no type badge, no marks (they are in the instructions).
+       Two things a student cannot know otherwise stay: "attempt any 5" of a section, and that more than one option may be correct (when the section name does not say it) */
+    const secT = q0.sec ? secLabel(q0) : '';
+    if (secT) main.append(h('div', { class: 'ex-sech', role: 'heading', 'aria-level': '2' }, h('b', { text: secT }), +q0.mx ? h('span', { text: 'Attempt any ' + q0.mx }) : ''));
+    main.append(h('div', { class: 'ex-qh' }, h('strong', { text: 'Question ' + (X.cur + 1) + ' of ' + qs.length }),
+      X.qtEl = h('span', { class: 'ex-qtime', title: 'Time spent on this question', 'aria-label': 'Time on this question' }),
+      q.type === 'MSQ' && !/one or more/i.test(secT) ? badge('One or more correct') : '', q0.mpp ? h('span', { class: 'pt-hint', text: 'Step marks: tick every correct step, a wrong tick gives 0' }) : ''),
       locked(q0) ? h('p', { class: 'pt-note ex-lock', role: 'status', text: 'You have already answered ' + q0.mx + ' questions of this section, and only ' + q0.mx + ' are allowed. To answer this one, open an answered question of this section and press Clear response.' }) : '',
       ...(q0.alt ? [h('div', { class: 'ex-half' }, h('b', { class: 'ex-halfl', text: 'Question (A)' }), h('div', { class: 'ex-q', html: qText(q0.q, true) }), figure(q0.f) || '', buildInput(q0, 'A')),
         h('div', { class: 'ex-or', role: 'separator' }, h('b', { text: 'OR' }), h('span', { text: 'Answer only one of the two. Answering one clears the other.' })),

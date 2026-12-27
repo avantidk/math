@@ -208,7 +208,7 @@ const homeItems = active => [
   { label: 'PYQs', icon: IC.clock, hash: 'd/pyq', active: active === 'pyq' },
   { label: 'Non-PYQs', icon: IC.list, hash: 'd/np', active: active === 'np', off: false },
   { label: 'DPPs/Exercises', icon: IC.test, hash: 'd/dpp', active: active === 'dpp' },
-  { label: 'Tests', icon: IC.grid, hash: '/modes', active: active === 'tests' },
+  { label: 'Tests/Exams', icon: IC.grid, hash: '/modes', active: active === 'tests' },
   { label: 'Handouts', icon: IC.list, hash: 'd/handouts', active: active === 'ho' },
   { label: 'Bookmarked Qs', icon: IC.mark, hash: 'd/bookmarks', active: active === 'bookmarks' },
   { label: 'Test History', icon: IC.test, hash: 'd/history', active: active === 'history' }
@@ -409,7 +409,7 @@ function viewHome() {
     card('#2450c8', IC.clock, 'PYQs', 'Real papers, chapter by chapter', num(pyq.length) + ' questions', { go: 'd/pyq' }),
     card('#d9961a', IC.list, 'Non-PYQs', 'Practice from books and sheets', num(np.length) + ' questions', { go: 'd/np' }),
     card('#7c3aed', IC.test, 'DPPs/Exercises', 'BB Ex, Ln DY, Ln Ex and more', 'Daily practice', { go: 'd/dpp', lock }),
-    card('#e11d48', IC.grid, 'Tests', 'Mock tests and your own tests', '5 test types', { href: '#/modes' }),
+    card('#e11d48', IC.grid, 'Tests/Exams', 'Mock tests and your own tests', '5 test types', { href: '#/modes' }),
     card('#16a06a', IC.mark, 'Handouts', 'Handwritten revision notes', 'Class 11 and 12', { go: 'd/handouts' }),
     card('#0891b2', IC.mark, 'Bookmarks', 'Questions you marked', num(D.sum.bookmarks.length) + ' saved', { go: 'd/bookmarks' }));
   const prog = h('section', { class: 'dh-box' }, h('div', { class: 'dh-bh' }, h('h3', { text: 'Your progress' }), h('small', { text: 'from submitted tests' })),
@@ -453,7 +453,7 @@ function viewPortalPage(hs, r) {
   const tests = r === 'modes' || r === 'personal' || sub;
   document.querySelectorAll('.tb-menu .tb').forEach(x => x.setAttribute('aria-pressed', String(tests && x.dataset.k === 'tests')));
   const on = p => hs === p || hs.startsWith(p + '/');
-  if (tests) side({ back: sub || r === 'personal' || /^#\/modes\/./.test(hs) ? '/modes' : '', title: 'Tests', sub: 'Mock tests and your results', items: homeItems('tests') });
+  if (tests) side({ back: sub || r === 'personal' || /^#\/modes\/./.test(hs) ? '/modes' : '', title: 'Tests/Exams', sub: 'Mock tests and your results', items: homeItems('tests') });
   else side({ back: '', title: 'My account', sub: 'Profile, plan and results', items: [
     { label: 'Edit profile', icon: IC.grid, hash: '/profile', active: on('#/profile') },
     { label: 'Membership', icon: IC.mark, hash: '/membership', active: on('#/membership') },

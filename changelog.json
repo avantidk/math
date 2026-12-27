@@ -1,5 +1,15 @@
 [
   {
+    "v": "1237",
+    "date": "27 Dec 2026",
+    "items": [
+      "The Tests menu is now called Tests/Exams",
+      "Test screen: only the section name, the question number and the clock of the question beside it; the grey band at the right edge on phones is gone",
+      "Question lists: Assertion-Reason questions no longer show ** and are bold only in their labels",
+      "Similar shown once: short questions asked in several sets are recognised too"
+    ]
+  },
+  {
     "v": "1236",
     "date": "27 Dec 2026",
     "items": [

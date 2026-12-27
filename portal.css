@@ -272,8 +272,8 @@ body.ex-on { overflow: hidden; }
 }
 @media (max-width: 760px) {
   .ex-body { grid-template-columns: 1fr; }
-  .ex-side { position: fixed; right: 0; top: 0; bottom: 0; width: min(320px, 88vw); z-index: 950; transform: translateX(100%); transition: transform .2s ease; box-shadow: -10px 0 30px rgba(0,0,0,.25); }
-  .ex.pal-open .ex-side { transform: none; }
+  .ex-side { position: fixed; right: 0; top: 0; bottom: 0; width: min(320px, 88vw); z-index: 950; transform: translateX(100%); transition: transform .2s ease; }   /* no shadow while it is closed: it showed as a grey band at the right edge */
+  .ex.pal-open .ex-side { transform: none; box-shadow: -10px 0 30px rgba(0,0,0,.25); }
   .ex-palbtn { display: inline-flex; }
   .ex-title { flex: 1 1 0; min-width: 0; order: -1; }
   .ex-saved { order: -1; flex: none; font-size: 11px; }
@@ -426,7 +426,7 @@ html body .tb-drop a.pf-up:hover, .pf-up:hover, .pf-up:focus-visible { box-shado
 .pf-count { color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
 .pf-ver { padding: 8px 14px 4px; font-size: 11.5px; color: var(--muted); text-align: right; letter-spacing: .02em; }
 /* per-question timer, worksheet actions, share box, drop-down menus */
-.ex-qtime { margin-left: auto; font: 700 13px/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 6px 10px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ex-qtime { font: 700 13px/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 6px 10px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .pt-wsact { justify-content: flex-start; }
 .btn.pt-split { gap: 8px; }
 .pt-caret { font-size: 12px; opacity: .7; margin-left: 2px; }
@@ -448,7 +448,6 @@ html body .tb-drop a.pf-up:hover, .pf-up:hover, .pf-up:focus-visible { box-shado
 .pt-sharefile b { overflow-wrap: anywhere; color: var(--ink); }
 .pt-sharefile small { color: var(--muted); font-size: 12px; }
 .pt-share .pt-actions .btn { gap: 8px; }
-@media (max-width: 560px) { .ex-qtime { margin-left: 0; } }
 /* footer: only the website version (clickable); the Question Bank version is hidden */
 #appFootVer { display: none !important; }
 .app-foot .af-click { cursor: pointer; font-weight: 600; }
