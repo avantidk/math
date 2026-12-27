@@ -1530,9 +1530,10 @@ const DPP_BOOKS = [
   { k: 'Ln Ex', sub: 'Exercise sheets, level by level', tone: '#7c3aed' }, { k: 'Cg ill', sub: 'Worked illustrations', tone: '#b45309' },
   { k: 'Cg Ex', sub: 'Exercise sheets', tone: '#db2777' }, { k: 'Cg Concept App Ex', sub: 'Concept application exercises', tone: '#65a30d' }, { k: 'Cg DPPs', sub: 'Daily practice problems', tone: '#0891b2' }];
 function sheetOf(q) {   /* the same sheets as sheetOf() in dash.js */
-  if (q.pb === 'Cg ill') return /^CG-/.test(q.i) ? { no: 1, label: 'Illustrations' } : null;
-  if (q.pb === 'Cg Concept App Ex' || q.pb === 'Cg DPPs') { const m = (q.pb === 'Cg DPPs' ? /-DPP(\d+)-/ : /-CAE(\d+)-/).exec(q.i); return m ? { no: +m[1], label: (q.pb === 'Cg DPPs' ? 'DPP-' : 'CAE-') + (+m[1]) } : null; }
-  if (q.pb === 'Cg Ex') { const m = /-EX(SC|MC|LC|MM|NV)-/.exec(q.i), N = { SC: [1, 'Single Correct'], MC: [2, 'Multiple Correct'], LC: [3, 'Linked Comprehension'], MM: [4, 'Matrix Match'], NV: [5, 'Numerical Value'] }; return m ? { no: N[m[1]][0], label: N[m[1]][1] } : null; }
+  const pm = /^CG-[^-]+-(DET|MAT)-/.exec(q.i), pre = pm ? (pm[1] === 'DET' ? 'Det' : 'Mat') + ' \u00b7 ' : '', off = pm && pm[1] === 'MAT' ? 100 : 0;   /* 12M15 holds two Cengage chapters: Det and Mat sheets never share a number */
+  if (q.pb === 'Cg ill') return /^CG-/.test(q.i) ? { no: 1 + off, label: pre + 'Illustrations' } : null;
+  if (q.pb === 'Cg Concept App Ex' || q.pb === 'Cg DPPs') { const m = (q.pb === 'Cg DPPs' ? /-DPP(\d+)-/ : /-CAE(\d+)-/).exec(q.i); return m ? { no: +m[1] + off, label: pre + (q.pb === 'Cg DPPs' ? 'DPP-' : 'CAE-') + (+m[1]) } : null; }
+  if (q.pb === 'Cg Ex') { const m = /-EX(SC|MC|LC|MM|NV)-/.exec(q.i), N = { SC: [1, 'Single Correct'], MC: [2, 'Multiple Correct'], LC: [3, 'Linked Comprehension'], MM: [4, 'Matrix Match'], NV: [5, 'Numerical Value'] }; return m ? { no: N[m[1]][0] + off, label: pre + N[m[1]][1] } : null; }
   const m = q.pb === 'Ln DY' ? /-DY(\d+)-/.exec(q.i) : q.pb === 'Ln Ex' ? /-O(\d+)-/.exec(q.i) : q.pb === 'BB Ex' ? /^BB-\d+-(\d+)-/.exec(q.i) : null;
   return m ? { no: +m[1], label: (q.pb === 'Ln DY' ? 'DY-' : 'Ex-') + (+m[1]) } : null;
 }

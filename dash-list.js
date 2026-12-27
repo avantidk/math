@@ -40,7 +40,7 @@ const srcLine = x => {
   if (x.source && x.source !== 'PYQ') {   /* practice questions (owner's coding, 29 Nov 2026): Ln.Ex.O1.Q16.Chapter name, BB.Ex1.Q3.Chapter name, Ln.DY3.Q1.Chapter name, Cg.Ex2.Q5.Chapter name, Cg.CAE3.Q4..., Cg.DPP4.Q13..., Cg.Ill.Q7... */
     const book = String(x.book || x.publisher || 'Practice'), id = String(x.id || ''), q = x.qno ? 'Q' + x.qno : '', chap = String(x.paper || '').split(' \u00b7 ')[1] || x.chapter || '';
     const CG = { 'Cg Ex': ['Cg.Ex', /-EX(SC|MC|LC|MM|NV)-/, { SC: 1, MC: 2, LC: 3, MM: 4, NV: 5 }], 'Cg Concept App Ex': ['Cg.CAE', /-CAE(\d+)-/], 'Cg DPPs': ['Cg.DPP', /-DPP(\d+)-/], 'Cg ill': ['Cg.Ill', null] };
-    if (CG[book]) { const c = CG[book], m = c[1] && c[1].exec(id); return [c[0] + (m ? (c[2] ? c[2][m[1]] : +m[1]) : ''), q, chap].filter(Boolean).join('.'); }
+    if (CG[book]) { const c = CG[book], m = c[1] && c[1].exec(id), pm = /^CG-[^-]+-(DET|MAT)-/.exec(id); return [(pm ? c[0].replace('Cg.', 'Cg.' + (pm[1] === 'DET' ? 'Det' : 'Mat') + '.') : c[0]) + (m ? (c[2] ? c[2][m[1]] : +m[1]) : ''), q, chap].filter(Boolean).join('.'); }   /* Cg.Det.DPP1.Q3..., Cg.Mat.CAE2.Q4... */
     if (book === 'Ln DY') { const m = /-DY(\d+)-/.exec(id); return ['Ln.DY' + (m ? +m[1] : ''), q, x.chapter || ''].filter(Boolean).join('.'); }
     if (book === 'BB Ex') { const m = /^BB-\d+-(\d+)-/.exec(id); return ['BB.Ex' + (m ? +m[1] : ''), q, chap].filter(Boolean).join('.'); }
     const m = /-O(\d+)-/.exec(id);

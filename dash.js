@@ -62,10 +62,13 @@ const SOURCES = [
 const SRC = Object.fromEntries(SOURCES.map(x => [x.k, x]));
 /* Cengage sheets: Cg ill = no sheets (chapter, then the questions); Cg Concept App Ex = one sheet per exercise (CAE-1 ...); Cg Ex = one sheet per question type; Cg DPPs = one sheet per DPP */
 const CG_EX = { SC: [1, 'Single Correct'], MC: [2, 'Multiple Correct'], LC: [3, 'Linked Comprehension'], MM: [4, 'Matrix Match'], NV: [5, 'Numerical Value'] };
+/* one bank chapter can hold two chapters of a Cengage book (12M15 = Determinants + Matrices, ids CG-12M15-DET-... / -MAT-...): each book chapter is its own group, and its sheets are named "Det · DPP-1", "Mat · CAE-2" */
+const CG_PART = { DET: ['Det', 'Determinants'], MAT: ['Mat', 'Matrices'] };
 function sheetOf(book, id, paper) {
-  if (book === 'Cg ill') return null;   /* the illustrations have no exercises: chapter, then straight to the questions */
-  if (book === 'Cg Concept App Ex' || book === 'Cg DPPs') { const m = (book === 'Cg DPPs' ? /-DPP(\d+)-/ : /-CAE(\d+)-/).exec(id); return m ? { no: +m[1], src: '', label: (book === 'Cg DPPs' ? 'DPP-' : 'CAE-') + (+m[1]) } : null; }
-  if (book === 'Cg Ex') { const m = /-EX(SC|MC|LC|MM|NV)-/.exec(id); return m ? { no: CG_EX[m[1]][0], src: '', label: CG_EX[m[1]][1] } : null; }
+  const pm = /^CG-[^-]+-(DET|MAT)-/.exec(id), pt = pm ? CG_PART[pm[1]] : null, pre = pt ? pt[0] + ' \u00b7 ' : '', cs = pt ? pt[1] : '';
+  if (book === 'Cg ill') return pt ? { no: 1, src: cs, label: pre + 'Illustrations' } : null;   /* the illustrations have no exercises: chapter, then straight to the questions */
+  if (book === 'Cg Concept App Ex' || book === 'Cg DPPs') { const m = (book === 'Cg DPPs' ? /-DPP(\d+)-/ : /-CAE(\d+)-/).exec(id); return m ? { no: +m[1], src: cs, label: pre + (book === 'Cg DPPs' ? 'DPP-' : 'CAE-') + (+m[1]) } : null; }
+  if (book === 'Cg Ex') { const m = /-EX(SC|MC|LC|MM|NV)-/.exec(id); return m ? { no: CG_EX[m[1]][0], src: cs, label: pre + CG_EX[m[1]][1] } : null; }
   const m = book === 'Ln DY' ? /-DY(\d+)-/.exec(id) : book === 'Ln Ex' ? /-O(\d+)-/.exec(id) : book === 'BB Ex' ? /^BB-\d+-(\d+)-/.exec(id) : null;
   if (!m) return null;
   /* Ln Ex keeps its own names (O-1 to O-4). Where one list holds two chapters of the book (for example Integration and Area Under the Curve), each chapter is its own sheet, so a sheet starts at its own Q1 */

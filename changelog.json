@@ -1,5 +1,14 @@
 [
   {
+    "v": "1245",
+    "date": "27 Dec 2026",
+    "items": [
+      "New practice questions in Matrices and Determinants: Cengage Algebra Chapter 12 Determinants and Chapter 13 Matrices, 639 questions: Cg ill (57 + 66 class illustrations), Cg Concept App Ex (51 + 50), Cg Ex (145 + 145: single correct, multiple correct, linked comprehension, matrix match, numerical value) and Cg DPPs (53 + 72), with the book's own numbering, answers and step-by-step solutions.",
+      "The two book chapters share one bank chapter, so every sheet says which one it is: \"Det · DPP-1\", \"Mat · CAE-2\", \"Det · Illustrations\" ...; the question labels read Cg.Det.DPP1.Q3 / Cg.Mat.CAE2.Q4.",
+      "Remarks about the book's printing were removed; where the book's key or a printed number was wrong the question or the answer was corrected. The three diagrams are drawn as sharp vector pictures."
+    ]
+  },
+  {
     "v": "1244",
     "date": "27 Dec 2026",
     "items": [
