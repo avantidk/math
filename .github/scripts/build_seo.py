@@ -379,7 +379,7 @@ def header(depth, up=None):
                  + item('resources/important-exams/', 'Important exams after Class 12', 'A roadmap of every maths-based exam') + '</div></div></div>')
     nav = (f'<a class="sh-dash" href="{up}dashboard">{grid_ico}<span>Dashboard</span></a>'
            + dd('Exams', f'{up}exams/', exams_panel) + dd('Resources', f'{up}resources/questions-analysis/', res_panel, 'rel')
-           + f'<a href="{up}#plans">Plans</a><a href="{up}contact/">Help</a>')
+           + f'<a href="{up}games/">Games</a><a href="{up}#plans">Plans</a><a href="{up}contact/">Help</a>')
     login = f'<a class="sb sb-pri when-out" data-login href="#login" rel="nofollow">Login</a>'
     user = (f'<div class="sh-user when-in"><div class="sh-pf"><a class="sh-av" data-av data-profile href="{up}dashboard#/profile" aria-label="Your account" aria-haspopup="true" aria-expanded="false">&nbsp;</a><div class="pfm" role="menu"></div></div></div>')
     burger = svg('<path d="M4 7h16M4 12h16M4 17h16"/>', 22)
@@ -398,7 +398,7 @@ def footer(depth, up=None, share=False):
     return f"""<footer class="sf"><div class="swrap">
 <div class="sf-grid">
 <div><img src="{up}img/ankit-logo-dark-sm.png?v={VER}" alt="अंक-IT Mathematics Dashboard logo" width="139" height="52"><p>Math practice for Class 11 and 12 and for JEE, KCET, NDA and IAT: a {BANK_N} question bank with full solutions, past papers from 2000, DPPs, handwritten handouts and NTA-style online tests.</p><p class="sf-h sf-fh">Follow us</p>{social_row('soc soc-foot')}{SHARE_FOOT if share else ''}</div>
-<div><p class="sf-h">Explore</p><ul><li><a href="{up}maths/">Math chapters</a></li><li><a href="{up}chapter-weightage/">Chapter weightage</a></li><li><a href="{up}question-papers">Question papers (PDF)</a></li><li><a href="{up}exams/">All exams</a></li><li><a href="{up}resources/questions-analysis/">Questions analysis</a></li><li><a href="{up}resources/paper-wise-analysis/">Paper wise analysis</a></li><li><a href="{up}resources/important-exams/">Important exams after Class 12</a></li><li><a href="{a("#features")}">Feature overview</a></li><li><a href="{a("#plans")}">Plans and pricing</a></li><li><a href="{a("#faq")}">Common questions</a></li></ul></div>
+<div><p class="sf-h">Explore</p><ul><li><a href="{up}maths/">Math chapters</a></li><li><a href="{up}chapter-weightage/">Chapter weightage</a></li><li><a href="{up}question-papers">Question papers (PDF)</a></li><li><a href="{up}exams/">All exams</a></li><li><a href="{up}games/">Maths games</a></li><li><a href="{up}resources/questions-analysis/">Questions analysis</a></li><li><a href="{up}resources/paper-wise-analysis/">Paper wise analysis</a></li><li><a href="{up}resources/important-exams/">Important exams after Class 12</a></li><li><a href="{a("#features")}">Feature overview</a></li><li><a href="{a("#plans")}">Plans and pricing</a></li><li><a href="{a("#faq")}">Common questions</a></li></ul></div>
 <div><p class="sf-h">Company</p><ul><li><a href="{up}about/">About us</a></li><li><a href="{up}contact/">Contact us</a></li><li><a href="{up}privacy/">Privacy policy</a></li><li><a href="{up}terms/">Terms of use</a></li><li><a href="{up}refund-policy/">Refund policy</a></li></ul></div>
 </div>
 <div class="sf-base"><span>&copy; 2026 अंक-IT Mathematics Dashboard</span><span>JEE Main · JEE Advanced · KCET · NDA · IAT · CUET-UG</span></div>
@@ -1392,6 +1392,41 @@ def free_page():
             + f'<main id="main" class="swrap fp-wrap"><p class="fp-lead">Choose an exam and take its latest math paper as a real timed test. No login is needed, and you see your score and the full solutions as soon as you submit.</p>{free_tiles()}</main>')
     return free_shell(page('Free Math Mock Test: Latest Papers | अंक-IT', 'Take the latest JEE Main, JEE Advanced, KCET, NDA, IAT, CBSE, ISC and CUET-UG math paper as a free timed test. No login needed, and your score at once.', SITE + '/free-paper', body, 0))
 
+# ---------- Games (owner's order, 27 Dec 2026): free for everybody without a login, saving a score needs an account. /games = the games dashboard (every game and "Your scores");
+# each game has its own page /games/<slug> (what it is, instructions, settings, Start Game, its scores). A new game = its page function, a row in GAMES and its own script (see games/games.js). ----------
+def games_shell(html, *scripts):
+    v = f'?v={VER}'
+    html = html.replace("style-src 'self';", "style-src 'self' 'unsafe-inline';").replace("connect-src https", "connect-src 'self' https")   # as in free_shell()
+    return html.replace('</head>', (f'<link rel="stylesheet" href="/katex-q.css{v}">\n' if scripts else '') + f'<link rel="stylesheet" href="/games/games.css{v}">\n' + ''.join(f'<script src="/{x}" defer></script>\n' for x in ('games/games.js' + v,) + scripts) + '</head>', 1)
+
+def tug_page(g):
+    n = len(json.load(open('games/l1.json', encoding='utf-8'))['q']); steps = [
+        ('Two teams, one rope', 'Stand on the left and the right of the board. Each team has its own four big buttons A, B, C and D at the bottom.'),
+        ('Read, solve, press', 'The question is in the upper half. The first team with the correct answer pulls the rope one step.'),
+        ('Wrong means out', 'A wrong answer puts your team out for that question, and the other team can still answer. So solve first, then press.'),
+        ('Pull the flag over your line', 'Five steps win the match at once. After the last question the team in the lead wins. A level match goes to a golden question.')]
+    how = ''.join(f'<li><b>{E(a)}</b><span>{E(b)}</span></li>' for a, b in steps)
+    crumbs = '<a href="/">Home</a> &rsaquo; <a href="/games">Games</a> &rsaquo; <span aria-current="page">Tug of War</span>'
+    body = f"""<section class="gm-hero"><div class="swrap"><nav class="pg-crumbs" aria-label="Breadcrumb">{crumbs}</nav><h1>Tug of War: Maths Game</h1><p>Two teams, one rope and easy maths questions from real CBSE, ISC, KCET and NDA papers. Play on the classroom smart board, or alone against the computer.</p><a class="sb sb-gold sb-lg" href="#setup">Play now</a></div><canvas id="tugPreview" role="img" aria-label="Two teams of students pulling a rope"></canvas></section>
+<main id="main" class="swrap gm-wrap">
+<section class="gm-card"><h2>How to play</h2><ol class="gm-how">{how}</ol>
+<ul class="gm-tips"><li><b>Power pull:</b> three correct answers in a row pull two steps.</li><li><b>Against the computer:</b> press the answer itself. A correct answer gives 10 points and up to 10 more for speed; a win gives 25.</li><li><b>Keyboard:</b> left team A S D F, right team J K L ; for the answers A to D. Alone: 1 to 4. P pauses the game.</li></ul></section>
+<section class="gm-card" id="setup"><h2>Set up your match</h2><div id="tugSetup"><p class="gm-mute">Loading the game&hellip;</p></div></section>
+<section class="gm-card"><h2>Your scores</h2><div data-scores="tug-of-war"></div></section>
+<section class="gm-card gm-about"><h2>About the questions</h2><p>All {n:,} questions are Level 1 (one idea, one or two steps) multiple choice questions of real past papers. Choose one exam or one chapter, or mix everything. After the match you see every question with its answer and a link to the full solution.</p></section></main>"""
+    ld = [crumb_ld(('Home', '/'), ('Games', '/games'), ('Tug of War', '/games/tug-of-war')), {'@context': 'https://schema.org', '@type': 'VideoGame', 'name': 'Tug of War: Maths Game', 'url': f'{SITE}/games/tug-of-war', 'image': f'{SITE}/img/games/tug-of-war.webp', 'gamePlatform': 'Web browser', 'applicationCategory': 'Game', 'operatingSystem': 'Any', 'isAccessibleForFree': True, 'inLanguage': LANG, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'INR'}}]
+    v = f'?v={VER}'
+    return games_shell(page('Tug of War Maths Game for Class 11, 12 | अंक-IT', 'Free maths tug of war for the classroom smart board: two teams answer easy CBSE, ISC, KCET and NDA questions and pull the rope. No login needed.', f'{SITE}/games/tug-of-war', body, 0, jsonld=ld),
+                       f'mathfit.js{v}', 'vendor/katex-0.16.22.min.js', 'vendor/katex-auto-render-0.16.22.min.js', f'opts.js{v}', f'games/tug-scene.js{v}', f'games/tug.js{v}')
+
+GAMES = [{'slug': 'tug-of-war', 'name': 'Tug of War', 'text': 'The first team with the correct answer pulls the rope. Pull the flag over your line to win.', 'tags': ('2 teams or 1 player', 'Smart board', 'Easy questions'), 'page': tug_page}]
+def games_page():
+    cards = ''.join(f'<a class="gm-game" href="/games/{g["slug"]}"><img src="/img/games/{g["slug"]}.webp?v={VER}" alt="" width="960" height="480"><span class="gm-gt"><b>{E(g["name"])}</b><span>{E(g["text"])}</span><small>{"".join(f"<i>{E(t)}</i>" for t in g["tags"])}</small><em>Play free &rarr;</em></span></a>' for g in GAMES)
+    body = (band('<a href="/">Home</a> &rsaquo; <span aria-current="page">Games</span>', 'Maths Games')
+            + f'<main id="main" class="swrap gm-wrap"><p class="gm-lead">Learn by playing, in the classroom or at home. Every game is free and needs no login. Log in only if you want to save your scores.</p><div class="gm-grid">{cards}<div class="gm-game gm-soon"><b>More games are coming</b><span>New games will appear here.</span></div></div>'
+            + '<section class="gm-card"><h2>Your scores</h2><div data-scores=""></div></section></main>')
+    return games_shell(page('Free Maths Games for Class 11 and 12 | अंक-IT', 'Free maths games for the classroom smart board and for home, with real CBSE, ISC, KCET and NDA questions. Play without a login; log in to save scores.', SITE + '/games', body, 0, [crumb_ld(('Home', '/'), ('Games', '/games'))]))
+
 def free_exam_page(f):
     P = json.load(open(f'free/{f["slug"]}.json', encoding='utf-8')); ex, sl = f['exam'], f['slug']; year = re.search(r'20\d\d', f['when']).group()
     h1 = f'{ex} Mathematics Exam - Without Login (NTA Style)'
@@ -1665,7 +1700,7 @@ def papers_hub_page():
     return page(title, desc, f'{SITE}/question-papers', body, 1, ld)
 
 def sitemap():
-    urls = [(SITE + '/', '1.0'), (SITE + '/maths/', '0.9'), (SITE + '/chapter-weightage/', '0.9'), (SITE + '/free-paper/', '0.8')] + [(f'{SITE}/free-paper/{f["slug"]}/', '0.8') for f in FREE] + [(url(c), '0.8') for c in CH] + [(SITE + '/exams/', '0.9'), (SITE + f'/{ANA}/', '0.8'), (SITE + '/resources/important-exams/', '0.8'), (SITE + '/resources/paper-wise-analysis/', '0.8')] + [(f'{SITE}/resources/paper-wise-analysis/{e[2]}/', '0.7') for e in EXAMS + CUET_IN] + [(exam_url(e), '0.9') for e in [CUET] + BOARDS] + ([(f'{SITE}/question-papers', '0.9')] if PAPERS else []) + [(exam_url(e), '0.9') for e in EXAMS] + [(f'{SITE}/{ANA}/{e[2]}/', '0.8') for e in CH_EXAMS] + [(f'{SITE}/{ANA}/{e[2]}/{ANY_SLUG[c]}/', '0.6') for e in CH_EXAMS for c in book(e[0])['chapters'] if not hidden(e, c)] + [(f'{SITE}/{p}/', '0.3') for p in ('about', 'contact', 'privacy', 'terms', 'refund-policy')]
+    urls = [(SITE + '/', '1.0'), (SITE + '/maths/', '0.9'), (SITE + '/chapter-weightage/', '0.9'), (SITE + '/free-paper/', '0.8'), (SITE + '/games/', '0.8')] + [(f'{SITE}/games/{g["slug"]}/', '0.8') for g in GAMES] + [(f'{SITE}/free-paper/{f["slug"]}/', '0.8') for f in FREE] + [(url(c), '0.8') for c in CH] + [(SITE + '/exams/', '0.9'), (SITE + f'/{ANA}/', '0.8'), (SITE + '/resources/important-exams/', '0.8'), (SITE + '/resources/paper-wise-analysis/', '0.8')] + [(f'{SITE}/resources/paper-wise-analysis/{e[2]}/', '0.7') for e in EXAMS + CUET_IN] + [(exam_url(e), '0.9') for e in [CUET] + BOARDS] + ([(f'{SITE}/question-papers', '0.9')] if PAPERS else []) + [(exam_url(e), '0.9') for e in EXAMS] + [(f'{SITE}/{ANA}/{e[2]}/', '0.8') for e in CH_EXAMS] + [(f'{SITE}/{ANA}/{e[2]}/{ANY_SLUG[c]}/', '0.6') for e in CH_EXAMS for c in book(e[0])['chapters'] if not hidden(e, c)] + [(f'{SITE}/{p}/', '0.3') for p in ('about', 'contact', 'privacy', 'terms', 'refund-policy')]
     body = ''.join(f'<url><loc>{u}</loc><priority>{p}</priority></url>\n' for u, p in urls)   # the dates are put in by stamp_sitemaps()
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}</urlset>\n'
 
@@ -1780,6 +1815,8 @@ def main():
     for folder, to, name in (('resources', f'{ANA}/', 'Resources'), ('most-important', 'most-important/jee-main/', 'Most Important Questions'), ('q', 'maths/', 'Math Questions'), ('qb', 'dashboard', 'Question Bank')):
         write(f'{folder}/index.html', redirect_page(to, 1, name))
     write('free-paper.html', free_page())
+    write('games.html', games_page())
+    for g in GAMES: write(f'games/{g["slug"]}.html', g['page'](g))
     for f in FREE: write(f'free-paper/{f["slug"]}/index.html', free_exam_page(f))
     write('sitemap.xml', sitemap())
     write('robots.txt', f'User-agent: *\nAllow: /\nDisallow: /qb/\nDisallow: /qbank\n\nSitemap: {SITE}/sitemap.xml\nSitemap: {SITE}/sitemap-q.xml\n')

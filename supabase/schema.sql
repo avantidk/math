@@ -2699,6 +2699,45 @@ begin
   on conflict (user_id, qid) do update set correct = excluded.correct, tries = public.practice_answers.tries + 1, updated_at = now();
 end $$;
 
+-- Games (/games; owner's order, 27 Dec 2026): anybody may play without a login; a signed-in person's matches are kept here. One table for every game.
+-- mode 'solo' = one player against the computer (points, won); 'teams' = two teams on one screen (only the result, in detail).
+-- The points are worked out in the browser, so they are for the player's own record only: never use them for ranks, marks or prizes.
+create table if not exists public.game_scores (
+  user_id    uuid not null references public.profiles(id) on delete cascade,
+  key        uuid not null,
+  game       text not null check (game ~ '^[a-z0-9-]{1,40}$'),
+  mode       text not null check (mode in ('solo', 'teams')),
+  points     integer not null default 0 check (points between 0 and 100000),
+  won        boolean,
+  detail     jsonb not null default '{}'::jsonb,
+  created_at timestamptz not null default now(),
+  primary key (user_id, key)
+);
+create index if not exists game_scores_user on public.game_scores (user_id, created_at desc);
+alter table public.game_scores enable row level security;
+revoke all on public.game_scores from anon, authenticated;
+
+-- saves one match; the same key sent twice (a retry) is saved once; at most 200 matches a day
+create or replace function public.save_game_score(p_key uuid, p_game text, p_mode text, p_points integer, p_won boolean, p_detail jsonb) returns void
+language plpgsql security definer set search_path = public as $$
+declare me uuid := auth.uid();
+begin
+  if me is null then raise exception 'Please sign in.'; end if;
+  if p_key is null or coalesce(p_game, '') !~ '^[a-z0-9-]{1,40}$' or coalesce(p_mode, '') not in ('solo', 'teams') or coalesce(p_points, 0) not between 0 and 100000
+     or jsonb_typeof(coalesce(p_detail, '{}'::jsonb)) <> 'object' or length(coalesce(p_detail, '{}'::jsonb)::text) > 1500 then raise exception 'This score cannot be saved.'; end if;
+  if (select count(*) from public.game_scores where user_id = me and created_at > now() - interval '1 day') >= 200 then raise exception 'Too many matches today.'; end if;
+  insert into public.game_scores (user_id, key, game, mode, points, won, detail)
+  values (me, p_key, p_game, p_mode, coalesce(p_points, 0), p_won, coalesce(p_detail, '{}'::jsonb)) on conflict (user_id, key) do nothing;
+end $$;
+
+-- the person's own record: of one game, or of all games together (p_game null)
+create or replace function public.my_game_scores(p_game text default null) returns json
+language sql stable security definer set search_path = public as $$
+  with s as (select * from public.game_scores where user_id = auth.uid() and (p_game is null or game = p_game))
+  select json_build_object('played', (select count(*) from s), 'won', (select count(*) from s where won), 'best', (select coalesce(max(points), 0) from s where mode = 'solo'),
+    'last', coalesce((select json_agg(x) from (select game, mode, points, won, detail, created_at as at from s order by created_at desc limit 10) x), '[]'::json));
+$$;
+
 -- Dashboard numbers: a question is correct if it was right in a submitted test or when practising; wrong if answered wrong; 's' if it was only left blank in a test.
 create or replace function public.dash_summary() returns json
 language sql stable security definer set search_path = public as $$
@@ -3183,6 +3222,7 @@ grant execute on function public.plan_of(public.profiles), public.my_plan(), pub
   public.submit_qb_report(text, text), public.qb_reports_list(), public.qb_report_resolve(uuid),
   public.my_attempts(), public.my_tests(), public.list_schools(), public.is_premium_teacher(), public.price_paise(text),
   public.teacher_add_student(jsonb), public.teacher_add_students(jsonb), public.teacher_update_student(uuid, text, jsonb),
+  public.save_game_score(uuid, text, text, integer, boolean, jsonb), public.my_game_scores(text),
   public.record_practice(text, boolean), public.claim_session(text), public.session_ok(), public.admin_locked_avanti(), public.admin_unlock_avanti(text), public.usol_uploads_today(), public.school_students(text), public.admin_all_students(), public.student_attempts(uuid), public.is_admin(), public.admin_teachers(),
   public.request_school_change(text), public.admin_school_requests(), public.admin_school_request(uuid, text, text, text),
   public.admin_set_teacher_school(uuid, text, text, text), public.admin_update_teacher(uuid, text, text), public.admin_pending_students(),

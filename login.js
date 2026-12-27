@@ -52,7 +52,7 @@
   var picked = '';   /* Teacher or Student as chosen in the open pop-up */
   var root = null, api = { after: null }, lastFocus = null;
   function close(signedIn) {
-    if (signedIn !== true && /^#(d\/q\/|\/membership$)/.test(store.get(NEXT_KEY) || '')) store.set(NEXT_KEY, null);   /* closed without signing in: the question link is not kept for a later sign-in */
+    if (signedIn !== true && /^(#(d\/q\/|\/membership$)|\/games)/.test(store.get(NEXT_KEY) || '')) store.set(NEXT_KEY, null);   /* closed without signing in: the question link is not kept for a later sign-in */
     if (root) root.hidden = true; document.body.classList.remove('lm-open'); if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) { /* the page may have changed */ } } lastFocus = null; }
   /* keep Tab inside the pop-up while it is open */
   function trap(e) {
@@ -170,7 +170,7 @@
       } }));
     var dialog = h('div', { class: 'lm-dialog' },
       h('button', { type: 'button', class: 'lm-x', 'aria-label': 'Close', text: '×', onclick: close }),
-      h('img', { class: 'lm-logo', src: base + 'img/ankit-logo-light.png?v=1245', alt: 'अंक-IT Mathematics', width: 220, height: 81 }),
+      h('img', { class: 'lm-logo', src: base + 'img/ankit-logo-light.png?v=1246', alt: 'अंक-IT Mathematics', width: 220, height: 81 }),
       h('h2', { id: 'lmTitle', text: 'Log in or register' }),
       h('p', { class: 'lm-sub', text: 'New here? Continue with Google' + (DISCORD_ON ? ', Discord' : '') + (TELEGRAM_BOT_ID ? ' or Telegram' : '') + ' and your account is created for you.' }),
       h('div', { class: 'lm-free', role: 'note' }, h('b', { text: 'Free when you sign up' }), h('span', { text: 'Practise chapter-wise JEE, KCET, NDA and IAT PYQs, attempt Previous Year Papers, bookmark key problems and track your accuracy. No payment needed.' })),
@@ -199,7 +199,7 @@
     var de = document.documentElement, cred = null, raw;
     if (!('IdentityCredential' in window) || !navigator.credentials || !(window.crypto && crypto.subtle)) return;
     if (window.top !== window.self || de.classList.contains('signed-in') || de.classList.contains('embed')) return;
-    if (/^\/free-paper/.test(location.pathname)) return;   /* the free test needs no login: no box over it (and no jump to the dashboard in the middle) */
+    if (/^\/(free-paper|games\/)/.test(location.pathname)) return;   /* the free test and the games need no login: no box over them (and no jump to the dashboard in the middle) */
     if (/[?&](code|error_description)=/.test(location.search) || /^#tgAuthResult=/.test(location.hash)) return;   /* another sign-in is being finished */
     try {
       raw = hex(crypto.getRandomValues(new Uint8Array(32)));
@@ -238,7 +238,7 @@
     store.set('avanti-md-menu', null);
     location.href = base;
   };
-  api.open = open; api.close = close;
+  api.open = open; api.close = close; api.client = getSb;   /* client: the games save scores with it (games/games.js) */
   window.AvantiLogin = api;
   /* /?login=1 (sent by the dashboard when nobody is signed in) and test links open the pop-up straight away */
   (function () {

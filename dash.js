@@ -38,6 +38,7 @@ const IC = {
   clock: svg('<path d="M3.5 12a8.5 8.5 0 1 0 3-6.5"/><path d="M3 4v4.5h4.5"/><path d="M12 8v4.2l2.8 1.8"/>'),
   list: svg('<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 5.5h1.5v3M4 11h2l-2 2.4h2M4 16.5h2v1.5H4v1.5h2"/>'),
   mark: svg('<path d="M6 3.5h12v17l-6-4.2-6 4.2z"/>'),
+  game: svg('<path d="M7.5 7h9a5 5 0 0 1 5 5.4l-.4 3.3a2.6 2.6 0 0 1-4.7 1.1L15 15H9l-1.4 1.8a2.6 2.6 0 0 1-4.7-1.1l-.4-3.3A5 5 0 0 1 7.5 7z"/><path d="M8 9.6v3M6.5 11.1h3M15.5 10.2h.01M17.3 12.2h.01"/>'),
   test: svg('<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4"/>'),
   all: svg('<path d="M4 5h16M4 10h16M4 15h10"/><path d="m15 18 2 2 4-4.5"/>'),
   back: svg('<path d="M19 12H5"/><path d="m11 6-6 6 6 6"/>'),
@@ -221,6 +222,7 @@ const homeItems = active => [
   { label: 'DPPs/Exercises', icon: IC.test, hash: 'd/dpp', active: active === 'dpp' },
   { label: 'Tests/Exams', icon: IC.grid, hash: '/modes', active: active === 'tests' },
   { label: 'Handouts', icon: IC.list, hash: 'd/handouts', active: active === 'ho' },
+  { label: 'Games', icon: IC.game, href: '/games' },
   { label: 'Bookmarked Qs', icon: IC.mark, hash: 'd/bookmarks', active: active === 'bookmarks' },
   { label: 'Test History', icon: IC.test, hash: 'd/history', active: active === 'history' }
 ];

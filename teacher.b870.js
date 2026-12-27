@@ -1999,12 +1999,12 @@ function themeInit() { let m = null; try { m = localStorage.getItem(THEME_KEY); 
 function themeToggle() { const m = themeNow() === 'dark' ? 'light' : 'dark'; themeApply(m); try { localStorage.setItem(THEME_KEY, m); } catch (e) { /* optional */ } }
 const GUIDE_HTML = () => `
 <p class="gd-lead">The Mathematics Dashboard is अंक-IT's one place for JEE Maths practice: previous year questions (PYQs) with solutions, practice questions, DPPs, handwritten handouts and online tests with reports. It also covers KCET, NDA and IAT papers.</p>
-<nav class="gd-toc" aria-label="Guide sections"><a href="#gd-start">Getting started</a><a href="#gd-plans">Free and Premium</a><a href="#gd-home">Dashboard</a><a href="#gd-pyq">PYQs</a><a href="#gd-np">Non-PYQs</a><a href="#gd-dpp">DPPs</a><a href="#gd-test">Tests/Exams</a><a href="#gd-take">Taking a test</a><a href="#gd-rep">Reports and answers</a><a href="#gd-ho">Handouts</a><a href="#gd-dates">Exam dates</a><a href="#gd-exp">Downloads</a><a href="#gd-tips">Tips</a></nav>
+<nav class="gd-toc" aria-label="Guide sections"><a href="#gd-start">Getting started</a><a href="#gd-plans">Free and Premium</a><a href="#gd-home">Dashboard</a><a href="#gd-pyq">PYQs</a><a href="#gd-np">Non-PYQs</a><a href="#gd-dpp">DPPs</a><a href="#gd-games">Games</a><a href="#gd-test">Tests/Exams</a><a href="#gd-take">Taking a test</a><a href="#gd-rep">Reports and answers</a><a href="#gd-ho">Handouts</a><a href="#gd-dates">Exam dates</a><a href="#gd-exp">Downloads</a><a href="#gd-tips">Tips</a></nav>
 <h3 id="gd-start">Getting started</h3>
 <ul>
 <li><b>Sign in</b> with Google, or with your Student ID if you are an Avanti student. Your choice of Student or Teacher is saved the first time you sign in.</li>
 <li><b>One computer, one phone and one tablet at a time.</b> Your account can be open on one of each at the same time. If you sign in on another device of the same kind (for example a second phone), the older one is signed out. Teachers' schools are approved by अंक-IT before students and tests become visible.</li>
-<li><b>Top bar:</b> Dashboard, PYQs, DPPs, Tests/Exams and Handouts. The round icon on the right is your profile menu (profile, membership, My Performance, tests, students, help and logout). The home icon opens the public home page, the question mark opens this guide, and the moon/sun switches light and dark.</li>
+<li><b>Top bar:</b> Dashboard, PYQs, DPPs, Tests/Exams, Handouts and Games. The round icon on the right is your profile menu (profile, membership, My Performance, tests, students, help and logout). The home icon opens the public home page, the question mark opens this guide, and the moon/sun switches light and dark.</li>
 <li><b>Exam countdown:</b> the days left for JEE Main and JEE Advanced are on your dashboard and at the top of the home page.</li>
 </ul>
 <h3 id="gd-plans">Free, Premium and Avanti</h3>
@@ -2043,6 +2043,8 @@ const GUIDE_HTML = () => `
 <li><b>Chapterwise DPPs</b> from BB Ex, Ln DY, Ln Ex and more, for PYQs and for Non-PYQs.</li>
 <li><b>Own DPP Maker:</b> pick chapters and subtopics, choose the sources (books and PYQs), set the toughness (easy, mixed, tough) and the mix of practice and PYQs. The sheet is made as A4 pages with live preview; turn on Answer Key and Explanation, shuffle, then download, print or share.</li>
 </ul>
+<h3 id="gd-games">Games</h3>
+<p>Games are free for everybody, also without a login: <b>Tug of War</b> for two teams on one screen (made for the classroom smart board) or for one player against the computer, with easy (L1) questions of CBSE, ISC, KCET and NDA papers. Log in to save your scores.</p>
 <h3 id="gd-test">Tests/Exams</h3>
 <p>Open Tests/Exams. Every test has marks and instructions shown before you start, and your result stays in your own account.</p>
 <ul>

@@ -293,6 +293,7 @@ async function start() {
     return;
   }
   const next = store.get(NEXT_KEY); store.set(NEXT_KEY, null);
+  if (/^\/games(\/[a-z0-9-]+)?$/.test(next || '') && !location.hash) { location.replace(next); return; }   /* signed in to save the score of a game: back to that game */
   if (next && !location.hash) history.replaceState(null, '', location.pathname + next);
   $('#auth').hidden = true; $('#auth').textContent = '';
   $('#app').hidden = false; document.documentElement.classList.remove('to-app');

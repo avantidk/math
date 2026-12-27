@@ -1,5 +1,16 @@
 [
   {
+    "v": "1246",
+    "date": "27 Dec 2026",
+    "items": [
+      "New menu item \"Games\" on the website and in every dashboard: maths games that everybody can play free, without a login. A login (free) is needed only to save the scores.",
+      "First game: Tug of War. The question stands in the upper half, two teams pull the rope in the lower half; the first correct answer pulls, a wrong answer lets the other team try. Teams: Boys vs Girls, JEE vs KCET, Centre vs State and more, or your own team names; one player can also play against the computer.",
+      "1,083 easy (Level 1) questions from CBSE, ISC, KCET and NDA past papers; choose the exam, the chapter, the number of questions and the time. After the match every question is shown with its answer and a link to the full solution.",
+      "Start Game opens the game in full window, with large text and large answer buttons for both teams, made for the classroom smart board.",
+      "The Games page keeps your scores and is ready for more games."
+    ]
+  },
+  {
     "v": "1245",
     "date": "27 Dec 2026",
     "items": [
