@@ -924,7 +924,7 @@ function mfill(id, items, sel, set, noun, o) {
   return cur;
 }
 const msel = (id, noun) => h('div', { class: 'msel', id },
-  h('button', { type: 'button', class: 'mbtn', 'aria-expanded': 'false', onclick: e => { const b = e.currentTarget, o = b.getAttribute('aria-expanded') !== 'true'; document.querySelectorAll('.msel .mbtn').forEach(x => { x.setAttribute('aria-expanded', 'false'); x.parentNode.classList.remove('open'); }); b.setAttribute('aria-expanded', String(o)); b.parentNode.classList.toggle('open', o); } }, h('span', { class: 'mt', text: 'Pick ' + noun }), h('span', { class: 'mcar', 'aria-hidden': 'true', text: '\u25be' })),
+  h('button', { type: 'button', class: 'mbtn', 'aria-expanded': 'false', onclick: e => { const b = e.currentTarget, o = b.getAttribute('aria-expanded') !== 'true'; document.querySelectorAll('.msel .mbtn').forEach(x => { x.setAttribute('aria-expanded', 'false'); x.parentNode.classList.remove('open'); }); b.setAttribute('aria-expanded', String(o)); b.parentNode.classList.toggle('open', o); const mp = b.parentNode.querySelector('.mp'); if (mp) { mp.style.marginLeft = ''; if (o && getComputedStyle(mp).position === 'absolute') { const over = mp.getBoundingClientRect().right - (document.documentElement.clientWidth - 10); if (over > 0) mp.style.marginLeft = -over + 'px'; } } } }, h('span', { class: 'mt', text: 'Pick ' + noun }), h('span', { class: 'mcar', 'aria-hidden': 'true', text: '\u25be' })),
   h('div', { class: 'mp' },
     h('div', { class: 'mq' },
       h('button', { type: 'button', class: 'mlink', 'data-act': 'mall', 'data-k': id, text: 'Select all' }),

@@ -101,7 +101,7 @@ function load() {
       const isP = x.s === 'P';
       const bk = isP ? '' : x.bk, sh = isP ? null : sheetOf(bk, x.i, x.p), sk = x.cc + '|' + bk + '|' + (sh ? sh.src : ''); if (!isP && !srcAt.has(sk)) srcAt.set(sk, at);
       D.rows.push({ id: x.i, P: isP, ex: isP ? (EXAM_OF_BANK[x.ex] || null) : null, y: isP ? x.y || null : null, ch: x.cc, tp: x.tp || '', tc: x.tc || '', d: x.d, ok: !!x.g && !!TESTABLE[x.t], bk, shl: sh ? sh.label : '', src: sh ? sh.src || '' : '', shn: sh ? sh.no : 0,
-        ty: x.t || 'MCQ', qn: +x.n || 0, pa: !!x.pa, mx: !!x.mx, ps: isP ? x.ps || '' : '', sec: x.sec || '', dk: isP ? dateKey(x) : 0, so: isP ? 0 : srcAt.get(sk) });
+        ty: x.t || 'MCQ', qn: +x.n || 0, pa: !!x.pa, mx: !!x.mx, rp: x.rp || 0, ps: isP ? x.ps || '' : '', sec: x.sec || '', dk: isP ? dateKey(x) : 0, so: isP ? 0 : srcAt.get(sk) });
     });
     D.byId = new Map(D.rows.map(r => [r.id, r]));
     D.rows.forEach(r => { if (r.y && r.y > D.maxYear) D.maxYear = r.y; });

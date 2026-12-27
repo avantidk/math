@@ -90,17 +90,27 @@ const figures = (env, ids) => Promise.resolve(env.content.figures ? env.content.
 let openMenu = null;
 document.addEventListener('click', e => { if (openMenu && !openMenu.box.contains(e.target)) { openMenu.close(); } });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && openMenu) openMenu.close(); });
+/* a filter list opens right under its button on every screen (above it when there is no room below), never at the bottom of the phone; it belongs to the page and scrolls with it */
+function placePop(btn, panel) {
+  if (panel.classList.contains('dl-rpop')) return;   /* the three-line menu of a question places itself */
+  const s = panel.style; s.left = '0'; s.right = 'auto'; s.top = 'calc(100% + 6px)'; s.bottom = 'auto'; s.maxHeight = ''; s.minWidth = Math.max(btn.offsetWidth, 200) + 'px';
+  const vw = document.documentElement.clientWidth, vh = window.innerHeight, r = btn.getBoundingClientRect(), below = vh - r.bottom - 14, up = r.top - 80, over = r.left + panel.offsetWidth - (vw - 10);
+  if (over > 0) s.left = -Math.min(over, Math.max(0, r.left - 10)) + 'px';
+  if (panel.offsetHeight > below && up > below) { s.top = 'auto'; s.bottom = 'calc(100% + 6px)'; s.maxHeight = Math.min(380, up) + 'px'; }
+  else s.maxHeight = Math.max(180, Math.min(380, below)) + 'px';
+}
 function menu(label, build) {   /* build(panel, refreshLabel) fills the panel; returns the button box */
   const box = h('div', { class: 'dl-menu' }), btn = h('button', { type: 'button', class: 'dl-fbtn', 'aria-haspopup': 'true', 'aria-expanded': 'false' }, h('span', { class: 'dl-fl', text: label }), h('span', { html: ICON.caret })), panel = h('div', { class: 'dl-pop', hidden: true });
   const api = { box, close() { panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); if (openMenu === api) openMenu = null; }, setLabel(t, on) { btn.firstChild.textContent = t; btn.classList.toggle('on', !!on); } };
-  btn.addEventListener('click', e => { e.stopPropagation(); if (!panel.hidden) { api.close(); return; } if (openMenu) openMenu.close(); panel.hidden = false; btn.setAttribute('aria-expanded', 'true'); openMenu = api; });
+  btn.addEventListener('click', e => { e.stopPropagation(); if (!panel.hidden) { api.close(); return; } if (openMenu) openMenu.close(); panel.hidden = false; placePop(btn, panel); btn.setAttribute('aria-expanded', 'true'); openMenu = api; });
   box.append(btn, panel); build(panel, api); return box;
 }
 
 /* ---------- the list ---------- */
 function render(env, o) {
   const { D, A, main } = env, pool = o.rows, res = () => D.sum.results;
-  const F = { hide: false, rep: '', years: new Set(), status: '', lv: new Set(), types: new Set(), sort: o.seqOrder ? 'seq' : o.pickOrder ? 'pick' : 'new', extra: {} };
+  const REP0 = 'once';   /* owner's order (27 Dec 2026): "Show similar once" is the default everywhere; the student can change it */
+  const F = { hide: false, rep: REP0, years: new Set(), status: '', lv: new Set(), types: new Set(), sort: o.seqOrder ? 'seq' : o.pickOrder ? 'pick' : 'new', extra: {} };
   (o.filters || []).forEach(f => { F.extra[f.key] = new Set(); });
   const TYPE_ORD = ['MCQ', 'MSQ', 'Numerical', 'Matching', 'Para', 'Subjective'];
   const typeOf = r => { const t = r.ty || 'MCQ'; return t === 'Comprehension' || r.pa ? 'Para' : t; };   /* from the index (pa: a "Para:" question) */
@@ -111,20 +121,15 @@ function render(env, o) {
   const att = st => st === 'c' || st === 'w', solved = pool.filter(r => att(res()[r.id])).length, right = pool.filter(r => res()[r.id] === 'c').length;
 
   /* "Show repeated questions": only the questions asked again in another paper (hand-made links of must.json, and the same text found in the papers loaded so far) */
-  const isRep = r => (env.links ? env.links(r.id).length > 0 : false) || repeatsOf(r.id).length > 0;
-  /* "Show repeated once": of the copies of one question only the oldest paper's copy stays (by exam date; the first one loaded if the date is the same); the other copies and nothing else are hidden */
-  const copiesOf = id => { const set = new Set([String(id)]), x = REP_REC.get(String(id)); if (x) (REP.get(repKey(x)) || []).forEach(o => set.add(String(o))); (env.links ? env.links(id) : []).forEach(y => { if (y && y.id != null) set.add(String(y.id)); }); return set; };
-  const ageOf = id => { const q = env.D && env.D.byId ? env.D.byId.get(String(id)) : null; return q ? (q.dk || (q.y || 0) * 1e3) || 1e12 : 1e12; };
-  const onceCache = new Map();
-  const keepOnce = r => {
-    if (!isRep(r)) return true;
-    if (!onceCache.has(r.id)) { let best = String(r.id); copiesOf(r.id).forEach(i => { const a = ageOf(i), b = ageOf(best); if (a < b || (a === b && i < best)) best = i; }); onceCache.set(r.id, best); }
-    return onceCache.get(r.id) === String(r.id);
-  };
+  const isRep = r => !!r.rp || (env.links ? env.links(r.id).length > 0 : false) || repeatsOf(r.id).length > 0;
+  /* "Show similar once": of the copies of ONE question (r.rp, the group number of the index: split_content.py copies()) only the oldest paper's copy among the questions of this list that pass the filters stays, so no question ever disappears with all its copies. Questions of the same kind that are only linked ("Similar to") are different questions and all stay. */
+  const oldestOf = rows => { const best = new Map(), age = r => r.dk || (r.y || 0) * 1e4 || 1e12; rows.forEach(r => { if (!r.rp) return; const b = best.get(r.rp); if (!b || age(r) < age(b) || (age(r) === age(b) && r.id < b.id)) best.set(r.rp, r); }); return rows.filter(r => !r.rp || best.get(r.rp) === r); };
   /* what is shown: filters, then the order */
   const apply = () => {
-    list = pool.filter(r => (!F.hide || !att(res()[r.id])) && (!F.rep || (F.rep === 'only' ? isRep(r) : F.rep === 'once' ? keepOnce(r) : !isRep(r))) && (!F.years.size || F.years.has(r.y)) && (!F.lv.size || F.lv.has(r.d)) && (!F.types.size || F.types.has(typeOf(r)))
-      && (!F.status || (F.status === 'u' ? !res()[r.id] : res()[r.id] === F.status)) && (o.filters || []).every(f => !F.extra[f.key].size || F.extra[f.key].has(f.get(r))));
+    list = pool.filter(r => (F.rep !== 'only' || isRep(r)) && (F.rep !== 'hide' || !isRep(r)) && (!F.years.size || F.years.has(r.y)) && (!F.lv.size || F.lv.has(r.d)) && (!F.types.size || F.types.has(typeOf(r)))
+      && (!F.status || F.status === 'u' || res()[r.id] === F.status) && (o.filters || []).every(f => !F.extra[f.key].size || F.extra[f.key].has(f.get(r))));
+    if (F.rep === 'once') list = oldestOf(list);
+    list = list.filter(r => (!F.hide || !att(res()[r.id])) && (F.status !== 'u' || !res()[r.id]));   /* after the copies: an attempted question does not come back as its other copy */
     const key = r => (r.y || 0) * 1e3;
     const chOrd = c => ((env.D.chByCode[c] || {}).order || 999), qn = r => r.qn || 0, idn = r => { const m = /(\d+)$/.exec(String(r.id)); return m ? +m[1] : 0; };   /* the number at the end of the id follows the book's order, also where two chapters of the book share one list (their question numbers start again at 1) */
     /* the order of the books: source, then the chapter of the book (BB Ex ids start BB-<chapter>-), then the exercise, then the question */
@@ -156,10 +161,10 @@ function render(env, o) {
       ul.append(h('li', { class: 'dl-empty' }, h('b', { text: 'Could not load the questions' }), h('button', { type: 'button', class: 'btn', text: 'Try again', onclick: () => draw() }))); });
   };
   const goPage = (n, scroll) => { page = Math.max(0, Math.min(pages() - 1, n)); draw(); if (scroll !== false) { const t = wrap.querySelector('.dl-bar') || wrap; t.scrollIntoView({ block: 'start', behavior: 'smooth' }); } };
-  const filtered = () => F.hide || F.rep || F.years.size || F.lv.size || F.types.size || F.status || (o.filters || []).some(f => F.extra[f.key].size);
+  const filtered = () => F.hide || (F.rep && F.rep !== 'once') || F.years.size || F.lv.size || F.types.size || F.status || (o.filters || []).some(f => F.extra[f.key].size);
   const paint = () => {
     const from = page * PAGE, to = Math.min(list.length, from + PAGE);
-    count.textContent = list.length ? 'Showing ' + (from + 1) + '–' + to + ' of ' + list.length + (filtered() ? ' (filtered from ' + pool.length + ')' : '') : 'No questions';
+    count.textContent = list.length ? 'Showing ' + (from + 1) + '–' + to + ' of ' + list.length + (filtered() ? ' (filtered from ' + pool.length + ')' : list.length < pool.length ? ' (similar shown once, ' + pool.length + ' in all)' : '') : 'No questions';
     pager.textContent = ''; pagerTop.textContent = ''; if (expCount) expCount.textContent = String(list.length);
     if (!list.length) { drawTok++; ul.textContent = ''; ul.append(h('li', { class: 'dl-empty' }, h('b', { text: 'No questions match' }), h('span', { text: filtered() ? 'Change or clear the filters above.' : (o.emptyText || 'Nothing here yet.') }))); return; }
     const n = pages(); if (n < 2) return;
@@ -277,10 +282,10 @@ function render(env, o) {
 
   /* controls */
   const tog = h('label', { class: 'dl-switch' }, h('input', { type: 'checkbox', role: 'switch', onchange: e => { F.hide = e.target.checked; apply(); } }), h('span', { class: 'dl-track', 'aria-hidden': 'true' }), h('span', { text: 'Hide attempted' }));
-  /* Repeated questions: ONE choice (owner's order): Show all questions (default) / Show repeated / Show repeated once (the oldest copy only) / Hide repeated */
-  const REP_OPTS = [['', 'Show all questions'], ['only', 'Show similar'], ['once', 'Show similar once'], ['hide', 'Hide similar']];
-  const togRep = menu(REP_OPTS[0][1], (panel, api) => {
-    REP_OPTS.forEach(([k, t]) => panel.append(h('label', { class: 'dl-opt-i' }, h('input', { type: 'radio', name: 'dl-rep', checked: k === '', onchange: () => { F.rep = k; api.setLabel(t, k); api.close(); apply(); } }), h('span', { class: 'dl-ot2', text: t }))));
+  /* Repeated questions: ONE choice (owner's order): Show similar once (default: the oldest copy of a question only) / Show all questions / Show similar / Hide similar */
+  const REP_OPTS = [['once', 'Show similar once'], ['', 'Show all questions'], ['only', 'Show similar'], ['hide', 'Hide similar']];
+  const togRep = menu(REP_OPTS.find(x => x[0] === REP0)[1], (panel, api) => {
+    REP_OPTS.forEach(([k, t]) => panel.append(h('label', { class: 'dl-opt-i' }, h('input', { type: 'radio', name: 'dl-rep', checked: k === REP0, onchange: () => { F.rep = k; api.setLabel(t, k !== REP0); api.close(); apply(); } }), h('span', { class: 'dl-ot2', text: t }))));
   });
   const multi = (label, vals, set, nice, cnt) => menu(label, (panel, api) => {
     const sync = () => api.setLabel(set.size ? label + ' (' + set.size + ')' : label, set.size);

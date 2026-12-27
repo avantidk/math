@@ -1,5 +1,14 @@
 [
   {
+    "v": "1236",
+    "date": "27 Dec 2026",
+    "items": [
+      "Filter lists (Years, Attempt status, Difficulty, Type ...) open right under their button on phones, not at the bottom of the screen; the same in the Own DPP Maker",
+      "\"Show similar once\" is now the default in question lists: a question that was asked in several papers is shown once. Choose \"Show all questions\" to see every copy.",
+      "Questions that are only of the same kind are never hidden as similar"
+    ]
+  },
+  {
     "v": "1235",
     "date": "26 Dec 2026",
     "items": [

@@ -22,13 +22,13 @@ What is made (bucket "content"; who may read each file is decided by public.cont
 The index is columns + rows (see COLS); text values are numbers into the lists of "dict" (pp: [exam, year, paper, paper
 file slug]; tt: [topic code without "JM-" (or "=" + the code), topic]). Columns at the end of a row that are empty are left
 out. f is a set of bits: 1 practice question (else PYQ), 2 has an answer key a test can mark, 4 out of syllabus, 8 paragraph
-question, 16 "mix-breed" PYQ (3 or more concept families). pg = paragraph group (same stem). These mirror the rules in
+question, 16 "mix-breed" PYQ (3 or more concept families). pg = paragraph group (same stem). rp = the same number on every copy of one PYQ ("Show similar once"). These mirror the rules in
 boot.js (light()); keep both in step if one changes."""
-import argparse, collections, hashlib, json, os, re, ssl, sys, time, urllib.error, urllib.parse, urllib.request
+import argparse, collections, difflib, hashlib, json, os, re, ssl, sys, time, urllib.error, urllib.parse, urllib.request
 
 BUCKET = 'content'
 QB_EXAM = {'JEE Main': 'Main', 'AIEEE': 'Main', 'JEE Advanced': 'Adv', 'IIT': 'Adv', 'KCET': 'KCET', 'IAT': 'IAT', 'NDA': 'NDA', 'CBSE': 'CBSE', 'CBSE 12': 'CBSE', 'ISC': 'ISC', 'CUET-UG': 'CUET', 'CUET UG': 'CUET', 'CUET': 'CUET', 'IIT JAM': 'JAM', 'JAM': 'JAM'}
-COLS = ['i', 'f', 'c', 'tt', 'd', 't', 'n', 'k', 'b', 'sec', 'pg', 'pq']
+COLS = ['i', 'f', 'c', 'tt', 'd', 't', 'n', 'k', 'b', 'sec', 'pg', 'pq', 'rp']
 A = re.ASCII
 NUM = r'-?\d+(?:\.\d+)?'
 NUM_ANS = re.compile('(' + NUM + r'(\s+or\s+' + NUM + ')*|' + NUM + r'\s*to\s*' + NUM + ')', re.I | A)
@@ -119,8 +119,66 @@ def safe(name):
     return re.sub(r'[^A-Za-z0-9._-]', '_', str(name or 'other'))
 
 
-def build(pyq, nonpyq):
+def norm_q(t):
+    """dash-list.js normQ: the text without figures, formatting, spaces and punctuation."""
+    t = re.sub(r'\{\{(sol)?figure\}\}', '', js_str(t))
+    t = re.sub(r'\\(?:(?:left|right|displaystyle|textstyle|quad|qquad)(?![a-zA-Z])|[,;:!])', '', t)
+    t = re.sub(r'\\[()\[\]]', '', re.sub(r'\\[dt]frac', r'\\frac', t)).replace('**', '')
+    return re.sub(r'[\s.,;:]+', '', t).lower()
+
+
+def copies(pyq, must):
+    """id -> group number for every PYQ that is in the bank more than once. A copy is THE SAME question: the same text (dash-list.js
+    repKey), or a pair of "s" in must.json with the same numbers
+    and the same correct answer, or such a pair of "m" with nearly the same words.
+    The other "m" links join DIFFERENT questions of one kind: they must never be merged, or lists would lose questions."""
+    rec, par = {js_str(r['id']): r for r in pyq}, {}
+
+    def root(x):
+        while par.get(x, x) != x:
+            x = par[x]
+        return x
+
+    def join(a, b):
+        if a in rec and b in rec and (rec[a].get('exam'), rec[a].get('year'), rec[a].get('paper')) != (rec[b].get('exam'), rec[b].get('year'), rec[b].get('paper')):
+            a, b = root(a), root(b)
+            if a != b:
+                par[max(a, b)] = min(a, b)
+
+    def key(r):
+        q, k = js_str(r.get('question')), norm_q(r.get('question'))
+        return k + '|' + '|'.join(norm_q(o) for o in options(r)) if '{{figure}}' in q or (len(k) < 90 and k.startswith('whichofthefollowing')) else k
+
+    def right(r):
+        a, o = js_str(r.get('answer')).strip(), options(r)
+        return norm_q(o['ABCD'.index(a)]) if len(a) == 1 and a in 'ABCD' and len(o) > 'ABCD'.index(a) else norm_q(a)
+
+    def same(a, b, least):
+        if a not in rec or b not in rec:
+            return False
+        x, y = norm_q(rec[a].get('question')), norm_q(rec[b].get('question'))
+        return (bool(right(rec[a])) and right(rec[a]) == right(rec[b]) and sorted(re.findall(r'\d+', x)) == sorted(re.findall(r'\d+', y))
+                and difflib.SequenceMatcher(None, x, y, False).ratio() >= least)
+    first = {}
+    for i, r in rec.items():
+        if r.get('paper') and len(norm_q(r.get('question'))) >= 40:
+            join(first.setdefault(key(r), i), i)
+    for c in must or []:
+        for a, b in c.get('s') or []:
+            if same(a, b, 0):
+                join(a, b)
+        for x in c.get('i') or []:
+            for b in x.get('m') or []:
+                if same(x['r'], b, 0.75):
+                    join(x['r'], b)
+    n = collections.Counter(root(i) for i in rec)
+    num = {g: k for k, g in enumerate(sorted(g for g, c in n.items() if c > 1), 1)}
+    return {i: num[root(i)] for i in rec if root(i) in num}
+
+
+def build(pyq, nonpyq, must=None):
     files = {}
+    rp = copies(pyq, must)
     by_ch = collections.defaultdict(list)
     for r in pyq:
         by_ch['pyq/' + safe(r.get('chapter_code')) + '.json'].append(r)
@@ -164,7 +222,8 @@ def build(pyq, nonpyq):
                 'd': ref('d', js_str(r.get('difficulty'))), 't': ref('t', js_str(r.get('type'))), 'n': js_str(r.get('qno')),
                 'k': ref('pp', [js_str(r.get('exam')), (year_of(r) or 0) if P else 0, js_str(r.get('paper')), slugs[k] if k else '']),
                 'b': 0 if P else ref('b', js_str(r.get('publisher') or r.get('book'))), 'sec': ref('sec', js_str(r.get('section'))),
-                'pg': para_group(r) if para else '', 'pq': js_str(r.get('pyq_ref')) if (not P and r.get('pyq')) else ''}
+                'pg': para_group(r) if para else '', 'pq': js_str(r.get('pyq_ref')) if (not P and r.get('pyq')) else '',
+                'rp': rp.get(js_str(r['id']), 0) if P else 0}
             row = [v[c] for c in COLS]
             while row and row[-1] in (0, ''):
                 row.pop()
@@ -212,7 +271,7 @@ def quote(p):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('out', help='work folder: the split files are written here')
-    ap.add_argument('--from', dest='src', help='folder holding qb/data/pyq.json and qb/data/nonpyq.json (default: download them)')
+    ap.add_argument('--from', dest='src', help='folder holding qb/data/pyq.json, qb/data/nonpyq.json and must.json (default: download them)')
     ap.add_argument('--upload', action='store_true', help='upload the split files to the bucket (adds or replaces only these files)')
     a = ap.parse_args()
     call = session() if (a.upload or not a.src) else None
@@ -226,7 +285,15 @@ def main():
             if st != 200:
                 sys.exit(f'Could not download qb/data/{n}.json (HTTP {st})')
             full[n] = json.loads(body)
-    files, index = build(full['pyq'], full['nonpyq'])
+    if a.src:
+        with open(os.path.join(a.src, 'must.json'), encoding='utf-8') as f:
+            must = json.load(f)
+    else:
+        st, body = call('GET', f'/storage/v1/object/authenticated/{BUCKET}/must.json')
+        if st != 200:
+            sys.exit(f'Could not download must.json (HTTP {st})')
+        must = json.loads(body)
+    files, index = build(full['pyq'], full['nonpyq'], must)
     # PYQ figures one file per chapter (qb/data/fig/<chapter>.json): opening a question or making a test downloads only the pictures of its
     # chapter, not the whole qb/data/figures.json (about 21 MB). Same keys as figures.json ("<id>" and "<id>#sol"). Practice figures stay in
     # figures-np.json (a Premium path: a split copy under qb/ would be readable by Free accounts).
