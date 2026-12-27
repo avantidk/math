@@ -4,8 +4,12 @@
 (function () {
 'use strict';
 const d = document, V = (/[?&]v=(\w+)/.exec(d.currentScript.src) || [])[1] || '';
-const FILES = { 'tug-of-war': { name: 'Tug-of-War-unkganit.html', json: '/games/l1.json', files: () => window.TUG_ART ? window.TUG_ART.files : fetch('/games/tug-art.js?v=' + V).then(r => r.text()).then(t => JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1)).files) } };
-const get = async u => { const r = await fetch(u); if (!r.ok) throw new Error(u); return r; }, v = u => u + (/\?/.test(u) ? '' : '?v=' + V);
+/* the picture list of a game: on the page of all games its script is loaded first (never read as text: the live copy is compressed) */
+const art = (name, src) => async () => { if (!window[name]) await new Promise((ok, no) => { const s = d.createElement('script'); s.src = src + '?v=' + V; s.onload = ok; s.onerror = () => no(new Error(src)); d.head.append(s); }); return window[name].files; };
+const FILES = { 'tug-of-war': { name: 'Tug-of-War-unkganit.html', json: '/games/l1.json', files: art('TUG_ART', '/games/tug-art.js') },
+  'cricket-run-chase': { name: 'Cricket-Run-Chase-unkganit.html', json: '/games/l1.json', files: art('CRICKET_ART', '/games/cricket-art.js') } };
+/* one file; a second try after a short wait, because a school line can be weak */
+const get = async (u, again) => { try { const r = await fetch(u); if (!r.ok) throw new Error(u + ' ' + r.status); return r; } catch (e) { if (again) throw e; await new Promise(ok => setTimeout(ok, 800)); return get(u, true); } }, v = u => u + (/\?/.test(u) ? '' : '?v=' + V);
 const data = async u => { const b = await (await get(u)).blob(); return new Promise((ok, no) => { const f = new FileReader(); f.onload = () => ok(f.result); f.onerror = no; f.readAsDataURL(b); }); };
 async function css(u) {   /* fonts and pictures of a style sheet go inside it; the older font formats are not needed */
   const base = new URL(u, location.origin); let t = await (await get(base.href)).text(); t = t.replace(/,\s*url\([^)]*\.(?:woff|ttf)[^)]*\)\s*format\([^)]*\)/g, '');
@@ -15,7 +19,7 @@ async function css(u) {   /* fonts and pictures of a style sheet go inside it; t
 }
 async function build(slug, say) {
   const G = FILES[slug], page = new DOMParser().parseFromString(await (await get('/games/' + slug)).text(), 'text/html'), $ = s => [...page.querySelectorAll(s)];
-  const sheets = $('link[rel=stylesheet]').map(x => x.getAttribute('href')), scripts = $('script[src]').map(x => x.getAttribute('src')).filter(x => !/(?:^|\/)(?:site|login|pwa|offline|fix-slash)\.js/.test(x));
+  const sheets = $('link[rel=stylesheet]').map(x => x.getAttribute('href')), scripts = $('script[src]').map(x => x.getAttribute('src')).filter(x => /^\/(?!cdn-cgi\/|\/)/.test(x) && !/(?:^|\/)(?:site|login|pwa|offline|fix-slash)\.js/.test(x));   /* Cloudflare adds a script of its own (/cdn-cgi/) to the live page */
   $('header.sh, footer.sf, .skip, script, link, meta[http-equiv], noscript, [data-offline], .gm-off, .pg-crumbs').forEach(x => x.remove()); $('[data-scores]').forEach(x => x.closest('section').remove());
   $('a[href^="/"]').forEach(a => a.setAttribute('href', 'https://unkganit.com' + a.getAttribute('href')));
   let done = 0; const list = await G.files(), n = list.length + sheets.length + scripts.length + 1, tick = x => { say(Math.round(++done / n * 100)); return x; }, files = {};
@@ -26,13 +30,14 @@ async function build(slug, say) {
 }
 d.querySelectorAll('[data-offline]').forEach(b => {
   const t = b.querySelector('span'), was = t.textContent;
+  let back = 0;
   b.addEventListener('click', async () => {
-    b.disabled = true; t.textContent = 'Preparing the file…';
+    if (b.disabled) return; clearTimeout(back); b.disabled = true; t.textContent = 'Preparing the file…'; let on = true;   /* on: progress may still be written */
     try {
-      const f = await build(b.dataset.offline, p => { t.textContent = 'Preparing the file… ' + p + '%'; }), u = URL.createObjectURL(f), a = d.createElement('a');
-      a.href = u; a.download = FILES[b.dataset.offline].name; d.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); t.textContent = '✓ Downloaded (' + (f.size / 1048576).toFixed(1) + ' MB). Open the file to play';
-    } catch (e) { t.textContent = 'Could not download. Tap to try again'; }
-    b.disabled = false; setTimeout(() => { t.textContent = was; }, 12000);
+      const f = await build(b.dataset.offline, p => { if (on) t.textContent = 'Preparing the file… ' + p + '%'; }), u = URL.createObjectURL(f), a = d.createElement('a');
+      a.href = u; a.download = FILES[b.dataset.offline].name; d.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); on = false; t.textContent = '✓ Downloaded (' + (f.size / 1048576).toFixed(1) + ' MB). Open the file to play'; back = setTimeout(() => { t.textContent = was; }, 20000);
+    } catch (e) { on = false; console.error('Offline game:', e); t.textContent = 'Could not download. Tap to try again'; }
+    b.disabled = false;
   });
 });
 })();

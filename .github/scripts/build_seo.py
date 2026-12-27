@@ -1424,9 +1424,31 @@ def tug_page(g):
     ld = [crumb_ld(('Home', '/'), ('Games', '/games'), ('Tug of War', '/games/tug-of-war')), {'@context': 'https://schema.org', '@type': 'VideoGame', 'name': 'Tug of War: Maths Game', 'url': f'{SITE}/games/tug-of-war', 'image': f'{SITE}/img/games/tug-of-war.webp', 'gamePlatform': 'Web browser', 'applicationCategory': 'Game', 'operatingSystem': 'Any', 'isAccessibleForFree': True, 'inLanguage': LANG, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'INR'}}]
     v = f'?v={VER}'
     return games_shell(page('Tug of War Maths Game for Class 11, 12 | अंक-IT', 'Free maths tug of war for the classroom smart board: two teams answer easy CBSE, ISC, KCET and NDA questions and pull the rope. No login needed.', f'{SITE}/games/tug-of-war', body, 0, jsonld=ld),
-                       f'mathfit.js{v}', 'vendor/katex-0.16.22.min.js', 'vendor/katex-auto-render-0.16.22.min.js', f'opts.js{v}', f'games/tug-art.js{v}', f'games/tug-scene.js{v}', f'games/tug.js{v}')
+                       f'mathfit.js{v}', 'vendor/katex-0.16.22.min.js', 'vendor/katex-auto-render-0.16.22.min.js', f'opts.js{v}', f'games/tug-art.js{v}', f'games/kit.js{v}', f'games/tug-scene.js{v}', f'games/tug.js{v}')
 
-GAMES = [{'slug': 'tug-of-war', 'name': 'Tug of War', 'text': 'The first team with the correct answer pulls the rope. Pull the flag over your line to win.', 'tags': ('2 teams or 1 player', 'Smart board', 'Easy questions'), 'page': tug_page}]
+def cricket_page(g):
+    n = len(json.load(open('games/l1.json', encoding='utf-8'))['q']); steps = [
+        ('One question, one ball', 'The batting team answers with its own four big buttons A, B, C and D. The question is in the upper half.'),
+        ('Fast answers hit sixes', 'A quick correct answer is a SIX. Later it is worth 4, then 2, then 1. The yellow number shows what it is worth now.'),
+        ('Wrong means a catch', 'A wrong answer, or no answer in time, is a chance for the fielding team. If they answer correctly, the wicket falls.'),
+        ('Chase the score', 'The second team has to beat the score of the first team before its overs or its wickets are over.')]
+    how = ''.join(f'<li><b>{E(a)}</b><span>{E(b)}</span></li>' for a, b in steps)
+    crumbs = '<a href="/">Home</a> &rsaquo; <a href="/games">Games</a> &rsaquo; <span aria-current="page">Cricket Run Chase</span>'
+    body = f"""<section class="gm-hero ck-hero"><div class="swrap"><nav class="pg-crumbs" aria-label="Breadcrumb">{crumbs}</nav><h1>Cricket Run Chase: Maths Game</h1><p>Answer easy maths questions from real CBSE, ISC, KCET and NDA papers and hit fours and sixes. Two teams on the smart board, or you against the computer.</p><p class="gm-badges"><b>No login needed</b><b>100% free</b></p><div class="gm-act"><a class="sb sb-gold sb-lg" href="#setup">Play now</a>{offline_btn(g)}</div></div><canvas id="ckPreview" role="img" aria-label="A cricket match: a bowler, a batter and a crowd"></canvas></section>
+<main id="main" class="swrap gm-wrap">
+<section class="gm-card"><h2>How to play</h2><ol class="gm-how">{how}</ol>
+<ul class="gm-tips"><li><b>Against the computer:</b> the computer has batted first and you chase its score. Press the answer itself; a wrong answer or no answer is a wicket.</li><li><b>Points when you play alone:</b> 5 for every run, 25 for a win and 5 for every wicket left.</li><li><b>Keyboard:</b> left team A S D F, right team J K L ; for the answers A to D. Alone: 1 to 4. P pauses the game.</li></ul></section>
+<section class="gm-card" id="setup"><h2>Set up your match</h2><div id="ckSetup"><p class="gm-mute">Loading the game&hellip;</p></div></section>
+<section class="gm-card gm-off"><div><h2>Play without internet</h2><p>Download the whole game as one file. Copy it to the smart board, a laptop or a pen drive and open it with a double click: all questions and pictures are inside.</p></div>{offline_btn(g)}</section>
+<section class="gm-card"><h2>Your scores</h2><div data-scores="cricket-run-chase"></div></section>
+<section class="gm-card gm-about"><h2>About the questions</h2><p>All {n:,} questions are Level 1 (one idea, one or two steps) multiple choice questions of real past papers. Choose one exam or one chapter, or mix everything. After the match you see every question with its answer and a link to the full solution.</p></section></main>"""
+    ld = [crumb_ld(('Home', '/'), ('Games', '/games'), ('Cricket Run Chase', '/games/cricket-run-chase')), {'@context': 'https://schema.org', '@type': 'VideoGame', 'name': 'Cricket Run Chase: Maths Game', 'url': f'{SITE}/games/cricket-run-chase', 'image': f'{SITE}/img/games/cricket-run-chase.webp', 'gamePlatform': 'Web browser', 'applicationCategory': 'Game', 'operatingSystem': 'Any', 'isAccessibleForFree': True, 'inLanguage': LANG, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'INR'}}]
+    v = f'?v={VER}'
+    return games_shell(page('Cricket Maths Game for Class 11, 12 | अंक-IT', 'Free maths cricket game for the classroom smart board: answer easy CBSE, ISC, KCET and NDA questions fast to hit fours and sixes. No login needed.', f'{SITE}/games/cricket-run-chase', body, 0, jsonld=ld),
+                       f'mathfit.js{v}', 'vendor/katex-0.16.22.min.js', 'vendor/katex-auto-render-0.16.22.min.js', f'opts.js{v}', f'games/cricket-art.js{v}', f'games/kit.js{v}', f'games/cricket-scene.js{v}', f'games/cricket.js{v}')
+
+GAMES = [{'slug': 'cricket-run-chase', 'name': 'Cricket Run Chase', 'text': 'Answer fast to hit fours and sixes, then defend your score or chase the target.', 'tags': ('2 teams or 1 player', 'Smart board', 'Easy questions'), 'page': cricket_page},
+         {'slug': 'tug-of-war', 'name': 'Tug of War', 'text': 'The first team with the correct answer pulls the rope. Pull the flag over your line to win.', 'tags': ('2 teams or 1 player', 'Smart board', 'Easy questions'), 'page': tug_page}]
 def games_page():
     cards = ''.join(f'<div class="gm-item"><a class="gm-game" href="/games/{g["slug"]}"><img src="/img/games/{g["slug"]}.webp?v={VER}" alt="" width="960" height="480"><span class="gm-gt"><b>{E(g["name"])}</b><span>{E(g["text"])}</span><small>{"".join(f"<i>{E(t)}</i>" for t in g["tags"])}</small><em>Play free &rarr;</em></span></a>{offline_btn(g)}</div>' for g in GAMES)
     body = (band('<a href="/">Home</a> &rsaquo; <span aria-current="page">Games</span>', 'Maths Games')

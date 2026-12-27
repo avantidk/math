@@ -4,7 +4,7 @@
    (PENDING) and is sent on the next visit of a games page. */
 (function () {
 'use strict';
-const d = document, PENDING = 'avanti-games-pending', GAME = { 'tug-of-war': 'Tug of War' };
+const d = document, PENDING = 'avanti-games-pending', GAME = { 'tug-of-war': 'Tug of War', 'cricket-run-chase': 'Cricket Run Chase' };
 const read = () => { try { const v = JSON.parse(localStorage.getItem(PENDING) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } };
 const write = v => { try { if (v.length) localStorage.setItem(PENDING, JSON.stringify(v.slice(-20))); else localStorage.removeItem(PENDING); } catch (e) { /* private mode */ } };
 function h(tag, props, ...kids) {
@@ -76,7 +76,7 @@ async function scores() {
     if (!v.played) return put(h('p', { class: 'gm-mute', text: 'No saved matches yet. Play one and your score appears here.' }), wait());
     const rows = v.last.map(r => { const x = r.detail || {}; return h('tr', {}, h('td', { text: when(r.at) }), game ? null : h('td', { text: GAME[r.game] || r.game }), h('td', { text: x.a && x.b ? x.a + ' vs ' + x.b : '–' }), h('td', { text: x.sa != null ? x.sa + ' – ' + x.sb : '–' }), h('td', { text: x.result || (r.won ? 'Won' : r.won === false ? 'Lost' : 'Draw') }), h('td', { class: 'num', text: r.mode === 'solo' ? String(r.points) : '–' })); });
     put(h('div', { class: 'gm-tiles' }, tile(v.played, 'Matches played'), tile(v.won, 'Wins against the computer'), tile(v.best, 'Best points')),
-      h('div', { class: 'pg-table' }, h('table', {}, h('thead', {}, h('tr', {}, ['Date', game ? null : 'Game', 'Match', 'Correct answers', 'Result', 'Points'].filter(Boolean).map(t => h('th', { scope: 'col', text: t })))), h('tbody', {}, rows))), wait());
+      h('div', { class: 'pg-table' }, h('table', {}, h('thead', {}, h('tr', {}, ['Date', game ? null : 'Game', 'Match', 'Score', 'Result', 'Points'].filter(Boolean).map(t => h('th', { scope: 'col', text: t })))), h('tbody', {}, rows))), wait());
   } catch (e) {
     put(e.message === 'login' ? h('div', { class: 'gm-out' }, h('b', { text: 'Your login has ended.' }), h('button', { type: 'button', class: 'sb sb-pri', text: 'Log in again', onclick: login })) : h('p', { class: 'gm-mute', text: 'Your scores could not be loaded just now. You can still play.' }), wait());
   }

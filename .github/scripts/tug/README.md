@@ -12,3 +12,14 @@ MakeHuman data (CC0, free for every use) inside the Python package `anny`; poses
 
 `stage.py` holds the poses and the list of frames (0-39 pulling: 5 leans x 8 steps, 40-47 joy, 48-53 fall, 54 standing).
 Shirts are rendered pale grey; `<name>m.webp` is the shape of the shirt, which `games/tug-scene.js` dyes in the team colour.
+
+## Cricket Run Chase (games/cricket/)
+
+The same people, with bat, pads, gloves, helmet and umpire's hat (`cricket.py`); the ground is `cfield.py`; the crowd is the one of Tug of War.
+
+    printf "%s\n" bat-b0 bat-b2 bat-g0 bat-g3 keep-b3 keep-g1 keep-r0 ump-b3 | xargs -P3 -n1 v/bin/python cricket.py
+    printf "%s\n" bowl-b1 bowl-g2 bowl-r0 | PXM=205 xargs -P3 -n1 v/bin/python cricket.py      # nearer to the camera: finer
+    v/bin/python cfield.py 115 30 out/cfieldL.png
+    v/bin/python packc.py <repository>                      # writes games/cricket/*.webp and games/cricket-art.js
+
+The comments in `batframes()`, `bowler()`, `keeper()` and `umpire()` name the frames; `frames()` in `games/cricket-scene.js` picks them.

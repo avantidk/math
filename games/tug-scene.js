@@ -5,31 +5,8 @@
    1 unit = 1.54 cm; k = screen pixels in a unit; gy = the grass line the players stand on. */
 (function () {
 'use strict';
-const TAU = Math.PI * 2, STEP = 27, WIN = 5, ROPE = 57.7, GAP = 74, ART = window.TUG_ART, V = (/[?&]v=(\w+)/.exec((document.currentScript || {}).src) || [])[1] || '';
-const clamp = (v, a, b) => v < a ? a : v > b ? b : v, lerp = (a, b, t) => a + (b - a) * t, mod = (a, n) => ((a % n) + n) % n;
-const mixc = (c, d, t) => { const p = x => [1, 3, 5].map(i => parseInt(x.slice(i, i + 2), 16)), a = p(c), b = p(d); return '#' + a.map((v, i) => Math.round(lerp(v, b[i], t)).toString(16).padStart(2, '0')).join(''); };
-const rnd = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
+const TAU = Math.PI * 2, STEP = 27, WIN = 5, ROPE = 57.7, GAP = 74, ART = window.TUG_ART, { clamp, lerp, mod, mixc, rnd, canvas, person, far, FANS } = window.AvantiKit, img = n => window.AvantiKit.img('tug/' + n), dye = (n, c) => window.AvantiKit.dye('tug/' + n, c);
 const TEAM = { boys: [['b0', 'b1', 'b2', 'b3'], ['b3', 'b2', 'b0', 'b1']], girls: [['g0', 'g1', 'g2', 'g3'], ['g3', 'g2', 'g0', 'g1']], mix: [['b0', 'g0', 'b1', 'g1'], ['g3', 'b3', 'g2', 'b2']], bot: [['r0', 'r0', 'r0', 'r0'], ['r0', 'r0', 'r0', 'r0']] };
-const PLAIN = ['#f3f1ec', '#31466f', '#d8b545', '#8795a3'];   /* shirts of spectators who wear no team colour */
-
-/* pictures: loaded once, tried again when the connection drops */
-const got = {};
-function img(name) {
-  return got[name] || (got[name] = new Promise((ok, no) => {
-    const u = '/games/tug/' + name + '.webp'; let n = 0; const go = () => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => { if (++n > 4) { delete got[name]; no(new Error(name)); } else setTimeout(go, 900 * n); }; i.src = window.AVANTI_OFFLINE ? window.AVANTI_OFFLINE.files[u] : u + (V ? '?v=' + V : ''); }; go(); }));
-}
-const canvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
-/* the sheet of one person with the shirt in a colour: the shirts are rendered grey, <name>m holds their shape */
-const dyed = {}, order = [];
-function dye(name, col) {
-  const key = name + col; if (dyed[key]) return dyed[key];
-  if (order.length > 20) order.splice(0, 8).forEach(k => delete dyed[k]); order.push(key);
-  return (dyed[key] = Promise.all([img(name), img(name + 'm')]).then(([s, m]) => {
-    const w = s.naturalWidth, h = s.naturalHeight, t = canvas(w, h), g = t.getContext('2d'); g.drawImage(m, 0, 0, w, h); g.globalCompositeOperation = 'source-in'; g.drawImage(s, 0, 0);
-    g.globalCompositeOperation = 'multiply'; g.fillStyle = mixc(col, '#ffffff', .1); g.fillRect(0, 0, w, h); g.globalCompositeOperation = 'destination-in'; g.drawImage(m, 0, 0, w, h);
-    const c = canvas(w, h), q = c.getContext('2d'); q.drawImage(s, 0, 0); q.drawImage(t, 0, 0); return c;
-  }).catch(e => { delete dyed[key]; throw e; }));
-}
 
 function TugScene(cv, o) {
   this.cv = cv; this.g = cv.getContext('2d'); this.o = o; this.t = 0; this.on = false; this.parts = []; this.calm = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -54,7 +31,7 @@ P.team = function () {
 P.dress = function () { this.men.forEach(m => dye(m.who, this.o[m.s].col).then(c => { m.sheet = c; if (!this.on) this.draw(); }).catch(() => {})); };
 P.load = function () {
   const need = this.o; img('field').then(i => { this.field = i; this.back = null; if (!this.on) this.draw(); }).catch(() => {}); img('rope').then(i => { this.ropeImg = i; }).catch(() => {});
-  Promise.all([need.a.col, need.b.col, ...PLAIN].map(c => dye('crowd', c))).then(v => { if (this.o === need) { this.fans = v; this.crowdT = -1; if (!this.on) this.draw(); } }).catch(() => {});
+  Promise.all(FANS.map(c => dye('crowd', c))).then(v => { if (this.o === need) { this.fans = v; this.crowdT = -1; if (!this.on) this.draw(); } }).catch(() => {});
 };
 P.size = function () {
   const r = this.cv.getBoundingClientRect(); if (!r.width || !r.height) return;
@@ -112,13 +89,13 @@ P.ground = function () {
   /* the two winning lines in the team colours, dyed into the white chalk */
   const at = (x, z) => { const s = VIEW.D / (VIEW.D + z); return [W / 2 + x * s * k, gy - VIEW.eye * (1 - s) * k]; };
   g.globalCompositeOperation = 'multiply'; [['a', -1], ['b', 1]].forEach(v => { const X = v[1] * WIN * STEP, b = 5.4; g.fillStyle = mixc(this.o[v[0]].col, '#ffffff', .12); g.beginPath(); [[X - b, -1.42], [X + b, -1.42], [X + b, 1.72], [X - b, 1.72]].forEach((p, i) => { const q = at(p[0], p[1]); if (i) g.lineTo(q[0], q[1]); else g.moveTo(q[0], q[1]); }); g.fill(); }); g.globalCompositeOperation = 'source-over';
-  this.back = c;
+  far(c, (gy - ART.board[1] * k) * this.d, this.d); this.back = c;
   /* places of the spectators: three steps, some seats stay empty */
-  const r = rnd(41); this.seats = []; ART.rows.slice().reverse().forEach((o, n) => { const s = VIEW.D / (VIEW.D + o.y), gap = .55 / VIEW.u * s; for (let i = -Math.ceil(W / 2 / k / gap) - 1, e = -i; i <= e; i++) { const q = r(), a = r(), b = r(), z = r(); if (q < .07) continue; const x = W / 2 + (i + (z - .5) * .3) * gap * k; this.seats.push({ x, s, y: gy - (VIEW.eye + (o.z / VIEW.u - VIEW.eye) * s) * k, who: a * 12 | 0, c: b < .66 ? (x < W / 2 ? 0 : 1) : 2 + (z * 4 | 0), p: q * 40, v: z }); } });
+  const r = rnd(41); this.seats = []; ART.rows.slice().reverse().forEach((o, n) => { const s = VIEW.D / (VIEW.D + o.y), gap = .55 / VIEW.u * s; for (let i = -Math.ceil(W / 2 / k / gap) - 1, e = -i; i <= e; i++) { const q = r(), a = r(), b = r(), z = r(); if (q < .07) continue; const x = W / 2 + (i + (z - .5) * .3) * gap * k; this.seats.push({ x, s, y: gy - (VIEW.eye + (o.z / VIEW.u - VIEW.eye) * s) * k, who: a * 12 | 0, c: b * 4 | 0, p: q * 40, v: z }); } });
 };
 P.crowd = function () {   /* drawn 12 times a second on its own canvas: enough for people far away, and light for a smart board */
-  const c = this.crowdCv && this.crowdCv.width === this.cv.width && this.crowdCv.height === this.cv.height ? this.crowdCv : (this.crowdCv = canvas(this.cv.width, this.cv.height)), g = c.getContext('2d'), t = this.t, K = ART.crowd, ch = this.calm ? 0 : this.cheer, W = this.W;
-  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height); g.setTransform(this.d, 0, 0, this.d, 0, 0);
+  const q = .62, cw = Math.round(this.W * q), chh = Math.round(this.H * q), c = this.crowdCv && this.crowdCv.width === cw && this.crowdCv.height === chh ? this.crowdCv : (this.crowdCv = canvas(cw, chh)), g = c.getContext('2d'), t = this.t, K = ART.crowd, ch = this.calm ? 0 : this.cheer, W = this.W;
+  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height); g.setTransform(q, 0, 0, q, 0, 0);
   this.seats.forEach(p => {
     const mine = p.x < W / 2, hot = this.end ? this.end !== 'd' && (this.end === 'a') === mine : ch > .3 && (this.heave.a === this.heave.b || (this.heave.a > this.heave.b) === mine), beat = mod(t * (1.6 + p.v) + p.p, 1);
     let f = 0, up = 0; if (hot && ch > .35 + p.v * .4) { f = p.v < .45 ? 3 + (beat * 2 | 0) : p.v < .75 ? 1 + (beat * 4 | 0) % 2 : 5; up = 1; } else if (ch > .3 || mod(t * .11 + p.p, 1) < .16) f = p.v < .7 ? 1 + (beat * 4 | 0) % 2 : 0;
@@ -126,7 +103,7 @@ P.crowd = function () {   /* drawn 12 times a second on its own canvas: enough f
     g.drawImage(this.fans[p.c], f * K.w, p.who * K.ph, K.w, K.ph, p.x - w / 2, p.y - (K.z0 + K.h - 24 * (1 - p.up) + (up && !this.calm ? Math.abs(Math.sin(beat * Math.PI)) * 3 : 0)) * s, w, h);
   });
   /* the boards stand in front of the people */
-  const k = this.k, top = ART.board[0], low = ART.board[1], dy = this.gy - top * k; g.drawImage(this.back, 0, dy * this.d, c.width, (top - low) * k * this.d, 0, dy, W, (top - low) * k);
+  const k = this.k, top = ART.board[0], low = ART.board[1], dy = this.gy - top * k; g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(236,243,250,.4)'; g.fillRect(0, 0, W, this.H); g.globalCompositeOperation = 'source-over'; g.drawImage(this.back, 0, dy * this.d, this.cv.width, (top - low) * k * this.d, 0, dy, W, (top - low) * k);
 };
 
 /* ---------- one picture ---------- */
@@ -134,7 +111,7 @@ P.draw = function () {
   if (!this.W) return; const g = this.g, k = this.k, W = this.W, gy = this.gy; g.setTransform(1, 0, 0, 1, 0, 0);
   if (!this.field) { g.fillStyle = '#7fa9c9'; g.fillRect(0, 0, this.cv.width, this.cv.height); return; }
   if (!this.back) this.ground(); g.drawImage(this.back, 0, 0);
-  if (this.fans) { if (this.crowdT < 0 || this.t - this.crowdT > .08 || this.t < this.crowdT) { this.crowdT = this.t; this.crowd(); } g.drawImage(this.crowdCv, 0, 0); }
+  if (this.fans) { if (this.crowdT < 0 || this.t - this.crowdT > .08 || this.t < this.crowdT) { this.crowdT = this.t; this.crowd(); } g.drawImage(this.crowdCv, 0, 0, this.cv.width, this.cv.height); }
   g.setTransform(this.d, 0, 0, this.d, 0, 0); g.translate(W / 2, gy); g.scale(k, k); g.imageSmoothingQuality = 'high';
   const held = m => ART.at.p <= m.fr && m.fr < ART.at.p + 40, n = this.n, x = this.x; this.men.forEach(m => { m.fr = this.frame(m); });
   const down = this.ropeY < ROPE - 1, end = 96 + (n - 1) * GAP + 45 + 26;
@@ -142,7 +119,7 @@ P.draw = function () {
   if (down) this.rope(x - end, x + end, true); else { this.rope(x - 96 + 29, x + 96 - 29); this.rope(x - end, x - end + 26); this.rope(x + end - 26, x + end); }
   this.men.forEach(m => {
     if (!m.sheet) return; if (!down && !held(m)) this.rope(x + m.off - (m.f > 0 ? 45 : 29), x + m.off + (m.f > 0 ? 29 : 45));
-    const r = ART.men[m.who][m.fr], q = ART.px; g.save(); g.translate(x + m.off, 0); g.scale(m.f, 1); g.drawImage(m.sheet, r[0], r[1], r[2], r[3], r[4] / q, r[5] / q, r[2] / q, r[3] / q); g.restore();
+    const r = ART.men[m.who][m.fr], q = ART.px; g.save(); g.translate(x + m.off, 0); g.scale(m.f, 1); person(g, m.sheet, r, r[4] / q, r[5] / q, r[2] / q, r[3] / q, Math.max(1.5, Math.min(2.4, k * .8)) / k); g.restore();
   });
   this.flag(down);
   this.parts.forEach(p => {
@@ -153,7 +130,8 @@ P.draw = function () {
 };
 /* the rope: one rendered piece, 74 units long, repeated; lying on the grass it bends a little */
 P.rope = function (a, b, down) {
-  const i = this.ropeImg; if (!i) return; const g = this.g, w = i.naturalWidth, h = i.naturalHeight, th = GAP * h / w, step = down ? 4 : GAP, x0 = this.x - 45 - 22;
+  const i = this.ropeImg; if (!i) return; const g = this.g, w = i.naturalWidth, h = i.naturalHeight, th = GAP * h / w, step = down ? 4 : GAP, x0 = this.x - 45 - 22, e = Math.max(1.5, Math.min(2.4, this.k * .8)) / this.k;
+  if (!down) { g.fillStyle = '#fff'; g.fillRect(a, -this.ropeY - th * .06 - e, b - a, th * .34 + e * 2); }   /* the white line around the rope, as around the players */
   for (let x = a; x < b - .01;) { const o = mod(x - x0, GAP), l = Math.max(.05, Math.min(step, GAP - o, b - x)), y = down ? Math.sin((x - this.x) / 26) * 1.6 + Math.sin((x - this.x) / 61) * 2 : 0; g.drawImage(i, o / GAP * w, 0, l / GAP * w, h, x, -this.ropeY - th / 2 + y, l + .15, th); x += l; }
 };
 P.flag = function (down) {   /* the red marker in the middle */

@@ -4,43 +4,19 @@
    after the last question wins; a level match goes to at most GOLD golden questions. */
 (function () {
 'use strict';
-const d = document, { h, save, scores } = window.AvantiGames, L = 'ABCD', WIN = window.TugScene.WIN, GOLD = 3, V = (/[?&]v=(\w+)/.exec(d.currentScript.src) || [])[1] || '';
-const TEAMS = [
-  { k: 'bg', a: ['Boys', 'boys', '#2f6fed'], b: ['Girls', 'girls', '#e0407b'] }, { k: 'jk', a: ['JEE', 'mix', '#2456c9'], b: ['KCET', 'mix', '#e8731a'] },
-  { k: 'cs', a: ['Centre', 'mix', '#0f8b8d'], b: ['State', 'mix', '#c8372d'] }, { k: 'cl', a: ['Class 11', 'mix', '#6a45d6'], b: ['Class 12', 'mix', '#15945a'] },
-  { k: 'rb', a: ['Red House', 'mix', '#d92f3f'], b: ['Blue House', 'mix', '#2467d6'] }, { k: 'own', a: ['Team A', 'mix', '#2f6fed'], b: ['Team B', 'mix', '#e8731a'] }];
+const d = document, { h, save, scores } = window.AvantiGames, { TEAMS, svg, snd, ac, tone, noise, text, maths, fitMaths, seen, deal } = window.AvantiKit, L = 'ABCD', WIN = window.TugScene.WIN, GOLD = 3, V = (/[?&]v=(\w+)/.exec(d.currentScript.src) || [])[1] || '';
 /* the computer: how often it is right, and when it answers (seconds) */
 const BOT = { easy: ['Easy', .5, 26, 48], medium: ['Medium', .7, 17, 36], hard: ['Hard', .88, 9, 23] };
-const IC = {
-  pause: '<rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/>', play: '<path d="M7 4.5v15l12-7.5z" fill="currentColor"/>',
-  snd: '<path d="M4 9.5v5h4l5 4v-13l-5 4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>', mute: '<path d="M4 9.5v5h4l5 4v-13l-5 4z" fill="currentColor"/><path d="m17 9.5 5 5m0-5-5 5"/>',
-  full: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>', close: '<path d="m6 6 12 12M18 6 6 18"/>' };
-const svg = n => '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IC[n] + '</svg>';
 const S = { mode: 'teams', team: 'bg', an: '', bn: '', bot: 'medium', exam: '', ch: '', n: 10, sec: 60, next: 'auto' };
 try { Object.assign(S, JSON.parse(localStorage.getItem('avanti-tug') || '{}')); } catch (e) { /* first visit */ }
 if (!TEAMS.some(t => t.k === S.team)) S.team = 'bg'; if (!BOT[S.bot]) S.bot = 'medium';
-let DATA = null, prev = null, muted = false; const seen = new Set();   /* questions already used on this visit come last */
+let DATA = null, prev = null;
 
 /* ---------- sound: made here, no files ---------- */
-let AC = null;
-const ac = () => { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch (e) { AC = null; } return AC; };
-function tone(f, at, len, type, vol, to) { if (muted || !AC) return; const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime + at; o.type = type || 'sine'; o.frequency.setValueAtTime(f, t); if (to) o.frequency.exponentialRampToValueAtTime(to, t + len); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol || .2, t + .015); g.gain.exponentialRampToValueAtTime(.0001, t + len); o.connect(g).connect(AC.destination); o.start(t); o.stop(t + len + .03); }
-function noise(at, len, f, vol) { if (muted || !AC) return; const n = AC.sampleRate * len | 0, b = AC.createBuffer(1, n, AC.sampleRate), x = b.getChannelData(0); for (let i = 0; i < n; i++) x[i] = Math.random() * 2 - 1; const s = AC.createBufferSource(), q = AC.createBiquadFilter(), g = AC.createGain(), t = AC.currentTime + at; s.buffer = b; q.type = 'bandpass'; q.frequency.value = f; q.Q.value = .7; g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(vol, t + len * .25); g.gain.linearRampToValueAtTime(.0001, t + len); s.connect(q).connect(g).connect(AC.destination); s.start(t); }
 const sfx = {
   beep: () => tone(520, 0, .14, 'sine', .22), go: () => { for (let i = 0; i < 9; i++) tone(i % 2 ? 2350 : 2650, i * .045, .05, 'square', .06); }, tick: () => tone(950, 0, .05, 'square', .06),
   right: () => { [523, 659, 784].forEach((f, i) => tone(f, i * .08, .22, 'triangle', .25)); noise(.1, 1.3, 900, .12); }, wrong: () => tone(210, 0, .32, 'sawtooth', .12, 110),
   time: () => { tone(330, 0, .2, 'triangle', .2); tone(247, .2, .35, 'triangle', .2); }, win: () => { [523, 659, 784, 1047, 784, 1047].forEach((f, i) => tone(f, i * .14, i === 5 ? .7 : .2, 'triangle', .28)); noise(0, 3, 1000, .2); } };
-
-/* ---------- text of a question: the same clean-up as the tests ---------- */
-const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-function text(t, stem) {
-  if (window.AvantiMathFit) t = window.AvantiMathFit.prose(t, stem);
-  return esc(t.replace(/\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]/g, m => m.replace(/\s*\n\s*/g, ' '))).replace(/[ \t]*\n[ \t]*(\\\[)/g, '$1').replace(/(\\\])[ \t]*\n[ \t]*/g, '$1').replace(/\*\*([^*\n]+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
-}
-function maths(n) {
-  if (window.renderMathInElement) try { window.renderMathInElement(n, { delimiters: [{ left: '\\[', right: '\\]', display: true }, { left: '\\(', right: '\\)', display: false }], throwOnError: false, strict: 'ignore', trust: false }); } catch (e) { /* the TeX text stays readable */ }
-}
-const fitMaths = n => { if (window.AvantiMathFit) try { window.AvantiMathFit.fit(n); } catch (e) { /* only a polish */ } };
 
 /* ---------- the match settings ---------- */
 const theme = () => TEAMS.find(t => t.k === S.team);
@@ -82,18 +58,14 @@ function setup() {
 }
 
 /* ---------- the match ---------- */
-function deal() {
-  const mix = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
-  const p = pool(), fresh = mix(p.filter(q => !seen.has(q[5]))), old = mix(p.filter(q => seen.has(q[5]))); return fresh.concat(old).slice(0, S.n + GOLD);
-}
 function play() {
-  const T = sides(), solo = S.mode === 'solo', all = deal(), N = Math.min(S.n, all.length), lim = S.sec, log = [], st = { a: { ok: 0, run: 0, out: false, best: 0 }, b: { ok: 0, run: 0, out: false, best: 0 } };
+  const T = sides(), solo = S.mode === 'solo', all = deal(pool(), S.n + GOLD), N = Math.min(S.n, all.length), lim = S.sec, log = [], st = { a: { ok: 0, run: 0, out: false, best: 0 }, b: { ok: 0, run: 0, out: false, best: 0 } };
   let i = -1, pos = 0, pts = 0, live = false, paused = false, over = false, left = lim, used = 0, next = 0, bot = null, raf = 0, last = 0, tickAt = 6, lock = null, wasFull = !!d.fullscreenElement, count = 0; ac();
   const root = h('div', { class: 'tgw' + (solo ? ' solo' : ''), id: 'tug', role: 'application', 'aria-label': 'Tug of War', style: '--ca:' + T.a.col + ';--cb:' + T.b.col });
   const ib = (n, label, fn) => h('button', { type: 'button', class: 'tg-ib', 'aria-label': label, title: label, html: svg(n), onclick: fn });
   const need = { a: h('small'), b: h('small') }, sc = { a: h('b', { text: '0' }), b: h('b', { text: '0' }) }, qn = h('span', { class: 'tg-qn' }), clock = h('span', { class: 'tg-clock', role: 'timer' }), ptsEl = h('span', { class: 'tg-pts' });
   const side = s => h('div', { class: 'tg-side ' + s }, h('div', { class: 'tg-nm' }, h('strong', { text: T[s].name }), need[s]), sc[s]);
-  const sndB = ib(muted ? 'mute' : 'snd', 'Sound on or off', () => { muted = !muted; sndB.innerHTML = svg(muted ? 'mute' : 'snd'); }), pauB = ib('pause', 'Pause', () => pause());
+  const sndB = ib(snd.muted ? 'mute' : 'snd', 'Sound on or off', () => { snd.muted = !snd.muted; sndB.innerHTML = svg(snd.muted ? 'mute' : 'snd'); }), pauB = ib('pause', 'Pause', () => pause());
   const stem = h('div', { class: 'tg-stem' }), opts = h('div', { class: 'tg-opts' }), card = h('div', { class: 'tg-card' }, stem, opts), foot = h('div', { class: 'tg-foot', role: 'status', 'aria-live': 'polite' }), cv = h('canvas', { class: 'tg-cv', 'aria-hidden': 'true' }), pads = h('div', { class: 'tg-pads' }), flash = h('div', { class: 'tg-flash', 'aria-hidden': 'true' }), low = h('div', { class: 'tg-low' }, cv, flash, pads), layer = h('div', { class: 'tg-layer', hidden: true });
   const up = h('div', { class: 'tg-up' }, h('div', { class: 'tg-hud' }, side('a'), h('div', { class: 'tg-mid' }, clock, qn, solo ? ptsEl : null), side('b')), card, foot);
   root.append(up, low, h('div', { class: 'tg-tools' }, pauB, sndB, ib('full', 'Full screen on or off', () => full(!d.fullscreenElement)), ib('close', 'Leave the game', () => pause(true))), layer);
