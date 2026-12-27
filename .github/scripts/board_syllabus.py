@@ -80,10 +80,23 @@ _ONTO = re.compile(r'one-one|one-to-one|\bonto\b|\binto\b|bijecti|injecti|surjec
 _COND = re.compile(r'P\s*(?:\\left)?\s*[(\[][^()]{1,40}?(?:\||\\mid|/)[^()]{1,40}?[)\]]|conditional', re.I)
 _DET = re.compile(r'vmatrix|\\det|\bdet\b|determinant|\|\s*(?:\d*\s*)?[A-Z](?:\s*[A-Z])?(?:\^\{?\w+\}?)?\s*\||\\operatorname\{?adj|\badj|adjoint|(?:[A-Z)\]]|matrix\})\s*\^\{-1\}|\binverse\b|invertible|singular|system of (?:linear )?equations', re.I)
 _INV = re.compile(r'\badj|\{adj|adjoint|(?:[A-Z)\]]|matrix\})\s*\^\{-1\}|\binverse\b|invertible|singular', re.I)
-_ISC_ID = {'Q01-01': 5, 'Q01-02': 7, 'Q01-03': 18, 'Q01-04': 7, 'Q01-05': 16, 'Q01-06': 4, 'Q01-07': 6, 'Q01-08': 11, 'Q01-09': 2, 'Q01-10': 17, 'Q01-11': 6, 'Q01-12': 8, 'Q01-13': 5,
+_ISC_ID = {   # ISC<year>, or ISC<year>I = the Improvement paper of that year
+    '2026': {'Q01-01': 5, 'Q01-02': 7, 'Q01-03': 18, 'Q01-04': 7, 'Q01-05': 16, 'Q01-06': 4, 'Q01-07': 6, 'Q01-08': 11, 'Q01-09': 2, 'Q01-10': 17, 'Q01-11': 6, 'Q01-12': 8, 'Q01-13': 5,
            'Q01-14': 4, 'Q01-15': 1, 'Q02': 5, 'Q03A': 2, 'Q03B': 2, 'Q04': 14, 'Q05': 18, 'Q06A': 11, 'Q06B': 11, 'Q07': 6, 'Q08A': 4, 'Q08B': 4, 'Q09': 8, 'Q10A': 18, 'Q10B': 20,
            'Q11': 12, 'Q12A': 15, 'Q12B': 16, 'Q13': 19, 'Q14A': 17, 'Q14B': 17, 'Q15-01': 21, 'Q15-02': 22, 'Q15-03': 23, 'Q15-04': 22, 'Q15-05': 24, 'Q16A': 21, 'Q16B': 22,
-           'Q17A': 23, 'Q17B': 24, 'Q18': 25, 'Q19-01': 27, 'Q19-02': 26, 'Q19-03': 26, 'Q19-04': 27, 'Q19-05': 26, 'Q20A': 26, 'Q20B': 26, 'Q21A': 27, 'Q21B': 27, 'Q22': 28}
+           'Q17A': 23, 'Q17B': 24, 'Q18': 25, 'Q19-01': 27, 'Q19-02': 26, 'Q19-03': 26, 'Q19-04': 27, 'Q19-05': 26, 'Q20A': 26, 'Q20B': 26, 'Q21A': 27, 'Q21B': 27, 'Q22': 28},
+    '2025': {'Q01-01': 6, 'Q01-02': 17, 'Q01-03': 11, 'Q01-04': 16, 'Q01-05': 18, 'Q01-06': 5, 'Q01-07': 11, 'Q01-08': 7, 'Q01-09': 2, 'Q01-10': 20, 'Q01-11': 6, 'Q01-12': 1, 'Q01-13': 6,
+        'Q01-14': 18, 'Q01-15': 13, 'Q02': 11, 'Q03': 4, 'Q04A': 8, 'Q04B': 12, 'Q05': 6, 'Q06A': 8, 'Q06B': 17, 'Q07': 5, 'Q08A': 15, 'Q08B': 14, 'Q09A': 8, 'Q09B': 12, 'Q10': 18, 'Q11A':
+        16, 'Q11B': 15, 'Q12A': 17, 'Q12B': 17, 'Q13': 4, 'Q14': 19, 'Q15-01': 22, 'Q15-02': 24, 'Q15-03': 23, 'Q15-04': 23, 'Q16A': 24, 'Q16B': 24, 'Q17': 22, 'Q18A': 25, 'Q18B': 25,
+        'Q19-01': 26, 'Q19-02': 27, 'Q19-03': 27, 'Q20A': 27, 'Q20B': 27, 'Q21A': 26, 'Q21B': 26, 'Q22': 28},
+    '2025I': {'Q01-01': 5, 'Q01-02': 8, 'Q01-03': 8, 'Q01-04': 14, 'Q01-05': 5, 'Q01-06': 17, 'Q01-07': 6, 'Q01-08': 8, 'Q01-09': 18, 'Q01-10': 2, 'Q01-11': 5, 'Q01-12': 18, 'Q01-13': 1,
+        'Q01-14': 6, 'Q01-15': 18, 'Q02': 16, 'Q03A': 14, 'Q03B': 14, 'Q04': 11, 'Q05A': 16, 'Q05B': 4, 'Q06': 6, 'Q07': 5, 'Q08A': 8, 'Q08B': 12, 'Q09A': 14, 'Q09B': 15, 'Q10': 20, 'Q11A':
+        16, 'Q11B': 15, 'Q12A': 17, 'Q12B': 17, 'Q13': 19, 'Q14': 4, 'Q15-01': 21, 'Q15-02': 24, 'Q15-03': 24, 'Q15-04': 24, 'Q15-05': 24, 'Q16A': 23, 'Q16B': 23, 'Q17': 22, 'Q18A': 25,
+        'Q18B': 25, 'Q19-01': 27, 'Q19-02': 26, 'Q19-03': 27, 'Q20A': 27, 'Q20B': 27, 'Q21A': 26, 'Q21B': 26, 'Q22': 28},
+    '2026I': {'Q01-01': 6, 'Q01-02': 4, 'Q01-03': 1, 'Q01-04': 6, 'Q01-05': 5, 'Q01-06': 7, 'Q01-07': 16, 'Q01-08': 18, 'Q01-09': 7, 'Q01-10': 5, 'Q01-11': 4, 'Q01-12': 14, 'Q01-13': 17,
+        'Q01-14': 8, 'Q01-15': 2, 'Q02A': 2, 'Q02B': 2, 'Q03': 5, 'Q04A': 11, 'Q04B': 11, 'Q05': 11, 'Q06': 18, 'Q07A': 4, 'Q07B': 4, 'Q08A': 6, 'Q08B': 5, 'Q09': 8, 'Q10': 19, 'Q11': 12,
+        'Q12A': 15, 'Q12B': 16, 'Q13A': 17, 'Q13B': 17, 'Q14': 20, 'Q15-01': 22, 'Q15-02': 21, 'Q15-03': 22, 'Q15-04': 24, 'Q15-05': 24, 'Q16A': 22, 'Q16B': 22, 'Q17A': 24, 'Q17B': 23,
+        'Q18': 25, 'Q19-01': 26, 'Q19-02': 27, 'Q19-03': 26, 'Q19-04': 26, 'Q19-05': 27, 'Q20A': 26, 'Q20B': 26, 'Q21': 27, 'Q22A': 28, 'Q22B': 28}}
 # questions read one by one: the text belongs to another subtopic than the stored topic says
 _FIX = {}
 def _fix(code, ids): _FIX.update(dict.fromkeys(ids.split(), code))
@@ -120,8 +133,8 @@ def ncert(r):
         out = {'11N2': '12N1.2', '11N11': '12N11.1', '11N12': '12N5.3', '11N14': '12N13.6' if t == '12M24.6' else '12N13.1'}.get(out.split('.')[0], out)
     return out
 def isc(r):
-    m = re.match(r'ISC2026-(Q.+)$', str(r.get('id')))
-    if m: return f'12I{_ISC_ID[m.group(1)]}'
+    m = re.match(r'ISC(\d{4}I?)-(Q.+)$', str(r.get('id'))); n = m and _ISC_ID.get(m.group(1), {}).get(m.group(2))
+    if n: return f'12I{n}'
     raise SystemExit(f"board_syllabus.py: give {r.get('id')} its chapter of the ISC book")   # a new ISC paper: read each question and add it above
 def topic(r):
     """'12N5.3' (NCERT subtopic), '12I8' (chapter of the ISC book) or ''. JEE and practice questions get their NCERT subtopic too: it is used only where a test is made for an NCERT exam."""

@@ -7,7 +7,7 @@ const { h, esc } = window.AvantiUtil;
 const PAGE = 20;
 const EXAM_NAME = { 'JEE Main': 'JEE Main', 'JEE Advanced': 'JEE Advanced', 'AIEEE': 'AIEEE', 'IIT': 'IIT-JEE', 'KCET': 'KCET', 'IAT': 'IAT', 'NDA': 'NDA', 'ISC': 'ISC Class 12' };
 /* ISC: the parts of one question (ISC2026-Q01-04) and the two halves of an OR (ISC2026-Q03A / Q03B) are printed as 1(iv), 3(i), 3(ii) */
-const iscPart = x => { const m = /^ISC\d{4}-Q\d+(?:-(\d+)|([AB]))$/.exec(String((x && (x.id || x.i)) || '')); return m ? '(' + ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x', 'xi', 'xii', 'xiii', 'xiv', 'xv'][m[1] ? +m[1] - 1 : m[2] === 'B' ? 1 : 0] + ')' : ''; };
+const iscPart = x => { const m = /^ISC\d{4}I?-Q\d+(?:-(\d+)|([AB]))$/.exec(String((x && (x.id || x.i)) || '')); return m ? '(' + ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x', 'xi', 'xii', 'xiii', 'xiv', 'xv'][m[1] ? +m[1] - 1 : m[2] === 'B' ? 1 : 0] + ')' : ''; };
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
 const svg = d => '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
 const ICON = { bm: svg('<path d="M6 3.5h12v17l-6-4.2-6 4.2z"/>'), warn: svg('<path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5"/><path d="M12 17.3h.01"/>'), more: svg('<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>'),

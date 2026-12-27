@@ -51,7 +51,8 @@ def label_of(r, alone):
         return f'{k} {y}', f'{k} {y} ({d[1]} {MON[d[2]]} {y})', f'{y}-nda-' + k.replace(' & ', '-and-')
     if e == 'JEE Advanced' or (e == 'IIT' and re.search(r'Paper|Screening|Mains', rest)):
         return f'{y} {rest}', f'{y} {rest}' + (f' ({d[1]} {MON[d[2]]} {y})' if d else ''), f'{y}-' + re.sub(r'\W+', '-', rest).lower()
-    if alone and e in ('IIT', 'AIEEE', 'KCET', 'IAT', 'IIT JAM', 'ISC'):
+    if e == 'ISC': return p, p, p.lower().replace(' ', '-')   # "2025", "2025 Improvement"
+    if alone and e in ('IIT', 'AIEEE', 'KCET', 'IAT', 'IIT JAM'):
         return y, y + (f' ({d[1]} {MON[d[2]]} {y})' if d else ''), y
     return f'{d[1]} {d[2]} {y}' + (f' {rest}' if rest else ''), f'{d[1]} {MON[d[2]]} {y}' + (f' {rest}' if rest else ''), re.sub(r'\W+', '-', f'{y}-{d[1]}-{MON[d[2]]} {rest}'.strip()).lower()
 

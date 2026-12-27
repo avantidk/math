@@ -245,13 +245,13 @@ def opt_mode(opts):
 ROMAN = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x', 'xi', 'xii', 'xiii', 'xiv', 'xv']
 def isc_part(qid):
     """ISC papers: the parts of one question (ISC2026-Q01-04) and the two halves of an OR (ISC2026-Q03A, Q03B) are printed as 1(iv), 3(i), 3(ii). '' for every other id."""
-    m = re.match(r'^ISC\d{4}-Q\d+(?:-(\d+)|([AB]))$', str(qid))
+    m = re.match(r'^ISC\d{4}I?-Q\d+(?:-(\d+)|([AB]))$', str(qid))
     return f"({ROMAN[int(m[1]) - 1 if m[1] else 'AB'.index(m[2])]})" if m else ''
 
 
 def paper_short(r):
     """The paper in a few characters for titles: "10 Apr 2019 Shift 1" -> "10 Apr S1", "Paper 2" -> "P2", "16 Apr 2023 (NDA I)" -> "16 Apr NDA I", "CBSE.12.2026.65/1/1" -> "65/1/1"."""
-    if r.get('exam') == 'ISC': return 'Class 12'   # one paper a year
+    if r.get('exam') == 'ISC': return 'Improvement' if 'Improvement' in str(r.get('paper')) else 'Class 12'   # the main paper and the Improvement paper of a year
     p = str(r.get('paper') or '')
     m = re.match(r'^CBSE\.\d+\.\d{4}\.(.+)$', p)
     if m: return m.group(1)
@@ -294,7 +294,7 @@ def canonical_of(work):
 
 def paper_name(r):
     """The paper as shown to visitors: "CBSE.12.2026.65/1/1" -> "65/1/1", every other paper as it is stored."""
-    return 'Class 12' if r.get('exam') == 'ISC' else re.sub(r'^CBSE\.\d+\.\d{4}\.', '', str(r.get('paper') or ''))
+    return ('Class 12 Improvement' if 'Improvement' in str(r.get('paper')) else 'Class 12') if r.get('exam') == 'ISC' else re.sub(r'^CBSE\.\d+\.\d{4}\.', '', str(r.get('paper') or ''))
 
 
 def paper_label(r):

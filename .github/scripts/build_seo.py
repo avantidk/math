@@ -149,7 +149,7 @@ CUET_IN = [CUET] if CUET[0] in STATS else []   # CUET-UG analysis pages exist on
 BANK_EXAMS = EXAMS + CUET_IN   # every exam with questions in the bank
 CBSE = ('CBSE', 'CBSE Class 12', 'cbse', 'The Class 12 Mathematics board papers of 2026 (all 16 sets) and 2025 (19 sets).',
   'The CBSE Class 12 board examination is conducted by the Central Board of Secondary Education (CBSE). Its Mathematics paper (code 041) has 38 questions in five sections: 80 marks in three hours, with no negative marking.')   # exam page since v1233; no paper wise page: has_page()
-ISC = ('ISC', 'ISC Class 12', 'isc', 'The Class 12 Mathematics board paper of CISCE schools (2026).',
+ISC = ('ISC', 'ISC Class 12', 'isc', 'The Class 12 Mathematics board papers of CISCE schools (2025 and 2026), with the Improvement papers.',
   'The ISC (Indian School Certificate) is the Class 12 board examination of the Council for the Indian School Certificate Examinations (CISCE). Its Mathematics paper (code 860) carries 80 marks in three hours, and project work carries 20 more.')
 BOARDS = [CBSE, ISC]   # Class 12 board exams: exam pages /exams/cbse and /exams/isc (owner, 26 Dec 2026, v1233), but no cutoffs, seats or colleges
 ALL_EXAMS = EXAMS + [CUET] + BOARDS
@@ -1560,7 +1560,7 @@ def chapter_counts_part():
             ('JEE Adv', lambda c: c['exams'].get('JEE Advanced', 0) + c['exams'].get('IIT', 0), 'All JEE Advanced questions, including IIT-JEE (the exam before 2013)'),
             ('CUET-UG', lambda c: c['exams'].get('CUET-UG', 0), 'CUET-UG Mathematics, a separate exam'),
             ('CBSE', lambda c: c['exams'].get('CBSE', 0), 'CBSE Class 12 board papers'),
-            ('ISC', lambda c: c['exams'].get('ISC', 0), 'ISC Class 12 board paper'),
+            ('ISC', lambda c: c['exams'].get('ISC', 0), 'ISC Class 12 board papers'),
             ('KCET', lambda c: c['exams'].get('KCET', 0), 'KCET (Karnataka CET), a separate exam'),
             ('IAT', lambda c: c['exams'].get('IAT', 0), 'IAT (IISER Aptitude Test), math section, a separate exam'),
             ('NDA', lambda c: c['exams'].get('NDA', 0), 'NDA (National Defence Academy), mathematics paper, a separate exam'),
