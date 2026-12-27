@@ -3,7 +3,7 @@
 
   python3 .github/scripts/games_data.py <work folder>
 
-<work folder> holds copies from the private bucket (never committed): qb/data/pyq.json and index/questions.json. Writes games/l1.json, shared by every game:
+<work folder> holds copies made by bank.py pull: qb/data/pyq.json and index/pyq.json. Writes games/l1.json, shared by every game:
 {"ch": {code: chapter name}, "q": [[exam, chapter code, question, [4 options], answer 0-3, /q/ page slug, paper label], ...]}. Left out: questions with a figure, long texts
 (they must be readable on a classroom board), BONUS, copies of one question (the oldest paper's copy stays) and questions without a public /q/ page (the page holds the solution).
 Run it again after questions, answers or levels of these exams change. Never a practice (non-PYQ) question: those are Premium."""

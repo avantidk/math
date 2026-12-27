@@ -1,5 +1,6 @@
 /* अंक-IT · Mathematics Dashboard · loads the dashboard after sign-in.
-   Questions, solutions and handouts are NOT on this website: they live in a private Supabase Storage bucket
+   The past papers (questions, answers, solutions, figures) are public files of this website, in bank/ (owner, 27 Dec 2026).
+   Practice questions, their solutions and the handouts are NOT: they live in a private Supabase Storage bucket
    and every file is checked by the database (signed in, plan, not during a test) before it is sent. This file sends the
    signed-in user's token with each request and keeps a copy in the browser (one cache per account, cleared at sign-out),
    so later visits open fast.
@@ -32,13 +33,13 @@ function h(tag, props, ...kids) {
 }
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 window.AvantiUtil = Object.freeze({ h, esc });
-const BUILD = '1246';
+const BUILD = '1247';
 const RELEASED = '27 Dec 2026';   /* date of this release, shown in the footer */
 const SB_URL = 'https://usehxhvzhdbcmnmqaxoo.supabase.co';
 const SB_KEY = 'sb_publishable_QQ_N_B6kl416kbGMF0DQtw_9Jg58PoN';
 const QB_HTML = 'qb/qb.b525.html', QB_JS = 'qb/qb-all.b870.js?v=' + BUILD, TEACHER_JS = 'teacher.b870.js?v=' + BUILD;   /* the build number in the address, so a new release is never served from the saved copy */
 const KATEX_JS = 'vendor/katex-0.16.22.min.js';
-/* files served from Supabase Storage (bucket "content"), always with the user's token */
+/* files of the question bank: the past papers from bank/ on this website (OPEN), the rest from Supabase Storage (bucket "content") with the user's token */
 const CONTENT = /^(qb\/data\/|sol\/|sol-np\/|pyq\/|np\/|papers\/|index\/|must\.json|bank-meta\.json|handouts\/)/;
 /* practice (Premium) files: never written to Cache Storage, so nothing paid stays in the browser after a plan ends */
 const PREMIUM_FILE = /^(qb\/data\/nonpyq\.json|qb\/data\/figures-np\.json|sol-np\/|np\/)/;
@@ -87,12 +88,28 @@ async function clearCaches() {
   clearMemory();
   try { const ks = await window.caches.keys(); await Promise.all(ks.filter(k => k.startsWith(CACHE_PREFIX) || k.startsWith('avanti-teacher-')).map(k => window.caches.delete(k))); } catch (e) { /* nothing cached */ }
 }
+/* The past papers: public files in bank/ (names as in .github/scripts/bank.py: change both together). The two whole files are put together
+   from the chapter files; only the admin's Question Bank asks for them. */
+const OPEN = /^(pyq\/|sol\/|papers\/|index\/pyq\.json$|must\.json$|bank-meta\.json$|qb\/data\/(chapters|topics|examdates|pyq|figures)\.json$|qb\/data\/(jam|fig)\/)/;
+const openPath = p => '/bank/' + (p === 'index/pyq.json' ? 'index.json' : p === 'must.json' ? 'meta/must-solve.json' : p === 'bank-meta.json' ? 'meta/bank-meta.json'
+  : p.replace(/^qb\/data\/fig\//, 'fig/').replace(/^qb\/data\/jam\//, 'meta/jam-').replace(/^qb\/data\//, 'meta/'));
+async function open1(p) {
+  if (p !== 'qb/data/pyq.json' && p !== 'qb/data/figures.json') return origFetch(openPath(p), { cache: 'no-cache' });
+  const get = q => origFetch(openPath(q), { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(q + ' (' + r.status + ')'); return r.json(); });
+  const ix = await get('index/pyq.json'), dir = p === 'qb/data/pyq.json' ? 'pyq/' : 'qb/data/fig/';
+  const parts = await Promise.all((ix.dict.c || []).map(c => get(dir + safeName(c) + '.json')));
+  let all;
+  if (dir === 'pyq/') { const m = new Map(); parts.forEach(l => l.forEach(r => m.set(String(r.id), r))); all = ix.rows.map(r => m.get(String(r[0]))).filter(Boolean); }
+  else all = Object.assign({}, ...parts);
+  return new Response(JSON.stringify(all), { headers: { 'Content-Type': 'application/json' } });
+}
 /* one request for a private file (the database decides whether this account may have it).
    Premium files (practice questions, their solutions and figures, paid handouts, the export code) come ONLY through the Edge Function
    "content", which checks the plan, the device and a running test on every request: Storage no longer lets ordinary accounts read
    them directly, so no long-lived signed link can be made for them. Free files are read straight from Storage. */
 const GUARDED = /^(np\/|sol-np\/|qb\/data\/nonpyq\.json$|qb\/data\/figures-np\.json$|handouts\/|admin\/)/;   /* same list as supabase/functions/content and schema.sql */
 async function remote(path) {
+  if (OPEN.test(path)) return open1(path.split('?')[0]);
   const s = await session();
   if (!s) return new Response('', { status: 401, statusText: 'Not signed in' });
   const p = path.split('?')[0], auth = { apikey: SB_KEY, Authorization: 'Bearer ' + s.access_token };
@@ -165,12 +182,12 @@ function adminScript(path) {
 }
 
 /* ---------- the question bank, only as much as the screen needs ----------
-   index/questions.json   every question WITHOUT its text, options or answer: what the dashboard needs for counts, filters,
-                          progress, tests and paper lists (made by .github/scripts/split_content.py)
+   index/pyq.json, index/np.json   every question WITHOUT its text, options or answer: what the dashboard needs for counts, filters,
+                          progress, tests and paper lists (made by .github/scripts/split_content.py); np (practice) comes from Supabase
    pyq/<chapter>.json     the PYQ records of one chapter, np/<chapter>.json the practice records (Premium), papers/<slug>.json
                           the records of one past paper: fetched only when that chapter or paper is on the screen
    qb/data/pyq.json and nonpyq.json (the whole bank) are for the admin's /qbank only. Either kind of file may be refused by the server
-   rule in force (an older rule refuses the split files, the newer one the whole files): then the other kind is used. */
+   rule in force: then the admin's page uses the other kind. */
 const REFUSED = e => /\((400|401|403|404)\)/.test(String(e && e.message));
 const isAdmin = () => { const p = window.AvantiAuth && window.AvantiAuth.perm; return !!(p && p.isAdmin); };
 const recs = new Map(), fileP = {};   /* full records of this visit, and the files asked for */
@@ -201,7 +218,7 @@ function light(r, P) {
   return { i: String(r.id), s: P ? 'P' : 'N', cc: r.chapter_code || '', tc: String(r.topic_code || ''), tp: r.topic || '', ex: r.exam || '', y: P && y ? y : null, p: r.paper || '', ps: '', n: r.qno == null ? '' : String(r.qno),
     t: TYPE_FIX[r.id] || r.type || '', d: r.difficulty || '', g: keyOk(r) && r.type !== 'Subjective', oo: !!r.oos, pa: para, mx: P && isMix(r), bk: P ? '' : (r.publisher || r.book || ''), sec: r.section || '', pg: para ? paraKey(r) : '', pq: !P && r.pyq ? (r.pyq_ref || '') : '' };
 }
-/* index/questions.json: columns + rows, text values as numbers into "dict" (see split_content.py) */
+/* index/pyq.json, index/np.json: columns + rows, text values as numbers into "dict" (see split_content.py) */
 function expand(j) {
   const ix = {}, D = j.dict || {}; (j.cols || []).forEach((k, n) => { ix[k] = n; });
   return (j.rows || []).map(a => {
@@ -222,10 +239,12 @@ let board = [];   /* the chapters of the NCERT and ISC books (board_syllabus.py)
 /* the light rows of every question ({ rows, byId, board }): the small index for everybody, the whole files for the admin on /qbank */
 function index() {
   if (!idxP) {
-    const split = () => getJson('index/questions.json').then(j => { bankMode = 'split'; board = j.board || []; return expand(j); });
+    /* a refused practice index = a test of this account is running (or the login ended): the question bank stays closed, as before. Any other trouble of the server leaves the past papers open. */
+    const split = () => Promise.all([getJson('index/pyq.json'), getJson('index/np.json').catch(e => { if (REFUSED(e)) throw e; return null; })])
+      .then(([j, n]) => { bankMode = 'split'; board = j.board || []; return expand(j).concat(n ? expand(n) : []); });
     const full = () => fullFiles().then(([a, b]) => { bankMode = 'full'; return a.map(r => light(r, true)).concat(b.map(r => light(r, false))); });
     const [first, second] = isAdmin() && onQbank() ? [full, split] : [split, full];   /* the whole files (about 45 MB with the figures) only for the admin's Question Bank page; the dashboard always starts from the small index */
-    idxP = first().catch(e => { if (!REFUSED(e)) throw e; return second(); }).then(rows => { rows.forEach(r => { if (TYPE_FIX[r.i]) { r.t = TYPE_FIX[r.i]; } }); return { rows, board, byId: new Map(rows.map(r => [r.i, r])) }; }).catch(e => { idxP = null; throw e; });
+    idxP = first().catch(e => { if (!REFUSED(e) || !isAdmin()) throw e; return second(); }).then(rows => { rows.forEach(r => { if (TYPE_FIX[r.i]) { r.t = TYPE_FIX[r.i]; } }); return { rows, board, byId: new Map(rows.map(r => [r.i, r])) }; }).catch(e => { idxP = null; throw e; });
   }
   return idxP;
 }
@@ -269,8 +288,7 @@ async function sols(ids) {
   await Promise.all([...files].map(f => getJson(f).then(o => { Object.assign(out, o); }, e => { if (/^sol\//.test(f) && !/\((400|403|404)\)/.test(e.message)) throw e; })));
   return out;
 }
-/* Figures: qb/data/figures.json holds every PYQ figure (everyone, about 36 MB); qb/data/fig/<chapter>.json the same figures one chapter per
-   file (made by split_content.py); qb/data/figures-np.json the practice figures (Premium only). figures(ids) downloads only the chapter files of
+/* Figures: qb/data/fig/<chapter>.json holds the PYQ figures of one chapter (public: bank/fig/); qb/data/figures.json is all of them together (open1); qb/data/figures-np.json the practice figures (Premium only). figures(ids) downloads only the chapter files of
    these questions (and figures-np.json for a Premium account's practice questions); figures() with no list is the old whole-file answer
    (the admin's Question Bank and the exports). A chapter file that is not there yet falls back to the whole file. Refused files give nothing. */
 const figFileP = {};

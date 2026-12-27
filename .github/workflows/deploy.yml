@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Guard (stops old artifact code from going live)
         run: bash .github/scripts/guard.sh
-      # The website reads its questions from Supabase: never publish it while the bucket is empty.
+      # The practice questions come from Supabase: never publish the site while the bucket is empty.
       - name: Check the content is in Supabase
         env:
           SUPABASE_URL: https://usehxhvzhdbcmnmqaxoo.supabase.co
@@ -31,10 +31,11 @@ jobs:
           if [ -z "$SUPABASE_SERVICE_ROLE_KEY" ]; then
             echo "::error::Add the repository secret SUPABASE_SERVICE_ROLE_KEY and upload the content to the bucket before publishing."; exit 1
           fi
-          python3 .github/scripts/storage.py check qb/data/first.json
-          python3 .github/scripts/storage.py check qb/data/pyq.json
+          python3 .github/scripts/storage.py check qb/data/nonpyq.json
+          python3 .github/scripts/storage.py check index/np.json
       # Only the website files are published. The private content (content/), the database files, scripts and notes
-      # never go to GitHub Pages: questions, solutions and handouts are served from Supabase with plan checks.
+      # never go to GitHub Pages: practice questions, their solutions and handouts are served from Supabase with plan checks.
+      # The past papers are public (owner, 27 Dec 2026): bank/, checked by bank.py (guard.sh).
       - name: Collect the website files
         run: |
           mkdir _site

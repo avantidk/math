@@ -34,8 +34,9 @@ grep -q 'gatedDownloads' teacher.b870.js 2>/dev/null || bad "teacher.b870.js los
 grep -q 'QBP(' qb/qb-all.b870.js 2>/dev/null || bad "qb/qb-all.b870.js lost the plan checks (QBP)."
 grep -q 'my_profile' auth.js 2>/dev/null || bad "auth.js no longer reads the plan from the database."
 
-# Private content (questions, answers, solutions, Must Solve, handouts, Word/PowerPoint code) lives only in content/ and in
-# Supabase Storage. It must never be served by the website.
+# The past papers are public (owner's order, 27 Dec 2026): bank/. Nothing else may be in it: no practice question, solution or figure of one, no handout.
+python3 .github/scripts/bank.py check || bad "bank/ holds something that is not a past paper (or is incomplete). See .github/scripts/bank.py."
+# Private content (practice questions and their solutions, handouts, Word/PowerPoint code) lives only in Supabase Storage. It must never be served by the website.
 for f in qb/data must.json bank-meta.json handouts office.js mathdoc.js office.b9.js mathdoc.b3.js sol.json; do
   [ -e "$f" ] && bad "$f is in the website folder. Private content belongs in content/ (served from Supabase with plan checks)."
 done

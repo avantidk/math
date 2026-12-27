@@ -1,23 +1,23 @@
 #!/usr/bin/env python3
 """Split the question bank into small files, so a signed-in account downloads only what is on its screen.
 
-    RE-RUN THIS AFTER ANYONE CHANGES qb/data/pyq.json OR qb/data/nonpyq.json IN THE BUCKET, or the dashboard shows the old
-    questions (the full files are read by the admin only; everybody else reads the files made here):
+    RE-RUN THIS AFTER ANY CHANGE of qb/data/pyq.json or qb/data/nonpyq.json in the work folder, or the dashboard shows the old questions:
 
-        SUPABASE_URL=https://<project>.supabase.co SUPABASE_SERVICE_ROLE_KEY=<service key> \
-            python3 .github/scripts/split_content.py --upload <work folder>
+        python3 .github/scripts/bank.py pull <work folder>          (past papers, from this repository: no download)
+        python3 .github/scripts/split_content.py <work folder> --from <work folder>
+        python3 .github/scripts/bank.py publish <work folder>       (past papers: into bank/, then commit)
 
-    Without --upload the files are only written to <work folder> (to check them first). With --from <folder> the two full
-    files are read from <folder>/qb/data/ instead of being downloaded. The key is read from the environment, only ever sent
-    in request headers, never printed. Nothing is deleted or renamed in the bucket: the files below are written (replaced)
-    and every other object stays as it is.
+    Only a change of PRACTICE questions needs Supabase: put the bucket's qb/data/nonpyq.json into the work folder first and add --upload
+    (SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in the environment; the key is only sent in request headers, never printed). --upload sends
+    only np/<chapter>.json and index/np.json. Without nonpyq.json only the past-paper files are made.
 
-What is made (bucket "content"; who may read each file is decided by public.content_allowed in supabase/schema.sql):
-    index/questions.json   every question WITHOUT its text, options, answer or solution: only what the dashboard needs for
-                           counts, filters, progress, tests and paper lists (signed-in accounts)
-    pyq/<chapter>.json     the PYQ records of one chapter, same records as pyq.json (signed-in accounts)
-    np/<chapter>.json      the practice records of one chapter, same records as nonpyq.json (Premium and Staff)
-    papers/<slug>.json     the PYQ records of one past paper, grouped by the site's paper key exam|year|paper (signed-in accounts)
+What is made:
+    index/pyq.json, index/np.json   every question WITHOUT its text, options, answer or solution: only what the dashboard needs for
+                           counts, filters, progress, tests and paper lists (np: from Supabase, signed-in accounts)
+    pyq/<chapter>.json     the PYQ records of one chapter (public: bank/)
+    papers/<slug>.json     the PYQ records of one past paper, grouped by the site's paper key exam|year|paper (public: bank/)
+    qb/data/fig/<chapter>.json   the figures of one PYQ chapter (public: bank/)
+    np/<chapter>.json      the practice records of one chapter (Supabase, Premium and Staff)
 
 The index is columns + rows (see COLS); text values are numbers into the lists of "dict" (pp: [exam, year, paper, paper
 file slug]; tt: [topic code without "JM-" (or "=" + the code), topic]). Columns at the end of a row that are empty are left
@@ -200,6 +200,11 @@ def build(pyq, nonpyq, must=None):
     for k, rs in papers.items():
         files['papers/' + slugs[k] + '.json'] = rs
 
+    return files, make_index(pyq, True, slugs, rp), make_index(nonpyq, False, slugs, rp) if nonpyq else None
+
+
+def make_index(recs, P, slugs, rp):
+    """index/pyq.json (P) or index/np.json: the light rows of these records."""
     dicts = {k: [] for k in ('c', 'tt', 'pp', 't', 'd', 'b', 'sec', 'bt')}
     pos = {k: {} for k in dicts}
 
@@ -214,30 +219,28 @@ def build(pyq, nonpyq, must=None):
     ref('sec', '')   # number 0 of these two lists is "none"
 
     rows = []
-    for src, recs in (('P', pyq), ('N', nonpyq)):
-        for r in recs:
-            P = src == 'P'
-            tc = js_str(r.get('topic_code'))
-            k = paper_key(r) if P else None
-            para = is_para(r)
-            v = {
-                'i': js_str(r['id']),
-                'f': (0 if P else 1) | (2 if gradable(r) else 0) | (4 if r.get('oos') else 0) | (8 if para else 0) | (16 if P and mix(r) else 0),
-                'c': ref('c', js_str(r.get('chapter_code'))),
-                'tt': ref('tt', [tc[3:] if tc.startswith('JM-') else '=' + tc, js_str(r.get('topic'))]),
-                'd': ref('d', js_str(r.get('difficulty'))), 't': ref('t', js_str(r.get('type'))), 'n': js_str(r.get('qno')),
-                'k': ref('pp', [js_str(r.get('exam')), (year_of(r) or 0) if P else 0, js_str(r.get('paper')), slugs[k] if k else '']),
-                'b': 0 if P else ref('b', js_str(r.get('publisher') or r.get('book'))), 'sec': ref('sec', js_str(r.get('section'))),
-                'pg': para_group(r) if para else '', 'pq': js_str(r.get('pyq_ref')) if (not P and r.get('pyq')) else '',
-                'rp': rp.get(js_str(r['id']), 0) if P else 0, 'bt': ref('bt', board_syllabus.topic(r))}
-            row = [v[c] for c in COLS]
-            while row and row[-1] in (0, ''):
-                row.pop()
-            rows.append(row)
+    for r in recs:
+        tc = js_str(r.get('topic_code'))
+        k = paper_key(r) if P else None
+        para = is_para(r)
+        v = {
+            'i': js_str(r['id']),
+            'f': (0 if P else 1) | (2 if gradable(r) else 0) | (4 if r.get('oos') else 0) | (8 if para else 0) | (16 if P and mix(r) else 0),
+            'c': ref('c', js_str(r.get('chapter_code'))),
+            'tt': ref('tt', [tc[3:] if tc.startswith('JM-') else '=' + tc, js_str(r.get('topic'))]),
+            'd': ref('d', js_str(r.get('difficulty'))), 't': ref('t', js_str(r.get('type'))), 'n': js_str(r.get('qno')),
+            'k': ref('pp', [js_str(r.get('exam')), (year_of(r) or 0) if P else 0, js_str(r.get('paper')), slugs[k] if k else '']),
+            'b': 0 if P else ref('b', js_str(r.get('publisher') or r.get('book'))), 'sec': ref('sec', js_str(r.get('section'))),
+            'pg': para_group(r) if para else '', 'pq': js_str(r.get('pyq_ref')) if (not P and r.get('pyq')) else '',
+            'rp': rp.get(js_str(r['id']), 0) if P else 0, 'bt': ref('bt', board_syllabus.topic(r))}
+        row = [v[c] for c in COLS]
+        while row and row[-1] in (0, ''):
+            row.pop()
+        rows.append(row)
     index = {'v': 1, 'cols': COLS, 'dict': dicts, 'rows': rows,
-             'board': [{'c': c['code'], 'no': c['no'], 'cl': c['cls'], 'n': board_syllabus.label(c['code']), 'b': c['book'], 't': c['topics']} for c in board_syllabus.CHAPTERS],
+             'board': [] if not P else [{'c': c['code'], 'no': c['no'], 'cl': c['cls'], 'n': board_syllabus.label(c['code']), 'b': c['book'], 't': c['topics']} for c in board_syllabus.CHAPTERS],
              'note': 'Question ids and metadata only (no text, options, answers or solutions). Made by .github/scripts/split_content.py.'}
-    return files, index
+    return index
 
 
 def dump(obj):
@@ -278,60 +281,39 @@ def quote(p):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('out', help='work folder: the split files are written here')
-    ap.add_argument('--from', dest='src', help='folder holding qb/data/pyq.json, qb/data/nonpyq.json and must.json (default: download them)')
-    ap.add_argument('--upload', action='store_true', help='upload the split files to the bucket (adds or replaces only these files)')
+    ap.add_argument('--from', dest='src', required=True, help='folder holding qb/data/pyq.json, qb/data/figures.json, must.json (bank.py pull) and, for a change of practice questions, qb/data/nonpyq.json')
+    ap.add_argument('--upload', action='store_true', help='upload the PRACTICE files (np/, index/np.json) to the bucket')
     a = ap.parse_args()
-    call = session() if (a.upload or not a.src) else None
-    full = {}
-    for n in ('pyq', 'nonpyq'):
-        if a.src:
-            with open(os.path.join(a.src, 'qb', 'data', n + '.json'), encoding='utf-8') as f:
-                full[n] = json.load(f)
-        else:
-            st, body = call('GET', f'/storage/v1/object/authenticated/{BUCKET}/qb/data/{n}.json')
-            if st != 200:
-                sys.exit(f'Could not download qb/data/{n}.json (HTTP {st})')
-            full[n] = json.loads(body)
-    if a.src:
-        with open(os.path.join(a.src, 'must.json'), encoding='utf-8') as f:
-            must = json.load(f)
-    else:
-        st, body = call('GET', f'/storage/v1/object/authenticated/{BUCKET}/must.json')
-        if st != 200:
-            sys.exit(f'Could not download must.json (HTTP {st})')
-        must = json.loads(body)
-    files, index = build(full['pyq'], full['nonpyq'], must)
-    # PYQ figures one file per chapter (qb/data/fig/<chapter>.json): opening a question or making a test downloads only the pictures of its
-    # chapter, not the whole qb/data/figures.json (about 21 MB). Same keys as figures.json ("<id>" and "<id>#sol"). Practice figures stay in
-    # figures-np.json (a Premium path: a split copy under qb/ would be readable by Free accounts).
-    figs = None
-    fp_src = os.path.join(a.src, 'qb', 'data', 'figures.json') if a.src else None
-    if fp_src and os.path.exists(fp_src):
-        with open(fp_src, encoding='utf-8') as f:
-            figs = json.load(f)
-    elif call:
-        st, body = call('GET', f'/storage/v1/object/authenticated/{BUCKET}/qb/data/figures.json')
-        figs = json.loads(body) if st == 200 else None
-    if figs is None:
-        print('NOTE: qb/data/figures.json not found: the per-chapter figure files (qb/data/fig/) were not made this time.')
-    else:
-        ch_of = {str(r['id']): r.get('chapter_code') for r in full['pyq']}
-        for c in set(ch_of.values()):   # a chapter without figures gets an empty file: a missing one makes boot.js download the whole figures.json
-            files.setdefault('qb/data/fig/' + safe(c) + '.json', {})
-        for k, v in figs.items():
-            files.setdefault('qb/data/fig/' + safe(ch_of.get(k.split('#')[0])) + '.json', {})[k] = v
+
+    def rd(n):
+        with open(os.path.join(a.src, *n.split('/')), encoding='utf-8') as f:
+            return json.load(f)
+    has_np = os.path.exists(os.path.join(a.src, 'qb', 'data', 'nonpyq.json'))
+    if a.upload and not has_np:
+        sys.exit('--upload needs qb/data/nonpyq.json in the work folder.')
+    pyq, nonpyq = rd('qb/data/pyq.json'), rd('qb/data/nonpyq.json') if has_np else []
+    files, ix, ixn = build(pyq, nonpyq, rd('must.json'))
+    # PYQ figures one file per chapter: opening a question downloads only the pictures of its chapter. Same keys as figures.json ("<id>" and "<id>#sol").
+    ch_of = {str(r['id']): r.get('chapter_code') for r in pyq}
+    for c in set(ch_of.values()):   # a chapter without figures gets an empty file
+        files.setdefault('qb/data/fig/' + safe(c) + '.json', {})
+    for k, v in rd('qb/data/figures.json').items():
+        files.setdefault('qb/data/fig/' + safe(ch_of.get(k.split('#')[0])) + '.json', {})[k] = v
     out = {p: dump(v) for p, v in files.items()}
-    out['index/questions.json'] = dump(index)
+    out['index/pyq.json'] = dump(ix)
+    if ixn:
+        out['index/np.json'] = dump(ixn)
     for p, b in out.items():
         fp = os.path.join(a.out, *p.split('/'))
         os.makedirs(os.path.dirname(fp), exist_ok=True)
         with open(fp, 'wb') as f:
             f.write(b)
-    big = max((p for p in out if p != 'index/questions.json'), key=lambda p: len(out[p]))
+    big = max((p for p in out if not p.startswith('index/')), key=lambda p: len(out[p]))
     print(f"{len(out)} files: {sum(1 for p in out if p.startswith('pyq/'))} pyq, {sum(1 for p in out if p.startswith('np/'))} np, "
-          f"{sum(1 for p in out if p.startswith('papers/'))} papers, {sum(1 for p in out if p.startswith('qb/data/fig/'))} figure files; index {len(out['index/questions.json']) // 1024} KB; largest {big} {len(out[big]) // 1024} KB")
+          f"{sum(1 for p in out if p.startswith('papers/'))} papers, {sum(1 for p in out if p.startswith('qb/data/fig/'))} figure files; index {len(out['index/pyq.json']) // 1024} KB; largest {big} {len(out[big]) // 1024} KB")
     if not a.upload:
         return
+    call = session()
     # the index goes LAST, and only when every chapter and paper file went up: a new index must never point at old or missing records
     def put(p):
         try:
@@ -343,12 +325,12 @@ def main():
             print(f'  FAILED {p}: HTTP {st} {body[:160]!r}')
             return False
         return True
-    bad = sum(1 for p in sorted(out) if p != 'index/questions.json' and not put(p))
+    bad = sum(1 for p in sorted(out) if p.startswith('np/') and not put(p))
     if bad:
-        print(f'{bad} file(s) failed. index/questions.json was NOT uploaded (the live index still matches the live files). Run again.')
+        print(f'{bad} file(s) failed. index/np.json was NOT uploaded (the live index still matches the live files). Run again.')
         sys.exit(1)
-    if not put('index/questions.json'):
-        print('All data files went up, but index/questions.json failed. Run again.')
+    if not put('index/np.json'):
+        print('All data files went up, but index/np.json failed. Run again.')
         sys.exit(1)
     print('Uploaded.')
 
