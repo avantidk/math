@@ -117,7 +117,7 @@ const unb64 = s => decodeURIComponent(escape(atob(s.replace(/-/g, '+').replace(/
 /* wide maths: shrink to the available width instead of spilling into the next column */
 function fitMath(nd) {
   const qb = nd.querySelector('.qb'); if (!qb || !qb.clientWidth) return;
-  nd.querySelectorAll('.mfit').forEach(w => { const c = w.firstElementChild; c.style.transform = ''; w.replaceWith(c); });
+  nd.querySelectorAll('.mfit').forEach(w => { const c = w.firstElementChild; c.style.transform = c.style.position = c.style.margin = ''; w.replaceWith(c); });
   nd.querySelectorAll('.katex-display').forEach(d => {
     const html = d.querySelector('.katex-html'); if (!html) return;
     html.style.transform = ''; d.style.height = '';
@@ -126,15 +126,15 @@ function fitMath(nd) {
       /* too wide for the column: let it wrap at the = and + signs (inline maths breaks lines) instead of shrinking it */
       const ann = d.querySelector('annotation');
       if (ann && window.katex) {
-        try { const wr = h('div', { class: 'dwrap' }); wr.innerHTML = window.katex.renderToString(ann.textContent, { displayMode: false, throwOnError: false, macros: { '\\frac': '\\dfrac{#1}{#2}' } }); d.replaceWith(wr); return; } catch (e) { /* keep the shrunk version */ }
+        try { const wr = h('div', { class: 'dwrap' }); wr.innerHTML = window.katex.renderToString(softSet(ann.textContent), { displayMode: false, throwOnError: false, macros: { '\\frac': '\\dfrac{#1}{#2}' } }); d.replaceWith(wr); return; } catch (e) { /* keep the shrunk version */ }
       } const k = (w - 2) / cw, hh = d.offsetHeight; html.style.transformOrigin = 'left top'; html.style.transform = 'scale(' + k + ')'; d.style.height = Math.ceil(hh * k) + 'px'; }
   });
   nd.querySelectorAll('.katex .base').forEach(bs => {
     if (bs.closest('.katex-display')) return;
     const opt = bs.closest('.opt'), cell = bs.closest('td,th'), avail = opt ? opt.clientWidth - opt.firstElementChild.offsetWidth - 6 : cell ? cell.clientWidth - 10 : (bs.closest('.stem') || qb).clientWidth, w = bs.offsetWidth;
     if (!avail || w <= avail + 1) return;
-    const k = (avail - 2) / w, wrap = h('span', { class: 'mfit', style: 'display:inline-block;vertical-align:middle;width:' + Math.ceil(w * k) + 'px;height:' + Math.ceil(bs.offsetHeight * k) + 'px' });
-    bs.replaceWith(wrap); wrap.append(bs); bs.style.transformOrigin = 'left top'; bs.style.transform = 'scale(' + k + ')';
+    const k = (avail - 2) / w, wrap = h('span', { class: 'mfit', style: 'display:inline-block;position:relative;margin:.25em 0;vertical-align:middle;width:' + Math.ceil(w * k) + 'px;height:' + Math.ceil(bs.offsetHeight * k) + 'px' });
+    bs.replaceWith(wrap); wrap.append(bs); bs.style.position = 'absolute'; bs.style.left = bs.style.top = bs.style.margin = '0';   /* exactly in the space kept for it (it stood lower and ran into the next line) */ bs.style.transformOrigin = 'left top'; bs.style.transform = 'scale(' + k + ')';
   });
 }
 const plain = s => s.replace(/\\[a-zA-Z]+/g, 'x').replace(/[{}\\()^_]/g, '');
@@ -173,11 +173,12 @@ function matchParts(text) {
   return { pre: ls.slice(0, a).join('\n').trim(), head: [lab(ma), lab(mb)], left, right, post };
 }
 function matchTable(m) {
-  const n = Math.max(m.left.length, m.right.length), rows = [];
-  for (let i = 0; i < n; i++) rows.push(h('tr', {}, h('td', { html: boldHtml(m.left[i] || '') }), h('td', { html: boldHtml(m.right[i] || '') })));
+  const n = Math.max(m.left.length, m.right.length), rows = [], cell = t => boldHtml(gluePunct(String(t || '').replace(/\\\(([\s\S]+?)\\\)/g, (z, x) => '\\(' + softSet(x, 9) + '\\)')));
+  for (let i = 0; i < n; i++) rows.push(h('tr', {}, h('td', { html: cell(m.left[i]) }), h('td', { html: cell(m.right[i]) })));
   /* the column with the longer items gets more room (a column of short answers like "(1) 1" stays narrow) */
-  const wlen = a => Math.max(8, ...a.map(x => String(x).replace(/\\[a-zA-Z]+/g, 'x').replace(/[{}\\^_]/g, '').length)), la = wlen(m.left), lb = wlen(m.right), wa = Math.max(34, Math.min(82, Math.round(100 * la / (la + lb))));
-  return h('table', { class: 'mtab' }, h('colgroup', {}, h('col', { style: 'width:' + wa + '%' }), h('col', { style: 'width:' + (100 - wa) + '%' })), h('thead', {}, h('tr', {}, h('th', { text: m.head[0] }), h('th', { text: m.head[1] }))), h('tbody', {}, rows));
+  const wlen = a => Math.max(8, ...a.map(x => String(x).replace(/\\[a-zA-Z]+/g, 'x').replace(/[{}\\^_]/g, '').length)), la = wlen(m.left), lb = wlen(m.right), wa = Math.max(34, Math.min(79, Math.round(100 * la / (la + lb)))),
+    seen = a => Math.max(...a.map(x => { const s = String(x); return s.replace(/\\\([\s\S]*?\\\)/g, '').length + (s.match(/\\\([\s\S]*?\\\)/g) || []).reduce((n, f) => n + visW(f) * 1.3, 0); })), sr = Math.max(seen(m.right), m.head[1].length), narrow = sr <= 14 && la > lb;   /* a column of short answers is as wide as its answers: "(1) is 1" never breaks */
+  return h('table', { class: 'mtab' }, h('colgroup', {}, h('col', { style: narrow ? '' : 'width:' + wa + '%' }), h('col', { style: 'width:' + (narrow ? (sr * .62 + 1.3).toFixed(2) + 'em' : (100 - wa) + '%') })), h('thead', {}, h('tr', {}, h('th', { text: m.head[0] }), h('th', { text: m.head[1] }))), h('tbody', {}, rows));
 }
 /* tall formulas (matrices, cases, chains of fractions) sitting inside a line of text overlap their neighbours in the PDF picture: give them a line of their own */
 const spaceCases = t => String(t).replace(/\\begin\{cases\}([\s\S]*?)\\end\{cases\}/g, (m, b) => { const tl = /\\(d|t)?frac|\\sqrt|\\sum|\\int|\\prod|\\lim|\\binom/.test(b); return '\\begin{cases}' + b.replace(/\\\\(?!\[)(?=[\s\S]*\S)/g, '\\\\[' + (tl ? '1.3em' : '0.55em') + ']') + '\\end{cases}'; });
@@ -208,7 +209,21 @@ function bigBr(x) {
 const absorbPunct = s => String(s).replace(/\\\[([\s\S]*?)\\\][ \t]*([.,;:])(?![A-Za-z0-9])/g, (m, a, pc) => '\\[' + a.replace(/[ \t]+$/, '') + '\\,' + pc + '\\]');
 /* every formula of a question text or an option: big brackets, and the punctuation after a display formula */
 const fixMath = t => absorbPunct(String(t == null ? '' : t).replace(/\\\(([\s\S]+?)\\\)|\\\[([\s\S]+?)\\\]/g, (m, a, b) => a !== undefined ? '\\(' + bigBr(a) + '\\)' : '\\[' + bigBr(b) + '\\]'));
-function tallToDisplay(s) { return absorbPunct(tallToDisplay0(s)); }
+/* a long set \left\{ ... \right\} is one piece that can never break: with \Bigl\{ ... \Bigr\} it breaks at its = and + signs like any other formula, at full size */
+function softSet(x, min = 20) {
+  x = String(x); if (visW(x) <= min || /\\begin\{|\\middle/.test(x)) return x;
+  let d = 0, a = -1; const out = [], re = /\\(left|right)(?![a-zA-Z])\s*(\\[{}|]|\\[a-zA-Z]+|[^\\\s])/g; let m, last = 0;
+  while ((m = re.exec(x))) {
+    if (m[1] === 'left') { if (!d) a = m[2] === '\\{' ? m.index : -1; d++; continue; }
+    d--; if (d || a < 0 || m[2] !== '\\}') continue;
+    const body = x.slice(a, m.index).replace(/^\\left\s*\\\{/, ''), big = /\\d?frac/.test(body) ? '\\Bigg' : '\\big';
+    out.push(x.slice(last, a), big + 'l\\{', body, big + 'r\\}'); last = re.lastIndex; a = -1;
+  }
+  return out.join('') + x.slice(last);
+}
+/* a comma or full stop after a formula in a sentence belongs to it, so it never starts the next line */
+const gluePunct = s => String(s).replace(/\\\(((?:(?!\\\))[\s\S])+?)\\\)[ \t]*([.,;:])(?=\s|$)/g, (m, x, pc) => '\\(' + x + '\\mathclose{' + pc + '}\\)');
+function tallToDisplay(s) { return gluePunct(absorbPunct(tallToDisplay0(s))); }
 function tallToDisplay0(s) {
   /* a line break next to a display formula (\[ ... \]) only adds an empty line: the formula already stands on its own line */
   s = String(s).replace(/\{\{solfig\}\}/g, '').replace(/[ \t]*\n[ \t]*(\\\[)/g, '$1').replace(/(\\\])[ \t]*\n[ \t]*/g, '$1');
@@ -216,6 +231,9 @@ function tallToDisplay0(s) {
     /* a lettered part such as "(ii) formula" keeps its formula on the same line as its label (like parts (i) and (iii)) */
     const part = /^[ \t]*\(([ivxlcdm]{1,5}|[a-z]|\d{1,2})\)[ \t]*$/i.test(whole.slice(whole.lastIndexOf('\n', off - 1) + 1, off)) && !/\\begin\{/.test(x0); const x = x0.replace(/\\begin\{([bp])matrix\}([\s\S]*?)\\end\{\1matrix\}/g, (mm, k, body) => { const r = body.split('\\\\').length, big = r >= 3 ? '\\Bigg' : r === 2 ? '\\Big' : ''; return big ? big + 'l' + (k === 'b' ? '[' : '(') + '\\begin{matrix}' + body + '\\end{matrix}' + big + 'r' + (k === 'b' ? ']' : ')') : mm; }); const tall = ((x.match(/\\d?frac/g) || []).length >= 2 && x.length > 24 && !(visW(x) <= 16 && !/[=<>]|\\(?:le|ge|leq|geq|neq?|in|approx|equiv|to)(?![a-zA-Z])/.test(x)))   /* a point such as (-7/6, -1/3) stays in the sentence */ || (x.length > 44 && /=/.test(x) && /\\(?:in|text|mid|subset|subseteq|le|ge|neq?)(?![a-zA-Z])/.test(x));   /* a long equation or set definition goes on its own line: it must not break in the middle */
       if (part && (tall || ((x.match(/\\d?frac/g) || []).length >= 1 && x.length > 24))) return '\\(\\rule[-1.1em]{0pt}{2.7em}' + smallFrac(x) + '\\)';   /* room above and below, so the lines do not touch */
+      /* "If", "Let", "Find" ... is never left alone on its line (owner, 27 Dec 2026): the formula goes on right after it and may break at its = and + signs */
+      const line = whole.slice(whole.lastIndexOf('\n', off - 1) + 1, off), small = /\\begin\{/.test(x) && /^[^=]{0,12}=/.test(x) && visW(x) <= 22 && !/\\begin\{(?!matrix|[bpvV]matrix)/.test(x), lead = !part && (small || (tall && !/\\begin\{/.test(x))) && /^\s*(?:\*\*)?[A-Za-z][A-Za-z ,]{0,13}$/.test(line);
+      if (lead) return '\\(\\rule[-1em]{0pt}{2.45em}' + softSet(smallFrac(x)) + '\\)';
       return ((/\\begin\{/.test(x) || (!part && tall)) ? '\\[' + x + '\\]' : (smallFrac(x) !== x0 ? '\\(' + smallFrac(x) + '\\)' : m)); });
 }
 /* the width an option or formula really takes (in characters): a fraction is as wide as its longer part, a matrix as wide as its widest row, a command such as \pi is one
@@ -1044,7 +1062,7 @@ function showLibPrev0() {
   const say = done => { msg.className = 'msg' + (warn ? ' warn' : ''); msg.innerHTML = (LS.stat || '') + (done ? '' : ' Loading\u2026') + (pages.length > 1 && done ? ' Scroll to see both pages. Download includes both.' : ''); };
   say(false);
   let i = 0;
-  const step = () => { if (LS.tok !== tok) return; const end = Math.min(i + 3, pages.length); for (; i < end; i++) { const L = layoutSheet(pages[i], scalers[i]); if (L.overflow) warn = true; L.nodes.forEach((nd, j) => { nd.style.position = 'relative'; nd.append(h('button', { type: 'button', class: 'dswap', 'data-act': 'libswap', 'data-k': pages[i].qs[j].i, title: 'Swap this question for another one', 'aria-label': 'Swap this question for another one', text: '\u21c4' })); }); } rescale(); say(i >= pages.length); if (i < pages.length) setTimeout(step, 0); else addKeyPages(wrap, pages); };
+  const step = () => { if (LS.tok !== tok) return; const end = Math.min(i + 3, pages.length); for (; i < end; i++) { const L = layoutSheet(pages[i], scalers[i]); if (L.overflow) warn = true; L.nodes.forEach((nd, j) => { nd.style.position = 'relative'; nd.append(h('button', { type: 'button', class: 'dswap', 'data-act': 'libswap', 'data-k': pages[i].qs[j].i, title: 'Swap this question for another one', 'aria-label': 'Swap this question for another one', text: '\u21c4' })); const qn = nd.querySelector('.qn'); if (qn && qn.offsetTop > 4) nd.lastElementChild.style.top = (qn.offsetTop + qn.offsetHeight + 2) + 'px';   /* below the number, never on the PARA box or a heading above it */ }); } rescale(); say(i >= pages.length); if (i < pages.length) setTimeout(step, 0); else addKeyPages(wrap, pages); };
   step();
 }
 /* Print and Share, used by every tab that downloads: they all go through the same PDF as "Download PDF" */

@@ -1,5 +1,15 @@
 [
   {
+    "v": "1238",
+    "date": "27 Dec 2026",
+    "items": [
+      "DPP and PDF sheets: List-I / List-II tables are clean, formulas no longer touch the lines and short answers stay on one line",
+      "DPP and PDF sheets: If, Let and Find stay on the same line as their formula",
+      "DPP and PDF sheets: very wide formulas no longer run into the next line; question numbers and option letters are level with their text",
+      "DPP maker: the swap button no longer covers the PARA text"
+    ]
+  },
+  {
     "v": "1237",
     "date": "27 Dec 2026",
     "items": [
