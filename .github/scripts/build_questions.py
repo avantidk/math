@@ -30,6 +30,14 @@ LPP_EXAMS = {'CUET-UG': 'cuet', 'CBSE': 'cbse', 'ISC': 'isc', 'KCET': 'kcet', 'I
 CUET_ONLY = ['12M25'] + [c for c, _, _ in B.APPLIED]
 
 
+def own_book(r):
+    """(chapter, address of its page, topic) as the question's own exam has it: CBSE, KCET, IAT, NDA, CUET-UG = the NCERT books, ISC = its own book (owner, 27 Dec 2026; board_syllabus.py).
+    The address of the /q/ page and the "similar questions" still go by the stored chapter and topic."""
+    cc, tp = B.SY.shown(r)
+    if cc in B.SY_CH: return {'code': cc, 'no': B.SY_CH[cc]['no'], 'name': B.SY_CH[cc]['name']}, f"{B.ANA}/{LPP_EXAMS[r['exam']]}/{B.ANY_SLUG[cc]}", tp
+    return None
+
+
 def chapter_of(code):
     if code in CUET_ONLY and code != '12M25': return {'code': code, 'no': re.sub(r'^\d+M', '', code), 'name': B.CH_NAME[code]}
     if code == '12M25': return {'code': code, 'no': '25', 'name': B.CH_NAME[code]}
@@ -367,8 +375,8 @@ snippet = B.snippet   # the start of a question, formulas never cut
 
 def entry_of(qid, r, slug, imp):
     c = chapter_of(r['chapter_code'])
-    exam_h, where = paper_label(r)
-    topic = r.get('topic') or ''
+    exam_h, where = paper_label(r); own = own_book(r)
+    topic = own[2] if own else r.get('topic') or ''
     paper = re.sub(r'\s+', ' ', re.sub(r'[()]', ' ', re.sub(r'\b(19|20)\d\d\b', '', paper_name(r)))).strip()   # "65/1/1", "25 Jan Shift 1", "16 Apr NDA I"
     lab = f"{exam_h}" + (f" ({paper})" if paper else '') + f" Q{r['qno']}{isc_part(qid)}" + (f": {topic}" if topic else '')
     cap = f"{exam_h}" + (f" · {paper}" if paper else '') + f" · Q{r['qno']}{isc_part(qid)}"
@@ -407,6 +415,8 @@ def build(work, qid, man=None):
         sol_svg = (sol.get('f') or {}).get('svg'); sol = sol.get('t') or ''
     c = chapter_of(r['chapter_code']); cuet = r.get('exam') == 'CUET-UG'
     ch_path = f"{B.ANA}/cuet/{B.ANY_SLUG[r['chapter_code']]}" if cuet and r['chapter_code'] in CUET_ONLY else f"{B.ANA}/{LPP_EXAMS.get(r.get('exam'), 'jee-main')}/{B.ANY_SLUG['12M25']}" if c['code'] == '12M25' else f'maths/{B.slug(c)}'
+    own = own_book(r)
+    if own: c, ch_path, _ = own
     is_pyq = bool(r.get('year'))
     exam_h, where = paper_label(r)
     ps = paper_short(r) if is_pyq else ''
@@ -432,7 +442,7 @@ def build(work, qid, man=None):
     letters = 'ABCDE'
     opt_html = ''.join(f'<div class="qp-opt"><b>{letters[i]}</b><span>{oh[i]}</span></div>' for i in range(len(opts)))
     ans = str(r.get('answer') if r.get('answer') is not None else '').strip()   # answers can be numbers
-    topic = r.get('topic') or ''
+    topic = own[2] if own else r.get('topic') or ''
     short = B.CH_SHORT.get(c['code'], c['name'])
     h1 = f"{exam_h} {c['name']} question · {ps} Q{qn}" if is_pyq else f"{c['name']} practice question"
     if cuet: h1 = f"{exam_h} Maths {c['name']} question · {re.sub(r' *[(]Slot.*', '', r['paper']).replace(' ' + str(r['year']), '')} Q{qn}"

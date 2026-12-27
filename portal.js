@@ -274,14 +274,14 @@ function chapterMulti(chs, set, onChange) {
   const btn = h('button', { type: 'button', class: 'pt-in pt-combo-btn', 'aria-haspopup': 'true', 'aria-expanded': 'false', 'aria-label': 'Chapters' }, label, h('span', { class: 'pt-caret', 'aria-hidden': 'true', text: '▾' }));
   const find = h('input', { type: 'search', class: 'pt-in pt-combo-find', placeholder: 'Search chapters…', 'aria-label': 'Search chapters', autocomplete: 'off' });
   const listEl = h('div', { class: 'pt-multi-list' }), pop = h('div', { class: 'pt-combo-pop', hidden: true }, find, listEl);
-  const byC = new Map(chs.map(x => [x.c, x]));
-  const sync = () => { label.textContent = !set.size ? 'All chapters' : set.size === 1 ? (byC.get([...set][0]) ? [...set][0] + ' ' + byC.get([...set][0]).n : [...set][0]) : set.size + ' chapters selected'; };
+  const byC = new Map(chs.map(x => [x.c, x])), no = c => String(c).replace(/^\d+N(\d+)$/, 'Ch $1 ·');   /* NCERT chapters by their number in the book */
+  const sync = () => { label.textContent = !set.size ? 'All chapters' : set.size === 1 ? (byC.get([...set][0]) ? no([...set][0]) + ' ' + byC.get([...set][0]).n : [...set][0]) : set.size + ' chapters selected'; };
   const draw = () => {
     const t = find.value.trim().toLowerCase(); listEl.textContent = '';
     listEl.append(h('label', { class: 'pt-multi-opt pt-multi-all' }, h('input', { type: 'radio', name: 'chall', checked: !set.size, onchange: () => { set.clear(); sync(); draw(); onChange(); } }), h('span', { text: 'All chapters' })));
     [11, 12].forEach(c => { const rows = chs.filter(x => +x.cl === c && (!t || (x.c + ' ' + x.n).toLowerCase().includes(t))); if (!rows.length) return;
       listEl.append(h('p', { class: 'pt-multi-grp', text: 'Class ' + c }));
-      rows.forEach(x => listEl.append(h('label', { class: 'pt-multi-opt' }, h('input', { type: 'checkbox', checked: set.has(x.c), onchange: e => { if (e.target.checked) set.add(x.c); else set.delete(x.c); sync(); draw(); onChange(); } }), h('span', { text: x.c + ' ' + x.n })))); });
+      rows.forEach(x => listEl.append(h('label', { class: 'pt-multi-opt' }, h('input', { type: 'checkbox', checked: set.has(x.c), onchange: e => { if (e.target.checked) set.add(x.c); else set.delete(x.c); sync(); draw(); onChange(); } }), h('span', { text: no(x.c) + ' ' + x.n })))); });
   };
   const outside = e => { if (!wrap.contains(e.target)) close(); };
   function open() { if (!pop.hidden) return; pop.hidden = false; btn.setAttribute('aria-expanded', 'true'); find.value = ''; draw(); setTimeout(() => find.focus(), 0); document.addEventListener('mousedown', outside, true); }
@@ -842,7 +842,13 @@ const gradable = q => { if (subjNoQuiz(q)) return false; if (q && q.g != null) r
   if (!q || !q.a) return false; const a = String(q.a).trim(), n = (q.o || []).length; if (/^BONUS$/i.test(a)) return true; if (q.t === 'Numerical') return NUM_ANS.test(a);
   return (q.t === 'MCQ' || q.t === 'MSQ' || q.t === 'Matching' || q.t === 'Comprehension' || q.t === 'Subjective') && n > 0 && (n >= 5 ? /^[A-E](,[A-E])*$/ : /^[A-D](,[A-D])*$/).test(a.replace(/\s+/g, '')); };
 let CHN = new Map();
-function snap(q) { const ch = CHN.get(q.cc); return { id: q.i, type: q.t, q: q.q, o: q.o || [], a: q.a, ch: q.cc, chn: ch ? ch.n : q.cc, tp: q.tp || '', f: q.f && q.f.svg ? { svg: q.f.svg } : null, d: q.d, src: q.s === 'P' ? (q.e === 'Main' ? 'JEE Main' : q.e === 'Adv' ? 'JEE Advanced' : q.e) + (q.y ? ' ' + q.y : '') : 'Practice' }; }
+/* CBSE, KCET, IAT, NDA and CUET-UG follow the NCERT books, ISC its own book (owner, 27 Dec 2026): q.nb is the subtopic there ("12N5.3"), q.cc stays the storage chapter.
+   syCh(q, x): the chapter of a question in a test or list of exam x (a key of the marking schemes or of the bank); without x: in its own exam */
+const NCERT_X = new Set(['CBSE 12', 'CBSE', 'KCET', 'IAT', 'NDA', 'CUET', 'CUET-UG']);
+const syNb = (q, x) => { const nb = q.nb || '', own = q.s === 'P' && (NCERT_X.has(q.e) || q.e === 'ISC'); return !nb ? '' : x == null ? (own ? nb : '') : NCERT_X.has(x) ? (nb.includes('N') ? nb : '') : /^ISC/.test(x) && q.e === 'ISC' ? nb : ''; };
+const syCh = (q, x) => syNb(q, x).split('.')[0] || q.cc;
+const syTp = (q, x) => { const [c, k] = syNb(q, x).split('.'), v = k && CHN.get(c); return (v && v.t && v.t[k - 1]) || q.tp || ''; };
+function snap(q, x) { const cc = syCh(q, x), ch = CHN.get(cc); return { id: q.i, type: q.t, q: q.q, o: q.o || [], a: q.a, ch: cc, chn: ch ? ch.n : cc, tp: syTp(q, x), f: q.f && q.f.svg ? { svg: q.f.svg } : null, d: q.d, src: q.s === 'P' ? (q.e === 'Main' ? 'JEE Main' : q.e === 'Adv' ? 'JEE Advanced' : q.e) + (q.y ? ' ' + q.y : '') : 'Practice' }; }
 async function pageCreate(arg, r) {
   if (!can('createTests')) return nope('Creating tests is for teachers', 'Sign in as a teacher to create tests.');
   show(head(r === 'edit' ? 'Edit test' : 'Create Test', 'Loading the question bank…'), loading('Loading the question bank…'));
@@ -877,27 +883,28 @@ async function pageCreate(arg, r) {
   const filt = h('div', { class: 'pt-filters' });
   let wsList = null;
 
+  const fx = () => (F.src === 'pyq' && NCERT_X.has(F.exam) ? F.exam : '-'), fc = x => syCh(x, fx()), ft = x => syTp(x, fx());   /* KCET, IAT, NDA: the NCERT chapters */
   function pool() {
     if (F.src === 'ws') { const w = (wsList || []).find(x => x.id === F.ws); return w ? w.question_ids.map(i => B.byId.get(i)).filter(gradable) : []; }
     const q = F.q.trim().toLowerCase();
     return all.filter(x => (F.src === 'all' || (F.src === 'pyq' ? x.s === 'P' : x.s === 'N'))
-      && (!F.exam || x.e === F.exam) && (!F.paper || paperKey(x) === F.paper) && (!F.chs.size || F.chs.has(x.cc)) && (!F.tp || x.tp === F.tp)
+      && (!F.exam || x.e === F.exam) && (!F.paper || paperKey(x) === F.paper) && (!F.chs.size || F.chs.has(fc(x))) && (!F.tp || ft(x) === F.tp)
       && (!F.lv.size || F.lv.has(x.d)) && (!F.ty.size || F.ty.has(x.t))
       && (!q || x.i.toLowerCase().includes(q) || String(x.q || '').toLowerCase().includes(q)));   /* text: only the questions loaded (the chapters or paper picked) */
   }
   function drawFilters() {
     filt.textContent = '';
     const seg = h('div', { class: 'seg pt-seg' }, [['all', 'Question Bank'], ['dpp', 'DPPs (practice)'], ['pyq', 'PYQs'], ['ws', 'Saved worksheet']].map(([k, t]) =>
-      h('button', { type: 'button', 'aria-pressed': String(F.src === k), text: t, onclick: async () => { F.src = k; F.page = 0; F.paper = ''; if (k === 'ws' && !wsList) { wsList = await myWorksheets().catch(() => []); } drawFilters(); drawResults(); } })));
+      h('button', { type: 'button', 'aria-pressed': String(F.src === k), text: t, onclick: async () => { const was = fx(); F.src = k; if (fx() !== was) { F.chs.clear(); F.tp = ''; } F.page = 0; F.paper = ''; if (k === 'ws' && !wsList) { wsList = await myWorksheets().catch(() => []); } drawFilters(); drawResults(); } })));
     filt.append(seg);
     if (F.src === 'ws') {
       const s = h('select', { class: 'pt-in', 'aria-label': 'Worksheet', onchange: e => { F.ws = e.target.value; F.page = 0; drawResults(); } }, h('option', { value: '', text: (wsList || []).length ? 'Choose a saved worksheet…' : 'No saved worksheets yet' }), (wsList || []).map(w => h('option', { value: w.id, text: w.title + ' (' + w.question_ids.length + ')' })));
       s.value = F.ws; filt.append(s); return;
     }
-    const chs = [...CHN.values()].sort((a, b) => a.cl - b.cl || a.o - b.o);
+    const have = new Set(all.filter(x => fx() === '-' || x.e === F.exam).map(fc)), chs = [...CHN.values()].filter(c => have.has(c.c)).sort((a, b) => a.cl - b.cl || a.o - b.o);
     const tpSel = h('select', { class: 'pt-in', 'aria-label': 'Topic', onchange: e => { F.tp = e.target.value; F.page = 0; drawResults(); } });
     const fillTopics = () => {
-      const oneCh = F.chs.size === 1 ? [...F.chs][0] : '', tps = oneCh ? [...new Set(all.filter(x => x.cc === oneCh && x.tp).map(x => x.tp))].sort() : [];
+      const oneCh = F.chs.size === 1 ? [...F.chs][0] : '', tps = oneCh ? [...new Set(all.filter(x => fc(x) === oneCh && (fx() === '-' || x.e === F.exam) && ft(x)).map(ft))].sort() : [];
       tpSel.textContent = ''; tpSel.disabled = !oneCh; tpSel.append(h('option', { value: '', text: oneCh ? 'All topics' : 'Pick one chapter for topics' }), tps.map(t => h('option', { value: t, text: t }))); tpSel.value = F.tp;
     };
     const chSel = chapterMulti(chs, F.chs, () => { F.tp = ''; F.page = 0; fillTopics(); drawResults(); });
@@ -905,7 +912,7 @@ async function pageCreate(arg, r) {
     const search = h('input', { type: 'search', class: 'pt-in pt-search', placeholder: 'Search question text or ID', value: F.q, 'aria-label': 'Search', oninput: e => { F.q = e.target.value; F.page = 0; clearTimeout(drawFilters.t); drawFilters.t = setTimeout(drawResults, 250); } });
     const row = h('div', { class: 'pt-frow' }, search, chSel);
     if (F.src === 'pyq') {
-      const exSel = h('select', { class: 'pt-in', 'aria-label': 'Exam', onchange: e => { F.exam = e.target.value; F.paper = ''; F.page = 0; drawFilters(); drawResults(); } }, h('option', { value: '', text: 'All exams' }), [['Main', 'JEE Main / AIEEE'], ['Adv', 'JEE Advanced / IIT'], ['KCET', 'KCET'], ['IAT', 'IAT'], ['NDA', 'NDA']].map(([v, t]) => h('option', { value: v, text: t })));
+      const exSel = h('select', { class: 'pt-in', 'aria-label': 'Exam', onchange: e => { const was = fx(); F.exam = e.target.value; if (fx() !== was) { F.chs.clear(); F.tp = ''; } F.paper = ''; F.page = 0; drawFilters(); drawResults(); } }, h('option', { value: '', text: 'All exams' }), [['Main', 'JEE Main / AIEEE'], ['Adv', 'JEE Advanced / IIT'], ['KCET', 'KCET'], ['IAT', 'IAT'], ['NDA', 'NDA']].map(([v, t]) => h('option', { value: v, text: t })));
       exSel.value = F.exam;
       const pm = new Map(); all.forEach(x => { if (x.s === 'P' && x.p && (!F.exam || x.e === F.exam)) { const k = paperKey(x); if (!pm.has(k)) pm.set(k, paperInfo(x)); } });
       const papers = [...pm.values()].sort((a, b) => b.t - a.t || a.sh - b.sh || byLabel(a, b));
@@ -928,7 +935,7 @@ async function pageCreate(arg, r) {
   const paperSlug = list => { const q = F.paper && list.find(x => x.ps); return q ? q.ps : undefined; };
   const loadPicked = () => {
     if (F.src === 'ws' || F.paper) { const P0 = pool(); return fillQs(P0, { paper: paperSlug(P0) }); }
-    return fillQs(all.filter(x => F.chs.has(x.cc) && (F.src === 'all' || (F.src === 'pyq' ? x.s === 'P' : x.s === 'N'))));
+    return fillQs(all.filter(x => F.chs.has(fc(x)) && (fx() === '-' || x.e === F.exam) && (F.src === 'all' || (F.src === 'pyq' ? x.s === 'P' : x.s === 'N'))));
   };
   let resTok = 0;
   function drawResults() {
@@ -1202,7 +1209,7 @@ function orUnits(list) {
 }
 const CUET_SEC = { A: 'Section A · Compulsory', B1: 'Section B1 · Mathematics', B2: 'Section B2 · Applied Mathematics' };
 const tq = (q, exam, altRec, opt) => {
-  const x = snap(q), ok = gradable(q), written = q.t === 'Subjective' && !ok;   /* a written question with 4 options (final answer) is marked like an MCQ but keeps its Subjective tag */
+  const x = snap(q, (opt && opt.sy) || exam), ok = gradable(q), written = q.t === 'Subjective' && !ok;   /* a written question with 4 options (final answer) is marked like an MCQ but keeps its Subjective tag */
   const o = { id: x.id, type: written ? 'WRITTEN' : x.type === 'Subjective' ? (/,/.test(x.a || '') ? 'MSQ' : 'MCQ') : x.type === 'Comprehension' ? (/,/.test(x.a || '') ? 'MSQ' : 'MCQ') : x.type, q: x.q, o: x.o, a: x.a || '', ch: x.ch, chn: x.chn, tp: x.tp, f: x.f || null, s: q.s === 'P' ? 'P' : 'N' };
   if (exam === 'CBSE 12' && q.e === 'CBSE' && /^[A-E]$/i.test(String(q.sec || ''))) o.sec = String(q.sec).toUpperCase();   /* CBSE Class 12: the section decides the marks (B to E are shown as 4 options) */
   const ownSec = !!(opt && opt.paper && q.sec && !/^Exercise/i.test(q.sec));   /* a past paper: its OWN sections, as stored in its paper_marking row (JEE Advanced 2022 Section 1 is numerical, IIT-JEE uses I to IV) */
@@ -1404,7 +1411,7 @@ async function launchTest(o) {
   await noRepeats(o); if (o.order) o.qs = o.order(o.qs);   /* the questions were picked from the index: now only the chapters that hold them are fetched, and repeats are replaced;
      the chosen order (easy to hard, NDA chapter wise, the paper's type order) is applied AFTER that. Never given for an actual past paper. */
   const r = await rpc('create_personal_test', { p_title: o.title, p_duration_min: o.mins == null ? null : o.mins, p_marks_correct: rule.c, p_marks_wrong: rule.w,
-    p_questions: o.pairs ? orUnits(o.qs).map(u => tq(u.a, o.exam, u.b, o.secs && o.secs[u.a.i] ? { sec: o.secs[u.a.i] } : null)) : o.qs.map(q => tq(q, o.exam, null, o.secs && o.secs[q.i] ? { sec: o.secs[q.i] } : null)), p_paper_key: o.key || null, p_audience: 'self', p_exam: o.exam });
+    p_questions: o.pairs ? orUnits(o.qs).map(u => tq(u.a, o.exam, u.b, o.secs && o.secs[u.a.i] ? { sec: o.secs[u.a.i] } : null)) : o.qs.map(q => tq(q, o.exam, null, { sec: (o.secs && o.secs[q.i]) || '', sy: o.sy })), p_paper_key: o.key || null, p_audience: 'self', p_exam: o.exam });
   location.hash = '#/t/' + r.code;   /* the instructions come first; the test starts when you press Start */
 }
 /* pick n questions, chapters mixed evenly when asked */
@@ -1438,7 +1445,7 @@ function pickN(pool, n, even, used, tough) {
 /* Order rules: JEE Advanced and CBSE keep their sections in order (Advanced: MCQ, then MSQ, then Numerical; CBSE: A, B, C, D, E) and the questions are shuffled only inside a section.
    NDA is chapter wise: 4 to 5 questions of a chapter come one after the other. */
 function ndaOrder(list) {
-  const g = new Map(); shuffled(list).forEach(q => { if (!g.has(q.cc)) g.set(q.cc, []); g.get(q.cc).push(q); });
+  const g = new Map(); shuffled(list).forEach(q => { const c = syCh(q, 'NDA'); if (!g.has(c)) g.set(c, []); g.get(c).push(q); });
   const out = []; shuffled([...g.values()]).forEach(l => { const r = Math.ceil(l.length / 5); let i = 0; for (let j = 0; j < r; j++) { const k = Math.ceil((l.length - i) / (r - j)); out.push(...l.slice(i, i + k)); i += k; } });
   return out;
 }
@@ -1573,10 +1580,12 @@ async function modeCustom() {
   const S = { src: src0, ex: new Set(['Main']), bk: new Set(src0 === 'P' ? [] : books), ch: new Set(), lv: new Set(['L1', 'L2', 'L3']), tough: 2, ty: new Set(types), y1: yMin, y2: yMax, skip: true, order: 'random', n: 25, mins: 75, auto: true, per: 3, scheme: 'JEE Main', st: '', title: '' };
   const schemeNames = Object.keys(SC).filter(k => SC[k] && SC[k].rules && k !== 'JEE Advanced' && k !== 'CBSE 12' && k !== 'ISC 12');
   const struct = () => STRUCTS[S.st] || null;
-  const pool = () => all.filter(q => (q.s === 'P' ? S.src !== 'N' && S.ex.has(exKey(q)) && (!q.y || (q.y >= S.y1 && q.y <= S.y2)) : S.src !== 'P' && S.bk.has(bookOf(q)) && !free) && (!S.ch.size || S.ch.has(q.cc)) && (diff.st.tough === 0 ? q.d === 'L1' : diff.st.tough === 4 ? q.d === 'L3' : true) && (S.st || S.ty.has(q.t)) && (!S.skip || done[q.i] !== 'c'));
+  /* only NCERT exams picked: their chapters (and names in the report); only ISC: its own; anything else: the usual 28 chapters */
+  const sy = () => { const L = [...S.ex]; return S.src === 'N' || !L.length ? '-' : L.every(k => NCERT_X.has(k)) ? 'KCET' : S.src === 'P' && L.every(k => k === 'ISC') ? 'ISC' : '-'; }, cc = q => syCh(q, sy());
+  const pool = () => all.filter(q => (q.s === 'P' ? S.src !== 'N' && S.ex.has(exKey(q)) && (!q.y || (q.y >= S.y1 && q.y <= S.y2)) : S.src !== 'P' && S.bk.has(bookOf(q)) && !free) && (!S.ch.size || S.ch.has(cc(q))) && (diff.st.tough === 0 ? q.d === 'L1' : diff.st.tough === 4 ? q.d === 'L3' : true) && (S.st || S.ty.has(q.t)) && (!S.skip || done[q.i] !== 'c'));
   /* CBSE Class 12: Sections B to E come from the board questions of that section (an OR pair is one question); Section A also takes one-mark MCQs of Class 12 */
   const cbseSec = (pl, k) => orUnits(pl.filter(q => q.e === 'CBSE' && String(q.sec || '').toUpperCase() === k));
-  const cbseFillA = pl => pl.filter(q => q.e !== 'CBSE' && q.t === 'MCQ' && String(q.cc).startsWith('12'));
+  const cbseFillA = pl => pl.filter(q => q.e !== 'CBSE' && q.t === 'MCQ' && String(q.nb || q.cc).startsWith('12'));
   const structHave = pl => { const x = struct(); if (!x) return null;
     return Object.entries(x.mix).map(([k, need]) => { const have = S.st === 'cbse' ? cbseSec(pl, k).length + (k === 'A' ? cbseFillA(pl).length : 0) : pl.filter(q => typeKey(q) === k).length;
       return { k, need, have, name: S.st === 'cbse' ? SEC_NAME[k] : ADV_SEC_NAME[k] || k }; }); };
@@ -1591,7 +1600,11 @@ async function modeCustom() {
   const tyBox = dd('Question types', [{ items: types.map(t => [t, TYPE_NICE[t] || t, count(q => q.t === t)]) }], S.ty, again, { min: 1 });
   const tyLock = tyBox.querySelector('.dl-fbtn');
   if (tyLock) tyLock.addEventListener('click', e => { if (S.st) { e.stopImmediatePropagation(); toast('The question types follow the ' + struct().label + ' sections.'); } }, true);
-  const chBox = dd('Chapters', [['11', 'Class 11'], ['12', 'Class 12']].map(([c, t]) => ({ h: t, items: [...CHN.values()].filter(x => String(x.c).startsWith(c) && count(q => q.cc === x.c)).map(x => [x.c, x.n, count(q => q.cc === x.c)]) })).filter(g => g.items.length), S.ch, again, { none: 'All chapters' });
+  let chSy = sy();
+  const chList = () => { const n = new Map(); all.forEach(q => { if (chSy !== '-' && q.s === 'P' && (q.e === 'ISC') !== (chSy === 'ISC')) return; const c = cc(q); n.set(c, (n.get(c) || 0) + 1); });
+    return dd('Chapters', [['11', 'Class 11'], ['12', 'Class 12']].map(([c, t]) => ({ h: t, items: [...CHN.values()].filter(x => String(x.c).startsWith(c) && n.get(x.c)).map(x => [x.c, x.n, n.get(x.c)]) })).filter(g => g.items.length), S.ch, again, { none: 'All chapters' }); };
+  let chBox = chList();
+  const chSync = () => { if (sy() === chSy) return; chSy = sy(); S.ch.clear(); const b = chList(); chBox.replaceWith(b); chBox = b; };
   const yr1 = h('select', { class: 'pt-in', 'aria-label': 'From year', onchange: e => { S.y1 = +e.target.value; if (S.y1 > S.y2) { S.y2 = S.y1; yr2.value = S.y2; } draw(); } }), yr2 = h('select', { class: 'pt-in', 'aria-label': 'To year', onchange: e => { S.y2 = +e.target.value; if (S.y2 < S.y1) { S.y1 = S.y2; yr1.value = S.y1; } draw(); } });
   for (let y = yMax; y >= yMin; y--) { yr1.append(h('option', { value: y, text: y })); yr2.append(h('option', { value: y, text: y })); } yr1.value = S.y1; yr2.value = S.y2;
   const nIn = h('input', { type: 'number', class: 'pt-in', min: 5, max: 100, value: S.n, 'aria-label': 'Number of questions', oninput: e => { S.n = Math.max(5, Math.min(100, +e.target.value || 5)); if (S.auto) { S.mins = S.n * S.per; minIn.value = S.mins; } draw(true); } });
@@ -1638,10 +1651,10 @@ async function modeCustom() {
       const qs = pickN(pool(), S.n, S.order === 'even', new Set(), diff.st.tough);
       /* the order is applied by launchTest after repeats are dropped and replaced (else the replacements would come last) */
       const order = list => { let l = list; if (S.order === 'even') l = takeEven(l, l.length); if (S.order === 'easy') l = byLevel(l); if (S.scheme === 'NDA') l = ndaOrder(l); return l; };   /* NDA: chapter wise, 4 to 5 questions of a chapter in a row */
-      await launchTest({ title: S.title || 'Practice test: ' + chName + mockTag({ src: S.src, tough: diff.st.tough }), qs, exam: S.scheme, mins: S.mins, key: 'custom', pool: pool(), order });
+      await launchTest({ title: S.title || 'Practice test: ' + chName + mockTag({ src: S.src, tough: diff.st.tough }), qs, exam: S.scheme, sy: sy() === '-' ? '' : sy() === 'ISC' ? 'ISC 12' : sy(), mins: S.mins, key: 'custom', pool: pool(), order });
     } catch (e) { toast(e.message); go.disabled = false; } } });
   function draw(light) {
-    const pl = pool(), avail = pl.length, sh = structHave(pl), n = sh ? sh.reduce((a, x) => a + Math.min(x.have, x.need), 0) : Math.min(S.n, avail);
+    chSync(); const pl = pool(), avail = pl.length, sh = structHave(pl), n = sh ? sh.reduce((a, x) => a + Math.min(x.have, x.need), 0) : Math.min(S.n, avail);
     sumBox.textContent = '';
     const sc = SC[S.scheme] || SC['JEE Main'];
     sumBox.append(h('h3', { text: 'Your test' }),
@@ -1679,7 +1692,7 @@ async function modeChapter() {
   let E = exList[0];
   const info = h('p', { class: 'pt-hint', role: 'status' }), exSeg = h('div', { class: 'cx-ex', role: 'group', 'aria-label': 'Exam' });
   /* the types the exam's paper uses (a CBSE written question of Sections B to E is not a one-mark MCQ) */
-  const fits = q => !!E.mix[typeKey(q)] && !(q.e === 'CBSE' && /^[B-E]$/i.test(String(q.sec || ''))) && (E.k !== 'CBSE 12' || String(q.cc).startsWith('12') || q.e === 'CBSE');
+  const fits = q => !!E.mix[typeKey(q)] && !(q.e === 'CBSE' && /^[B-E]$/i.test(String(q.sec || ''))) && (E.k !== 'CBSE 12' || String(q.nb || q.cc).startsWith('12') || q.e === 'CBSE');
   const drawEx = () => { exSeg.textContent = ''; exList.forEach(x => exSeg.append(h('button', { type: 'button', class: 'pp-chip', 'aria-pressed': String(x === E), onclick: () => { E = x; drawEx(); draw(); } }, x.label || x.k))); };
   bar.el.classList.remove('mk-one');
   bar.el.append(h('div', { class: 'mk-col' }, h('span', { class: 'mk-l', text: 'Exam' }), exSeg, h('small', { class: 'mk-fine', text: 'The exam only tells us your target level, so we pick PYQs and practice questions to match.' })));
@@ -1696,7 +1709,11 @@ async function modeChapter() {
   const byType = (qs, X = E) => { const ord = Object.keys(X.mix); return X.k === 'NDA' ? qs : qs.map((q, i) => [q, i]).sort((a, b) => ord.indexOf(typeKey(a[0])) - ord.indexOf(typeKey(b[0])) || a[1] - b[1]).map(z => z[0]); };   /* grouped by type in the paper's order; also applied again after repeats are replaced */
   function draw() {
     grid.textContent = '';
-    const cards = [...CHN.values()].map(c => ({ c, all: all.filter(q => q.cc === c.c) })).map(x => Object.assign(x, { match: mockPool(x.all, st).filter(fits) })).filter(x => x.all.length >= 10 && (E.k !== 'CBSE 12' || String(x.c.c).startsWith('12')));
+    const by = new Map(); all.forEach(q => { const c = syCh(q, E.k); if (!by.has(c)) by.set(c, []); by.get(c).push(q); });
+    /* an NCERT exam: its own chapters first; a chapter outside the NCERT books (Mathematical Reasoning, Applied Mathematics ...) only when this exam asks it */
+    const own = c => /^\d+N/.test(c.c), ncertX = NCERT_X.has(E.k), CL = [...CHN.values()].filter(c => !ncertX || own(c) || (by.get(c.c) || []).filter(q => q.s === 'P' && q.e === E.e).length >= 5);
+    if (ncertX) CL.sort((a, b) => own(b) - own(a));
+    const cards = CL.map(c => ({ c, all: by.get(c.c) || [] })).map(x => Object.assign(x, { match: mockPool(x.all, st).filter(fits) })).filter(x => x.all.length >= 10 && (E.k !== 'CBSE 12' || String(x.c.c).startsWith('12')));
     const sc = SC[E.k];
     info.textContent = (E.label || E.k) + ' chapter test: ' + E.n + ' questions in ' + E.m + ' minutes, ' + markText(sc) + ' (latest ' + (E.label || E.k) + ' marking). ' + (st.src === 'P' ? 'Previous year questions' : st.src === 'N' ? 'Practice questions' : 'Previous year and practice questions mixed') + '. Each start picks new random questions.';
     cards.forEach(x => { const need = 5, off = x.match.length < need;
@@ -2035,10 +2052,12 @@ const stack = (c, p, w, s, a = 0) => { const t = c + p + w + s + a || 1, seg = (
   return h('span', { class: 'pt-stk' }, seg(a, 'a', 'Answered'), seg(c, 'c', 'Correct'), seg(p, 'p', 'Partly correct'), seg(w, 'w', 'Wrong'), seg(s, 's', 'Not answered')); };
 /* chapter-wise performance of one test: the topic rows of the report are added up per chapter; every column header sorts (click again to reverse).
    With onPick, a click on a chapter shows only its questions in the review below. */
+/* chapter number of a report: 15 = chapter 15 (JEE), 1204 = chapter 4 of the Class 12 book (NCERT / ISC); above 9000 = a chapter outside that book: no number, at the end */
+const chNo = n => (!n || n > 9000 ? '' : n > 100 ? 'Class ' + Math.floor(n / 100) + ' · Ch ' + n % 100 + ' · ' : 'Ch ' + n + ' · ');
 function chapterTable(topics, nums, onPick) {
   const m = new Map();
   topics.forEach(x => { const k = x.chapter || x.topic || 'Other', c = m.get(k) || { name: k, total: 0, correct: 0, wrong: 0, skipped: 0, marks: 0 }; c.total += +x.total || 0; c.correct += +x.correct || 0; c.wrong += +x.wrong || 0; c.skipped += +x.skipped || 0; c.marks += +x.marks || 0; m.set(k, c); });
-  const rows = [...m.values()].map(c => Object.assign(c, { no: nums && nums.get(c.name) || 999, label: (nums && nums.get(c.name) ? 'Ch ' + nums.get(c.name) + ' · ' : '') + c.name, acc: c.correct + c.wrong ? 100 * c.correct / (c.correct + c.wrong) : null }));
+  const rows = [...m.values()].map(c => Object.assign(c, { no: nums && nums.get(c.name) || 99999, label: (nums ? chNo(nums.get(c.name)) : '') + c.name, acc: c.correct + c.wrong ? 100 * c.correct / (c.correct + c.wrong) : null }));
   const COLS = [['no', 'Chapter'], ['total', 'Questions'], ['correct', 'Correct'], ['wrong', 'Wrong'], ['skipped', 'Not answered'], ['marks', 'Marks'], ['acc', 'Accuracy']];
   let key = 'acc', dir = 1, picked = '';   /* the Chapter column sorts by chapter number */
   const body = h('tbody'), head = h('tr');
@@ -2158,19 +2177,22 @@ async function pageReport(id) {
   const a = R.attempt, t = R.test, rk = R.rank || {};
   const att = a.correct + a.wrong, acc = att ? 100 * a.correct / att : null;
   const mine = AU().profile.id && P().role === 'student';
-  const chNums = new Map(), QM = new Map();   /* chapter name -> chapter number (12M20 is chapter 20); question id -> its index entry (class, level, PYQ or not) */
+  let bk = false; const chNums = new Map(), QM = new Map();   /* chapter name -> chapter number (12M20 is chapter 20); question id -> its index entry (class, level, PYQ or not) */
   const items = R.items || [];
   try {
     const B = await fresh(TE().bank()), num0 = code => parseInt(String(code).replace(/^\d+M/, ''), 10), byId = new Map(B.qs.map(q => [q.i, q]));
-    items.forEach(it => { const q = byId.get(it.qid); if (!q) return; QM.set(it.qid, q); const n = num0(q.cc || ''); if (it.chapter && n) chNums.set(it.chapter, n); });
-    [...B.chapters].forEach(([code, v]) => { const n = num0(code); if (v && v.n && n && !chNums.has(v.n)) chNums.set(v.n, n); });
+    items.forEach(it => { const q = byId.get(it.qid); if (!q) return; QM.set(it.qid, q); });
+    const nm = c => (B.chapters.get(c) || {}).n, nbc = q => (q.nb || '').split('.')[0];
+    bk = [...QM].some(([id, q]) => { const it = items.find(x => x.qid === id), c = nbc(q); return c && it.chapter === nm(c) && nm(c) !== nm(q.cc); });   /* the report of a test by the NCERT / ISC chapters */
+    items.forEach(it => { const q = QM.get(it.qid); if (!q || !it.chapter) return; const c = bk && nm(nbc(q)) === it.chapter ? nbc(q) : q.cc || '', n = /^\d+[NI]/.test(c) ? +c.slice(0, 2) * 100 + +c.slice(3) : num0(c) + (bk ? 9000 : 0); if (n) chNums.set(it.chapter, n); });
+    if (!bk) [...B.chapters].forEach(([code, v]) => { const n = /^\d+[NI]/.test(code) ? 0 : num0(code); if (v && v.n && n && !chNums.has(v.n)) chNums.set(v.n, n); });
   } catch (e) { if (e === STALE) throw e; }
   /* the whole report is shown at once; the correct answers open when the time of the paper is over (so they cannot be passed on to others who are still writing) */
   const keysAt = R.answers_at ? new Date(R.answers_at).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) : '';
   if (keysAt) items.forEach(it => { it.correct_answer = null; });   /* never shown (or kept) before the full exam time is over, whatever the server sends */
   const ST = { correct: ['Correct', 'ok'], partial: ['Partly correct', 'mid'], wrong: ['Wrong', 'bad'], skipped: ['Not answered', 'mute'] };
   const kindOf = it => (it.sj ? 'Subjective' : isParaText(it.q) ? 'Para' : it.type === 'WRITTEN' ? 'Written' : it.type || 'MCQ');
-  const clsOf = it => { const q = QM.get(it.qid), m = q && /^(\d+)M/.exec(q.cc || ''); return m ? m[1] : ''; };
+  const clsOf = it => { const q = QM.get(it.qid), m = q && /^(\d+)[MNI]/.exec((bk && q.nb) || q.cc || ''); return m ? m[1] : ''; };
   const lvOf = it => { const q = QM.get(it.qid); return (q && q.d) || ''; };
   const secOf = it => (it.sec != null && it.sec !== '' ? String(it.sec).replace(/^section\s+/i, '') : '');   /* stored as "A" or "Section A" */
   const stOf = it => (keysAt ? (it.status === 'skipped' || !it.response ? 'skipped' : 'answered') : it.status || 'skipped');
@@ -2231,7 +2253,7 @@ async function pageReport(id) {
   /* ----- the question review: filters (only those this test has) and the questions ----- */
   const F = { ch: '', tp: '', cls: '', sec: '', st: '', ty: '', lv: '' };
   const distinct = fn => [...new Set(items.map(fn).filter(Boolean))].sort((x, y) => String(x).localeCompare(String(y), 'en', { numeric: true }));
-  const chs = distinct(it => it.chapter).sort((x, y) => (chNums.get(x) || 999) - (chNums.get(y) || 999)), clss = distinct(clsOf), secs = distinct(secOf), tys = distinct(kindOf), lvs = distinct(lvOf);
+  const chs = distinct(it => it.chapter).sort((x, y) => (chNums.get(x) || 99999) - (chNums.get(y) || 99999)), clss = distinct(clsOf), secs = distinct(secOf), tys = distinct(kindOf), lvs = distinct(lvOf);
   const cards = items.map(it => {
     const s = stOf(it), isP = (QM.get(it.qid) || {}).s === 'P';
     const el = qCard({ type: kindOf(it), q: it.q, o: it.o, f: it.f, tp: [it.chapter, it.topic].filter(Boolean).join(' · ') }, it.pos - 1, {
@@ -2261,7 +2283,7 @@ async function pageReport(id) {
   const stCounts = k => cards.filter(c => c.s === k).length;
   const segList = (keysAt ? [['', 'All'], ['answered', 'Answered'], ['skipped', 'Not answered']] : [['', 'All'], ['correct', 'Correct'], ['partial', 'Partly correct'], ['wrong', 'Wrong'], ['skipped', 'Not answered']]).filter(([k]) => !k || stCounts(k));
   const segEl = h('div', { class: 'seg pt-seg pt-rv-seg', role: 'group', 'aria-label': 'Show questions' }, segList.map(([k, tx]) => h('button', { type: 'button', 'data-k': k, 'aria-pressed': String(!k), class: k ? 'st-' + k : '', onclick: () => setF('st', k) }, tx, k ? h('small', { text: ' ' + stCounts(k) }) : h('small', { text: ' ' + cards.length }))));
-  const filterRow = h('div', { class: 'pt-frow pt-rvf' }, sel('ch', 'Chapter', 'All chapters', chs, v => (chNums.get(v) ? 'Ch ' + chNums.get(v) + ' · ' : '') + v), sel('cls', 'Class', 'All classes', clss, v => 'Class ' + v), sel('sec', 'Section', 'All sections', secs, v => 'Section ' + v),
+  const filterRow = h('div', { class: 'pt-frow pt-rvf' }, sel('ch', 'Chapter', 'All chapters', chs, v => chNo(chNums.get(v)) + v), sel('cls', 'Class', 'All classes', clss, v => 'Class ' + v), sel('sec', 'Section', 'All sections', secs, v => 'Section ' + v),
     sel('ty', 'Question type', 'All types', tys), sel('lv', 'Difficulty', 'All levels', lvs, v => LV_NAME[v] || v));
   jump.fn = pos => { const c = cards.find(x => x.it.pos === pos); if (!c) return; if (c.el.hidden) { Object.keys(F).forEach(k => { F[k] = ''; }); if (chTab.pick) chTab.pick(''); applyF(); } c.el.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
   const reviewCard = card(h('div', { class: 'pt-ct' }, h('h2', { text: 'Question-wise review' }), showing), segEl, filterRow.children.length ? filterRow : null, chipBox,

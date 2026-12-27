@@ -232,14 +232,17 @@ function tallToDisplay0(s) {
     const part = /^[ \t]*\(([ivxlcdm]{1,5}|[a-z]|\d{1,2})\)[ \t]*$/i.test(whole.slice(whole.lastIndexOf('\n', off - 1) + 1, off)) && !/\\begin\{/.test(x0); const x = x0.replace(/\\begin\{([bp])matrix\}([\s\S]*?)\\end\{\1matrix\}/g, (mm, k, body) => { const r = body.split('\\\\').length, big = r >= 3 ? '\\Bigg' : r === 2 ? '\\Big' : ''; return big ? big + 'l' + (k === 'b' ? '[' : '(') + '\\begin{matrix}' + body + '\\end{matrix}' + big + 'r' + (k === 'b' ? ']' : ')') : mm; }); const tall = ((x.match(/\\d?frac/g) || []).length >= 2 && x.length > 24 && !(visW(x) <= 16 && !/[=<>]|\\(?:le|ge|leq|geq|neq?|in|approx|equiv|to)(?![a-zA-Z])/.test(x)))   /* a point such as (-7/6, -1/3) stays in the sentence */ || (x.length > 44 && /=/.test(x) && /\\(?:in|text|mid|subset|subseteq|le|ge|neq?)(?![a-zA-Z])/.test(x));   /* a long equation or set definition goes on its own line: it must not break in the middle */
       if (part && (tall || ((x.match(/\\d?frac/g) || []).length >= 1 && x.length > 24))) return '\\(\\rule[-1.1em]{0pt}{2.7em}' + smallFrac(x) + '\\)';   /* room above and below, so the lines do not touch */
       /* "If", "Let", "Find" ... is never left alone on its line (owner, 27 Dec 2026): the formula goes on right after it and may break at its = and + signs */
-      const line = whole.slice(whole.lastIndexOf('\n', off - 1) + 1, off), small = /\\begin\{/.test(x) && /^[^=]{0,12}=/.test(x) && visW(x) <= 22 && !/\\begin\{(?!matrix|[bpvV]matrix)/.test(x), lead = !part && (small || (tall && !/\\begin\{/.test(x))) && /^\s*(?:\*\*)?[A-Za-z][A-Za-z ,]{0,13}$/.test(line);
+      const line = whole.slice(whole.lastIndexOf('\n', off - 1) + 1, off), words = /^\s*(?:\*\*)?[A-Za-z][A-Za-z ,]{0,13}$/.test(line),
+        small = /\\begin\{/.test(x) && visW(x) <= 22 && !/\\begin\{(?!matrix|[bpvV]matrix)/.test(x) && (x.match(/\\begin\{/g).length === 1 || visW(x.split('=')[0]) <= 12),   /* a small matrix or determinant */
+        room = small && /^\s*[A-Za-z]/.test(line) && line.replace(/\\\(([\s\S]+?)\\\)/g, (f, t) => 'x'.repeat(visW(t))).length + visW(x) <= 34,   /* it also stays in "If D1 = ... and D2 = ..." while the line has room for it */
+        lead = !part && ((small && (words || room)) || (words && tall && !/\\begin\{/.test(x)));
       if (lead) return '\\(\\rule[-1em]{0pt}{2.45em}' + softSet(smallFrac(x)) + '\\)';
       return ((/\\begin\{/.test(x) || (!part && tall)) ? '\\[' + x + '\\]' : (smallFrac(x) !== x0 ? '\\(' + smallFrac(x) + '\\)' : m)); });
 }
 /* the width an option or formula really takes (in characters): a fraction is as wide as its longer part, a matrix as wide as its widest row, a command such as \pi is one
    character. The old count (every character of the TeX source) made a 3 x 3 matrix or an interval with fractions look far too long, so they were set one per line. */
 function visW(tex) {
-  let t = String(tex == null ? '' : tex).replace(/\\[()]/g, '').replace(/\\(?:left|right|displaystyle)\b/g, '').replace(/\\[,;:! ]/g, ' ');
+  let t = String(tex == null ? '' : tex).replace(/\\[()]/g, '').replace(/\\(?:left|right|displaystyle)\b/g, '').replace(/\\\\|\\[,;:! ]/g, m => (m === '\\\\' ? m : ' '));   /* a row end \\ followed by a space stays a row end */
   t = t.replace(/\\begin\{([a-zA-Z]*matrix|array|cases)\}(?:\{[^}]*\})?([\s\S]*?)\\end\{\1\}/g, (m, k, body) => {
     const rows = body.split('\\\\').map(r => r.split('&').map(c => visW(c)));
     return 'x'.repeat(Math.ceil(Math.max(1, ...rows.map(r => r.reduce((a, b) => a + b, 0) + 1.2 * Math.max(0, r.length - 1)))) + 2);
@@ -668,9 +671,14 @@ const sheetQ = q => Object.assign({}, q, { q: mergeDisp(fixMath(arBold(q.q)), 2)
 const sheetQs = list => paraGroups(list.filter(Boolean).map(sheetQ));
 /* Topic-wise export of a dashboard list (owner, 21 Dec 2026): the questions are grouped by topic (syllabus order of the chapter, the list's own order inside a topic),
    each topic starts with its heading, and the numbers run on 1, 2, 3 ... through the whole file (never restart per topic) */
-const topicName = q => (/^UNMAPPED/.test(q.tc || '') || !q.tp || q.tp === 'Unmapped' ? 'Other topics' : q.tp);
-const synPos = q => { const s = ((typeof BANK !== 'undefined' && BANK && BANK.syl) || {})[q.cc] || [], k = s.findIndex(t => norm(t[1]) === norm(q.tp)); return k < 0 ? 900 + tcNum(q.tc) : k; };
-const topicOrder = qs => { const L = qs.filter(Boolean); return L.map((q, i) => ({ q, i })).sort((a, b) => chOrder(a.q.cc) - chOrder(b.q.cc) || (topicName(a.q) === 'Other topics') - (topicName(b.q) === 'Other topics') || synPos(a.q) - synPos(b.q) || topicName(a.q).localeCompare(topicName(b.q)) || a.i - b.i).map(x => x.q); };
+/* KCET, IAT, NDA, CBSE, CUET-UG and ISC questions stand under the chapters and subtopics of their own book (q.nb, see syCh() in portal.js) */
+const OWN_BOOK = { CBSE: 1, KCET: 1, IAT: 1, NDA: 1, CUET: 1, ISC: 1 };
+const bookNb = q => (q && q.s === 'P' && OWN_BOOK[q.e] && q.nb && CHMAP.has(q.nb.split('.')[0]) ? q.nb : '');
+const bookCh = q => bookNb(q).split('.')[0] || q.cc;
+const bookTp = q => { const [c, k] = bookNb(q).split('.'), s = k && ((BANK && BANK.syl) || {})[c], t = s && s[k - 1]; return t ? t[1] : ''; };
+const topicName = q => bookTp(q) || (/^UNMAPPED/.test(q.tc || '') || !q.tp || q.tp === 'Unmapped' ? 'Other topics' : q.tp);
+const synPos = q => { if (bookTp(q)) return +q.nb.split('.')[1]; const s = ((typeof BANK !== 'undefined' && BANK && BANK.syl) || {})[q.cc] || [], k = s.findIndex(t => norm(t[1]) === norm(q.tp)); return k < 0 ? 900 + tcNum(q.tc) : k; };
+const topicOrder = qs => { const L = qs.filter(Boolean); return L.map((q, i) => ({ q, i })).sort((a, b) => chOrder(bookCh(a.q)) - chOrder(bookCh(b.q)) || (topicName(a.q) === 'Other topics') - (topicName(b.q) === 'Other topics') || synPos(a.q) - synPos(b.q) || topicName(a.q).localeCompare(topicName(b.q)) || a.i - b.i).map(x => x.q); };
 function topicHeads(out) { let last = null; out.forEach(c => { const t = topicName(c); if (t !== last) { last = t; if (!c.head) c.head = t; } delete c._no; delete c._lab; }); return out; }
 const noParaWord = c => Object.assign(c, { q: String(c.q == null ? '' : c.q).replace(/^\s*Para(graph)?:\s*/i, '') });   /* PowerPoint (one question per slide): the stem stays on the slide, the internal "Para:" marker never (office.js prints the text as it is) */   /* never printed: the "Para:" marker; JEE Advanced and practice questions get the box */
 function paperQs(list, noPara) {
@@ -1252,12 +1260,12 @@ window.__qbCwPptx = async function (ids, explain, opt) {
   let xtra = null; if (ids.some(i => !BYID.has(i))) { xtra = new Map(); (await qbJson('pyq')).forEach(r => { if (r.exam === 'KCET' || r.exam === 'IAT' || r.exam === 'NDA') { const q = qbCompact(r, true); if (q) xtra.set(q.i, q); } }); }
   /* the same paper rules as the PDF and Word (section headings, CBSE written-answer sections without options, bold Assertion / Reason, the paper's numbers) */
   const qs0 = paperQs(ids.map(i => BYID.get(i) || (xtra && xtra.get(String(i)))), true), qs = opt && opt.topics ? topicHeads(qs0) : qs0; if (!qs.length) throw new Error('no questions found');   /* topic-wise list: the ids come already in topic order; a heading slide starts each topic */
-  const ccs = [...new Set(qs.map(q => q.cc))].sort((a, b) => chOrder(a) - chOrder(b)), one = ccs.length === 1, c0 = CHMAP.get(ccs[0]);
+  const ccs = [...new Set(qs.map(bookCh))].sort((a, b) => chOrder(a) - chOrder(b)), one = ccs.length === 1, c0 = CHMAP.get(ccs[0]);
   const cls = [...new Set(ccs.map(cc => CHMAP.get(cc).cl))].sort();
   const synIdx = (cc, tp) => { const s = (BANK.syl || {})[cc] || []; const k = s.findIndex(t => norm(t[1]) === norm(tp)); return k < 0 ? 999 : k; };
-  const tname = q => (one ? '' : CHMAP.get(q.cc).n + ' · ') + (/^UNMAPPED/.test(q.tc || '') || !q.tp || q.tp === 'Unmapped' ? 'Other topics' : q.tp);
+  const tname = q => (one ? '' : CHMAP.get(bookCh(q)).n + ' · ') + (bookTp(q) ? bookTp(q) : /^UNMAPPED/.test(q.tc || '') || !q.tp || q.tp === 'Unmapped' ? 'Other topics' : q.tp);
   const flat = qs.map(q => Object.assign({}, q, { _t: tname(q), _lab: q.s === 'P' ? pyqLabel(q) : '' }));
-  const tm = new Map(); flat.forEach(q => { const k = q.cc + '|' + q._t; if (!tm.has(k)) tm.set(k, { name: q._t, n: 0, o: chOrder(q.cc) * 1000 + synIdx(q.cc, q.tp) }); tm.get(k).n++; });
+  const tm = new Map(); flat.forEach(q => { const k = bookCh(q) + '|' + q._t; if (!tm.has(k)) tm.set(k, { name: q._t, n: 0, o: chOrder(bookCh(q)) * 1000 + (bookTp(q) ? synPos(q) : synIdx(q.cc, q.tp)) }); tm.get(k).n++; });
   const topics = [...tm.values()].sort((a, b) => a.o - b.o).map(t => ({ name: t.name, n: t.n }));
   const years = {}; qs.filter(q => q.s === 'P' && q.y).forEach(q => { years[q.y] = (years[q.y] || 0) + 1; });
   const nP = qs.filter(q => q.s === 'P').length, nN = qs.length - nP, ex = [...new Set(qs.filter(q => q.s === 'P').map(q => q.e))];
@@ -1266,7 +1274,7 @@ window.__qbCwPptx = async function (ids, explain, opt) {
   let logo = null; try { const rs = await fetch('img/ankit-logo-dark.png?v=922'); if (rs.ok) { const bl = await rs.blob(), bm = await createImageBitmap(bl), dataUrl = await new Promise(res => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.readAsDataURL(bl); }); logo = { dataUrl, w: bm.width, h: bm.height }; } } catch (e) { /* no logo file: skip */ }
   const yl = Object.keys(years).map(Number).sort((a, b) => a - b);
   let examLogo = null; const exl = examLogoOf(qs); if (exl) { try { examLogo = await imgData(exl); } catch (e) { /* no exam logo: skip */ } }
-  const d = { logo, examLogo, chapter: opt.paper && opt.title ? opt.title : one ? c0.n : opt.title || 'Selected Questions', cl: cls[0], cc: one ? ccs[0] : '', clLabel: 'CLASS ' + cls.join(' & '), chLabel: one ? 'CHAPTER ' + ccs[0].split('M')[1] : ccs.length + ' CHAPTERS',
+  const d = { logo, examLogo, chapter: opt.paper && opt.title ? opt.title : one ? c0.n : opt.title || 'Selected Questions', cl: cls[0], cc: one ? ccs[0] : '', clLabel: 'CLASS ' + cls.join(' & '), chLabel: one ? 'CHAPTER ' + ccs[0].split(/[MNI]/)[1] : ccs.length + ' CHAPTERS',
     bucket: ex.length === 1 ? ex[0] : 'Main', bucketName: kindLabel, kindLabel, perQ: true, noFront: true, noTopic: true, year: yl.length ? (yl.length === 1 ? String(yl[0]) : 'all') : '\u2014', count: flat.length, years, topics, qs: flat, figs, meta: await pyqMeta() };
   await Promise.all([officeCode(), loadScript(CDN.zip), loadScript(CDN.pptx)]);
   if (explain) d.expl = await explForQs(qs);

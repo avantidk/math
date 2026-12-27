@@ -32,7 +32,7 @@ function h(tag, props, ...kids) {
 }
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 window.AvantiUtil = Object.freeze({ h, esc });
-const BUILD = '1238';
+const BUILD = '1239';
 const RELEASED = '27 Dec 2026';   /* date of this release, shown in the footer */
 const SB_URL = 'https://usehxhvzhdbcmnmqaxoo.supabase.co';
 const SB_KEY = 'sb_publishable_QQ_N_B6kl416kbGMF0DQtw_9Jg58PoN';
@@ -207,7 +207,7 @@ function expand(j) {
   return (j.rows || []).map(a => {
     const v = k => (ix[k] == null ? undefined : a[ix[k]]), f = v('f') || 0, P = !(f & 1), tt = (D.tt || [])[v('tt') || 0] || ['', ''], pp = (D.pp || [])[v('k') || 0] || ['', 0, '', ''], code = String(tt[0] || '');
     return { i: String(a[0]), s: P ? 'P' : 'N', cc: (D.c || [])[v('c') || 0] || '', tc: code[0] === '=' ? code.slice(1) : 'JM-' + code, tp: tt[1] || '', ex: pp[0] || '', y: P && pp[1] ? Number(pp[1]) : null, p: pp[2] || '', ps: pp[3] || '', n: v('n') == null ? '' : String(v('n')),
-      t: (D.t || [])[v('t') || 0] || '', d: (D.d || [])[v('d') || 0] || '', g: !!(f & 2) && (D.t || [])[v('t') || 0] !== 'Subjective', oo: !!(f & 4), pa: !!(f & 8), mx: !!(f & 16), bk: P ? '' : (D.b || [])[v('b') || 0] || '', sec: (D.sec || [])[v('sec') || 0] || '', pg: v('pg') || '', pq: v('pq') || '', rp: v('rp') || 0 };
+      t: (D.t || [])[v('t') || 0] || '', d: (D.d || [])[v('d') || 0] || '', g: !!(f & 2) && (D.t || [])[v('t') || 0] !== 'Subjective', oo: !!(f & 4), pa: !!(f & 8), mx: !!(f & 16), bk: P ? '' : (D.b || [])[v('b') || 0] || '', sec: (D.sec || [])[v('sec') || 0] || '', pg: v('pg') || '', pq: v('pq') || '', rp: v('rp') || 0, bt: (D.bt || [])[v('bt') || 0] || '' };
   });
 }
 function fullFiles() {
@@ -218,13 +218,14 @@ function fullFiles() {
   }
   return fullP;
 }
-/* the light rows of every question ({ rows, byId }): the small index for everybody, the whole files for the admin on /qbank */
+let board = [];   /* the chapters of the NCERT and ISC books (board_syllabus.py), sent with the index */
+/* the light rows of every question ({ rows, byId, board }): the small index for everybody, the whole files for the admin on /qbank */
 function index() {
   if (!idxP) {
-    const split = () => getJson('index/questions.json').then(j => { bankMode = 'split'; return expand(j); });
+    const split = () => getJson('index/questions.json').then(j => { bankMode = 'split'; board = j.board || []; return expand(j); });
     const full = () => fullFiles().then(([a, b]) => { bankMode = 'full'; return a.map(r => light(r, true)).concat(b.map(r => light(r, false))); });
     const [first, second] = isAdmin() && onQbank() ? [full, split] : [split, full];   /* the whole files (about 45 MB with the figures) only for the admin's Question Bank page; the dashboard always starts from the small index */
-    idxP = first().catch(e => { if (!REFUSED(e)) throw e; return second(); }).then(rows => { rows.forEach(r => { if (TYPE_FIX[r.i]) { r.t = TYPE_FIX[r.i]; } }); return { rows, byId: new Map(rows.map(r => [r.i, r])) }; }).catch(e => { idxP = null; throw e; });
+    idxP = first().catch(e => { if (!REFUSED(e)) throw e; return second(); }).then(rows => { rows.forEach(r => { if (TYPE_FIX[r.i]) { r.t = TYPE_FIX[r.i]; } }); return { rows, board, byId: new Map(rows.map(r => [r.i, r])) }; }).catch(e => { idxP = null; throw e; });
   }
   return idxP;
 }

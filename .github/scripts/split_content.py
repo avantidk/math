@@ -25,10 +25,12 @@ out. f is a set of bits: 1 practice question (else PYQ), 2 has an answer key a t
 question, 16 "mix-breed" PYQ (3 or more concept families). pg = paragraph group (same stem). rp = the same number on every copy of one PYQ ("Show similar once"). These mirror the rules in
 boot.js (light()); keep both in step if one changes."""
 import argparse, collections, difflib, hashlib, json, os, re, ssl, sys, time, urllib.error, urllib.parse, urllib.request
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import board_syllabus
 
 BUCKET = 'content'
 QB_EXAM = {'JEE Main': 'Main', 'AIEEE': 'Main', 'JEE Advanced': 'Adv', 'IIT': 'Adv', 'KCET': 'KCET', 'IAT': 'IAT', 'NDA': 'NDA', 'CBSE': 'CBSE', 'CBSE 12': 'CBSE', 'ISC': 'ISC', 'CUET-UG': 'CUET', 'CUET UG': 'CUET', 'CUET': 'CUET', 'IIT JAM': 'JAM', 'JAM': 'JAM'}
-COLS = ['i', 'f', 'c', 'tt', 'd', 't', 'n', 'k', 'b', 'sec', 'pg', 'pq', 'rp']
+COLS = ['i', 'f', 'c', 'tt', 'd', 't', 'n', 'k', 'b', 'sec', 'pg', 'pq', 'rp', 'bt']   # bt: the subtopic of the NCERT book / chapter of the ISC book (board_syllabus.py)
 A = re.ASCII
 NUM = r'-?\d+(?:\.\d+)?'
 NUM_ANS = re.compile('(' + NUM + r'(\s+or\s+' + NUM + ')*|' + NUM + r'\s*to\s*' + NUM + ')', re.I | A)
@@ -198,7 +200,7 @@ def build(pyq, nonpyq, must=None):
     for k, rs in papers.items():
         files['papers/' + slugs[k] + '.json'] = rs
 
-    dicts = {k: [] for k in ('c', 'tt', 'pp', 't', 'd', 'b', 'sec')}
+    dicts = {k: [] for k in ('c', 'tt', 'pp', 't', 'd', 'b', 'sec', 'bt')}
     pos = {k: {} for k in dicts}
 
     def ref(k, v):
@@ -208,6 +210,7 @@ def build(pyq, nonpyq, must=None):
             dicts[k].append(v)
         return pos[k][key]
     ref('b', '')
+    ref('bt', '')
     ref('sec', '')   # number 0 of these two lists is "none"
 
     rows = []
@@ -226,12 +229,13 @@ def build(pyq, nonpyq, must=None):
                 'k': ref('pp', [js_str(r.get('exam')), (year_of(r) or 0) if P else 0, js_str(r.get('paper')), slugs[k] if k else '']),
                 'b': 0 if P else ref('b', js_str(r.get('publisher') or r.get('book'))), 'sec': ref('sec', js_str(r.get('section'))),
                 'pg': para_group(r) if para else '', 'pq': js_str(r.get('pyq_ref')) if (not P and r.get('pyq')) else '',
-                'rp': rp.get(js_str(r['id']), 0) if P else 0}
+                'rp': rp.get(js_str(r['id']), 0) if P else 0, 'bt': ref('bt', board_syllabus.topic(r))}
             row = [v[c] for c in COLS]
             while row and row[-1] in (0, ''):
                 row.pop()
             rows.append(row)
     index = {'v': 1, 'cols': COLS, 'dict': dicts, 'rows': rows,
+             'board': [{'c': c['code'], 'no': c['no'], 'cl': c['cls'], 'n': board_syllabus.label(c['code']), 'b': c['book'], 't': c['topics']} for c in board_syllabus.CHAPTERS],
              'note': 'Question ids and metadata only (no text, options, answers or solutions). Made by .github/scripts/split_content.py.'}
     return files, index
 

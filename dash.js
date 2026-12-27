@@ -82,6 +82,10 @@ function dateKey(x) {
 /* The dashboard starts from the small index (every question without its text: index/questions.json, boot.js) and fetches the
    full records (text, options, answer) only for what is on the screen: the chapter of a list page, a past paper, the questions
    picked for a test. The admin's account reads the two whole files instead (boot.js decides). */
+const BOARD_EX = new Set(['CBSE', 'KCET', 'IAT', 'NDA', 'CUET-UG', 'ISC']);   /* the exams with a syllabus of their own (as named in the bank) */
+const codeOf = c => (c.no ? 'Ch ' + c.no : c.chapter_code);   /* how a chapter is numbered on screen: by its number in the NCERT / ISC book, or by its code */
+const classOf = c => (c.chapter_code === '12M26' ? '11' : c.chapter_code.slice(0, 2));
+const mustIn = ch => (/^\d+[NI]/.test(ch) ? Object.values(D.must).flat() : D.must[ch] || []);   /* the Must Do lists are kept by storage chapter; the page keeps those of its own questions */
 const TESTABLE = { MCQ: 1, MSQ: 1, Numerical: 1, Matching: 1, Comprehension: 1, Subjective: 1 };   /* a written question has no answer key (boot.js clears g), so it never enters a test */   /* the types a test made here can mark (with an answer key: g) */
 function load() {
   if (D.ready) return D.ready;
@@ -90,7 +94,10 @@ function load() {
     C.get('qb/data/jam/chapters.json').catch(() => []), C.get('qb/data/jam/topics.json').catch(() => [])]).then(([ix, chs, tops, must, jch, jtp]) => {
     /* the IIT JAM chapters come after the 28 JEE chapters and are shown only inside IIT JAM (scope) */
     chs = (chs || []).concat((jch || []).map(c => Object.assign({}, c, { order: 1000 + (+c.order || 0) }))); tops = (tops || []).concat(jtp || []);
-    D.chapters = (chs || []).slice().sort((a, b) => a.order - b.order); D.chapters.forEach(c => { D.chByCode[c.chapter_code] = c; });
+    D.chapters = (chs || []).slice();
+    /* CBSE, KCET, IAT, NDA, CUET-UG: the chapters and subtopics of the NCERT books; ISC: the chapters of its own book (owner, 27 Dec 2026). The storage chapter of a question stays in r.cc */
+    (ix.board || []).forEach(b => { D.chapters.push({ chapter_code: b.c, chapter: b.n, class: b.cl, no: b.no, board: b.b, order: (b.b === 'ISC' ? 12.5 : b.cl === 11 ? 0 : 12) + b.no / 100 }); D.topics[b.c] = b.t.map((t, k) => ({ topic_code: b.c + '.' + (k + 1), topic: t, chapter_code: b.c })); });
+    D.chapters.sort((a, b) => a.order - b.order); D.chapters.forEach(c => { D.chByCode[c.chapter_code] = c; });
     (tops || []).forEach(t => { (D.topics[t.chapter_code] = D.topics[t.chapter_code] || []).push(t); });
     (must || []).forEach(m => { D.must[m.c] = (m.i || []).map(x => x.r); (m.i || []).forEach(x => { D.mustK[x.r] = x.k;
       (x.m || []).forEach(o => { (D.mustM[x.r] = D.mustM[x.r] || []).push(o); (D.mustM[o] = D.mustM[o] || []).push(x.r); }); });   /* "repeated in": both ways */
@@ -100,7 +107,8 @@ function load() {
     ix.rows.forEach((x, at) => {
       const isP = x.s === 'P';
       const bk = isP ? '' : x.bk, sh = isP ? null : sheetOf(bk, x.i, x.p), sk = x.cc + '|' + bk + '|' + (sh ? sh.src : ''); if (!isP && !srcAt.has(sk)) srcAt.set(sk, at);
-      D.rows.push({ id: x.i, P: isP, ex: isP ? (EXAM_OF_BANK[x.ex] || null) : null, y: isP ? x.y || null : null, ch: x.cc, tp: x.tp || '', tc: x.tc || '', d: x.d, ok: !!x.g && !!TESTABLE[x.t], bk, shl: sh ? sh.label : '', src: sh ? sh.src || '' : '', shn: sh ? sh.no : 0,
+      const bo = isP && BOARD_EX.has(x.ex) && x.bt ? x.bt : '', bc = bo.split('.')[0], bn = bo.includes('.') ? (D.topics[bc] || []).find(t => t.topic_code === bo) : null;
+      D.rows.push({ id: x.i, P: isP, ex: isP ? (EXAM_OF_BANK[x.ex] || null) : null, y: isP ? x.y || null : null, ch: bc || x.cc, cc: x.cc, nb: (x.bt || '').split('.')[0], tp: bn ? bn.topic : x.tp || '', tc: bn ? bo : x.tc || '', d: x.d, ok: !!x.g && !!TESTABLE[x.t], bk, shl: sh ? sh.label : '', src: sh ? sh.src || '' : '', shn: sh ? sh.no : 0,
         ty: x.t || 'MCQ', qn: +x.n || 0, pa: !!x.pa, mx: !!x.mx, rp: x.rp || 0, ps: isP ? x.ps || '' : '', sec: x.sec || '', dk: isP ? dateKey(x) : 0, so: isP ? 0 : srcAt.get(sk) });
     });
     D.byId = new Map(D.rows.map(r => [r.id, r]));
@@ -511,19 +519,19 @@ function chapterCards(mode, slug) {
   const st = { cls: '', q: '', sort: 'syl' };
   const grid = h('div', { class: 'cc-grid' }), none = h('p', { class: 'd-fine', hidden: true, text: 'No chapter matches.' });
   const draw = () => {
-    let L = all.filter(x => (!st.cls || x.c.chapter_code.startsWith(st.cls)) && (!st.q || (x.c.chapter + ' ' + x.c.chapter_code).toLowerCase().includes(st.q)));
+    let L = all.filter(x => (!st.cls || classOf(x.c) === st.cls) && (!st.q || (x.c.chapter + ' ' + x.c.chapter_code).toLowerCase().includes(st.q)));
     if (st.sort === 'most') L = L.slice().sort((a, b) => b.rows.length - a.rows.length); else if (st.sort === 'l5') L = L.slice().sort((a, b) => last5(b.rows).length - last5(a.rows).length); else if (st.sort === 'todo') L = L.slice().sort((a, b) => (solvedOf(a.rows) / a.rows.length) - (solvedOf(b.rows) / b.rows.length));
     grid.textContent = ''; none.hidden = !!L.length;
     L.forEach(({ c, rows }) => { const l5 = last5(rows), done = solvedOf(rows);
       grid.append(h('a', { class: 'cc-card', href: '#d/ch/' + mode + '/' + (slug || '-') + '/' + c.chapter_code + '/overview' },
-        h('div', { class: 'cc-top' }, h('span', { class: 'd-code', text: c.chapter_code }), h('span', { class: 'cc-go', html: IC.chev })),
+        h('div', { class: 'cc-top' }, h('span', { class: 'd-code', text: !c.board && all.some(x => x.c.board) ? (/^12M(29|3\d)/.test(c.chapter_code) ? 'Applied Maths' : 'Not in NCERT') : (c.board === 'NCERT' && seg ? 'Class ' + c.class + ' · ' : '') + codeOf(c) }), h('span', { class: 'cc-go', html: IC.chev })),
         h('b', { class: 'cc-t', text: c.chapter }),
         h('div', { class: 'cc-n' }, h('strong', { text: num(rows.length) }), h('span', { text: mode === 'pyq' ? 'previous year questions' : 'practice questions' })),
         levelSplit(rows),
         h('div', { class: 'cc-meta' }, mode === 'pyq' ? h('span', { text: e && e.old ? '' : (D.maxYear - 4) + '–' + D.maxYear + ': ' + num(l5.length) + ' Qs' }) : h('span', { text: '' }), h('span', { text: done ? done + ' attempted' : 'Not started' })),
         bar(done, rows.length))); });
   };
-  const seg = OWN.has(slug) ? null : h('div', { class: 'cc-seg', role: 'group', 'aria-label': 'Class' }, [['', 'All'], ['11', 'Class 11'], ['12', 'Class 12']].map(([k, t]) => h('button', { type: 'button', 'aria-pressed': String(st.cls === k), text: t, onclick: ev => { st.cls = k; seg.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === ev.currentTarget))); draw(); } })));
+  const seg = OWN.has(slug) || new Set(all.map(x => classOf(x.c))).size < 2 ? null : h('div', { class: 'cc-seg', role: 'group', 'aria-label': 'Class' }, [['', 'All'], ['11', 'Class 11'], ['12', 'Class 12']].map(([k, t]) => h('button', { type: 'button', 'aria-pressed': String(st.cls === k), text: t, onclick: ev => { st.cls = k; seg.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === ev.currentTarget))); draw(); } })));
   const search = h('input', { type: 'search', class: 'd-sel cc-search', placeholder: 'Search a chapter', 'aria-label': 'Search a chapter', oninput: ev => { st.q = ev.target.value.trim().toLowerCase(); draw(); } });
   const sort = h('select', { class: 'dl-sort cc-sort', 'aria-label': 'Order' }, [['syl', 'Syllabus order'], ['most', 'Most questions'], mode === 'pyq' && !(e && e.old) ? ['l5', 'Most asked in the last 5 years'] : null, ['todo', 'Least attempted first']].filter(Boolean).map(([k, t]) => h('option', { value: k, text: t })));
   sort.addEventListener('change', () => { st.sort = sort.value; draw(); });
@@ -596,7 +604,7 @@ const listEnv = () => ({ exName: s => (EX[s] || {}).name || '', chName: c => (D.
 /* a question list inside the dashboard (dash-list.js draws it) */
 function viewList(mode, slug, ch, kind, arg) {
   const c = D.chByCode[ch], e = EX[slug], rows = scope(mode, slug, ch), idSet = new Set(rows.map(r => r.id));
-  const must = mode === 'pyq' ? (D.must[ch] || []).filter(id => idSet.has(id)) : [], mustSet = new Set(must), last5 = new Set(rows.filter(r => r.y && r.y > D.maxYear - 5).map(r => r.id));
+  const must = mode === 'pyq' ? mustIn(ch).filter(id => idSet.has(id)) : [], mustSet = new Set(must), last5 = new Set(rows.filter(r => r.y && r.y > D.maxYear - 5).map(r => r.id));
   let pool, title, what = 'Chapter';
   if (kind === 'all') { pool = rows; title = mode === 'pyq' ? 'Previous Year Questions' : 'Practice Questions'; chapterSide(mode, slug, ch, 'all', rows); }
   else if (kind === 'bookmarked') { const bm = new Set(D.sum.bookmarks); pool = rows.filter(r => bm.has(r.id)); title = 'Bookmarked Questions'; chapterSide(mode, slug, ch, 'bookmarked', rows); }
@@ -621,15 +629,20 @@ function viewList(mode, slug, ch, kind, arg) {
 }
 function viewChapter(mode, slug, ch, section, extra) {
   const c = D.chByCode[ch]; if (!c) return go(mode === 'pyq' ? 'd/pyq' : 'd/np');
+  if (mode === 'pyq' && slug && !c.board && !scope(mode, slug, ch).length) {   /* an old link or bookmark: the questions of this chapter stand under the chapters of the NCERT / ISC book now */
+    const n = {}; scope(mode, slug).forEach(r => { if (r.cc === ch) n[r.ch] = (n[r.ch] || 0) + 1; });
+    const to = Object.keys(n).sort((a, b) => n[b] - n[a])[0];
+    if (to) { history.replaceState(history.state, '', '#d/ch/pyq/' + slug + '/' + to + '/' + (section === 't' ? 'topics' : section)); return route(); }
+  }
   if (LIST_KINDS.includes(section)) return viewList(mode, slug, ch, section, extra);
   const rows = scope(mode, slug, ch); chapterSide(mode, slug, ch, section, rows);
   const e = EX[slug], tag = mode === 'pyq' ? (e ? e.name + ' PYQs' : 'PYQs') : 'Non-PYQs';
-  const head = h('div', { class: 'd-head' }, crumb(mode === 'pyq' ? 'PYQs' : 'Non-PYQs', e && e.name, c.chapter_code), h('h2', { text: c.chapter }), h('p', { text: tag }));
+  const head = h('div', { class: 'd-head' }, crumb(mode === 'pyq' ? 'PYQs' : 'Non-PYQs', e && e.name, codeOf(c)), h('h2', { text: c.chapter }), h('p', { text: tag }));
   if (section === 'topics') return viewTopics(head, rows, mode, c, slug);
   if (section === 'tests') return viewHistory(head, rows);
   /* overview */
   const total = rows.length, solved = solvedOf(rows), right = correctOf(rows), wrong = rows.filter(r => D.sum.results[r.id] === 'w').length, acc = solved ? pct(right, solved) : 0;
-  const ids = rows.map(r => r.id), must = mode === 'pyq' ? (D.must[ch] || []).filter(id => ids.includes(id)) : [], tops = [...new Set(rows.map(r => r.tp).filter(Boolean))];
+  const ids = rows.map(r => r.id), must = mode === 'pyq' ? mustIn(ch).filter(id => ids.includes(id)) : [], tops = [...new Set(rows.map(r => r.tp).filter(Boolean))];
   const lvl = L => rows.filter(r => r.d === L);
   const yrs = {}; rows.forEach(r => { if (r.y) yrs[r.y] = (yrs[r.y] || 0) + 1; });
   const base = 'd/ch/' + mode + '/' + (slug || '-') + '/' + ch + '/', ys = Object.keys(yrs).map(Number), pool = rows.filter(r => r.ok);
@@ -637,7 +650,7 @@ function viewChapter(mode, slug, ch, section, extra) {
   const startBtn = h('button', { type: 'button', class: 'btn ov-ghost', disabled: pool.length < 3, onclick: async ev => { if (mode === 'np' && locked()) { toast('Practice tests are part of Premium.'); go('/membership'); return; } const b = ev.currentTarget; b.disabled = true; try { await launchTestFrom(pool, c, mode, e, 25, 'chapter test'); } catch (x) { toast(x.message || 'Could not start the test.'); b.disabled = false; } } }, h('span', { html: IC.bolt }), 'Take chapter test');
   const hero = h('section', { class: 'ov-hero' },
     h('div', { class: 'ov-hero-t' },
-      h('div', { class: 'ov-chip' }, h('span', { class: 'ov-code', text: c.chapter_code }), mode === 'pyq' && e ? h('span', { class: 'ov-ex' }, logo(e), e.name + ' · Previous year questions') : h('span', { class: 'ov-ex', text: 'Practice questions' })),
+      h('div', { class: 'ov-chip' }, h('span', { class: 'ov-code', text: codeOf(c) }), mode === 'pyq' && e ? h('span', { class: 'ov-ex' }, logo(e), e.name + ' · Previous year questions') : h('span', { class: 'ov-ex', text: 'Practice questions' })),
       h('h2', { text: c.chapter }),
       h('p', { text: total ? 'Everything asked from this chapter, in one place: practise by topic or level, or take a timed test.' : 'Questions for this chapter are coming soon.' }),
       h('div', { class: 'ov-cta' }, h('a', { class: 'btn ov-gold', href: '#' + base + 'all', text: 'Practise all questions' }), startBtn, h('small', { text: '25 questions · 75 min' }))),
@@ -648,7 +661,7 @@ function viewChapter(mode, slug, ch, section, extra) {
   const metric = (cls, ic, n, l) => h('div', { class: 'ov-m ' + cls }, h('span', { class: 'ov-m-i', html: ic }), h('div', {}, h('b', { text: n }), h('small', { text: l })));
   const progress = h('section', { class: 'ov-card ov-prog' }, h('div', { class: 'ov-card-h' }, h('h3', { text: 'Your progress' }), h('small', { text: 'from tests you have submitted' })),
     h('div', { class: 'ov-prog-b' }, ring, h('div', { class: 'ov-metrics' }, metric('', IC.all, solved + ' / ' + total, 'Attempted'), metric('ok', IC.target, String(right), 'Correct'), metric('bad', IC.test, String(wrong), 'Wrong'), metric('acc', IC.up, solved ? acc + '%' : '—', 'Accuracy'))),
-    mode !== 'pyq' ? null : (() => { const other = D.rows.filter(r => !r.P && r.ch === ch), od = solvedOf(other), nm = 'Non-PYQs', off = locked();   /* a Non-PYQ chapter page shows only Non-PYQ numbers */
+    mode !== 'pyq' || c.board === 'ISC' ? null : (() => { const other = D.rows.filter(r => !r.P && (c.board ? r.nb : r.ch) === ch), od = solvedOf(other), nm = 'Non-PYQs', off = locked();   /* a Non-PYQ chapter page shows only Non-PYQ numbers */
       return h('div', { class: 'ov-other' }, h('div', { class: 'ov-other-l' }, h('span', { text: nm + ' of this chapter attempted' }), h('b', { text: off ? 'Premium' : num(od) + ' / ' + num(other.length) })), bar(off ? 0 : od, other.length || 1)); })(),
     h('p', { class: 'ov-note', text: solved ? 'You have answered ' + solved + ' of ' + total + ' questions here.' : 'Answer questions here, or take a chapter test, and your numbers appear.' }));
   /* ways to practise */
@@ -664,7 +677,7 @@ function viewChapter(mode, slug, ch, section, extra) {
   const levels = h('section', { class: 'ov-card' }, h('div', { class: 'ov-card-h' }, h('h3', { text: 'By difficulty' }), h('small', { text: 'Start where you are comfortable' })), split,
     h('div', { class: 'ov-lv' }, LEVELS.map(([L, name, word, key], i) => { const r = lvl(L), go2 = r.length ? base + L.toLowerCase() : null;
       return h(go2 ? 'a' : 'div', { class: 'ov-lvc ov-lvc-' + (i + 1) + (r.length ? '' : ' is-off'), href: go2 ? '#' + go2 : null }, h('span', { class: 'ov-dot' }), h('div', {}, h('b', { text: name }), h('small', { text: word + ' · ' + num(r.length) + ' questions' })), h('span', { class: 'ov-go', html: IC.chev })); })));
-  main(h('div', { class: 'd-head d-head-sr' }, crumb(mode === 'pyq' ? 'PYQs' : 'Non-PYQs', e && e.name, c.chapter_code)), hero, progress, h('h3', { class: 'ov-h', text: 'Practise' }), ways, levels, yearBlocks(rows, yrs, mode));
+  main(h('div', { class: 'd-head d-head-sr' }, crumb(mode === 'pyq' ? 'PYQs' : 'Non-PYQs', e && e.name, codeOf(c))), hero, progress, h('h3', { class: 'ov-h', text: 'Practise' }), ways, levels, yearBlocks(rows, yrs, mode));
 }
 function yearBlocks(rows, yrs, mode) {
   const years = Object.keys(yrs).map(Number).sort((a, b) => a - b);
@@ -701,7 +714,7 @@ async function launchTestFrom(rows, c, mode, e, count, label, part) {
   const chosen = pick.slice(0, n); let figs = {}; try { figs = await window.AvantiContent.figures(chosen.map(r => r.id)); } catch (x) { figs = {}; }   /* only the chapters of these questions */
   await need(chosen);   /* picked from the index: only the chapters of these questions are fetched */
   if (chosen.some(r => !D.raw.has(r.id))) throw new Error('Some questions could not be loaded. Check your connection and try again.');
-  const qs = chosen.map(r => { const x = D.raw.get(r.id), f = figs[r.id]; return { id: r.id, type: x.type, q: x.question, o: x.options || [], a: String(x.answer), ch: x.chapter_code, chn: c.chapter, tp: x.topic || '', f: f && f.svg ? { svg: f.svg } : null, s: r.P ? 'P' : 'N' }; });
+  const qs = chosen.map(r => { const x = D.raw.get(r.id), f = figs[r.id]; return { id: r.id, type: x.type, q: x.question, o: x.options || [], a: String(x.answer), ch: r.ch, chn: (D.chByCode[r.ch] || c).chapter, tp: r.tp || '', f: f && f.svg ? { svg: f.svg } : null, s: r.P ? 'P' : 'N' }; });
   let rule = { exam: 'JEE Main', c: 4, w: 1 };   /* personal tests use the latest marking scheme of their exam (KCET +1/0, NDA +2.5/-0.83 ...); mixed lists keep JEE Main */
   try { if (e && window.AvantiPortal && window.AvantiPortal.testRule) rule = await window.AvantiPortal.testRule({ aieee: 'JEE Main', 'iit-jee': 'JEE Advanced' }[e.slug] || e.name); } catch (x) { /* JEE Main default */ }
   const r = await A().sb.rpc('create_personal_test', { p_title: testName(c, mode, e, label, part), p_duration_min: n * 3, p_marks_correct: rule.c, p_marks_wrong: rule.w, p_questions: qs, p_paper_key: 'chapter-' + c.chapter_code, p_audience: 'self', p_exam: rule.exam });
@@ -715,7 +728,7 @@ function viewTopics(head, rows, mode, c, slug) {
   const order = (D.topics[c.chapter_code] || []).map(t => t.topic_code), list = [...by.entries()].sort((a, b) => { const ia = order.indexOf(a[0]), ib = order.indexOf(b[0]); return (ia < 0 ? 999 : ia) - (ib < 0 ? 999 : ib); });
   const e = EX[slug], base = 'd/ch/' + mode + '/' + (slug || '-') + '/' + c.chapter_code + '/', fact = (n, l) => h('div', { class: 'ov-fact' }, h('b', { text: n }), h('span', { text: l }));
   const hero = h('section', { class: 'ov-hero tp-hero' }, h('div', { class: 'ov-hero-t' },
-      h('div', { class: 'ov-chip' }, h('span', { class: 'ov-code', text: c.chapter_code }), mode === 'pyq' && e ? h('span', { class: 'ov-ex' }, logo(e), e.name) : h('span', { class: 'ov-ex', text: 'Practice questions' })),
+      h('div', { class: 'ov-chip' }, h('span', { class: 'ov-code', text: codeOf(c) }), mode === 'pyq' && e ? h('span', { class: 'ov-ex' }, logo(e), e.name) : h('span', { class: 'ov-ex', text: 'Practice questions' })),
       h('h2', { text: 'Topic-wise questions' }), h('p', { text: c.chapter + ': pick a topic and practise only its questions.' })),
     h('div', { class: 'ov-facts' }, fact(String(list.length), 'topics'), fact(num(rows.length), 'questions')));
   const grid = h('div', { class: 'cc-grid tp-grid' }), search = h('input', { type: 'search', class: 'd-sel cc-search', placeholder: 'Search a topic', 'aria-label': 'Search a topic' });
@@ -726,7 +739,7 @@ function viewTopics(head, rows, mode, c, slug) {
         h('b', { class: 'cc-t', text: t.name }), h('div', { class: 'cc-n' }, h('strong', { text: num(t.rows.length) }), h('span', { text: 'questions' })), levelSplit(t.rows),
         h('div', { class: 'cc-meta' }, h('span', { text: done + ' attempted' }), h('span', { text: Math.round(100 * done / Math.max(1, t.rows.length)) + '%' })), bar(done, t.rows.length))); }); };
   search.addEventListener('input', draw); draw();
-  main(h('div', { class: 'd-head d-head-sr' }, crumb(mode === 'pyq' ? 'PYQs' : 'Non-PYQs', e && e.name, c.chapter_code, 'Topic-wise')), hero, h('div', { class: 'cc-bar' }, search), grid);
+  main(h('div', { class: 'd-head d-head-sr' }, crumb(mode === 'pyq' ? 'PYQs' : 'Non-PYQs', e && e.name, codeOf(c), 'Topic-wise')), hero, h('div', { class: 'cc-bar' }, search), grid);
 }
 
 /* ---------- bookmarks ---------- */
@@ -821,7 +834,7 @@ function qbLight(x) {
   const q = { i: x.i, s: P ? 'P' : 'N', e, y: P ? x.y : null, p: x.p, t: x.t, cc: x.cc, tc: String(x.tc || '').replace(/^JM-/, ''), tp: x.tp || '', d: x.d, g: x.g ? 1 : 0, pa: x.pa ? 1 : 0 };
   if (x.pg) q.pg = x.pg; if (x.ps) q.ps = x.ps;
   if (!P) { q.pb = x.bk || 'Practice'; q.sec = x.sec || ''; if (x.pq) q.pq = x.pq; } else { if (x.sec) q.sec = x.sec; if (+x.n) q.qn = +x.n; }   /* qn: a paper's own order */
-  if (x.oo) q.oo = 1;
+  if (x.oo) q.oo = 1; if (x.bt) q.nb = x.bt;   /* nb: its subtopic in the NCERT / ISC book (syCh() in portal.js) */
   return q;
 }
 let BANKP = null, BANKQ = null;
@@ -832,7 +845,7 @@ const dashBank = () => BANKP || (BANKP = (async () => {
   D.rows.forEach(r => { if (lk && !r.P) return; const x = D.ix.byId.get(r.id), q = x && qbLight(x); if (q) { qs.push(q); byId.set(q.i, q); } });
   /* the IIT JAM chapters (own syllabus) are added for the tests and the downloads; JAM is not one of TE_EXAMS, so they never appear in the DPP maker */
   const known = new Set((meta.chapters || []).map(c => c.c)), more = D.chapters.filter(c => !known.has(c.chapter_code));   /* also CUET-UG's Applied Mathematics chapters (12M29 to 12M32), which bank-meta.json does not have */
-  meta.chapters = (meta.chapters || []).concat(more.map(c => ({ c: c.chapter_code, n: c.chapter, cl: /^JAM\d/.test(c.chapter_code) ? 'JAM' : c.class, o: c.order })));
+  meta.chapters = (meta.chapters || []).concat(more.map(c => ({ c: c.chapter_code, n: c.chapter, t: c.board ? (D.topics[c.chapter_code] || []).map(t => t.topic) : null, cl: /^JAM\d/.test(c.chapter_code) ? 'JAM' : c.class, o: c.order })));
   meta.syl = Object.assign({}, meta.syl); more.forEach(c => { if (!meta.syl[c.chapter_code]) meta.syl[c.chapter_code] = (D.topics[c.chapter_code] || []).map((t, k) => [k + 1, t.topic, t.topic_code]); });
   meta.chapters.forEach(c => chapters.set(c.c, c));
   if (C.mode() === 'full') await C.fill(qs);   /* the admin has the whole bank already: everything is filled in at once, as before */

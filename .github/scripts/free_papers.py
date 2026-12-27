@@ -9,6 +9,8 @@ Writes free/<slug>.json (questions, options, answer keys, figures, marks; NO ids
 (the full solutions in the same order, read only after Submit; owner's order, 25 Dec 2026) and .github/scripts/free-papers.json (light facts
 for build_seo.py: the tiles). When a newer paper is added to the bank, change its row here, run this, then build_seo.py."""
 import json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import board_syllabus as SY
 
 # slug (= logo img/exams/<slug>.webp), exam name, paper key, when, minutes (the same time as the dashboard's test of that paper)
 PAPERS = [
@@ -81,7 +83,7 @@ def main(work):
         json.dump(d, open(f'free/{slug}.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
         json.dump(ss, open(f'free/{slug}-sol.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
         cnt = {}
-        for r in rs: cnt.setdefault(r['chapter_code'], [r['chapter_code'], r['chapter'], 0])[2] += 1
+        for r in rs: cc = SY.shown(r)[0]; cnt.setdefault(cc, [cc, SY.label(cc) if cc in SY.NAME else r['chapter'], 0])[2] += 1
         lv = [sum(1 for r in rs if r.get('difficulty') == k) for k in ('L1', 'L2', 'L3')]; assert sum(lv) == len(rs), slug
         light.append({'slug': slug, 'exam': exam, 'when': when, 'mins': mins, 'n': len(taken), 'max': round(sum(q['c'] for q in taken), 2), 'lv': lv, 'ch': sorted(cnt.values(), key=lambda x: (-x[2], x[0]))})
         print(light[-1], os.path.getsize(f'free/{slug}.json'), os.path.getsize(f'free/{slug}-sol.json'))

@@ -129,15 +129,16 @@ def key_text(r):
 def analysis(rs):
     by, top = {}, {}
     for r in rs:
-        d = by.setdefault(r['chapter_code'], {'n': 0, 'name': B.CH_NAME['12M25'] if r['chapter_code'] == '12M25' else r['chapter'], 'L1': 0, 'L2': 0, 'L3': 0}); d['n'] += 1; d[r.get('difficulty') or 'L2'] += 1
-        k = (r.get('topic') or '', r['chapter_code'], by[r['chapter_code']]['name'])
+        cc, tp = B.SY.shown(r)   # CBSE, KCET, IAT, NDA, CUET-UG, ISC: the chapters and topics of their own book
+        d = by.setdefault(cc, {'n': 0, 'name': B.CH_NAME[cc] if cc in B.SY_CH or cc == '12M25' else r['chapter'], 'L1': 0, 'L2': 0, 'L3': 0}); d['n'] += 1; d[r.get('difficulty') or 'L2'] += 1
+        k = (tp, cc, by[cc]['name'])
         if k[0]: top[k] = top.get(k, 0) + 1
     return dict(sorted(by.items(), key=lambda kv: (-kv[1]['n'], kv[0]))), sorted(((t, c, n, k) for (t, c, n), k in top.items() if k > 1), key=lambda x: (-x[3], x[0]))[:8]
 
 
 def ch_link(code, name, exam):
     if exam == 'IIT JAM': return E(name)
-    stat = EXAMS[exam][2]; d = B.STATS.get(stat, {}).get('chapters', {}).get(code)
+    stat = EXAMS[exam][2]; d = B.book(stat)['chapters'].get(code) if stat in B.STATS else None
     return f'<a href="/{B.ANA}/{EXAMS[exam][3]}/{B.ANY_SLUG[code]}">{E(name)}</a>' if d and code in B.ANY_SLUG else E(name)
 
 
