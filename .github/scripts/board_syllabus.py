@@ -49,11 +49,12 @@ _C12 = [
  ('Linear Programming', [('Terms and Mathematical Formulation', '12M25.*'), ('Graphical Method and Feasible Region', '12M25.3'), ('Corner Point Method and Optimal Solution', '12M25.4'), ('Unbounded Regions and Multiple Optimal Solutions', '12M25.5')]),
  ('Probability', [('Conditional Probability', '12M24.8'), ('Multiplication Theorem', '12M24.9'), ('Independent Events', '12M24.10'), ('Theorem of Total Probability', '12M24.11'), ('Bayes’ Theorem', '12M24.12'), ('Random Variables and Their Distributions', '12M24.*'),
    ('Bernoulli Trials, Binomial and Poisson Distributions', '12M24.A'), ('Normal Distribution', '12M24.C')])]
-# chapter 7 is not in the owner's picture of the book; questions of it exist, so it is listed with the name it has there most likely
-_ISC = ['Relations', 'Functions', 'Binary Operations', 'Inverse Trigonometric Functions', 'Determinants', 'Matrices', 'Continuity and Differentiability', 'Differentiation', 'Indeterminate Forms of Limits',
-        'Mean Value Theorems', 'Applications of Derivatives', 'Maxima and Minima', 'Indefinite Integral 1', 'Indefinite Integral 2', 'Indefinite Integral 3', 'Definite Integrals', 'Differential Equations',
-        'Probability', 'Bayes Theorem', 'Theoretical Probability Distribution', 'Vectors', 'Vectors (Continued)', 'Three Dimensional Geometry', 'The Plane', 'Application of Integrals',
+# the names as the owner sent them (27 Dec 2026): Section A = 1 to 20, Section B = 21 to 25, Section C = 26 to 28
+_ISC = ['Relations', 'Functions', 'Binary Operations', 'Inverse Trigonometric Functions', 'Determinants', 'Matrices', 'Continuity and Differentiability of Functions', 'Differentiation', 'Indeterminate Forms of Limits',
+        'Mean Value Theorems', 'Applications of Derivatives', 'Maxima and Minima', 'Indefinite Integral – 1', 'Indefinite Integral – 2', 'Indefinite Integral – 3', 'Definite Integrals', 'Differential Equations',
+        'Probability', 'Bayes’ Theorem', 'Theoretical Probability Distribution', 'Vectors', 'Vectors (Continued)', 'Three-Dimensional Geometry', 'The Plane', 'Application of Integrals',
         'Application of Calculus in Commerce and Economics', 'Linear Regression', 'Linear Programming']
+def isc_section(no): return 'A' if no <= 20 else 'B' if no <= 25 else 'C'
 NCERT_EXAMS = ('CBSE', 'KCET', 'IAT', 'NDA', 'CUET-UG')
 EXAMS = NCERT_EXAMS + ('ISC',)
 
@@ -68,7 +69,7 @@ for _p, _cl, _list in (('11N', 11, _C11), ('12N', 12, _C12)):
                 else: assert _s not in _MAP, _s; _MAP[_s] = f'{_c}.{_k}'
 CHAPTERS += [{'code': f'12I{i}', 'no': i, 'cls': 12, 'name': n, 'book': 'ISC', 'topics': []} for i, n in enumerate(_ISC, 1)]
 NAME = {c['code']: c['name'] for c in CHAPTERS}
-_SLUG = {'12N12': 'linear-programming-problem', '12I28': 'linear-programming-problem', '11N2': 'relations-and-functions-class-11', '11N14': 'probability-class-11'}   # linear programming keeps the address it had
+_SLUG = {'12N12': 'linear-programming-problem', '12I28': 'linear-programming-problem', '12I7': 'continuity-and-differentiability', '11N2': 'relations-and-functions-class-11', '11N14': 'probability-class-11'}   # linear programming keeps the address it had
 def slug(code): return _SLUG.get(code) or re.sub(r'[^a-z0-9]+', '-', NAME[code].lower()).strip('-')
 def label(code):
     """The name in a list that holds both classes: the two chapters of the same name say their class."""

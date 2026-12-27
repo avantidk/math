@@ -83,7 +83,7 @@ function dateKey(x) {
    full records (text, options, answer) only for what is on the screen: the chapter of a list page, a past paper, the questions
    picked for a test. The admin's account reads the two whole files instead (boot.js decides). */
 const BOARD_EX = new Set(['CBSE', 'KCET', 'IAT', 'NDA', 'CUET-UG', 'ISC']);   /* the exams with a syllabus of their own (as named in the bank) */
-const codeOf = c => (c.no ? 'Ch ' + c.no : c.chapter_code);   /* how a chapter is numbered on screen: by its number in the NCERT / ISC book, or by its code */
+const codeOf = c => (c.no ? (c.board === 'ISC' ? 'Section ' + (c.no <= 20 ? 'A' : c.no <= 25 ? 'B' : 'C') + ' · ' : '') + 'Ch ' + c.no : c.chapter_code);   /* how a chapter is numbered on screen: by its number in the NCERT / ISC book, or by its code */
 const classOf = c => (c.chapter_code === '12M26' ? '11' : c.chapter_code.slice(0, 2));
 const mustIn = ch => (/^\d+[NI]/.test(ch) ? Object.values(D.must).flat() : D.must[ch] || []);   /* the Must Do lists are kept by storage chapter; the page keeps those of its own questions */
 const TESTABLE = { MCQ: 1, MSQ: 1, Numerical: 1, Matching: 1, Comprehension: 1, Subjective: 1 };   /* a written question has no answer key (boot.js clears g), so it never enters a test */   /* the types a test made here can mark (with an answer key: g) */

@@ -119,7 +119,7 @@ def book(key):
     """The chapters of an exam as its pages show them: those of the NCERT / ISC book for CBSE, KCET, IAT, NDA, CUET-UG and ISC (owner, 27 Dec 2026), the JEE chapters for the others. STATS[key]['chapters'] keeps the JEE chapters of every exam (for the /maths pages)."""
     return STATS[key].get('book') or STATS[key]
 CH_NAME.update({c['code']: SY.label(c['code']) for c in SY.CHAPTERS}); SY_CH = {c['code']: c for c in SY.CHAPTERS}
-SY_SHORT = {'11N11': '3D Geometry (Class 11)', '12N11': '3D Geometry', '12I20': 'Probability Distribution', '12I26': 'Calculus in Commerce', '11N4': 'Complex Numbers & Quadratics'}
+SY_SHORT = {'12I7': 'Continuity & Differentiability', '11N11': '3D Geometry (Class 11)', '12N11': '3D Geometry', '12I20': 'Probability Distribution', '12I26': 'Calculus in Commerce', '11N4': 'Complex Numbers & Quadratics'}
 def ch_page(e, code):
     """Name of the exam's page of a (JEE) chapter: in an NCERT / ISC exam the chapter that holds most of these questions there."""
     return ANY_SLUG[STATS[e[0]]['book']['moved'][code] if 'book' in STATS[e[0]] else code]
@@ -858,7 +858,7 @@ def analysis_page(e):
         nm = E(CH_NAME.get(code, code))
         b = SY_CH.get(code)
         if b: nm = f'{E(b["name"])}'
-        label = f'<a href="{ANY_SLUG[code]}/">{nm}</a>' + (f' <span class="lv">{"" if isc or sl == "cbse" else "Class " + str(b["cls"]) + " · "}Ch {b["no"]}</span>' if b else ' <span class="lv">not in NCERT</span>' if own and code[:5] not in ('12M29', '12M30', '12M31', '12M32') else '' if code in CH_SLUG else ' <span class="lv">Applied Maths</span>' if code in dict((a, b) for a, b, _ in APPLIED) else '' if sl in ('cbse', 'cuet') else ' <span class="lv">out of syllabus</span>')   # linear programming is in the CBSE and CUET-UG syllabus
+        label = f'<a href="{ANY_SLUG[code]}/">{nm}</a>' + (f' <span class="lv">{"Section " + SY.isc_section(b["no"]) + " · " if isc else "" if sl == "cbse" else "Class " + str(b["cls"]) + " · "}Ch {b["no"]}</span>' if b else ' <span class="lv">not in NCERT</span>' if own and code[:5] not in ('12M29', '12M30', '12M31', '12M32') else '' if code in CH_SLUG else ' <span class="lv">Applied Maths</span>' if code in dict((a, b) for a, b, _ in APPLIED) else '' if sl in ('cbse', 'cuet') else ' <span class="lv">out of syllabus</span>')   # linear programming is in the CBSE and CUET-UG syllabus
         return f'<tr><td>{label}</td><td class="num">{d["questions"]}</td>{lvcells(d["by_level"])}<td class="sp">{spark(d["by_year"], s["last"])}</td></tr>'
     crows = ''.join(chrow(c, d) for c, d in sorted(bk['chapters'].items(), key=lambda kv: (-kv[1]['questions'], kv[0])))
     yr_strip = yrtbl(s['by_year_lv'], s['first'], s['last'])
