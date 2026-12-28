@@ -977,3 +977,5 @@ html.qp-pop-on{overflow:hidden}
 .yrs button:hover{border-color:var(--blue);background:#f4f7ff}
 .yrs button[aria-pressed=true]{border-color:var(--navy);background:var(--navy);color:#fff}
 .pq-t .lvbar { width: 72px; } .pq-t td, .pq-t th { padding-left: 11px; padding-right: 11px; } .gd-tiles b.lv3 { font-size: 18px; line-height: 29px; white-space: nowrap; }
+/* past papers in the full width of the screen (owner's order, 28 Dec 2026, v1275); only on the screen: the PDF and the print keep their A4 design */
+@media screen and (min-width:981px) { body:has(.pq-sheet) .swrap { max-width: none; padding-left: clamp(20px, 2.4vw, 56px); padding-right: clamp(20px, 2.4vw, 56px); } }
