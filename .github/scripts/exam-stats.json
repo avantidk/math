@@ -122,15 +122,16 @@
      "L3": 0
     },
     "by_topic": {
-     "Common Chord of Two Circles": 1,
-     "Definition of Circle": 2,
-     "Different Cases of Two Circles": 5,
-     "Equation of Circle": 4,
-     "Equation of Circle With Typical Conditions": 5,
-     "Equation of the Chord Bisected at a Given Point": 1,
+     "Centre and Radius, General and Diameter Form": 5,
+     "Chord With a Given Midpoint and Locus of Midpoints": 1,
+     "Common Chord, Radical Axis and Orthogonal Circles": 3,
+     "Equation of Tangent and Normal": 1,
      "Family of Circles": 3,
-     "Intersection of a Line and a Circle": 3,
-     "Position of a Point With Respect to a Circle": 1
+     "Intercepts on the Axes and Circles Touching the Axes": 2,
+     "Line and Circle: Chord Length and Condition of Tangency": 2,
+     "Locus Problems on Circles": 4,
+     "Position of a Point; Greatest and Least Distance From a Circle": 1,
+     "Relative Position of Two Circles and Number of Common Tangents": 3
     },
     "by_year": {
      "2002": 2,
@@ -215,59 +216,65 @@
     },
     "questions": 25,
     "topics_lv": {
-     "Common Chord of Two Circles": {
-      "L1": 0,
-      "L2": 1,
-      "L3": 0,
-      "n": 1
-     },
-     "Definition of Circle": {
-      "L1": 1,
-      "L2": 1,
-      "L3": 0,
-      "n": 2
-     },
-     "Different Cases of Two Circles": {
+     "Centre and Radius, General and Diameter Form": {
       "L1": 3,
       "L2": 2,
       "L3": 0,
       "n": 5
      },
-     "Equation of Circle": {
-      "L1": 3,
+     "Chord With a Given Midpoint and Locus of Midpoints": {
+      "L1": 0,
       "L2": 1,
       "L3": 0,
-      "n": 4
+      "n": 1
      },
-     "Equation of Circle With Typical Conditions": {
+     "Common Chord, Radical Axis and Orthogonal Circles": {
       "L1": 0,
-      "L2": 5,
+      "L2": 3,
       "L3": 0,
-      "n": 5
+      "n": 3
      },
-     "Equation of the Chord Bisected at a Given Point": {
+     "Equation of Tangent and Normal": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
      "Family of Circles": {
-      "L1": 0,
-      "L2": 3,
-      "L3": 0,
-      "n": 3
-     },
-     "Intersection of a Line and a Circle": {
       "L1": 1,
       "L2": 2,
       "L3": 0,
       "n": 3
      },
-     "Position of a Point With Respect to a Circle": {
+     "Intercepts on the Axes and Circles Touching the Axes": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
+     },
+     "Line and Circle: Chord Length and Condition of Tangency": {
+      "L1": 1,
+      "L2": 1,
+      "L3": 0,
+      "n": 2
+     },
+     "Locus Problems on Circles": {
+      "L1": 0,
+      "L2": 4,
+      "L3": 0,
+      "n": 4
+     },
+     "Position of a Point; Greatest and Least Distance From a Circle": {
       "L1": 1,
       "L2": 0,
       "L3": 0,
       "n": 1
+     },
+     "Relative Position of Two Circles and Number of Common Tangents": {
+      "L1": 3,
+      "L2": 0,
+      "L3": 0,
+      "n": 3
      }
     }
    },
@@ -1542,18 +1549,18 @@
      "L3": 0
     },
     "by_topic": {
-     "Area of Triangle and Polygon": 2,
-     "Concurrency of Three Lines": 5,
-     "Different Centers of Triangle": 3,
-     "Different Forms of Straight Line": 6,
-     "Distance Formula": 1,
-     "Distance of a Point From the Given Line": 1,
-     "Image of a Point With Respect to the Line Mirror": 1,
-     "Locus and Equation to a Locus": 3,
-     "Pair of Straight Lines": 4,
-     "Position of Points Relative to a Line": 2,
-     "Section Formula": 1,
-     "Slope (Gradient) of a Line": 4
+     "Angle Bisectors": 2,
+     "Area of a Triangle or Polygon and Collinear Points": 2,
+     "Centroid, Incentre, Circumcentre and Orthocentre": 3,
+     "Concurrent Lines and Family of Lines": 5,
+     "Distance and Section Formula": 1,
+     "Distance of a Point From a Line and Between Parallel Lines": 1,
+     "Foot of Perpendicular, Image and Reflection of Light": 1,
+     "Locus of a Point": 3,
+     "Pair of Straight Lines and Homogenisation": 4,
+     "Parallel and Perpendicular Lines; Special Triangles and Quadrilaterals": 6,
+     "Position of a Point With Respect to a Line or Triangle": 2,
+     "Slope, Intercept, Two-Point and Normal Forms of a Line": 3
     },
     "by_year": {
      "2002": 4,
@@ -1638,77 +1645,77 @@
     },
     "questions": 33,
     "topics_lv": {
-     "Area of Triangle and Polygon": {
+     "Angle Bisectors": {
       "L1": 0,
       "L2": 2,
       "L3": 0,
       "n": 2
      },
-     "Concurrency of Three Lines": {
+     "Area of a Triangle or Polygon and Collinear Points": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
+     },
+     "Centroid, Incentre, Circumcentre and Orthocentre": {
+      "L1": 2,
+      "L2": 1,
+      "L3": 0,
+      "n": 3
+     },
+     "Concurrent Lines and Family of Lines": {
       "L1": 0,
       "L2": 5,
       "L3": 0,
       "n": 5
      },
-     "Different Centers of Triangle": {
-      "L1": 2,
-      "L2": 1,
-      "L3": 0,
-      "n": 3
-     },
-     "Different Forms of Straight Line": {
-      "L1": 1,
-      "L2": 5,
-      "L3": 0,
-      "n": 6
-     },
-     "Distance Formula": {
+     "Distance and Section Formula": {
       "L1": 1,
       "L2": 0,
       "L3": 0,
       "n": 1
      },
-     "Distance of a Point From the Given Line": {
+     "Distance of a Point From a Line and Between Parallel Lines": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Image of a Point With Respect to the Line Mirror": {
+     "Foot of Perpendicular, Image and Reflection of Light": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Locus and Equation to a Locus": {
+     "Locus of a Point": {
       "L1": 2,
       "L2": 1,
       "L3": 0,
       "n": 3
      },
-     "Pair of Straight Lines": {
+     "Pair of Straight Lines and Homogenisation": {
       "L1": 2,
       "L2": 2,
       "L3": 0,
       "n": 4
      },
-     "Position of Points Relative to a Line": {
+     "Parallel and Perpendicular Lines; Special Triangles and Quadrilaterals": {
+      "L1": 2,
+      "L2": 4,
+      "L3": 0,
+      "n": 6
+     },
+     "Position of a Point With Respect to a Line or Triangle": {
       "L1": 1,
       "L2": 1,
       "L3": 0,
       "n": 2
      },
-     "Section Formula": {
+     "Slope, Intercept, Two-Point and Normal Forms of a Line": {
       "L1": 1,
-      "L2": 0,
+      "L2": 2,
       "L3": 0,
-      "n": 1
-     },
-     "Slope (Gradient) of a Line": {
-      "L1": 1,
-      "L2": 3,
-      "L3": 0,
-      "n": 4
+      "n": 3
      }
     }
    },
@@ -3048,16 +3055,21 @@
      "L3": 0
     },
     "by_topic": {
+     "Angle Between Planes, Family of Planes and Line of Intersection": 3,
      "Angle Between Two Lines": 3,
-     "Direction Cosines and Direction Ratios": 5,
-     "Distance Formula": 1,
-     "Equation of Straight Line": 6,
-     "Equation of a Plane and Distance from a Plane": 6,
-     "Image, Foot of Perpendicular and Projection": 4,
-     "Line and Plane: Intersection and Angle": 5,
-     "Shortest Distance Between Two Lines": 2,
-     "Sphere, Locus and Tetrahedron": 8,
-     "Two Planes and Family of Planes": 3
+     "Direction Cosines and Direction Ratios": 4,
+     "Distance of a Point From a Line (Perpendicular or Along a Direction)": 1,
+     "Distance of a Point From a Plane": 4,
+     "Distance, Section Formula and Centroid in Space": 1,
+     "Equation of a Line": 1,
+     "Equation of a Plane": 3,
+     "Foot of Perpendicular and Image in a Line": 2,
+     "Foot of Perpendicular, Image and Projection in a Plane": 2,
+     "Intersection of Two Lines; Coplanar Lines": 5,
+     "Line and Plane: Intersection, Angle and Line in a Plane": 5,
+     "Shortest Distance Between Skew and Parallel Lines": 1,
+     "Sphere": 7,
+     "Tetrahedron, Cube and Locus in Space": 1
     },
     "by_year": {
      "2002": 4,
@@ -3142,6 +3154,12 @@
     },
     "questions": 43,
     "topics_lv": {
+     "Angle Between Planes, Family of Planes and Line of Intersection": {
+      "L1": 1,
+      "L2": 2,
+      "L3": 0,
+      "n": 3
+     },
      "Angle Between Two Lines": {
       "L1": 3,
       "L2": 0,
@@ -3150,57 +3168,81 @@
      },
      "Direction Cosines and Direction Ratios": {
       "L1": 4,
+      "L2": 0,
+      "L3": 0,
+      "n": 4
+     },
+     "Distance of a Point From a Line (Perpendicular or Along a Direction)": {
+      "L1": 0,
       "L2": 1,
       "L3": 0,
-      "n": 5
+      "n": 1
      },
-     "Distance Formula": {
+     "Distance of a Point From a Plane": {
+      "L1": 3,
+      "L2": 1,
+      "L3": 0,
+      "n": 4
+     },
+     "Distance, Section Formula and Centroid in Space": {
       "L1": 1,
       "L2": 0,
       "L3": 0,
       "n": 1
      },
-     "Equation of Straight Line": {
+     "Equation of a Line": {
       "L1": 0,
-      "L2": 6,
+      "L2": 1,
       "L3": 0,
-      "n": 6
+      "n": 1
      },
-     "Equation of a Plane and Distance from a Plane": {
-      "L1": 2,
-      "L2": 4,
-      "L3": 0,
-      "n": 6
-     },
-     "Image, Foot of Perpendicular and Projection": {
-      "L1": 1,
+     "Equation of a Plane": {
+      "L1": 0,
       "L2": 3,
       "L3": 0,
-      "n": 4
+      "n": 3
      },
-     "Line and Plane: Intersection and Angle": {
-      "L1": 0,
-      "L2": 5,
-      "L3": 0,
-      "n": 5
-     },
-     "Shortest Distance Between Two Lines": {
+     "Foot of Perpendicular and Image in a Line": {
       "L1": 0,
       "L2": 2,
       "L3": 0,
       "n": 2
      },
-     "Sphere, Locus and Tetrahedron": {
-      "L1": 3,
-      "L2": 5,
-      "L3": 0,
-      "n": 8
-     },
-     "Two Planes and Family of Planes": {
-      "L1": 2,
+     "Foot of Perpendicular, Image and Projection in a Plane": {
+      "L1": 1,
       "L2": 1,
       "L3": 0,
-      "n": 3
+      "n": 2
+     },
+     "Intersection of Two Lines; Coplanar Lines": {
+      "L1": 0,
+      "L2": 5,
+      "L3": 0,
+      "n": 5
+     },
+     "Line and Plane: Intersection, Angle and Line in a Plane": {
+      "L1": 0,
+      "L2": 5,
+      "L3": 0,
+      "n": 5
+     },
+     "Shortest Distance Between Skew and Parallel Lines": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Sphere": {
+      "L1": 3,
+      "L2": 4,
+      "L3": 0,
+      "n": 7
+     },
+     "Tetrahedron, Cube and Locus in Space": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
      }
     }
    },
@@ -5851,12 +5893,15 @@
      "L3": 0
     },
     "by_topic": {
-     "Angle Between Two Lines": 23,
+     "Angle Between Two Lines": 24,
+     "Area of Triangles and Quadrilaterals in Space": 3,
      "Direction Cosines and Direction Ratios": 31,
-     "Distance Formula": 3,
-     "Equation of Straight Line": 56,
-     "Image, Foot of Perpendicular and Projection": 37,
-     "Shortest Distance Between Two Lines": 38
+     "Distance of a Point From a Line (Perpendicular or Along a Direction)": 6,
+     "Distance, Section Formula and Centroid in Space": 3,
+     "Equation of a Line": 40,
+     "Foot of Perpendicular and Image in a Line": 31,
+     "Intersection of Two Lines; Coplanar Lines": 19,
+     "Shortest Distance Between Skew and Parallel Lines": 31
     },
     "by_year": {
      "2024": 67,
@@ -5886,10 +5931,16 @@
     "questions": 188,
     "topics_lv": {
      "Angle Between Two Lines": {
-      "L1": 14,
+      "L1": 15,
       "L2": 9,
       "L3": 0,
-      "n": 23
+      "n": 24
+     },
+     "Area of Triangles and Quadrilaterals in Space": {
+      "L1": 0,
+      "L2": 3,
+      "L3": 0,
+      "n": 3
      },
      "Direction Cosines and Direction Ratios": {
       "L1": 31,
@@ -5897,29 +5948,41 @@
       "L3": 0,
       "n": 31
      },
-     "Distance Formula": {
+     "Distance of a Point From a Line (Perpendicular or Along a Direction)": {
+      "L1": 3,
+      "L2": 3,
+      "L3": 0,
+      "n": 6
+     },
+     "Distance, Section Formula and Centroid in Space": {
       "L1": 3,
       "L2": 0,
       "L3": 0,
       "n": 3
      },
-     "Equation of Straight Line": {
-      "L1": 20,
-      "L2": 36,
+     "Equation of a Line": {
+      "L1": 19,
+      "L2": 21,
       "L3": 0,
-      "n": 56
+      "n": 40
      },
-     "Image, Foot of Perpendicular and Projection": {
-      "L1": 7,
-      "L2": 30,
+     "Foot of Perpendicular and Image in a Line": {
+      "L1": 4,
+      "L2": 27,
       "L3": 0,
-      "n": 37
+      "n": 31
      },
-     "Shortest Distance Between Two Lines": {
+     "Intersection of Two Lines; Coplanar Lines": {
       "L1": 1,
-      "L2": 37,
+      "L2": 18,
       "L3": 0,
-      "n": 38
+      "n": 19
+     },
+     "Shortest Distance Between Skew and Parallel Lines": {
+      "L1": 0,
+      "L2": 31,
+      "L3": 0,
+      "n": 31
      }
     }
    },
@@ -9300,8 +9363,8 @@
      "L3": 0
     },
     "by_topic": {
-     "Position of Points Relative to a Line": 1,
-     "Slope (Gradient) of a Line": 2
+     "Area of a Triangle or Polygon and Collinear Points": 2,
+     "Position of a Point With Respect to a Line or Triangle": 1
     },
     "by_year": {
      "2023": 3
@@ -9316,17 +9379,17 @@
     },
     "questions": 3,
     "topics_lv": {
-     "Position of Points Relative to a Line": {
-      "L1": 0,
-      "L2": 1,
-      "L3": 0,
-      "n": 1
-     },
-     "Slope (Gradient) of a Line": {
+     "Area of a Triangle or Polygon and Collinear Points": {
       "L1": 2,
       "L2": 0,
       "L3": 0,
       "n": 2
+     },
+     "Position of a Point With Respect to a Line or Triangle": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
      }
     }
    },
@@ -10230,15 +10293,19 @@
      "L3": 0
     },
     "by_topic": {
+     "Angle Between Planes, Family of Planes and Line of Intersection": 2,
      "Angle Between Two Lines": 14,
-     "Direction Cosines and Direction Ratios": 7,
-     "Equation of Straight Line": 9,
-     "Equation of a Plane and Distance from a Plane": 5,
-     "Image, Foot of Perpendicular and Projection": 4,
-     "Line and Plane: Intersection and Angle": 2,
-     "Section Formula": 1,
-     "Shortest Distance Between Two Lines": 8,
-     "Two Planes and Family of Planes": 2
+     "Area of Triangles and Quadrilaterals in Space": 1,
+     "Direction Cosines and Direction Ratios": 6,
+     "Distance of a Point From a Plane": 1,
+     "Distance, Section Formula and Centroid in Space": 1,
+     "Equation of a Line": 6,
+     "Equation of a Plane": 5,
+     "Foot of Perpendicular and Image in a Line": 2,
+     "Foot of Perpendicular, Image and Projection in a Plane": 1,
+     "Intersection of Two Lines; Coplanar Lines": 4,
+     "Line and Plane: Intersection, Angle and Line in a Plane": 2,
+     "Shortest Distance Between Skew and Parallel Lines": 7
     },
     "by_year": {
      "2023": 23,
@@ -10267,59 +10334,83 @@
     },
     "questions": 52,
     "topics_lv": {
+     "Angle Between Planes, Family of Planes and Line of Intersection": {
+      "L1": 2,
+      "L2": 0,
+      "L3": 0,
+      "n": 2
+     },
      "Angle Between Two Lines": {
       "L1": 8,
       "L2": 6,
       "L3": 0,
       "n": 14
      },
-     "Direction Cosines and Direction Ratios": {
-      "L1": 5,
-      "L2": 2,
-      "L3": 0,
-      "n": 7
-     },
-     "Equation of Straight Line": {
-      "L1": 4,
-      "L2": 5,
-      "L3": 0,
-      "n": 9
-     },
-     "Equation of a Plane and Distance from a Plane": {
-      "L1": 5,
-      "L2": 0,
-      "L3": 0,
-      "n": 5
-     },
-     "Image, Foot of Perpendicular and Projection": {
-      "L1": 1,
-      "L2": 3,
-      "L3": 0,
-      "n": 4
-     },
-     "Line and Plane: Intersection and Angle": {
+     "Area of Triangles and Quadrilaterals in Space": {
       "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Direction Cosines and Direction Ratios": {
+      "L1": 4,
       "L2": 2,
       "L3": 0,
-      "n": 2
+      "n": 6
      },
-     "Section Formula": {
+     "Distance of a Point From a Plane": {
       "L1": 1,
       "L2": 0,
       "L3": 0,
       "n": 1
      },
-     "Shortest Distance Between Two Lines": {
-      "L1": 0,
-      "L2": 8,
-      "L3": 0,
-      "n": 8
-     },
-     "Two Planes and Family of Planes": {
-      "L1": 2,
+     "Distance, Section Formula and Centroid in Space": {
+      "L1": 1,
       "L2": 0,
       "L3": 0,
+      "n": 1
+     },
+     "Equation of a Line": {
+      "L1": 4,
+      "L2": 2,
+      "L3": 0,
+      "n": 6
+     },
+     "Equation of a Plane": {
+      "L1": 5,
+      "L2": 0,
+      "L3": 0,
+      "n": 5
+     },
+     "Foot of Perpendicular and Image in a Line": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
       "n": 2
+     },
+     "Foot of Perpendicular, Image and Projection in a Plane": {
+      "L1": 1,
+      "L2": 0,
+      "L3": 0,
+      "n": 1
+     },
+     "Intersection of Two Lines; Coplanar Lines": {
+      "L1": 0,
+      "L2": 4,
+      "L3": 0,
+      "n": 4
+     },
+     "Line and Plane: Intersection, Angle and Line in a Plane": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
+     },
+     "Shortest Distance Between Skew and Parallel Lines": {
+      "L1": 0,
+      "L2": 7,
+      "L3": 0,
+      "n": 7
      }
     }
    },
@@ -13350,8 +13441,9 @@
      "L3": 0
     },
     "by_topic": {
-     "Equation of Circle With Typical Conditions": 2,
-     "Intersection of a Line and a Circle": 1
+     "Circle Through Given Points; Concyclic Points": 1,
+     "Circle Touching Given Lines or With Centre on a Line": 1,
+     "Equation of Tangent and Normal": 1
     },
     "by_year": {
      "2019": 1,
@@ -13380,13 +13472,19 @@
     },
     "questions": 3,
     "topics_lv": {
-     "Equation of Circle With Typical Conditions": {
-      "L1": 2,
+     "Circle Through Given Points; Concyclic Points": {
+      "L1": 1,
       "L2": 0,
       "L3": 0,
-      "n": 2
+      "n": 1
      },
-     "Intersection of a Line and a Circle": {
+     "Circle Touching Given Lines or With Centre on a Line": {
+      "L1": 1,
+      "L2": 0,
+      "L3": 0,
+      "n": 1
+     },
+     "Equation of Tangent and Normal": {
       "L1": 1,
       "L2": 0,
       "L3": 0,
@@ -14091,10 +14189,11 @@
      "L3": 1
     },
     "by_topic": {
-     "Different Forms of Straight Line": 1,
-     "Locus and Equation to a Locus": 1,
-     "Section Formula": 1,
-     "Slope (Gradient) of a Line": 2
+     "Area of a Triangle or Polygon and Collinear Points": 1,
+     "Distance and Section Formula": 1,
+     "Locus of a Point": 1,
+     "Parallel and Perpendicular Lines; Special Triangles and Quadrilaterals": 1,
+     "Slope, Intercept, Two-Point and Normal Forms of a Line": 1
     },
     "by_year": {
      "2019": 1,
@@ -14137,29 +14236,35 @@
     },
     "questions": 5,
     "topics_lv": {
-     "Different Forms of Straight Line": {
+     "Area of a Triangle or Polygon and Collinear Points": {
       "L1": 0,
-      "L2": 1,
-      "L3": 0,
-      "n": 1
-     },
-     "Locus and Equation to a Locus": {
-      "L1": 1,
-      "L2": 0,
-      "L3": 0,
-      "n": 1
-     },
-     "Section Formula": {
-      "L1": 0,
-      "L2": 1,
-      "L3": 0,
-      "n": 1
-     },
-     "Slope (Gradient) of a Line": {
-      "L1": 1,
       "L2": 0,
       "L3": 1,
-      "n": 2
+      "n": 1
+     },
+     "Distance and Section Formula": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Locus of a Point": {
+      "L1": 1,
+      "L2": 0,
+      "L3": 0,
+      "n": 1
+     },
+     "Parallel and Perpendicular Lines; Special Triangles and Quadrilaterals": {
+      "L1": 1,
+      "L2": 0,
+      "L3": 0,
+      "n": 1
+     },
+     "Slope, Intercept, Two-Point and Normal Forms of a Line": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
      }
     }
    },
@@ -14986,11 +15091,11 @@
      "L3": 0
     },
     "by_topic": {
+     "Angle Between Planes, Family of Planes and Line of Intersection": 1,
      "Angle Between Two Lines": 1,
      "Direction Cosines and Direction Ratios": 1,
-     "Equation of Straight Line": 1,
-     "Shortest Distance Between Two Lines": 1,
-     "Two Planes and Family of Planes": 1
+     "Intersection of Two Lines; Coplanar Lines": 1,
+     "Line of Shortest Distance and Its End Points": 1
     },
     "by_year": {
      "2018": 1,
@@ -15033,6 +15138,12 @@
     },
     "questions": 5,
     "topics_lv": {
+     "Angle Between Planes, Family of Planes and Line of Intersection": {
+      "L1": 1,
+      "L2": 0,
+      "L3": 0,
+      "n": 1
+     },
      "Angle Between Two Lines": {
       "L1": 1,
       "L2": 0,
@@ -15045,21 +15156,15 @@
       "L3": 0,
       "n": 1
      },
-     "Equation of Straight Line": {
+     "Intersection of Two Lines; Coplanar Lines": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Shortest Distance Between Two Lines": {
+     "Line of Shortest Distance and Its End Points": {
       "L1": 0,
       "L2": 1,
-      "L3": 0,
-      "n": 1
-     },
-     "Two Planes and Family of Planes": {
-      "L1": 1,
-      "L2": 0,
       "L3": 0,
       "n": 1
      }
@@ -15701,15 +15806,17 @@
      "L3": 3
     },
     "by_topic": {
+     "Centre and Radius, General and Diameter Form": 5,
      "Chord of Contact": 4,
-     "Definition of Circle": 1,
-     "Different Cases of Two Circles": 7,
-     "Director Circle": 1,
-     "Equation of Circle": 2,
-     "Equation of Circle With Typical Conditions": 5,
-     "Intersection of a Line and a Circle": 6,
-     "Position of a Point With Respect to a Circle": 2,
-     "Segments of Secants, Chords, and Tangents": 3
+     "Circle Touching Given Lines or With Centre on a Line": 2,
+     "Common Chord, Radical Axis and Orthogonal Circles": 2,
+     "Equation of Tangent and Normal": 4,
+     "Intercepts on the Axes and Circles Touching the Axes": 1,
+     "Length of Tangent, Pair of Tangents and Director Circle": 3,
+     "Line and Circle: Chord Length and Condition of Tangency": 2,
+     "Locus Problems on Circles": 2,
+     "Position of a Point; Greatest and Least Distance From a Circle": 1,
+     "Relative Position of Two Circles and Number of Common Tangents": 5
     },
     "by_year": {
      "2000": 2,
@@ -15808,59 +15915,71 @@
     },
     "questions": 31,
     "topics_lv": {
+     "Centre and Radius, General and Diameter Form": {
+      "L1": 1,
+      "L2": 4,
+      "L3": 0,
+      "n": 5
+     },
      "Chord of Contact": {
       "L1": 0,
       "L2": 3,
       "L3": 1,
       "n": 4
      },
-     "Definition of Circle": {
-      "L1": 1,
-      "L2": 0,
-      "L3": 0,
-      "n": 1
-     },
-     "Different Cases of Two Circles": {
-      "L1": 1,
-      "L2": 5,
-      "L3": 1,
-      "n": 7
-     },
-     "Director Circle": {
-      "L1": 1,
-      "L2": 0,
-      "L3": 0,
-      "n": 1
-     },
-     "Equation of Circle": {
+     "Circle Touching Given Lines or With Centre on a Line": {
       "L1": 0,
       "L2": 2,
       "L3": 0,
       "n": 2
      },
-     "Equation of Circle With Typical Conditions": {
-      "L1": 0,
-      "L2": 5,
-      "L3": 0,
-      "n": 5
-     },
-     "Intersection of a Line and a Circle": {
-      "L1": 0,
-      "L2": 5,
-      "L3": 1,
-      "n": 6
-     },
-     "Position of a Point With Respect to a Circle": {
-      "L1": 0,
-      "L2": 2,
+     "Common Chord, Radical Axis and Orthogonal Circles": {
+      "L1": 1,
+      "L2": 1,
       "L3": 0,
       "n": 2
      },
-     "Segments of Secants, Chords, and Tangents": {
+     "Equation of Tangent and Normal": {
       "L1": 0,
-      "L2": 3,
+      "L2": 4,
       "L3": 0,
+      "n": 4
+     },
+     "Intercepts on the Axes and Circles Touching the Axes": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Length of Tangent, Pair of Tangents and Director Circle": {
+      "L1": 1,
+      "L2": 1,
+      "L3": 1,
       "n": 3
+     },
+     "Line and Circle: Chord Length and Condition of Tangency": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
+     },
+     "Locus Problems on Circles": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
+     },
+     "Position of a Point; Greatest and Least Distance From a Circle": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Relative Position of Two Circles and Number of Common Tangents": {
+      "L1": 0,
+      "L2": 4,
+      "L3": 1,
+      "n": 5
      }
     }
    },
@@ -16893,14 +17012,17 @@
      "L3": 2
     },
     "by_topic": {
-     "Area of Triangle and Polygon": 3,
-     "Concurrency of Three Lines": 1,
-     "Different Centers of Triangle": 4,
-     "Different Forms of Straight Line": 4,
-     "Image of a Point With Respect to the Line Mirror": 1,
-     "Locus and Equation to a Locus": 3,
-     "Section Formula": 1,
-     "Slope (Gradient) of a Line": 2
+     "Angle Bisectors": 2,
+     "Area of a Triangle or Polygon and Collinear Points": 2,
+     "Centroid, Incentre, Circumcentre and Orthocentre": 3,
+     "Concurrent Lines and Family of Lines": 1,
+     "Distance and Section Formula": 1,
+     "Foot of Perpendicular, Image and Reflection of Light": 1,
+     "Locus of a Point": 4,
+     "Parallel and Perpendicular Lines; Special Triangles and Quadrilaterals": 1,
+     "Position of a Point With Respect to a Line or Triangle": 1,
+     "Slope and Angle Between Two Lines": 1,
+     "Slope, Intercept, Two-Point and Normal Forms of a Line": 2
     },
     "by_year": {
      "2000": 3,
@@ -16971,51 +17093,69 @@
     },
     "questions": 19,
     "topics_lv": {
-     "Area of Triangle and Polygon": {
+     "Angle Bisectors": {
       "L1": 0,
-      "L2": 3,
+      "L2": 2,
       "L3": 0,
-      "n": 3
+      "n": 2
      },
-     "Concurrency of Three Lines": {
+     "Area of a Triangle or Polygon and Collinear Points": {
       "L1": 0,
-      "L2": 1,
+      "L2": 2,
       "L3": 0,
-      "n": 1
+      "n": 2
      },
-     "Different Centers of Triangle": {
+     "Centroid, Incentre, Circumcentre and Orthocentre": {
       "L1": 2,
       "L2": 1,
-      "L3": 1,
-      "n": 4
-     },
-     "Different Forms of Straight Line": {
-      "L1": 1,
-      "L2": 3,
       "L3": 0,
-      "n": 4
-     },
-     "Image of a Point With Respect to the Line Mirror": {
-      "L1": 0,
-      "L2": 1,
-      "L3": 0,
-      "n": 1
-     },
-     "Locus and Equation to a Locus": {
-      "L1": 0,
-      "L2": 2,
-      "L3": 1,
       "n": 3
      },
-     "Section Formula": {
+     "Concurrent Lines and Family of Lines": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Slope (Gradient) of a Line": {
+     "Distance and Section Formula": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Foot of Perpendicular, Image and Reflection of Light": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Locus of a Point": {
       "L1": 0,
       "L2": 2,
+      "L3": 2,
+      "n": 4
+     },
+     "Parallel and Perpendicular Lines; Special Triangles and Quadrilaterals": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Position of a Point With Respect to a Line or Triangle": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Slope and Angle Between Two Lines": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Slope, Intercept, Two-Point and Normal Forms of a Line": {
+      "L1": 1,
+      "L2": 1,
       "L3": 0,
       "n": 2
      }
@@ -18441,12 +18581,15 @@
      "L3": 1
     },
     "by_topic": {
-     "Equation of Straight Line": 2,
-     "Equation of a Plane and Distance from a Plane": 7,
-     "Image, Foot of Perpendicular and Projection": 2,
-     "Line and Plane: Intersection and Angle": 3,
-     "Shortest Distance Between Two Lines": 1,
-     "Two Planes and Family of Planes": 4
+     "Angle Between Planes, Family of Planes and Line of Intersection": 4,
+     "Distance of a Point From a Plane": 1,
+     "Equation of a Plane": 4,
+     "Foot of Perpendicular and Image in a Line": 1,
+     "Foot of Perpendicular, Image and Projection in a Plane": 2,
+     "Intersection of Two Lines; Coplanar Lines": 1,
+     "Line and Plane: Intersection, Angle and Line in a Plane": 3,
+     "Shortest Distance Between Skew and Parallel Lines": 1,
+     "Tetrahedron, Cube and Locus in Space": 2
     },
     "by_year": {
      "2003": 2,
@@ -18517,41 +18660,59 @@
     },
     "questions": 19,
     "topics_lv": {
-     "Equation of Straight Line": {
+     "Angle Between Planes, Family of Planes and Line of Intersection": {
       "L1": 0,
-      "L2": 1,
-      "L3": 1,
-      "n": 2
-     },
-     "Equation of a Plane and Distance from a Plane": {
-      "L1": 0,
-      "L2": 7,
+      "L2": 4,
       "L3": 0,
-      "n": 7
+      "n": 4
      },
-     "Image, Foot of Perpendicular and Projection": {
-      "L1": 0,
-      "L2": 2,
-      "L3": 0,
-      "n": 2
-     },
-     "Line and Plane: Intersection and Angle": {
-      "L1": 1,
-      "L2": 2,
-      "L3": 0,
-      "n": 3
-     },
-     "Shortest Distance Between Two Lines": {
+     "Distance of a Point From a Plane": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Two Planes and Family of Planes": {
+     "Equation of a Plane": {
       "L1": 0,
       "L2": 4,
       "L3": 0,
       "n": 4
+     },
+     "Foot of Perpendicular and Image in a Line": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Foot of Perpendicular, Image and Projection in a Plane": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
+     },
+     "Intersection of Two Lines; Coplanar Lines": {
+      "L1": 0,
+      "L2": 0,
+      "L3": 1,
+      "n": 1
+     },
+     "Line and Plane: Intersection, Angle and Line in a Plane": {
+      "L1": 1,
+      "L2": 2,
+      "L3": 0,
+      "n": 3
+     },
+     "Shortest Distance Between Skew and Parallel Lines": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Tetrahedron, Cube and Locus in Space": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
      }
     }
    },
@@ -20706,11 +20867,12 @@
      },
      "by_topic": {
       "Angle Between Two Lines": 1,
-      "Direction Cosines and Direction Ratios": 3,
-      "Distance Formula": 1,
-      "Equation of Straight Line": 4,
-      "Image, Foot of Perpendicular and Projection": 1,
-      "Shortest Distance Between Two Lines": 2
+      "Direction Cosines and Direction Ratios": 2,
+      "Distance, Section Formula and Centroid in Space": 2,
+      "Equation of a Line": 4,
+      "Foot of Perpendicular and Image in a Line": 1,
+      "Intersection of Two Lines; Coplanar Lines": 1,
+      "Shortest Distance Between Skew and Parallel Lines": 1
      },
      "by_year": {
       "2020": 2,
@@ -20761,34 +20923,40 @@
        "n": 1
       },
       "Direction Cosines and Direction Ratios": {
-       "L1": 3,
+       "L1": 2,
        "L2": 0,
        "L3": 0,
-       "n": 3
+       "n": 2
       },
-      "Distance Formula": {
-       "L1": 1,
+      "Distance, Section Formula and Centroid in Space": {
+       "L1": 2,
        "L2": 0,
        "L3": 0,
-       "n": 1
+       "n": 2
       },
-      "Equation of Straight Line": {
+      "Equation of a Line": {
        "L1": 2,
        "L2": 2,
        "L3": 0,
        "n": 4
       },
-      "Image, Foot of Perpendicular and Projection": {
+      "Foot of Perpendicular and Image in a Line": {
        "L1": 0,
        "L2": 1,
        "L3": 0,
        "n": 1
       },
-      "Shortest Distance Between Two Lines": {
+      "Intersection of Two Lines; Coplanar Lines": {
        "L1": 0,
-       "L2": 2,
+       "L2": 1,
        "L3": 0,
-       "n": 2
+       "n": 1
+      },
+      "Shortest Distance Between Skew and Parallel Lines": {
+       "L1": 0,
+       "L2": 1,
+       "L3": 0,
+       "n": 1
       }
      }
     },
@@ -20799,10 +20967,12 @@
       "L3": 0
      },
      "by_topic": {
-      "Equation of a Plane and Distance from a Plane": 14,
-      "Image, Foot of Perpendicular and Projection": 2,
-      "Line and Plane: Intersection and Angle": 1,
-      "Two Planes and Family of Planes": 1
+      "Angle Between Planes, Family of Planes and Line of Intersection": 1,
+      "Distance of a Point From a Plane": 2,
+      "Equation of a Plane": 11,
+      "Foot of Perpendicular and Image in a Line": 1,
+      "Foot of Perpendicular, Image and Projection in a Plane": 1,
+      "Line and Plane: Intersection, Angle and Line in a Plane": 2
      },
      "by_year": {
       "2020": 2,
@@ -20846,29 +21016,41 @@
      "questions": 18,
      "src": "12M23",
      "topics_lv": {
-      "Equation of a Plane and Distance from a Plane": {
-       "L1": 11,
-       "L2": 3,
+      "Angle Between Planes, Family of Planes and Line of Intersection": {
+       "L1": 1,
+       "L2": 0,
        "L3": 0,
-       "n": 14
+       "n": 1
       },
-      "Image, Foot of Perpendicular and Projection": {
-       "L1": 0,
-       "L2": 2,
+      "Distance of a Point From a Plane": {
+       "L1": 2,
+       "L2": 0,
        "L3": 0,
        "n": 2
       },
-      "Line and Plane: Intersection and Angle": {
-       "L1": 1,
-       "L2": 0,
+      "Equation of a Plane": {
+       "L1": 9,
+       "L2": 2,
+       "L3": 0,
+       "n": 11
+      },
+      "Foot of Perpendicular and Image in a Line": {
+       "L1": 0,
+       "L2": 1,
        "L3": 0,
        "n": 1
       },
-      "Two Planes and Family of Planes": {
-       "L1": 1,
-       "L2": 0,
+      "Foot of Perpendicular, Image and Projection in a Plane": {
+       "L1": 0,
+       "L2": 1,
        "L3": 0,
        "n": 1
+      },
+      "Line and Plane: Intersection, Angle and Line in a Plane": {
+       "L1": 1,
+       "L2": 1,
+       "L3": 0,
+       "n": 2
       }
      }
     },
@@ -22809,15 +22991,18 @@
      "L3": 0
     },
     "by_topic": {
+     "Angle Between Planes, Family of Planes and Line of Intersection": 1,
      "Angle Between Two Lines": 1,
-     "Direction Cosines and Direction Ratios": 3,
-     "Distance Formula": 1,
-     "Equation of Straight Line": 4,
-     "Equation of a Plane and Distance from a Plane": 14,
-     "Image, Foot of Perpendicular and Projection": 3,
-     "Line and Plane: Intersection and Angle": 1,
-     "Shortest Distance Between Two Lines": 2,
-     "Two Planes and Family of Planes": 1
+     "Direction Cosines and Direction Ratios": 2,
+     "Distance of a Point From a Plane": 2,
+     "Distance, Section Formula and Centroid in Space": 2,
+     "Equation of a Line": 4,
+     "Equation of a Plane": 11,
+     "Foot of Perpendicular and Image in a Line": 2,
+     "Foot of Perpendicular, Image and Projection in a Plane": 1,
+     "Intersection of Two Lines; Coplanar Lines": 1,
+     "Line and Plane: Intersection, Angle and Line in a Plane": 2,
+     "Shortest Distance Between Skew and Parallel Lines": 1
     },
     "by_year": {
      "2020": 4,
@@ -22860,6 +23045,12 @@
     },
     "questions": 30,
     "topics_lv": {
+     "Angle Between Planes, Family of Planes and Line of Intersection": {
+      "L1": 1,
+      "L2": 0,
+      "L3": 0,
+      "n": 1
+     },
      "Angle Between Two Lines": {
       "L1": 1,
       "L2": 0,
@@ -22867,50 +23058,62 @@
       "n": 1
      },
      "Direction Cosines and Direction Ratios": {
-      "L1": 3,
+      "L1": 2,
       "L2": 0,
       "L3": 0,
-      "n": 3
+      "n": 2
      },
-     "Distance Formula": {
-      "L1": 1,
+     "Distance of a Point From a Plane": {
+      "L1": 2,
       "L2": 0,
       "L3": 0,
-      "n": 1
+      "n": 2
      },
-     "Equation of Straight Line": {
+     "Distance, Section Formula and Centroid in Space": {
+      "L1": 2,
+      "L2": 0,
+      "L3": 0,
+      "n": 2
+     },
+     "Equation of a Line": {
       "L1": 2,
       "L2": 2,
       "L3": 0,
       "n": 4
      },
-     "Equation of a Plane and Distance from a Plane": {
-      "L1": 11,
-      "L2": 3,
+     "Equation of a Plane": {
+      "L1": 9,
+      "L2": 2,
       "L3": 0,
-      "n": 14
+      "n": 11
      },
-     "Image, Foot of Perpendicular and Projection": {
-      "L1": 0,
-      "L2": 3,
-      "L3": 0,
-      "n": 3
-     },
-     "Line and Plane: Intersection and Angle": {
-      "L1": 1,
-      "L2": 0,
-      "L3": 0,
-      "n": 1
-     },
-     "Shortest Distance Between Two Lines": {
+     "Foot of Perpendicular and Image in a Line": {
       "L1": 0,
       "L2": 2,
       "L3": 0,
       "n": 2
      },
-     "Two Planes and Family of Planes": {
+     "Foot of Perpendicular, Image and Projection in a Plane": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Intersection of Two Lines; Coplanar Lines": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Line and Plane: Intersection, Angle and Line in a Plane": {
       "L1": 1,
-      "L2": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 2
+     },
+     "Shortest Distance Between Skew and Parallel Lines": {
+      "L1": 0,
+      "L2": 1,
       "L3": 0,
       "n": 1
      }
@@ -23506,10 +23709,13 @@
     },
     "by_topic": {
      "Chord of Contact": 2,
-     "Different Cases of Two Circles": 6,
-     "Equation of Circle With Typical Conditions": 8,
-     "Intercepts Made on the Axes by a Circle": 2,
-     "Intersection of a Line and a Circle": 2
+     "Circle Through Given Points; Concyclic Points": 2,
+     "Circle Touching Given Lines or With Centre on a Line": 3,
+     "Common Chord, Radical Axis and Orthogonal Circles": 1,
+     "Intercepts on the Axes and Circles Touching the Axes": 2,
+     "Line and Circle: Chord Length and Condition of Tangency": 1,
+     "Locus Problems on Circles": 3,
+     "Relative Position of Two Circles and Number of Common Tangents": 6
     },
     "by_year": {
      "2013": 1,
@@ -23607,29 +23813,47 @@
       "L3": 1,
       "n": 2
      },
-     "Different Cases of Two Circles": {
+     "Circle Through Given Points; Concyclic Points": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
+     },
+     "Circle Touching Given Lines or With Centre on a Line": {
       "L1": 0,
       "L2": 1,
-      "L3": 5,
+      "L3": 2,
+      "n": 3
+     },
+     "Common Chord, Radical Axis and Orthogonal Circles": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Intercepts on the Axes and Circles Touching the Axes": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
+     },
+     "Line and Circle: Chord Length and Condition of Tangency": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Locus Problems on Circles": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 2,
+      "n": 3
+     },
+     "Relative Position of Two Circles and Number of Common Tangents": {
+      "L1": 0,
+      "L2": 0,
+      "L3": 6,
       "n": 6
-     },
-     "Equation of Circle With Typical Conditions": {
-      "L1": 0,
-      "L2": 3,
-      "L3": 5,
-      "n": 8
-     },
-     "Intercepts Made on the Axes by a Circle": {
-      "L1": 0,
-      "L2": 2,
-      "L3": 0,
-      "n": 2
-     },
-     "Intersection of a Line and a Circle": {
-      "L1": 0,
-      "L2": 2,
-      "L3": 0,
-      "n": 2
      }
     }
    },
@@ -24722,8 +24946,8 @@
      "L3": 0
     },
     "by_topic": {
-     "Distance Formula": 1,
-     "Distance of a Point From the Given Line": 1
+     "Distance and Section Formula": 1,
+     "Distance of a Point From a Line and Between Parallel Lines": 1
     },
     "by_year": {
      "2013": 1,
@@ -24745,13 +24969,13 @@
     },
     "questions": 2,
     "topics_lv": {
-     "Distance Formula": {
+     "Distance and Section Formula": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Distance of a Point From the Given Line": {
+     "Distance of a Point From a Line and Between Parallel Lines": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
@@ -26121,15 +26345,18 @@
      "L3": 9
     },
     "by_topic": {
-     "Angle Between Two Lines": 2,
-     "Distance Formula": 1,
-     "Equation of Straight Line": 2,
-     "Equation of a Plane and Distance from a Plane": 1,
-     "Image, Foot of Perpendicular and Projection": 7,
-     "Line and Plane: Intersection and Angle": 2,
-     "Shortest Distance Between Two Lines": 4,
-     "Sphere, Locus and Tetrahedron": 3,
-     "Two Planes and Family of Planes": 6
+     "Angle Between Planes, Family of Planes and Line of Intersection": 2,
+     "Angle Between Two Lines": 1,
+     "Distance of a Point From a Plane": 1,
+     "Distance, Section Formula and Centroid in Space": 1,
+     "Equation of a Plane": 2,
+     "Foot of Perpendicular and Image in a Line": 2,
+     "Foot of Perpendicular, Image and Projection in a Plane": 7,
+     "Intersection of Two Lines; Coplanar Lines": 3,
+     "Line and Plane: Intersection, Angle and Line in a Plane": 3,
+     "Line of Shortest Distance and Its End Points": 1,
+     "Shortest Distance Between Skew and Parallel Lines": 2,
+     "Tetrahedron, Cube and Locus in Space": 3
     },
     "by_year": {
      "2013": 4,
@@ -26228,59 +26455,77 @@
     },
     "questions": 28,
     "topics_lv": {
+     "Angle Between Planes, Family of Planes and Line of Intersection": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
+     },
      "Angle Between Two Lines": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Distance of a Point From a Plane": {
+      "L1": 0,
+      "L2": 0,
+      "L3": 1,
+      "n": 1
+     },
+     "Distance, Section Formula and Centroid in Space": {
+      "L1": 0,
+      "L2": 0,
+      "L3": 1,
+      "n": 1
+     },
+     "Equation of a Plane": {
       "L1": 0,
       "L2": 1,
       "L3": 1,
       "n": 2
      },
-     "Distance Formula": {
-      "L1": 0,
-      "L2": 0,
-      "L3": 1,
-      "n": 1
-     },
-     "Equation of Straight Line": {
+     "Foot of Perpendicular and Image in a Line": {
       "L1": 0,
       "L2": 2,
       "L3": 0,
       "n": 2
      },
-     "Equation of a Plane and Distance from a Plane": {
+     "Foot of Perpendicular, Image and Projection in a Plane": {
       "L1": 0,
-      "L2": 0,
+      "L2": 6,
       "L3": 1,
-      "n": 1
-     },
-     "Image, Foot of Perpendicular and Projection": {
-      "L1": 0,
-      "L2": 7,
-      "L3": 0,
       "n": 7
      },
-     "Line and Plane: Intersection and Angle": {
+     "Intersection of Two Lines; Coplanar Lines": {
       "L1": 0,
       "L2": 2,
+      "L3": 1,
+      "n": 3
+     },
+     "Line and Plane: Intersection, Angle and Line in a Plane": {
+      "L1": 0,
+      "L2": 3,
       "L3": 0,
+      "n": 3
+     },
+     "Line of Shortest Distance and Its End Points": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Shortest Distance Between Skew and Parallel Lines": {
+      "L1": 0,
+      "L2": 0,
+      "L3": 2,
       "n": 2
      },
-     "Shortest Distance Between Two Lines": {
-      "L1": 0,
-      "L2": 2,
-      "L3": 2,
-      "n": 4
-     },
-     "Sphere, Locus and Tetrahedron": {
+     "Tetrahedron, Cube and Locus in Space": {
       "L1": 0,
       "L2": 1,
       "L3": 2,
       "n": 3
-     },
-     "Two Planes and Family of Planes": {
-      "L1": 0,
-      "L2": 4,
-      "L3": 2,
-      "n": 6
      }
     }
    },
@@ -27430,8 +27675,8 @@
    "12M19": 99,
    "12M20": 486,
    "12M21": 258,
-   "12M22": 257,
-   "12M23": 393,
+   "12M22": 258,
+   "12M23": 392,
    "12M24": 237,
    "12M25": 1,
    "12M26": 130,
@@ -27674,18 +27919,20 @@
      "L3": 29
     },
     "by_topic": {
-     "Chord of Contact": 10,
-     "Common Chord of Two Circles": 4,
-     "Definition of Circle": 4,
-     "Different Cases of Two Circles": 28,
-     "Equation of Circle": 23,
-     "Equation of Circle With Typical Conditions": 43,
-     "Equation of the Chord Bisected at a Given Point": 7,
-     "Family of Circles": 4,
-     "Intercepts Made on the Axes by a Circle": 11,
-     "Intersection of a Line and a Circle": 29,
-     "Position of a Point With Respect to a Circle": 13,
-     "Segments of Secants, Chords, and Tangents": 7
+     "Centre and Radius, General and Diameter Form": 24,
+     "Chord With a Given Midpoint and Locus of Midpoints": 7,
+     "Chord of Contact": 12,
+     "Circle Through Given Points; Concyclic Points": 5,
+     "Circle Touching Given Lines or With Centre on a Line": 14,
+     "Common Chord, Radical Axis and Orthogonal Circles": 9,
+     "Equation of Tangent and Normal": 9,
+     "Family of Circles": 6,
+     "Intercepts on the Axes and Circles Touching the Axes": 17,
+     "Length of Tangent, Pair of Tangents and Director Circle": 2,
+     "Line and Circle: Chord Length and Condition of Tangency": 28,
+     "Locus Problems on Circles": 13,
+     "Position of a Point; Greatest and Least Distance From a Circle": 10,
+     "Relative Position of Two Circles and Number of Common Tangents": 27
     },
     "by_year": {
      "2013": 7,
@@ -27791,77 +28038,89 @@
     },
     "questions": 183,
     "topics_lv": {
-     "Chord of Contact": {
+     "Centre and Radius, General and Diameter Form": {
       "L1": 0,
-      "L2": 8,
+      "L2": 22,
       "L3": 2,
-      "n": 10
+      "n": 24
      },
-     "Common Chord of Two Circles": {
-      "L1": 0,
-      "L2": 4,
-      "L3": 0,
-      "n": 4
-     },
-     "Definition of Circle": {
-      "L1": 0,
-      "L2": 4,
-      "L3": 0,
-      "n": 4
-     },
-     "Different Cases of Two Circles": {
-      "L1": 9,
-      "L2": 13,
-      "L3": 6,
-      "n": 28
-     },
-     "Equation of Circle": {
-      "L1": 0,
-      "L2": 21,
-      "L3": 2,
-      "n": 23
-     },
-     "Equation of Circle With Typical Conditions": {
-      "L1": 6,
-      "L2": 29,
-      "L3": 8,
-      "n": 43
-     },
-     "Equation of the Chord Bisected at a Given Point": {
+     "Chord With a Given Midpoint and Locus of Midpoints": {
       "L1": 1,
       "L2": 3,
       "L3": 3,
       "n": 7
      },
-     "Family of Circles": {
+     "Chord of Contact": {
       "L1": 0,
-      "L2": 4,
-      "L3": 0,
-      "n": 4
+      "L2": 10,
+      "L3": 2,
+      "n": 12
      },
-     "Intercepts Made on the Axes by a Circle": {
+     "Circle Through Given Points; Concyclic Points": {
+      "L1": 2,
+      "L2": 2,
+      "L3": 1,
+      "n": 5
+     },
+     "Circle Touching Given Lines or With Centre on a Line": {
       "L1": 2,
       "L2": 9,
+      "L3": 3,
+      "n": 14
+     },
+     "Common Chord, Radical Axis and Orthogonal Circles": {
+      "L1": 0,
+      "L2": 8,
+      "L3": 1,
+      "n": 9
+     },
+     "Equation of Tangent and Normal": {
+      "L1": 2,
+      "L2": 6,
+      "L3": 1,
+      "n": 9
+     },
+     "Family of Circles": {
+      "L1": 0,
+      "L2": 6,
       "L3": 0,
-      "n": 11
+      "n": 6
      },
-     "Intersection of a Line and a Circle": {
+     "Intercepts on the Axes and Circles Touching the Axes": {
       "L1": 4,
-      "L2": 20,
-      "L3": 5,
-      "n": 29
+      "L2": 12,
+      "L3": 1,
+      "n": 17
      },
-     "Position of a Point With Respect to a Circle": {
+     "Length of Tangent, Pair of Tangents and Director Circle": {
+      "L1": 1,
+      "L2": 0,
+      "L3": 1,
+      "n": 2
+     },
+     "Line and Circle: Chord Length and Condition of Tangency": {
+      "L1": 2,
+      "L2": 21,
+      "L3": 5,
+      "n": 28
+     },
+     "Locus Problems on Circles": {
       "L1": 0,
       "L2": 11,
       "L3": 2,
       "n": 13
      },
-     "Segments of Secants, Chords, and Tangents": {
-      "L1": 1,
-      "L2": 5,
-      "L3": 1,
-      "n": 7
+     "Position of a Point; Greatest and Least Distance From a Circle": {
+      "L1": 0,
+      "L2": 8,
+      "L3": 2,
+      "n": 10
+     },
+     "Relative Position of Two Circles and Number of Common Tangents": {
+      "L1": 9,
+      "L2": 13,
+      "L3": 5,
+      "n": 27
      }
     }
    },
@@ -29556,19 +29815,21 @@
      "L3": 27
     },
     "by_topic": {
-     "Area of Triangle and Polygon": 15,
-     "Concurrency of Three Lines": 4,
-     "Different Centers of Triangle": 46,
-     "Different Forms of Straight Line": 27,
-     "Distance Form of a Line (Parametric Form)": 7,
-     "Distance Formula": 2,
-     "Distance of a Point From the Given Line": 13,
-     "Image of a Point With Respect to the Line Mirror": 20,
-     "Locus and Equation to a Locus": 16,
-     "Pair of Straight Lines": 3,
-     "Position of Points Relative to a Line": 5,
-     "Section Formula": 6,
-     "Slope (Gradient) of a Line": 17
+     "Angle Bisectors": 5,
+     "Area of a Triangle or Polygon and Collinear Points": 12,
+     "Centroid, Incentre, Circumcentre and Orthocentre": 44,
+     "Concurrent Lines and Family of Lines": 5,
+     "Distance and Section Formula": 6,
+     "Distance of a Point From a Line and Between Parallel Lines": 13,
+     "Foot of Perpendicular, Image and Reflection of Light": 19,
+     "Locus of a Point": 16,
+     "Pair of Straight Lines and Homogenisation": 2,
+     "Parallel and Perpendicular Lines; Special Triangles and Quadrilaterals": 22,
+     "Parametric (Distance) Form of a Line": 6,
+     "Position of a Point With Respect to a Line or Triangle": 5,
+     "Shortest Path and Maximum-Minimum Problems": 4,
+     "Slope and Angle Between Two Lines": 8,
+     "Slope, Intercept, Two-Point and Normal Forms of a Line": 14
     },
     "by_year": {
      "2013": 9,
@@ -29674,83 +29935,95 @@
     },
     "questions": 181,
     "topics_lv": {
-     "Area of Triangle and Polygon": {
-      "L1": 1,
-      "L2": 9,
-      "L3": 5,
-      "n": 15
-     },
-     "Concurrency of Three Lines": {
+     "Angle Bisectors": {
       "L1": 0,
-      "L2": 4,
-      "L3": 0,
-      "n": 4
-     },
-     "Different Centers of Triangle": {
-      "L1": 2,
-      "L2": 35,
-      "L3": 9,
-      "n": 46
-     },
-     "Different Forms of Straight Line": {
-      "L1": 4,
-      "L2": 21,
+      "L2": 3,
       "L3": 2,
-      "n": 27
+      "n": 5
      },
-     "Distance Form of a Line (Parametric Form)": {
-      "L1": 0,
+     "Area of a Triangle or Polygon and Collinear Points": {
+      "L1": 1,
       "L2": 7,
-      "L3": 0,
-      "n": 7
+      "L3": 4,
+      "n": 12
      },
-     "Distance Formula": {
+     "Centroid, Incentre, Circumcentre and Orthocentre": {
+      "L1": 2,
+      "L2": 33,
+      "L3": 9,
+      "n": 44
+     },
+     "Concurrent Lines and Family of Lines": {
       "L1": 0,
-      "L2": 2,
-      "L3": 0,
-      "n": 2
-     },
-     "Distance of a Point From the Given Line": {
-      "L1": 0,
-      "L2": 10,
-      "L3": 3,
-      "n": 13
-     },
-     "Image of a Point With Respect to the Line Mirror": {
-      "L1": 3,
-      "L2": 15,
-      "L3": 2,
-      "n": 20
-     },
-     "Locus and Equation to a Locus": {
-      "L1": 1,
-      "L2": 14,
-      "L3": 1,
-      "n": 16
-     },
-     "Pair of Straight Lines": {
-      "L1": 1,
-      "L2": 1,
-      "L3": 1,
-      "n": 3
-     },
-     "Position of Points Relative to a Line": {
-      "L1": 1,
-      "L2": 4,
+      "L2": 5,
       "L3": 0,
       "n": 5
      },
-     "Section Formula": {
+     "Distance and Section Formula": {
       "L1": 0,
       "L2": 5,
       "L3": 1,
       "n": 6
      },
-     "Slope (Gradient) of a Line": {
-      "L1": 2,
-      "L2": 12,
+     "Distance of a Point From a Line and Between Parallel Lines": {
+      "L1": 0,
+      "L2": 10,
       "L3": 3,
-      "n": 17
+      "n": 13
+     },
+     "Foot of Perpendicular, Image and Reflection of Light": {
+      "L1": 3,
+      "L2": 15,
+      "L3": 1,
+      "n": 19
+     },
+     "Locus of a Point": {
+      "L1": 1,
+      "L2": 14,
+      "L3": 1,
+      "n": 16
+     },
+     "Pair of Straight Lines and Homogenisation": {
+      "L1": 1,
+      "L2": 1,
+      "L3": 0,
+      "n": 2
+     },
+     "Parallel and Perpendicular Lines; Special Triangles and Quadrilaterals": {
+      "L1": 2,
+      "L2": 17,
+      "L3": 3,
+      "n": 22
+     },
+     "Parametric (Distance) Form of a Line": {
+      "L1": 0,
+      "L2": 6,
+      "L3": 0,
+      "n": 6
+     },
+     "Position of a Point With Respect to a Line or Triangle": {
+      "L1": 1,
+      "L2": 4,
+      "L3": 0,
+      "n": 5
+     },
+     "Shortest Path and Maximum-Minimum Problems": {
+      "L1": 0,
+      "L2": 3,
+      "L3": 1,
+      "n": 4
+     },
+     "Slope and Angle Between Two Lines": {
+      "L1": 1,
+      "L2": 5,
+      "L3": 2,
+      "n": 8
+     },
+     "Slope, Intercept, Two-Point and Normal Forms of a Line": {
+      "L1": 3,
+      "L2": 11,
+      "L3": 0,
+      "n": 14
      }
     }
    },
@@ -31427,7 +31700,7 @@
    "12M22": {
     "by_level": {
      "L1": 25,
-     "L2": 215,
+     "L2": 216,
      "L3": 17
     },
     "by_topic": {
@@ -31435,7 +31708,7 @@
      "Applications of Dot (Scalar) Product": 39,
      "Components of a Vector": 3,
      "Direction Cosines": 3,
-     "Dot (Scalar) Product": 22,
+     "Dot (Scalar) Product": 23,
      "Linear Combination, Linear Independence and Linear Dependence": 32,
      "Lines and Distances in Vector Form": 3,
      "Scalar Triple Product": 17,
@@ -31454,7 +31727,7 @@
      "2019": 15,
      "2020": 16,
      "2021": 41,
-     "2022": 29,
+     "2022": 30,
      "2023": 48,
      "2024": 36,
      "2025": 23,
@@ -31517,9 +31790,9 @@
      },
      "2022": {
       "L1": 0,
-      "L2": 23,
+      "L2": 24,
       "L3": 6,
-      "n": 29
+      "n": 30
      },
      "2023": {
       "L1": 3,
@@ -31546,7 +31819,7 @@
       "n": 25
      }
     },
-    "questions": 257,
+    "questions": 258,
     "topics_lv": {
      "Addition of Vectors": {
       "L1": 1,
@@ -31574,9 +31847,9 @@
      },
      "Dot (Scalar) Product": {
       "L1": 5,
-      "L2": 15,
+      "L2": 16,
       "L3": 2,
-      "n": 22
+      "n": 23
      },
      "Linear Combination, Linear Independence and Linear Dependence": {
       "L1": 2,
@@ -31625,21 +31898,26 @@
    "12M23": {
     "by_level": {
      "L1": 30,
-     "L2": 348,
+     "L2": 347,
      "L3": 15
     },
     "by_topic": {
-     "Angle Between Two Lines": 15,
-     "Direction Cosines and Direction Ratios": 11,
-     "Distance Formula": 3,
-     "Equation of Straight Line": 79,
-     "Equation of a Plane and Distance from a Plane": 33,
-     "Image, Foot of Perpendicular and Projection": 80,
-     "Line and Plane: Intersection and Angle": 63,
-     "Section Formula": 7,
-     "Shortest Distance Between Two Lines": 59,
-     "Sphere, Locus and Tetrahedron": 2,
-     "Two Planes and Family of Planes": 41
+     "Angle Between Planes, Family of Planes and Line of Intersection": 35,
+     "Angle Between Two Lines": 16,
+     "Area of Triangles and Quadrilaterals in Space": 12,
+     "Direction Cosines and Direction Ratios": 8,
+     "Distance of a Point From a Line (Perpendicular or Along a Direction)": 24,
+     "Distance of a Point From a Plane": 19,
+     "Distance, Section Formula and Centroid in Space": 8,
+     "Equation of a Line": 10,
+     "Equation of a Plane": 40,
+     "Foot of Perpendicular and Image in a Line": 46,
+     "Foot of Perpendicular, Image and Projection in a Plane": 39,
+     "Intersection of Two Lines; Coplanar Lines": 36,
+     "Line and Plane: Intersection, Angle and Line in a Plane": 42,
+     "Line of Shortest Distance and Its End Points": 6,
+     "Shortest Distance Between Skew and Parallel Lines": 46,
+     "Tetrahedron, Cube and Locus in Space": 5
     },
     "by_year": {
      "2013": 10,
@@ -31651,7 +31929,7 @@
      "2019": 33,
      "2020": 17,
      "2021": 63,
-     "2022": 52,
+     "2022": 51,
      "2023": 73,
      "2024": 42,
      "2025": 34,
@@ -31714,9 +31992,9 @@
      },
      "2022": {
       "L1": 2,
-      "L2": 43,
+      "L2": 42,
       "L3": 7,
-      "n": 52
+      "n": 51
      },
      "2023": {
       "L1": 5,
@@ -31743,73 +32021,103 @@
       "n": 32
      }
     },
-    "questions": 393,
+    "questions": 392,
     "topics_lv": {
+     "Angle Between Planes, Family of Planes and Line of Intersection": {
+      "L1": 1,
+      "L2": 33,
+      "L3": 1,
+      "n": 35
+     },
      "Angle Between Two Lines": {
       "L1": 2,
-      "L2": 13,
+      "L2": 14,
       "L3": 0,
-      "n": 15
+      "n": 16
+     },
+     "Area of Triangles and Quadrilaterals in Space": {
+      "L1": 0,
+      "L2": 12,
+      "L3": 0,
+      "n": 12
      },
      "Direction Cosines and Direction Ratios": {
-      "L1": 2,
-      "L2": 8,
+      "L1": 3,
+      "L2": 4,
       "L3": 1,
-      "n": 11
+      "n": 8
      },
-     "Distance Formula": {
+     "Distance of a Point From a Line (Perpendicular or Along a Direction)": {
       "L1": 0,
-      "L2": 2,
+      "L2": 24,
+      "L3": 0,
+      "n": 24
+     },
+     "Distance of a Point From a Plane": {
+      "L1": 3,
+      "L2": 15,
       "L3": 1,
-      "n": 3
+      "n": 19
      },
-     "Equation of Straight Line": {
-      "L1": 1,
-      "L2": 76,
-      "L3": 2,
-      "n": 79
-     },
-     "Equation of a Plane and Distance from a Plane": {
-      "L1": 2,
-      "L2": 30,
-      "L3": 1,
-      "n": 33
-     },
-     "Image, Foot of Perpendicular and Projection": {
-      "L1": 1,
-      "L2": 75,
-      "L3": 4,
-      "n": 80
-     },
-     "Line and Plane: Intersection and Angle": {
-      "L1": 5,
-      "L2": 54,
-      "L3": 4,
-      "n": 63
-     },
-     "Section Formula": {
+     "Distance, Section Formula and Centroid in Space": {
       "L1": 1,
       "L2": 6,
-      "L3": 0,
-      "n": 7
-     },
-     "Shortest Distance Between Two Lines": {
-      "L1": 13,
-      "L2": 45,
       "L3": 1,
-      "n": 59
+      "n": 8
      },
-     "Sphere, Locus and Tetrahedron": {
+     "Equation of a Line": {
+      "L1": 1,
+      "L2": 9,
+      "L3": 0,
+      "n": 10
+     },
+     "Equation of a Plane": {
+      "L1": 4,
+      "L2": 35,
+      "L3": 1,
+      "n": 40
+     },
+     "Foot of Perpendicular and Image in a Line": {
       "L1": 0,
-      "L2": 1,
-      "L3": 1,
-      "n": 2
-     },
-     "Two Planes and Family of Planes": {
-      "L1": 3,
-      "L2": 38,
+      "L2": 46,
       "L3": 0,
-      "n": 41
+      "n": 46
+     },
+     "Foot of Perpendicular, Image and Projection in a Plane": {
+      "L1": 0,
+      "L2": 35,
+      "L3": 4,
+      "n": 39
+     },
+     "Intersection of Two Lines; Coplanar Lines": {
+      "L1": 0,
+      "L2": 34,
+      "L3": 2,
+      "n": 36
+     },
+     "Line and Plane: Intersection, Angle and Line in a Plane": {
+      "L1": 2,
+      "L2": 38,
+      "L3": 2,
+      "n": 42
+     },
+     "Line of Shortest Distance and Its End Points": {
+      "L1": 0,
+      "L2": 5,
+      "L3": 1,
+      "n": 6
+     },
+     "Shortest Distance Between Skew and Parallel Lines": {
+      "L1": 13,
+      "L2": 33,
+      "L3": 0,
+      "n": 46
+     },
+     "Tetrahedron, Cube and Locus in Space": {
+      "L1": 0,
+      "L2": 4,
+      "L3": 1,
+      "n": 5
      }
     }
    },
@@ -35191,7 +35499,7 @@
     "L1": 0,
     "L2": 24,
     "L3": 6,
-    "chapters": 20,
+    "chapters": 21,
     "date": "2022-06-26-2",
     "n": 30,
     "paper": "26 Jun 2022 Shift 2",
@@ -35201,11 +35509,11 @@
       4
      ],
      [
-      "12M23",
-      3
+      "12M17",
+      2
      ],
      [
-      "12M17",
+      "12M15",
       2
      ]
     ],
@@ -42117,10 +42425,10 @@
      "L3": 0
     },
     "by_topic": {
-     "Area of Triangle and Polygon": 3,
-     "Different Forms of Straight Line": 5,
-     "Section Formula": 1,
-     "Slope (Gradient) of a Line": 4
+     "Area of a Triangle or Polygon and Collinear Points": 3,
+     "Distance and Section Formula": 1,
+     "Parallel and Perpendicular Lines; Special Triangles and Quadrilaterals": 7,
+     "Slope and Angle Between Two Lines": 2
     },
     "by_year": {
      "2017": 1,
@@ -42198,29 +42506,29 @@
     },
     "questions": 13,
     "topics_lv": {
-     "Area of Triangle and Polygon": {
+     "Area of a Triangle or Polygon and Collinear Points": {
       "L1": 3,
       "L2": 0,
       "L3": 0,
       "n": 3
      },
-     "Different Forms of Straight Line": {
-      "L1": 4,
-      "L2": 1,
-      "L3": 0,
-      "n": 5
-     },
-     "Section Formula": {
+     "Distance and Section Formula": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Slope (Gradient) of a Line": {
-      "L1": 3,
+     "Parallel and Perpendicular Lines; Special Triangles and Quadrilaterals": {
+      "L1": 6,
       "L2": 1,
       "L3": 0,
-      "n": 4
+      "n": 7
+     },
+     "Slope and Angle Between Two Lines": {
+      "L1": 1,
+      "L2": 1,
+      "L3": 0,
+      "n": 2
      }
     }
    },
@@ -43646,15 +43954,15 @@
     "by_topic": {
      "Angle Between Two Lines": 6,
      "Direction Cosines and Direction Ratios": 3,
-     "Distance Formula": 2,
-     "Equation of Straight Line": 6,
-     "Equation of a Plane and Distance from a Plane": 4,
-     "Image, Foot of Perpendicular and Projection": 4,
-     "Introduction": 3,
-     "Line and Plane: Intersection and Angle": 6,
-     "Section Formula": 2,
-     "Sphere, Locus and Tetrahedron": 2,
-     "Two Planes and Family of Planes": 1
+     "Distance of a Point From a Line (Perpendicular or Along a Direction)": 4,
+     "Distance of a Point From a Plane": 2,
+     "Distance, Section Formula and Centroid in Space": 7,
+     "Equation of a Line": 2,
+     "Equation of a Plane": 3,
+     "Foot of Perpendicular and Image in a Line": 1,
+     "Foot of Perpendicular, Image and Projection in a Plane": 3,
+     "Line and Plane: Intersection, Angle and Line in a Plane": 6,
+     "Tetrahedron, Cube and Locus in Space": 2
     },
     "by_year": {
      "2017": 4,
@@ -43744,59 +44052,59 @@
       "L3": 0,
       "n": 3
      },
-     "Distance Formula": {
+     "Distance of a Point From a Line (Perpendicular or Along a Direction)": {
+      "L1": 0,
+      "L2": 4,
+      "L3": 0,
+      "n": 4
+     },
+     "Distance of a Point From a Plane": {
       "L1": 2,
       "L2": 0,
       "L3": 0,
       "n": 2
      },
-     "Equation of Straight Line": {
-      "L1": 2,
-      "L2": 4,
+     "Distance, Section Formula and Centroid in Space": {
+      "L1": 7,
+      "L2": 0,
       "L3": 0,
-      "n": 6
+      "n": 7
      },
-     "Equation of a Plane and Distance from a Plane": {
+     "Equation of a Line": {
       "L1": 2,
+      "L2": 0,
+      "L3": 0,
+      "n": 2
+     },
+     "Equation of a Plane": {
+      "L1": 1,
       "L2": 2,
       "L3": 0,
-      "n": 4
+      "n": 3
      },
-     "Image, Foot of Perpendicular and Projection": {
-      "L1": 3,
+     "Foot of Perpendicular and Image in a Line": {
+      "L1": 0,
       "L2": 1,
       "L3": 0,
-      "n": 4
+      "n": 1
      },
-     "Introduction": {
+     "Foot of Perpendicular, Image and Projection in a Plane": {
       "L1": 3,
       "L2": 0,
       "L3": 0,
       "n": 3
      },
-     "Line and Plane: Intersection and Angle": {
+     "Line and Plane: Intersection, Angle and Line in a Plane": {
       "L1": 5,
       "L2": 1,
       "L3": 0,
       "n": 6
      },
-     "Section Formula": {
+     "Tetrahedron, Cube and Locus in Space": {
       "L1": 2,
       "L2": 0,
       "L3": 0,
       "n": 2
-     },
-     "Sphere, Locus and Tetrahedron": {
-      "L1": 2,
-      "L2": 0,
-      "L3": 0,
-      "n": 2
-     },
-     "Two Planes and Family of Planes": {
-      "L1": 1,
-      "L2": 0,
-      "L3": 0,
-      "n": 1
      }
     }
    },
@@ -47367,11 +47675,12 @@
      "L3": 0
     },
     "by_topic": {
-     "Equation of Circle": 10,
-     "Equation of Circle With Typical Conditions": 5,
-     "Equation of the Chord Bisected at a Given Point": 1,
-     "Intercepts Made on the Axes by a Circle": 2,
-     "Intersection of a Line and a Circle": 2
+     "Centre and Radius, General and Diameter Form": 8,
+     "Chord With a Given Midpoint and Locus of Midpoints": 1,
+     "Circle Through Given Points; Concyclic Points": 4,
+     "Circle Touching Given Lines or With Centre on a Line": 1,
+     "Intercepts on the Axes and Circles Touching the Axes": 4,
+     "Line and Circle: Chord Length and Condition of Tangency": 2
     },
     "by_year": {
      "2020": 1,
@@ -47428,31 +47737,37 @@
     },
     "questions": 20,
     "topics_lv": {
-     "Equation of Circle": {
+     "Centre and Radius, General and Diameter Form": {
       "L1": 3,
-      "L2": 7,
-      "L3": 0,
-      "n": 10
-     },
-     "Equation of Circle With Typical Conditions": {
-      "L1": 0,
       "L2": 5,
       "L3": 0,
-      "n": 5
+      "n": 8
      },
-     "Equation of the Chord Bisected at a Given Point": {
+     "Chord With a Given Midpoint and Locus of Midpoints": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Intercepts Made on the Axes by a Circle": {
+     "Circle Through Given Points; Concyclic Points": {
       "L1": 0,
-      "L2": 2,
+      "L2": 4,
       "L3": 0,
-      "n": 2
+      "n": 4
      },
-     "Intersection of a Line and a Circle": {
+     "Circle Touching Given Lines or With Centre on a Line": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Intercepts on the Axes and Circles Touching the Axes": {
+      "L1": 0,
+      "L2": 4,
+      "L3": 0,
+      "n": 4
+     },
+     "Line and Circle: Chord Length and Condition of Tangency": {
       "L1": 0,
       "L2": 2,
       "L3": 0,
@@ -48570,19 +48885,19 @@
      "L3": 0
     },
     "by_topic": {
-     "Area of Triangle and Polygon": 5,
-     "Concurrency of Three Lines": 2,
-     "Different Centers of Triangle": 4,
-     "Different Forms of Straight Line": 23,
-     "Distance Form of a Line (Parametric Form)": 1,
-     "Distance Formula": 8,
-     "Distance of a Point From the Given Line": 4,
-     "Image of a Point With Respect to the Line Mirror": 3,
-     "Locus and Equation to a Locus": 4,
-     "Pair of Straight Lines": 1,
-     "Position of Points Relative to a Line": 1,
-     "Section Formula": 4,
-     "Slope (Gradient) of a Line": 11
+     "Area of a Triangle or Polygon and Collinear Points": 7,
+     "Centroid, Incentre, Circumcentre and Orthocentre": 4,
+     "Concurrent Lines and Family of Lines": 2,
+     "Distance and Section Formula": 3,
+     "Distance of a Point From a Line and Between Parallel Lines": 4,
+     "Foot of Perpendicular, Image and Reflection of Light": 3,
+     "Locus of a Point": 5,
+     "Pair of Straight Lines and Homogenisation": 1,
+     "Parallel and Perpendicular Lines; Special Triangles and Quadrilaterals": 23,
+     "Parametric (Distance) Form of a Line": 2,
+     "Position of a Point With Respect to a Line or Triangle": 1,
+     "Slope and Angle Between Two Lines": 6,
+     "Slope, Intercept, Two-Point and Normal Forms of a Line": 10
     },
     "by_year": {
      "2020": 7,
@@ -48639,83 +48954,83 @@
     },
     "questions": 71,
     "topics_lv": {
-     "Area of Triangle and Polygon": {
-      "L1": 0,
-      "L2": 5,
+     "Area of a Triangle or Polygon and Collinear Points": {
+      "L1": 1,
+      "L2": 6,
       "L3": 0,
-      "n": 5
+      "n": 7
      },
-     "Concurrency of Three Lines": {
+     "Centroid, Incentre, Circumcentre and Orthocentre": {
+      "L1": 1,
+      "L2": 3,
+      "L3": 0,
+      "n": 4
+     },
+     "Concurrent Lines and Family of Lines": {
       "L1": 1,
       "L2": 1,
       "L3": 0,
       "n": 2
      },
-     "Different Centers of Triangle": {
+     "Distance and Section Formula": {
       "L1": 1,
-      "L2": 3,
+      "L2": 2,
       "L3": 0,
-      "n": 4
+      "n": 3
      },
-     "Different Forms of Straight Line": {
-      "L1": 9,
-      "L2": 14,
-      "L3": 0,
-      "n": 23
-     },
-     "Distance Form of a Line (Parametric Form)": {
-      "L1": 0,
-      "L2": 1,
-      "L3": 0,
-      "n": 1
-     },
-     "Distance Formula": {
-      "L1": 3,
-      "L2": 5,
-      "L3": 0,
-      "n": 8
-     },
-     "Distance of a Point From the Given Line": {
+     "Distance of a Point From a Line and Between Parallel Lines": {
       "L1": 0,
       "L2": 4,
       "L3": 0,
       "n": 4
      },
-     "Image of a Point With Respect to the Line Mirror": {
+     "Foot of Perpendicular, Image and Reflection of Light": {
       "L1": 0,
       "L2": 3,
       "L3": 0,
       "n": 3
      },
-     "Locus and Equation to a Locus": {
-      "L1": 1,
+     "Locus of a Point": {
+      "L1": 2,
       "L2": 3,
       "L3": 0,
-      "n": 4
+      "n": 5
      },
-     "Pair of Straight Lines": {
+     "Pair of Straight Lines and Homogenisation": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Position of Points Relative to a Line": {
+     "Parallel and Perpendicular Lines; Special Triangles and Quadrilaterals": {
+      "L1": 7,
+      "L2": 16,
+      "L3": 0,
+      "n": 23
+     },
+     "Parametric (Distance) Form of a Line": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
+     },
+     "Position of a Point With Respect to a Line or Triangle": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Section Formula": {
-      "L1": 1,
+     "Slope and Angle Between Two Lines": {
+      "L1": 2,
+      "L2": 4,
+      "L3": 0,
+      "n": 6
+     },
+     "Slope, Intercept, Two-Point and Normal Forms of a Line": {
+      "L1": 7,
       "L2": 3,
       "L3": 0,
-      "n": 4
-     },
-     "Slope (Gradient) of a Line": {
-      "L1": 6,
-      "L2": 5,
-      "L3": 0,
-      "n": 11
+      "n": 10
      }
     }
    },
@@ -50027,17 +50342,18 @@
      "L3": 0
     },
     "by_topic": {
-     "Angle Between Two Lines": 5,
-     "Direction Cosines and Direction Ratios": 16,
-     "Distance Formula": 6,
-     "Equation of Straight Line": 5,
-     "Equation of a Plane and Distance from a Plane": 9,
-     "Image, Foot of Perpendicular and Projection": 3,
-     "Introduction": 1,
-     "Line and Plane: Intersection and Angle": 3,
-     "Section Formula": 2,
-     "Sphere, Locus and Tetrahedron": 15,
-     "Two Planes and Family of Planes": 2
+     "Angle Between Planes, Family of Planes and Line of Intersection": 5,
+     "Angle Between Two Lines": 4,
+     "Area of Triangles and Quadrilaterals in Space": 2,
+     "Direction Cosines and Direction Ratios": 13,
+     "Distance of a Point From a Line (Perpendicular or Along a Direction)": 1,
+     "Distance of a Point From a Plane": 2,
+     "Distance, Section Formula and Centroid in Space": 7,
+     "Equation of a Line": 4,
+     "Equation of a Plane": 8,
+     "Foot of Perpendicular, Image and Projection in a Plane": 2,
+     "Line and Plane: Intersection, Angle and Line in a Plane": 4,
+     "Sphere": 15
     },
     "by_year": {
      "2020": 5,
@@ -50094,71 +50410,77 @@
     },
     "questions": 67,
     "topics_lv": {
+     "Angle Between Planes, Family of Planes and Line of Intersection": {
+      "L1": 0,
+      "L2": 5,
+      "L3": 0,
+      "n": 5
+     },
      "Angle Between Two Lines": {
       "L1": 3,
-      "L2": 2,
+      "L2": 1,
       "L3": 0,
-      "n": 5
+      "n": 4
      },
-     "Direction Cosines and Direction Ratios": {
-      "L1": 6,
-      "L2": 10,
-      "L3": 0,
-      "n": 16
-     },
-     "Distance Formula": {
+     "Area of Triangles and Quadrilaterals in Space": {
       "L1": 0,
-      "L2": 6,
-      "L3": 0,
-      "n": 6
-     },
-     "Equation of Straight Line": {
-      "L1": 1,
-      "L2": 4,
-      "L3": 0,
-      "n": 5
-     },
-     "Equation of a Plane and Distance from a Plane": {
-      "L1": 8,
-      "L2": 1,
-      "L3": 0,
-      "n": 9
-     },
-     "Image, Foot of Perpendicular and Projection": {
-      "L1": 2,
-      "L2": 1,
-      "L3": 0,
-      "n": 3
-     },
-     "Introduction": {
-      "L1": 1,
-      "L2": 0,
-      "L3": 0,
-      "n": 1
-     },
-     "Line and Plane: Intersection and Angle": {
-      "L1": 1,
       "L2": 2,
-      "L3": 0,
-      "n": 3
-     },
-     "Section Formula": {
-      "L1": 2,
-      "L2": 0,
       "L3": 0,
       "n": 2
      },
-     "Sphere, Locus and Tetrahedron": {
+     "Direction Cosines and Direction Ratios": {
+      "L1": 6,
+      "L2": 7,
+      "L3": 0,
+      "n": 13
+     },
+     "Distance of a Point From a Line (Perpendicular or Along a Direction)": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Distance of a Point From a Plane": {
+      "L1": 1,
+      "L2": 1,
+      "L3": 0,
+      "n": 2
+     },
+     "Distance, Section Formula and Centroid in Space": {
+      "L1": 3,
+      "L2": 4,
+      "L3": 0,
+      "n": 7
+     },
+     "Equation of a Line": {
+      "L1": 1,
+      "L2": 3,
+      "L3": 0,
+      "n": 4
+     },
+     "Equation of a Plane": {
+      "L1": 8,
+      "L2": 0,
+      "L3": 0,
+      "n": 8
+     },
+     "Foot of Perpendicular, Image and Projection in a Plane": {
+      "L1": 1,
+      "L2": 1,
+      "L3": 0,
+      "n": 2
+     },
+     "Line and Plane: Intersection, Angle and Line in a Plane": {
+      "L1": 1,
+      "L2": 3,
+      "L3": 0,
+      "n": 4
+     },
+     "Sphere": {
       "L1": 7,
       "L2": 8,
       "L3": 0,
       "n": 15
-     },
-     "Two Planes and Family of Planes": {
-      "L1": 0,
-      "L2": 2,
-      "L3": 0,
-      "n": 2
      }
     }
    },
@@ -50990,12 +51312,12 @@
    },
    "12M22": {
     "L1": 319,
-    "L2": 452,
+    "L2": 453,
     "L3": 38
    },
    "12M23": {
     "L1": 234,
-    "L2": 605,
+    "L2": 604,
     "L3": 25
    },
    "12M24": {
@@ -51452,7 +51774,7 @@
      "IIT": 35,
      "ISC": 27,
      "JEE Advanced": 28,
-     "JEE Main": 257,
+     "JEE Main": 258,
      "KCET": 38,
      "NDA": 66
     },
@@ -51472,7 +51794,7 @@
      "IIT": 19,
      "ISC": 30,
      "JEE Advanced": 28,
-     "JEE Main": 393,
+     "JEE Main": 392,
      "KCET": 39,
      "NDA": 67
     },
@@ -51627,6 +51949,76 @@
     "L1": 0,
     "L2": 2,
     "L3": 0
+   },
+   "JEE-11M10.1": {
+    "L1": 0,
+    "L2": 22,
+    "L3": 2
+   },
+   "JEE-11M10.10": {
+    "L1": 1,
+    "L2": 3,
+    "L3": 3
+   },
+   "JEE-11M10.11": {
+    "L1": 9,
+    "L2": 13,
+    "L3": 11
+   },
+   "JEE-11M10.12": {
+    "L1": 0,
+    "L2": 9,
+    "L3": 1
+   },
+   "JEE-11M10.13": {
+    "L1": 0,
+    "L2": 6,
+    "L3": 0
+   },
+   "JEE-11M10.14": {
+    "L1": 0,
+    "L2": 12,
+    "L3": 4
+   },
+   "JEE-11M10.2": {
+    "L1": 2,
+    "L2": 4,
+    "L3": 1
+   },
+   "JEE-11M10.3": {
+    "L1": 4,
+    "L2": 14,
+    "L3": 1
+   },
+   "JEE-11M10.4": {
+    "L1": 2,
+    "L2": 10,
+    "L3": 5
+   },
+   "JEE-11M10.5": {
+    "L1": 0,
+    "L2": 8,
+    "L3": 2
+   },
+   "JEE-11M10.6": {
+    "L1": 2,
+    "L2": 22,
+    "L3": 5
+   },
+   "JEE-11M10.7": {
+    "L1": 2,
+    "L2": 6,
+    "L3": 1
+   },
+   "JEE-11M10.8": {
+    "L1": 1,
+    "L2": 0,
+    "L3": 1
+   },
+   "JEE-11M10.9": {
+    "L1": 0,
+    "L2": 11,
+    "L3": 3
    },
    "JEE-11M12.1": {
     "L1": 2,
@@ -51787,6 +52179,81 @@
     "L1": 0,
     "L2": 8,
     "L3": 1
+   },
+   "JEE-11M9.1": {
+    "L1": 0,
+    "L2": 6,
+    "L3": 1
+   },
+   "JEE-11M9.10": {
+    "L1": 3,
+    "L2": 15,
+    "L3": 1
+   },
+   "JEE-11M9.11": {
+    "L1": 1,
+    "L2": 4,
+    "L3": 0
+   },
+   "JEE-11M9.12": {
+    "L1": 0,
+    "L2": 5,
+    "L3": 0
+   },
+   "JEE-11M9.13": {
+    "L1": 0,
+    "L2": 3,
+    "L3": 2
+   },
+   "JEE-11M9.14": {
+    "L1": 0,
+    "L2": 3,
+    "L3": 1
+   },
+   "JEE-11M9.16": {
+    "L1": 1,
+    "L2": 1,
+    "L3": 0
+   },
+   "JEE-11M9.2": {
+    "L1": 1,
+    "L2": 7,
+    "L3": 4
+   },
+   "JEE-11M9.3": {
+    "L1": 2,
+    "L2": 33,
+    "L3": 9
+   },
+   "JEE-11M9.4": {
+    "L1": 1,
+    "L2": 14,
+    "L3": 1
+   },
+   "JEE-11M9.5": {
+    "L1": 1,
+    "L2": 5,
+    "L3": 2
+   },
+   "JEE-11M9.6": {
+    "L1": 2,
+    "L2": 17,
+    "L3": 3
+   },
+   "JEE-11M9.7": {
+    "L1": 3,
+    "L2": 11,
+    "L3": 0
+   },
+   "JEE-11M9.8": {
+    "L1": 0,
+    "L2": 6,
+    "L3": 0
+   },
+   "JEE-11M9.9": {
+    "L1": 0,
+    "L2": 11,
+    "L3": 3
    },
    "JEE-12M13.1": {
     "L1": 4,
@@ -51978,6 +52445,86 @@
     "L2": 4,
     "L3": 1
    },
+   "JEE-12M23.1": {
+    "L1": 1,
+    "L2": 6,
+    "L3": 2
+   },
+   "JEE-12M23.10": {
+    "L1": 0,
+    "L2": 12,
+    "L3": 0
+   },
+   "JEE-12M23.11": {
+    "L1": 4,
+    "L2": 36,
+    "L3": 2
+   },
+   "JEE-12M23.12": {
+    "L1": 3,
+    "L2": 15,
+    "L3": 2
+   },
+   "JEE-12M23.13": {
+    "L1": 0,
+    "L2": 41,
+    "L3": 5
+   },
+   "JEE-12M23.14": {
+    "L1": 1,
+    "L2": 35,
+    "L3": 1
+   },
+   "JEE-12M23.15": {
+    "L1": 2,
+    "L2": 41,
+    "L3": 2
+   },
+   "JEE-12M23.16": {
+    "L1": 0,
+    "L2": 5,
+    "L3": 3
+   },
+   "JEE-12M23.2": {
+    "L1": 3,
+    "L2": 4,
+    "L3": 1
+   },
+   "JEE-12M23.3": {
+    "L1": 2,
+    "L2": 15,
+    "L3": 0
+   },
+   "JEE-12M23.4": {
+    "L1": 1,
+    "L2": 9,
+    "L3": 0
+   },
+   "JEE-12M23.5": {
+    "L1": 0,
+    "L2": 36,
+    "L3": 3
+   },
+   "JEE-12M23.6": {
+    "L1": 13,
+    "L2": 33,
+    "L3": 2
+   },
+   "JEE-12M23.7": {
+    "L1": 0,
+    "L2": 6,
+    "L3": 1
+   },
+   "JEE-12M23.8": {
+    "L1": 0,
+    "L2": 24,
+    "L3": 0
+   },
+   "JEE-12M23.9": {
+    "L1": 0,
+    "L2": 48,
+    "L3": 0
+   },
    "JEE-12M25.3": {
     "L1": 0,
     "L2": 1,
@@ -52067,66 +52614,6 @@
     "L1": 0,
     "L2": 2,
     "L3": 0
-   },
-   "JM-11M10.11": {
-    "L1": 0,
-    "L2": 9,
-    "L3": 3
-   },
-   "JM-11M10.12": {
-    "L1": 1,
-    "L2": 3,
-    "L3": 3
-   },
-   "JM-11M10.13": {
-    "L1": 9,
-    "L2": 14,
-    "L3": 11
-   },
-   "JM-11M10.15": {
-    "L1": 0,
-    "L2": 4,
-    "L3": 0
-   },
-   "JM-11M10.2": {
-    "L1": 0,
-    "L2": 4,
-    "L3": 0
-   },
-   "JM-11M10.3": {
-    "L1": 0,
-    "L2": 21,
-    "L3": 2
-   },
-   "JM-11M10.4": {
-    "L1": 2,
-    "L2": 11,
-    "L3": 0
-   },
-   "JM-11M10.5": {
-    "L1": 6,
-    "L2": 32,
-    "L3": 13
-   },
-   "JM-11M10.6": {
-    "L1": 0,
-    "L2": 4,
-    "L3": 0
-   },
-   "JM-11M10.7": {
-    "L1": 0,
-    "L2": 11,
-    "L3": 2
-   },
-   "JM-11M10.8": {
-    "L1": 4,
-    "L2": 22,
-    "L3": 5
-   },
-   "JM-11M10.9": {
-    "L1": 1,
-    "L2": 5,
-    "L3": 1
    },
    "JM-11M11.10": {
     "L1": 0,
@@ -52458,71 +52945,6 @@
     "L2": 0,
     "L3": 0
    },
-   "JM-11M9.10": {
-    "L1": 0,
-    "L2": 7,
-    "L3": 0
-   },
-   "JM-11M9.11": {
-    "L1": 0,
-    "L2": 11,
-    "L3": 3
-   },
-   "JM-11M9.12": {
-    "L1": 3,
-    "L2": 15,
-    "L3": 2
-   },
-   "JM-11M9.13": {
-    "L1": 1,
-    "L2": 4,
-    "L3": 0
-   },
-   "JM-11M9.14": {
-    "L1": 0,
-    "L2": 4,
-    "L3": 0
-   },
-   "JM-11M9.15": {
-    "L1": 1,
-    "L2": 1,
-    "L3": 1
-   },
-   "JM-11M9.2": {
-    "L1": 0,
-    "L2": 3,
-    "L3": 0
-   },
-   "JM-11M9.3": {
-    "L1": 1,
-    "L2": 9,
-    "L3": 5
-   },
-   "JM-11M9.4": {
-    "L1": 0,
-    "L2": 5,
-    "L3": 1
-   },
-   "JM-11M9.5": {
-    "L1": 2,
-    "L2": 35,
-    "L3": 9
-   },
-   "JM-11M9.7": {
-    "L1": 1,
-    "L2": 14,
-    "L3": 1
-   },
-   "JM-11M9.8": {
-    "L1": 2,
-    "L2": 12,
-    "L3": 3
-   },
-   "JM-11M9.9": {
-    "L1": 4,
-    "L2": 21,
-    "L3": 2
-   },
    "JM-12M15.11": {
     "L1": 3,
     "L2": 42,
@@ -52825,7 +53247,7 @@
    },
    "JM-12M22.13": {
     "L1": 5,
-    "L2": 16,
+    "L2": 17,
     "L3": 2
    },
    "JM-12M22.14": {
@@ -52867,61 +53289,6 @@
     "L1": 0,
     "L2": 16,
     "L3": 1
-   },
-   "JM-12M23.2": {
-    "L1": 2,
-    "L2": 8,
-    "L3": 1
-   },
-   "JM-12M23.3": {
-    "L1": 0,
-    "L2": 2,
-    "L3": 2
-   },
-   "JM-12M23.4": {
-    "L1": 1,
-    "L2": 6,
-    "L3": 0
-   },
-   "JM-12M23.5": {
-    "L1": 1,
-    "L2": 78,
-    "L3": 2
-   },
-   "JM-12M23.6": {
-    "L1": 2,
-    "L2": 14,
-    "L3": 1
-   },
-   "JM-12M23.7": {
-    "L1": 13,
-    "L2": 47,
-    "L3": 3
-   },
-   "JM-12M23.A": {
-    "L1": 0,
-    "L2": 2,
-    "L3": 3
-   },
-   "JM-12M23.B": {
-    "L1": 1,
-    "L2": 82,
-    "L3": 4
-   },
-   "JM-12M23.C": {
-    "L1": 3,
-    "L2": 42,
-    "L3": 2
-   },
-   "JM-12M23.D": {
-    "L1": 5,
-    "L2": 56,
-    "L3": 4
-   },
-   "JM-12M23.E": {
-    "L1": 2,
-    "L2": 30,
-    "L3": 2
    },
    "JM-12M24.10": {
     "L1": 14,
@@ -54034,7 +54401,7 @@
      "2019": 15,
      "2020": 16,
      "2021": 41,
-     "2022": 29,
+     "2022": 30,
      "2023": 48,
      "2024": 36,
      "2025": 23,
@@ -54087,7 +54454,7 @@
      "2019": 33,
      "2020": 17,
      "2021": 63,
-     "2022": 52,
+     "2022": 51,
      "2023": 73,
      "2024": 42,
      "2025": 34,

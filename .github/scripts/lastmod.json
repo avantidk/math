@@ -276,7 +276,7 @@
 "2026-12-28"
 ],
 "chapter-weightage": [
-"ef92a3f3fdf6",
+"99e7b615a7d2",
 "2026-12-28"
 ],
 "contact": [
@@ -640,7 +640,7 @@
 "2026-12-26"
 ],
 "index": [
-"53056481a7e1",
+"db23be91ea1a",
 "2026-12-28"
 ],
 "isc/maths-2020": [
@@ -1604,7 +1604,7 @@
 "2026-12-27"
 ],
 "maths": [
-"a0e6d535c8b7",
+"53918dd9c699",
 "2026-12-28"
 ],
 "maths/application-of-derivatives": [
@@ -1616,8 +1616,8 @@
 "2026-12-27"
 ],
 "maths/circle": [
-"6e6fbfd3051e",
-"2026-12-27"
+"fde76ddbca05",
+"2026-12-28"
 ],
 "maths/complex-numbers": [
 "fe6413ba02dd",
@@ -1688,11 +1688,11 @@
 "2026-12-28"
 ],
 "maths/straight-lines": [
-"dd9cfb104f65",
-"2026-12-27"
+"73de570c4954",
+"2026-12-28"
 ],
 "maths/three-dimensional-geometry": [
-"200a4fbcd2de",
+"a19d41c099dd",
 "2026-12-28"
 ],
 "maths/trigonometry": [
@@ -1700,23 +1700,23 @@
 "2026-12-27"
 ],
 "maths/vectors": [
-"82e33e72afe3",
+"1e06e205f779",
 "2026-12-28"
 ],
 "most-important/aieee": [
-"e622aba65e6d",
+"aea013f4e980",
 "2026-12-28"
 ],
 "most-important/iit-jee": [
-"d060e68f60ff",
+"dcc6ee5670e3",
 "2026-12-28"
 ],
 "most-important/jee-advanced": [
-"176da914309b",
+"47833980835a",
 "2026-12-28"
 ],
 "most-important/jee-main": [
-"5a9eaacecc11",
+"03d150818bc0",
 "2026-12-28"
 ],
 "nda/maths-2020-nda-1-and-2": [
@@ -1828,8 +1828,8 @@
 "2026-12-26"
 ],
 "q/among-the-statements-if-and-are-two-vertices-of-these-statements-is-are-correct-a4d002": [
-"40ad9b012416",
-"2026-12-26"
+"176c685a4d4c",
+"2026-12-28"
 ],
 "q/among-the-statements-if-then-and-ii-if-then-152597": [
 "3bc7d600431b",
@@ -2068,15 +2068,15 @@
 "2026-12-28"
 ],
 "q/check-whether-the-lines-given-by-and-are-parallel-if-the-lines-are-intersecting-199a8e": [
-"1210dd6d1b14",
-"2026-12-27"
+"60fe7b1c2e5f",
+"2026-12-28"
 ],
 "q/choose-the-wrong-statement-from-the-following-60d009": [
 "b4047a6efae7",
 "2026-12-28"
 ],
 "q/circle-touches-each-of-the-lines-and-at-unit-the-circle-may-be-at-8268a3": [
-"1d5f500ab449",
+"c751a8535d8e",
 "2026-12-28"
 ],
 "q/coin-is-biased-so-that-head-is-times-as-the-number-of-tails-is-0d9dd1": [
@@ -2576,8 +2576,8 @@
 "2026-12-27"
 ],
 "q/find-the-angle-between-the-line-and-the-plane-290f43": [
-"6c6c89e7c159",
-"2026-12-27"
+"1a502f8c48ed",
+"2026-12-28"
 ],
 "q/find-the-area-of-the-region-bounded-by-the-curves-and-3ff863": [
 "1bb9bdea423c",
@@ -2596,7 +2596,7 @@
 "2026-12-28"
 ],
 "q/find-the-foot-of-perpendicular-from-the-point-to-given-point-to-the-line-a00dbb": [
-"2523b0ab255d",
+"bc281459cf5e",
 "2026-12-28"
 ],
 "q/find-the-general-solution-for-the-following-differential-equation-d321d1": [
@@ -2708,7 +2708,7 @@
 "2026-12-27"
 ],
 "q/for-given-line-which-of-the-following-is-are-from-the-options-given-below-02d080": [
-"bf28ca5a9596",
+"f4715ff6766e",
 "2026-12-28"
 ],
 "q/for-if-and-are-square-matrices-of-order-such-that-and-then-equals-to-41773d": [
@@ -3128,8 +3128,8 @@
 "2026-12-26"
 ],
 "q/from-the-point-two-rays-are-sent-making-angles-then-the-value-of-is-2bdcb8": [
-"62c4d3087c50",
-"2026-12-26"
+"48e3dc72ca73",
+"2026-12-28"
 ],
 "q/function-defined-as-satisfies-and-for-all-where-is-and-then-is-equal-to-dd93ba": [
 "090149b47dce",
@@ -4340,7 +4340,7 @@
 "2026-12-28"
 ],
 "q/if-is-point-on-the-circle-is-point-on-of-all-such-points-is-8558f2": [
-"754cf35f8792",
+"3a4e9e393662",
 "2026-12-28"
 ],
 "q/if-is-poisson-variate-such-that-then-equals-given-379221": [
@@ -4504,12 +4504,12 @@
 "2026-12-26"
 ],
 "q/if-is-the-mid-point-of-line-segment-between-the-equation-of-the-line-e448c3": [
-"ab2f7a807bef",
+"3203c05a18a5",
 "2026-12-28"
 ],
 "q/if-is-the-origin-and-is-the-point-then-plane-through-and-perpendicular-to-d6eb3d": [
-"0a119ddf6ac7",
-"2026-12-27"
+"c8bdaea9735e",
+"2026-12-28"
 ],
 "q/if-is-the-positive-root-of-the-equation-then-is-equal-to-d1bbb1": [
 "67670ba08a15",
@@ -4572,12 +4572,12 @@
 "2026-12-28"
 ],
 "q/if-line-makes-an-angle-of-with-each-and-angle-made-by-axis-is-d99881": [
-"c977a6e16b40",
-"2026-12-27"
+"fa79a686059d",
+"2026-12-28"
 ],
 "q/if-line-makes-an-angle-of-with-each-of-angle-made-by-axis-is-e64e91": [
-"df8a19ab11ea",
-"2026-12-27"
+"fb719b69385b",
+"2026-12-28"
 ],
 "q/if-machine-is-correctly-set-up-it-produces-acceptable-was-correctly-set-up-is-5cffaf": [
 "e3ccf04dd51c",
@@ -4608,20 +4608,20 @@
 "2026-12-26"
 ],
 "q/if-one-of-the-diameters-of-the-circle-given-then-the-radius-of-is-9ed890": [
-"957e8868c104",
+"f761c76a4ea9",
 "2026-12-28"
 ],
 "q/if-one-of-the-diameters-of-the-circle-is-at-then-its-radius-is-5bd4ea": [
-"60b9736bed12",
-"2026-12-26"
+"f5332090733e",
+"2026-12-28"
 ],
 "q/if-one-of-the-diameters-of-the-circle-is-radius-of-the-circle-is-9f1ce4": [
-"8a206e89ee9c",
-"2026-12-26"
+"0f1d9669d329",
+"2026-12-28"
 ],
 "q/if-one-of-the-diameters-of-the-circle-is-value-of-is-equal-to-8b7ad6": [
-"cd747dc25f30",
-"2026-12-26"
+"418e47a91dd1",
+"2026-12-28"
 ],
 "q/if-p-1-0-1-2-1-then-p-50-is-e1ddcc": [
 "f9eae3931c7e",
@@ -4716,7 +4716,7 @@
 "2026-12-26"
 ],
 "q/if-straight-line-passing-through-the-point-is-such-at-then-its-equation-is-393bcd": [
-"4e13280bfb2a",
+"c4c6f696a847",
 "2026-12-28"
 ],
 "q/if-such-that-where-is-the-identity-matrix-of-from-the-options-given-below-59c1ea": [
@@ -4764,7 +4764,7 @@
 "2026-12-28"
 ],
 "q/if-the-area-of-the-triangle-with-vertices-and-then-the-value-of-is-90a9ce": [
-"a49a5190b2b0",
+"821a87f1fe40",
 "2026-12-28"
 ],
 "q/if-the-cash-equivalent-of-perpetuity-of-payable-at-of-interest-per-annum-is-78747f": [
@@ -4840,12 +4840,12 @@
 "2026-12-26"
 ],
 "q/if-the-distance-of-the-point-from-the-line-is-then-is-equal-to-842332": [
-"8589581f2911",
-"2026-12-26"
+"803e33da94cf",
+"2026-12-28"
 ],
 "q/if-the-distances-of-the-point-from-the-line-equal-then-is-equal-to-8e73c2": [
-"591481ccd7c4",
-"2026-12-26"
+"c55ec2d6a752",
+"2026-12-28"
 ],
 "q/if-the-domain-of-the-function-is-the-interval-then-is-equal-to-c8d75d": [
 "60a3675f0fe0",
@@ -4900,8 +4900,8 @@
 "2026-12-26"
 ],
 "q/if-the-equation-of-the-floor-of-room-is-height-of-the-room-is-4ef6ce": [
-"a6c08bf1d2fc",
-"2026-12-27"
+"234d618ae696",
+"2026-12-28"
 ],
 "q/if-the-foci-of-the-ellipse-coincide-with-the-hyperbola-then-is-equal-to-2103a5": [
 "63876a464b81",
@@ -4980,12 +4980,12 @@
 "2026-12-26"
 ],
 "q/if-the-image-of-the-point-in-the-line-is-then-is-equal-to-35354b": [
-"2c2892fdc0bf",
-"2026-12-26"
+"e0ddf0c89462",
+"2026-12-28"
 ],
 "q/if-the-image-of-the-point-in-the-line-is-then-is-equal-to-5424d6": [
-"a807b4bb465f",
-"2026-12-26"
+"e7c5d2d0b0cf",
+"2026-12-28"
 ],
 "q/if-the-length-of-simple-pendulum-is-decreased-by-the-pendulum-and-is-constant-205865": [
 "55fd4369f0d5",
@@ -5008,16 +5008,16 @@
 "2026-12-28"
 ],
 "q/if-the-lines-and-are-intersecting-then-the-value-of-is-d01f7f": [
-"2d5ee53bef32",
-"2026-12-27"
+"831c0433580f",
+"2026-12-28"
 ],
 "q/if-the-lines-and-are-perpendicular-then-d7744b": [
 "7a7c6d2babda",
 "2026-12-27"
 ],
 "q/if-the-lines-and-intersect-then-the-value-of-is-f6bd32": [
-"9762eea37897",
-"2026-12-27"
+"ff5108d7cfa0",
+"2026-12-28"
 ],
 "q/if-the-local-maximum-value-of-the-function-is-then-is-equal-to-2d9115": [
 "9209be01e2da",
@@ -5144,32 +5144,32 @@
 "2026-12-27"
 ],
 "q/if-the-perpendicular-bisector-of-the-line-segment-joining-to-then-value-of-is-7a4f6c": [
-"9eaef4bb3d14",
-"2026-12-26"
+"54cef7ab1d99",
+"2026-12-28"
 ],
 "q/if-the-planes-and-are-perpendicular-to-each-other-then-the-value-of-is-524bd3": [
-"14c7d5f16ff8",
-"2026-12-27"
+"b9c0981c2c01",
+"2026-12-28"
 ],
 "q/if-the-point-of-intersection-of-the-lines-and-then-the-value-of-is-c6e58a": [
-"523b5ff05e15",
-"2026-12-26"
+"85e76259baa2",
+"2026-12-28"
 ],
 "q/if-the-points-and-are-collinear-then-the-value-of-is-685332": [
-"7fb84a2d1fa1",
-"2026-12-27"
+"7143d0496fbd",
+"2026-12-28"
 ],
 "q/if-the-points-and-are-collinear-then-the-value-of-is-are-46e7eb": [
-"ee1587589043",
-"2026-12-27"
+"dc8eac171c58",
+"2026-12-28"
 ],
 "q/if-the-points-and-are-collinear-then-the-value-of-is-e6efd0": [
-"182f16a597fa",
-"2026-12-27"
+"48cbba71c9a3",
+"2026-12-28"
 ],
 "q/if-the-points-of-intersection-of-the-ellipses-and-then-the-value-of-is-05817f": [
-"2f95489f61b2",
-"2026-12-26"
+"5453115630bc",
+"2026-12-28"
 ],
 "q/if-the-present-value-of-perpetuity-of-payable-at-the-rate-of-interest-is-7d971c": [
 "9e99d8657864",
@@ -5224,8 +5224,8 @@
 "2026-12-27"
 ],
 "q/if-the-shortest-distance-between-the-lines-and-given-the-values-of-can-be-84d55b": [
-"06edb1a7e80f",
-"2026-12-27"
+"dfdf6d3575f5",
+"2026-12-28"
 ],
 "q/if-the-shortest-distance-of-the-parabola-from-the-is-then-is-equal-to-00ef37": [
 "0ddefe2d1957",
@@ -5236,16 +5236,16 @@
 "2026-12-26"
 ],
 "q/if-the-square-of-the-shortest-distance-between-the-numbers-then-is-equal-to-b021ad": [
-"1d14a9b1995b",
-"2026-12-26"
+"1524037eeeaa",
+"2026-12-28"
 ],
 "q/if-the-straight-line-is-perpendicular-to-the-line-the-points-and-then-equals-fc8aaa": [
-"6b6248ea58a5",
-"2026-12-27"
+"7aff3a4a24e9",
+"2026-12-28"
 ],
 "q/if-the-straight-lines-and-with-parameters-and-coplanar-then-is-equal-to-4f4860": [
-"9f1ebc3986ba",
-"2026-12-27"
+"1d40f17cb236",
+"2026-12-28"
 ],
 "q/if-the-sum-of-all-the-solutions-of-is-then-is-equal-to-abc7a7": [
 "5cdb768c9a64",
@@ -5408,7 +5408,7 @@
 "2026-12-26"
 ],
 "q/if-the-tangent-at-to-the-curve-touches-the-then-the-value-of-is-981466": [
-"9580415ca5d9",
+"0afc4e268fda",
 "2026-12-28"
 ],
 "q/if-the-tangent-to-the-curve-at-point-is-and-then-is-equal-to-db3260": [
@@ -5812,7 +5812,7 @@
 "2026-12-28"
 ],
 "q/if-variable-line-passes-through-the-point-of-intersection-of-the-mid-point-of-c558b7": [
-"49a73595ae75",
+"343ea535ef72",
 "2026-12-28"
 ],
 "q/if-vertex-of-triangle-is-and-the-mid-points-centroid-of-the-triangle-is-e4e2fc": [
@@ -5820,7 +5820,7 @@
 "2026-12-28"
 ],
 "q/if-vertices-and-of-lie-along-the-line-and-then-the-area-of-is-3f7c29": [
-"ee0252a6764b",
+"ae82d63471c3",
 "2026-12-28"
 ],
 "q/if-we-insert-two-numbers-between-and-so-that-inserted-numbers-in-order-are-aa431c": [
@@ -6108,8 +6108,8 @@
 "2026-12-26"
 ],
 "q/in-an-equilateral-triangle-let-the-vertex-be-at-is-then-is-equal-to-afc766": [
-"34ff61cc8f7c",
-"2026-12-26"
+"ca40159670ca",
+"2026-12-28"
 ],
 "q/in-an-increasing-geometric-progression-of-positive-terms-the-and-terms-is-equal-to-bd17ba": [
 "9a94e712cb8c",
@@ -6428,7 +6428,7 @@
 "2026-12-27"
 ],
 "q/is-square-the-equations-of-and-are-and-respectively-what-is-the-equation-of-065f76": [
-"df9195c9e423",
+"01b11f52d97b",
 "2026-12-28"
 ],
 "q/is-triangle-right-angled-at-if-units-then-what-the-triangle-of-maximum-area-daa453": [
@@ -6436,7 +6436,7 @@
 "2026-12-27"
 ],
 "q/is-triangle-where-the-vertices-and-are-fixed-points-the-locus-of-the-point-06e126": [
-"1f5d5a9b7f02",
+"2577ffa9abf8",
 "2026-12-28"
 ],
 "q/is-triangle-with-the-mid-points-of-sides-are-of-centroid-of-the-triangle-93df81": [
@@ -6584,8 +6584,8 @@
 "2026-12-27"
 ],
 "q/let-and-be-the-feet-of-perpendiculars-from-the-angle-then-is-equal-to-715e38": [
-"afe14249cbc3",
-"2026-12-26"
+"19399d688e72",
+"2026-12-28"
 ],
 "q/let-and-be-the-foci-of-the-ellipse-and-if-then-is-equal-to-d5a61e": [
 "734209765eaa",
@@ -6596,12 +6596,12 @@
 "2026-12-26"
 ],
 "q/let-and-be-the-points-on-the-line-which-the-triangle-is-then-is-f9906b": [
-"e01bc6eea9ff",
+"18953408a685",
 "2026-12-28"
 ],
 "q/let-and-be-the-points-on-the-positive-axis-the-equation-of-the-line-91b34b": [
-"c13b00f55d98",
-"2026-12-27"
+"a9578ae5498c",
+"2026-12-28"
 ],
 "q/let-and-be-the-real-numbers-such-that-then-the-value-of-is-743e2e": [
 "5fdf90f84615",
@@ -6664,8 +6664,8 @@
 "2026-12-26"
 ],
 "q/let-and-be-three-points-if-the-equation-of-then-the-value-of-is-df7d2f": [
-"1869cbdddfc2",
-"2026-12-26"
+"75a936b50388",
+"2026-12-28"
 ],
 "q/let-and-be-three-points-such-that-the-area-then-the-value-of-is-0af4f6": [
 "7f653899c52e",
@@ -6688,8 +6688,8 @@
 "2026-12-28"
 ],
 "q/let-and-be-two-diagonally-opposite-vertices-of-rhombus-vertices-then-is-equal-to-7e3446": [
-"15e6fd077a71",
-"2026-12-26"
+"39bbebb906cc",
+"2026-12-28"
 ],
 "q/let-and-be-two-digit-numbers-then-the-total-of-pairs-such-that-is-269f83": [
 "6a6f2ac2efe1",
@@ -6708,8 +6708,8 @@
 "2026-12-27"
 ],
 "q/let-and-be-two-lines-which-intersect-at-the-then-the-value-of-is-d2878b": [
-"8c92bb5b3798",
-"2026-12-26"
+"6c15d914fafe",
+"2026-12-28"
 ],
 "q/let-and-be-two-matrices-such-that-and-then-is-equal-to-f99e12": [
 "4abadd7926cd",
@@ -6748,7 +6748,7 @@
 "2026-12-26"
 ],
 "q/let-and-be-two-straight-lines-touching-the-circle-of-the-lines-and-is-d12548": [
-"36fde78653a2",
+"8da80715cea9",
 "2026-12-28"
 ],
 "q/let-and-be-two-symmetric-matrices-of-order-multiplication-of-with-is-commutative-bf3ba5": [
@@ -7024,8 +7024,8 @@
 "2026-12-26"
 ],
 "q/let-be-an-equilateral-triangle-with-orthocentre-at-the-than-or-equal-to-is-bfe4cc": [
-"7f40bc57c3a8",
-"2026-12-26"
+"f3f74bf35232",
+"2026-12-28"
 ],
 "q/let-be-an-identity-matrix-of-order-and-then-for-which-is-equal-to-05d39c": [
 "e4fff509fc30",
@@ -7360,8 +7360,8 @@
 "2026-12-26"
 ],
 "q/let-be-moving-point-on-the-circle-then-the-the-parabola-is-equal-to-d0a605": [
-"715ecedadebf",
-"2026-12-26"
+"8eaa1ab1d785",
+"2026-12-28"
 ],
 "q/let-be-non-empty-set-and-let-be-the-from-the-options-given-below-f282c9": [
 "a95441e695a1",
@@ -7400,8 +7400,8 @@
 "2026-12-26"
 ],
 "q/let-be-points-on-the-two-half-lines-at-of-then-is-equal-to-b103a2": [
-"892204b99973",
-"2026-12-26"
+"46181487588a",
+"2026-12-28"
 ],
 "q/let-be-polynomial-function-of-degree-four-having-extreme-if-then-is-equal-to-f58943": [
 "12396c06f47e",
@@ -7600,24 +7600,24 @@
 "2026-12-26"
 ],
 "q/let-be-the-co-ordinates-of-the-foot-of-vector-on-the-vector-is-b49db9": [
-"644b1f9a7e89",
-"2026-12-26"
+"f5e66b31e192",
+"2026-12-28"
 ],
 "q/let-be-the-complex-number-satisfying-and-having-maximum-argument-then-is-equal-to-6b4a8d": [
 "ee651c37937c",
 "2026-12-28"
 ],
 "q/let-be-the-coordinates-of-the-point-which-points-and-internally-then-equals-e936b2": [
-"cd42eb6a85ec",
-"2026-12-27"
+"20a695c1489f",
+"2026-12-28"
 ],
 "q/let-be-the-distinct-solutions-of-the-equation-then-is-equal-to-db2860": [
 "1967b2fb2657",
 "2026-12-26"
 ],
 "q/let-be-the-equation-of-chord-of-the-circle-is-then-is-equal-to-f5abc7": [
-"ecbff24d6673",
-"2026-12-26"
+"e9cbb041578f",
+"2026-12-28"
 ],
 "q/let-be-the-focus-of-the-parabola-let-the-is-then-is-equal-to-c4bdc5": [
 "45b8423ecddd",
@@ -7632,27 +7632,27 @@
 "2026-12-26"
 ],
 "q/let-be-the-image-of-the-point-in-the-of-from-the-line-is-deb6d0": [
-"e89058bc07ba",
-"2026-12-26"
+"a625ba8f9fc0",
+"2026-12-28"
 ],
 "q/let-be-the-image-of-the-point-in-the-of-the-area-of-is-228a6d": [
-"b56844bd419d",
-"2026-12-26"
+"b01253266818",
+"2026-12-28"
 ],
 "q/let-be-the-largest-interval-in-which-the-function-value-of-the-function-is-340112": [
 "761ae3a9b8a8",
 "2026-12-26"
 ],
 "q/let-be-the-line-and-let-be-the-set-is-then-is-equal-to-eeaba4": [
-"84ebe47c07f5",
-"2026-12-26"
+"a4b551e0229e",
+"2026-12-28"
 ],
 "q/let-be-the-line-joining-and-and-let-be-is-the-angle-between-and-439fe0": [
 "91ebe1e9460e",
 "2026-12-27"
 ],
 "q/let-be-the-line-of-intersection-of-the-planes-following-statements-is-are-true-9af6f7": [
-"70b6816eda8d",
+"3514681d820f",
 "2026-12-28"
 ],
 "q/let-be-the-matrix-if-is-expressed-as-the-following-options-define-and-correctly-25abc5": [
@@ -7680,19 +7680,19 @@
 "2026-12-28"
 ],
 "q/let-be-the-plane-such-that-it-contains-the-following-statements-is-are-true-6046eb": [
-"9703e7e96762",
-"2026-12-26"
+"82cd705a8687",
+"2026-12-28"
 ],
 "q/let-be-the-point-and-circles-with-variable-diameter-is-then-is-equal-to-90b89d": [
 "cae94f75872a",
 "2026-12-26"
 ],
 "q/let-be-the-point-on-the-line-at-distance-lines-and-is-equal-to-dcc963": [
-"b1d46f328c1d",
-"2026-12-26"
+"292906264696",
+"2026-12-28"
 ],
 "q/let-be-the-point-on-the-parabola-such-that-through-the-points-and-is-f180c3": [
-"a36fe5634266",
+"d977151d7fd1",
 "2026-12-28"
 ],
 "q/let-be-the-real-valued-function-defined-on-the-following-statements-is-are-true-9a83d1": [
@@ -7700,8 +7700,8 @@
 "2026-12-26"
 ],
 "q/let-be-the-reflection-of-point-with-respect-to-the-following-is-are-true-ad5d16": [
-"d685cb8e5c39",
-"2026-12-26"
+"d6849f8c0e4e",
+"2026-12-28"
 ],
 "q/let-be-the-region-enclosed-by-the-parabola-and-inscribed-in-the-region-is-22d720": [
 "5907b6fcb6f5",
@@ -7848,8 +7848,8 @@
 "2026-12-26"
 ],
 "q/let-be-the-straight-line-joining-the-points-and-following-statements-is-are-true-743317": [
-"5027465e8915",
-"2026-12-26"
+"e53c2f1cb4da",
+"2026-12-28"
 ],
 "q/let-be-the-tangent-to-the-parabola-at-the-focus-of-the-parabola-is-5731ad": [
 "f8faef004e6c",
@@ -7936,8 +7936,8 @@
 "2026-12-26"
 ],
 "q/let-circle-pass-through-the-origin-and-its-centre-and-then-is-equal-to-8b1590": [
-"76361936ac10",
-"2026-12-26"
+"f5622bf0c503",
+"2026-12-28"
 ],
 "q/let-consider-the-following-two-statements-is-discontinuous-at-ii-is-continuous-at-288ac1": [
 "5e605bdd5216",
@@ -8268,16 +8268,16 @@
 "2026-12-26"
 ],
 "q/let-line-pass-through-the-origin-and-be-perpendicular-and-then-is-equal-to-9a38f8": [
-"04b6af20045a",
-"2026-12-26"
+"f55719fa5fce",
+"2026-12-28"
 ],
 "q/let-line-passing-through-the-point-be-perpendicular-the-parallelogram-is-equal-to-911e13": [
-"67ddb39e5c56",
-"2026-12-26"
+"78451c853f00",
+"2026-12-28"
 ],
 "q/let-line-passing-through-the-point-be-perpendicular-to-then-the-value-of-is-d0746d": [
-"8c161bb2db3f",
-"2026-12-26"
+"4c3f479167bd",
+"2026-12-28"
 ],
 "q/let-one-end-of-focal-chord-of-the-parabola-value-of-is-equal-to-b4544a": [
 "c7027a85a64a",
@@ -8352,8 +8352,8 @@
 "2026-12-28"
 ],
 "q/let-the-angles-made-with-the-positive-axis-by-then-the-value-of-is-44a277": [
-"6e44644623b3",
-"2026-12-26"
+"59c56f55e58a",
+"2026-12-28"
 ],
 "q/let-the-area-of-the-region-bounded-by-the-be-then-is-equal-to-f3b004": [
 "3f77084f0342",
@@ -8364,12 +8364,12 @@
 "2026-12-28"
 ],
 "q/let-the-centre-of-the-circle-be-in-the-circle-on-the-line-is-efa2de": [
-"75833cab0a03",
-"2026-12-26"
+"07f93abbe139",
+"2026-12-28"
 ],
 "q/let-the-circle-intersect-axis-at-the-points-and-intersection-of-and-lies-on-1a8612": [
-"4cd681bef03f",
-"2026-12-26"
+"ca7217760244",
+"2026-12-28"
 ],
 "q/let-the-circles-and-be-such-that-lies-within-and-then-is-equal-to-800183": [
 "ad295c47da47",
@@ -8452,36 +8452,36 @@
 "2026-12-26"
 ],
 "q/let-the-line-be-parallel-to-the-vector-and-respectively-then-is-equal-to-ea1a9c": [
-"94f8ec46e2e3",
-"2026-12-26"
+"45d608351632",
+"2026-12-28"
 ],
 "q/let-the-line-divide-the-area-of-the-region-ratio-then-is-equal-to-6c8bfb": [
 "e34c009ac150",
 "2026-12-26"
 ],
 "q/let-the-line-intersect-the-circle-at-the-points-that-then-is-equal-to-ee4851": [
-"8a9f1b9d5c91",
-"2026-12-26"
+"f17d3a721c9c",
+"2026-12-28"
 ],
 "q/let-the-line-intersect-the-ellipse-at-the-points-centre-of-the-ellipse-is-2986f0": [
 "b87ce1da5782",
 "2026-12-26"
 ],
 "q/let-the-line-intersect-the-lines-and-at-the-point-then-is-equal-to-7d9dad": [
-"68360fb21ced",
-"2026-12-26"
+"87a7252eacb1",
+"2026-12-28"
 ],
 "q/let-the-line-pass-through-the-point-and-make-all-possible-values-of-is-1f2ef1": [
-"c0de101f415d",
-"2026-12-26"
+"cc494025a209",
+"2026-12-28"
 ],
 "q/let-the-line-pass-through-the-point-of-intersection-the-triangle-is-equal-to-a9beac": [
 "ca5f958ee6b0",
 "2026-12-28"
 ],
 "q/let-the-lines-and-intersect-at-the-point-let-octant-then-is-equal-to-c929ab": [
-"0ff2168427a1",
-"2026-12-26"
+"1c5e8f2db8a1",
+"2026-12-28"
 ],
 "q/let-the-locus-of-the-mid-point-of-the-divides-in-the-ratio-is-a310eb": [
 "83ccf3e0414e",
@@ -8512,8 +8512,8 @@
 "2026-12-26"
 ],
 "q/let-the-midpoints-of-the-sides-of-triangle-be-is-then-is-equal-to-704c39": [
-"418eda4b3cec",
-"2026-12-26"
+"50ea152e82fd",
+"2026-12-28"
 ],
 "q/let-the-number-of-one-one-functions-such-that-and-is-4b4fc8": [
 "48ef8ff352b3",
@@ -8532,8 +8532,8 @@
 "2026-12-26"
 ],
 "q/let-the-point-be-the-vertex-of-the-parabola-the-maximum-value-of-is-ab063e": [
-"2c35e8e8fdb6",
-"2026-12-26"
+"b5939c4d3116",
+"2026-12-28"
 ],
 "q/let-the-random-variable-follow-poisson-distribution-if-then-is-equal-to-3a2ac8": [
 "118ec32b90dc",
@@ -8560,8 +8560,8 @@
 "2026-12-26"
 ],
 "q/let-the-set-of-all-values-of-for-which-interval-then-is-equal-to-71d6e0": [
-"8872ebd4c8e9",
-"2026-12-26"
+"7b8b41036a7c",
+"2026-12-28"
 ],
 "q/let-the-set-of-all-values-of-such-that-interval-then-is-equal-to-5a5633": [
 "94b441031748",
@@ -8608,8 +8608,8 @@
 "2026-12-26"
 ],
 "q/let-the-vertex-of-triangle-be-and-the-mid-is-then-is-equal-to-ccafda": [
-"d04457c28f58",
-"2026-12-26"
+"a936aa95cb5f",
+"2026-12-28"
 ],
 "q/let-then-decreases-in-the-interval-5cfe51": [
 "942a48583c25",
@@ -8664,8 +8664,8 @@
 "2026-12-26"
 ],
 "q/let-triangle-be-such-that-and-lie-on-the-of-then-is-equal-to-fac5af": [
-"d07871ca64fc",
-"2026-12-26"
+"ce2e9e64b164",
+"2026-12-28"
 ],
 "q/let-up-to-terms-if-is-root-of-the-equation-then-is-equal-to-527ca7": [
 "952d88b59173",
@@ -8800,7 +8800,7 @@
 "2026-12-28"
 ],
 "q/line-cuts-off-intercept-on-the-axis-and-intercept-the-equation-of-the-line-88a58e": [
-"29e85b834b53",
+"16a85b94d34f",
 "2026-12-28"
 ],
 "q/line-cuts-the-coordinate-axes-at-points-and-let-distance-of-from-the-origin-9b26b0": [
@@ -8808,16 +8808,16 @@
 "2026-12-28"
 ],
 "q/line-makes-angles-and-with-the-positive-directions-of-using-the-code-given-below-f93eb1": [
-"0fec4603bae6",
-"2026-12-27"
+"f50d07540959",
+"2026-12-28"
 ],
 "q/line-passes-through-and-then-which-of-the-following-from-the-options-given-below-418ba0": [
-"ad880be70fb3",
-"2026-12-27"
+"1d5a2179a9cf",
+"2026-12-28"
 ],
 "q/line-with-direction-ratios-intersects-the-lines-and-at-is-then-is-equal-to-f35a5b": [
-"479b67b415b2",
-"2026-12-26"
+"b86e5134275d",
+"2026-12-28"
 ],
 "q/litres-of-concentrated-acid-containing-of-acid-and-the-then-the-value-of-is-f62752": [
 "c1d488715114",
@@ -9108,8 +9108,8 @@
 "2026-12-27"
 ],
 "q/match-list-with-list-ii-list-list-ii-equation-from-the-options-given-below-97a29b": [
-"bd3ca71dd139",
-"2026-12-27"
+"c7ddc7d4a3af",
+"2026-12-28"
 ],
 "q/match-list-with-list-ii-list-list-ii-identity-from-the-options-given-below-0bf74d": [
 "34091b63fea8",
@@ -9452,8 +9452,8 @@
 "2026-12-26"
 ],
 "q/para-consider-the-lines-the-shortest-distance-between-and-is-10170f": [
-"2099018f64a2",
-"2026-12-26"
+"523a89c9cf31",
+"2026-12-28"
 ],
 "q/para-consider-the-square-in-the-figure-let-be-then-the-value-of-is-47c423": [
 "3e942ae7e88f",
@@ -9644,7 +9644,7 @@
 "2026-12-26"
 ],
 "q/para-triangle-is-inscribed-in-the-circle-and-have-respectively-what-is-equal-to-1f8df8": [
-"bb0eb7140d78",
+"0cb7b99385df",
 "2026-12-28"
 ],
 "q/particle-is-moving-along-the-curve-the-point-on-fast-as-the-coordinate-is-88843c": [
@@ -9792,8 +9792,8 @@
 "2026-12-27"
 ],
 "q/rectangle-is-formed-by-the-lines-and-let-the-the-line-is-equal-to-547df0": [
-"c16418cb09ea",
-"2026-12-26"
+"9d1618983332",
+"2026-12-28"
 ],
 "q/rectangular-sheet-of-fixed-perimeter-with-sides-having-the-rectangular-sheet-are-44680e": [
 "9350323900e8",
@@ -9940,7 +9940,7 @@
 "2026-12-27"
 ],
 "q/statement-the-point-is-the-mirror-image-of-the-the-line-segment-joining-and-bbee64": [
-"eeb8e19642a8",
+"0c3ca184e6a5",
 "2026-12-28"
 ],
 "q/statement-the-sum-difference-and-product-of-two-of-the-following-is-correct-c56457": [
@@ -9948,11 +9948,11 @@
 "2026-12-27"
 ],
 "q/straight-line-drawn-from-the-point-parallel-to-following-statements-is-are-true-f9f9ba": [
-"b6948be080ba",
-"2026-12-26"
+"d7f8fc89be4a",
+"2026-12-28"
 ],
 "q/straight-line-through-the-point-is-such-that-its-bisected-at-its-equation-is-8c286e": [
-"16f4be49c2cd",
+"fc12417d26fc",
 "2026-12-28"
 ],
 "q/student-wants-to-estimate-the-mean-of-population-from-taken-by-the-student-is-929c38": [
@@ -10048,8 +10048,8 @@
 "2026-12-27"
 ],
 "q/the-angle-at-which-the-normal-to-the-plane-inclined-to-the-axis-is-a34fb2": [
-"51a337ec23bd",
-"2026-12-27"
+"2c3a1ef33e8a",
+"2026-12-28"
 ],
 "q/the-angle-between-the-line-and-the-plane-is-c31168": [
 "e8b71d8d2045",
@@ -10060,8 +10060,8 @@
 "2026-12-27"
 ],
 "q/the-angle-between-the-lines-and-is-bdfb9a": [
-"e8c85edc730d",
-"2026-12-26"
+"d8e00ea4fa75",
+"2026-12-28"
 ],
 "q/the-angle-between-the-lines-and-is-faf1a1": [
 "949f8a97aab7",
@@ -10084,8 +10084,8 @@
 "2026-12-27"
 ],
 "q/the-angle-between-the-two-planes-and-is-f73a94": [
-"08a9f7196309",
-"2026-12-27"
+"794145041aeb",
+"2026-12-28"
 ],
 "q/the-angle-between-two-lines-whose-direction-ratios-are-proportional-to-and-is-5b492c": [
 "6ef74e88482e",
@@ -10404,8 +10404,8 @@
 "2026-12-26"
 ],
 "q/the-cartesian-equation-of-the-plane-passing-through-line-with-direction-ratios-is-277555": [
-"78e118231302",
-"2026-12-27"
+"60b7fcc63768",
+"2026-12-28"
 ],
 "q/the-cartesian-equations-of-line-are-its-direction-ratios-are-fc6a55": [
 "24efef4af2cd",
@@ -10444,8 +10444,8 @@
 "2026-12-27"
 ],
 "q/the-coordinates-of-the-foot-of-the-perpendicular-drawn-origin-to-the-plane-are-34d1e4": [
-"7767490ee70b",
-"2026-12-27"
+"98c572eb8833",
+"2026-12-28"
 ],
 "q/the-corner-points-and-of-the-bounded-feasible-region-the-minimum-value-of-is-fa802e": [
 "038aa3242b51",
@@ -10612,20 +10612,20 @@
 "2026-12-26"
 ],
 "q/the-direction-cosines-of-line-which-makes-equal-angles-with-the-coordinate-axes-b02f6d": [
-"243f69b550e2",
-"2026-12-27"
+"939a37e9bc31",
+"2026-12-28"
 ],
 "q/the-direction-cosines-of-the-line-which-is-with-direction-ratios-and-are-bdf8f8": [
-"d3d070390201",
-"2026-12-27"
+"ecf537ab8797",
+"2026-12-28"
 ],
 "q/the-direction-ratios-of-the-line-perpendicular-to-the-lines-and-are-proportional-c81947": [
-"ba0099495bb8",
-"2026-12-27"
+"bf8a0bf27a04",
+"2026-12-28"
 ],
 "q/the-distance-between-the-lines-and-is-bc3982": [
-"e0d45f4c312b",
-"2026-12-27"
+"e0320de75285",
+"2026-12-28"
 ],
 "q/the-distance-between-the-point-and-the-point-where-line-meets-the-plane-is-e06187": [
 "7358a7a6ef40",
@@ -10724,12 +10724,12 @@
 "2026-12-27"
 ],
 "q/the-equation-of-the-line-passing-through-which-is-parallel-to-the-line-is-6fce01": [
-"120cb3716c23",
-"2026-12-27"
+"d83b8ec96846",
+"2026-12-28"
 ],
 "q/the-equation-of-the-locus-of-point-equidistant-from-what-is-the-value-of-74c301": [
-"a53202721e10",
-"2026-12-27"
+"54dcc7a68aa8",
+"2026-12-28"
 ],
 "q/the-equation-of-the-normal-to-the-curve-at-is-0a0c14": [
 "07128268bbb7",
@@ -10744,8 +10744,8 @@
 "2026-12-27"
 ],
 "q/the-equation-of-the-plane-which-cuts-equal-intercepts-on-the-coordinate-axes-is-0c2df4": [
-"7fc5244b0cb9",
-"2026-12-27"
+"a235ebb0f4f6",
+"2026-12-28"
 ],
 "q/the-equation-of-the-tangent-to-the-curve-at-is-2543c6": [
 "eae0bc9d3d80",
@@ -10996,16 +10996,16 @@
 "2026-12-27"
 ],
 "q/the-image-of-the-point-in-the-line-is-c2bcac": [
-"784995b73999",
-"2026-12-27"
+"b360ea4a21d6",
+"2026-12-28"
 ],
 "q/the-image-of-the-point-with-respect-to-the-line-is-4de16c": [
-"c64e70859d16",
+"506b47b4c129",
 "2026-12-28"
 ],
 "q/the-image-of-the-point-with-respect-to-the-then-what-is-equal-to-7b2232": [
-"6a6c306ca1fc",
-"2026-12-27"
+"729697f0bda2",
+"2026-12-28"
 ],
 "q/the-index-number-of-the-base-year-is-06e03b": [
 "35fd5b61c397",
@@ -11076,8 +11076,8 @@
 "2026-12-27"
 ],
 "q/the-intercept-made-by-the-plane-on-the-axis-is-c57bb2": [
-"3f438e0b3e0c",
-"2026-12-27"
+"b6b665665567",
+"2026-12-28"
 ],
 "q/the-interval-in-which-the-function-is-decreasing-is-6b0401": [
 "32d1bab1cad4",
@@ -11168,8 +11168,8 @@
 "2026-12-26"
 ],
 "q/the-length-of-perpendicular-drawn-from-point-on-line-is-9afafc": [
-"957f729fce99",
-"2026-12-27"
+"2fd1e206300c",
+"2026-12-28"
 ],
 "q/the-length-of-rectangle-is-decreasing-at-cm-minute-the-width-is-cm-is-27e266": [
 "87e2b427a0ea",
@@ -11184,7 +11184,7 @@
 "2026-12-26"
 ],
 "q/the-line-passing-through-divides-the-line-segment-joining-the-equation-of-line-is-f6a798": [
-"60a9fd5d32ff",
+"00c1c3e9cec9",
 "2026-12-28"
 ],
 "q/the-linear-constraints-for-which-the-shaded-region-in-is-the-feasible-region-are-3a0553": [
@@ -11192,12 +11192,12 @@
 "2026-12-28"
 ],
 "q/the-lines-and-are-coplanar-if-ca237d": [
-"fc83d79ce7a6",
-"2026-12-27"
+"dadb6209ed03",
+"2026-12-28"
 ],
 "q/the-lines-x-1-y-2-z-3-and-6-z-5-9-are-f9e9d5": [
-"1ff608119351",
-"2026-12-27"
+"5c352eb381cd",
+"2026-12-28"
 ],
 "q/the-local-maximum-value-of-the-function-is-159e18": [
 "4abe521c12e7",
@@ -11456,8 +11456,8 @@
 "2026-12-26"
 ],
 "q/the-number-of-integral-values-of-so-that-the-is-also-an-integer-is-c9b65d": [
-"b4a7384dde0f",
-"2026-12-26"
+"30a37066779f",
+"2026-12-28"
 ],
 "q/the-number-of-letter-words-with-or-without-meaning-of-the-word-examination-is-eb02da": [
 "f8cf78893e27",
@@ -11676,7 +11676,7 @@
 "2026-12-26"
 ],
 "q/the-plane-containing-the-point-and-the-line-is-7f560d": [
-"96c4ea5933a9",
+"c47e6c6be325",
 "2026-12-28"
 ],
 "q/the-point-at-which-the-function-given-by-is-continuous-is-are-2c382c": [
@@ -11704,8 +11704,8 @@
 "2026-12-27"
 ],
 "q/the-points-on-the-line-at-distance-of-units-from-the-point-are-65af78": [
-"d26ed4c8e3a7",
-"2026-12-27"
+"0997f9f7c202",
+"2026-12-28"
 ],
 "q/the-position-of-moving-car-at-time-is-given-is-attained-at-the-point-044d85": [
 "141d1fd1ee07",
@@ -12064,20 +12064,20 @@
 "2026-12-28"
 ],
 "q/the-shortest-distance-between-the-lines-and-is-05c050": [
-"4f4cfdcbdc73",
-"2026-12-26"
+"90da8ee2bbc9",
+"2026-12-28"
 ],
 "q/the-shortest-distance-between-the-lines-and-is-405353": [
 "0ec4afdd66f4",
 "2026-12-27"
 ],
 "q/the-shortest-distance-between-the-lines-and-is-8b4366": [
-"6c393cc888b8",
-"2026-12-26"
+"893e4524d0b1",
+"2026-12-28"
 ],
 "q/the-shortest-distance-between-the-lines-and-is-d817db": [
-"fc63379bfa6d",
-"2026-12-27"
+"8f87fa61c826",
+"2026-12-28"
 ],
 "q/the-shortest-distance-between-the-lines-and-where-set-of-real-numbers-is-e8bf3e": [
 "ada27e896ab4",
@@ -12248,16 +12248,16 @@
 "2026-12-26"
 ],
 "q/the-square-of-the-distance-of-the-point-from-the-line-is-equal-to-8128f7": [
-"07ac102c343a",
-"2026-12-26"
+"4dd748506ef7",
+"2026-12-28"
 ],
 "q/the-square-of-the-distance-of-the-point-from-the-line-is-equal-to-cd7546": [
-"a62b2cd26327",
-"2026-12-26"
+"f5a2c014e231",
+"2026-12-28"
 ],
 "q/the-square-of-the-distance-of-the-point-of-and-from-the-origin-is-05fbe8": [
-"d2ab881cc0f9",
-"2026-12-26"
+"f88f96972367",
+"2026-12-28"
 ],
 "q/the-standard-deviation-of-is-and-the-standard-the-regression-coefficient-of-on-6e3445": [
 "f7aaa3602c38",
@@ -12300,8 +12300,8 @@
 "2026-12-28"
 ],
 "q/the-sum-of-all-values-of-for-which-the-the-lines-and-is-is-aeb3ba": [
-"57bb4434f07b",
-"2026-12-26"
+"abac3c8dbdb2",
+"2026-12-28"
 ],
 "q/the-sum-of-distinct-values-of-for-which-the-has-non-zero-solutions-is-69d633": [
 "7797bb4a63eb",
@@ -12916,8 +12916,8 @@
 "2026-12-27"
 ],
 "q/the-vector-equation-of-the-line-joining-the-points-and-is-54a449": [
-"a33b18590b9c",
-"2026-12-27"
+"477658609be3",
+"2026-12-28"
 ],
 "q/the-vector-makes-acute-angles-with-the-coordinate-axes-the-values-of-lie-in-1ee690": [
 "be90200239ae",
@@ -12936,12 +12936,12 @@
 "2026-12-28"
 ],
 "q/the-vertices-and-of-triangle-lie-on-the-line-in-sq-units-of-is-e16678": [
-"e790972ae408",
-"2026-12-26"
+"ac05c44f2314",
+"2026-12-28"
 ],
 "q/the-vertices-of-triangle-are-and-if-and-are-then-what-is-equal-to-e0272a": [
-"6061034ad87a",
-"2026-12-27"
+"ea2d16fe138d",
+"2026-12-28"
 ],
 "q/the-volume-of-cube-is-increasing-at-the-rate-of-the-cube-is-cm-e3ed13": [
 "f13c816ea3f5",
@@ -13224,8 +13224,8 @@
 "2026-12-27"
 ],
 "q/what-is-the-angle-between-the-lines-and-296c23": [
-"c0c032b8360b",
-"2026-12-27"
+"f7e3670ff183",
+"2026-12-28"
 ],
 "q/what-is-the-area-between-the-curve-and-axis-for-d91fc4": [
 "2f799c0a9022",
@@ -13240,8 +13240,8 @@
 "2026-12-28"
 ],
 "q/what-is-the-area-of-the-triangle-whose-vertices-are-and-6d16f8": [
-"cb5ac27ff2ce",
-"2026-12-27"
+"cb5a66070f47",
+"2026-12-28"
 ],
 "q/what-is-the-coefficient-of-in-the-expansion-of-c1ae43": [
 "40e5e3e70462",
@@ -13348,8 +13348,8 @@
 "2026-12-27"
 ],
 "q/which-of-the-following-cannot-be-the-direction-ratios-of-the-straight-line-7ef5be": [
-"f39ae886dfc4",
-"2026-12-27"
+"0f4e05bd4b4f",
+"2026-12-28"
 ],
 "q/which-of-the-following-cannot-be-the-order-of-row-matrix-afd215": [
 "c36253cbc4fd",
@@ -13596,8 +13596,8 @@
 "2026-12-26"
 ],
 "resources/paper-wise-analysis/jee-main": [
-"8ca445a64b2f",
-"2026-12-26"
+"d62d0f5095f5",
+"2026-12-28"
 ],
 "resources/paper-wise-analysis/kcet": [
 "29cd86de01dc",
@@ -13668,8 +13668,8 @@
 "2026-12-27"
 ],
 "resources/questions-analysis/jee-advanced/circle": [
-"1d59fc41ac69",
-"2026-12-27"
+"4a7374fc590a",
+"2026-12-28"
 ],
 "resources/questions-analysis/jee-advanced/complex-numbers": [
 "779519f63739",
@@ -13728,20 +13728,20 @@
 "2026-12-28"
 ],
 "resources/questions-analysis/jee-advanced/three-dimensional-geometry": [
-"054a672d366b",
-"2026-12-27"
+"800732d65af9",
+"2026-12-28"
 ],
 "resources/questions-analysis/jee-advanced/trigonometry": [
 "d3f4e0e34256",
 "2026-12-27"
 ],
 "resources/questions-analysis/jee-advanced/vectors": [
-"cd2ceb2a54cc",
-"2026-12-27"
+"fa028f755c63",
+"2026-12-28"
 ],
 "resources/questions-analysis/jee-main": [
-"236bd542b284",
-"2026-12-26"
+"c6ce81f19795",
+"2026-12-28"
 ],
 "resources/questions-analysis/jee-main/application-of-derivatives": [
 "94ea11a4760f",
@@ -13752,8 +13752,8 @@
 "2026-12-27"
 ],
 "resources/questions-analysis/jee-main/circle": [
-"9b607a470a61",
-"2026-12-27"
+"6b24f5aafb58",
+"2026-12-28"
 ],
 "resources/questions-analysis/jee-main/complex-numbers": [
 "0030d280fbb2",
@@ -13836,20 +13836,20 @@
 "2026-12-28"
 ],
 "resources/questions-analysis/jee-main/straight-lines": [
-"393f31e76324",
-"2026-12-27"
+"2cac1106aa05",
+"2026-12-28"
 ],
 "resources/questions-analysis/jee-main/three-dimensional-geometry": [
-"219038d8515c",
-"2026-12-27"
+"19229093a78e",
+"2026-12-28"
 ],
 "resources/questions-analysis/jee-main/trigonometry": [
 "0650f4a68739",
 "2026-12-27"
 ],
 "resources/questions-analysis/jee-main/vectors": [
-"1c262f040b7e",
-"2026-12-27"
+"eb83e7b6f6e3",
+"2026-12-28"
 ],
 "resources/questions-analysis/kcet": [
 "086cfbd4c728",
