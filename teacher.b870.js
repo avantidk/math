@@ -1246,7 +1246,7 @@ function qbCompact(r, withKcet) {
   const e = QB_EXAM[r.exam]; if (!e) return null;
   const P = r.source === 'PYQ';
   let o = r.options || []; if (typeof o === 'string') { try { o = JSON.parse(o); } catch (x) { o = []; } }
-  const q = { i: String(r.id), s: P ? 'P' : 'N', e, y: P && r.year != null && r.year !== '' ? Number(r.year) : null, p: r.paper, t: r.type, cc: r.chapter_code, tc: String(r.topic_code || '').replace(/^JM-/, ''), tp: r.topic || '', d: r.difficulty, q: r.question || '', o, a: r.answer == null ? '' : String(r.answer) }; if (r.written) q.w = r.written;
+  const q = { i: String(r.id), s: P ? 'P' : 'N', e, y: P && r.year != null && r.year !== '' ? Number(r.year) : null, p: r.paper, t: r.type, cc: r.chapter_code, tc: String(r.topic_code || '').replace(/^J(?:M|EE)-/, ''), tp: r.topic || '', d: r.difficulty, q: r.question || '', o, a: r.answer == null ? '' : String(r.answer) }; if (r.written) q.w = r.written;
   if (!P) { q.pb = r.publisher || 'Practice'; q.sec = r.section || ''; if (r.pyq) q.pq = r.pyq_ref || ''; }
   else { if (r.section) q.sec = r.section; if (/^\d{1,3}$/.test(String(r.qno == null ? '' : r.qno).trim())) q.qn = +String(r.qno).trim(); }   /* a paper's own order */
   if (r.oos) q.oo = 1;
@@ -1951,7 +1951,7 @@ async function renderSyl() {
       h('div', { class: 'sy-tw' }, h('table', {},
         h('thead', {}, h('tr', {}, h('th', { text: 'CMS code' }), h('th', { text: 'Subtopic' }), h('th', { class: 'num', text: 'Main PYQs' }), h('th', { text: 'Main priority' }), h('th', { class: 'num', text: 'Adv PYQs' }), h('th', { text: 'Adv priority' }))),
         h('tbody', {}, c.subs.map(s => h('tr', {},
-          h('td', { class: 'mono sy-code' }, String(s.code).replace(/^JM-/, '')),
+          h('td', { class: 'mono sy-code' }, String(s.code).replace(/^J(?:M|EE)-/, '')),
           h('td', { class: 'sy-sn', text: s.no + '. ' + s.name }),
           numCell(s.m), h('td', {}, pill(s.mt)),
           numCell(s.a), h('td', {}, pill(s.at))))))));

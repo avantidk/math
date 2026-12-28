@@ -836,7 +836,7 @@ const TE_EXAMS = { Main: 1, Adv: 1, KCET: 1, IAT: 1, NDA: 1 };   /* the exams of
 function qbLight(x) {
   const e = QB_EXAM[x.ex]; if (!e) return null;
   const P = x.s === 'P';
-  const q = { i: x.i, s: P ? 'P' : 'N', e, y: P ? x.y : null, p: x.p, t: x.t, cc: x.cc, tc: String(x.tc || '').replace(/^JM-/, ''), tp: x.tp || '', d: x.d, g: x.g ? 1 : 0, pa: x.pa ? 1 : 0 };
+  const q = { i: x.i, s: P ? 'P' : 'N', e, y: P ? x.y : null, p: x.p, t: x.t, cc: x.cc, tc: String(x.tc || '').replace(/^J(?:M|EE)-/, ''), tp: x.tp || '', d: x.d, g: x.g ? 1 : 0, pa: x.pa ? 1 : 0 };
   if (x.pg) q.pg = x.pg; if (x.ps) q.ps = x.ps;
   if (!P) { q.pb = x.bk || 'Practice'; q.sec = x.sec || ''; if (x.pq) q.pq = x.pq; } else { if (x.sec) q.sec = x.sec; if (+x.n) q.qn = +x.n; }   /* qn: a paper's own order */
   if (x.oo) q.oo = 1; if (x.bt) q.nb = x.bt;   /* nb: its subtopic in the NCERT / ISC book (syCh() in portal.js) */

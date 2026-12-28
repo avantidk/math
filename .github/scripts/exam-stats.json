@@ -784,9 +784,16 @@
     },
     "by_topic": {
      "Common Roots": 1,
+     "Equations With Modulus, Greatest Integer or Exponentials": 2,
+     "Forming a Quadratic From Given Roots or Conditions": 1,
      "Location of Roots": 3,
-     "Quadratic Equation": 14,
-     "Quadratic Function": 3
+     "Nature of Roots and Discriminant": 1,
+     "Newton's Relation: Sums of Powers αⁿ + βⁿ": 1,
+     "Range of a Rational Expression": 1,
+     "Rational, Integral and Equal Roots": 1,
+     "Sign, Graph, Maximum and Minimum of a Quadratic Expression": 1,
+     "Solving Equations Reducible to Quadratic Form": 1,
+     "Symmetric Functions of the Roots": 8
     },
     "by_year": {
      "2002": 2,
@@ -870,23 +877,65 @@
       "L3": 0,
       "n": 1
      },
+     "Equations With Modulus, Greatest Integer or Exponentials": {
+      "L1": 2,
+      "L2": 0,
+      "L3": 0,
+      "n": 2
+     },
+     "Forming a Quadratic From Given Roots or Conditions": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
      "Location of Roots": {
       "L1": 0,
       "L2": 3,
       "L3": 0,
       "n": 3
      },
-     "Quadratic Equation": {
-      "L1": 5,
-      "L2": 9,
-      "L3": 0,
-      "n": 14
-     },
-     "Quadratic Function": {
+     "Nature of Roots and Discriminant": {
       "L1": 0,
-      "L2": 3,
+      "L2": 1,
       "L3": 0,
-      "n": 3
+      "n": 1
+     },
+     "Newton's Relation: Sums of Powers αⁿ + βⁿ": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Range of a Rational Expression": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Rational, Integral and Equal Roots": {
+      "L1": 1,
+      "L2": 0,
+      "L3": 0,
+      "n": 1
+     },
+     "Sign, Graph, Maximum and Minimum of a Quadratic Expression": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Solving Equations Reducible to Quadratic Form": {
+      "L1": 1,
+      "L2": 0,
+      "L3": 0,
+      "n": 1
+     },
+     "Symmetric Functions of the Roots": {
+      "L1": 1,
+      "L2": 7,
+      "L3": 0,
+      "n": 8
      }
     }
    },
@@ -13577,9 +13626,9 @@
      "L3": 0
     },
     "by_topic": {
-     "Quadratic Equation": 2,
-     "Relation Between Coefficients and Roots of n Degree Equation": 2,
-     "Remainder and Factor Theorem": 1
+     "Cubic and Higher Degree Equations: Roots and Coefficients": 2,
+     "Forming a Quadratic From Given Roots or Conditions": 2,
+     "Nature of Roots and Discriminant": 1
     },
     "by_year": {
      "2020": 2,
@@ -13615,21 +13664,21 @@
     },
     "questions": 5,
     "topics_lv": {
-     "Quadratic Equation": {
-      "L1": 1,
-      "L2": 1,
-      "L3": 0,
-      "n": 2
-     },
-     "Relation Between Coefficients and Roots of n Degree Equation": {
+     "Cubic and Higher Degree Equations: Roots and Coefficients": {
       "L1": 0,
       "L2": 2,
       "L3": 0,
       "n": 2
      },
-     "Remainder and Factor Theorem": {
-      "L1": 1,
+     "Forming a Quadratic From Given Roots or Conditions": {
+      "L1": 2,
       "L2": 0,
+      "L3": 0,
+      "n": 2
+     },
+     "Nature of Roots and Discriminant": {
+      "L1": 0,
+      "L2": 1,
       "L3": 0,
       "n": 1
      }
@@ -16082,10 +16131,14 @@
     },
     "by_topic": {
      "Common Roots": 2,
-     "Identity Equations and Inequalities": 1,
+     "Forming a Quadratic From Given Roots or Conditions": 2,
      "Location of Roots": 2,
-     "Quadratic Equation": 12,
-     "Quadratic Function": 4
+     "Nature of Roots and Discriminant": 2,
+     "Newton's Relation: Sums of Powers αⁿ + βⁿ": 1,
+     "Quadratic, Rational, Irrational and Modulus Inequalities": 1,
+     "Range of a Rational Expression": 2,
+     "Sign, Graph, Maximum and Minimum of a Quadratic Expression": 2,
+     "Symmetric Functions of the Roots": 7
     },
     "by_year": {
      "2000": 4,
@@ -16176,11 +16229,11 @@
       "L3": 1,
       "n": 2
      },
-     "Identity Equations and Inequalities": {
+     "Forming a Quadratic From Given Roots or Conditions": {
       "L1": 0,
-      "L2": 1,
+      "L2": 2,
       "L3": 0,
-      "n": 1
+      "n": 2
      },
      "Location of Roots": {
       "L1": 0,
@@ -16188,17 +16241,41 @@
       "L3": 0,
       "n": 2
      },
-     "Quadratic Equation": {
+     "Nature of Roots and Discriminant": {
       "L1": 0,
-      "L2": 10,
-      "L3": 2,
-      "n": 12
+      "L2": 1,
+      "L3": 1,
+      "n": 2
      },
-     "Quadratic Function": {
+     "Newton's Relation: Sums of Powers αⁿ + βⁿ": {
       "L1": 0,
-      "L2": 2,
-      "L3": 2,
-      "n": 4
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Quadratic, Rational, Irrational and Modulus Inequalities": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Range of a Rational Expression": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 1,
+      "n": 2
+     },
+     "Sign, Graph, Maximum and Minimum of a Quadratic Expression": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 1,
+      "n": 2
+     },
+     "Symmetric Functions of the Roots": {
+      "L1": 0,
+      "L2": 6,
+      "L3": 1,
+      "n": 7
      }
     }
    },
@@ -23812,8 +23889,12 @@
      "L3": 1
     },
     "by_topic": {
-     "Key Points in Solving an Equation": 1,
-     "Quadratic Equation": 9
+     "Cubic and Higher Degree Equations: Roots and Coefficients": 1,
+     "Forming a Quadratic From Given Roots or Conditions": 1,
+     "Nature of Roots and Discriminant": 1,
+     "Newton's Relation: Sums of Powers αⁿ + βⁿ": 3,
+     "Rational, Integral and Equal Roots": 1,
+     "Symmetric Functions of the Roots": 3
     },
     "by_year": {
      "2014": 1,
@@ -23877,17 +23958,41 @@
     },
     "questions": 10,
     "topics_lv": {
-     "Key Points in Solving an Equation": {
+     "Cubic and Higher Degree Equations: Roots and Coefficients": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Quadratic Equation": {
+     "Forming a Quadratic From Given Roots or Conditions": {
       "L1": 0,
-      "L2": 8,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Nature of Roots and Discriminant": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Newton's Relation: Sums of Powers αⁿ + βⁿ": {
+      "L1": 0,
+      "L2": 2,
       "L3": 1,
-      "n": 9
+      "n": 3
+     },
+     "Rational, Integral and Equal Roots": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Symmetric Functions of the Roots": {
+      "L1": 0,
+      "L2": 3,
+      "L3": 0,
+      "n": 3
      }
     }
    },
@@ -28360,12 +28465,17 @@
     },
     "by_topic": {
      "Common Roots": 13,
-     "Key Points in Solving an Equation": 11,
+     "Cubic and Higher Degree Equations: Roots and Coefficients": 8,
+     "Equations With Modulus, Greatest Integer or Exponentials": 16,
+     "Forming a Quadratic From Given Roots or Conditions": 13,
      "Location of Roots": 10,
-     "Quadratic Equation": 97,
-     "Quadratic Function": 8,
-     "Relation Between Coefficients and Roots of n Degree Equation": 7,
-     "Remainder and Factor Theorem": 4
+     "Nature of Roots and Discriminant": 8,
+     "Newton's Relation: Sums of Powers αⁿ + βⁿ": 20,
+     "Rational, Integral and Equal Roots": 8,
+     "Remainder and Factor Theorem, Finding a Polynomial": 3,
+     "Sign, Graph, Maximum and Minimum of a Quadratic Expression": 5,
+     "Solving Equations Reducible to Quadratic Form": 14,
+     "Symmetric Functions of the Roots": 32
     },
     "by_year": {
      "2013": 4,
@@ -28477,41 +28587,71 @@
       "L3": 2,
       "n": 13
      },
-     "Key Points in Solving an Equation": {
-      "L1": 2,
-      "L2": 8,
-      "L3": 1,
-      "n": 11
-     },
-     "Location of Roots": {
-      "L1": 1,
-      "L2": 7,
-      "L3": 2,
-      "n": 10
-     },
-     "Quadratic Equation": {
-      "L1": 4,
-      "L2": 77,
-      "L3": 16,
-      "n": 97
-     },
-     "Quadratic Function": {
+     "Cubic and Higher Degree Equations: Roots and Coefficients": {
       "L1": 0,
       "L2": 7,
       "L3": 1,
       "n": 8
      },
-     "Relation Between Coefficients and Roots of n Degree Equation": {
+     "Equations With Modulus, Greatest Integer or Exponentials": {
+      "L1": 2,
+      "L2": 11,
+      "L3": 3,
+      "n": 16
+     },
+     "Forming a Quadratic From Given Roots or Conditions": {
+      "L1": 1,
+      "L2": 8,
+      "L3": 4,
+      "n": 13
+     },
+     "Location of Roots": {
+      "L1": 1,
+      "L2": 8,
+      "L3": 1,
+      "n": 10
+     },
+     "Nature of Roots and Discriminant": {
+      "L1": 1,
+      "L2": 4,
+      "L3": 3,
+      "n": 8
+     },
+     "Newton's Relation: Sums of Powers αⁿ + βⁿ": {
       "L1": 0,
+      "L2": 17,
+      "L3": 3,
+      "n": 20
+     },
+     "Rational, Integral and Equal Roots": {
+      "L1": 1,
       "L2": 7,
       "L3": 0,
-      "n": 7
+      "n": 8
      },
-     "Remainder and Factor Theorem": {
+     "Remainder and Factor Theorem, Finding a Polynomial": {
       "L1": 0,
       "L2": 3,
-      "L3": 1,
-      "n": 4
+      "L3": 0,
+      "n": 3
+     },
+     "Sign, Graph, Maximum and Minimum of a Quadratic Expression": {
+      "L1": 0,
+      "L2": 5,
+      "L3": 0,
+      "n": 5
+     },
+     "Solving Equations Reducible to Quadratic Form": {
+      "L1": 1,
+      "L2": 10,
+      "L3": 3,
+      "n": 14
+     },
+     "Symmetric Functions of the Roots": {
+      "L1": 0,
+      "L2": 29,
+      "L3": 3,
+      "n": 32
      }
     }
    },
@@ -41270,7 +41410,8 @@
      "L3": 0
     },
     "by_topic": {
-     "Quadratic Equation": 2
+     "Forming a Quadratic From Given Roots or Conditions": 1,
+     "Symmetric Functions of the Roots": 1
     },
     "by_year": {
      "2019": 1,
@@ -41292,11 +41433,17 @@
     },
     "questions": 2,
     "topics_lv": {
-     "Quadratic Equation": {
-      "L1": 1,
+     "Forming a Quadratic From Given Roots or Conditions": {
+      "L1": 0,
       "L2": 1,
       "L3": 0,
-      "n": 2
+      "n": 1
+     },
+     "Symmetric Functions of the Roots": {
+      "L1": 1,
+      "L2": 0,
+      "L3": 0,
+      "n": 1
      }
     }
    },
@@ -47584,12 +47731,15 @@
     },
     "by_topic": {
      "Common Roots": 1,
-     "Key Points in Solving an Equation": 1,
-     "Location of Roots": 1,
-     "Quadratic Equation": 36,
-     "Quadratic Function": 5,
-     "Relation Between Coefficients and Roots of n Degree Equation": 3,
-     "Repeated Roots": 2
+     "Cubic and Higher Degree Equations: Roots and Coefficients": 2,
+     "Forming a Quadratic From Given Roots or Conditions": 7,
+     "Location of Roots": 2,
+     "Nature of Roots and Discriminant": 5,
+     "Newton's Relation: Sums of Powers αⁿ + βⁿ": 1,
+     "Rational, Integral and Equal Roots": 4,
+     "Sign, Graph, Maximum and Minimum of a Quadratic Expression": 2,
+     "Solving Equations Reducible to Quadratic Form": 6,
+     "Symmetric Functions of the Roots": 19
     },
     "by_year": {
      "2020": 3,
@@ -47652,41 +47802,59 @@
       "L3": 0,
       "n": 1
      },
-     "Key Points in Solving an Equation": {
+     "Cubic and Higher Degree Equations: Roots and Coefficients": {
       "L1": 0,
-      "L2": 0,
+      "L2": 1,
       "L3": 1,
-      "n": 1
+      "n": 2
+     },
+     "Forming a Quadratic From Given Roots or Conditions": {
+      "L1": 3,
+      "L2": 3,
+      "L3": 1,
+      "n": 7
      },
      "Location of Roots": {
       "L1": 0,
-      "L2": 1,
+      "L2": 2,
       "L3": 0,
-      "n": 1
+      "n": 2
      },
-     "Quadratic Equation": {
-      "L1": 8,
-      "L2": 27,
-      "L3": 1,
-      "n": 36
-     },
-     "Quadratic Function": {
+     "Nature of Roots and Discriminant": {
       "L1": 2,
       "L2": 3,
       "L3": 0,
       "n": 5
      },
-     "Relation Between Coefficients and Roots of n Degree Equation": {
+     "Newton's Relation: Sums of Powers αⁿ + βⁿ": {
       "L1": 0,
-      "L2": 2,
-      "L3": 1,
-      "n": 3
+      "L2": 1,
+      "L3": 0,
+      "n": 1
      },
-     "Repeated Roots": {
+     "Rational, Integral and Equal Roots": {
       "L1": 0,
-      "L2": 2,
+      "L2": 4,
+      "L3": 0,
+      "n": 4
+     },
+     "Sign, Graph, Maximum and Minimum of a Quadratic Expression": {
+      "L1": 1,
+      "L2": 1,
       "L3": 0,
       "n": 2
+     },
+     "Solving Equations Reducible to Quadratic Form": {
+      "L1": 1,
+      "L2": 4,
+      "L3": 1,
+      "n": 6
+     },
+     "Symmetric Functions of the Roots": {
+      "L1": 3,
+      "L2": 16,
+      "L3": 0,
+      "n": 19
      }
     }
    },
@@ -51128,6 +51296,66 @@
   },
   "pyq_questions": 13600,
   "topic_levels": {
+   "JEE-11M4.1": {
+    "L1": 1,
+    "L2": 10,
+    "L3": 3
+   },
+   "JEE-11M4.10": {
+    "L1": 0,
+    "L2": 5,
+    "L3": 0
+   },
+   "JEE-11M4.12": {
+    "L1": 1,
+    "L2": 8,
+    "L3": 1
+   },
+   "JEE-11M4.15": {
+    "L1": 0,
+    "L2": 3,
+    "L3": 0
+   },
+   "JEE-11M4.2": {
+    "L1": 2,
+    "L2": 11,
+    "L3": 3
+   },
+   "JEE-11M4.3": {
+    "L1": 1,
+    "L2": 5,
+    "L3": 3
+   },
+   "JEE-11M4.4": {
+    "L1": 1,
+    "L2": 8,
+    "L3": 0
+   },
+   "JEE-11M4.5": {
+    "L1": 0,
+    "L2": 32,
+    "L3": 3
+   },
+   "JEE-11M4.6": {
+    "L1": 1,
+    "L2": 9,
+    "L3": 4
+   },
+   "JEE-11M4.7": {
+    "L1": 0,
+    "L2": 19,
+    "L3": 4
+   },
+   "JEE-11M4.8": {
+    "L1": 1,
+    "L2": 10,
+    "L3": 2
+   },
+   "JEE-11M4.9": {
+    "L1": 0,
+    "L2": 8,
+    "L3": 1
+   },
    "JM-11M1.10": {
     "L1": 1,
     "L2": 9,
@@ -51452,41 +51680,6 @@
     "L1": 0,
     "L2": 18,
     "L3": 4
-   },
-   "JM-11M4.10": {
-    "L1": 0,
-    "L2": 7,
-    "L3": 1
-   },
-   "JM-11M4.11": {
-    "L1": 1,
-    "L2": 7,
-    "L3": 2
-   },
-   "JM-11M4.2": {
-    "L1": 2,
-    "L2": 9,
-    "L3": 1
-   },
-   "JM-11M4.3": {
-    "L1": 0,
-    "L2": 3,
-    "L3": 1
-   },
-   "JM-11M4.6": {
-    "L1": 4,
-    "L2": 85,
-    "L3": 17
-   },
-   "JM-11M4.7": {
-    "L1": 1,
-    "L2": 10,
-    "L3": 2
-   },
-   "JM-11M4.9": {
-    "L1": 0,
-    "L2": 7,
-    "L3": 0
    },
    "JM-11M5.10": {
     "L1": 1,

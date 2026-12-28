@@ -350,8 +350,8 @@ window.__mh=function(tex,display){tex=window.QBX&&window.QBX.spaceCases?window.Q
   /* the line above a question in PDF, print and Word: source, chapter, topic, level, then the question code in brackets */
   function metaLineId(q) { var m = metaLine(q); return q.id ? m + ' (' + q.id + ')' : m; }
   function metaLine(q) {
-    if (q.source === 'Non-PYQ') return 'Practice · ' + srcLabel(q) + (q.ref_year ? ' [' + q.ref_year + ']' : '') + ' · ' + q.chapter_code + ' ' + q.chapter + (q.topic ? ' · ' + (q.topic_code && !/^UNMAPPED/.test(q.topic_code) ? q.topic_code.replace(/^JM-/, '') + ' ' : '') + q.topic : '') + ' · ' + q.difficulty;
-    return q.exam + (q.year ? ' ' + q.year : '') + ' · ' + q.paper + ' · ' + q.chapter_code + ' ' + q.chapter + (q.topic ? ' · ' + (q.topic_code && !/^UNMAPPED/.test(q.topic_code) ? q.topic_code.replace(/^JM-/, '') + ' ' : '') + q.topic : '') + ' · ' + q.difficulty + (q.attention ? ' · NEEDS ATTENTION' : '');
+    if (q.source === 'Non-PYQ') return 'Practice · ' + srcLabel(q) + (q.ref_year ? ' [' + q.ref_year + ']' : '') + ' · ' + q.chapter_code + ' ' + q.chapter + (q.topic ? ' · ' + (q.topic_code && !/^UNMAPPED/.test(q.topic_code) ? q.topic_code.replace(/^J(?:M|EE)-/, '') + ' ' : '') + q.topic : '') + ' · ' + q.difficulty;
+    return q.exam + (q.year ? ' ' + q.year : '') + ' · ' + q.paper + ' · ' + q.chapter_code + ' ' + q.chapter + (q.topic ? ' · ' + (q.topic_code && !/^UNMAPPED/.test(q.topic_code) ? q.topic_code.replace(/^J(?:M|EE)-/, '') + ' ' : '') + q.topic : '') + ' · ' + q.difficulty + (q.attention ? ' · NEEDS ATTENTION' : '');
   }
 
   /* ================= WORD ================= */
@@ -1350,7 +1350,7 @@ window.__mh=function(tex,display){tex=window.QBX&&window.QBX.spaceCases?window.Q
       meta.appendChild(el('span', 'qb-date', q.exam === 'JEE Main' || !q.year || String(q.paper).indexOf(String(q.year)) >= 0 ? q.paper : q.paper + ' · ' + q.year));
     }
     var bTop = null, bTyp = icoBtn('list', q.type, true);
-    if (q.topic) { bTop = icoBtn('tag', (q.topic_code && !/^UNMAPPED/.test(q.topic_code) ? q.topic_code.replace(/^JM-/, '') + ' · ' : '') + q.topic, true); }
+    if (q.topic) { bTop = icoBtn('tag', (q.topic_code && !/^UNMAPPED/.test(q.topic_code) ? q.topic_code.replace(/^J(?:M|EE)-/, '') + ' · ' : '') + q.topic, true); }
     var bId = icoBtn('hash', 'ID: ' + q.id, true); bId.classList.add('idg'); bId.title = 'Tap to copy the question ID';
     bId.addEventListener('click', function () {
       var t = q.id, tip = 'ID: ' + t, ok = function () { flash(bId, 'Copied ' + t); };
@@ -1922,7 +1922,7 @@ window.__mh=function(tex,display){tex=window.QBX&&window.QBX.spaceCases?window.Q
         var lab = el('label', 'qb-ms-item' + (counts[t.topic_code] ? '' : ' zero'));
         var cb = el('input'); cb.type = 'checkbox'; cb.checked = S.tp.has(t.topic_code);
         cb.addEventListener('change', function () { if (cb.checked) S.tp.add(t.topic_code); else S.tp.delete(t.topic_code); apply(); });
-        lab.appendChild(cb); if (!/^UNMAPPED/.test(t.topic_code)) lab.appendChild(el('span', 'code', t.topic_code.replace(/^JM-/, ''))); lab.appendChild(el('span', null, t.topic)); lab.appendChild(el('span', 'n', String(counts[t.topic_code] || 0)));
+        lab.appendChild(cb); if (!/^UNMAPPED/.test(t.topic_code)) lab.appendChild(el('span', 'code', t.topic_code.replace(/^J(?:M|EE)-/, ''))); lab.appendChild(el('span', null, t.topic)); lab.appendChild(el('span', 'n', String(counts[t.topic_code] || 0)));
         tpList.appendChild(lab);
       });
     });
@@ -2068,7 +2068,7 @@ window.__mh=function(tex,display){tex=window.QBX&&window.QBX.spaceCases?window.Q
     tf.hidden = !S.ch.size;
     if (wasHidden && !tf.hidden) tf.classList.add('ask');
     if (tf.hidden) { tpPanel.hidden = true; tf.classList.remove('ask'); }
-    tpBtn.textContent = S.tp.size === 0 ? 'All topics' : S.tp.size === 1 ? (function (t0) { return t0 ? (/^UNMAPPED/.test(t0.topic_code) ? '' : t0.topic_code.replace(/^JM-/, '') + ' ') + t0.topic : '1 topic'; })(TOPICS.filter(function (t) { return S.tp.has(t.topic_code); })[0]) : S.tp.size + ' topics';
+    tpBtn.textContent = S.tp.size === 0 ? 'All topics' : S.tp.size === 1 ? (function (t0) { return t0 ? (/^UNMAPPED/.test(t0.topic_code) ? '' : t0.topic_code.replace(/^J(?:M|EE)-/, '') + ' ') + t0.topic : '1 topic'; })(TOPICS.filter(function (t) { return S.tp.has(t.topic_code); })[0]) : S.tp.size + ' topics';
     drawTpList();
     updateFlagCol();
     var pills = $('.qb-pills'); pills.replaceChildren();
@@ -2078,7 +2078,7 @@ window.__mh=function(tex,display){tex=window.QBX&&window.QBX.spaceCases?window.Q
       pills.appendChild(p);
     });
     TOPICS.filter(function (t) { return S.tp.has(t.topic_code); }).forEach(function (t) {
-      var p = el('button', 'qb-pill tp', (/^UNMAPPED/.test(t.topic_code) ? '' : t.topic_code.replace(/^JM-/, '') + ' ') + t.topic + ' ×'); p.type = 'button'; p.setAttribute('aria-label', 'Remove topic ' + t.topic);
+      var p = el('button', 'qb-pill tp', (/^UNMAPPED/.test(t.topic_code) ? '' : t.topic_code.replace(/^J(?:M|EE)-/, '') + ' ') + t.topic + ' ×'); p.type = 'button'; p.setAttribute('aria-label', 'Remove topic ' + t.topic);
       p.addEventListener('click', function () { S.tp.delete(t.topic_code); apply(); });
       pills.appendChild(p);
     });

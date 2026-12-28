@@ -117,7 +117,7 @@ _fix('12N13.2', 'CUET20260514S2-018 CUET20260514S2-020 KCET20180418079')
 
 def ncert(r):
     if r.get('id') in _FIX: return _FIX[r['id']]
-    c, t = r.get('chapter_code') or '', re.sub('^JM-', '', r.get('topic_code') or '')
+    c, t = r.get('chapter_code') or '', re.sub('^JM-', '', r.get('topic_old') or r.get('topic_code') or '')
     q = str(r.get('question') or ''); full = q + ' ' + ' '.join(str(o) for o in r.get('options') or [])
     if t == '11M1.A': return ''   # number systems are not in the NCERT books
     if c == '12M15':
