@@ -1,6 +1,6 @@
 {
 "about": [
-"e5a3bad26159",
+"7e1f91952ec4",
 "2026-12-28"
 ],
 "aieee/maths-2002": [
@@ -66,6 +66,70 @@
 "aieee/maths-question-papers": [
 "a59791e78495",
 "2026-12-26"
+],
+"cbse/maths-2024-65-1-1": [
+"f2293d55c60c",
+"2026-12-28"
+],
+"cbse/maths-2024-65-1-2": [
+"d997b03889aa",
+"2026-12-28"
+],
+"cbse/maths-2024-65-1-3": [
+"36467508a6d0",
+"2026-12-28"
+],
+"cbse/maths-2024-65-2-1": [
+"d8011d1e74d9",
+"2026-12-28"
+],
+"cbse/maths-2024-65-2-2": [
+"0b03e2f08092",
+"2026-12-28"
+],
+"cbse/maths-2024-65-2-3": [
+"37eb4688654b",
+"2026-12-28"
+],
+"cbse/maths-2024-65-3-1": [
+"5640b6bec995",
+"2026-12-28"
+],
+"cbse/maths-2024-65-3-2": [
+"37921f603b12",
+"2026-12-28"
+],
+"cbse/maths-2024-65-3-3": [
+"593f31e7e1c2",
+"2026-12-28"
+],
+"cbse/maths-2024-65-4-1": [
+"6ba1a5fa6517",
+"2026-12-28"
+],
+"cbse/maths-2024-65-4-2": [
+"a342f651d866",
+"2026-12-28"
+],
+"cbse/maths-2024-65-4-3": [
+"4a1a3ab4c4d4",
+"2026-12-28"
+],
+"cbse/maths-2024-65-5-1": [
+"684ff94875ea",
+"2026-12-28"
+],
+"cbse/maths-2024-65-5-2": [
+"cdb5a16c4b78",
+"2026-12-28"
+],
+"cbse/maths-2024-65-5-3": [
+"18632666190e",
+"2026-12-28"
+],
+"cbse/maths-2024-65-b": [
+"c3e53bf9566c",
+"2026-12-28"
 ],
 "cbse/maths-2025-65-1-1": [
 "fdb5d52808cf",
@@ -208,11 +272,11 @@
 "2026-12-26"
 ],
 "cbse/maths-question-papers": [
-"4759a6971be6",
-"2026-12-27"
+"855879abbe35",
+"2026-12-28"
 ],
 "chapter-weightage": [
-"b530f26fd527",
+"0d4062c5c9b6",
 "2026-12-28"
 ],
 "contact": [
@@ -292,7 +356,7 @@
 "2026-12-27"
 ],
 "exams": [
-"9d003b054f65",
+"9eb85a711416",
 "2026-12-28"
 ],
 "exams/aieee": [
@@ -300,8 +364,8 @@
 "2026-12-26"
 ],
 "exams/cbse": [
-"beadf4218cdc",
-"2026-12-26"
+"bbdc4f4678e6",
+"2026-12-28"
 ],
 "exams/cuet": [
 "aecdfe4a2a54",
@@ -576,7 +640,7 @@
 "2026-12-26"
 ],
 "index": [
-"3859fcef0cd9",
+"59401c628ed6",
 "2026-12-28"
 ],
 "isc/maths-2020": [
@@ -1544,7 +1608,7 @@
 "2026-12-26"
 ],
 "maths/application-of-derivatives": [
-"ee5d726a1a02",
+"b295f34d5126",
 "2026-12-28"
 ],
 "maths/binomial-theorem": [
@@ -1564,19 +1628,19 @@
 "2026-12-27"
 ],
 "maths/continuity-and-differentiability": [
-"58cfab4b5ba9",
+"f68a2c82a3f4",
 "2026-12-28"
 ],
 "maths/definite-integration": [
-"f70645a61249",
+"fdb0ac8dfd02",
 "2026-12-28"
 ],
 "maths/differential-equations": [
-"46188bcd699e",
+"1d9b9469f3c8",
 "2026-12-28"
 ],
 "maths/functions": [
-"babc9e93dbbc",
+"d34fc48bf578",
 "2026-12-28"
 ],
 "maths/fundamentals-of-mathematics": [
@@ -1584,11 +1648,11 @@
 "2026-12-27"
 ],
 "maths/indefinite-integration": [
-"8b446f47bce5",
+"4469ab3ad0c6",
 "2026-12-28"
 ],
 "maths/inverse-trigonometric-functions": [
-"5763081225b2",
+"faa8101fc5ea",
 "2026-12-28"
 ],
 "maths/limits": [
@@ -1596,7 +1660,7 @@
 "2026-12-28"
 ],
 "maths/matrices-and-determinants": [
-"d2cf4ca05be4",
+"c5d462ed9564",
 "2026-12-28"
 ],
 "maths/permutations-and-combinations": [
@@ -1604,7 +1668,7 @@
 "2026-12-27"
 ],
 "maths/probability": [
-"afd91303693b",
+"966120ab3bf1",
 "2026-12-28"
 ],
 "maths/quadratic-equations": [
@@ -1616,7 +1680,7 @@
 "2026-12-27"
 ],
 "maths/sets-relations-and-functions": [
-"69aa4cf33f64",
+"42faa3b92b23",
 "2026-12-28"
 ],
 "maths/statistics": [
@@ -1628,7 +1692,7 @@
 "2026-12-27"
 ],
 "maths/three-dimensional-geometry": [
-"6d057254a03c",
+"200a4fbcd2de",
 "2026-12-28"
 ],
 "maths/trigonometry": [
@@ -1636,7 +1700,7 @@
 "2026-12-27"
 ],
 "maths/vectors": [
-"a3b7b5d9f99d",
+"82e33e72afe3",
 "2026-12-28"
 ],
 "most-important/aieee": [
@@ -2696,8 +2760,8 @@
 "2026-12-26"
 ],
 "q/for-matrix-whose-element-is-given-by-what-is-the-element-86a6ce": [
-"64ca78046628",
-"2026-12-27"
+"77ea52b7aa5b",
+"2026-12-28"
 ],
 "q/for-matrix-whose-elements-are-real-numbers-denote-by-statements-is-true-for-all-2dd68b": [
 "c35a2fc3c551",
@@ -3712,7 +3776,7 @@
 "2026-12-26"
 ],
 "q/if-and-then-the-unit-vector-in-the-direction-of-is-e82c3a": [
-"e966d2d9d72a",
+"d2ca1e43e351",
 "2026-12-28"
 ],
 "q/if-and-then-the-unit-vector-in-the-direction-of-is-equal-to-bdb33d": [
@@ -6000,8 +6064,8 @@
 "2026-12-27"
 ],
 "q/if-y-sin-1-1-x-2-1-x-x-0-then-dy-dx-b19870": [
-"cbb2c6c9329e",
-"2026-12-27"
+"067bf9c4d022",
+"2026-12-28"
 ],
 "q/if-y-sqrt-3-tan-x-y-then-dy-dx-is-equal-to-e65046": [
 "71a3bf67bcc4",
@@ -7272,8 +7336,8 @@
 "2026-12-26"
 ],
 "q/let-be-matrix-such-that-then-is-a1b7f6": [
-"4072de83f799",
-"2026-12-27"
+"b46cc392d27f",
+"2026-12-28"
 ],
 "q/let-be-matrix-such-that-then-is-equal-to-a5e222": [
 "a477d6ec189e",
@@ -9072,8 +9136,8 @@
 "2026-12-27"
 ],
 "q/match-list-with-list-ii-list-list-ii-ii-from-the-options-given-below-49ed01": [
-"373e0bc8100f",
-"2026-12-27"
+"366343d1dbcf",
+"2026-12-28"
 ],
 "q/match-list-with-list-ii-list-list-ii-ii-from-the-options-given-below-a6d928": [
 "83e924a1c9dd",
@@ -9476,8 +9540,8 @@
 "2026-12-27"
 ],
 "q/para-let-be-differential-equation-what-is-the-solution-of-the-differential-4b9689": [
-"ad3560c5e4a0",
-"2026-12-27"
+"d54d7bdb932e",
+"2026-12-28"
 ],
 "q/para-let-be-random-variable-following-binomial-distribution-what-is-the-value-of-ca7acc": [
 "12904063ed2b",
@@ -11648,8 +11712,8 @@
 "2026-12-26"
 ],
 "q/the-position-vector-of-point-which-divides-the-line-in-the-ratio-externally-is-147643": [
-"70e87c85f755",
-"2026-12-27"
+"4254fa92b895",
+"2026-12-28"
 ],
 "q/the-position-vector-of-point-which-divides-the-line-internally-in-the-ratio-is-d93f5a": [
 "14259036e4a1",
@@ -11736,7 +11800,7 @@
 "2026-12-27"
 ],
 "q/the-principal-value-of-tan-1-sqrt-3-tan-1-1-is-f7084e": [
-"7c2ac8638c92",
+"ba8cf9e8db31",
 "2026-12-28"
 ],
 "q/the-probabilities-that-man-and-his-wife-live-after-wife-lives-after-years-is-43f559": [
@@ -12664,7 +12728,7 @@
 "2026-12-28"
 ],
 "q/the-value-of-sin-1-cos-sin-1-sqrt-3-2-is-82234c": [
-"ab652f7fc43d",
+"ebe6f5ddc5aa",
 "2026-12-28"
 ],
 "q/the-value-of-sin-10-sin-30-sin-50-sin-70-is-c08751": [
@@ -12728,8 +12792,8 @@
 "2026-12-27"
 ],
 "q/the-value-of-the-integral-is-24908c": [
-"8d97944aa39e",
-"2026-12-27"
+"5c310b4e4539",
+"2026-12-28"
 ],
 "q/the-value-of-the-integral-is-2be528": [
 "e0fa9250f166",
@@ -12864,8 +12928,8 @@
 "2026-12-27"
 ],
 "q/the-vectors-and-are-the-sides-of-the-length-of-the-median-through-is-439da2": [
-"49c403f56571",
-"2026-12-27"
+"365ed90cd520",
+"2026-12-28"
 ],
 "q/the-vectors-are-the-sides-of-triangle-the-length-of-the-median-through-is-15f1ea": [
 "2bd33daef07d",
@@ -13496,7 +13560,7 @@
 "2026-12-27"
 ],
 "question-papers": [
-"c39417e5eb3c",
+"5a9b3736e149",
 "2026-12-28"
 ],
 "refund-policy": [
@@ -13544,7 +13608,7 @@
 "2026-12-27"
 ],
 "resources/questions-analysis": [
-"2c57e4bd65b6",
+"69639a804edf",
 "2026-12-28"
 ],
 "resources/questions-analysis/aieee": [
@@ -13552,12 +13616,12 @@
 "2026-12-26"
 ],
 "resources/questions-analysis/cbse": [
-"a029f7a9fe59",
-"2026-12-27"
+"72f81ad74145",
+"2026-12-28"
 ],
 "resources/questions-analysis/cbse/linear-programming-problem": [
-"6a49c4a7bad5",
-"2026-12-27"
+"338ee40181b8",
+"2026-12-28"
 ],
 "resources/questions-analysis/cuet": [
 "0ede4ea860b9",
@@ -13576,8 +13640,8 @@
 "2026-12-27"
 ],
 "resources/questions-analysis/cuet/linear-programming-problem": [
-"c52a89721488",
-"2026-12-27"
+"20871a16d246",
+"2026-12-28"
 ],
 "resources/questions-analysis/cuet/numbers-quantification-and-numerical-applications": [
 "cc93bf3839c2",

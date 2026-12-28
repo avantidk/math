@@ -3922,36 +3922,43 @@
  "CBSE": {
   "book": {
    "by_chapter": {
-    "12N1": 90,
-    "12N10": 166,
-    "12N11": 124,
-    "12N12": 96,
-    "12N13": 139,
-    "12N2": 90,
-    "12N3": 112,
-    "12N4": 108,
-    "12N5": 174,
-    "12N6": 132,
-    "12N7": 167,
-    "12N8": 66,
-    "12N9": 113
+    "12N1": 131,
+    "12N10": 230,
+    "12N11": 191,
+    "12N12": 135,
+    "12N13": 191,
+    "12N2": 117,
+    "12N3": 160,
+    "12N4": 168,
+    "12N5": 268,
+    "12N6": 196,
+    "12N7": 259,
+    "12N8": 88,
+    "12N9": 166
    },
    "chapters": {
     "12N1": {
      "by_level": {
-      "L1": 48,
-      "L2": 42,
+      "L1": 63,
+      "L2": 68,
       "L3": 0
      },
      "by_topic": {
-      "One-One and Onto Functions": 50,
-      "Types of Relations and Equivalence Relations": 40
+      "One-One and Onto Functions": 70,
+      "Types of Relations and Equivalence Relations": 61
      },
      "by_year": {
+      "2024": 41,
       "2025": 51,
       "2026": 39
      },
      "by_year_lv": {
+      "2024": {
+       "L1": 15,
+       "L2": 26,
+       "L3": 0,
+       "n": 41
+      },
       "2025": {
        "L1": 35,
        "L2": 16,
@@ -3965,41 +3972,48 @@
        "n": 39
       }
      },
-     "questions": 90,
+     "questions": 131,
      "src": "12M13",
      "topics_lv": {
       "One-One and Onto Functions": {
-       "L1": 34,
-       "L2": 16,
+       "L1": 43,
+       "L2": 27,
        "L3": 0,
-       "n": 50
+       "n": 70
       },
       "Types of Relations and Equivalence Relations": {
-       "L1": 14,
-       "L2": 26,
+       "L1": 20,
+       "L2": 41,
        "L3": 0,
-       "n": 40
+       "n": 61
       }
      }
     },
     "12N10": {
      "by_level": {
-      "L1": 130,
-      "L2": 36,
+      "L1": 164,
+      "L2": 66,
       "L3": 0
      },
      "by_topic": {
-      "Addition, Components and Multiplication by a Scalar": 38,
+      "Addition, Components and Multiplication by a Scalar": 44,
       "Basic Concepts, Types and Direction Cosines of a Vector": 15,
-      "Scalar (Dot) Product and Projection": 57,
-      "Section Formula": 13,
-      "Vector (Cross) Product": 43
+      "Scalar (Dot) Product and Projection": 94,
+      "Section Formula": 19,
+      "Vector (Cross) Product": 58
      },
      "by_year": {
+      "2024": 64,
       "2025": 90,
       "2026": 76
      },
      "by_year_lv": {
+      "2024": {
+       "L1": 34,
+       "L2": 30,
+       "L3": 0,
+       "n": 64
+      },
       "2025": {
        "L1": 80,
        "L2": 10,
@@ -4013,14 +4027,14 @@
        "n": 76
       }
      },
-     "questions": 166,
+     "questions": 230,
      "src": "12M22",
      "topics_lv": {
       "Addition, Components and Multiplication by a Scalar": {
-       "L1": 31,
+       "L1": 37,
        "L2": 7,
        "L3": 0,
-       "n": 38
+       "n": 44
       },
       "Basic Concepts, Types and Direction Cosines of a Vector": {
        "L1": 15,
@@ -4029,43 +4043,50 @@
        "n": 15
       },
       "Scalar (Dot) Product and Projection": {
-       "L1": 45,
-       "L2": 12,
+       "L1": 64,
+       "L2": 30,
        "L3": 0,
-       "n": 57
+       "n": 94
       },
       "Section Formula": {
-       "L1": 13,
-       "L2": 0,
+       "L1": 16,
+       "L2": 3,
        "L3": 0,
-       "n": 13
+       "n": 19
       },
       "Vector (Cross) Product": {
-       "L1": 26,
-       "L2": 17,
+       "L1": 32,
+       "L2": 26,
        "L3": 0,
-       "n": 43
+       "n": 58
       }
      }
     },
     "12N11": {
      "by_level": {
-      "L1": 38,
-      "L2": 86,
+      "L1": 79,
+      "L2": 112,
       "L3": 0
      },
      "by_topic": {
-      "Angle Between Two Lines": 15,
-      "Direction Cosines and Direction Ratios of a Line": 13,
-      "Equation of a Line in Space": 40,
-      "Foot of Perpendicular, Image and Projection": 28,
-      "Shortest Distance Between Two Lines": 28
+      "Angle Between Two Lines": 23,
+      "Direction Cosines and Direction Ratios of a Line": 37,
+      "Equation of a Line in Space": 56,
+      "Foot of Perpendicular, Image and Projection": 37,
+      "Shortest Distance Between Two Lines": 38
      },
      "by_year": {
+      "2024": 67,
       "2025": 65,
       "2026": 59
      },
      "by_year_lv": {
+      "2024": {
+       "L1": 41,
+       "L2": 26,
+       "L3": 0,
+       "n": 67
+      },
       "2025": {
        "L1": 18,
        "L2": 47,
@@ -4079,58 +4100,65 @@
        "n": 59
       }
      },
-     "questions": 124,
+     "questions": 191,
      "src": "12M23",
      "topics_lv": {
       "Angle Between Two Lines": {
-       "L1": 9,
-       "L2": 6,
+       "L1": 14,
+       "L2": 9,
        "L3": 0,
-       "n": 15
+       "n": 23
       },
       "Direction Cosines and Direction Ratios of a Line": {
-       "L1": 13,
+       "L1": 37,
        "L2": 0,
        "L3": 0,
-       "n": 13
+       "n": 37
       },
       "Equation of a Line in Space": {
-       "L1": 11,
-       "L2": 29,
+       "L1": 20,
+       "L2": 36,
        "L3": 0,
-       "n": 40
+       "n": 56
       },
       "Foot of Perpendicular, Image and Projection": {
-       "L1": 4,
-       "L2": 24,
+       "L1": 7,
+       "L2": 30,
        "L3": 0,
-       "n": 28
+       "n": 37
       },
       "Shortest Distance Between Two Lines": {
        "L1": 1,
-       "L2": 27,
+       "L2": 37,
        "L3": 0,
-       "n": 28
+       "n": 38
       }
      }
     },
     "12N12": {
      "by_level": {
-      "L1": 59,
-      "L2": 37,
+      "L1": 80,
+      "L2": 55,
       "L3": 0
      },
      "by_topic": {
-      "Corner Point Method and Optimal Solution": 25,
-      "Graphical Method and Feasible Region": 28,
-      "Terms and Mathematical Formulation": 10,
-      "Unbounded Regions and Multiple Optimal Solutions": 33
+      "Corner Point Method and Optimal Solution": 43,
+      "Graphical Method and Feasible Region": 35,
+      "Terms and Mathematical Formulation": 19,
+      "Unbounded Regions and Multiple Optimal Solutions": 38
      },
      "by_year": {
+      "2024": 39,
       "2025": 54,
       "2026": 42
      },
      "by_year_lv": {
+      "2024": {
+       "L1": 21,
+       "L2": 18,
+       "L3": 0,
+       "n": 39
+      },
       "2025": {
        "L1": 36,
        "L2": 18,
@@ -4144,53 +4172,61 @@
        "n": 42
       }
      },
-     "questions": 96,
+     "questions": 135,
      "src": "12M25",
      "topics_lv": {
       "Corner Point Method and Optimal Solution": {
-       "L1": 21,
-       "L2": 4,
+       "L1": 26,
+       "L2": 17,
        "L3": 0,
-       "n": 25
+       "n": 43
       },
       "Graphical Method and Feasible Region": {
-       "L1": 12,
+       "L1": 19,
        "L2": 16,
        "L3": 0,
-       "n": 28
+       "n": 35
       },
       "Terms and Mathematical Formulation": {
-       "L1": 9,
+       "L1": 18,
        "L2": 1,
        "L3": 0,
-       "n": 10
+       "n": 19
       },
       "Unbounded Regions and Multiple Optimal Solutions": {
        "L1": 17,
-       "L2": 16,
+       "L2": 21,
        "L3": 0,
-       "n": 33
+       "n": 38
       }
      }
     },
     "12N13": {
      "by_level": {
-      "L1": 82,
-      "L2": 57,
+      "L1": 99,
+      "L2": 92,
       "L3": 0
      },
      "by_topic": {
-      "Bayes’ Theorem": 31,
-      "Conditional Probability": 38,
-      "Independent Events": 34,
-      "Random Variables and Their Distributions": 25,
-      "Theorem of Total Probability": 11
+      "Bayes’ Theorem": 46,
+      "Bernoulli Trials, Binomial and Poisson Distributions": 1,
+      "Conditional Probability": 50,
+      "Independent Events": 43,
+      "Random Variables and Their Distributions": 39,
+      "Theorem of Total Probability": 12
      },
      "by_year": {
+      "2024": 52,
       "2025": 80,
       "2026": 59
      },
      "by_year_lv": {
+      "2024": {
+       "L1": 17,
+       "L2": 35,
+       "L3": 0,
+       "n": 52
+      },
       "2025": {
        "L1": 57,
        "L2": 23,
@@ -4204,58 +4240,71 @@
        "n": 59
       }
      },
-     "questions": 139,
+     "questions": 191,
      "src": "12M24",
      "topics_lv": {
       "Bayes’ Theorem": {
        "L1": 3,
-       "L2": 28,
+       "L2": 43,
        "L3": 0,
-       "n": 31
+       "n": 46
+      },
+      "Bernoulli Trials, Binomial and Poisson Distributions": {
+       "L1": 0,
+       "L2": 1,
+       "L3": 0,
+       "n": 1
       },
       "Conditional Probability": {
-       "L1": 31,
+       "L1": 43,
        "L2": 7,
        "L3": 0,
-       "n": 38
+       "n": 50
       },
       "Independent Events": {
-       "L1": 22,
-       "L2": 12,
+       "L1": 24,
+       "L2": 19,
        "L3": 0,
-       "n": 34
+       "n": 43
       },
       "Random Variables and Their Distributions": {
-       "L1": 19,
-       "L2": 6,
+       "L1": 22,
+       "L2": 17,
        "L3": 0,
-       "n": 25
+       "n": 39
       },
       "Theorem of Total Probability": {
        "L1": 7,
-       "L2": 4,
+       "L2": 5,
        "L3": 0,
-       "n": 11
+       "n": 12
       }
      }
     },
     "12N2": {
      "by_level": {
-      "L1": 76,
-      "L2": 14,
+      "L1": 93,
+      "L2": 24,
       "L3": 0
      },
      "by_topic": {
-      "Domain, Range and Graphs": 45,
-      "Principal Values": 24,
-      "Properties of Inverse Trigonometric Functions": 4,
-      "Simplification by Substitution": 17
+      "Domain, Range and Graphs": 61,
+      "Principal Values": 28,
+      "Properties of Inverse Trigonometric Functions": 7,
+      "Simplification by Substitution": 21
      },
      "by_year": {
+      "2024": 27,
       "2025": 52,
       "2026": 38
      },
      "by_year_lv": {
+      "2024": {
+       "L1": 17,
+       "L2": 10,
+       "L3": 0,
+       "n": 27
+      },
       "2025": {
        "L1": 50,
        "L2": 2,
@@ -4269,51 +4318,58 @@
        "n": 38
       }
      },
-     "questions": 90,
+     "questions": 117,
      "src": "12M14",
      "topics_lv": {
       "Domain, Range and Graphs": {
-       "L1": 42,
-       "L2": 3,
+       "L1": 52,
+       "L2": 9,
        "L3": 0,
-       "n": 45
+       "n": 61
       },
       "Principal Values": {
-       "L1": 21,
+       "L1": 25,
        "L2": 3,
        "L3": 0,
-       "n": 24
+       "n": 28
       },
       "Properties of Inverse Trigonometric Functions": {
-       "L1": 3,
+       "L1": 6,
        "L2": 1,
        "L3": 0,
-       "n": 4
+       "n": 7
       },
       "Simplification by Substitution": {
        "L1": 10,
-       "L2": 7,
+       "L2": 11,
        "L3": 0,
-       "n": 17
+       "n": 21
       }
      }
     },
     "12N3": {
      "by_level": {
-      "L1": 109,
-      "L2": 3,
+      "L1": 151,
+      "L2": 9,
       "L3": 0
      },
      "by_topic": {
-      "Operations on Matrices": 71,
-      "Order and Types of Matrices": 10,
-      "Transpose, Symmetric and Skew-Symmetric Matrices": 31
+      "Operations on Matrices": 89,
+      "Order and Types of Matrices": 28,
+      "Transpose, Symmetric and Skew-Symmetric Matrices": 43
      },
      "by_year": {
+      "2024": 48,
       "2025": 64,
       "2026": 48
      },
      "by_year_lv": {
+      "2024": {
+       "L1": 42,
+       "L2": 6,
+       "L3": 0,
+       "n": 48
+      },
       "2025": {
        "L1": 64,
        "L2": 0,
@@ -4327,47 +4383,55 @@
        "n": 48
       }
      },
-     "questions": 112,
+     "questions": 160,
      "src": "12M15",
      "topics_lv": {
       "Operations on Matrices": {
-       "L1": 68,
-       "L2": 3,
+       "L1": 83,
+       "L2": 6,
        "L3": 0,
-       "n": 71
+       "n": 89
       },
       "Order and Types of Matrices": {
-       "L1": 10,
+       "L1": 28,
        "L2": 0,
        "L3": 0,
-       "n": 10
+       "n": 28
       },
       "Transpose, Symmetric and Skew-Symmetric Matrices": {
-       "L1": 31,
-       "L2": 0,
+       "L1": 40,
+       "L2": 3,
        "L3": 0,
-       "n": 31
+       "n": 43
       }
      }
     },
     "12N4": {
      "by_level": {
-      "L1": 63,
-      "L2": 45,
-      "L3": 0
+      "L1": 93,
+      "L2": 74,
+      "L3": 1
      },
      "by_topic": {
-      "Adjoint and Inverse of a Matrix": 34,
-      "Area of a Triangle": 7,
-      "Properties of Determinants": 18,
-      "System of Linear Equations": 34,
-      "Value of a Determinant": 15
+      "Adjoint and Inverse of a Matrix": 59,
+      "Area of a Triangle": 8,
+      "Minors and Cofactors": 2,
+      "Properties of Determinants": 22,
+      "System of Linear Equations": 53,
+      "Value of a Determinant": 24
      },
      "by_year": {
+      "2024": 60,
       "2025": 53,
       "2026": 55
      },
      "by_year_lv": {
+      "2024": {
+       "L1": 30,
+       "L2": 29,
+       "L3": 1,
+       "n": 60
+      },
       "2025": {
        "L1": 34,
        "L2": 19,
@@ -4381,62 +4445,75 @@
        "n": 55
       }
      },
-     "questions": 108,
+     "questions": 168,
      "src": "12M15",
      "topics_lv": {
       "Adjoint and Inverse of a Matrix": {
-       "L1": 24,
-       "L2": 10,
+       "L1": 41,
+       "L2": 18,
        "L3": 0,
-       "n": 34
+       "n": 59
       },
       "Area of a Triangle": {
-       "L1": 7,
+       "L1": 8,
        "L2": 0,
        "L3": 0,
-       "n": 7
+       "n": 8
+      },
+      "Minors and Cofactors": {
+       "L1": 2,
+       "L2": 0,
+       "L3": 0,
+       "n": 2
       },
       "Properties of Determinants": {
-       "L1": 12,
+       "L1": 16,
        "L2": 6,
        "L3": 0,
-       "n": 18
+       "n": 22
       },
       "System of Linear Equations": {
        "L1": 5,
-       "L2": 29,
-       "L3": 0,
-       "n": 34
+       "L2": 47,
+       "L3": 1,
+       "n": 53
       },
       "Value of a Determinant": {
-       "L1": 15,
-       "L2": 0,
+       "L1": 21,
+       "L2": 3,
        "L3": 0,
-       "n": 15
+       "n": 24
       }
      }
     },
     "12N5": {
      "by_level": {
-      "L1": 123,
-      "L2": 51,
+      "L1": 164,
+      "L2": 104,
       "L3": 0
      },
      "by_topic": {
-      "Continuity": 40,
-      "Derivatives of Implicit Functions": 28,
-      "Derivatives of Inverse Trigonometric Functions": 6,
-      "Derivatives of Standard and Composite Functions": 17,
-      "Differentiability": 25,
-      "Exponential, Logarithmic Functions and Logarithmic Differentiation": 16,
-      "Parametric Forms and One Function With Respect to Another": 23,
-      "Second Order Derivatives": 19
+      "Continuity": 57,
+      "Derivatives of Implicit Functions": 37,
+      "Derivatives of Inverse Trigonometric Functions": 13,
+      "Derivatives of Standard and Composite Functions": 33,
+      "Differentiability": 38,
+      "Exponential, Logarithmic Functions and Logarithmic Differentiation": 33,
+      "Parametric Forms and One Function With Respect to Another": 32,
+      "Second Order Derivatives": 25
      },
      "by_year": {
+      "2024": 94,
       "2025": 102,
       "2026": 72
      },
      "by_year_lv": {
+      "2024": {
+       "L1": 41,
+       "L2": 53,
+       "L3": 0,
+       "n": 94
+      },
       "2025": {
        "L1": 82,
        "L2": 20,
@@ -4450,77 +4527,84 @@
        "n": 72
       }
      },
-     "questions": 174,
+     "questions": 268,
      "src": "12M17",
      "topics_lv": {
       "Continuity": {
-       "L1": 40,
-       "L2": 0,
+       "L1": 54,
+       "L2": 3,
        "L3": 0,
-       "n": 40
+       "n": 57
       },
       "Derivatives of Implicit Functions": {
-       "L1": 16,
-       "L2": 12,
+       "L1": 20,
+       "L2": 17,
        "L3": 0,
-       "n": 28
+       "n": 37
       },
       "Derivatives of Inverse Trigonometric Functions": {
        "L1": 4,
-       "L2": 2,
+       "L2": 9,
        "L3": 0,
-       "n": 6
+       "n": 13
       },
       "Derivatives of Standard and Composite Functions": {
-       "L1": 16,
-       "L2": 1,
+       "L1": 23,
+       "L2": 10,
        "L3": 0,
-       "n": 17
+       "n": 33
       },
       "Differentiability": {
-       "L1": 22,
-       "L2": 3,
+       "L1": 28,
+       "L2": 10,
        "L3": 0,
-       "n": 25
+       "n": 38
       },
       "Exponential, Logarithmic Functions and Logarithmic Differentiation": {
        "L1": 4,
-       "L2": 12,
+       "L2": 29,
        "L3": 0,
-       "n": 16
+       "n": 33
       },
       "Parametric Forms and One Function With Respect to Another": {
-       "L1": 10,
-       "L2": 13,
+       "L1": 18,
+       "L2": 14,
        "L3": 0,
-       "n": 23
+       "n": 32
       },
       "Second Order Derivatives": {
-       "L1": 11,
-       "L2": 8,
+       "L1": 13,
+       "L2": 12,
        "L3": 0,
-       "n": 19
+       "n": 25
       }
      }
     },
     "12N6": {
      "by_level": {
-      "L1": 75,
-      "L2": 57,
+      "L1": 98,
+      "L2": 98,
       "L3": 0
      },
      "by_topic": {
-      "Absolute Maximum and Minimum Values": 14,
-      "Increasing and Decreasing Functions": 46,
-      "Local Maxima and Minima": 10,
-      "Practical Problems on Maxima and Minima": 33,
-      "Rate of Change of Quantities": 29
+      "Absolute Maximum and Minimum Values": 18,
+      "Increasing and Decreasing Functions": 65,
+      "Local Maxima and Minima": 22,
+      "Practical Problems on Maxima and Minima": 47,
+      "Rate of Change of Quantities": 44
      },
      "by_year": {
+      "2024": 64,
       "2025": 74,
       "2026": 58
      },
      "by_year_lv": {
+      "2024": {
+       "L1": 23,
+       "L2": 41,
+       "L3": 0,
+       "n": 64
+      },
       "2025": {
        "L1": 54,
        "L2": 20,
@@ -4534,61 +4618,68 @@
        "n": 58
       }
      },
-     "questions": 132,
+     "questions": 196,
      "src": "12M18",
      "topics_lv": {
       "Absolute Maximum and Minimum Values": {
        "L1": 11,
-       "L2": 3,
+       "L2": 7,
        "L3": 0,
-       "n": 14
+       "n": 18
       },
       "Increasing and Decreasing Functions": {
-       "L1": 33,
-       "L2": 13,
+       "L1": 44,
+       "L2": 21,
        "L3": 0,
-       "n": 46
+       "n": 65
       },
       "Local Maxima and Minima": {
-       "L1": 7,
-       "L2": 3,
+       "L1": 11,
+       "L2": 11,
        "L3": 0,
-       "n": 10
+       "n": 22
       },
       "Practical Problems on Maxima and Minima": {
-       "L1": 8,
-       "L2": 25,
+       "L1": 9,
+       "L2": 38,
        "L3": 0,
-       "n": 33
+       "n": 47
       },
       "Rate of Change of Quantities": {
-       "L1": 16,
-       "L2": 13,
+       "L1": 23,
+       "L2": 21,
        "L3": 0,
-       "n": 29
+       "n": 44
       }
      }
     },
     "12N7": {
      "by_level": {
-      "L1": 73,
-      "L2": 93,
-      "L3": 1
+      "L1": 96,
+      "L2": 160,
+      "L3": 3
      },
      "by_topic": {
-      "Definite Integrals and the Fundamental Theorem": 29,
-      "Integrals of Some Particular Functions": 19,
-      "Integration as the Inverse of Differentiation": 18,
-      "Integration by Partial Fractions": 25,
-      "Integration by Parts": 16,
-      "Integration by Substitution": 20,
-      "Properties of Definite Integrals": 40
+      "Definite Integrals and the Fundamental Theorem": 49,
+      "Integrals of Some Particular Functions": 28,
+      "Integration as the Inverse of Differentiation": 20,
+      "Integration by Partial Fractions": 40,
+      "Integration by Parts": 27,
+      "Integration by Substitution": 31,
+      "Properties of Definite Integrals": 64
      },
      "by_year": {
+      "2024": 92,
       "2025": 83,
       "2026": 84
      },
      "by_year_lv": {
+      "2024": {
+       "L1": 23,
+       "L2": 67,
+       "L3": 2,
+       "n": 92
+      },
       "2025": {
        "L1": 46,
        "L2": 36,
@@ -4602,67 +4693,74 @@
        "n": 84
       }
      },
-     "questions": 167,
+     "questions": 259,
      "src": "12M19",
      "topics_lv": {
       "Definite Integrals and the Fundamental Theorem": {
-       "L1": 15,
-       "L2": 14,
+       "L1": 21,
+       "L2": 28,
        "L3": 0,
-       "n": 29
+       "n": 49
       },
       "Integrals of Some Particular Functions": {
-       "L1": 4,
-       "L2": 15,
+       "L1": 5,
+       "L2": 23,
        "L3": 0,
-       "n": 19
+       "n": 28
       },
       "Integration as the Inverse of Differentiation": {
-       "L1": 16,
+       "L1": 18,
        "L2": 2,
-       "L3": 0,
-       "n": 18
-      },
-      "Integration by Partial Fractions": {
-       "L1": 3,
-       "L2": 22,
-       "L3": 0,
-       "n": 25
-      },
-      "Integration by Parts": {
-       "L1": 6,
-       "L2": 9,
-       "L3": 1,
-       "n": 16
-      },
-      "Integration by Substitution": {
-       "L1": 13,
-       "L2": 7,
        "L3": 0,
        "n": 20
       },
-      "Properties of Definite Integrals": {
-       "L1": 16,
-       "L2": 24,
+      "Integration by Partial Fractions": {
+       "L1": 3,
+       "L2": 37,
        "L3": 0,
        "n": 40
+      },
+      "Integration by Parts": {
+       "L1": 6,
+       "L2": 18,
+       "L3": 3,
+       "n": 27
+      },
+      "Integration by Substitution": {
+       "L1": 18,
+       "L2": 13,
+       "L3": 0,
+       "n": 31
+      },
+      "Properties of Definite Integrals": {
+       "L1": 25,
+       "L2": 39,
+       "L3": 0,
+       "n": 64
       }
      }
     },
     "12N8": {
      "by_level": {
-      "L1": 37,
-      "L2": 29,
+      "L1": 41,
+      "L2": 47,
       "L3": 0
      },
      "by_topic": {
-      "Area of the Region Bounded by Curves": 66
+      "Area of the Region Bounded by Curves": 88
      },
      "by_year": {
+      "2024": 22,
       "2025": 35,
       "2026": 31
      },
      "by_year_lv": {
+      "2024": {
+       "L1": 4,
+       "L2": 18,
+       "L3": 0,
+       "n": 22
+      },
       "2025": {
        "L1": 22,
        "L2": 13,
@@ -4676,35 +4774,42 @@
        "n": 31
       }
      },
-     "questions": 66,
+     "questions": 88,
      "src": "12M20",
      "topics_lv": {
       "Area of the Region Bounded by Curves": {
-       "L1": 37,
-       "L2": 29,
+       "L1": 41,
+       "L2": 47,
        "L3": 0,
-       "n": 66
+       "n": 88
       }
      }
     },
     "12N9": {
      "by_level": {
-      "L1": 60,
-      "L2": 50,
+      "L1": 85,
+      "L2": 78,
       "L3": 3
      },
      "by_topic": {
-      "Applications: Growth and Decay": 6,
-      "Homogeneous Differential Equations": 28,
-      "Linear Differential Equations": 35,
-      "Order, Degree, Formation and Solutions": 20,
-      "Variables Separable": 24
+      "Applications: Growth and Decay": 9,
+      "Homogeneous Differential Equations": 42,
+      "Linear Differential Equations": 55,
+      "Order, Degree, Formation and Solutions": 29,
+      "Variables Separable": 31
      },
      "by_year": {
+      "2024": 53,
       "2025": 52,
       "2026": 61
      },
      "by_year_lv": {
+      "2024": {
+       "L1": 25,
+       "L2": 28,
+       "L3": 0,
+       "n": 53
+      },
       "2025": {
        "L1": 30,
        "L2": 22,
@@ -4718,38 +4823,38 @@
        "n": 61
       }
      },
-     "questions": 113,
+     "questions": 166,
      "src": "12M21",
      "topics_lv": {
       "Applications: Growth and Decay": {
        "L1": 0,
-       "L2": 6,
+       "L2": 9,
        "L3": 0,
-       "n": 6
+       "n": 9
       },
       "Homogeneous Differential Equations": {
-       "L1": 8,
-       "L2": 17,
+       "L1": 10,
+       "L2": 29,
        "L3": 3,
-       "n": 28
+       "n": 42
       },
       "Linear Differential Equations": {
-       "L1": 19,
-       "L2": 16,
+       "L1": 29,
+       "L2": 26,
        "L3": 0,
-       "n": 35
+       "n": 55
       },
       "Order, Degree, Formation and Solutions": {
-       "L1": 20,
+       "L1": 29,
        "L2": 0,
        "L3": 0,
-       "n": 20
+       "n": 29
       },
       "Variables Separable": {
-       "L1": 13,
-       "L2": 11,
+       "L1": 17,
+       "L2": 14,
        "L3": 0,
-       "n": 24
+       "n": 31
       }
      }
     }
@@ -4758,7 +4863,7 @@
     "11M2": "12N1",
     "12M13": "12N1",
     "12M14": "12N2",
-    "12M15": "12N3",
+    "12M15": "12N4",
     "12M17": "12N5",
     "12M18": "12N6",
     "12M19": "12N7",
@@ -4771,30 +4876,37 @@
    }
   },
   "by_chapter": {
-   "11M2": 40,
-   "12M13": 50,
-   "12M14": 90,
-   "12M15": 220,
-   "12M17": 174,
-   "12M18": 132,
-   "12M19": 98,
-   "12M20": 135,
-   "12M21": 113,
-   "12M22": 169,
-   "12M23": 121,
-   "12M24": 139,
-   "12M25": 96
+   "11M2": 57,
+   "12M13": 74,
+   "12M14": 117,
+   "12M15": 328,
+   "12M17": 268,
+   "12M18": 196,
+   "12M19": 146,
+   "12M20": 201,
+   "12M21": 166,
+   "12M22": 233,
+   "12M23": 188,
+   "12M24": 191,
+   "12M25": 135
   },
   "by_level": {
-   "L1": 973,
-   "L2": 600,
-   "L3": 4
+   "L1": 1306,
+   "L2": 987,
+   "L3": 7
   },
   "by_year": {
+   "2024": 723,
    "2025": 855,
    "2026": 722
   },
   "by_year_lv": {
+   "2024": {
+    "L1": 333,
+    "L2": 387,
+    "L3": 3,
+    "n": 723
+   },
    "2025": {
     "L1": 608,
     "L2": 246,
@@ -4811,18 +4923,25 @@
   "chapters": {
    "11M2": {
     "by_level": {
-     "L1": 14,
-     "L2": 26,
+     "L1": 19,
+     "L2": 38,
      "L3": 0
     },
     "by_topic": {
-     "Types of Relation": 40
+     "Types of Relation": 57
     },
     "by_year": {
+     "2024": 17,
      "2025": 21,
      "2026": 19
     },
     "by_year_lv": {
+     "2024": {
+      "L1": 5,
+      "L2": 12,
+      "L3": 0,
+      "n": 17
+     },
      "2025": {
       "L1": 8,
       "L2": 13,
@@ -4836,30 +4955,38 @@
       "n": 19
      }
     },
-    "questions": 40,
+    "questions": 57,
     "topics_lv": {
      "Types of Relation": {
-      "L1": 14,
-      "L2": 26,
+      "L1": 19,
+      "L2": 38,
       "L3": 0,
-      "n": 40
+      "n": 57
      }
     }
    },
    "12M13": {
     "by_level": {
-     "L1": 34,
-     "L2": 16,
+     "L1": 44,
+     "L2": 30,
      "L3": 0
     },
     "by_topic": {
-     "Different Types of Mappings": 50
+     "Different Types of Mappings": 70,
+     "Introduction": 4
     },
     "by_year": {
+     "2024": 24,
      "2025": 30,
      "2026": 20
     },
     "by_year_lv": {
+     "2024": {
+      "L1": 10,
+      "L2": 14,
+      "L3": 0,
+      "n": 24
+     },
      "2025": {
       "L1": 27,
       "L2": 3,
@@ -4873,33 +5000,46 @@
       "n": 20
      }
     },
-    "questions": 50,
+    "questions": 74,
     "topics_lv": {
      "Different Types of Mappings": {
-      "L1": 34,
-      "L2": 16,
+      "L1": 43,
+      "L2": 27,
       "L3": 0,
-      "n": 50
+      "n": 70
+     },
+     "Introduction": {
+      "L1": 1,
+      "L2": 3,
+      "L3": 0,
+      "n": 4
      }
     }
    },
    "12M14": {
     "by_level": {
-     "L1": 76,
-     "L2": 14,
+     "L1": 93,
+     "L2": 24,
      "L3": 0
     },
     "by_topic": {
-     "Domain, Range, and Graphs of Inverse Trigonometric Functions": 45,
-     "Inverse Trigonometric (Circular) Functions": 24,
-     "Problems Based on Substitution": 17,
-     "Properties of Inverse Trigonometric Functions": 4
+     "Domain, Range, and Graphs of Inverse Trigonometric Functions": 61,
+     "Inverse Trigonometric (Circular) Functions": 28,
+     "Problems Based on Substitution": 21,
+     "Properties of Inverse Trigonometric Functions": 7
     },
     "by_year": {
+     "2024": 27,
      "2025": 52,
      "2026": 38
     },
     "by_year_lv": {
+     "2024": {
+      "L1": 17,
+      "L2": 10,
+      "L3": 0,
+      "n": 27
+     },
      "2025": {
       "L1": 50,
       "L2": 2,
@@ -4913,57 +5053,65 @@
       "n": 38
      }
     },
-    "questions": 90,
+    "questions": 117,
     "topics_lv": {
      "Domain, Range, and Graphs of Inverse Trigonometric Functions": {
-      "L1": 42,
-      "L2": 3,
+      "L1": 52,
+      "L2": 9,
       "L3": 0,
-      "n": 45
+      "n": 61
      },
      "Inverse Trigonometric (Circular) Functions": {
-      "L1": 21,
+      "L1": 25,
       "L2": 3,
       "L3": 0,
-      "n": 24
+      "n": 28
      },
      "Problems Based on Substitution": {
       "L1": 10,
-      "L2": 7,
+      "L2": 11,
       "L3": 0,
-      "n": 17
+      "n": 21
      },
      "Properties of Inverse Trigonometric Functions": {
-      "L1": 3,
+      "L1": 6,
       "L2": 1,
       "L3": 0,
-      "n": 4
+      "n": 7
      }
     }
    },
    "12M15": {
     "by_level": {
-     "L1": 172,
-     "L2": 48,
-     "L3": 0
+     "L1": 244,
+     "L2": 83,
+     "L3": 1
     },
     "by_topic": {
-     "Adjoint and Inverse of a Square Matrix": 33,
-     "Algebra of Matrices": 71,
-     "Classification of Matrices": 7,
-     "Introduction": 3,
+     "Adjoint and Inverse of a Square Matrix": 58,
+     "Algebra of Matrices": 89,
+     "Classification of Matrices": 23,
+     "Determinant of a Square Matrix": 11,
+     "Introduction": 5,
      "Introduction to Determinants": 15,
-     "Properties of Determinants": 17,
+     "Properties of Determinants": 22,
      "Some Important Determinants": 5,
-     "Special Matrices": 35,
+     "Special Matrices": 47,
      "System of Linear Equations": 2,
-     "System of Simultaneous Linear Equations": 32
+     "System of Simultaneous Linear Equations": 51
     },
     "by_year": {
+     "2024": 108,
      "2025": 117,
      "2026": 103
     },
     "by_year_lv": {
+     "2024": {
+      "L1": 72,
+      "L2": 35,
+      "L3": 1,
+      "n": 108
+     },
      "2025": {
       "L1": 98,
       "L2": 19,
@@ -4977,31 +5125,37 @@
       "n": 103
      }
     },
-    "questions": 220,
+    "questions": 328,
     "topics_lv": {
      "Adjoint and Inverse of a Square Matrix": {
-      "L1": 23,
-      "L2": 10,
+      "L1": 40,
+      "L2": 18,
       "L3": 0,
-      "n": 33
+      "n": 58
      },
      "Algebra of Matrices": {
-      "L1": 68,
-      "L2": 3,
+      "L1": 83,
+      "L2": 6,
       "L3": 0,
-      "n": 71
+      "n": 89
      },
      "Classification of Matrices": {
-      "L1": 7,
+      "L1": 23,
       "L2": 0,
       "L3": 0,
-      "n": 7
+      "n": 23
+     },
+     "Determinant of a Square Matrix": {
+      "L1": 8,
+      "L2": 3,
+      "L3": 0,
+      "n": 11
      },
      "Introduction": {
-      "L1": 3,
+      "L1": 5,
       "L2": 0,
       "L3": 0,
-      "n": 3
+      "n": 5
      },
      "Introduction to Determinants": {
       "L1": 15,
@@ -5010,10 +5164,10 @@
       "n": 15
      },
      "Properties of Determinants": {
-      "L1": 11,
+      "L1": 16,
       "L2": 6,
       "L3": 0,
-      "n": 17
+      "n": 22
      },
      "Some Important Determinants": {
       "L1": 5,
@@ -5022,10 +5176,10 @@
       "n": 5
      },
      "Special Matrices": {
-      "L1": 35,
-      "L2": 0,
+      "L1": 44,
+      "L2": 3,
       "L3": 0,
-      "n": 35
+      "n": 47
      },
      "System of Linear Equations": {
       "L1": 1,
@@ -5035,35 +5189,43 @@
      },
      "System of Simultaneous Linear Equations": {
       "L1": 4,
-      "L2": 28,
-      "L3": 0,
-      "n": 32
+      "L2": 46,
+      "L3": 1,
+      "n": 51
      }
     }
    },
    "12M17": {
     "by_level": {
-     "L1": 123,
-     "L2": 51,
+     "L1": 164,
+     "L2": 104,
      "L3": 0
     },
     "by_topic": {
-     "Continuity": 40,
+     "Continuity": 57,
      "Derivative of Some Standard Functions": 3,
-     "Differentiability": 25,
-     "Differentiation Using Logarithm": 16,
-     "Differentiation Using Some Standard Substitutions": 6,
-     "Differentiation of Composite Functions (Chain Rule)": 14,
-     "Differentiation of Functions in Parametric Form": 7,
-     "Differentiation of Implicit Functions": 28,
-     "Differentiation of one function w.r.t. Other function": 16,
-     "Higher Order Derivatives": 19
+     "Differentiability": 38,
+     "Differentiation Using Logarithm": 33,
+     "Differentiation Using Some Standard Substitutions": 13,
+     "Differentiation of Composite Functions (Chain Rule)": 29,
+     "Differentiation of Determinants": 1,
+     "Differentiation of Functions in Parametric Form": 9,
+     "Differentiation of Implicit Functions": 37,
+     "Differentiation of one function w.r.t. Other function": 23,
+     "Higher Order Derivatives": 25
     },
     "by_year": {
+     "2024": 94,
      "2025": 102,
      "2026": 72
     },
     "by_year_lv": {
+     "2024": {
+      "L1": 41,
+      "L2": 53,
+      "L3": 0,
+      "n": 94
+     },
      "2025": {
       "L1": 82,
       "L2": 20,
@@ -5077,13 +5239,13 @@
       "n": 72
      }
     },
-    "questions": 174,
+    "questions": 268,
     "topics_lv": {
      "Continuity": {
-      "L1": 40,
-      "L2": 0,
+      "L1": 54,
+      "L2": 3,
       "L3": 0,
-      "n": 40
+      "n": 57
      },
      "Derivative of Some Standard Functions": {
       "L1": 2,
@@ -5092,73 +5254,86 @@
       "n": 3
      },
      "Differentiability": {
-      "L1": 22,
-      "L2": 3,
+      "L1": 28,
+      "L2": 10,
       "L3": 0,
-      "n": 25
+      "n": 38
      },
      "Differentiation Using Logarithm": {
       "L1": 4,
-      "L2": 12,
+      "L2": 29,
       "L3": 0,
-      "n": 16
+      "n": 33
      },
      "Differentiation Using Some Standard Substitutions": {
       "L1": 4,
-      "L2": 2,
+      "L2": 9,
       "L3": 0,
-      "n": 6
+      "n": 13
      },
      "Differentiation of Composite Functions (Chain Rule)": {
-      "L1": 14,
+      "L1": 20,
+      "L2": 9,
+      "L3": 0,
+      "n": 29
+     },
+     "Differentiation of Determinants": {
+      "L1": 1,
       "L2": 0,
       "L3": 0,
-      "n": 14
+      "n": 1
      },
      "Differentiation of Functions in Parametric Form": {
-      "L1": 4,
-      "L2": 3,
+      "L1": 5,
+      "L2": 4,
       "L3": 0,
-      "n": 7
+      "n": 9
      },
      "Differentiation of Implicit Functions": {
-      "L1": 16,
-      "L2": 12,
+      "L1": 20,
+      "L2": 17,
       "L3": 0,
-      "n": 28
+      "n": 37
      },
      "Differentiation of one function w.r.t. Other function": {
-      "L1": 6,
+      "L1": 13,
       "L2": 10,
       "L3": 0,
-      "n": 16
+      "n": 23
      },
      "Higher Order Derivatives": {
-      "L1": 11,
-      "L2": 8,
+      "L1": 13,
+      "L2": 12,
       "L3": 0,
-      "n": 19
+      "n": 25
      }
     }
    },
    "12M18": {
     "by_level": {
-     "L1": 75,
-     "L2": 57,
+     "L1": 98,
+     "L2": 98,
      "L3": 0
     },
     "by_topic": {
-     "Applications of Maxima and Minima": 33,
-     "Concept of Global (Absolute) Maximum and Minimum": 14,
-     "Interpretation of dy/dx as a Rate Measure": 29,
-     "Monotonicity": 46,
-     "Tests for Local Maximum and Minimum": 10
+     "Applications of Maxima and Minima": 47,
+     "Concept of Global (Absolute) Maximum and Minimum": 18,
+     "Interpretation of dy/dx as a Rate Measure": 44,
+     "Monotonicity": 65,
+     "Tests for Local Maximum and Minimum": 22
     },
     "by_year": {
+     "2024": 64,
      "2025": 74,
      "2026": 58
     },
     "by_year_lv": {
+     "2024": {
+      "L1": 23,
+      "L2": 41,
+      "L3": 0,
+      "n": 64
+     },
      "2025": {
       "L1": 54,
       "L2": 20,
@@ -5172,59 +5347,66 @@
       "n": 58
      }
     },
-    "questions": 132,
+    "questions": 196,
     "topics_lv": {
      "Applications of Maxima and Minima": {
-      "L1": 8,
-      "L2": 25,
+      "L1": 9,
+      "L2": 38,
       "L3": 0,
-      "n": 33
+      "n": 47
      },
      "Concept of Global (Absolute) Maximum and Minimum": {
       "L1": 11,
-      "L2": 3,
+      "L2": 7,
       "L3": 0,
-      "n": 14
+      "n": 18
      },
      "Interpretation of dy/dx as a Rate Measure": {
-      "L1": 16,
-      "L2": 13,
+      "L1": 23,
+      "L2": 21,
       "L3": 0,
-      "n": 29
+      "n": 44
      },
      "Monotonicity": {
-      "L1": 33,
-      "L2": 13,
+      "L1": 44,
+      "L2": 21,
       "L3": 0,
-      "n": 46
+      "n": 65
      },
      "Tests for Local Maximum and Minimum": {
-      "L1": 7,
-      "L2": 3,
+      "L1": 11,
+      "L2": 11,
       "L3": 0,
-      "n": 10
+      "n": 22
      }
     }
    },
    "12M19": {
     "by_level": {
-     "L1": 42,
-     "L2": 55,
-     "L3": 1
+     "L1": 50,
+     "L2": 93,
+     "L3": 3
     },
     "by_topic": {
-     "Elementary Integration": 18,
-     "Integration by Partial Fractions": 25,
-     "Integration by Parts": 16,
-     "Integration by Substitution": 20,
-     "Integration of Functions Which Involve Quadratic Function": 10,
-     "Integration of Typical Irrational Functions": 9
+     "Elementary Integration": 20,
+     "Integration by Partial Fractions": 40,
+     "Integration by Parts": 27,
+     "Integration by Substitution": 31,
+     "Integration of Functions Which Involve Quadratic Function": 17,
+     "Integration of Typical Irrational Functions": 11
     },
     "by_year": {
+     "2024": 48,
      "2025": 49,
      "2026": 49
     },
     "by_year_lv": {
+     "2024": {
+      "L1": 8,
+      "L2": 38,
+      "L3": 2,
+      "n": 48
+     },
      "2025": {
       "L1": 28,
       "L2": 20,
@@ -5238,63 +5420,70 @@
       "n": 49
      }
     },
-    "questions": 98,
+    "questions": 146,
     "topics_lv": {
      "Elementary Integration": {
-      "L1": 16,
+      "L1": 18,
       "L2": 2,
-      "L3": 0,
-      "n": 18
-     },
-     "Integration by Partial Fractions": {
-      "L1": 3,
-      "L2": 22,
-      "L3": 0,
-      "n": 25
-     },
-     "Integration by Parts": {
-      "L1": 6,
-      "L2": 9,
-      "L3": 1,
-      "n": 16
-     },
-     "Integration by Substitution": {
-      "L1": 13,
-      "L2": 7,
       "L3": 0,
       "n": 20
      },
-     "Integration of Functions Which Involve Quadratic Function": {
-      "L1": 4,
-      "L2": 6,
+     "Integration by Partial Fractions": {
+      "L1": 3,
+      "L2": 37,
       "L3": 0,
-      "n": 10
+      "n": 40
+     },
+     "Integration by Parts": {
+      "L1": 6,
+      "L2": 18,
+      "L3": 3,
+      "n": 27
+     },
+     "Integration by Substitution": {
+      "L1": 18,
+      "L2": 13,
+      "L3": 0,
+      "n": 31
+     },
+     "Integration of Functions Which Involve Quadratic Function": {
+      "L1": 5,
+      "L2": 12,
+      "L3": 0,
+      "n": 17
      },
      "Integration of Typical Irrational Functions": {
       "L1": 0,
-      "L2": 9,
+      "L2": 11,
       "L3": 0,
-      "n": 9
+      "n": 11
      }
     }
    },
    "12M20": {
     "by_level": {
-     "L1": 68,
-     "L2": 67,
+     "L1": 87,
+     "L2": 114,
      "L3": 0
     },
     "by_topic": {
-     "Definite Integration of Odd and Even Functions": 10,
-     "Different Cases of Bounded Area": 66,
-     "Introduction to Definite Integration": 29,
-     "Properties of Definite Integration": 30
+     "Definite Integration of Odd and Even Functions": 21,
+     "Different Cases of Bounded Area": 88,
+     "Introduction to Definite Integration": 49,
+     "Properties of Definite Integration": 43
     },
     "by_year": {
+     "2024": 66,
      "2025": 69,
      "2026": 66
     },
     "by_year_lv": {
+     "2024": {
+      "L1": 19,
+      "L2": 47,
+      "L3": 0,
+      "n": 66
+     },
      "2025": {
       "L1": 40,
       "L2": 29,
@@ -5308,52 +5497,59 @@
       "n": 66
      }
     },
-    "questions": 135,
+    "questions": 201,
     "topics_lv": {
      "Definite Integration of Odd and Even Functions": {
-      "L1": 7,
-      "L2": 3,
+      "L1": 13,
+      "L2": 8,
       "L3": 0,
-      "n": 10
+      "n": 21
      },
      "Different Cases of Bounded Area": {
-      "L1": 37,
-      "L2": 29,
+      "L1": 41,
+      "L2": 47,
       "L3": 0,
-      "n": 66
+      "n": 88
      },
      "Introduction to Definite Integration": {
-      "L1": 15,
-      "L2": 14,
+      "L1": 21,
+      "L2": 28,
       "L3": 0,
-      "n": 29
+      "n": 49
      },
      "Properties of Definite Integration": {
-      "L1": 9,
-      "L2": 21,
+      "L1": 12,
+      "L2": 31,
       "L3": 0,
-      "n": 30
+      "n": 43
      }
     }
    },
    "12M21": {
     "by_level": {
-     "L1": 60,
-     "L2": 50,
+     "L1": 85,
+     "L2": 78,
      "L3": 3
     },
     "by_topic": {
-     "Growth and Decay Models": 6,
-     "Introduction to Differential Equations": 20,
-     "Solution of Differential Equations Using Variable Separation Method": 24,
-     "Solution of Homogeneous Differential Equations": 28,
-     "Solution of Linear Differential Equations": 35
+     "Growth and Decay Models": 9,
+     "Introduction to Differential Equations": 29,
+     "Solution of Differential Equations Using Variable Separation Method": 31,
+     "Solution of Homogeneous Differential Equations": 42,
+     "Solution of Linear Differential Equations": 55
     },
     "by_year": {
+     "2024": 53,
      "2025": 52,
      "2026": 61
     },
     "by_year_lv": {
+     "2024": {
+      "L1": 25,
+      "L2": 28,
+      "L3": 0,
+      "n": 53
+     },
      "2025": {
       "L1": 30,
       "L2": 22,
@@ -5367,63 +5563,70 @@
       "n": 61
      }
     },
-    "questions": 113,
+    "questions": 166,
     "topics_lv": {
      "Growth and Decay Models": {
       "L1": 0,
-      "L2": 6,
+      "L2": 9,
       "L3": 0,
-      "n": 6
+      "n": 9
      },
      "Introduction to Differential Equations": {
-      "L1": 20,
+      "L1": 29,
       "L2": 0,
       "L3": 0,
-      "n": 20
+      "n": 29
      },
      "Solution of Differential Equations Using Variable Separation Method": {
-      "L1": 13,
-      "L2": 11,
+      "L1": 17,
+      "L2": 14,
       "L3": 0,
-      "n": 24
+      "n": 31
      },
      "Solution of Homogeneous Differential Equations": {
-      "L1": 8,
-      "L2": 17,
+      "L1": 10,
+      "L2": 29,
       "L3": 3,
-      "n": 28
+      "n": 42
      },
      "Solution of Linear Differential Equations": {
-      "L1": 19,
-      "L2": 16,
+      "L1": 29,
+      "L2": 26,
       "L3": 0,
-      "n": 35
+      "n": 55
      }
     }
    },
    "12M22": {
     "by_level": {
-     "L1": 133,
-     "L2": 36,
+     "L1": 167,
+     "L2": 66,
      "L3": 0
     },
     "by_topic": {
      "Addition of Vectors": 8,
-     "Applications of Dot (Scalar) Product": 15,
+     "Applications of Dot (Scalar) Product": 41,
      "Direction Cosines": 12,
-     "Dot (Scalar) Product": 42,
+     "Dot (Scalar) Product": 53,
      "Linear Combination, Linear Independence and Linear Dependence": 8,
-     "Multiplication of a Vector by a Scalar": 10,
+     "Multiplication of a Vector by a Scalar": 13,
      "Position Vector": 6,
-     "Section Formula": 13,
-     "Vector (or Cross) Product of Two Vectors": 43,
-     "Vector Joining Two Points": 12
+     "Section Formula": 19,
+     "Vector (or Cross) Product of Two Vectors": 58,
+     "Vector Joining Two Points": 15
     },
     "by_year": {
+     "2024": 64,
      "2025": 93,
      "2026": 76
     },
     "by_year_lv": {
+     "2024": {
+      "L1": 34,
+      "L2": 30,
+      "L3": 0,
+      "n": 64
+     },
      "2025": {
       "L1": 83,
       "L2": 10,
@@ -5437,7 +5640,7 @@
       "n": 76
      }
     },
-    "questions": 169,
+    "questions": 233,
     "topics_lv": {
      "Addition of Vectors": {
       "L1": 4,
@@ -5446,10 +5649,10 @@
       "n": 8
      },
      "Applications of Dot (Scalar) Product": {
-      "L1": 13,
-      "L2": 2,
+      "L1": 23,
+      "L2": 18,
       "L3": 0,
-      "n": 15
+      "n": 41
      },
      "Direction Cosines": {
       "L1": 12,
@@ -5458,10 +5661,10 @@
       "n": 12
      },
      "Dot (Scalar) Product": {
-      "L1": 32,
-      "L2": 10,
+      "L1": 41,
+      "L2": 12,
       "L3": 0,
-      "n": 42
+      "n": 53
      },
      "Linear Combination, Linear Independence and Linear Dependence": {
       "L1": 8,
@@ -5470,10 +5673,10 @@
       "n": 8
      },
      "Multiplication of a Vector by a Scalar": {
-      "L1": 10,
+      "L1": 13,
       "L2": 0,
       "L3": 0,
-      "n": 10
+      "n": 13
      },
      "Position Vector": {
       "L1": 6,
@@ -5482,43 +5685,51 @@
       "n": 6
      },
      "Section Formula": {
-      "L1": 13,
-      "L2": 0,
-      "L3": 0,
-      "n": 13
-     },
-     "Vector (or Cross) Product of Two Vectors": {
-      "L1": 26,
-      "L2": 17,
-      "L3": 0,
-      "n": 43
-     },
-     "Vector Joining Two Points": {
-      "L1": 9,
+      "L1": 16,
       "L2": 3,
       "L3": 0,
-      "n": 12
+      "n": 19
+     },
+     "Vector (or Cross) Product of Two Vectors": {
+      "L1": 32,
+      "L2": 26,
+      "L3": 0,
+      "n": 58
+     },
+     "Vector Joining Two Points": {
+      "L1": 12,
+      "L2": 3,
+      "L3": 0,
+      "n": 15
      }
     }
    },
    "12M23": {
     "by_level": {
-     "L1": 35,
-     "L2": 86,
+     "L1": 76,
+     "L2": 112,
      "L3": 0
     },
     "by_topic": {
-     "Angle Between Two Lines": 15,
-     "Direction Cosines and Direction Ratios": 10,
-     "Equation of Straight Line": 40,
-     "Image, Foot of Perpendicular and Projection": 28,
-     "Shortest Distance Between Two Lines": 28
+     "Angle Between Two Lines": 23,
+     "Direction Cosines and Direction Ratios": 31,
+     "Distance Formula": 3,
+     "Equation of Straight Line": 56,
+     "Image, Foot of Perpendicular and Projection": 37,
+     "Shortest Distance Between Two Lines": 38
     },
     "by_year": {
+     "2024": 67,
      "2025": 62,
      "2026": 59
     },
     "by_year_lv": {
+     "2024": {
+      "L1": 41,
+      "L2": 26,
+      "L3": 0,
+      "n": 67
+     },
      "2025": {
       "L1": 15,
       "L2": 47,
@@ -5532,60 +5743,74 @@
       "n": 59
      }
     },
-    "questions": 121,
+    "questions": 188,
     "topics_lv": {
      "Angle Between Two Lines": {
-      "L1": 9,
-      "L2": 6,
+      "L1": 14,
+      "L2": 9,
       "L3": 0,
-      "n": 15
+      "n": 23
      },
      "Direction Cosines and Direction Ratios": {
-      "L1": 10,
+      "L1": 31,
       "L2": 0,
       "L3": 0,
-      "n": 10
+      "n": 31
+     },
+     "Distance Formula": {
+      "L1": 3,
+      "L2": 0,
+      "L3": 0,
+      "n": 3
      },
      "Equation of Straight Line": {
-      "L1": 11,
-      "L2": 29,
+      "L1": 20,
+      "L2": 36,
       "L3": 0,
-      "n": 40
+      "n": 56
      },
      "Image, Foot of Perpendicular and Projection": {
-      "L1": 4,
-      "L2": 24,
+      "L1": 7,
+      "L2": 30,
       "L3": 0,
-      "n": 28
+      "n": 37
      },
      "Shortest Distance Between Two Lines": {
       "L1": 1,
-      "L2": 27,
+      "L2": 37,
       "L3": 0,
-      "n": 28
+      "n": 38
      }
     }
    },
    "12M24": {
     "by_level": {
-     "L1": 82,
-     "L2": 57,
+     "L1": 99,
+     "L2": 92,
      "L3": 0
     },
     "by_topic": {
      "Addition Theorem of Probability": 9,
-     "Bayes’ Theorem": 31,
-     "Conditional Probability": 29,
-     "Independent Events": 34,
+     "Bayes’ Theorem": 46,
+     "Binomial and Poisson Distributions": 1,
+     "Conditional Probability": 41,
+     "Independent Events": 43,
      "Mathematical or Classical Definition of Probability": 3,
-     "Random Variables and Probability Distributions": 22,
-     "Total Probability Theorem": 11
+     "Random Variables and Probability Distributions": 36,
+     "Total Probability Theorem": 12
     },
     "by_year": {
+     "2024": 52,
      "2025": 80,
      "2026": 59
     },
     "by_year_lv": {
+     "2024": {
+      "L1": 17,
+      "L2": 35,
+      "L3": 0,
+      "n": 52
+     },
      "2025": {
       "L1": 57,
       "L2": 23,
@@ -5599,7 +5824,7 @@
       "n": 59
      }
     },
-    "questions": 139,
+    "questions": 191,
     "topics_lv": {
      "Addition Theorem of Probability": {
       "L1": 6,
@@ -5609,21 +5834,27 @@
      },
      "Bayes’ Theorem": {
       "L1": 3,
-      "L2": 28,
+      "L2": 43,
       "L3": 0,
-      "n": 31
+      "n": 46
+     },
+     "Binomial and Poisson Distributions": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
      },
      "Conditional Probability": {
-      "L1": 25,
+      "L1": 37,
       "L2": 4,
       "L3": 0,
-      "n": 29
+      "n": 41
      },
      "Independent Events": {
-      "L1": 22,
-      "L2": 12,
+      "L1": 24,
+      "L2": 19,
       "L3": 0,
-      "n": 34
+      "n": 43
      },
      "Mathematical or Classical Definition of Probability": {
       "L1": 0,
@@ -5632,37 +5863,44 @@
       "n": 3
      },
      "Random Variables and Probability Distributions": {
-      "L1": 19,
-      "L2": 3,
+      "L1": 22,
+      "L2": 14,
       "L3": 0,
-      "n": 22
+      "n": 36
      },
      "Total Probability Theorem": {
       "L1": 7,
-      "L2": 4,
+      "L2": 5,
       "L3": 0,
-      "n": 11
+      "n": 12
      }
     }
    },
    "12M25": {
     "by_level": {
-     "L1": 59,
-     "L2": 37,
+     "L1": 80,
+     "L2": 55,
      "L3": 0
     },
     "by_topic": {
-     "Corner Point Method and Optimal Solution": 25,
+     "Corner Point Method and Optimal Solution": 43,
      "Formulation of a Linear Programming Problem": 1,
-     "Graphical Method and Feasible Region": 28,
-     "Introduction and Terminology": 9,
-     "Unbounded, Infeasible and Multiple Optimal Solutions": 33
+     "Graphical Method and Feasible Region": 35,
+     "Introduction and Terminology": 18,
+     "Unbounded, Infeasible and Multiple Optimal Solutions": 38
     },
     "by_year": {
+     "2024": 39,
      "2025": 54,
      "2026": 42
     },
     "by_year_lv": {
+     "2024": {
+      "L1": 21,
+      "L2": 18,
+      "L3": 0,
+      "n": 39
+     },
      "2025": {
       "L1": 36,
       "L2": 18,
@@ -5676,13 +5914,13 @@
       "n": 42
      }
     },
-    "questions": 96,
+    "questions": 135,
     "topics_lv": {
      "Corner Point Method and Optimal Solution": {
-      "L1": 21,
-      "L2": 4,
+      "L1": 26,
+      "L2": 17,
       "L3": 0,
-      "n": 25
+      "n": 43
      },
      "Formulation of a Linear Programming Problem": {
       "L1": 0,
@@ -5691,27 +5929,27 @@
       "n": 1
      },
      "Graphical Method and Feasible Region": {
-      "L1": 12,
+      "L1": 19,
       "L2": 16,
       "L3": 0,
-      "n": 28
+      "n": 35
      },
      "Introduction and Terminology": {
-      "L1": 9,
+      "L1": 18,
       "L2": 0,
       "L3": 0,
-      "n": 9
+      "n": 18
      },
      "Unbounded, Infeasible and Multiple Optimal Solutions": {
       "L1": 17,
-      "L2": 16,
+      "L2": 21,
       "L3": 0,
-      "n": 33
+      "n": 38
      }
     }
    }
   },
-  "first": 2025,
+  "first": 2024,
   "last": 2026,
   "paper_list": [
    {
@@ -6693,10 +6931,458 @@
      "Subjective": 25
     },
     "year": 2025
+   },
+   {
+    "L1": 26,
+    "L2": 19,
+    "L3": 0,
+    "chapters": 13,
+    "date": "2024-03-038",
+    "n": 45,
+    "paper": "CBSE.12.2024.65/5/3",
+    "top": [
+     [
+      "12N5",
+      7
+     ],
+     [
+      "12N7",
+      6
+     ],
+     [
+      "12N4",
+      5
+     ]
+    ],
+    "types": {
+     "MCQ": 20,
+     "Subjective": 25
+    },
+    "year": 2024
+   },
+   {
+    "L1": 25,
+    "L2": 20,
+    "L3": 0,
+    "chapters": 13,
+    "date": "2024-03-038",
+    "n": 45,
+    "paper": "CBSE.12.2024.65/5/2",
+    "top": [
+     [
+      "12N5",
+      7
+     ],
+     [
+      "12N7",
+      6
+     ],
+     [
+      "12N4",
+      5
+     ]
+    ],
+    "types": {
+     "MCQ": 20,
+     "Subjective": 25
+    },
+    "year": 2024
+   },
+   {
+    "L1": 25,
+    "L2": 20,
+    "L3": 0,
+    "chapters": 13,
+    "date": "2024-03-038",
+    "n": 45,
+    "paper": "CBSE.12.2024.65/5/1",
+    "top": [
+     [
+      "12N5",
+      7
+     ],
+     [
+      "12N7",
+      6
+     ],
+     [
+      "12N11",
+      5
+     ]
+    ],
+    "types": {
+     "MCQ": 20,
+     "Subjective": 25
+    },
+    "year": 2024
+   },
+   {
+    "L1": 15,
+    "L2": 30,
+    "L3": 1,
+    "chapters": 13,
+    "date": "2024-03-038",
+    "n": 46,
+    "paper": "CBSE.12.2024.65/4/3",
+    "top": [
+     [
+      "12N5",
+      5
+     ],
+     [
+      "12N7",
+      5
+     ],
+     [
+      "12N10",
+      4
+     ]
+    ],
+    "types": {
+     "MCQ": 20,
+     "Subjective": 26
+    },
+    "year": 2024
+   },
+   {
+    "L1": 17,
+    "L2": 29,
+    "L3": 0,
+    "chapters": 13,
+    "date": "2024-03-038",
+    "n": 46,
+    "paper": "CBSE.12.2024.65/4/2",
+    "top": [
+     [
+      "12N5",
+      5
+     ],
+     [
+      "12N7",
+      5
+     ],
+     [
+      "12N11",
+      4
+     ]
+    ],
+    "types": {
+     "MCQ": 20,
+     "Subjective": 26
+    },
+    "year": 2024
+   },
+   {
+    "L1": 16,
+    "L2": 30,
+    "L3": 0,
+    "chapters": 13,
+    "date": "2024-03-038",
+    "n": 46,
+    "paper": "CBSE.12.2024.65/4/1",
+    "top": [
+     [
+      "12N5",
+      5
+     ],
+     [
+      "12N7",
+      5
+     ],
+     [
+      "12N9",
+      4
+     ]
+    ],
+    "types": {
+     "MCQ": 20,
+     "Subjective": 26
+    },
+    "year": 2024
+   },
+   {
+    "L1": 21,
+    "L2": 24,
+    "L3": 0,
+    "chapters": 13,
+    "date": "2024-03-038",
+    "n": 45,
+    "paper": "CBSE.12.2024.65/3/3",
+    "top": [
+     [
+      "12N5",
+      6
+     ],
+     [
+      "12N7",
+      6
+     ],
+     [
+      "12N10",
+      5
+     ]
+    ],
+    "types": {
+     "MCQ": 20,
+     "Subjective": 25
+    },
+    "year": 2024
+   },
+   {
+    "L1": 20,
+    "L2": 25,
+    "L3": 0,
+    "chapters": 13,
+    "date": "2024-03-038",
+    "n": 45,
+    "paper": "CBSE.12.2024.65/3/2",
+    "top": [
+     [
+      "12N5",
+      6
+     ],
+     [
+      "12N7",
+      6
+     ],
+     [
+      "12N10",
+      5
+     ]
+    ],
+    "types": {
+     "MCQ": 20,
+     "Subjective": 25
+    },
+    "year": 2024
+   },
+   {
+    "L1": 21,
+    "L2": 24,
+    "L3": 0,
+    "chapters": 13,
+    "date": "2024-03-038",
+    "n": 45,
+    "paper": "CBSE.12.2024.65/3/1",
+    "top": [
+     [
+      "12N5",
+      6
+     ],
+     [
+      "12N7",
+      6
+     ],
+     [
+      "12N6",
+      5
+     ]
+    ],
+    "types": {
+     "MCQ": 20,
+     "Subjective": 25
+    },
+    "year": 2024
+   },
+   {
+    "L1": 21,
+    "L2": 24,
+    "L3": 0,
+    "chapters": 13,
+    "date": "2024-03-038",
+    "n": 45,
+    "paper": "CBSE.12.2024.65/2/3",
+    "top": [
+     [
+      "12N5",
+      6
+     ],
+     [
+      "12N7",
+      5
+     ],
+     [
+      "12N9",
+      4
+     ]
+    ],
+    "types": {
+     "MCQ": 20,
+     "Subjective": 25
+    },
+    "year": 2024
+   },
+   {
+    "L1": 21,
+    "L2": 23,
+    "L3": 1,
+    "chapters": 13,
+    "date": "2024-03-038",
+    "n": 45,
+    "paper": "CBSE.12.2024.65/2/2",
+    "top": [
+     [
+      "12N5",
+      6
+     ],
+     [
+      "12N7",
+      5
+     ],
+     [
+      "12N9",
+      4
+     ]
+    ],
+    "types": {
+     "MCQ": 20,
+     "Subjective": 25
+    },
+    "year": 2024
+   },
+   {
+    "L1": 21,
+    "L2": 23,
+    "L3": 1,
+    "chapters": 13,
+    "date": "2024-03-038",
+    "n": 45,
+    "paper": "CBSE.12.2024.65/2/1",
+    "top": [
+     [
+      "12N5",
+      6
+     ],
+     [
+      "12N7",
+      5
+     ],
+     [
+      "12N3",
+      4
+     ]
+    ],
+    "types": {
+     "MCQ": 20,
+     "Subjective": 25
+    },
+    "year": 2024
+   },
+   {
+    "L1": 20,
+    "L2": 25,
+    "L3": 0,
+    "chapters": 13,
+    "date": "2024-03-038",
+    "n": 45,
+    "paper": "CBSE.12.2024.65/1/3",
+    "top": [
+     [
+      "12N7",
+      7
+     ],
+     [
+      "12N5",
+      6
+     ],
+     [
+      "12N10",
+      4
+     ]
+    ],
+    "types": {
+     "MCQ": 20,
+     "Subjective": 25
+    },
+    "year": 2024
+   },
+   {
+    "L1": 19,
+    "L2": 26,
+    "L3": 0,
+    "chapters": 13,
+    "date": "2024-03-038",
+    "n": 45,
+    "paper": "CBSE.12.2024.65/1/2",
+    "top": [
+     [
+      "12N7",
+      7
+     ],
+     [
+      "12N5",
+      6
+     ],
+     [
+      "12N10",
+      4
+     ]
+    ],
+    "types": {
+     "MCQ": 20,
+     "Subjective": 25
+    },
+    "year": 2024
+   },
+   {
+    "L1": 18,
+    "L2": 27,
+    "L3": 0,
+    "chapters": 13,
+    "date": "2024-03-038",
+    "n": 45,
+    "paper": "CBSE.12.2024.65/1/1",
+    "top": [
+     [
+      "12N7",
+      7
+     ],
+     [
+      "12N5",
+      6
+     ],
+     [
+      "12N10",
+      4
+     ]
+    ],
+    "types": {
+     "MCQ": 20,
+     "Subjective": 25
+    },
+    "year": 2024
+   },
+   {
+    "L1": 27,
+    "L2": 18,
+    "L3": 0,
+    "chapters": 13,
+    "date": "2024-03-038",
+    "n": 45,
+    "paper": "CBSE.12.2024.65(B)",
+    "top": [
+     [
+      "12N7",
+      5
+     ],
+     [
+      "12N9",
+      5
+     ],
+     [
+      "12N4",
+      4
+     ]
+    ],
+    "types": {
+     "MCQ": 20,
+     "Subjective": 25
+    },
+    "year": 2024
    }
   ],
-  "papers": 35,
-  "questions": 1577
+  "papers": 51,
+  "questions": 2300
  },
  "CUET-UG": {
   "book": {
@@ -49752,8 +50438,8 @@
     "L3": 11
    },
    "11M2": {
-    "L1": 96,
-    "L2": 171,
+    "L1": 101,
+    "L2": 183,
     "L3": 11
    },
    "11M3": {
@@ -49792,19 +50478,19 @@
     "L3": 30
    },
    "12M13": {
-    "L1": 142,
-    "L2": 218,
+    "L1": 152,
+    "L2": 232,
     "L3": 42
    },
    "12M14": {
-    "L1": 140,
-    "L2": 128,
+    "L1": 157,
+    "L2": 138,
     "L3": 41
    },
    "12M15": {
-    "L1": 534,
-    "L2": 593,
-    "L3": 76
+    "L1": 606,
+    "L2": 628,
+    "L3": 77
    },
    "12M16": {
     "L1": 46,
@@ -49812,48 +50498,48 @@
     "L3": 20
    },
    "12M17": {
-    "L1": 276,
-    "L2": 420,
+    "L1": 317,
+    "L2": 473,
     "L3": 47
    },
    "12M18": {
-    "L1": 308,
-    "L2": 434,
+    "L1": 331,
+    "L2": 475,
     "L3": 53
    },
    "12M19": {
-    "L1": 96,
-    "L2": 205,
-    "L3": 45
+    "L1": 104,
+    "L2": 243,
+    "L3": 47
    },
    "12M20": {
-    "L1": 266,
-    "L2": 656,
+    "L1": 285,
+    "L2": 703,
     "L3": 122
    },
    "12M21": {
-    "L1": 187,
-    "L2": 343,
+    "L1": 212,
+    "L2": 371,
     "L3": 81
    },
    "12M22": {
-    "L1": 285,
-    "L2": 422,
+    "L1": 319,
+    "L2": 452,
     "L3": 38
    },
    "12M23": {
-    "L1": 193,
-    "L2": 579,
+    "L1": 234,
+    "L2": 605,
     "L3": 25
    },
    "12M24": {
-    "L1": 398,
-    "L2": 442,
+    "L1": 415,
+    "L2": 477,
     "L3": 23
    },
    "12M25": {
-    "L1": 144,
-    "L2": 78,
+    "L1": 165,
+    "L2": 96,
     "L3": 0
    },
    "12M26": {
@@ -49962,7 +50648,7 @@
    "11M2": {
     "exams": {
      "AIEEE": 9,
-     "CBSE": 40,
+     "CBSE": 57,
      "CUET-UG": 19,
      "IAT": 5,
      "IIT": 1,
@@ -50115,7 +50801,7 @@
    "12M13": {
     "exams": {
      "AIEEE": 21,
-     "CBSE": 50,
+     "CBSE": 74,
      "CUET-UG": 22,
      "IAT": 8,
      "IIT": 18,
@@ -50135,7 +50821,7 @@
    "12M14": {
     "exams": {
      "AIEEE": 9,
-     "CBSE": 90,
+     "CBSE": 117,
      "CUET-UG": 25,
      "IAT": 1,
      "IIT": 6,
@@ -50155,7 +50841,7 @@
    "12M15": {
     "exams": {
      "AIEEE": 36,
-     "CBSE": 220,
+     "CBSE": 328,
      "CUET-UG": 235,
      "IAT": 12,
      "IIT": 36,
@@ -50197,7 +50883,7 @@
    "12M17": {
     "exams": {
      "AIEEE": 24,
-     "CBSE": 174,
+     "CBSE": 268,
      "CUET-UG": 106,
      "IAT": 11,
      "IIT": 34,
@@ -50217,7 +50903,7 @@
    "12M18": {
     "exams": {
      "AIEEE": 43,
-     "CBSE": 132,
+     "CBSE": 196,
      "CUET-UG": 144,
      "IAT": 9,
      "IIT": 47,
@@ -50237,7 +50923,7 @@
    "12M19": {
     "exams": {
      "AIEEE": 11,
-     "CBSE": 98,
+     "CBSE": 146,
      "CUET-UG": 46,
      "IIT": 7,
      "ISC": 27,
@@ -50255,7 +50941,7 @@
    "12M20": {
     "exams": {
      "AIEEE": 53,
-     "CBSE": 135,
+     "CBSE": 201,
      "CUET-UG": 95,
      "IAT": 18,
      "IIT": 47,
@@ -50275,7 +50961,7 @@
    "12M21": {
     "exams": {
      "AIEEE": 23,
-     "CBSE": 113,
+     "CBSE": 166,
      "CUET-UG": 82,
      "IAT": 8,
      "IIT": 19,
@@ -50295,7 +50981,7 @@
    "12M22": {
     "exams": {
      "AIEEE": 64,
-     "CBSE": 169,
+     "CBSE": 233,
      "CUET-UG": 56,
      "IAT": 5,
      "IIT": 35,
@@ -50315,7 +51001,7 @@
    "12M23": {
     "exams": {
      "AIEEE": 43,
-     "CBSE": 121,
+     "CBSE": 188,
      "CUET-UG": 52,
      "IAT": 5,
      "IIT": 19,
@@ -50335,7 +51021,7 @@
    "12M24": {
     "exams": {
      "AIEEE": 31,
-     "CBSE": 139,
+     "CBSE": 191,
      "CUET-UG": 147,
      "IAT": 10,
      "IIT": 32,
@@ -50354,7 +51040,7 @@
    },
    "12M25": {
     "exams": {
-     "CBSE": 96,
+     "CBSE": 135,
      "CUET-UG": 99,
      "IAT": 1,
      "ISC": 8,
@@ -50440,7 +51126,7 @@
    "JEE Main": 1105,
    "KCET": 15
   },
-  "pyq_questions": 12877,
+  "pyq_questions": 13600,
   "topic_levels": {
    "JM-11M1.10": {
     "L1": 1,

@@ -147,7 +147,7 @@ CUET = ('CUET', 'CUET-UG', 'cuet', 'The Common University Entrance Test for DU, 
   'CUET-UG, the Common University Entrance Test (UG), is conducted by the National Testing Agency (NTA) for admission to undergraduate programmes of the University of Delhi, BHU, JNU, Allahabad University and many other central, state and private universities. Mathematics is one of its domain subjects.')
 CUET_IN = [CUET] if CUET[0] in STATS else []   # CUET-UG analysis pages exist once its papers are in the stats
 BANK_EXAMS = EXAMS + CUET_IN   # every exam with questions in the bank
-CBSE = ('CBSE', 'CBSE Class 12', 'cbse', 'The Class 12 Mathematics board papers of 2026 (all 16 sets) and 2025 (19 sets).',
+CBSE = ('CBSE', 'CBSE Class 12', 'cbse', 'The Class 12 Mathematics board papers of 2026 (all 16 sets), 2025 (19 sets) and 2024 (16 sets).',
   'The CBSE Class 12 board examination is conducted by the Central Board of Secondary Education (CBSE). Its Mathematics paper (code 041) has 38 questions in five sections: 80 marks in three hours, with no negative marking.')   # exam page since v1233; no paper wise page: has_page()
 ISC = ('ISC', 'ISC Class 12', 'isc', 'The Class 12 Mathematics board papers of CISCE schools (2020 and 2023 to 2026), with the Improvement papers.',
   'The ISC (Indian School Certificate) is the Class 12 board examination of the Council for the Indian School Certificate Examinations (CISCE). Its Mathematics paper (code 860) carries 80 marks in three hours, and project work carries 20 more.')
