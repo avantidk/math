@@ -163,7 +163,9 @@ class Toon(Person):
             if st in('pony','bun'): 
                 t0=on(math.pi,.55,.020)
                 if st=='bun': L.append(ell(on(math.pi,.80,.060),(.072,.066,.068))); s.tie=join([limb([on(math.pi,.80,.022)+rot(on(math.pi,.80),a)@(n_(np.cross(on(math.pi,.80),LEFT))*.050) for a in np.linspace(0,6.283,17)],[.011,.011],8,sm=.5,sub=2)])
-        hb('hair',bake(L,.0065,5,.5),hm); s.tails=[]
+        hv=bake(L,.0065,5,.5)
+        if s.c.get('flat'): w=np.clip((hv[0][:,2]-.0)/.07,0,1)[:,None]; hv=(hv[0]*(1-.17*s.c['flat']*w),hv[1])   # under a helmet or a hat
+        hb('hair',hv,hm); s.tails=[]
         def tail(root,pts,w,name):   # hangs down whatever the head does; pts relative to the root
             P=np.array([root+np.array(p) for p in pts]); v,f=bake([limb(P,w,16,sm=.5)],.007,3); o=s.rigid(name,(v,f),hm); s.tails.append((o,(np.asarray(root)*s.big+s.cen)))
         ring=lambda c,ax,R,w:limb([np.asarray(c)+rot(ax,a)@(n_(np.cross(ax,[1,.2,.1]))*R) for a in np.linspace(0,6.283,17)],[w,w],8,sm=.5,sub=2)

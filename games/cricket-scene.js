@@ -1,18 +1,19 @@
-/* Cricket Run Chase: the picture, seen from behind the bowler like on television. People, field and crowd are rendered pictures (see .github/scripts/tug/README.md);
+/* Cricket Run Chase: the picture, seen from behind the bowler like on television. The people and the stand are pictures rendered from our own 3D cartoon models
+   (.github/scripts/tug/README.md; cartoon look since v1254, owner's order); sky, grass and pitch are drawn here;
    this file plays one ball at a time: run-up, delivery, shot (or wicket), umpire's signal, joy.
    new CricketScene(canvas, {a:{kind,col}, b:{kind,col}}) ; bat = 'a' | 'b' (who bats). play(what, hit) : what = 6 | 4 | 2 | 1 | 'w' (wicket) | 0 (beaten, no run);
    hit() is called when bat (or stumps) and ball meet; the returned promise ends when the next ball can come. finish(side | 'd'), reset(), start(), stop().
    World in metres: x to the right, y away from the camera (0 = the batter's crease, -18.9 = the bowler's stumps), z up. */
 (function () {
 'use strict';
-const TAU = Math.PI * 2, ART = window.CRICKET_ART, { clamp, lerp, mod, mixc, rnd, canvas, person, far, FANS } = window.AvantiKit, img = n => window.AvantiKit.img(n), dye = (n, c) => window.AvantiKit.dye(n, c);
-const VIEW = ART.view, D = VIEW.D, E = VIEW.eye, BIG = 1.36;   /* people, stumps and ball are drawn larger than the field, so that a whole class sees them */
-const TEAM = { boys: { bat: ['bat-b0', 'bat-b2'], bowl: ['bowl-b1'], keep: 'keep-b3' }, girls: { bat: ['bat-g0', 'bat-g3'], bowl: ['bowl-g2'], keep: 'keep-g1' }, mix: { bat: ['bat-b0', 'bat-g0', 'bat-b2', 'bat-g3'], bowl: ['bowl-b1', 'bowl-g2'], keep: 'keep-g1' }, bot: { bat: ['bat-b0'], bowl: ['bowl-r0'], keep: 'keep-r0' } };
+const TAU = Math.PI * 2, ART = window.CRICKET_ART, { clamp, lerp, mod, mixc, canvas } = window.AvantiKit, img = n => window.AvantiKit.img(n), dye = (n, c) => window.AvantiKit.dye(n, c);
+const D = 63, E = 5.2, WALL = 20.6, STAND = 2.45, BIG = 1.36;   /* people, stumps and ball are drawn larger than the field, so that a whole class sees them; WALL = where the grass ends, STAND = height of the stand on the screen (m at the batter) */
+const TEAM = { boys: { bat: ['bat-b0', 'bat-b2'], bowl: ['bowl-b1'], keep: 'keep-b3' }, girls: { bat: ['bat-g0', 'bat-g3'], bowl: ['bowl-g2'], keep: 'keep-g1' }, mix: { bat: ['bat-b0', 'bat-g0', 'bat-b2', 'bat-g3'], bowl: ['bowl-b1', 'bowl-g2'], keep: 'keep-g1' }, bot: { bat: ['bat-b2'], bowl: ['bowl-b1'], keep: 'keep-b3' } };
 const REL = 1.5, FLY = .72, HIT = REL + FLY;   /* seconds: the ball leaves the hand, meets the bat */
 const LEN = { 6: 5.2, 4: 4.6, 2: 3.9, 1: 3.7, w: 5.2, 0: 3.6 };
 
 function CricketScene(cv, o) {
-  this.cv = cv; this.g = cv.getContext('2d'); this.o = o; this.t = 0; this.on = false; this.calm = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); this.pad = 0; this.bat = 'a'; this.reset(); this.size();
+  this.cv = cv; this.g = cv.getContext('2d', { alpha: false }); this.o = o; this.t = 0; this.on = false; this.calm = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); this.pad = 0; this.bat = 'a'; this.reset(); this.size();
 }
 const P = CricketScene.prototype;
 P.reset = function () { this.ball = null; this.wk = { a: 0, b: 0 }; this.over = 0; this.parts = []; this.cheer = { a: .1, b: .1 }; this.end = null; this.endT = 0; this.dress(); };
@@ -25,15 +26,14 @@ P.dress = function () {
   this.man = this.man || {}; const again = () => { if (!this.on) this.draw(); };
   Object.keys(who).forEach(r => { const k = who[r].join(), m = this.man[r]; if (m && m.k === k) return; const n = this.man[r] = { k, art: ART.men[who[r][0]], sheet: m && m.role === who[r][0] ? m.sheet : null, role: who[r][0], px: ART.fine && ART.fine[who[r][0]] }; dye('cricket/' + who[r][0], who[r][1]).then(c => { if (this.man[r] === n) { n.sheet = c; again(); } }).catch(() => {}); });
   T.bat.forEach(n => dye('cricket/' + n, o[b].col).catch(() => {}));   /* ready before they are needed */
-  img('cricket/field').then(i => { if (this.plate !== i) { this.plate = i; this.back = null; again(); } }).catch(() => {});
-  if (!this.fans) Promise.all(FANS.map(c => dye('tug/crowd', c))).then(v => { this.fans = v; this.crowdT = -1; again(); }).catch(() => {});
+  if (!this.s0) { img('relay/stand0').then(i => { this.s0 = i; again(); }).catch(() => {}); img('relay/stand1').then(i => { this.s1 = i; again(); }).catch(() => {}); }
 };
 P.size = function () {
-  const r = this.cv.getBoundingClientRect(); if (!r.width || !r.height) return; const d = Math.min(window.devicePixelRatio || 1, r.width > 1500 ? 1.5 : 2), W = this.W = r.width, H = this.H = r.height; this.d = d; this.cv.width = Math.round(W * d); this.cv.height = Math.round(H * d);
-  const off = (W > 900 ? 0 : this.pad), room = H - off; this.k = Math.min(Math.min(room, this.cap || room) / 4.95, W / 5); this.gy = room - this.k * 2.05; this.mx = W * (this.mid || .5); this.back = null; this.crowdT = -1; if (!this.on) this.draw();
+  const r = this.cv.getBoundingClientRect(); if (!r.width || !r.height) return; const d = window.AvantiKit.speed.scale(r.width, r.height), W = this.W = r.width, H = this.H = r.height; this.d = d; this.cv.width = Math.round(W * d); this.cv.height = Math.round(H * d);
+  const off = (W > 900 ? 0 : this.pad), room = H - off; this.k = Math.min(Math.min(room, this.cap || room) / 4.95, W / 5); this.gy = room - this.k * 2.05; this.mx = W * (this.mid || .5); this.back = null; if (!this.on) this.draw();
 };
 P.at = function (x, y, z) { const s = D / (D + y); return [this.mx + x * s * this.k, this.gy - (E + (z - E) * s) * this.k, s * this.k]; };
-P.start = function () { if (this.on) return; this.on = true; let last = performance.now(); const f = now => { if (!this.on) return; const dt = Math.min(.05, (now - last) / 1000); last = now; this.step(dt); this.draw(); this.raf = requestAnimationFrame(f); }; this.raf = requestAnimationFrame(f); };
+P.start = function () { window.AvantiKit.play(this); };
 P.stop = function () { this.on = false; cancelAnimationFrame(this.raf); };
 P.finish = function (s) { this.end = s; this.endT = 0; this.ball = null; if (s !== 'd') this.cheer[s] = 1; };
 
@@ -90,27 +90,30 @@ P.frames = function () {
 
 /* ---------- field and crowd ---------- */
 P.ground = function () {
-  const c = canvas(this.cv.width, this.cv.height), g = c.getContext('2d'), W = this.W, H = this.H, k = this.k, f = this.plate, w = VIEW.w * k, h = (VIEW.top + VIEW.low) * k, y = this.gy - VIEW.top * k, x0 = this.mx - w / 2; g.scale(this.d, this.d); g.imageSmoothingQuality = 'high';
-  if (y > 0) { const q = g.createLinearGradient(0, 0, 0, y + 2); q.addColorStop(0, VIEW.sky[0]); q.addColorStop(1, VIEW.sky[1]); g.fillStyle = q; g.fillRect(0, 0, W, y + 2); }
-  g.drawImage(f, x0, y, w, h); for (let i = 1; x0 - (i - 1) * w > 0 || x0 + i * w < W; i++) [-1, 1].forEach(s => { g.save(); g.translate(s < 0 ? x0 - (i - 1) * w : x0 + i * w, y); if (i % 2) g.scale(-1, 1); g.drawImage(f, (s < 0) === (i % 2 === 1) ? 0 : -w, 0, w, h); g.restore(); });
-  if (y + h < H) { g.fillStyle = VIEW.grass; g.fillRect(0, y + h - 1, W, H); }
-  far(c, (this.gy - ART.board[1] * k) * this.d, this.d); this.back = c; const r = rnd(41); this.seats = []; ART.rows.slice().reverse().forEach(o => { const s = D / (D + o.y), gap = .55 * s; for (let i = -Math.ceil(Math.max(this.mx, W - this.mx) / k / gap) - 1, e = -i; i <= e; i++) { const q = r(), a = r(), b = r(), z = r(); if (q < .07) continue; const x = this.mx + (i + (z - .5) * .3) * gap * k; this.seats.push({ x, s, y: this.gy - (E + (o.z - E) * s) * k, who: a * 12 | 0, c: b * 4 | 0, p: q * 40, v: z }); } });
+  const c = canvas(this.cv.width, this.cv.height), g = c.getContext('2d'), W = this.W, H = this.H, k = this.k, foot = this.at(0, WALL, 0)[1], fill = (a, b, l) => { const q = g.createLinearGradient(0, a, 0, b); l.forEach((v, i) => q.addColorStop(i / (l.length - 1), v)); g.fillStyle = q; g.fillRect(0, a, W, b - a); }; g.scale(this.d, this.d);
+  fill(0, foot, ['#38a8f5', '#7fd0ff', '#d8f3ff']); const sx = W * .14, sy = Math.max(k * .4, (foot - STAND * k) * .5), R = k * .3, q = g.createRadialGradient(sx, sy, R * .5, sx, sy, R * 5); q.addColorStop(0, 'rgba(255,246,190,.95)'); q.addColorStop(1, 'rgba(255,246,190,0)'); g.fillStyle = q; g.fillRect(0, 0, W, foot); g.fillStyle = '#fff3b0'; g.beginPath(); g.arc(sx, sy, R, 0, TAU); g.fill();
+  g.fillStyle = 'rgba(214,236,255,.26)'; g.fillRect(0, 0, W, foot);
+  fill(foot - 1, H, ['#5dbb40', '#7ddb55', '#8be561']); const quad = (x1, x2, y1, y2, col) => { g.fillStyle = col; g.beginPath(); [[x1, y1], [x2, y1], [x2, y2], [x1, y2]].forEach((p, i) => { const a = this.at(p[0], p[1], 0); if (i) g.lineTo(a[0], a[1]); else g.moveTo(a[0], a[1]); }); g.fill(); };
+  const w = W / k * .9 + 4; for (let y = -45; y < WALL; y += 6) quad(-w, w, y, Math.min(WALL, y + 3), 'rgba(20,110,30,.12)');
+  g.strokeStyle = '#fff'; g.lineWidth = Math.max(2, k * .035); { const a = this.at(-w * 2, WALL - 1.6, .1), b = this.at(w * 2, WALL - 1.6, .1); g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); }   /* the boundary rope */
+  /* the pitch with its creases */
+  const PW = 1.42 * BIG; quad(-PW, PW, -21.5, 2.6, '#e3bd84'); quad(-PW * .42, PW * .42, -21.5, 2.6, 'rgba(255,240,205,.35)'); [[0, 1], [1.22, .95], [-17.7, 1], [-18.9, .95]].forEach(v => quad(-1.32 * BIG * v[1], 1.32 * BIG * v[1], v[0] - .06, v[0] + .12, '#fff')); [-1, 1].forEach(s => { quad(s * .98 * BIG - .04, s * .98 * BIG + .04, 0, 2.2, '#fff'); quad(s * .98 * BIG - .04, s * .98 * BIG + .04, -20.4, -17.7, '#fff'); });
+  this.back = c;
 };
-P.crowd = function () {   /* 12 times a second on its own canvas */
-  const q = .62, cw = Math.round(this.W * q), chh = Math.round(this.H * q), c = this.crowdCv && this.crowdCv.width === cw && this.crowdCv.height === chh ? this.crowdCv : (this.crowdCv = canvas(cw, chh)), g = c.getContext('2d'), t = this.t, K = ART.crowd, U = VIEW.u, W = this.W, k = this.k; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height); g.setTransform(q, 0, 0, q, 0, 0);
-  this.seats.forEach(p => {
-    const ch = this.calm ? 0 : this.cheer[p.x < W / 2 ? 'a' : 'b'], beat = mod(t * (1.6 + p.v) + p.p, 1); let f = 0, up = 0; if (ch > .4 + p.v * .4) { f = p.v < .45 ? 3 + (beat * 2 | 0) : p.v < .75 ? 1 + (beat * 4 | 0) % 2 : 5; up = 1; } else if (ch > .3 || mod(t * .11 + p.p, 1) < .16) f = p.v < .7 ? 1 + (beat * 4 | 0) % 2 : 0;
-    p.up = lerp(p.up || 0, up, .35); const s = p.s * k * U, h = K.h * s, w = h * K.w / K.ph; g.drawImage(this.fans[p.c], f * K.w, p.who * K.ph, K.w, K.ph, p.x - w / 2, p.y - (K.z0 + K.h - 24 * (1 - p.up) + (up ? Math.abs(Math.sin(beat * Math.PI)) * 3 : 0)) * s, w, h);
-  });
-  const top = ART.board[0], low = ART.board[1], dy = this.gy - top * k; g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(236,243,250,.4)'; g.fillRect(0, 0, W, this.H); g.globalCompositeOperation = 'source-over'; g.drawImage(this.back, 0, dy * this.d, this.cv.width, (top - low) * k * this.d, 0, dy, W, (top - low) * k);   /* the boards stand in front of them */
+/* the stand: a strip that repeats; the half of the team that has scored cheers: its bays change between two pictures */
+P.crowd = function () {
+  const s = this.s0; if (!s || !this.s1) return; const g = this.g, k = this.k, W = this.W, t = this.t, S = ART.strip, hh = STAND * k, w = s.width * hh / s.height, B = 4, foot = this.at(0, WALL, 0)[1], y0 = foot - hh + hh * S.foot;
+  const Q = this.st0 && this.st0.at === this.d + '/' + k ? this.st0 : (this.st0 = Object.assign(window.AvantiKit.stand(s, this.s1, w, hh, this.d, S, 'CRICKET RUN CHASE'), { at: this.d + '/' + k }));
+  for (let x = this.mx - w / 2 - Math.ceil((this.mx - w / 2) / w) * w; x < W; x += w) for (let b = 0; b < B; b++) { const bx = x + b * w / B; if (bx > W || bx + w / B < 0) continue; const ch = this.calm ? 0 : this.cheer[bx + w / B / 2 < W / 2 ? 'a' : 'b'], up = ch > .4 ? Math.sin(t * 7 + b * 2.1) > 0 : ch > .05 && Math.sin(t * 2 + b * 2.1) > .55, im = up ? Q.b : Q.a, sw = im.width / B; g.drawImage(im, b * sw, 0, sw, im.height, bx, y0, w / B + .6, hh); }
+  for (let x = this.mx - Q.bw * .75 - Math.ceil((this.mx - Q.bw * .75) / Q.bw) * Q.bw; x < W; x += Q.bw) g.drawImage(Q.board, x, y0 + hh * S.board[0], Q.bw + .6, Q.bh);
 };
 
 /* ---------- one picture ---------- */
 P.draw = function () {
-  if (!this.W) return; const g = this.g, W = this.W; g.setTransform(1, 0, 0, 1, 0, 0); if (!this.plate) { g.fillStyle = '#7fa9c9'; g.fillRect(0, 0, this.cv.width, this.cv.height); return; }
-  if (!this.back) this.ground(); g.drawImage(this.back, 0, 0); if (this.fans) { if (this.crowdT < 0 || this.t - this.crowdT > .08 || this.t < this.crowdT) { this.crowdT = this.t; this.crowd(); } g.drawImage(this.crowdCv, 0, 0, this.cv.width, this.cv.height); }
-  g.setTransform(this.d, 0, 0, this.d, 0, 0); g.imageSmoothingQuality = 'high'; const F = this.frames(), b = this.ball, pos = b && this.where(b), M = this.man;
-  const man = (m, f, x, y) => { if (!m.sheet) return; const r = m.art[f] || m.art[0], a = this.at(x, y, 0), q = a[2] * BIG / (m.px || ART.px); person(g, m.sheet, r, a[0] + r[4] * q, a[1] + r[5] * q, r[2] * q, r[3] * q, Math.max(1.3, Math.min(2.2, a[2] / 42))); };
+  if (!this.W) return; const g = this.g, W = this.W; g.setTransform(1, 0, 0, 1, 0, 0);
+  if (!this.back) this.ground(); g.drawImage(this.back, 0, 0);
+  g.setTransform(this.d, 0, 0, this.d, 0, 0); this.crowd(); g.imageSmoothingQuality = window.AvantiKit.speed.weak ? 'low' : 'medium'; const F = this.frames(), b = this.ball, pos = b && this.where(b), M = this.man;
+  const man = (m, f, x, y) => { if (!m.sheet) return; const r = m.art[f] || m.art[0], a = this.at(x, y, 0), q = a[2] * BIG / (m.px || ART.px); const z = m.sheet.z || 1; g.drawImage(m.sheet, r[0] * z, r[1] * z, r[2] * z, r[3] * z, a[0] + r[4] * q, a[1] + r[5] * q, r[2] * q, r[3] * q); };
   const L = [[9.4, () => man(M.keep, F.keep, 1.15, 9.4)], [5, () => man(M.ump, F.ump, Math.min(3.9, (W - this.mx) / this.k - .8), 5)], [1.22, () => this.stumps(b && b.sticks)], [0, () => man(M.bat, F.bat, .12, 0)], [F.by, () => man(M.bowl, F.bowl, -1.12, F.by)]];
   if (pos) { if (!this.calm) { b.trail.push(pos); if (b.trail.length > 7) b.trail.shift(); } L.push([pos[1] - .01, () => this.drawBall(b, pos)]); }
   L.sort((p, q) => q[0] - p[0]).forEach(l => l[1]());

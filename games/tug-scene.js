@@ -5,7 +5,7 @@
    1 unit = 1.54 cm; k = screen pixels in a unit; gy = the grass line the players stand on. */
 (function () {
 'use strict';
-const TAU = Math.PI * 2, STEP = 27, WIN = 5, ROPE = 57.7, GAP = 74, ART = window.TUG_ART, { clamp, lerp, mod, mixc, canvas } = window.AvantiKit, img = n => window.AvantiKit.img(n), dye = (n, c) => window.AvantiKit.dye('tug/' + n, c, true);
+const TAU = Math.PI * 2, STEP = 27, WIN = 5, ROPE = 57.7, GAP = 74, ART = window.TUG_ART, { clamp, lerp, mod, mixc, canvas } = window.AvantiKit, img = n => window.AvantiKit.img(n), dye = (n, c) => window.AvantiKit.dye('tug/' + n, c);
 const TEAM = { boys: [['b0', 'b1', 'b2', 'b3'], ['b3', 'b2', 'b0', 'b1']], girls: [['g0', 'g1', 'g2', 'g3'], ['g3', 'g2', 'g0', 'g1']], mix: [['b0', 'g0', 'b1', 'g1'], ['g3', 'b3', 'g2', 'b2']], bot: [['b1', 'g2', 'b3', 'g3'], ['b1', 'g2', 'b3', 'g3']] };
 
 function TugScene(cv, o) {

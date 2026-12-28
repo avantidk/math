@@ -1,10 +1,1 @@
-CAST={
-'b0':dict(g='male',h=1.72,age=.43,skin='#a87a5e',hair='#120d0b',style='short',seed=1,shoe='#e9e9ec',shoe2='#c23b2e',mus=.6),
-'b1':dict(g='male',h=1.76,age=.46,skin='#845a44',hair='#0d0a09',style='curly',seed=3,shoe='#2b2f38',shoe2='#d8dade',mus=.7,wei=.5),
-'b2':dict(g='male',h=1.70,age=.41,skin='#bb8f70',hair='#17100c',style='crop',seed=4,shoe='#3b6fb5',shoe2='#f1f1f1',wei=.68,race={'caucasian':.7,'asian':.2,'african':.1}),
-'b3':dict(g='male',h=1.78,age=.47,skin='#97694f',hair='#120d0b',style='side',seed=6,shoe='#f0f0f0',shoe2='#1f4e9e',mus=.65,band=1,race={'caucasian':.45,'asian':.35,'african':.2}),
-'g0':dict(g='female',h=1.63,age=.43,skin='#b98a6c',hair='#140d0a',style='pony',seed=2,band=1,shoe='#efeff1',shoe2='#d3477f'),
-'g1':dict(g='female',h=1.60,age=.42,skin='#bd9274',hair='#17100c',style='braid',seed=5,shoe='#f3f3f3',shoe2='#6a49b8',race={'caucasian':.7,'asian':.2,'african':.1}),
-'g2':dict(g='female',h=1.66,age=.45,skin='#95694f',hair='#100b09',style='bob',seed=7,shoe='#30343c',shoe2='#f0f0f0',wei=.52),
-'g3':dict(g='female',h=1.68,age=.46,skin='#ad7e62',hair='#140e0b',style='bun',seed=8,band=1,shoe='#e6e6ea',shoe2='#1f8f84',mus=.65,race={'caucasian':.5,'asian':.35,'african':.15}),
-'r0':dict(g='male',h=1.76,age=.5,skin='#b98058',hair='#17100c',style='crop',seed=4,bot=1,shoe='#3a4150',shoe2='#19d3e6',mus=.75)}
+from toon import CAST

@@ -1,6 +1,6 @@
 """Cricket Run Chase: batters, bowlers, keeper. usage: cricket.py <name> [frames]   names: bat-b0 bat-g0 bowl-b1 bowl-g2 bowl-r0 keep-b3"""
 import sys,os,time; sys.path.insert(0,'.')
-from people import *
+from toon import *
 from stage import *
 from cast import CAST
 import play
@@ -51,22 +51,22 @@ def kit(p,who):
     H=p.head; k=p.k; wh,_,_=mat('pad',(.80,.80,.78),.6); gl,_,_=mat('glove',(.82,.82,.80),.7); steel,_,_=mat('steel',(.35,.36,.38),.35,Metallic=.8); ht,_,_=mat('helm',(.60,.60,.60),.3); dk,_,_=mat('dark',(.05,.05,.06),.6)
     for sd in 'lr':
         kn=H['calf_'+sd]; an=H['foot_'+sd]
-        shell(p,'pad',f'calf_{sd}',an+(kn-an)*.02+UP*.01,kn+UP*.10*k,.078,.092,wh,2.5,.10,off=(0,.012,0)); shell(p,'kneeroll',f'calf_{sd}',kn-UP*.04,kn+UP*.055,.106,.108,wh,2.3,.02,mm=5,off=(0,.008,0))
+        shell(p,'pad',f'calf_{sd}',an+(kn-an)*.02+UP*.01,kn+UP*.10*k,.084,.098,wh,2.5,.10,off=(0,.012,0)); shell(p,'kneeroll',f'calf_{sd}',kn-UP*.04,kn+UP*.055,.110,.112,wh,2.3,.02,mm=5,off=(0,.008,0))
         for q in(.25,.6): c=an+(kn-an)*q; tube(p,'strap',f'calf_{sd}',[c+np.array([math.sin(a)*.074,-math.cos(a)*.074+.012,0]) for a in np.linspace(1.1,5.18,16)],.007,dk)
         m1=H['middle_01_'+sd]; h=H['hand_'+sd]; d=n_(m1-h); x=n_(H['pinky_01_'+sd]-H['index_01_'+sd]); ax=np.stack([x,np.cross(d,x),d],1)
-        ball_(p,'glove','hand_'+sd,h+(m1-h)*.62,(.056,.036,.072),gl,axes=ax); ball_(p,'cuff','lowerarm_'+sd,h-d*.018,(.044,.044,.045),gl)
+        ball_(p,'glove','hand_'+sd,h+(m1-h)*.62,(.066,.046,.080),gl,axes=ax); ball_(p,'cuff','lowerarm_'+sd,h-d*.018,(.054,.054,.048),gl)
         for fi in('index','middle','ring','pinky'):
-            for j in(1,2): a,b=H[f'{fi}_0{j}_{sd}'],H[f'{fi}_0{j+1}_{sd}']; ball_(p,'fing',f'{fi}_0{j}_{sd}',(a+b)/2,(.0145,.0145,np.linalg.norm(b-a)*.62),gl,axes=frame(b-a,x)[:,[1,2,0]],n=12,mm=8)
+            for j in(1,2): a,b=H[f'{fi}_0{j}_{sd}'],H[f'{fi}_0{j+1}_{sd}']; ball_(p,'fing',f'{fi}_0{j}_{sd}',(a+b)/2,(.0190,.0190,np.linalg.norm(b-a)*.62),gl,axes=frame(b-a,x)[:,[1,2,0]],n=12,mm=8)
     if who!='bowl':
-        cen=np.array([0,(p.yb+p.yf)/2+.004,p.eye[2]+.030*k]); rx=.098; ry=(p.yb-p.yf)/2+.026; rz=p.top-cen[2]+.028
-        ball_(p,'helmet','head',cen,(rx,ry,rz),ht,cut=lambda d: d[2]>-.02 or (d[1]>-.05 and d[2]>-.72),tint=1,n=44,mm=30)
+        cen=np.array([0,(p.yb+p.yf)/2+.006,p.eye[2]+.052]); rx=HX*p.big+.020; ry=(p.yb-p.yf)/2+.024; rz=p.top-cen[2]+.030
+        ball_(p,'helmet','head',cen,(rx,ry,rz),ht,cut=lambda d: d[2]>.02 or (d[1]>-.02 and d[2]>-.62),tint=1,n=44,mm=30)
         pv=[];pf=[]
         for i,a in enumerate(np.linspace(-1.15,1.15,17)):
             for r in(.98,1.40): pv.append([cen[0]+math.sin(a)*rx*(r if r<1 else 1.06),cen[1]-math.cos(a)*ry*r,cen[2]+.004-.018*(r>1)])
             if i: pf.append([2*i-2,2*i,2*i+1,2*i-1])
         Wb=np.zeros((34,len(ORDER))); Wb[:,ORDER.index('head')]=1; o=p.add('peak',np.array(pv),pf,Wb,[ht]); o.modifiers.new('t','SOLIDIFY').thickness=.006; o.pass_index=1
-        for z in(-.045,-.068,-.091,-.114): tube(p,'grill','head',[cen+np.array([math.sin(a)*(rx+.004),-math.cos(a)*(ry+.030),z*k]) for a in np.linspace(-1.45,1.45,20)],.0032,steel)
-        for a in(-.5,.5): tube(p,'grill','head',[cen+np.array([math.sin(a)*(rx+.004),-math.cos(a)*(ry+.030),z*k]) for z in(-.02,-.06,-.114)],.0032,steel)
+        for z in(-.118,-.158,-.198,-.236): tube(p,'grill','head',[cen+np.array([math.sin(a)*(rx+.004),-math.cos(a)*(ry+.022),z]) for a in np.linspace(-1.45,1.45,20)],.0050,steel)
+        for a in(-.5,.5): tube(p,'grill','head',[cen+np.array([math.sin(a)*(rx+.004),-math.cos(a)*(ry+.022),z]) for z in(-.03,-.11,-.236)],.0050,steel)
 class Bat:
     def __init__(s):
         w,nt,b=mat('willow',srgb('#e6c892'),.45); N=nt.nodes; t=N.new('ShaderNodeTexWave'); t.inputs['Scale'].default_value=9; t.inputs['Distortion'].default_value=2; tc=N.new('ShaderNodeTexCoord'); nt.links.new(tc.outputs['Object'],t.inputs[0]); r=N.new('ShaderNodeValToRGB'); r.color_ramp.elements[0].color=(*srgb('#d9b67a'),1); r.color_ramp.elements[1].color=(*srgb('#efd7a8'),1); nt.links.new(t.outputs[0],r.inputs[0]); nt.links.new(r.outputs[0],b.inputs['Base Color'])
@@ -102,7 +102,7 @@ def batter(p):
     MI=P([.20,.05,.77],-.45,[.30,-.34,.94],[.12,-.20,-1],[1,-.1,0],[.56,-.02],[-.21,.02],tw=.1,rp=-.2,nod=.25,mood='drag')
     LK=P([.06,.05,.84],-.10,[.10,-.32,.92],[.10,-.35,-1],[1,-.1,0],[.40,-.02],[-.20,.02],tw=-.2,hy=-.9,mood='drag',nod=.1)
     SD=P([.02,.04,.885],-.12,[.05,-.28,.84],[.30,-.35,-1],[1,-.1,0],[.16,-.02],[-.14,.02],tw=.2,yaw=.5,hy=.5,mood='fall',nod=.55)
-    J =lambda z:dict(P([.0,.03,.885],.02,[.16,-.12,1.0],[0,0,-1],[1,0,0],[.17,-.02],[-.14,.02],hy=.45,yaw=.95,mood='joy',nod=-.15),one=dict(r=[-.30,-.12,(1.86+z)*k],l=[.30,-.10,(1.82+z)*k]))
+    J =lambda z:dict(P([.0,.03,.885],.02,[.16,-.12,1.0],[0,0,-1],[1,0,0],[.17,-.02],[-.14,.02],hy=.45,yaw=.95,mood='joy',nod=-.15),one=dict(r=[-.50,-.02,(1.72+z)*k],l=[.52,.12,(1.66+z)*k]))
     return dict(S=S,S2=S2,BL=BL,DN=DN,HT=HT,TH=TH,FN=FN,PU=PU,MI=MI,LK=LK,SD=SD,J0=J(0),J1=J(.10))
 BAT=([('S',0),('S2',0)],)
 def batframes(p):
@@ -147,11 +147,11 @@ def keeper(p):
     S=dict(hip=[0,.0,.89*k],slean=-.05,plean=-.02,nod=.25,mood='calm',foot_l=dict(p=[.15,0,fz],out=.25),foot_r=dict(p=[-.15,0,fz],out=.25),hand_l=op(.30,-.10,.86),hand_r=op(-.30,-.10,.86))
     return [C,mixp(C,M,.5),M,T,j(0),j(.10),j(.18),S]
 def hat(p):
-    k=p.k; st,_,_=mat('straw',srgb('#efe9da'),.8); cen=np.array([0,(p.yb+p.yf)/2,p.eye[2]+.055*k]); ry=(p.yb-p.yf)/2+.016
-    ball_(p,'crown','head',cen,(.092,ry,p.top-cen[2]+.016),st,cut=lambda d:d[2]>-.05,n=40); pv=[];pf=[]
+    k=p.k; st,_,_=mat('straw',srgb('#efe9da'),.8); cen=np.array([0,(p.yb+p.yf)/2,p.eye[2]+.075]); ry=(p.yb-p.yf)/2+.016
+    ball_(p,'crown','head',cen,(HX*p.big+.012,ry,p.top-cen[2]+.018),st,cut=lambda d:d[2]>-.05,n=40); pv=[];pf=[]
     for i in range(49):
         a=2*math.pi*i/48
-        for r,z in((.97,0),(1.65,-.012)): pv.append([cen[0]+math.sin(a)*.092*r,cen[1]-math.cos(a)*ry*(r if r<1 else 1.5),cen[2]+z])
+        for r,z in((.97,0),(1.42,-.012)): pv.append([cen[0]+math.sin(a)*(HX*p.big+.012)*r,cen[1]-math.cos(a)*ry*(r if r<1 else 1.38),cen[2]+z])
         if i: pf.append([2*i-2,2*i,2*i+1,2*i-1])
     Wb=np.zeros((98,len(ORDER))); Wb[:,ORDER.index('head')]=1; p.add('brim',np.array(pv),pf,Wb,[st]).modifiers.new('t','SOLIDIFY').thickness=.006
 def umpire(p):
@@ -164,27 +164,29 @@ PXM=int(os.environ.get('PXM','150'))
 if __name__=='__main__':
     nm=sys.argv[1]; role,who=nm.split('-'); G=R0(FACE[role]); os.makedirs('fr/'+nm,exist_ok=True)
     X=1.35; Z0,Z1=-.22,2.98 if role=='bat' else 2.52
-    c=cam(2*X,Z1-Z0,(0,0,(Z1+Z0)/2/math.cos(PITCH)),int((Z1-Z0)*PXM)); sc.render.resolution_x=int(2*X*PXM); c.data.ortho_scale=max(2*X,Z1-Z0); sc.render.threads_mode='FIXED'; sc.render.threads=int(os.environ.get('TH','1')); g=lights()
+    c=cam(2*X,Z1-Z0,(0,0,(Z1+Z0)/2/math.cos(PITCH)),int((Z1-Z0)*PXM)); sc.render.resolution_x=int(2*X*PXM); c.data.ortho_scale=max(2*X,Z1-Z0); sc.render.threads_mode='FIXED'; sc.render.threads=int(os.environ.get('TH','1')); look(); g=toonlights()
     cs=dict(CAST[who])
     if role=='ump': cs['pants']='#141519'   # players wear white trousers, the umpire black ones
     if role in('bat','keep') and cs['style'] in('pony','braid','bun'): cs['style']='bob'
-    cs['band']=0 if role in('bat','keep','ump') else cs.get('band',0)
-    p=Person(cs); extra=[]
+    cs['wei']=cs.get('wei',.5)+.1; cs['band']=0 if role in('bat','keep','ump') else cs.get('band',0)
+    cs['flat']=dict(bat=1,keep=1,ump=1.6).get(role,0); p=Toon(cs)
+    extra=[]
     if role in('bat','keep'): kit(p,'bowl' if cs.get('bot') else role)
     if role=='ump': hat(p)
     if role in('bat','keep'):
         for o,*_ in p.objs:
-            if o.name.startswith('hair') and not cs.get('bot'): o.hide_render=cs['g']=='male'
+            if o.name.startswith('hair'): o.hide_render=cs['g']=='male'
     if role=='bat': B=Bat(); extra=[B.o,B.s]
     F=dict(bat=batframes,bowl=bowler,keep=keeper,ump=umpire)[role](p); print(nm,len(F),'frames',flush=True)
     for i in ([int(x) for x in sys.argv[2].split(',')] if len(sys.argv)>2 else range(len(F))):
+        if len(sys.argv)<3 and os.path.exists(f'fr/{nm}/{i:02d}m.png'): continue
         t=time.time(); q=dict(F[i]); q['global']=(G,np.zeros(3),np.zeros(3))
         if role=='bat':
             b=q.pop('bat'); T=np.array(b['T']); d=np.array(b['d'])
             if 'one' in q: o=q.pop('one'); hr=np.array(o['r']); d=n_([-.25,.0,.97]); T=hr-d*.10; q['hand_r']=dict(p=hr.tolist(),grip=d.tolist(),curl=1.3,elbow=[-1,.1,-.3]); q['hand_l']=dict(p=o['l'],curl=1.3,elbow=[1,.1,-.3]); b['f']=[0,-1,.2]
             else: q['hand_l']=dict(p=(T+d*.065).tolist(),grip=d.tolist(),curl=1.35,elbow=[.8,-.5,-.35]); q['hand_r']=dict(p=(T+d*.165).tolist(),grip=d.tolist(),curl=1.35,elbow=[-.9,.35,-.5])
             B.put(T,d,b['f'],G)
-        p.pose(q); render(f'fr/{nm}/{i:02d}.png',int(os.environ.get('SMP','20')))
+        p.pose(q); render(f'fr/{nm}/{i:02d}.png',int(os.environ.get('SMP','12')))
         old=play.masks(p,g,extra); hid=[x[0] for x in p.objs if x[0].name.startswith('pants')]; g.hide_render=True
         for o in hid: o.is_holdout=True
         sc.cycles.use_denoising=False; render(f'fr/{nm}/{i:02d}m.png',4); sc.cycles.use_denoising=True; g.hide_render=False

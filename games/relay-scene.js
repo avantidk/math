@@ -29,7 +29,7 @@ P.load = function () {
 };
 /* the runner in the shirt of the house; only the sheets of this leg and the next are kept, a smart board has little memory */
 P.sheet = function (c, col) {
-  const k = c + col; if (this.pic[k] !== undefined) return this.pic[k]; this.pic[k] = null; K.dye('relay/' + c, col, true).then(s => { if (this.pic[k] !== undefined) this.pic[k] = s; }).catch(() => { delete this.pic[k]; }); return null;
+  const k = c + col; if (this.pic[k] !== undefined) return this.pic[k]; this.pic[k] = null; K.dye('relay/' + c, col).then(s => { if (this.pic[k] !== undefined) this.pic[k] = s; }).catch(() => { delete this.pic[k]; }); return null;
 };
 P.keep = function () { const need = {}; this.hs.forEach((h, i) => { const r = this.R[i]; [r.c, r.next && r.next.c, r.gone && r.gone.c, CAST[i][Math.min(3, this.leg + 1)]].forEach(c => { if (c) need[c + h.col] = 1; }); }); for (const k in this.pic) if (!need[k]) { delete this.pic[k]; K.undye('relay/' + k); } };
 P.size = function () {

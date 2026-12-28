@@ -70,32 +70,16 @@ function img(name) {   /* name = <folder>/<file> */
     const u = '/games/' + name + '.webp'; let n = 0; const go = () => { const i = new Image(); i.onload = () => { if (i.decode) i.decode().then(() => ok(i), () => ok(i)); else ok(i); };   /* unpacked beside the game, not in the middle of a run */ i.onerror = () => { if (++n > 4) { delete got[name]; no(new Error(name)); } else setTimeout(go, 900 * n); }; i.src = window.AVANTI_OFFLINE ? window.AVANTI_OFFLINE.files[u] : u + (V ? '?v=' + V : ''); }; go(); }));
 }
 const canvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
-/* players must stand out clearly from everything behind them (owner's order, 27 Dec 2026): a white line around each player, a pale and slightly blurred background,
-   and nobody in the stand wears a team colour. rim = the solid white shape of a sheet, without the soft shadow on the grass */
-const rims = {};
-function rim(name, s) {
-  if (rims[name]) return rims[name]; const w = s.naturalWidth, h = s.naturalHeight, c = canvas(w, h), g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(s, 0, 0); const D = g.getImageData(0, 0, w, h), a = D.data;
-  for (let i = 0; i < a.length; i += 4) { const v = a[i + 3]; a[i] = a[i + 1] = a[i + 2] = 255; a[i + 3] = v > 235 ? 255 : v > 190 ? (v - 190) * 5.6 : 0; } g.putImageData(D, 0, 0); return (rims[name] = c);
-}
-const AROUND = [[-.8, -.8], [.8, -.8], [.8, .8], [-.8, .8]];
-function person(g, sheet, r, x, y, w, h, e) {   /* r = place of the frame in the sheet, e = width of the white line */
-  if (sheet.rim && e) AROUND.forEach(q => g.drawImage(sheet.rim, r[0], r[1], r[2], r[3], x + q[0] * e, y + q[1] * e, w, h)); g.drawImage(sheet, r[0], r[1], r[2], r[3], x, y, w, h);
-}
-/* c = the finished background, y = where the grass begins (canvas pixels): everything above is far away, so it is paler and out of focus */
-function far(c, y, d) {
-  y = Math.round(y); if (y < 4) return; const g = c.getContext('2d'), q = 1 / (2.2 * d), t = canvas(Math.max(1, c.width * q), Math.max(1, y * q)), u = t.getContext('2d'); u.imageSmoothingQuality = 'high'; u.drawImage(c, 0, 0, c.width, y, 0, 0, t.width, t.height);
-  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.imageSmoothingQuality = 'high'; g.drawImage(t, 0, 0, t.width, t.height, 0, 0, c.width, y); g.fillStyle = 'rgba(236,243,250,.46)'; g.fillRect(0, 0, c.width, y); g.fillStyle = 'rgba(255,255,255,.1)'; g.fillRect(0, y, c.width, c.height); g.restore();
-}
-const FANS = ['#f1efe9', '#c7d3e2', '#e6dcc0', '#b4c0ca'];   /* shirts of the spectators */
+/* players must stand out clearly from everything behind them (owner's order, 27 Dec 2026): the stand is pale, and nobody in it wears a team colour */
 /* the sheet of one person with the shirt in a colour: the shirts are rendered grey, <name>m holds their shape */
 const dyed = {}, order = [];
-function dye(name, col, toon) {   /* toon = the cartoon people: no white line, no brighter shirt */
+function dye(name, col) {
   const key = name + col; if (dyed[key]) return dyed[key];
   if (order.length > 30) order.splice(0, 8).forEach(k => delete dyed[k]); order.push(key);
   return (dyed[key] = Promise.all([img(name), img(name + 'm')]).then(([s, m]) => {
-    const z = toon && speed.weak ? .75 : 1, w = Math.round(s.naturalWidth * z), h = Math.round(s.naturalHeight * z), t = canvas(w, h), g = t.getContext('2d'); g.drawImage(m, 0, 0, w, h); g.globalCompositeOperation = 'source-in'; g.drawImage(s, 0, 0, w, h);
+    const z = speed.weak ? .75 : 1, w = Math.round(s.naturalWidth * z), h = Math.round(s.naturalHeight * z), t = canvas(w, h), g = t.getContext('2d'); g.drawImage(m, 0, 0, w, h); g.globalCompositeOperation = 'source-in'; g.drawImage(s, 0, 0, w, h);
     g.globalCompositeOperation = 'multiply'; g.fillStyle = mixc(col, '#ffffff', .1); g.fillRect(0, 0, w, h); g.globalCompositeOperation = 'destination-in'; g.drawImage(m, 0, 0, w, h); g.globalCompositeOperation = 'source-over';
-    const c = canvas(w, h), q = c.getContext('2d'); c.z = z; q.drawImage(s, 0, 0, w, h); q.drawImage(t, 0, 0); if (!toon && !/crowd/.test(name)) { q.globalCompositeOperation = 'lighter'; q.globalAlpha = .34; q.drawImage(t, 0, 0); q.globalAlpha = .1; q.globalCompositeOperation = 'source-atop'; q.fillStyle = '#fff'; q.fillRect(0, 0, w, h); c.rim = rim(name, s); } return c;
+    const c = canvas(w, h), q = c.getContext('2d'); c.z = z; q.drawImage(s, 0, 0, w, h); q.drawImage(t, 0, 0); return c;
   }).catch(e => { delete dyed[key]; throw e; }));
 }
 
@@ -124,5 +108,5 @@ function stand(s0, s1, w, h, d, strip, title) {
 /* the picture of a person who is not needed any more (key = name + colour) */
 const undye = k => { delete dyed[k]; const i = order.indexOf(k); if (i >= 0) order.splice(i, 1); };
 const dark = c => c !== '#f7c600';   /* white letters on this shirt colour? */
-window.AvantiKit = { DRESS, dark, undye, TEAMS, sides, kits, skin, svg, snd, ac, tone, noise, text, maths, fitMaths, seen, deal, clamp, lerp, mod, mixc, rnd, canvas, img, dye, play, speed, stand, person, far, FANS };
+window.AvantiKit = { DRESS, dark, undye, TEAMS, sides, kits, skin, svg, snd, ac, tone, noise, text, maths, fitMaths, seen, deal, clamp, lerp, mod, mixc, rnd, canvas, img, dye, play, speed, stand };
 })();
