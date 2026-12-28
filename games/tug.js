@@ -4,10 +4,10 @@
    after the last question wins; a level match goes to at most GOLD golden questions. */
 (function () {
 'use strict';
-const d = document, { h, save, scores } = window.AvantiGames, { TEAMS, svg, snd, ac, tone, noise, text, maths, fitMaths, seen, deal } = window.AvantiKit, L = 'ABCD', WIN = window.TugScene.WIN, GOLD = 3, V = (/[?&]v=(\w+)/.exec(d.currentScript.src) || [])[1] || '';
+const d = document, { h, save, scores } = window.AvantiGames, { TEAMS, kits, svg, snd, ac, tone, noise, text, maths, fitMaths, seen, deal } = window.AvantiKit, L = 'ABCD', WIN = window.TugScene.WIN, GOLD = 3, V = (/[?&]v=(\w+)/.exec(d.currentScript.src) || [])[1] || '';
 /* the computer: how often it is right, and when it answers (seconds) */
 const BOT = { easy: ['Easy', .5, 26, 48], medium: ['Medium', .7, 17, 36], hard: ['Hard', .88, 9, 23] };
-const S = { mode: 'teams', team: 'bg', an: '', bn: '', bot: 'medium', exam: '', ch: '', n: 10, sec: 60, next: 'auto' };
+const S = { mode: 'teams', team: 'bg', an: '', bn: '', ca: '', cb: '', bot: 'medium', exam: '', ch: '', n: 10, sec: 60, next: 'auto' };
 try { Object.assign(S, JSON.parse(localStorage.getItem('avanti-tug') || '{}')); } catch (e) { /* first visit */ }
 if (!TEAMS.some(t => t.k === S.team)) S.team = 'bg'; if (!BOT[S.bot]) S.bot = 'medium';
 let DATA = null, prev = null;
@@ -19,27 +19,19 @@ const sfx = {
   time: () => { tone(330, 0, .2, 'triangle', .2); tone(247, .2, .35, 'triangle', .2); }, win: () => { [523, 659, 784, 1047, 784, 1047].forEach((f, i) => tone(f, i * .14, i === 5 ? .7 : .2, 'triangle', .28)); noise(0, 3, 1000, .2); } };
 
 /* ---------- the match settings ---------- */
-const theme = () => TEAMS.find(t => t.k === S.team);
-function sides() {
-  if (S.mode === 'solo') return { a: { name: 'You', kind: 'mix', col: '#2f6fed' }, b: { name: 'Computer', kind: 'bot', col: '#7a4fe0' } };
-  const t = theme(), own = (n, x) => (S.team === 'own' && String(n || '').trim().slice(0, 16)) || x;
-  return { a: { name: own(S.an, t.a[0]), kind: t.a[1], col: t.a[2] }, b: { name: own(S.bn, t.b[0]), kind: t.b[1], col: t.b[2] } };
-}
 const pool = () => DATA ? DATA.q.filter(q => (!S.exam || q[0] === S.exam) && (!S.ch || q[1] === S.ch)) : [];
 function setup() {
   const root = d.getElementById('tugSetup'); if (!root) return;
-  const start = h('button', { type: 'button', class: 'sb sb-gold gm-start', text: 'Start Game', disabled: true, onclick: () => play() }), note = h('p', { class: 'gm-note', role: 'status' }), names = h('div', { class: 'gm-names' }), chSel = h('select', { id: 'tugCh', onchange: () => { S.ch = chSel.value; paint(); } });
+  const start = h('button', { type: 'button', class: 'sb sb-gold gm-start', text: 'Start Game', disabled: true, onclick: () => play() }), note = h('p', { class: 'gm-note', role: 'status' }), chSel = h('select', { id: 'tugCh', onchange: () => { S.ch = chSel.value; paint(); } });
   const group = (label, key, opts, cls) => { const g = h('div', { class: 'gm-seg ' + (cls || ''), role: 'radiogroup', 'aria-label': label }, opts.map(o => h('button', { type: 'button', role: 'radio', 'data-v': String(o[0]), html: o[2] || null, text: o[2] ? null : o[1], onclick: () => { S[key] = o[0]; paint(); } }))); g._k = key; groups.push(g); return h('div', { class: 'gm-f' + (key === 'mode' || key === 'team' ? ' wide' : ''), 'data-f': key }, h('span', { class: 'gm-l', text: label }), g); };
-  const groups = [], chip = t => '<i style="background:' + t.a[2] + '"></i>' + (t.k === 'own' ? 'Your own names' : t.a[0] + ' <em>vs</em> ' + t.b[0]) + '<i style="background:' + t.b[2] + '"></i>';
-  root.textContent = '';
+  const groups = [], chip = t => t.k === 'own' ? 'Make your own teams' : t.a[0] + ' <em>vs</em> ' + t.b[0];
+  const look = kits(S, { a: 'Left team', b: 'Right team' }, () => paint()); root.textContent = '';
   root.append(
     group('Who is playing', 'mode', [['teams', '', '<b>Two teams</b><small>Same screen or smart board</small>'], ['solo', '', '<b>You vs Computer</b><small>Play alone and earn points</small>']], 'big'),
-    group('Teams', 'team', TEAMS.map(t => [t.k, '', chip(t)]), 'chips'), names, group('Computer level', 'bot', Object.keys(BOT).map(k => [k, BOT[k][0]])),
+    group('Teams', 'team', TEAMS.map(t => [t.k, '', chip(t)]), 'chips'), look.node, group('Computer level', 'bot', Object.keys(BOT).map(k => [k, BOT[k][0]])),
     h('div', { class: 'gm-row' }, group('Questions from', 'exam', [['', 'All'], ['CBSE', 'CBSE'], ['ISC', 'ISC'], ['KCET', 'KCET'], ['NDA', 'NDA']]), h('div', { class: 'gm-f' }, h('label', { class: 'gm-l', for: 'tugCh', text: 'Chapter' }), chSel)),
     h('div', { class: 'gm-row' }, group('Number of questions', 'n', [[10, '10'], [15, '15'], [20, '20']]), group('Time for each question', 'sec', [[30, '30 s'], [60, '60 s'], [90, '90 s'], [0, 'No limit']]), group('Next question', 'next', [['auto', 'Automatic'], ['tap', 'When I tap Next']])),
     h('div', { class: 'gm-go' }, start, note));
-  const field = (k, ph) => h('label', {}, h('span', { text: k === 'an' ? 'Left team' : 'Right team' }), h('input', { type: 'text', maxlength: 16, value: S[k] || '', placeholder: ph, oninput: e => { S[k] = e.target.value; keep(); } }));
-  names.append(field('an', 'Team A'), field('bn', 'Team B'));
   const keep = () => { try { localStorage.setItem('avanti-tug', JSON.stringify(S)); } catch (e) { /* optional */ } };
   let was = '';
   function paint() {
@@ -49,8 +41,8 @@ function setup() {
       const n = pool().length; start.disabled = false; note.textContent = n.toLocaleString('en-IN') + ' easy (Level 1) questions ready' + (n < S.n ? '. This match will have ' + n + ' questions.' : '.');
     }
     groups.forEach(g => g.querySelectorAll('button').forEach(b => b.setAttribute('aria-checked', String(b.dataset.v === String(S[g._k])))));
-    root.querySelector('[data-f=team]').hidden = S.mode === 'solo'; names.hidden = S.mode === 'solo' || S.team !== 'own'; root.querySelector('[data-f=bot]').hidden = S.mode !== 'solo';
-    const now = S.mode + S.team; if (prev && now !== was) prev.teams(sides()); was = now; keep();
+    root.querySelector('[data-f=team]').hidden = S.mode === 'solo'; look.paint(); root.querySelector('[data-f=bot]').hidden = S.mode !== 'solo';
+    const T = window.AvantiKit.sides(S), now = S.mode + S.team + T.a.col + T.b.col; if (prev && now !== was) prev.teams(T); was = now; keep();
   }
   paint(); note.textContent = 'Loading the questions…';
   const load = () => (window.AVANTI_OFFLINE ? Promise.resolve(window.AVANTI_OFFLINE.json) : fetch('/games/l1.json' + (V ? '?v=' + V : '')).then(r => { if (!r.ok) throw 0; return r.json(); })).then(v => { DATA = v; paint(); }).catch(() => { note.textContent = ''; note.append('The questions could not be loaded. ', h('button', { type: 'button', class: 'gm-link', text: 'Try again', onclick: load })); });
@@ -59,7 +51,7 @@ function setup() {
 
 /* ---------- the match ---------- */
 function play() {
-  const T = sides(), solo = S.mode === 'solo', all = deal(pool(), S.n + GOLD), N = Math.min(S.n, all.length), lim = S.sec, log = [], st = { a: { ok: 0, run: 0, out: false, best: 0 }, b: { ok: 0, run: 0, out: false, best: 0 } };
+  const T = window.AvantiKit.sides(S), solo = S.mode === 'solo', all = deal(pool(), S.n + GOLD), N = Math.min(S.n, all.length), lim = S.sec, log = [], st = { a: { ok: 0, run: 0, out: false, best: 0 }, b: { ok: 0, run: 0, out: false, best: 0 } };
   let i = -1, pos = 0, pts = 0, live = false, paused = false, over = false, left = lim, used = 0, next = 0, bot = null, raf = 0, last = 0, tickAt = 6, lock = null, wasFull = !!d.fullscreenElement, count = 0; ac();
   const root = h('div', { class: 'tgw' + (solo ? ' solo' : ''), id: 'tug', role: 'application', 'aria-label': 'Tug of War', style: '--ca:' + T.a.col + ';--cb:' + T.b.col });
   const ib = (n, label, fn) => h('button', { type: 'button', class: 'tg-ib', 'aria-label': label, title: label, html: svg(n), onclick: fn });
@@ -169,7 +161,7 @@ function play() {
 }
 
 function init() {
-  const c = d.getElementById('tugPreview'); if (c) { prev = new window.TugScene(c, sides()); prev.plain = true; prev.start(); const on = window.ResizeObserver && new ResizeObserver(() => prev.size()); if (on) on.observe(c); if (window.IntersectionObserver) new IntersectionObserver(e => { if (e[0].isIntersecting && !d.documentElement.classList.contains('tg-open')) prev.start(); else prev.stop(); }).observe(c); }
+  const c = d.getElementById('tugPreview'); if (c) { prev = new window.TugScene(c, window.AvantiKit.sides(S)); prev.plain = true; prev.start(); const on = window.ResizeObserver && new ResizeObserver(() => prev.size()); if (on) on.observe(c); if (window.IntersectionObserver) new IntersectionObserver(e => { if (e[0].isIntersecting && !d.documentElement.classList.contains('tg-open')) prev.start(); else prev.stop(); }).observe(c); }
   setup();
 }
 if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', init); else init();

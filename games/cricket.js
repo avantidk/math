@@ -4,10 +4,10 @@
    the fielding team answers (CATCH seconds); a correct answer is a wicket, otherwise no run. The second team chases the score of the first. */
 (function () {
 'use strict';
-const d = document, { h, save, scores } = window.AvantiGames, { TEAMS, svg, snd, ac, tone, noise, text, maths, fitMaths, seen, deal } = window.AvantiKit, L = 'ABCD', V = (/[?&]v=(\w+)/.exec((d.currentScript || {}).src) || [])[1] || '';
+const d = document, { h, save, scores } = window.AvantiGames, { TEAMS, kits, svg, snd, ac, tone, noise, text, maths, fitMaths, seen, deal } = window.AvantiKit, L = 'ABCD', V = (/[?&]v=(\w+)/.exec((d.currentScript || {}).src) || [])[1] || '';
 const RUNS = [[.3, 6], [.55, 4], [.8, 2], [9, 1]], CATCH = 15, POINT = 5, WINPT = 25;
 const BOT = { easy: ['Easy', 1.3, 1.9], medium: ['Medium', 2, 2.8], hard: ['Hard', 3, 3.9] };   /* the computer's runs for each ball */
-const S = { mode: 'teams', team: 'bg', an: '', bn: '', bot: 'medium', exam: '', ch: '', ov: 2, wk: 3, sec: 60, next: 'auto' };
+const S = { mode: 'teams', team: 'bg', an: '', bn: '', ca: '', cb: '', bot: 'medium', exam: '', ch: '', ov: 2, wk: 3, sec: 60, next: 'auto' };
 try { Object.assign(S, JSON.parse(localStorage.getItem('avanti-cricket') || '{}')); } catch (e) { /* first visit */ }
 if (!TEAMS.some(t => t.k === S.team)) S.team = 'bg'; if (!BOT[S.bot]) S.bot = 'medium'; if (![1, 2, 3, 5].includes(S.ov)) S.ov = 2; if (![2, 3, 5].includes(S.wk)) S.wk = 3;
 let DATA = null, prev = null;
@@ -17,22 +17,17 @@ const sfx = {
   crowd: big => { noise(0, big ? 2.8 : 1.4, 850, big ? .3 : .14); noise(.2, big ? 2.4 : 1, 1500, big ? .16 : .07); }, miss: () => noise(0, .25, 500, .12), win: () => { [523, 659, 784, 1047, 784, 1047].forEach((f, i) => tone(f, i * .14, i === 5 ? .7 : .2, 'triangle', .28)); noise(0, 3, 1000, .25); } };
 
 /* ---------- the match settings ---------- */
-function sides() {
-  if (S.mode === 'solo') return { a: { name: 'You', kind: 'mix', col: '#2f6fed' }, b: { name: 'Computer', kind: 'bot', col: '#7a4fe0' } };
-  const t = TEAMS.find(x => x.k === S.team), own = (n, x) => (S.team === 'own' && String(n || '').trim().slice(0, 16)) || x; return { a: { name: own(S.an, t.a[0]), kind: t.a[1], col: t.a[2] }, b: { name: own(S.bn, t.b[0]), kind: t.b[1], col: t.b[2] } };
-}
 const pool = () => DATA ? DATA.q.filter(q => (!S.exam || q[0] === S.exam) && (!S.ch || q[1] === S.ch)) : [];
 function setup() {
   const root = d.getElementById('ckSetup'); if (!root) return;
-  const start = h('button', { type: 'button', class: 'sb sb-gold gm-start', text: 'Start Game', disabled: true, onclick: () => play() }), note = h('p', { class: 'gm-note', role: 'status' }), names = h('div', { class: 'gm-names' }), chSel = h('select', { id: 'ckCh', onchange: () => { S.ch = chSel.value; paint(); } }), groups = [];
+  const start = h('button', { type: 'button', class: 'sb sb-gold gm-start', text: 'Start Game', disabled: true, onclick: () => play() }), note = h('p', { class: 'gm-note', role: 'status' }), chSel = h('select', { id: 'ckCh', onchange: () => { S.ch = chSel.value; paint(); } }), groups = [];
   const group = (label, key, opts, cls) => { const g = h('div', { class: 'gm-seg ' + (cls || ''), role: 'radiogroup', 'aria-label': label }, opts.map(o => h('button', { type: 'button', role: 'radio', 'data-v': String(o[0]), html: o[2] || null, text: o[2] ? null : o[1], onclick: () => { S[key] = o[0]; paint(); } }))); g._k = key; groups.push(g); return h('div', { class: 'gm-f', 'data-f': key }, h('span', { class: 'gm-l', text: label }), g); };
-  const chip = t => '<i style="background:' + t.a[2] + '"></i>' + (t.k === 'own' ? 'Your own names' : t.a[0] + ' <em>vs</em> ' + t.b[0]) + '<i style="background:' + t.b[2] + '"></i>'; root.textContent = '';
+  const chip = t => t.k === 'own' ? 'Make your own teams' : t.a[0] + ' <em>vs</em> ' + t.b[0]; const look = kits(S, { a: 'Bats first (left)', b: 'Bats second (right)' }, () => paint()); root.textContent = '';
   root.append(group('Who is playing', 'mode', [['teams', '', '<b>Two teams</b><small>Same screen or smart board</small>'], ['solo', '', '<b>You vs Computer</b><small>Chase the computer\'s score</small>']], 'big'),
-    group('Teams', 'team', TEAMS.map(t => [t.k, '', chip(t)]), 'chips'), names, group('Computer level', 'bot', Object.keys(BOT).map(k => [k, BOT[k][0]])),
+    group('Teams', 'team', TEAMS.map(t => [t.k, '', chip(t)]), 'chips'), look.node, group('Computer level', 'bot', Object.keys(BOT).map(k => [k, BOT[k][0]])),
     h('div', { class: 'gm-row' }, group('Overs for each team', 'ov', [1, 2, 3, 5].map(n => [n, n + (n > 1 ? ' overs' : ' over')])), group('Wickets', 'wk', [2, 3, 5].map(n => [n, String(n)])), group('Time for each question', 'sec', [[30, '30 s'], [60, '60 s'], [90, '90 s'], [0, 'No limit']]), group('Next ball', 'next', [['auto', 'Automatic'], ['tap', 'When I tap Next']])),
     h('div', { class: 'gm-row' }, group('Questions from', 'exam', [['', 'All'], ['CBSE', 'CBSE'], ['ISC', 'ISC'], ['KCET', 'KCET'], ['NDA', 'NDA']]), h('div', { class: 'gm-f' }, h('label', { class: 'gm-l', for: 'ckCh', text: 'Chapter' }), chSel)), h('div', { class: 'gm-go' }, start, note));
   const keep = () => { try { localStorage.setItem('avanti-cricket', JSON.stringify(S)); } catch (e) { /* optional */ } };
-  const field = (k, ph) => h('label', {}, h('span', { text: k === 'an' ? 'Bats first (left)' : 'Bats second (right)' }), h('input', { type: 'text', maxlength: 16, value: S[k] || '', placeholder: ph, oninput: e => { S[k] = e.target.value; keep(); } })); names.append(field('an', 'Team A'), field('bn', 'Team B'));
   let was = '';
   function paint() {
     const need = S.ov * 6 * (S.mode === 'solo' ? 1 : 2);
@@ -42,7 +37,7 @@ function setup() {
       const n = pool().length; start.disabled = false; note.textContent = n.toLocaleString('en-IN') + ' easy (Level 1) questions ready, ' + need + ' balls in this match' + (n < need ? '. Some questions will come twice.' : '.');
     }
     groups.forEach(g => g.querySelectorAll('button').forEach(b => b.setAttribute('aria-checked', String(b.dataset.v === String(S[g._k]))))); const solo = S.mode === 'solo';
-    root.querySelector('[data-f=team]').hidden = solo; names.hidden = solo || S.team !== 'own'; root.querySelector('[data-f=bot]').hidden = !solo; const now = S.mode + S.team; if (prev && now !== was) prev.teams(sides()); was = now; keep();
+    root.querySelector('[data-f=team]').hidden = solo; look.paint(); root.querySelector('[data-f=bot]').hidden = !solo; const T = window.AvantiKit.sides(S), now = S.mode + S.team + T.a.col + T.b.col; if (prev && now !== was) prev.teams(T); was = now; keep();
   }
   paint(); note.textContent = 'Loading the questions…';
   const load = () => (window.AVANTI_OFFLINE ? Promise.resolve(window.AVANTI_OFFLINE.json) : fetch('/games/l1.json' + (V ? '?v=' + V : '')).then(r => { if (!r.ok) throw 0; return r.json(); })).then(v => { DATA = v; paint(); }).catch(() => { note.textContent = ''; note.append('The questions could not be loaded. ', h('button', { type: 'button', class: 'gm-link', text: 'Try again', onclick: load })); }); load();
@@ -50,7 +45,7 @@ function setup() {
 
 /* ---------- the match ---------- */
 function play() {
-  const T = sides(), solo = S.mode === 'solo', BALLS = S.ov * 6, WK = S.wk, lim = S.sec, all = deal(pool(), BALLS * 2), log = [], other = s => s === 'a' ? 'b' : 'a';
+  const T = window.AvantiKit.sides(S), solo = S.mode === 'solo', BALLS = S.ov * 6, WK = S.wk, lim = S.sec, all = deal(pool(), BALLS * 2), log = [], other = s => s === 'a' ? 'b' : 'a';
   const st = { a: { r: 0, w: 0, b: 0, six: 0, four: 0 }, b: { r: 0, w: 0, b: 0, six: 0, four: 0 } };
   let i = -1, bat = 'a', target = 0, pts = 0, live = false, turn = null, paused = false, over = false, left = lim, used = 0, next = 0, raf = 0, last = 0, tickAt = 6, lock = null, wasFull = !!d.fullscreenElement, count = 0, val = 6; ac();
   if (solo) { const b = BOT[S.bot], r = Math.round(BALLS * (b[1] + Math.random() * (b[2] - b[1]))); st.b.r = r; st.b.b = BALLS; st.b.w = Math.random() * WK | 0; target = r + 1; }
@@ -148,7 +143,7 @@ function play() {
 /* the moving picture at the top of the page: a ball every few seconds */
 function init() {
   const c = d.getElementById('ckPreview'); if (c) {
-    prev = new window.CricketScene(c, sides()); const mid = () => { const wide = c.clientWidth > 900; prev.mid = wide ? .74 : .5; prev.cap = wide ? 0 : 270; prev.size(); }; mid(); prev.start(); let n = 0; const on = window.ResizeObserver && new ResizeObserver(mid); if (on) on.observe(c);
+    prev = new window.CricketScene(c, window.AvantiKit.sides(S)); const mid = () => { const wide = c.clientWidth > 900; prev.mid = wide ? .74 : .5; prev.cap = wide ? 0 : 270; prev.size(); }; mid(); prev.start(); let n = 0; const on = window.ResizeObserver && new ResizeObserver(mid); if (on) on.observe(c);
     setInterval(() => { if (prev.on && !prev.ball && !d.hidden && !prev.calm && prev.t > 1.5) prev.play([6, 1, 4, 'w', 2, 4][n++ % 6]); }, 1600);
     if (window.IntersectionObserver) new IntersectionObserver(e => { if (e[0].isIntersecting && !d.documentElement.classList.contains('tg-open')) prev.start(); else prev.stop(); }).observe(c); }
   setup();

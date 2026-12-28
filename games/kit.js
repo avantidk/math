@@ -3,10 +3,30 @@
 (function () {
 'use strict';
 const V = (/[?&]v=(\w+)/.exec((document.currentScript || {}).src) || [])[1] || '';
-const TEAMS = [
-  { k: 'bg', a: ['Boys', 'boys', '#2f6fed'], b: ['Girls', 'girls', '#e0407b'] }, { k: 'jk', a: ['JEE', 'mix', '#2456c9'], b: ['KCET', 'mix', '#e8731a'] },
-  { k: 'cs', a: ['Centre', 'mix', '#0f8b8d'], b: ['State', 'mix', '#c8372d'] }, { k: 'cl', a: ['Class 11', 'mix', '#6a45d6'], b: ['Class 12', 'mix', '#15945a'] },
-  { k: 'rb', a: ['Red House', 'mix', '#d92f3f'], b: ['Blue House', 'mix', '#2467d6'] }, { k: 'own', a: ['Team A', 'mix', '#2f6fed'], b: ['Team B', 'mix', '#e8731a'] }];
+/* the teams (owner's order, 28 Dec 2026): only Boys vs Girls and the players' own teams; the dress colour of each team is free */
+const TEAMS = [{ k: 'bg', a: ['Boys', 'boys', '#2f6fed'], b: ['Girls', 'girls', '#e0407b'] }, { k: 'own', a: ['Team A', 'mix', '#2f6fed'], b: ['Team B', 'mix', '#e8731a'] }];
+const DRESS = [['Blue', '#2f6fed'], ['Sky blue', '#1287b8'], ['Purple', '#6a45d6'], ['Pink', '#e0407b'], ['Red', '#d3222f'], ['Orange', '#e8731a'], ['Maroon', '#8a1c3c'], ['Black', '#3a4152']];   /* no green: it is the colour of the grass; white letters stand on all of them */
+/* who plays and in which colour, from the settings S (mode, team, an, bn = own names, ca, cb = chosen colours) */
+function sides(S) {
+  const t = TEAMS.find(x => x.k === S.team) || TEAMS[0], col = (v, x) => DRESS.some(c => c[1] === v) ? v : x, own = (n, x) => (S.team === 'own' && String(n || '').trim().slice(0, 16)) || x;
+  if (S.mode === 'solo') { const c = col(S.ca, '#2f6fed'); return { a: { name: 'You', kind: 'mix', col: c }, b: { name: 'Computer', kind: 'bot', col: c === '#6a45d6' ? '#e8731a' : '#7a4fe0' } }; }
+  const ca = col(S.ca, t.a[2]); let cb = col(S.cb, t.b[2]); if (cb === ca) cb = ca === t.b[2] ? t.a[2] : t.b[2];   /* a colour chosen for the game alone may be the other team's */
+  return { a: { name: own(S.an, t.a[0]), kind: t.a[1], col: ca }, b: { name: own(S.bn, t.b[0]), kind: t.b[1], col: cb } };
+}
+/* the two boxes under "Teams": name (own teams) and dress colour; where = what stands above each box. Returns the node and paint() */
+function kits(S, where, changed) {
+  const h = window.AvantiGames.h, one = s => {
+    const key = s + 'n', nm = h('b'), at = h('small', { text: where[s] }), inp = h('input', { type: 'text', maxlength: 16, value: S[key] || '', placeholder: s === 'a' ? 'Team A' : 'Team B', 'aria-label': 'Name of the team: ' + where[s], oninput: e => { S[key] = e.target.value; changed(); } }), cap = h('span', { class: 'gm-cap' });
+    const row = h('div', { class: 'gm-dress', role: 'radiogroup' }, DRESS.map(c => h('button', { type: 'button', role: 'radio', 'aria-label': c[0], title: c[0], 'data-c': c[1], html: '<i style="background:' + c[1] + '"></i>', onclick: () => {
+      const T = sides(S), o = s === 'a' ? 'b' : 'a'; if (S.mode !== 'solo') { if (T[o].col === c[1]) S['c' + o] = T[s].col; else S['c' + o] = T[o].col; } S['c' + s] = c[1]; changed(); } })));   /* never the same colour twice: the other team takes the old one */
+    return { s, nm, at, inp, cap, row, box: h('div', { class: 'gm-kit' }, h('div', { class: 'gm-kt' }, nm, at), inp, cap, row) };
+  }, a = one('a'), b = one('b');
+  return { node: h('div', { class: 'gm-kits' }, a.box, b.box), paint() {
+    const T = sides(S), solo = S.mode === 'solo', own = !solo && S.team === 'own'; b.box.hidden = solo;
+    [a, b].forEach(x => { const t = T[x.s], c = DRESS.find(q => q[1] === t.col); x.nm.textContent = t.name; x.at.hidden = solo; x.inp.hidden = !own; x.box.style.setProperty('--c', t.col); x.cap.textContent = 'Dress colour: ' + (c ? c[0] : ''); x.row.setAttribute('aria-label', 'Dress colour of ' + t.name);
+      [...x.row.children].forEach(q => q.setAttribute('aria-checked', String(q.dataset.c === t.col))); });
+  } };
+}
 const IC = {
   pause: '<rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/>', play: '<path d="M7 4.5v15l12-7.5z" fill="currentColor"/>',
   snd: '<path d="M4 9.5v5h4l5 4v-13l-5 4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>', mute: '<path d="M4 9.5v5h4l5 4v-13l-5 4z" fill="currentColor"/><path d="m17 9.5 5 5m0-5-5 5"/>',
@@ -76,5 +96,5 @@ function dye(name, col) {
   }).catch(e => { delete dyed[key]; throw e; }));
 }
 
-window.AvantiKit = { TEAMS, svg, snd, ac, tone, noise, text, maths, fitMaths, seen, deal, clamp, lerp, mod, mixc, rnd, canvas, img, dye, person, far, FANS };
+window.AvantiKit = { TEAMS, sides, kits, svg, snd, ac, tone, noise, text, maths, fitMaths, seen, deal, clamp, lerp, mod, mixc, rnd, canvas, img, dye, person, far, FANS };
 })();
