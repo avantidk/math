@@ -1719,14 +1719,15 @@
      "L3": 0
     },
     "by_topic": {
-     "Different Types of Mappings": 5,
-     "Domain, Co-domain and Range": 6,
+     "Domain of a Function": 4,
      "Even and Odd Functions": 1,
-     "Function": 1,
      "Functional Equations": 2,
-     "Inverse Functions": 3,
-     "Inverse Trigonometric Functions": 1,
-     "Periodic Functions": 2
+     "Inverse of a Function": 3,
+     "Number of Functions Between Finite Sets": 2,
+     "One-One, Many-One, Onto and Into Functions": 3,
+     "Periodic Functions": 2,
+     "Range of a Function": 3,
+     "Standard Functions, Their Graphs and Number of Solutions": 1
     },
     "by_year": {
      "2002": 4,
@@ -1790,25 +1791,13 @@
     },
     "questions": 21,
     "topics_lv": {
-     "Different Types of Mappings": {
-      "L1": 3,
+     "Domain of a Function": {
+      "L1": 2,
       "L2": 2,
       "L3": 0,
-      "n": 5
-     },
-     "Domain, Co-domain and Range": {
-      "L1": 3,
-      "L2": 3,
-      "L3": 0,
-      "n": 6
+      "n": 4
      },
      "Even and Odd Functions": {
-      "L1": 1,
-      "L2": 0,
-      "L3": 0,
-      "n": 1
-     },
-     "Function": {
       "L1": 1,
       "L2": 0,
       "L3": 0,
@@ -1820,23 +1809,41 @@
       "L3": 0,
       "n": 2
      },
-     "Inverse Functions": {
+     "Inverse of a Function": {
       "L1": 2,
       "L2": 1,
       "L3": 0,
       "n": 3
      },
-     "Inverse Trigonometric Functions": {
-      "L1": 1,
+     "Number of Functions Between Finite Sets": {
+      "L1": 2,
       "L2": 0,
       "L3": 0,
-      "n": 1
+      "n": 2
+     },
+     "One-One, Many-One, Onto and Into Functions": {
+      "L1": 1,
+      "L2": 2,
+      "L3": 0,
+      "n": 3
      },
      "Periodic Functions": {
       "L1": 1,
       "L2": 1,
       "L3": 0,
       "n": 2
+     },
+     "Range of a Function": {
+      "L1": 2,
+      "L2": 1,
+      "L3": 0,
+      "n": 3
+     },
+     "Standard Functions, Their Graphs and Number of Solutions": {
+      "L1": 1,
+      "L2": 0,
+      "L3": 0,
+      "n": 1
      }
     }
    },
@@ -3368,8 +3375,8 @@
     },
     "by_topic": {
      "Converse, Inverse and Contrapositive": 1,
-     "Negation and Quantifiers": 4,
-     "Truth Values, Truth Tables and Logical Equivalence": 5
+     "Logical Equivalence and Simplifying Statements": 5,
+     "Negation of Statements and Quantifiers": 4
     },
     "by_year": {
      "2008": 2,
@@ -3418,17 +3425,17 @@
       "L3": 0,
       "n": 1
      },
-     "Negation and Quantifiers": {
-      "L1": 4,
-      "L2": 0,
-      "L3": 0,
-      "n": 4
-     },
-     "Truth Values, Truth Tables and Logical Equivalence": {
+     "Logical Equivalence and Simplifying Statements": {
       "L1": 3,
       "L2": 2,
       "L3": 0,
       "n": 5
+     },
+     "Negation of Statements and Quantifiers": {
+      "L1": 4,
+      "L2": 0,
+      "L3": 0,
+      "n": 4
      }
     }
    },
@@ -3439,11 +3446,11 @@
      "L3": 0
     },
     "by_topic": {
-     "Basic Relations of a Triangle (Sine, Cosine, Projection Rules)": 5,
-     "Circumcircle and Incircle (R and r)": 1,
+     "Circumradius, Inradius and Exradii": 1,
+     "Half Angle Formulae and Napier's Analogy": 1,
      "Medians, Altitudes and Angle Bisectors": 2,
-     "Napier's Analogy and Half Angle Formulas": 1,
-     "Regular Polygons and Miscellaneous Triangle Problems": 2
+     "Regular Polygons and Cyclic Quadrilaterals": 2,
+     "Sine Rule, Cosine Rule and Projection Formula": 5
     },
     "by_year": {
      "2002": 3,
@@ -3493,13 +3500,13 @@
     },
     "questions": 11,
     "topics_lv": {
-     "Basic Relations of a Triangle (Sine, Cosine, Projection Rules)": {
-      "L1": 2,
-      "L2": 3,
+     "Circumradius, Inradius and Exradii": {
+      "L1": 0,
+      "L2": 1,
       "L3": 0,
-      "n": 5
+      "n": 1
      },
-     "Circumcircle and Incircle (R and r)": {
+     "Half Angle Formulae and Napier's Analogy": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
@@ -3511,17 +3518,17 @@
       "L3": 0,
       "n": 2
      },
-     "Napier's Analogy and Half Angle Formulas": {
-      "L1": 0,
-      "L2": 1,
-      "L3": 0,
-      "n": 1
-     },
-     "Regular Polygons and Miscellaneous Triangle Problems": {
+     "Regular Polygons and Cyclic Quadrilaterals": {
       "L1": 0,
       "L2": 2,
       "L3": 0,
       "n": 2
+     },
+     "Sine Rule, Cosine Rule and Projection Formula": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 0,
+      "n": 5
      }
     }
    },
@@ -3532,10 +3539,10 @@
      "L3": 0
     },
     "by_topic": {
-     "Angles of Elevation and Depression": 1,
-     "Triangular Plots and Equal Angles": 1,
-     "Two Observation Points and Moving Objects": 2,
-     "Two Towers, Poles or Objects": 1
+     "Observation Points in Different Directions (Three-Dimensional Figures)": 1,
+     "Single Tower or Pole Seen From One Point": 1,
+     "Two Observation Points in One Line; Moving Object": 2,
+     "Two Towers or Poles": 1
     },
     "by_year": {
      "2003": 1,
@@ -3578,25 +3585,25 @@
     },
     "questions": 5,
     "topics_lv": {
-     "Angles of Elevation and Depression": {
+     "Observation Points in Different Directions (Three-Dimensional Figures)": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Triangular Plots and Equal Angles": {
+     "Single Tower or Pole Seen From One Point": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Two Observation Points and Moving Objects": {
+     "Two Observation Points in One Line; Moving Object": {
       "L1": 0,
       "L2": 2,
       "L3": 0,
       "n": 2
      },
-     "Two Towers, Poles or Objects": {
+     "Two Towers or Poles": {
       "L1": 1,
       "L2": 0,
       "L3": 0,
@@ -4974,8 +4981,8 @@
    }
   },
   "by_chapter": {
-   "11M2": 57,
-   "12M13": 74,
+   "11M2": 61,
+   "12M13": 70,
    "12M14": 117,
    "12M15": 328,
    "12M17": 268,
@@ -5021,26 +5028,26 @@
   "chapters": {
    "11M2": {
     "by_level": {
-     "L1": 19,
-     "L2": 38,
+     "L1": 20,
+     "L2": 41,
      "L3": 0
     },
     "by_topic": {
      "Domain, Range, Number and Inverse of a Relation": 9,
-     "Equivalence Relations and Equivalence Classes": 16,
+     "Equivalence Relations and Equivalence Classes": 20,
      "Reflexive, Symmetric and Transitive Relations": 32
     },
     "by_year": {
-     "2024": 17,
+     "2024": 21,
      "2025": 21,
      "2026": 19
     },
     "by_year_lv": {
      "2024": {
-      "L1": 5,
-      "L2": 12,
+      "L1": 6,
+      "L2": 15,
       "L3": 0,
-      "n": 17
+      "n": 21
      },
      "2025": {
       "L1": 8,
@@ -5055,7 +5062,7 @@
       "n": 19
      }
     },
-    "questions": 57,
+    "questions": 61,
     "topics_lv": {
      "Domain, Range, Number and Inverse of a Relation": {
       "L1": 6,
@@ -5064,10 +5071,10 @@
       "n": 9
      },
      "Equivalence Relations and Equivalence Classes": {
-      "L1": 4,
-      "L2": 12,
+      "L1": 5,
+      "L2": 15,
       "L3": 0,
-      "n": 16
+      "n": 20
      },
      "Reflexive, Symmetric and Transitive Relations": {
       "L1": 9,
@@ -5079,25 +5086,25 @@
    },
    "12M13": {
     "by_level": {
-     "L1": 44,
-     "L2": 30,
+     "L1": 43,
+     "L2": 27,
      "L3": 0
     },
     "by_topic": {
-     "Different Types of Mappings": 70,
-     "Introduction": 4
+     "Domain of a Function": 3,
+     "One-One, Many-One, Onto and Into Functions": 67
     },
     "by_year": {
-     "2024": 24,
+     "2024": 20,
      "2025": 30,
      "2026": 20
     },
     "by_year_lv": {
      "2024": {
-      "L1": 10,
-      "L2": 14,
+      "L1": 9,
+      "L2": 11,
       "L3": 0,
-      "n": 24
+      "n": 20
      },
      "2025": {
       "L1": 27,
@@ -5112,19 +5119,19 @@
       "n": 20
      }
     },
-    "questions": 74,
+    "questions": 70,
     "topics_lv": {
-     "Different Types of Mappings": {
-      "L1": 43,
+     "Domain of a Function": {
+      "L1": 3,
+      "L2": 0,
+      "L3": 0,
+      "n": 3
+     },
+     "One-One, Many-One, Onto and Into Functions": {
+      "L1": 40,
       "L2": 27,
       "L3": 0,
-      "n": 70
-     },
-     "Introduction": {
-      "L1": 1,
-      "L2": 3,
-      "L3": 0,
-      "n": 4
+      "n": 67
      }
     }
    },
@@ -6016,11 +6023,10 @@
      "L3": 0
     },
     "by_topic": {
-     "Corner Point Method and Optimal Solution": 43,
-     "Formulation of a Linear Programming Problem": 1,
-     "Graphical Method and Feasible Region": 35,
-     "Introduction and Terminology": 18,
-     "Unbounded, Infeasible and Multiple Optimal Solutions": 38
+     "Corner Point Method: Maximum and Minimum": 66,
+     "Forming a Linear Programming Problem": 21,
+     "Graphical Solution and Feasible Region": 16,
+     "Unbounded Region, No Solution and Many Optimal Solutions": 32
     },
     "by_year": {
      "2024": 39,
@@ -6049,35 +6055,29 @@
     },
     "questions": 135,
     "topics_lv": {
-     "Corner Point Method and Optimal Solution": {
-      "L1": 26,
-      "L2": 17,
+     "Corner Point Method: Maximum and Minimum": {
+      "L1": 34,
+      "L2": 32,
       "L3": 0,
-      "n": 43
+      "n": 66
      },
-     "Formulation of a Linear Programming Problem": {
-      "L1": 0,
-      "L2": 1,
-      "L3": 0,
-      "n": 1
-     },
-     "Graphical Method and Feasible Region": {
-      "L1": 19,
-      "L2": 16,
-      "L3": 0,
-      "n": 35
-     },
-     "Introduction and Terminology": {
+     "Forming a Linear Programming Problem": {
       "L1": 18,
-      "L2": 0,
+      "L2": 3,
       "L3": 0,
-      "n": 18
+      "n": 21
      },
-     "Unbounded, Infeasible and Multiple Optimal Solutions": {
-      "L1": 17,
-      "L2": 21,
+     "Graphical Solution and Feasible Region": {
+      "L1": 14,
+      "L2": 2,
       "L3": 0,
-      "n": 38
+      "n": 16
+     },
+     "Unbounded Region, No Solution and Many Optimal Solutions": {
+      "L1": 14,
+      "L2": 18,
+      "L3": 0,
+      "n": 32
      }
     }
    }
@@ -9337,12 +9337,12 @@
      "L3": 0
     },
     "by_topic": {
-     "Composite Function": 3,
-     "Different Types of Mappings": 15,
-     "Domain, Co-domain and Range": 2,
-     "Function": 1,
-     "Inequalities, Modulus and Logarithmic Equations": 1,
-     "Inverse Functions": 2
+     "Composition of Functions": 3,
+     "Domain of a Function": 2,
+     "Inverse of a Function": 2,
+     "Number of Functions Between Finite Sets": 3,
+     "One-One, Many-One, Onto and Into Functions": 12,
+     "Standard Functions, Their Graphs and Number of Solutions": 2
     },
     "by_year": {
      "2023": 16,
@@ -9371,37 +9371,37 @@
     },
     "questions": 24,
     "topics_lv": {
-     "Composite Function": {
+     "Composition of Functions": {
       "L1": 3,
       "L2": 0,
       "L3": 0,
       "n": 3
      },
-     "Different Types of Mappings": {
-      "L1": 7,
-      "L2": 8,
-      "L3": 0,
-      "n": 15
-     },
-     "Domain, Co-domain and Range": {
+     "Domain of a Function": {
       "L1": 2,
       "L2": 0,
       "L3": 0,
       "n": 2
      },
-     "Function": {
-      "L1": 1,
+     "Inverse of a Function": {
+      "L1": 2,
       "L2": 0,
       "L3": 0,
-      "n": 1
+      "n": 2
      },
-     "Inequalities, Modulus and Logarithmic Equations": {
-      "L1": 1,
+     "Number of Functions Between Finite Sets": {
+      "L1": 3,
       "L2": 0,
       "L3": 0,
-      "n": 1
+      "n": 3
      },
-     "Inverse Functions": {
+     "One-One, Many-One, Onto and Into Functions": {
+      "L1": 4,
+      "L2": 8,
+      "L3": 0,
+      "n": 12
+     },
+     "Standard Functions, Their Graphs and Number of Solutions": {
       "L1": 2,
       "L2": 0,
       "L3": 0,
@@ -10444,12 +10444,10 @@
      "L3": 0
     },
     "by_topic": {
-     "Applications: Diet, Production and Transportation Problems": 3,
-     "Corner Point Method and Optimal Solution": 31,
-     "Formulation of a Linear Programming Problem": 4,
-     "Graphical Method and Feasible Region": 20,
-     "Introduction and Terminology": 11,
-     "Unbounded, Infeasible and Multiple Optimal Solutions": 30
+     "Corner Point Method: Maximum and Minimum": 29,
+     "Forming a Linear Programming Problem": 17,
+     "Graphical Solution and Feasible Region": 20,
+     "Unbounded Region, No Solution and Many Optimal Solutions": 33
     },
     "by_year": {
      "2023": 53,
@@ -10478,41 +10476,29 @@
     },
     "questions": 99,
     "topics_lv": {
-     "Applications: Diet, Production and Transportation Problems": {
-      "L1": 0,
-      "L2": 3,
-      "L3": 0,
-      "n": 3
-     },
-     "Corner Point Method and Optimal Solution": {
-      "L1": 23,
+     "Corner Point Method: Maximum and Minimum": {
+      "L1": 21,
       "L2": 8,
       "L3": 0,
-      "n": 31
+      "n": 29
      },
-     "Formulation of a Linear Programming Problem": {
-      "L1": 4,
-      "L2": 0,
+     "Forming a Linear Programming Problem": {
+      "L1": 14,
+      "L2": 3,
       "L3": 0,
-      "n": 4
+      "n": 17
      },
-     "Graphical Method and Feasible Region": {
+     "Graphical Solution and Feasible Region": {
       "L1": 10,
       "L2": 10,
       "L3": 0,
       "n": 20
      },
-     "Introduction and Terminology": {
-      "L1": 10,
-      "L2": 1,
+     "Unbounded Region, No Solution and Many Optimal Solutions": {
+      "L1": 25,
+      "L2": 8,
       "L3": 0,
-      "n": 11
-     },
-     "Unbounded, Infeasible and Multiple Optimal Solutions": {
-      "L1": 23,
-      "L2": 7,
-      "L3": 0,
-      "n": 30
+      "n": 33
      }
     }
    },
@@ -14185,9 +14171,10 @@
     },
     "by_topic": {
      "Binary Operations": 1,
-     "Composite Function": 2,
-     "Different Types of Mappings": 3,
+     "Composition of Functions": 2,
      "Functional Equations": 2,
+     "Number of Functions Between Finite Sets": 1,
+     "One-One, Many-One, Onto and Into Functions": 2,
      "Periodic Functions": 1
     },
     "by_year": {
@@ -14244,19 +14231,25 @@
       "L3": 0,
       "n": 1
      },
-     "Composite Function": {
+     "Composition of Functions": {
       "L1": 1,
       "L2": 1,
       "L3": 0,
       "n": 2
      },
-     "Different Types of Mappings": {
-      "L1": 1,
+     "Functional Equations": {
+      "L1": 0,
       "L2": 2,
       "L3": 0,
-      "n": 3
+      "n": 2
      },
-     "Functional Equations": {
+     "Number of Functions Between Finite Sets": {
+      "L1": 1,
+      "L2": 0,
+      "L3": 0,
+      "n": 1
+     },
+     "One-One, Many-One, Onto and Into Functions": {
       "L1": 0,
       "L2": 2,
       "L3": 0,
@@ -15193,7 +15186,7 @@
      "L3": 0
     },
     "by_topic": {
-     "Corner Point Method and Optimal Solution": 1
+     "Corner Point Method: Maximum and Minimum": 1
     },
     "by_year": {
      "2023": 1
@@ -15208,7 +15201,7 @@
     },
     "questions": 1,
     "topics_lv": {
-     "Corner Point Method and Optimal Solution": {
+     "Corner Point Method: Maximum and Minimum": {
       "L1": 1,
       "L2": 0,
       "L3": 0,
@@ -17035,15 +17028,16 @@
      "L3": 2
     },
     "by_topic": {
-     "Composite Function": 3,
-     "Different Types of Mappings": 5,
-     "Domain, Co-domain and Range": 3,
+     "Composition of Functions": 2,
+     "Domain of a Function": 2,
      "Even and Odd Functions": 1,
-     "Exponential and Logarithmic Functions": 1,
-     "Function": 1,
-     "Functional Equations": 1,
-     "Functions of the Form f(x) = max.{g1(x), g2(x), …, gn(x)} or f(x) = min.{g1(x), g2(x), …, gn(x)}": 1,
-     "Inverse Functions": 3
+     "Inverse of a Function": 3,
+     "Number of Functions Between Finite Sets": 1,
+     "One-One, Many-One, Onto and Into Functions": 4,
+     "Range of a Function": 1,
+     "Repeated Composition (f of f of f ...)": 1,
+     "Standard Functions, Their Graphs and Number of Solutions": 2,
+     "Value of a Function and Equal Functions": 2
     },
     "by_year": {
      "2000": 1,
@@ -17114,23 +17108,17 @@
     },
     "questions": 19,
     "topics_lv": {
-     "Composite Function": {
-      "L1": 2,
-      "L2": 1,
-      "L3": 0,
-      "n": 3
-     },
-     "Different Types of Mappings": {
-      "L1": 2,
-      "L2": 3,
-      "L3": 0,
-      "n": 5
-     },
-     "Domain, Co-domain and Range": {
+     "Composition of Functions": {
       "L1": 1,
       "L2": 1,
-      "L3": 1,
-      "n": 3
+      "L3": 0,
+      "n": 2
+     },
+     "Domain of a Function": {
+      "L1": 1,
+      "L2": 1,
+      "L3": 0,
+      "n": 2
      },
      "Even and Odd Functions": {
       "L1": 0,
@@ -17138,35 +17126,47 @@
       "L3": 0,
       "n": 1
      },
-     "Exponential and Logarithmic Functions": {
-      "L1": 0,
-      "L2": 1,
-      "L3": 0,
-      "n": 1
-     },
-     "Function": {
-      "L1": 0,
-      "L2": 1,
-      "L3": 0,
-      "n": 1
-     },
-     "Functional Equations": {
-      "L1": 0,
-      "L2": 1,
-      "L3": 0,
-      "n": 1
-     },
-     "Functions of the Form f(x) = max.{g1(x), g2(x), …, gn(x)} or f(x) = min.{g1(x), g2(x), …, gn(x)}": {
-      "L1": 0,
-      "L2": 1,
-      "L3": 0,
-      "n": 1
-     },
-     "Inverse Functions": {
+     "Inverse of a Function": {
       "L1": 1,
       "L2": 1,
       "L3": 1,
       "n": 3
+     },
+     "Number of Functions Between Finite Sets": {
+      "L1": 1,
+      "L2": 0,
+      "L3": 0,
+      "n": 1
+     },
+     "One-One, Many-One, Onto and Into Functions": {
+      "L1": 1,
+      "L2": 3,
+      "L3": 0,
+      "n": 4
+     },
+     "Range of a Function": {
+      "L1": 0,
+      "L2": 0,
+      "L3": 1,
+      "n": 1
+     },
+     "Repeated Composition (f of f of f ...)": {
+      "L1": 1,
+      "L2": 0,
+      "L3": 0,
+      "n": 1
+     },
+     "Standard Functions, Their Graphs and Number of Solutions": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
+     },
+     "Value of a Function and Equal Functions": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
      }
     }
    },
@@ -18718,13 +18718,14 @@
      "L3": 0
     },
     "by_topic": {
-     "Ambiguous Case and Solving a Triangle": 2,
-     "Basic Relations of a Triangle (Sine, Cosine, Projection Rules)": 5,
-     "Circumcircle and Incircle (R and r)": 4,
+     "Area of a Triangle": 1,
+     "Circumradius, Inradius and Exradii": 4,
+     "Half Angle Formulae and Napier's Analogy": 1,
      "Maximum-Minimum and Inequalities in a Triangle": 1,
      "Medians, Altitudes and Angle Bisectors": 1,
-     "Napier's Analogy and Half Angle Formulas": 1,
-     "Regular Polygons and Miscellaneous Triangle Problems": 2
+     "Regular Polygons and Cyclic Quadrilaterals": 1,
+     "Sine Rule, Cosine Rule and Projection Formula": 5,
+     "Solving a Triangle and the Ambiguous Case": 2
     },
     "by_year": {
      "2000": 3,
@@ -18795,23 +18796,23 @@
     },
     "questions": 16,
     "topics_lv": {
-     "Ambiguous Case and Solving a Triangle": {
+     "Area of a Triangle": {
       "L1": 0,
-      "L2": 2,
+      "L2": 1,
       "L3": 0,
-      "n": 2
+      "n": 1
      },
-     "Basic Relations of a Triangle (Sine, Cosine, Projection Rules)": {
-      "L1": 1,
-      "L2": 4,
-      "L3": 0,
-      "n": 5
-     },
-     "Circumcircle and Incircle (R and r)": {
+     "Circumradius, Inradius and Exradii": {
       "L1": 0,
       "L2": 4,
       "L3": 0,
       "n": 4
+     },
+     "Half Angle Formulae and Napier's Analogy": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
      },
      "Maximum-Minimum and Inequalities in a Triangle": {
       "L1": 0,
@@ -18825,13 +18826,19 @@
       "L3": 0,
       "n": 1
      },
-     "Napier's Analogy and Half Angle Formulas": {
+     "Regular Polygons and Cyclic Quadrilaterals": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Regular Polygons and Miscellaneous Triangle Problems": {
+     "Sine Rule, Cosine Rule and Projection Formula": {
+      "L1": 1,
+      "L2": 4,
+      "L3": 0,
+      "n": 5
+     },
+     "Solving a Triangle and the Ambiguous Case": {
       "L1": 0,
       "L2": 2,
       "L3": 0,
@@ -18846,8 +18853,8 @@
      "L3": 0
     },
     "by_topic": {
-     "Triangular Plots and Equal Angles": 1,
-     "Two Observation Points and Moving Objects": 1
+     "Observation Points in Different Directions (Three-Dimensional Figures)": 1,
+     "Two Observation Points in One Line; Moving Object": 1
     },
     "by_year": {
      "2000": 1,
@@ -18869,13 +18876,13 @@
     },
     "questions": 2,
     "topics_lv": {
-     "Triangular Plots and Equal Angles": {
+     "Observation Points in Different Directions (Three-Dimensional Figures)": {
       "L1": 1,
       "L2": 0,
       "L3": 0,
       "n": 1
      },
-     "Two Observation Points and Moving Objects": {
+     "Two Observation Points in One Line; Moving Object": {
       "L1": 1,
       "L2": 0,
       "L3": 0,
@@ -20357,11 +20364,12 @@
       "L3": 0
      },
      "by_topic": {
-      "Composite Function": 1,
-      "Different Types of Mappings": 6,
-      "Domain, Co-domain and Range": 2,
-      "Function": 1,
-      "Inverse Functions": 5
+      "Composition of Functions": 1,
+      "Inverse of a Function": 5,
+      "Number of Functions Between Finite Sets": 2,
+      "One-One, Many-One, Onto and Into Functions": 4,
+      "Range of a Function": 2,
+      "Standard Functions, Their Graphs and Number of Solutions": 1
      },
      "by_year": {
       "2020": 1,
@@ -20405,35 +20413,41 @@
      "questions": 15,
      "src": "12M13",
      "topics_lv": {
-      "Composite Function": {
+      "Composition of Functions": {
        "L1": 0,
        "L2": 1,
        "L3": 0,
        "n": 1
       },
-      "Different Types of Mappings": {
-       "L1": 5,
+      "Inverse of a Function": {
+       "L1": 4,
        "L2": 1,
        "L3": 0,
-       "n": 6
+       "n": 5
       },
-      "Domain, Co-domain and Range": {
+      "Number of Functions Between Finite Sets": {
        "L1": 2,
        "L2": 0,
        "L3": 0,
        "n": 2
       },
-      "Function": {
+      "One-One, Many-One, Onto and Into Functions": {
+       "L1": 3,
+       "L2": 1,
+       "L3": 0,
+       "n": 4
+      },
+      "Range of a Function": {
+       "L1": 2,
+       "L2": 0,
+       "L3": 0,
+       "n": 2
+      },
+      "Standard Functions, Their Graphs and Number of Solutions": {
        "L1": 1,
        "L2": 0,
        "L3": 0,
        "n": 1
-      },
-      "Inverse Functions": {
-       "L1": 4,
-       "L2": 1,
-       "L3": 0,
-       "n": 5
       }
      }
     },
@@ -21042,8 +21056,8 @@
       "L3": 0
      },
      "by_topic": {
-      "Applications: Diet, Production and Transportation Problems": 4,
-      "Corner Point Method and Optimal Solution": 4
+      "Corner Point Method: Maximum and Minimum": 2,
+      "Forming a Linear Programming Problem": 6
      },
      "by_year": {
       "2020": 1,
@@ -21087,17 +21101,17 @@
      "questions": 8,
      "src": "12M25",
      "topics_lv": {
-      "Applications: Diet, Production and Transportation Problems": {
+      "Corner Point Method: Maximum and Minimum": {
        "L1": 0,
-       "L2": 4,
+       "L2": 2,
        "L3": 0,
-       "n": 4
+       "n": 2
       },
-      "Corner Point Method and Optimal Solution": {
+      "Forming a Linear Programming Problem": {
        "L1": 0,
-       "L2": 4,
+       "L2": 6,
        "L3": 0,
-       "n": 4
+       "n": 6
       }
      }
     },
@@ -21838,11 +21852,12 @@
     },
     "by_topic": {
      "Binary Operations": 1,
-     "Composite Function": 1,
-     "Different Types of Mappings": 6,
-     "Domain, Co-domain and Range": 2,
-     "Function": 1,
-     "Inverse Functions": 5
+     "Composition of Functions": 1,
+     "Inverse of a Function": 5,
+     "Number of Functions Between Finite Sets": 2,
+     "One-One, Many-One, Onto and Into Functions": 4,
+     "Range of a Function": 2,
+     "Standard Functions, Their Graphs and Number of Solutions": 1
     },
     "by_year": {
      "2020": 2,
@@ -21891,35 +21906,41 @@
       "L3": 0,
       "n": 1
      },
-     "Composite Function": {
+     "Composition of Functions": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Different Types of Mappings": {
-      "L1": 5,
+     "Inverse of a Function": {
+      "L1": 4,
       "L2": 1,
       "L3": 0,
-      "n": 6
+      "n": 5
      },
-     "Domain, Co-domain and Range": {
+     "Number of Functions Between Finite Sets": {
       "L1": 2,
       "L2": 0,
       "L3": 0,
       "n": 2
      },
-     "Function": {
+     "One-One, Many-One, Onto and Into Functions": {
+      "L1": 3,
+      "L2": 1,
+      "L3": 0,
+      "n": 4
+     },
+     "Range of a Function": {
+      "L1": 2,
+      "L2": 0,
+      "L3": 0,
+      "n": 2
+     },
+     "Standard Functions, Their Graphs and Number of Solutions": {
       "L1": 1,
       "L2": 0,
       "L3": 0,
       "n": 1
-     },
-     "Inverse Functions": {
-      "L1": 4,
-      "L2": 1,
-      "L3": 0,
-      "n": 5
      }
     }
    },
@@ -23009,8 +23030,8 @@
      "L3": 0
     },
     "by_topic": {
-     "Applications: Diet, Production and Transportation Problems": 4,
-     "Corner Point Method and Optimal Solution": 4
+     "Corner Point Method: Maximum and Minimum": 2,
+     "Forming a Linear Programming Problem": 6
     },
     "by_year": {
      "2020": 1,
@@ -23053,17 +23074,17 @@
     },
     "questions": 8,
     "topics_lv": {
-     "Applications: Diet, Production and Transportation Problems": {
+     "Corner Point Method: Maximum and Minimum": {
       "L1": 0,
-      "L2": 4,
+      "L2": 2,
       "L3": 0,
-      "n": 4
+      "n": 2
      },
-     "Corner Point Method and Optimal Solution": {
+     "Forming a Linear Programming Problem": {
       "L1": 0,
-      "L2": 4,
+      "L2": 6,
       "L3": 0,
-      "n": 4
+      "n": 6
      }
     }
    }
@@ -24745,11 +24766,13 @@
      "L3": 5
     },
     "by_topic": {
-     "Composite Function": 1,
-     "Different Types of Mappings": 6,
-     "Domain, Co-domain and Range": 2,
-     "Functional Equations": 2,
-     "Trigonometric Functions": 1
+     "Composition of Functions": 1,
+     "Domain of a Function": 1,
+     "Functional Equations": 1,
+     "Number of Functions Between Finite Sets": 2,
+     "One-One, Many-One, Onto and Into Functions": 4,
+     "Standard Functions, Their Graphs and Number of Solutions": 2,
+     "Sums Using f(x) + f(1 − x) = Constant": 1
     },
     "by_year": {
      "2014": 2,
@@ -24806,34 +24829,46 @@
     },
     "questions": 12,
     "topics_lv": {
-     "Composite Function": {
+     "Composition of Functions": {
       "L1": 0,
       "L2": 0,
       "L3": 1,
       "n": 1
      },
-     "Different Types of Mappings": {
+     "Domain of a Function": {
       "L1": 0,
-      "L2": 4,
-      "L3": 2,
-      "n": 6
+      "L2": 0,
+      "L3": 1,
+      "n": 1
      },
-     "Domain, Co-domain and Range": {
+     "Functional Equations": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Number of Functions Between Finite Sets": {
       "L1": 0,
       "L2": 1,
       "L3": 1,
       "n": 2
      },
-     "Functional Equations": {
+     "One-One, Many-One, Onto and Into Functions": {
       "L1": 0,
-      "L2": 2,
-      "L3": 0,
+      "L2": 3,
+      "L3": 1,
+      "n": 4
+     },
+     "Standard Functions, Their Graphs and Number of Solutions": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 1,
       "n": 2
      },
-     "Trigonometric Functions": {
+     "Sums Using f(x) + f(1 − x) = Constant": {
       "L1": 0,
-      "L2": 0,
-      "L3": 1,
+      "L2": 1,
+      "L3": 0,
       "n": 1
      }
     }
@@ -26433,12 +26468,12 @@
      "L3": 6
     },
     "by_topic": {
-     "Ambiguous Case and Solving a Triangle": 1,
-     "Basic Relations of a Triangle (Sine, Cosine, Projection Rules)": 3,
-     "Circumcircle and Incircle (R and r)": 5,
+     "Circumradius, Inradius and Exradii": 5,
+     "Half Angle Formulae and Napier's Analogy": 1,
+     "Maximum-Minimum and Inequalities in a Triangle": 1,
      "Medians, Altitudes and Angle Bisectors": 1,
-     "Napier's Analogy and Half Angle Formulas": 1,
-     "Regular Polygons and Miscellaneous Triangle Problems": 1
+     "Sine Rule, Cosine Rule and Projection Formula": 3,
+     "Solving a Triangle and the Ambiguous Case": 1
     },
     "by_year": {
      "2013": 1,
@@ -26516,23 +26551,23 @@
     },
     "questions": 12,
     "topics_lv": {
-     "Ambiguous Case and Solving a Triangle": {
+     "Circumradius, Inradius and Exradii": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 3,
+      "n": 5
+     },
+     "Half Angle Formulae and Napier's Analogy": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Basic Relations of a Triangle (Sine, Cosine, Projection Rules)": {
+     "Maximum-Minimum and Inequalities in a Triangle": {
       "L1": 0,
-      "L2": 2,
-      "L3": 1,
-      "n": 3
-     },
-     "Circumcircle and Incircle (R and r)": {
-      "L1": 0,
-      "L2": 2,
-      "L3": 3,
-      "n": 5
+      "L2": 1,
+      "L3": 0,
+      "n": 1
      },
      "Medians, Altitudes and Angle Bisectors": {
       "L1": 0,
@@ -26540,16 +26575,16 @@
       "L3": 1,
       "n": 1
      },
-     "Napier's Analogy and Half Angle Formulas": {
+     "Sine Rule, Cosine Rule and Projection Formula": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 2,
+      "n": 3
+     },
+     "Solving a Triangle and the Ambiguous Case": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
-      "n": 1
-     },
-     "Regular Polygons and Miscellaneous Triangle Problems": {
-      "L1": 0,
-      "L2": 0,
-      "L3": 1,
       "n": 1
      }
     }
@@ -29727,18 +29762,20 @@
     },
     "by_topic": {
      "Binary Operations": 1,
-     "Composite Function": 24,
-     "Different Types of Mappings": 46,
-     "Domain, Co-domain and Range": 28,
-     "Even and Odd Functions": 3,
-     "Exponential and Logarithmic Functions": 1,
-     "Function": 6,
-     "Functional Equations": 30,
-     "Greatest Integer and Fractional Part Function": 14,
-     "Inverse Functions": 8,
-     "Inverse Trigonometric Functions": 9,
+     "Composition of Functions": 16,
+     "Domain of a Function": 23,
+     "Even and Odd Functions": 2,
+     "Functional Equations": 25,
+     "Greatest Integer and Fractional Part Functions": 15,
+     "Inverse of a Function": 8,
+     "Number of Functions Between Finite Sets": 26,
+     "One-One, Many-One, Onto and Into Functions": 21,
      "Periodic Functions": 1,
-     "Trigonometric Functions": 2
+     "Range of a Function": 14,
+     "Repeated Composition (f of f of f ...)": 9,
+     "Standard Functions, Their Graphs and Number of Solutions": 1,
+     "Sums Using f(x) + f(1 − x) = Constant": 5,
+     "Value of a Function and Equal Functions": 6
     },
     "by_year": {
      "2013": 1,
@@ -29850,65 +29887,53 @@
       "L3": 0,
       "n": 1
      },
-     "Composite Function": {
+     "Composition of Functions": {
       "L1": 1,
-      "L2": 16,
+      "L2": 8,
       "L3": 7,
-      "n": 24
+      "n": 16
      },
-     "Different Types of Mappings": {
+     "Domain of a Function": {
       "L1": 4,
-      "L2": 32,
-      "L3": 10,
-      "n": 46
-     },
-     "Domain, Co-domain and Range": {
-      "L1": 4,
-      "L2": 21,
-      "L3": 3,
-      "n": 28
+      "L2": 15,
+      "L3": 4,
+      "n": 23
      },
      "Even and Odd Functions": {
-      "L1": 2,
+      "L1": 1,
       "L2": 1,
       "L3": 0,
-      "n": 3
-     },
-     "Exponential and Logarithmic Functions": {
-      "L1": 0,
-      "L2": 1,
-      "L3": 0,
-      "n": 1
-     },
-     "Function": {
-      "L1": 0,
-      "L2": 3,
-      "L3": 3,
-      "n": 6
+      "n": 2
      },
      "Functional Equations": {
       "L1": 2,
-      "L2": 23,
+      "L2": 18,
       "L3": 5,
-      "n": 30
+      "n": 25
      },
-     "Greatest Integer and Fractional Part Function": {
+     "Greatest Integer and Fractional Part Functions": {
       "L1": 0,
-      "L2": 11,
+      "L2": 12,
       "L3": 3,
-      "n": 14
+      "n": 15
      },
-     "Inverse Functions": {
+     "Inverse of a Function": {
       "L1": 0,
       "L2": 6,
       "L3": 2,
       "n": 8
      },
-     "Inverse Trigonometric Functions": {
-      "L1": 0,
-      "L2": 7,
-      "L3": 2,
-      "n": 9
+     "Number of Functions Between Finite Sets": {
+      "L1": 1,
+      "L2": 16,
+      "L3": 9,
+      "n": 26
+     },
+     "One-One, Many-One, Onto and Into Functions": {
+      "L1": 4,
+      "L2": 16,
+      "L3": 1,
+      "n": 21
      },
      "Periodic Functions": {
       "L1": 0,
@@ -29916,11 +29941,35 @@
       "L3": 0,
       "n": 1
      },
-     "Trigonometric Functions": {
+     "Range of a Function": {
       "L1": 1,
-      "L2": 1,
+      "L2": 12,
+      "L3": 1,
+      "n": 14
+     },
+     "Repeated Composition (f of f of f ...)": {
+      "L1": 0,
+      "L2": 8,
+      "L3": 1,
+      "n": 9
+     },
+     "Standard Functions, Their Graphs and Number of Solutions": {
+      "L1": 0,
+      "L2": 0,
+      "L3": 1,
+      "n": 1
+     },
+     "Sums Using f(x) + f(1 − x) = Constant": {
+      "L1": 0,
+      "L2": 5,
       "L3": 0,
-      "n": 2
+      "n": 5
+     },
+     "Value of a Function and Equal Functions": {
+      "L1": 0,
+      "L2": 5,
+      "L3": 1,
+      "n": 6
      }
     }
    },
@@ -31962,7 +32011,7 @@
      "L3": 0
     },
     "by_topic": {
-     "Corner Point Method and Optimal Solution": 1
+     "Corner Point Method: Maximum and Minimum": 1
     },
     "by_year": {
      "2021": 1
@@ -31977,7 +32026,7 @@
     },
     "questions": 1,
     "topics_lv": {
-     "Corner Point Method and Optimal Solution": {
+     "Corner Point Method: Maximum and Minimum": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
@@ -31992,11 +32041,11 @@
      "L3": 1
     },
     "by_topic": {
-     "Conditional and Biconditional Statements": 3,
      "Converse, Inverse and Contrapositive": 14,
-     "Negation and Quantifiers": 22,
-     "Tautology, Contradiction and Fallacy": 39,
-     "Truth Values, Truth Tables and Logical Equivalence": 52
+     "Logical Equivalence and Simplifying Statements": 36,
+     "Negation of Statements and Quantifiers": 22,
+     "Tautology and Contradiction": 39,
+     "Truth Value of a Compound Statement": 19
     },
     "by_year": {
      "2013": 5,
@@ -32081,35 +32130,35 @@
     },
     "questions": 130,
     "topics_lv": {
-     "Conditional and Biconditional Statements": {
-      "L1": 2,
-      "L2": 1,
-      "L3": 0,
-      "n": 3
-     },
      "Converse, Inverse and Contrapositive": {
       "L1": 14,
       "L2": 0,
       "L3": 0,
       "n": 14
      },
-     "Negation and Quantifiers": {
+     "Logical Equivalence and Simplifying Statements": {
+      "L1": 29,
+      "L2": 7,
+      "L3": 0,
+      "n": 36
+     },
+     "Negation of Statements and Quantifiers": {
       "L1": 17,
       "L2": 5,
       "L3": 0,
       "n": 22
      },
-     "Tautology, Contradiction and Fallacy": {
+     "Tautology and Contradiction": {
       "L1": 23,
       "L2": 16,
       "L3": 0,
       "n": 39
      },
-     "Truth Values, Truth Tables and Logical Equivalence": {
-      "L1": 40,
-      "L2": 11,
+     "Truth Value of a Compound Statement": {
+      "L1": 13,
+      "L2": 5,
       "L3": 1,
-      "n": 52
+      "n": 19
      }
     }
    },
@@ -32121,10 +32170,10 @@
     },
     "by_topic": {
      "Area of a Triangle": 2,
-     "Basic Relations of a Triangle (Sine, Cosine, Projection Rules)": 6,
-     "Circumcircle and Incircle (R and r)": 3,
+     "Circumradius, Inradius and Exradii": 3,
+     "Half Angle Formulae and Napier's Analogy": 2,
      "Maximum-Minimum and Inequalities in a Triangle": 1,
-     "Napier's Analogy and Half Angle Formulas": 2
+     "Sine Rule, Cosine Rule and Projection Formula": 6
     },
     "by_year": {
      "2013": 1,
@@ -32187,17 +32236,17 @@
       "L3": 0,
       "n": 2
      },
-     "Basic Relations of a Triangle (Sine, Cosine, Projection Rules)": {
-      "L1": 0,
-      "L2": 5,
-      "L3": 1,
-      "n": 6
-     },
-     "Circumcircle and Incircle (R and r)": {
+     "Circumradius, Inradius and Exradii": {
       "L1": 0,
       "L2": 3,
       "L3": 0,
       "n": 3
+     },
+     "Half Angle Formulae and Napier's Analogy": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
      },
      "Maximum-Minimum and Inequalities in a Triangle": {
       "L1": 0,
@@ -32205,11 +32254,11 @@
       "L3": 1,
       "n": 1
      },
-     "Napier's Analogy and Half Angle Formulas": {
+     "Sine Rule, Cosine Rule and Projection Formula": {
       "L1": 0,
-      "L2": 2,
-      "L3": 0,
-      "n": 2
+      "L2": 5,
+      "L3": 1,
+      "n": 6
      }
     }
    },
@@ -32220,11 +32269,11 @@
      "L3": 0
     },
     "by_topic": {
-     "Angles of Elevation and Depression": 8,
-     "Inclined Planes, Slopes and Leaning Objects": 2,
-     "Triangular Plots and Equal Angles": 5,
-     "Two Observation Points and Moving Objects": 15,
-     "Two Towers, Poles or Objects": 11
+     "Inclined Planes and Leaning Objects": 2,
+     "Observation Points in Different Directions (Three-Dimensional Figures)": 9,
+     "Single Tower or Pole Seen From One Point": 8,
+     "Two Observation Points in One Line; Moving Object": 11,
+     "Two Towers or Poles": 11
     },
     "by_year": {
      "2014": 2,
@@ -32302,31 +32351,31 @@
     },
     "questions": 41,
     "topics_lv": {
-     "Angles of Elevation and Depression": {
-      "L1": 0,
-      "L2": 8,
-      "L3": 0,
-      "n": 8
-     },
-     "Inclined Planes, Slopes and Leaning Objects": {
+     "Inclined Planes and Leaning Objects": {
       "L1": 0,
       "L2": 2,
       "L3": 0,
       "n": 2
      },
-     "Triangular Plots and Equal Angles": {
+     "Observation Points in Different Directions (Three-Dimensional Figures)": {
       "L1": 0,
-      "L2": 5,
+      "L2": 9,
       "L3": 0,
-      "n": 5
+      "n": 9
      },
-     "Two Observation Points and Moving Objects": {
+     "Single Tower or Pole Seen From One Point": {
       "L1": 0,
-      "L2": 15,
+      "L2": 8,
       "L3": 0,
-      "n": 15
+      "n": 8
      },
-     "Two Towers, Poles or Objects": {
+     "Two Observation Points in One Line; Moving Object": {
+      "L1": 0,
+      "L2": 11,
+      "L3": 0,
+      "n": 11
+     },
+     "Two Towers or Poles": {
       "L1": 2,
       "L2": 9,
       "L3": 0,
@@ -39176,7 +39225,7 @@
      },
      "by_topic": {
       "Converse, Inverse and Contrapositive": 2,
-      "Negation and Quantifiers": 4
+      "Negation of Statements and Quantifiers": 4
      },
      "by_year": {
       "2017": 1,
@@ -39233,7 +39282,7 @@
        "L3": 0,
        "n": 2
       },
-      "Negation and Quantifiers": {
+      "Negation of Statements and Quantifiers": {
        "L1": 4,
        "L2": 0,
        "L3": 0,
@@ -42183,12 +42232,14 @@
     },
     "by_topic": {
      "Binary Operations": 3,
-     "Composite Function": 6,
-     "Different Types of Mappings": 7,
-     "Domain, Co-domain and Range": 8,
-     "Function": 5,
-     "Greatest Integer and Fractional Part Function": 3,
-     "Inverse Functions": 2
+     "Composition of Functions": 6,
+     "Domain of a Function": 5,
+     "Greatest Integer and Fractional Part Functions": 3,
+     "Inverse of a Function": 2,
+     "Number of Functions Between Finite Sets": 3,
+     "One-One, Many-One, Onto and Into Functions": 4,
+     "Range of a Function": 2,
+     "Value of a Function and Equal Functions": 6
     },
     "by_year": {
      "2017": 4,
@@ -42272,41 +42323,53 @@
       "L3": 0,
       "n": 3
      },
-     "Composite Function": {
+     "Composition of Functions": {
       "L1": 4,
       "L2": 2,
       "L3": 0,
       "n": 6
      },
-     "Different Types of Mappings": {
-      "L1": 4,
-      "L2": 3,
-      "L3": 0,
-      "n": 7
-     },
-     "Domain, Co-domain and Range": {
-      "L1": 8,
-      "L2": 0,
-      "L3": 0,
-      "n": 8
-     },
-     "Function": {
+     "Domain of a Function": {
       "L1": 5,
       "L2": 0,
       "L3": 0,
       "n": 5
      },
-     "Greatest Integer and Fractional Part Function": {
+     "Greatest Integer and Fractional Part Functions": {
       "L1": 1,
       "L2": 2,
       "L3": 0,
       "n": 3
      },
-     "Inverse Functions": {
+     "Inverse of a Function": {
       "L1": 1,
       "L2": 1,
       "L3": 0,
       "n": 2
+     },
+     "Number of Functions Between Finite Sets": {
+      "L1": 2,
+      "L2": 1,
+      "L3": 0,
+      "n": 3
+     },
+     "One-One, Many-One, Onto and Into Functions": {
+      "L1": 2,
+      "L2": 2,
+      "L3": 0,
+      "n": 4
+     },
+     "Range of a Function": {
+      "L1": 2,
+      "L2": 0,
+      "L3": 0,
+      "n": 2
+     },
+     "Value of a Function and Equal Functions": {
+      "L1": 6,
+      "L2": 0,
+      "L3": 0,
+      "n": 6
      }
     }
    },
@@ -43900,11 +43963,10 @@
      "L3": 0
     },
     "by_topic": {
-     "Applications: Diet, Production and Transportation Problems": 1,
-     "Corner Point Method and Optimal Solution": 3,
-     "Graphical Method and Feasible Region": 4,
-     "Introduction and Terminology": 1,
-     "Unbounded, Infeasible and Multiple Optimal Solutions": 7
+     "Corner Point Method: Maximum and Minimum": 3,
+     "Forming a Linear Programming Problem": 2,
+     "Graphical Solution and Feasible Region": 4,
+     "Unbounded Region, No Solution and Many Optimal Solutions": 7
     },
     "by_year": {
      "2017": 2,
@@ -43982,31 +44044,25 @@
     },
     "questions": 16,
     "topics_lv": {
-     "Applications: Diet, Production and Transportation Problems": {
-      "L1": 0,
-      "L2": 1,
-      "L3": 0,
-      "n": 1
-     },
-     "Corner Point Method and Optimal Solution": {
+     "Corner Point Method: Maximum and Minimum": {
       "L1": 3,
       "L2": 0,
       "L3": 0,
       "n": 3
      },
-     "Graphical Method and Feasible Region": {
+     "Forming a Linear Programming Problem": {
+      "L1": 1,
+      "L2": 1,
+      "L3": 0,
+      "n": 2
+     },
+     "Graphical Solution and Feasible Region": {
       "L1": 2,
       "L2": 2,
       "L3": 0,
       "n": 4
      },
-     "Introduction and Terminology": {
-      "L1": 1,
-      "L2": 0,
-      "L3": 0,
-      "n": 1
-     },
-     "Unbounded, Infeasible and Multiple Optimal Solutions": {
+     "Unbounded Region, No Solution and Many Optimal Solutions": {
       "L1": 7,
       "L2": 0,
       "L3": 0,
@@ -44022,7 +44078,7 @@
     },
     "by_topic": {
      "Converse, Inverse and Contrapositive": 2,
-     "Negation and Quantifiers": 4
+     "Negation of Statements and Quantifiers": 4
     },
     "by_year": {
      "2017": 1,
@@ -44078,7 +44134,7 @@
       "L3": 0,
       "n": 2
      },
-     "Negation and Quantifiers": {
+     "Negation of Statements and Quantifiers": {
       "L1": 4,
       "L2": 0,
       "L3": 0,
@@ -48670,16 +48726,19 @@
      "L3": 0
     },
     "by_topic": {
-     "Composite Function": 10,
-     "Different Types of Mappings": 3,
-     "Domain, Co-domain and Range": 13,
+     "Composition of Functions": 8,
+     "Domain of a Function": 7,
      "Even and Odd Functions": 2,
-     "Function": 13,
      "Functional Equations": 11,
-     "Greatest Integer and Fractional Part Function": 7,
-     "Inverse Functions": 2,
+     "Greatest Integer and Fractional Part Functions": 7,
+     "Inverse of a Function": 2,
+     "Number of Functions Between Finite Sets": 2,
+     "One-One, Many-One, Onto and Into Functions": 2,
      "Periodic Functions": 2,
-     "Trigonometric Functions": 1
+     "Range of a Function": 6,
+     "Repeated Composition (f of f of f ...)": 2,
+     "Standard Functions, Their Graphs and Number of Solutions": 1,
+     "Value of a Function and Equal Functions": 12
     },
     "by_year": {
      "2020": 2,
@@ -48736,23 +48795,17 @@
     },
     "questions": 64,
     "topics_lv": {
-     "Composite Function": {
+     "Composition of Functions": {
+      "L1": 4,
+      "L2": 4,
+      "L3": 0,
+      "n": 8
+     },
+     "Domain of a Function": {
       "L1": 6,
-      "L2": 4,
+      "L2": 1,
       "L3": 0,
-      "n": 10
-     },
-     "Different Types of Mappings": {
-      "L1": 0,
-      "L2": 3,
-      "L3": 0,
-      "n": 3
-     },
-     "Domain, Co-domain and Range": {
-      "L1": 9,
-      "L2": 4,
-      "L3": 0,
-      "n": 13
+      "n": 7
      },
      "Even and Odd Functions": {
       "L1": 1,
@@ -48760,25 +48813,31 @@
       "L3": 0,
       "n": 2
      },
-     "Function": {
-      "L1": 10,
-      "L2": 3,
-      "L3": 0,
-      "n": 13
-     },
      "Functional Equations": {
       "L1": 2,
       "L2": 9,
       "L3": 0,
       "n": 11
      },
-     "Greatest Integer and Fractional Part Function": {
+     "Greatest Integer and Fractional Part Functions": {
       "L1": 3,
       "L2": 4,
       "L3": 0,
       "n": 7
      },
-     "Inverse Functions": {
+     "Inverse of a Function": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
+     },
+     "Number of Functions Between Finite Sets": {
+      "L1": 1,
+      "L2": 1,
+      "L3": 0,
+      "n": 2
+     },
+     "One-One, Many-One, Onto and Into Functions": {
       "L1": 0,
       "L2": 2,
       "L3": 0,
@@ -48790,11 +48849,29 @@
       "L3": 0,
       "n": 2
      },
-     "Trigonometric Functions": {
+     "Range of a Function": {
+      "L1": 3,
+      "L2": 3,
+      "L3": 0,
+      "n": 6
+     },
+     "Repeated Composition (f of f of f ...)": {
+      "L1": 2,
+      "L2": 0,
+      "L3": 0,
+      "n": 2
+     },
+     "Standard Functions, Their Graphs and Number of Solutions": {
       "L1": 1,
       "L2": 0,
       "L3": 0,
       "n": 1
+     },
+     "Value of a Function and Equal Functions": {
+      "L1": 9,
+      "L2": 3,
+      "L3": 0,
+      "n": 12
      }
     }
    },
@@ -50227,7 +50304,7 @@
      "L3": 0
     },
     "by_topic": {
-     "Graphical Method and Feasible Region": 1
+     "Graphical Solution and Feasible Region": 1
     },
     "by_year": {
      "2026": 1
@@ -50242,7 +50319,7 @@
     },
     "questions": 1,
     "topics_lv": {
-     "Graphical Method and Feasible Region": {
+     "Graphical Solution and Feasible Region": {
       "L1": 1,
       "L2": 0,
       "L3": 0,
@@ -50258,10 +50335,10 @@
     },
     "by_topic": {
      "Area of a Triangle": 4,
-     "Basic Relations of a Triangle (Sine, Cosine, Projection Rules)": 27,
-     "Circumcircle and Incircle (R and r)": 2,
-     "Napier's Analogy and Half Angle Formulas": 1,
-     "Regular Polygons and Miscellaneous Triangle Problems": 3
+     "Circumradius, Inradius and Exradii": 2,
+     "Half Angle Formulae and Napier's Analogy": 1,
+     "Regular Polygons and Cyclic Quadrilaterals": 2,
+     "Sine Rule, Cosine Rule and Projection Formula": 28
     },
     "by_year": {
      "2020": 4,
@@ -50324,29 +50401,29 @@
       "L3": 0,
       "n": 4
      },
-     "Basic Relations of a Triangle (Sine, Cosine, Projection Rules)": {
-      "L1": 4,
-      "L2": 23,
-      "L3": 0,
-      "n": 27
-     },
-     "Circumcircle and Incircle (R and r)": {
+     "Circumradius, Inradius and Exradii": {
       "L1": 0,
       "L2": 0,
       "L3": 2,
       "n": 2
      },
-     "Napier's Analogy and Half Angle Formulas": {
+     "Half Angle Formulae and Napier's Analogy": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Regular Polygons and Miscellaneous Triangle Problems": {
+     "Regular Polygons and Cyclic Quadrilaterals": {
       "L1": 1,
-      "L2": 2,
+      "L2": 1,
       "L3": 0,
-      "n": 3
+      "n": 2
+     },
+     "Sine Rule, Cosine Rule and Projection Formula": {
+      "L1": 4,
+      "L2": 24,
+      "L3": 0,
+      "n": 28
      }
     }
    },
@@ -50357,11 +50434,11 @@
      "L3": 0
     },
     "by_topic": {
-     "Angles of Elevation and Depression": 8,
-     "Inclined Planes, Slopes and Leaning Objects": 3,
-     "Triangular Plots and Equal Angles": 1,
-     "Two Observation Points and Moving Objects": 2,
-     "Two Towers, Poles or Objects": 2
+     "Inclined Planes and Leaning Objects": 3,
+     "Observation Points in Different Directions (Three-Dimensional Figures)": 1,
+     "Single Tower or Pole Seen From One Point": 6,
+     "Two Observation Points in One Line; Moving Object": 4,
+     "Two Towers or Poles": 2
     },
     "by_year": {
      "2021": 2,
@@ -50404,31 +50481,31 @@
     },
     "questions": 16,
     "topics_lv": {
-     "Angles of Elevation and Depression": {
-      "L1": 1,
-      "L2": 7,
-      "L3": 0,
-      "n": 8
-     },
-     "Inclined Planes, Slopes and Leaning Objects": {
+     "Inclined Planes and Leaning Objects": {
       "L1": 0,
       "L2": 3,
       "L3": 0,
       "n": 3
      },
-     "Triangular Plots and Equal Angles": {
+     "Observation Points in Different Directions (Three-Dimensional Figures)": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Two Observation Points and Moving Objects": {
-      "L1": 0,
-      "L2": 2,
+     "Single Tower or Pole Seen From One Point": {
+      "L1": 1,
+      "L2": 5,
       "L3": 0,
-      "n": 2
+      "n": 6
      },
-     "Two Towers, Poles or Objects": {
+     "Two Observation Points in One Line; Moving Object": {
+      "L1": 0,
+      "L2": 4,
+      "L3": 0,
+      "n": 4
+     },
+     "Two Towers or Poles": {
       "L1": 0,
       "L2": 2,
       "L3": 0,
@@ -50827,8 +50904,8 @@
     "L3": 11
    },
    "11M2": {
-    "L1": 86,
-    "L2": 178,
+    "L1": 87,
+    "L2": 181,
     "L3": 11
    },
    "11M3": {
@@ -50867,8 +50944,8 @@
     "L3": 30
    },
    "12M13": {
-    "L1": 167,
-    "L2": 237,
+    "L1": 166,
+    "L2": 234,
     "L3": 42
    },
    "12M14": {
@@ -51037,7 +51114,7 @@
    "11M2": {
     "exams": {
      "AIEEE": 9,
-     "CBSE": 57,
+     "CBSE": 61,
      "CUET-UG": 17,
      "IAT": 4,
      "ISC": 7,
@@ -51189,7 +51266,7 @@
    "12M13": {
     "exams": {
      "AIEEE": 21,
-     "CBSE": 74,
+     "CBSE": 70,
      "CUET-UG": 24,
      "IAT": 9,
      "IIT": 19,
@@ -51711,6 +51788,81 @@
     "L2": 8,
     "L3": 1
    },
+   "JEE-12M13.1": {
+    "L1": 4,
+    "L2": 15,
+    "L3": 5
+   },
+   "JEE-12M13.10": {
+    "L1": 1,
+    "L2": 8,
+    "L3": 8
+   },
+   "JEE-12M13.11": {
+    "L1": 0,
+    "L2": 8,
+    "L3": 1
+   },
+   "JEE-12M13.12": {
+    "L1": 0,
+    "L2": 6,
+    "L3": 2
+   },
+   "JEE-12M13.13": {
+    "L1": 2,
+    "L2": 19,
+    "L3": 5
+   },
+   "JEE-12M13.14": {
+    "L1": 0,
+    "L2": 6,
+    "L3": 0
+   },
+   "JEE-12M13.15": {
+    "L1": 1,
+    "L2": 0,
+    "L3": 0
+   },
+   "JEE-12M13.2": {
+    "L1": 1,
+    "L2": 12,
+    "L3": 1
+   },
+   "JEE-12M13.3": {
+    "L1": 0,
+    "L2": 5,
+    "L3": 1
+   },
+   "JEE-12M13.4": {
+    "L1": 0,
+    "L2": 1,
+    "L3": 2
+   },
+   "JEE-12M13.5": {
+    "L1": 0,
+    "L2": 12,
+    "L3": 3
+   },
+   "JEE-12M13.6": {
+    "L1": 4,
+    "L2": 19,
+    "L3": 2
+   },
+   "JEE-12M13.7": {
+    "L1": 1,
+    "L2": 17,
+    "L3": 10
+   },
+   "JEE-12M13.8": {
+    "L1": 1,
+    "L2": 1,
+    "L3": 0
+   },
+   "JEE-12M13.9": {
+    "L1": 0,
+    "L2": 1,
+    "L3": 0
+   },
    "JEE-12M14.1": {
     "L1": 0,
     "L2": 4,
@@ -51825,6 +51977,96 @@
     "L1": 1,
     "L2": 4,
     "L3": 1
+   },
+   "JEE-12M25.3": {
+    "L1": 0,
+    "L2": 1,
+    "L3": 0
+   },
+   "JEE-12M26.1": {
+    "L1": 13,
+    "L2": 5,
+    "L3": 1
+   },
+   "JEE-12M26.2": {
+    "L1": 29,
+    "L2": 7,
+    "L3": 0
+   },
+   "JEE-12M26.3": {
+    "L1": 23,
+    "L2": 16,
+    "L3": 0
+   },
+   "JEE-12M26.4": {
+    "L1": 14,
+    "L2": 0,
+    "L3": 0
+   },
+   "JEE-12M26.5": {
+    "L1": 17,
+    "L2": 5,
+    "L3": 0
+   },
+   "JEE-12M27.1": {
+    "L1": 0,
+    "L2": 6,
+    "L3": 3
+   },
+   "JEE-12M27.2": {
+    "L1": 0,
+    "L2": 3,
+    "L3": 0
+   },
+   "JEE-12M27.3": {
+    "L1": 0,
+    "L2": 2,
+    "L3": 0
+   },
+   "JEE-12M27.4": {
+    "L1": 0,
+    "L2": 0,
+    "L3": 1
+   },
+   "JEE-12M27.5": {
+    "L1": 0,
+    "L2": 5,
+    "L3": 3
+   },
+   "JEE-12M27.6": {
+    "L1": 0,
+    "L2": 1,
+    "L3": 0
+   },
+   "JEE-12M27.7": {
+    "L1": 0,
+    "L2": 1,
+    "L3": 1
+   },
+   "JEE-12M28.1": {
+    "L1": 0,
+    "L2": 8,
+    "L3": 0
+   },
+   "JEE-12M28.2": {
+    "L1": 0,
+    "L2": 11,
+    "L3": 0
+   },
+   "JEE-12M28.3": {
+    "L1": 2,
+    "L2": 9,
+    "L3": 0
+   },
+   "JEE-12M28.4": {
+    "L1": 0,
+    "L2": 9,
+    "L3": 0
+   },
+   "JEE-12M28.5": {
+    "L1": 0,
+    "L2": 2,
+    "L3": 0
    },
    "JM-11M10.11": {
     "L1": 0,
@@ -52281,71 +52523,6 @@
     "L2": 21,
     "L3": 2
    },
-   "JM-12M13.10": {
-    "L1": 2,
-    "L2": 1,
-    "L3": 0
-   },
-   "JM-12M13.12": {
-    "L1": 0,
-    "L2": 1,
-    "L3": 0
-   },
-   "JM-12M13.13": {
-    "L1": 1,
-    "L2": 16,
-    "L3": 8
-   },
-   "JM-12M13.14": {
-    "L1": 0,
-    "L2": 6,
-    "L3": 2
-   },
-   "JM-12M13.2": {
-    "L1": 0,
-    "L2": 3,
-    "L3": 3
-   },
-   "JM-12M13.3": {
-    "L1": 4,
-    "L2": 22,
-    "L3": 4
-   },
-   "JM-12M13.4": {
-    "L1": 1,
-    "L2": 1,
-    "L3": 1
-   },
-   "JM-12M13.5": {
-    "L1": 0,
-    "L2": 7,
-    "L3": 2
-   },
-   "JM-12M13.6": {
-    "L1": 0,
-    "L2": 1,
-    "L3": 0
-   },
-   "JM-12M13.7": {
-    "L1": 0,
-    "L2": 11,
-    "L3": 3
-   },
-   "JM-12M13.9": {
-    "L1": 4,
-    "L2": 36,
-    "L3": 12
-   },
-   "JM-12M13.C": {
-    "L1": 2,
-    "L2": 25,
-    "L3": 5
-   },
-   "JM-12M13.D": {
-    "L1": 1,
-    "L2": 0,
-    "L3": 0
-   },
    "JM-12M15.11": {
     "L1": 3,
     "L2": 42,
@@ -52799,101 +52976,6 @@
    "JM-12M24.B": {
     "L1": 5,
     "L2": 26,
-    "L3": 0
-   },
-   "JM-12M25.4": {
-    "L1": 0,
-    "L2": 1,
-    "L3": 0
-   },
-   "JM-12M26.3": {
-    "L1": 2,
-    "L2": 1,
-    "L3": 0
-   },
-   "JM-12M26.4": {
-    "L1": 14,
-    "L2": 0,
-    "L3": 0
-   },
-   "JM-12M26.5": {
-    "L1": 40,
-    "L2": 11,
-    "L3": 1
-   },
-   "JM-12M26.6": {
-    "L1": 23,
-    "L2": 16,
-    "L3": 0
-   },
-   "JM-12M26.7": {
-    "L1": 17,
-    "L2": 5,
-    "L3": 0
-   },
-   "JM-12M27.1": {
-    "L1": 0,
-    "L2": 7,
-    "L3": 2
-   },
-   "JM-12M27.10": {
-    "L1": 0,
-    "L2": 0,
-    "L3": 1
-   },
-   "JM-12M27.2": {
-    "L1": 0,
-    "L2": 3,
-    "L3": 0
-   },
-   "JM-12M27.3": {
-    "L1": 0,
-    "L2": 2,
-    "L3": 0
-   },
-   "JM-12M27.4": {
-    "L1": 0,
-    "L2": 0,
-    "L3": 1
-   },
-   "JM-12M27.5": {
-    "L1": 0,
-    "L2": 5,
-    "L3": 3
-   },
-   "JM-12M27.8": {
-    "L1": 0,
-    "L2": 1,
-    "L3": 0
-   },
-   "JM-12M27.9": {
-    "L1": 0,
-    "L2": 0,
-    "L3": 1
-   },
-   "JM-12M28.1": {
-    "L1": 0,
-    "L2": 8,
-    "L3": 0
-   },
-   "JM-12M28.2": {
-    "L1": 0,
-    "L2": 15,
-    "L3": 0
-   },
-   "JM-12M28.3": {
-    "L1": 2,
-    "L2": 9,
-    "L3": 0
-   },
-   "JM-12M28.4": {
-    "L1": 0,
-    "L2": 5,
-    "L3": 0
-   },
-   "JM-12M28.5": {
-    "L1": 0,
-    "L2": 2,
     "L3": 0
    }
   },
