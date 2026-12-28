@@ -52,7 +52,7 @@ function chapters(S, changed) {
     const some = l => l.some(has), a = full('11'), b = full('12'), rest = k => S.ch.some(c => c.slice(0, 2) !== k && cnt[c]), kind = !S.ch.length || (a && b) ? '' : a && !rest('11') ? '11' : b && !rest('12') ? '12' : 'x';
     quick.forEach(q => q.setAttribute('aria-checked', String(q.dataset.v === kind)));
     [...list.children].forEach(g => { const k = g.dataset.k, i = g.querySelector('.all input'); i.checked = full(k); i.indeterminate = !i.checked && some(of(k)); g.querySelectorAll('[data-c]').forEach(e => { e.querySelector('input').checked = has(e.dataset.c); }); });
-    const on = S.ch.filter(c => cnt[c]); btn.textContent = kind === '' ? 'All chapters' : kind !== 'x' ? 'All of ' + KL[kind] : on.length === 1 ? DATA ? DATA.ch[on[0]] : '1 chapter' : on.length + ' chapters';
+    const on = S.ch.filter(c => cnt[c]); btn.textContent = kind === '' ? 'All chapters' : kind !== 'x' ? 'All of ' + KL[kind] : on.length === 1 ? DATA ? DATA.ch[on[0]] + ' (' + KL[on[0].slice(0, 2)] + ')' : '1 chapter' : on.length + ' chapters';
     sum.textContent = S.ch.length ? on.length + (on.length === 1 ? ' chapter, ' : ' chapters, ') + n(on).toLocaleString('en-IN') + ' questions' : 'Nothing ticked = all chapters';
   } };
 }
