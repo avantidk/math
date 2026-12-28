@@ -4,12 +4,12 @@
    (half the time = double the lead); a wrong or late answer wins nothing. The largest total wins. Questions: games/l1.json. Picture: relay-scene.js. Saving: games.js. */
 (function () {
 'use strict';
-const d = document, { h, save, scores } = window.AvantiGames, { DRESS, dark, svg, snd, ac, tone, noise, text, maths, fitMaths, seen, deal } = window.AvantiKit, L = 'ABCD', V = (/[?&]v=(\w+)/.exec(d.currentScript.src) || [])[1] || '';
+const d = document, { h, save, scores } = window.AvantiGames, { DRESS, dark, svg, snd, ac, tone, noise, text, maths, fitMaths, seen, deal, chapters, inCh, few } = window.AvantiKit, L = 'ABCD', V = (/[?&]v=(\w+)/.exec(d.currentScript.src) || [])[1] || '';
 const GAIN = 60, MOST = 20, LEGS = 4, PLACE = ['', '1st', '2nd', '3rd', '4th'];
 const HOUSE = [['Blue House', '#2563eb'], ['Green House', '#0c9a48'], ['Red House', '#d9202c'], ['Yellow House', '#f7c600']], JNV = ['Aravali House', 'Nilgiri House', 'Shivalik House', 'Udaigiri House'];
 /* the computer houses: how often they are right, and after how many seconds they answer */
 const BOT = { easy: ['Easy', .5, 20, 45], medium: ['Medium', .7, 12, 32], hard: ['Hard', .88, 7, 20] };
-const S = { mode: 'teams', names: ['', '', '', ''], cols: HOUSE.map(x => x[1]), bot: 'medium', exam: '', ch: '', sec: 60, next: 'auto' };
+const S = { mode: 'teams', names: ['', '', '', ''], cols: HOUSE.map(x => x[1]), bot: 'medium', exam: '', ch: [], sec: 60, next: 'auto' };
 try { Object.assign(S, JSON.parse(localStorage.getItem('avanti-relay') || '{}')); } catch (e) { /* first visit */ }
 if (!Array.isArray(S.names) || S.names.length !== 4) S.names = ['', '', '', '']; if (!Array.isArray(S.cols) || new Set(S.cols).size !== 4 || !S.cols.every(c => DRESS.some(q => q[1] === c))) S.cols = HOUSE.map(x => x[1]); if (!BOT[S.bot]) S.bot = 'medium';
 let DATA = null, prev = null;
@@ -23,10 +23,10 @@ const sfx = {
   win: () => [523, 659, 784, 1047, 784, 1047].forEach((f, i) => tone(f, i * .15, .28, 'triangle', .26)), turn: () => { tone(660, 0, .1, 'sine', .16); tone(990, .1, .16, 'sine', .16); } };
 
 /* ---------- the settings ---------- */
-const pool = () => DATA ? DATA.q.filter(q => (!S.exam || q[0] === S.exam) && (!S.ch || q[1] === S.ch)) : [], need = () => S.mode === 'solo' ? 8 : 16;
+const pool = () => DATA ? DATA.q.filter(q => (!S.exam || q[0] === S.exam) && inCh(S, q[1])) : [], need = () => S.mode === 'solo' ? 8 : 16;
 function setup() {
   const root = d.getElementById('rlSetup'); if (!root) return;
-  const start = h('button', { type: 'button', class: 'sb sb-gold gm-start', text: 'Start Game', disabled: true, onclick: () => play() }), note = h('p', { class: 'gm-note', role: 'status' }), chSel = h('select', { id: 'rlCh', onchange: () => { S.ch = chSel.value; paint(); } }), groups = [];
+  const start = h('button', { type: 'button', class: 'sb sb-gold gm-start', text: 'Start Game', disabled: true, onclick: () => play() }), note = h('p', { class: 'gm-note', role: 'status' }), chSel = chapters(S, () => paint()), groups = [];
   const group = (label, key, opts, cls) => { const g = h('div', { class: 'gm-seg ' + (cls || ''), role: 'radiogroup', 'aria-label': label }, opts.map(o => h('button', { type: 'button', role: 'radio', 'data-v': String(o[0]), html: o[2] || null, text: o[2] ? null : o[1], onclick: () => { S[key] = o[0]; paint(); } }))); g._k = key; groups.push(g); return h('div', { class: 'gm-f' + (key === 'mode' ? ' wide' : ''), 'data-f': key }, h('span', { class: 'gm-l', text: label }), g); };
   const box = S.cols.map((c, i) => {
     const nm = h('b'), inp = h('input', { type: 'text', maxlength: 18, value: S.names[i] || '', 'aria-label': 'Name of house ' + (i + 1), oninput: e => { S.names[i] = e.target.value; paint(); } }), cap = h('span', { class: 'gm-cap' });
@@ -38,15 +38,14 @@ function setup() {
     group('Who is playing', 'mode', [['teams', '', '<b>Four houses</b><small>Same screen or smart board</small>'], ['solo', '', '<b>You vs Computer</b><small>Three computer houses</small>']], 'big'),
     h('div', { class: 'gm-f', 'data-f': 'names' }, h('span', { class: 'gm-l', text: 'Names of the houses' }), h('div', { class: 'gm-seg' }, h('button', { type: 'button', text: 'Colour names', onclick: () => fillNames(['', '', '', '']) }), h('button', { type: 'button', text: 'JNV houses (Aravali, Nilgiri, Shivalik, Udaigiri)', onclick: () => fillNames(JNV) }))),
     h('div', { class: 'gm-kits' }, box.map(b => b.box)), group('Computer level', 'bot', Object.keys(BOT).map(k => [k, BOT[k][0]])),
-    h('div', { class: 'gm-row' }, group('Questions from', 'exam', [['', 'All'], ['CBSE', 'CBSE'], ['ISC', 'ISC'], ['KCET', 'KCET'], ['NDA', 'NDA']]), h('div', { class: 'gm-f' }, h('label', { class: 'gm-l', for: 'rlCh', text: 'Chapter' }), chSel)),
+    h('div', { class: 'gm-row' }, group('Questions from', 'exam', [['', 'All'], ['CBSE', 'CBSE'], ['ISC', 'ISC'], ['KCET', 'KCET'], ['NDA', 'NDA']]), chSel.node),
     h('div', { class: 'gm-row' }, group('Time for each question', 'sec', [[30, '30 s'], [60, '60 s'], [90, '90 s'], [0, 'No limit']]), group('Next house', 'next', [['auto', 'Automatic'], ['tap', 'When I tap Next']])),
     h('div', { class: 'gm-go' }, start, note));
   const keep = () => { try { localStorage.setItem('avanti-relay', JSON.stringify(S)); } catch (e) { /* optional */ } }; let was = '';
   function paint() {
     if (DATA) {
-      const cnt = {}; DATA.q.forEach(q => { if (!S.exam || q[0] === S.exam) cnt[q[1]] = (cnt[q[1]] || 0) + 1; }); if (S.ch && (cnt[S.ch] || 0) < 16) S.ch = '';
-      const o = Object.keys(DATA.ch).filter(c => cnt[c] >= 16); chSel.textContent = ''; chSel.append(h('option', { value: '', text: 'All chapters' }), ...o.map(c => h('option', { value: c, text: DATA.ch[c] + ' (' + cnt[c] + ')' }))); chSel.value = S.ch;
-      start.disabled = false; note.textContent = need() + ' questions in this race, chosen from ' + pool().length.toLocaleString('en-IN') + ' easy (Level 1) questions.';
+      chSel.paint(DATA); const bad = few(pool().length, 16);
+      start.disabled = !!bad; note.textContent = bad || need() + ' questions in this race, chosen from ' + pool().length.toLocaleString('en-IN') + ' easy (Level 1) questions.';
     }
     groups.forEach(g => g.querySelectorAll('button').forEach(b => b.setAttribute('aria-checked', String(b.dataset.v === String(S[g._k])))));
     const T = houses(), solo = S.mode === 'solo'; root.querySelector('[data-f=bot]').hidden = !solo; root.querySelector('[data-f=names]').hidden = solo;
@@ -141,7 +140,7 @@ function play() {
   }
   function end() {
     if (over) return; over = true; cancelAnimationFrame(raf); const r = ranks(), top = r.map((x, k) => k).filter(k => r[k] === 1), by = [0, 1, 2, 3].sort((a, b) => sum[b] - sum[a]), title = !sum[by[0]] ? 'Nobody won a lead' : top.length > 1 ? 'It is a tie: ' + top.map(k => T[k].name).join(' and ') : T[top[0]].name + (T[top[0]].name === 'You' ? ' win the race!' : solo ? ' won this time' : ' wins the race!');
-    const pts = solo ? Math.round(sum[0] * 2) + [0, 50, 25, 10, 0][r[0]] : 0, saved = save({ game: 'relay-race', mode: solo ? 'solo' : 'teams', points: pts, won: solo ? r[0] === 1 : null, detail: { a: T[by[0]].name, b: T[by[1]].name, sa: m1(sum[by[0]]), sb: m1(sum[by[1]]), n: log.length, result: solo ? 'You: ' + PLACE[r[0]] : title.replace(' the race!', ''), level: solo ? S.bot : null, exam: S.exam || null, ch: S.ch || null } });
+    const pts = solo ? Math.round(sum[0] * 2) + [0, 50, 25, 10, 0][r[0]] : 0, saved = save({ game: 'relay-race', mode: solo ? 'solo' : 'teams', points: pts, won: solo ? r[0] === 1 : null, detail: { a: T[by[0]].name, b: T[by[1]].name, sa: m1(sum[by[0]]), sb: m1(sum[by[1]]), n: log.length, result: solo ? 'You: ' + PLACE[r[0]] : title.replace(' the race!', ''), level: solo ? S.bot : null, exam: S.exam || null, ch: S.ch.length ? S.ch.join(' ') : null } });
     const list = h('ol', { class: 'tg-rev' }, log.map(x => h('li', {}, h('div', { html: text(x.q[2], true) }), h('p', {}, h('b', { text: 'Answer ' + L[x.q[4]] + ': ' }), h('span', { html: text(x.q[3][x.q[4]]) })), h('p', { class: 'tg-src' }, h('span', { text: x.q[6] + ' · ' + T[x.k].name + ': ' + (x.g ? 'correct in ' + x.t.toFixed(1) + ' s, +' + m1(x.g) : x.n === null ? 'time was up' : 'chose ' + L[x.n]) }), h('a', { href: 'https://unkganit.com/q/' + x.q[5], target: '_blank', rel: 'noopener', text: 'Full solution →' })))));
     foot.textContent = ''; bar.hidden = true; card.style.fontSize = ''; card.className = 'tg-end'; card.textContent = '';
     card.append(h('div', { class: 'tg-res' }, h('h2', { text: title }), solo ? h('p', { class: 'tg-big', text: pts + ' points' }) : null,

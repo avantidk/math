@@ -4,10 +4,10 @@
    after the last question wins; a level match goes to at most GOLD golden questions. */
 (function () {
 'use strict';
-const d = document, { h, save, scores } = window.AvantiGames, { TEAMS, kits, svg, snd, ac, tone, noise, text, maths, fitMaths, seen, deal } = window.AvantiKit, L = 'ABCD', WIN = window.TugScene.WIN, GOLD = 3, V = (/[?&]v=(\w+)/.exec(d.currentScript.src) || [])[1] || '';
+const d = document, { h, save, scores } = window.AvantiGames, { TEAMS, kits, svg, snd, ac, tone, noise, text, maths, fitMaths, seen, deal, chapters, inCh, few } = window.AvantiKit, L = 'ABCD', WIN = window.TugScene.WIN, GOLD = 3, V = (/[?&]v=(\w+)/.exec(d.currentScript.src) || [])[1] || '';
 /* the computer: how often it is right, and when it answers (seconds) */
 const BOT = { easy: ['Easy', .5, 26, 48], medium: ['Medium', .7, 17, 36], hard: ['Hard', .88, 9, 23] };
-const S = { mode: 'teams', team: 'bg', an: '', bn: '', ca: '', cb: '', bot: 'medium', exam: '', ch: '', n: 10, sec: 60, next: 'auto' };
+const S = { mode: 'teams', team: 'bg', an: '', bn: '', ca: '', cb: '', bot: 'medium', exam: '', ch: [], n: 10, sec: 60, next: 'auto' };
 try { Object.assign(S, JSON.parse(localStorage.getItem('avanti-tug') || '{}')); } catch (e) { /* first visit */ }
 if (!TEAMS.some(t => t.k === S.team)) S.team = 'bg'; if (!BOT[S.bot]) S.bot = 'medium';
 let DATA = null, prev = null;
@@ -19,26 +19,25 @@ const sfx = {
   time: () => { tone(330, 0, .2, 'triangle', .2); tone(247, .2, .35, 'triangle', .2); }, win: () => { [523, 659, 784, 1047, 784, 1047].forEach((f, i) => tone(f, i * .14, i === 5 ? .7 : .2, 'triangle', .28)); noise(0, 3, 1000, .2); } };
 
 /* ---------- the match settings ---------- */
-const pool = () => DATA ? DATA.q.filter(q => (!S.exam || q[0] === S.exam) && (!S.ch || q[1] === S.ch)) : [];
+const pool = () => DATA ? DATA.q.filter(q => (!S.exam || q[0] === S.exam) && inCh(S, q[1])) : [];
 function setup() {
   const root = d.getElementById('tugSetup'); if (!root) return;
-  const start = h('button', { type: 'button', class: 'sb sb-gold gm-start', text: 'Start Game', disabled: true, onclick: () => play() }), note = h('p', { class: 'gm-note', role: 'status' }), chSel = h('select', { id: 'tugCh', onchange: () => { S.ch = chSel.value; paint(); } });
+  const start = h('button', { type: 'button', class: 'sb sb-gold gm-start', text: 'Start Game', disabled: true, onclick: () => play() }), note = h('p', { class: 'gm-note', role: 'status' }), chSel = chapters(S, () => paint());
   const group = (label, key, opts, cls) => { const g = h('div', { class: 'gm-seg ' + (cls || ''), role: 'radiogroup', 'aria-label': label }, opts.map(o => h('button', { type: 'button', role: 'radio', 'data-v': String(o[0]), html: o[2] || null, text: o[2] ? null : o[1], onclick: () => { S[key] = o[0]; paint(); } }))); g._k = key; groups.push(g); return h('div', { class: 'gm-f' + (key === 'mode' || key === 'team' ? ' wide' : ''), 'data-f': key }, h('span', { class: 'gm-l', text: label }), g); };
   const groups = [], chip = t => t.k === 'own' ? 'Make your own teams' : t.a[0] + ' <em>vs</em> ' + t.b[0];
   const look = kits(S, { a: 'Left team', b: 'Right team' }, () => paint()); root.textContent = '';
   root.append(
     group('Who is playing', 'mode', [['teams', '', '<b>Two teams</b><small>Same screen or smart board</small>'], ['solo', '', '<b>You vs Computer</b><small>Play alone and earn points</small>']], 'big'),
     group('Teams', 'team', TEAMS.map(t => [t.k, '', chip(t)]), 'chips'), look.node, group('Computer level', 'bot', Object.keys(BOT).map(k => [k, BOT[k][0]])),
-    h('div', { class: 'gm-row' }, group('Questions from', 'exam', [['', 'All'], ['CBSE', 'CBSE'], ['ISC', 'ISC'], ['KCET', 'KCET'], ['NDA', 'NDA']]), h('div', { class: 'gm-f' }, h('label', { class: 'gm-l', for: 'tugCh', text: 'Chapter' }), chSel)),
+    h('div', { class: 'gm-row' }, group('Questions from', 'exam', [['', 'All'], ['CBSE', 'CBSE'], ['ISC', 'ISC'], ['KCET', 'KCET'], ['NDA', 'NDA']]), chSel.node),
     h('div', { class: 'gm-row' }, group('Number of questions', 'n', [[10, '10'], [15, '15'], [20, '20']]), group('Time for each question', 'sec', [[30, '30 s'], [60, '60 s'], [90, '90 s'], [0, 'No limit']]), group('Next question', 'next', [['auto', 'Automatic'], ['tap', 'When I tap Next']])),
     h('div', { class: 'gm-go' }, start, note));
   const keep = () => { try { localStorage.setItem('avanti-tug', JSON.stringify(S)); } catch (e) { /* optional */ } };
   let was = '';
   function paint() {
     if (DATA) {
-      const cnt = {}; DATA.q.forEach(q => { if (!S.exam || q[0] === S.exam) cnt[q[1]] = (cnt[q[1]] || 0) + 1; }); if (S.ch && (cnt[S.ch] || 0) < 10) S.ch = '';
-      const o = Object.keys(DATA.ch).filter(c => cnt[c] >= 10); chSel.textContent = ''; chSel.append(h('option', { value: '', text: 'All chapters' }), ...o.map(c => h('option', { value: c, text: DATA.ch[c] + ' (' + cnt[c] + ')' }))); chSel.value = S.ch;
-      const n = pool().length; start.disabled = false; note.textContent = n.toLocaleString('en-IN') + ' easy (Level 1) questions ready' + (n < S.n ? '. This match will have ' + n + ' questions.' : '.');
+      chSel.paint(DATA); const bad = few(pool().length, 10);
+      const n = pool().length; start.disabled = !!bad; note.textContent = bad || n.toLocaleString('en-IN') + ' easy (Level 1) questions ready' + (n < S.n ? '. This match will have ' + n + ' questions.' : '.');
     }
     groups.forEach(g => g.querySelectorAll('button').forEach(b => b.setAttribute('aria-checked', String(b.dataset.v === String(S[g._k])))));
     root.querySelector('[data-f=team]').hidden = S.mode === 'solo'; look.paint(); root.querySelector('[data-f=bot]').hidden = S.mode !== 'solo';
@@ -149,7 +148,7 @@ function play() {
     if (over) return; over = true; cancelAnimationFrame(raf); if (w !== 'd') { scene.finish(w); if (!solo || w === 'a') sfx.win(); else sfx.time(); } else sfx.time(); foot.textContent = ''; root.classList.add('ended'); size();
     if (solo && w === 'a') pts += 25;
     const res = w === 'd' ? 'Draw' : solo ? (w === 'a' ? 'You won' : 'Computer won') : T[w].name + ' won', fast = s => st[s].best ? Math.max(1, Math.round(st[s].best)) + ' s' : '–', row = (t, a, b) => h('tr', {}, h('td', { text: a }), h('th', { scope: 'row', text: t }), h('td', { text: b }));
-    const saved = save({ game: 'tug-of-war', mode: solo ? 'solo' : 'teams', points: solo ? pts : 0, won: solo ? (w === 'd' ? null : w === 'a') : null, detail: { a: T.a.name, b: T.b.name, sa: st.a.ok, sb: st.b.ok, n: log.length, result: res, level: solo ? S.bot : null, exam: S.exam || null, ch: S.ch || null } });
+    const saved = save({ game: 'tug-of-war', mode: solo ? 'solo' : 'teams', points: solo ? pts : 0, won: solo ? (w === 'd' ? null : w === 'a') : null, detail: { a: T.a.name, b: T.b.name, sa: st.a.ok, sb: st.b.ok, n: log.length, result: res, level: solo ? S.bot : null, exam: S.exam || null, ch: S.ch.length ? S.ch.join(' ') : null } });
     const list = h('ol', { class: 'tg-rev' }, log.map(x => h('li', {}, h('div', { html: text(x.q[2], true) }), h('p', {}, h('b', { text: 'Answer ' + L[x.q[4]] + ': ' }), h('span', { html: text(x.q[3][x.q[4]]) })), h('p', { class: 'tg-src' }, h('span', { text: x.q[6] + ' · ' + (x.s ? 'Answered by ' + T[x.s].name : 'Nobody answered') }), h('a', { href: 'https://unkganit.com/q/' + x.q[5], target: '_blank', rel: 'noopener', text: 'Full solution →' })))));
     card.style.fontSize = ''; card.className = 'tg-end'; card.textContent = '';
     card.append(h('div', { class: 'tg-res' }, h('h2', { class: w, text: w === 'd' ? 'It is a draw!' : solo && w === 'b' ? 'The computer won this time' : (solo ? 'You win!' : T[w].name + ' win!') }), solo ? h('p', { class: 'tg-big', text: pts + ' points' }) : null,

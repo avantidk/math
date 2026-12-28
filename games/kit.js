@@ -30,6 +30,34 @@ function kits(S, where, changed) {
       [...x.row.children].forEach(q => q.setAttribute('aria-checked', String(q.dataset.c === t.col))); });
   } };
 }
+/* the chapters (owner's order, 28 Dec 2026): All, Class 11, Class 12, or any chapters together. S.ch = the codes chosen, [] = all chapters. Used by every game:
+   inCh(S, code), and chapters(S, changed, min) = the two fields of the settings with paint(DATA): true when the choice has at least min questions */
+const inCh = (S, c) => !S.ch.length || S.ch.includes(c), KL = { 11: 'Class 11', 12: 'Class 12' };
+function chapters(S, changed) {
+  if (!Array.isArray(S.ch)) S.ch = S.ch ? [String(S.ch)] : [];   /* a choice stored before v1258 was one code */
+  const h = window.AvantiGames.h, of = k => all.filter(c => c.slice(0, 2) === k), has = c => S.ch.includes(c), order = l => all.filter(c => l.includes(c)); let all = [], cnt = {}, DATA = null, sig = '';
+  const set = l => { S.ch = order(l); changed(); }, quick = [['', 'All'], ['11', 'Class 11'], ['12', 'Class 12']].map(o => h('button', { type: 'button', role: 'radio', 'data-v': o[0], text: o[1], onclick: () => set(o[0] ? of(o[0]) : []) }));
+  const list = h('div', { class: 'gm-chl' }), sum = h('span', { class: 'gm-chs', role: 'status' }), btn = h('button', { type: 'button', class: 'gm-chb', 'aria-haspopup': 'true', 'aria-expanded': 'false', onclick: () => show(pop.hidden) }), pop = h('div', { class: 'gm-chp', role: 'group', 'aria-label': 'Choose chapters' }, list, h('div', { class: 'gm-chf' }, sum, h('button', { type: 'button', class: 'gm-link', text: 'Clear', onclick: () => set([]) }), h('button', { type: 'button', class: 'sb sb-pri', text: 'Done', onclick: () => { show(false); btn.focus(); } })));
+  pop.hidden = true; const box = h('div', { class: 'gm-chx' }, btn, pop);
+  function show(on) { pop.hidden = !on; btn.setAttribute('aria-expanded', String(on)); if (!on) return; pop.style.left = ''; const r = pop.getBoundingClientRect(), W = document.documentElement.clientWidth, over = Math.max(0, r.right - W + 10); if (over) pop.style.left = -over + 'px'; if (r.bottom > innerHeight - 8) window.scrollBy({ top: Math.min(r.bottom - innerHeight + 12, btn.getBoundingClientRect().top - 90), behavior: 'smooth' }); }
+  document.addEventListener('pointerdown', e => { if (!pop.hidden && !box.contains(e.target)) show(false); });
+  box.addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) { e.stopPropagation(); show(false); btn.focus(); } });
+  const tick = (cls, on, txt, n) => h('label', { class: cls }, h('input', { type: 'checkbox', onchange: e => on(e.target.checked) }), h('span', { text: txt }), h('small', { text: n }));
+  const node = h('div', { class: 'gm-row' }, h('div', { class: 'gm-f' }, h('span', { class: 'gm-l', text: 'Class' }), h('div', { class: 'gm-seg', role: 'radiogroup', 'aria-label': 'Class' }, quick)), h('div', { class: 'gm-f gm-chw' }, h('span', { class: 'gm-l', text: 'Chapters' }), box));
+  return { node, paint(v) {
+    if (v) { DATA = v; all = Object.keys(v.ch); cnt = {}; v.q.forEach(q => { if (!S.exam || q[0] === S.exam) cnt[q[1]] = (cnt[q[1]] || 0) + 1; }); S.ch = order(S.ch); }
+    const n = l => l.reduce((s, c) => s + (cnt[c] || 0), 0), full = k => { const l = of(k).filter(c => cnt[c]); return l.length > 0 && l.every(has); };
+    if (DATA && sig !== S.exam + '|' + all.length) { sig = S.exam + '|' + all.length; list.textContent = '';
+      ['11', '12'].forEach(k => { const l = of(k).filter(c => cnt[c]); if (l.length) list.append(h('div', {}, tick('gm-chk all', on => set(on ? S.ch.concat(of(k)) : S.ch.filter(c => c.slice(0, 2) !== k)), KL[k] + ': all chapters', String(n(l))), l.map(c => { const e = tick('gm-chk', on => set(on ? S.ch.concat(c) : S.ch.filter(x => x !== c)), DATA.ch[c], String(cnt[c])); e.dataset.c = c; return e; }))); if (l.length) list.lastChild.dataset.k = k; }); }
+    const some = l => l.some(has), a = full('11'), b = full('12'), rest = k => S.ch.some(c => c.slice(0, 2) !== k && cnt[c]), kind = !S.ch.length || (a && b) ? '' : a && !rest('11') ? '11' : b && !rest('12') ? '12' : 'x';
+    quick.forEach(q => q.setAttribute('aria-checked', String(q.dataset.v === kind)));
+    [...list.children].forEach(g => { const k = g.dataset.k, i = g.querySelector('.all input'); i.checked = full(k); i.indeterminate = !i.checked && some(of(k)); g.querySelectorAll('[data-c]').forEach(e => { e.querySelector('input').checked = has(e.dataset.c); }); });
+    const on = S.ch.filter(c => cnt[c]); btn.textContent = kind === '' ? 'All chapters' : kind !== 'x' ? 'All of ' + KL[kind] : on.length === 1 ? DATA ? DATA.ch[on[0]] : '1 chapter' : on.length + ' chapters';
+    sum.textContent = S.ch.length ? on.length + (on.length === 1 ? ' chapter, ' : ' chapters, ') + n(on).toLocaleString('en-IN') + ' questions' : 'Nothing ticked = all chapters';
+  } };
+}
+/* fewer questions than a match needs: the game cannot start */
+const few = (n, min) => n < min ? 'Only ' + n + (n === 1 ? ' question' : ' questions') + ' in this choice. A match needs at least ' + min + ': add a chapter or choose another exam.' : '';
 const IC = {
   pause: '<rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/>', play: '<path d="M7 4.5v15l12-7.5z" fill="currentColor"/>',
   snd: '<path d="M4 9.5v5h4l5 4v-13l-5 4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>', mute: '<path d="M4 9.5v5h4l5 4v-13l-5 4z" fill="currentColor"/><path d="m17 9.5 5 5m0-5-5 5"/>',
@@ -108,5 +136,5 @@ function stand(s0, s1, w, h, d, strip, title) {
 /* the picture of a person who is not needed any more (key = name + colour) */
 const undye = k => { delete dyed[k]; const i = order.indexOf(k); if (i >= 0) order.splice(i, 1); };
 const dark = c => c !== '#f7c600';   /* white letters on this shirt colour? */
-window.AvantiKit = { DRESS, dark, undye, TEAMS, sides, kits, skin, svg, snd, ac, tone, noise, text, maths, fitMaths, seen, deal, clamp, lerp, mod, mixc, rnd, canvas, img, dye, play, speed, stand };
+window.AvantiKit = { DRESS, dark, undye, TEAMS, sides, kits, chapters, inCh, few, skin, svg, snd, ac, tone, noise, text, maths, fitMaths, seen, deal, clamp, lerp, mod, mixc, rnd, canvas, img, dye, play, speed, stand };
 })();
