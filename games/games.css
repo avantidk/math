@@ -32,7 +32,7 @@
 /* ---------- the match: upper half = question, lower half = rope and answer buttons. Sizes follow the window, so a phone and a 75 inch board both fit ---------- */
 html.tg-open,html.tg-open body{overflow:hidden}
 .tgw{--u:clamp(8px,min(1.05vw,1.9vh),26px);position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;background:#f4f7ff;color:var(--ink);font-family:var(--body);-webkit-user-select:none;user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.tg-up{flex:0 0 52%;min-height:0;display:flex;flex-direction:column}.tgw.solo .tg-up{flex-basis:56%}.tg-low{flex:1;min-height:0;position:relative;overflow:hidden}
+.tg-up{flex:0 0 52%;min-height:0;display:flex;flex-direction:column}.tgw.solo .tg-up{flex-basis:56%}.tgw.solo:not(.rl):not(.ck) .tg-card{padding-top:calc(var(--u)*4.8)}.tg-nb{white-space:nowrap}.tg-low{flex:1;min-height:0;position:relative;overflow:hidden}
 .tg-cv{position:absolute;inset:0;width:100%;height:100%}
 .tg-hud{position:relative;flex:none;display:grid;grid-template-columns:1fr 1fr;height:calc(var(--u)*4.5);color:#fff}
 .tg-side{color:var(--ia);display:flex;align-items:center;justify-content:space-between;gap:var(--u);min-width:0;padding:0 calc(var(--u)*5) 0 calc(var(--u)*1.6);background:linear-gradient(180deg,color-mix(in srgb,var(--ca) 88%,#fff),var(--ca))}.tg-side.b{color:var(--ib);flex-direction:row-reverse;text-align:right;padding:0 calc(var(--u)*1.6) 0 calc(var(--u)*5);background:linear-gradient(180deg,color-mix(in srgb,var(--cb) 88%,#fff),var(--cb))}

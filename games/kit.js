@@ -46,7 +46,7 @@ function noise(at, len, f, vol) { if (snd.muted || !AC) return; const n = AC.sam
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 function text(t, stem) {
   if (window.AvantiMathFit) t = window.AvantiMathFit.prose(t, stem);
-  return esc(t.replace(/\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]/g, m => m.replace(/\s*\n\s*/g, ' '))).replace(/[ \t]*\n[ \t]*(\\\[)/g, '$1').replace(/(\\\])[ \t]*\n[ \t]*/g, '$1').replace(/\*\*([^*\n]+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
+  return esc(t.replace(/\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]/g, m => m.replace(/\s*\n\s*/g, ' '))).replace(/[ \t]*\n[ \t]*(\\\[)/g, '$1').replace(/(\\\])[ \t]*\n[ \t]*/g, '$1').replace(/\*\*([^*\n]+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>').replace(/(\\\([^()\\]{1,4}\\\))(-[a-z]+)/g, '<span class="tg-nb">$1$2</span>');   /* "y-axis" stays on one line */
 }
 function maths(n) {
   if (window.renderMathInElement) try { window.renderMathInElement(n, { delimiters: [{ left: '\\[', right: '\\]', display: true }, { left: '\\(', right: '\\)', display: false }], throwOnError: false, strict: 'ignore', trust: false }); } catch (e) { /* the TeX text stays readable */ }
@@ -113,8 +113,16 @@ function play(s) {
   };
   s.raf = requestAnimationFrame(f);
 }
+/* the stand made once for this size of the screen: a, b = the crowd sitting and cheering (w x h), board = two boards of the wall that repeat (bw x bh); all a little pale, they are far away */
+function stand(s0, s1, w, h, d, strip, title) {
+  const cw = Math.min(s0.width, Math.ceil(w * d / 4) * 4), ch = Math.round(s0.height * cw / s0.width), haze = (g, x, y) => { g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(214,236,255,.26)'; g.fillRect(0, 0, x, y); };
+  const one = i => { const c = canvas(cw, ch), g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(i, 0, 0, cw, ch); haze(g, cw, ch); return c; };
+  const bh = h * (strip.board[1] - strip.board[0]), bw = bh * 12.8, c = canvas(Math.ceil(bw * d), Math.ceil(bh * d)), g = c.getContext('2d'); g.scale(c.width / bw, c.height / bh); g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '800 ' + bh * .52 + 'px Poppins,system-ui,sans-serif';
+  ['unkganit.com', title].forEach((x, i) => { g.fillStyle = i ? '#ffcf33' : '#ffffff'; g.fillRect(i * bw / 2 + 4, bh * .1, bw / 2 - 8, bh * .8); g.fillStyle = '#1d2f6f'; g.fillText(x, (i + .5) * bw / 2, bh * .52, bw * .43); }); haze(g, c.width, c.height);
+  return { a: one(s0), b: one(s1), w, h, board: c, bw, bh };
+}
 /* the picture of a person who is not needed any more (key = name + colour) */
 const undye = k => { delete dyed[k]; const i = order.indexOf(k); if (i >= 0) order.splice(i, 1); };
 const dark = c => c !== '#f7c600';   /* white letters on this shirt colour? */
-window.AvantiKit = { DRESS, dark, undye, TEAMS, sides, kits, skin, svg, snd, ac, tone, noise, text, maths, fitMaths, seen, deal, clamp, lerp, mod, mixc, rnd, canvas, img, dye, play, speed, person, far, FANS };
+window.AvantiKit = { DRESS, dark, undye, TEAMS, sides, kits, skin, svg, snd, ac, tone, noise, text, maths, fitMaths, seen, deal, clamp, lerp, mod, mixc, rnd, canvas, img, dye, play, speed, stand, person, far, FANS };
 })();

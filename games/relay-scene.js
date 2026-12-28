@@ -86,12 +86,8 @@ P.sky = function () {   /* sky, ground and lines never change: one picture */
 };
 /* pictures made once for this size of the screen: a cloud, the stand in both moods, the boards on the wall (all a little pale: they are far away, so the runners stand out) */
 P.strips = function () {
-  const d = this.d, k = this.k, haze = (g, w, h) => { g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(214,236,255,.24)'; g.fillRect(0, 0, w, h); };
   if (!this.puff) { const c = canvas(240, 120), g = c.getContext('2d'); g.fillStyle = 'rgba(255,255,255,.92)'; this.cloud(g, 120, 60, 40); this.puff = c; }
-  if (!this.s0 || !this.s1) return; const s = this.s0, h = k * ART.stand, w = s.width * h / s.height, y = this.sy(FAR) - h + h * ART.foot, cw = Math.min(s.width, Math.ceil(w * d / 4) * 4), ch = Math.round(s.height * cw / s.width), one = i => { const c = canvas(cw, ch), g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(i, 0, 0, cw, ch); haze(g, cw, ch); return c; };
-  const bh = h * (ART.board[1] - ART.board[0]), bw = k * 6.2, c = canvas(Math.ceil(bw * d), Math.ceil(bh * d)), g = c.getContext('2d'); g.scale(c.width / bw, c.height / bh); g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '800 ' + bh * .52 + 'px Poppins,system-ui,sans-serif';
-  ['unkganit.com', '4 × 100 m RELAY'].forEach((x, i) => { g.fillStyle = i ? '#ffcf33' : '#ffffff'; g.fillRect(i * bw / 2 + 4, bh * .1, bw / 2 - 8, bh * .8); g.fillStyle = '#1d2f6f'; g.fillText(x, (i + .5) * bw / 2, bh * .52, bw * .43); }); haze(g, c.width, c.height);
-  this.st0 = { a: one(this.s0), b: one(this.s1), w, h, y, board: c, bw, bh, by: y + h * ART.board[0] };
+  if (!this.s0 || !this.s1) return; const s = this.s0, h = this.k * ART.stand, w = s.width * h / s.height, y = this.sy(FAR) - h + h * ART.foot; this.st0 = K.stand(s, this.s1, w, h, this.d, ART, '4 × 100 m RELAY'); this.st0.y = y; this.st0.by = y + h * ART.board[0];
 };
 P.cloud = function (g, x, y, r) { g.beginPath(); [[0, 0, 1], [1.05, .18, .78], [-1.05, .2, .72], [.5, -.42, .82], [-.45, -.3, .7], [1.8, .36, .45], [-1.75, .38, .42]].forEach(q => { g.moveTo(x + q[0] * r + q[2] * r, y + q[1] * r); g.arc(x + q[0] * r, y + q[1] * r, q[2] * r, 0, TAU); }); g.fill(); };
 P.man = function (g, i, c, set, ph, X, up) {
