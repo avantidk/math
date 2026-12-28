@@ -137,7 +137,7 @@ function play() {
   /* pause, countdown, result */
   function show(...x) { layer.textContent = ''; layer.append(h('div', { class: 'tg-box' }, ...x)); layer.hidden = false; const b = layer.querySelector('.sb'); if (b) b.focus(); }
   function pause(out) {
-    if (over || count) { if (out && count) leave(); return; } paused = true; scene.stop(); layer.className = 'tg-layer';
+    if (over || count) { if (out) leave(); return; } paused = true; scene.stop(); layer.className = 'tg-layer';
     show(h('h2', { text: out ? 'Leave this match?' : 'Paused' }), h('p', { text: out ? 'The match is not finished, so it will not be saved.' : 'The clock has stopped. The question is hidden while you wait.' }), h('div', { class: 'tg-btns' }, h('button', { type: 'button', class: 'sb sb-gold sb-lg', text: 'Continue', onclick: resume }), h('button', { type: 'button', class: 'sb sb-line sb-lg', text: 'Leave the game', onclick: () => leave() })));
   }
   function resume() { paused = false; layer.hidden = true; last = performance.now(); scene.start(); full(true); }

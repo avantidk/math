@@ -119,7 +119,7 @@ function play() {
     brk = () => { paused = true; layer.className = 'tg-layer clear'; show(h('h2', { text: T.a.name + ' made ' + x.r + '/' + x.w }), h('p', { class: 'ck-need', text: T.b.name + ' need ' + runs(target) + ' to win from ' + balls(BALLS) + '.' }), h('div', { class: 'tg-btns' }, big('Start the chase', () => { brk = null; paused = false; layer.hidden = true; last = performance.now(); ask(); }))); }; brk();
   }
   function pause(out) {
-    if (over || count) { if (out && count) leave(); return; } paused = true; scene.stop(); layer.className = 'tg-layer'; show(h('h2', { text: out ? 'Leave this match?' : 'Paused' }), h('p', { text: out ? 'The match is not finished, so it will not be saved.' : 'The clock has stopped. The question is hidden while you wait.' }), h('div', { class: 'tg-btns' }, big('Continue', resume), big('Leave the game', () => leave(), true)));
+    if (over || count) { if (out) leave(); return; } paused = true; scene.stop(); layer.className = 'tg-layer'; show(h('h2', { text: out ? 'Leave this match?' : 'Paused' }), h('p', { text: out ? 'The match is not finished, so it will not be saved.' : 'The clock has stopped. The question is hidden while you wait.' }), h('div', { class: 'tg-btns' }, big('Continue', resume), big('Leave the game', () => leave(), true)));
   }
   function resume() { scene.start(); full(true); if (brk) return brk(); paused = false; layer.hidden = true; last = performance.now(); }
   function countdown() {
