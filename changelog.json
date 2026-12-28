@@ -1,5 +1,14 @@
 [
   {
+    "v": "1254",
+    "date": "28 Dec 2026",
+    "items": [
+      "Relay Race: the question is now in the upper half of the screen and the race in the lower half.",
+      "Relay Race: the race no longer shrinks to a thin strip after a long question.",
+      "Relay Race is much smoother on Android smart boards and weak computers. The game measures its own speed and makes the picture lighter when the device is slow."
+    ]
+  },
+  {
     "v": "1253",
     "date": "28 Dec 2026",
     "items": [

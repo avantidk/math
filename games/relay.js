@@ -68,7 +68,7 @@ function play() {
   const cv = h('canvas', { class: 'tg-cv', 'aria-hidden': 'true' }), flash = h('div', { class: 'tg-flash', 'aria-hidden': 'true' }), low = h('div', { class: 'rl-view' }, cv, flash, h('div', { class: 'tg-tools' }, ib('pause', 'Pause', () => pause()), sndB, ib('full', 'Full screen on or off', () => full(!d.fullscreenElement)), ib('close', 'Leave the game', () => pause(true))));
   const who = h('strong'), qn = h('span'), clock = h('span', { class: 'tg-clock', role: 'timer' }), worth = h('span', { class: 'rl-w' }), bar = h('div', { class: 'rl-bar' }, clock, h('div', { class: 'rl-who' }, who, qn), worth);
   const stem = h('div', { class: 'tg-stem' }), opts = h('div', { class: 'tg-opts' }), card = h('div', { class: 'tg-card' }, stem, opts), foot = h('div', { class: 'tg-foot', role: 'status', 'aria-live': 'polite' }), up = h('div', { class: 'tg-up' }, bar, card, foot), layer = h('div', { class: 'tg-layer', hidden: true });
-  root.append(h('div', { class: 'rl-hud' }, tile.map(t => t.box)), low, up, layer); root.addEventListener('contextmenu', e => e.preventDefault());
+  root.append(up, h('div', { class: 'rl-hud' }, tile.map(t => t.box)), low, layer);   /* the question above, the race below (owner's order) */ root.addEventListener('contextmenu', e => e.preventDefault());
   d.body.append(root); d.documentElement.classList.add('tg-open'); if (prev) prev.stop();
   const scene = new window.RelayScene(cv, T); scene.onbaton = () => sfx.baton(); scene.online = (k, p) => { if (p === 1) { sfx.win(); boom(T[k].name + (T[k].name === 'You' ? ' win!' : ' wins!'), T[k].col); } };
   const size = () => { scene.size(); if (!over) fit(); };
@@ -91,7 +91,7 @@ function play() {
   }
   const ranks = () => sum.map(v => 1 + sum.filter(x => x > v + 1e-6).length);
   const draw = () => { const r = ranks(), any = sum.some(v => v); tile.forEach((t, k) => { t.m.textContent = m1(sum[k]); t.p.textContent = any ? PLACE[r[k]] : ''; t.box.classList.toggle('lead', any && r[k] === 1); }); };
-  const time = () => { clock.textContent = lim ? Math.ceil(left) : '∞'; clock.style.setProperty('--p', lim ? left / lim : 1); clock.classList.toggle('low', !!lim && left <= 5.5 && live); if (live) worth.textContent = '+' + m1(gain(used)); };
+  let drawn = 0; const time = () => { const n = performance.now(); if (live && n - drawn < 95 && left) return; drawn = n;   /* ten times a second is enough */ clock.textContent = lim ? Math.ceil(left) : '∞'; clock.style.setProperty('--p', (lim ? left / lim : 1).toFixed(3)); clock.classList.toggle('low', !!lim && left <= 5.5 && live); if (live) worth.textContent = '+' + m1(gain(used)); };
   const say = (t, cls) => { foot.textContent = ''; foot.className = 'tg-foot ' + (cls || ''); if (t) foot.append(h('span', { text: t })); };
   const boom = (t, col) => { flash.textContent = t; flash.style.color = col ? 'color-mix(in srgb,' + col + ' 45%,#fff)' : ''; flash.className = 'tg-flash'; void flash.offsetWidth; flash.className = 'tg-flash on'; };
   const view = c => { root.classList.remove('q', 'run', 'ended', 'tall'); root.classList.add(c); scene.near = c !== 'run'; size(); };
@@ -99,13 +99,13 @@ function play() {
 
   /* the next question: first the name of the house, so that its team is ready; then the question and the clock */
   function ask() {
-    if (over) return; next = 0; i++; const k = hs(), q = all[i]; seen.add(q[5]); left = lim; used = 0; tickAt = 6; running = false; root.style.cssText = css(T[k].col); view('q'); tile.forEach((t, n) => t.box.classList.toggle('now', n === k)); if (i % per === 0) tile.forEach(t => { t.add.textContent = ''; t.add.className = ''; });
-    who.textContent = T[k].name; qn.textContent = 'Runner ' + (leg() + 1) + ' of 4 · Question ' + (i + 1) + ' of ' + all.length; worth.textContent = ''; stem.textContent = ''; opts.textContent = ''; opts.className = 'tg-opts'; say(''); live = false; time(); scene.turn(k); draw(); sfx.turn();
+    if (over) return; next = 0; i++; const k = hs(), q = all[i]; seen.add(q[5]); left = lim; used = 0; tickAt = 6; running = false; stem.textContent = ''; opts.textContent = ''; root.style.cssText = css(T[k].col); view('q');   /* emptied first: the room of the last question must not be kept for this one */ tile.forEach((t, n) => t.box.classList.toggle('now', n === k)); if (i % per === 0) tile.forEach(t => { t.add.textContent = ''; t.add.className = ''; });
+    who.textContent = T[k].name; qn.textContent = 'Runner ' + (leg() + 1) + ' of 4 · Question ' + (i + 1) + ' of ' + all.length; worth.textContent = ''; opts.className = 'tg-opts'; say(''); live = false; time(); scene.turn(k); draw(); sfx.turn();
     card.classList.add('wait'); stem.append(h('div', { class: 'rl-ready' }, h('b', { text: T[k].name }), h('span', { text: solo ? 'Get ready!' : 'It is your turn. Get ready!' }))); hold = solo ? 1.1 : 1.9;
   }
   function show_() {
     const q = all[i]; card.classList.remove('wait'); card.scrollTop = 0; stem.innerHTML = text(q[2], true);
-    q[3].forEach((o, n) => opts.append(h('button', { class: 'tg-opt', type: 'button', 'data-k': n, onclick: () => answer(n) }, h('i', { text: L[n] }), h('span', { html: text(o) })))); maths(card); fit(); if (d.fonts && d.fonts.status !== 'loaded') d.fonts.ready.then(() => { if (!over) fit(); }); live = true; time();
+    q[3].forEach((o, n) => opts.append(h('button', { class: 'tg-opt', type: 'button', 'data-k': n, onclick: () => answer(n) }, h('i', { text: L[n] }), h('span', { html: text(o) })))); maths(card); fit(); if (d.fonts && d.fonts.status !== 'loaded') d.fonts.ready.then(() => { if (!over) fit(); }); live = true; drawn = 0; time();
   }
   function answer(n) { if (!live || paused || over) return; done(n); }
   function done(n) {   /* n = the chosen option, null = time is up */

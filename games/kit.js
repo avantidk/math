@@ -67,7 +67,7 @@ const rnd = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
 const got = {};
 function img(name) {   /* name = <folder>/<file> */
   return got[name] || (got[name] = new Promise((ok, no) => {
-    const u = '/games/' + name + '.webp'; let n = 0; const go = () => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => { if (++n > 4) { delete got[name]; no(new Error(name)); } else setTimeout(go, 900 * n); }; i.src = window.AVANTI_OFFLINE ? window.AVANTI_OFFLINE.files[u] : u + (V ? '?v=' + V : ''); }; go(); }));
+    const u = '/games/' + name + '.webp'; let n = 0; const go = () => { const i = new Image(); i.onload = () => { if (i.decode) i.decode().then(() => ok(i), () => ok(i)); else ok(i); };   /* unpacked beside the game, not in the middle of a run */ i.onerror = () => { if (++n > 4) { delete got[name]; no(new Error(name)); } else setTimeout(go, 900 * n); }; i.src = window.AVANTI_OFFLINE ? window.AVANTI_OFFLINE.files[u] : u + (V ? '?v=' + V : ''); }; go(); }));
 }
 const canvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
 /* players must stand out clearly from everything behind them (owner's order, 27 Dec 2026): a white line around each player, a pale and slightly blurred background,
@@ -93,14 +93,28 @@ function dye(name, col, toon) {   /* toon = the cartoon people: no white line, n
   const key = name + col; if (dyed[key]) return dyed[key];
   if (order.length > 30) order.splice(0, 8).forEach(k => delete dyed[k]); order.push(key);
   return (dyed[key] = Promise.all([img(name), img(name + 'm')]).then(([s, m]) => {
-    const w = s.naturalWidth, h = s.naturalHeight, t = canvas(w, h), g = t.getContext('2d'); g.drawImage(m, 0, 0, w, h); g.globalCompositeOperation = 'source-in'; g.drawImage(s, 0, 0);
+    const z = toon && speed.weak ? .75 : 1, w = Math.round(s.naturalWidth * z), h = Math.round(s.naturalHeight * z), t = canvas(w, h), g = t.getContext('2d'); g.drawImage(m, 0, 0, w, h); g.globalCompositeOperation = 'source-in'; g.drawImage(s, 0, 0, w, h);
     g.globalCompositeOperation = 'multiply'; g.fillStyle = mixc(col, '#ffffff', .1); g.fillRect(0, 0, w, h); g.globalCompositeOperation = 'destination-in'; g.drawImage(m, 0, 0, w, h); g.globalCompositeOperation = 'source-over';
-    const c = canvas(w, h), q = c.getContext('2d'); q.drawImage(s, 0, 0); q.drawImage(t, 0, 0); if (!toon && !/crowd/.test(name)) { q.globalCompositeOperation = 'lighter'; q.globalAlpha = .34; q.drawImage(t, 0, 0); q.globalAlpha = .1; q.globalCompositeOperation = 'source-atop'; q.fillStyle = '#fff'; q.fillRect(0, 0, w, h); c.rim = rim(name, s); } return c;
+    const c = canvas(w, h), q = c.getContext('2d'); c.z = z; q.drawImage(s, 0, 0, w, h); q.drawImage(t, 0, 0); if (!toon && !/crowd/.test(name)) { q.globalCompositeOperation = 'lighter'; q.globalAlpha = .34; q.drawImage(t, 0, 0); q.globalAlpha = .1; q.globalCompositeOperation = 'source-atop'; q.fillStyle = '#fff'; q.fillRect(0, 0, w, h); c.rim = rim(name, s); } return c;
   }).catch(e => { delete dyed[key]; throw e; }));
 }
 
+/* ---------- speed (owner's order, 28 Dec 2026: no lag on an Android smart board) ----------
+   fine = how many pixels the picture of a game may have. A board or a weak computer starts lower; when the frames still come too slowly the next step is taken, and the browser remembers it. */
+const FINE = [2.6e6, 1.5e6, .95e6, .6e6, .38e6]; let lv = 0; { const n = navigator, weak = (n.deviceMemory || 8) <= 4 || (n.hardwareConcurrency || 8) <= 4; lv = /Android/i.test(n.userAgent) ? (weak ? 2 : 1) : weak ? 1 : 0; try { lv = clamp(+(localStorage.getItem('avanti-fine') || lv) | 0, lv, FINE.length - 1); } catch (e) { /* optional */ } }
+const speed = { get level() { return lv; }, get weak() { return lv >= 2; }, scale: (w, h) => Math.min(2, window.devicePixelRatio || 1, Math.sqrt(FINE[lv] / (w * h))) };
+/* the clock of a scene: step(seconds), draw(); scene.quiet = nothing important moves (a question is open): half the pictures are enough */
+function play(s) {
+  if (s.on) return; s.on = true; let last = performance.now(), prev = last, was = 0, stuck = false; const L = [];
+  const f = now => {
+    if (!s.on) return; s.raf = requestAnimationFrame(f); const gap = now - prev; prev = now; if (gap > 0 && gap < 400) L.push(gap);
+    if (L.length >= 40) { const m = L.sort((a, b) => a - b)[20]; L.length = 0; if (was && m > was * .92) stuck = true; was = 0; if (m > 21 && !stuck && lv < FINE.length - 1) { was = m; lv++; try { localStorage.setItem('avanti-fine', lv); } catch (e) { /* optional */ } s.size(); } }   /* no better after a step: the picture is not the reason, stop there */
+    if (s.quiet && lv && now - last < 30) return; const dt = Math.min(.12, (now - last) / 1000); last = now; for (let n = Math.ceil(dt / .045), i = 0; i < n; i++) s.step(dt / n); s.draw();
+  };
+  s.raf = requestAnimationFrame(f);
+}
 /* the picture of a person who is not needed any more (key = name + colour) */
 const undye = k => { delete dyed[k]; const i = order.indexOf(k); if (i >= 0) order.splice(i, 1); };
 const dark = c => c !== '#f7c600';   /* white letters on this shirt colour? */
-window.AvantiKit = { DRESS, dark, undye, TEAMS, sides, kits, skin, svg, snd, ac, tone, noise, text, maths, fitMaths, seen, deal, clamp, lerp, mod, mixc, rnd, canvas, img, dye, person, far, FANS };
+window.AvantiKit = { DRESS, dark, undye, TEAMS, sides, kits, skin, svg, snd, ac, tone, noise, text, maths, fitMaths, seen, deal, clamp, lerp, mod, mixc, rnd, canvas, img, dye, play, speed, person, far, FANS };
 })();
