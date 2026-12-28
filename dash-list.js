@@ -464,8 +464,8 @@ function solution(env, id, pane) {
     const sv = m && m[id]; pane.textContent = '';
     if (!sv) { pane.append(h('p', { class: 'dl-soft', text: 'Full explanation not added yet.' })); return; }
     /* a solution stored as {t, f}: f is its own picture, placed where {{figure}} stands (or after the text) */
-    const t = typeof sv === 'string' ? sv : String(sv.t || ''), f = typeof sv === 'object' && sv.f && sv.f.svg ? sv.f.svg : '';
-    const parts = t.split('{{figure}}'), box = h('div', { class: 'dl-sol', html: f ? rich(parts[0]) + '<div class="dl-solfig">' + f + '</div>' + rich(parts.slice(1).join(' ')) : rich(t) });
+    let t = typeof sv === 'string' ? sv : String(sv.t || ''); const f = typeof sv === 'object' && sv.f && sv.f.svg ? sv.f.svg : '';
+    if (window.AvantiMathFit && window.AvantiMathFit.lines) t = window.AvantiMathFit.lines(t); const parts = t.split('{{figure}}'), box = h('div', { class: 'dl-sol', html: f ? rich(parts[0]) + '<div class="dl-solfig">' + f + '</div>' + rich(parts.slice(1).join(' ')) : rich(t) });
     pane.append(box); fit(box);
     if (/\{\{solfig\}\}/.test(box.innerHTML)) {   /* a picture that belongs to the explanation (for example the graph of a linear programming problem) */
       Promise.resolve(env.content.figures ? env.content.figures([id]) : {}).then(f => { const v = f && f[id + '#sol']; box.innerHTML = box.innerHTML.replace(/\{\{solfig\}\}/g, v && v.svg ? v.svg : ''); fit(box); }).catch(() => { box.innerHTML = box.innerHTML.replace(/\{\{solfig\}\}/g, ''); fit(box); });

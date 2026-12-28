@@ -2093,7 +2093,7 @@ function rvSolution(id, pane, isP) {
   C.sols([id]).then(m => {
     const sv = m && m[id]; pane.textContent = '';
     if (!sv) { pane.append(rvSoft(!isP && isFree() ? 'Full explanations of practice (Non-PYQ) questions are part of Premium.' : 'Full explanation not added yet.')); return; }
-    const box = h('div', { class: 'pt-rv-sol', html: qText(typeof sv === 'string' ? sv : sv.t) }); pane.append(box);
+    const box = h('div', { class: 'pt-rv-sol', html: qText((window.AvantiMathFit && window.AvantiMathFit.lines || String)(typeof sv === 'string' ? sv : sv.t)) }); pane.append(box);
     if (!/\{\{solfig\}\}/.test(box.innerHTML)) { mathIn(box); return; }
     Promise.resolve(C.figures ? C.figures([id]) : {}).catch(() => ({})).then(f => { const v = f && f[id + '#sol']; box.innerHTML = box.innerHTML.replace(/\{\{solfig\}\}/g, v && v.svg ? v.svg : ''); mathIn(box); });
   }).catch(() => { pane.textContent = ''; pane.append(rvSoft('Could not load the explanation. Check your connection.', true)); });

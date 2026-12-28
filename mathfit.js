@@ -135,6 +135,7 @@
     '.katex-display.av-steps.av-sw .av-seg{white-space:normal;padding-left:1.6em;text-indent:-1.6em}.katex-display.av-steps.av-sw .av-seg>.base{white-space:nowrap;text-indent:0;margin:.3em 0}.av-lt{border-collapse:collapse;width:100%;table-layout:fixed;margin:.45em 0;font-size:inherit;line-height:1.5}.av-lt th,.av-lt td{border:1px solid #c9d2e3;padding:.35em .6em;text-align:left;vertical-align:top;overflow-wrap:anywhere}.av-lt th{background:#eef2fb;font-weight:700}' +
     '.katex-display.av-nw{contain:inline-size}.katex-display.av-nw>.katex>.katex-html{white-space:nowrap}' +
     '.katex-display.av-hang{contain:inline-size}.katex-display.av-hang>.katex{white-space:normal;display:block}.katex-display.av-hang>.katex>.katex-html{display:block;white-space:normal;text-align:left;padding-left:1.6em;text-indent:-1.6em}.katex-display.av-hang .katex-html>.base{white-space:nowrap;text-indent:0;margin:.3em 0}' +
+    '.av-pt{display:flex;gap:.45em;margin:.28em 0 .28em 1.1em}.av-pt.av-p2{margin-left:3.3em}.av-pl{flex:none;min-width:1.75em;font-weight:700}.av-pb{flex:1;min-width:0}.av-or{text-align:center;font-weight:800;letter-spacing:.08em;margin:.4em 0}@media (max-width:480px){.av-pt{margin-left:.3em}.av-pt.av-p2{margin-left:2.3em}}' +
     '.av-p{font-family:inherit;font-style:normal}' +
     '.katex:not(.katex-display>.katex) .base:has(.mfrac),.katex:not(.katex-display>.katex) .base:has(.sqrt>.vlist-t>.vlist-r>.vlist>span>.svg-align){margin:.38em 0}';
   const addCss = () => { try { if (document.getElementById('avMathFitCss')) return; const st = document.createElement('style'); st.id = 'avMathFitCss'; st.textContent = CSS; (document.head || document.documentElement).appendChild(st); } catch (e) { /* only a polish */ } };
@@ -261,12 +262,96 @@
       nx.nodeValue = nx.nodeValue.slice(m[0].length); el.dataset.glued = '1';
     });
   }
+  /* SOLUTIONS (owner, 28 Dec 2026): never a running paragraph. A full stop ends the line, "Hence" starts a new one, ", so" becomes a new line with an implies arrow.
+     Works on the stored text (formulas as \( \) / \[ \]), so the lists, the reports, the public pages and the PDF all share it. */
+  function lines(raw) {
+    const s = String(raw == null ? '' : raw); if (!s) return s;
+    const F = [], K = '\ue000', t = s.replace(/\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]|\{\{[a-z]+(?::[a-z0-9-]+)?\}\}|<\/?[a-z][^<>\n]*>/g, m => { F.push(m); return K; });
+    const out = t.split('\n').map(l => {
+      if (/^\s*(\**|<b>)(Note|Remark)\b/i.test(l)) return l;
+      let d = 0, b = 0, r = '';
+      for (let i = 0; i < l.length; i++) {
+        const c = l[i], bef = l.slice(0, i), aft = l.slice(i + 1);
+        if (c === '*' && l[i + 1] === '*') { b ^= 1; r += '**'; i++; continue; }
+        if (c === '(') d++; else if (c === ')') d = Math.max(0, d - 1);
+        if (!d && !b) {
+          let m;
+          if (/[.;]/.test(c) && (m = /^\s+(?=(\*\*)?[A-Z(\[\ue000∴⇒])/.exec(aft)) && !(c === ';' && !/^\s+(Hence|So|Thus|Therefore)\b/.test(aft))
+            && !(/(^|[\s(])(i\.e|e\.g|w\.r\.t|[A-Z](\.[A-Z])+|vs|viz|etc|Fig|No|Eq|Q|resp|Ex)$/.test(bef) || /^\s*([A-Za-z]|\(?[ivx]+|\d+)$/.test(bef))) { r += c + '\n'; i += m[0].length; continue; }
+          if (c === ',' && (m = /^\s+(?:and )?so,? (?!that\b|on\b|far\b|many\b|much\b|long\b|also\b|called\b|as\b|is\b|are\b|does\b|do\b|it does\b)/.exec(aft))) { r += '\n\ue001'; i += m[0].length; continue; }
+        }
+        r += c;
+      }
+      return r;
+    }).join('\n').replace(/(^|\n)(?:So|Thus|Therefore|Consequently),? (?=[A-Za-z\ue000])(?!that\b|far\b|on\b|many\b|much\b)/g, '$1\ue002');
+    let k = 0;
+    return out.replace(/([\ue001\ue002]?)\ue000|[\ue001\ue002]/g, (m, a) => {
+      const sg = x => x === '\ue001' ? '\\Rightarrow ' : x === '\ue002' ? '\\therefore ' : '';
+      if (m.indexOf(K) < 0) return '\\(' + sg(m) + '\\) ';
+      const f = F[k++]; if (a && !/^\\[([]/.test(f)) return '\\(' + sg(a) + '\\) ' + f; return a ? (/^\\[([]/.test(f) && !/^\\[([]\s*\\(Rightarrow|therefore|implies)/.test(f) ? f.slice(0, 2) + sg(a) + f.slice(2) : f) : f;
+    });
+  }
+
+  /* SUB-PARTS (owner, 28 Dec 2026), everywhere a question or a solution is shown (lists, tests, reports, public pages, PDF): lines that begin with (i) (ii) (iii), (a) (b), (1) (2) ...
+     are indented, their label is bold, longer text hangs under its own first word; "OR" between two choices (also stored as "[OR]") stands bold in the middle. */
+  const KINDS = [['r', ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x', 'xi', 'xii']], ['a', 'abcdefghjklm'.split('')], ['n', '1 2 3 4 5 6 7 8 9'.split(' ')], ['R', ['I', 'II', 'III', 'IV', 'V', 'VI']],
+    ['P', 'PQRSTU'.split('')], ['p', 'pqrstu'.split('')], ['A', 'ABCDEF'.split('')], ['S', ['S1', 'S2', 'S3', 'S4']]];
+  const LAB = /^\s*((?:\((?:[ivx]{1,4}|[a-u]|[1-9]|[IVX]{1,3}|[A-FP-U]|S[1-4])\)\s*){1,2})(?=[\s\S])/, ORL = /^\s*\[?OR\]?\s*$/, ORB = /^\s*\[OR\]\s*/;
+  function plan(txt, sol, force) {   /* txt: the text of each line -> for each line null or { labs, cut, d, or } */
+    const st = [], out = []; let n = 0, last = -1;
+    const put = v => {
+      for (let k = st.length - 1; k >= 0; k--) { const ls = KINDS.find(x => x[0] === st[k][0])[1], j = ls.indexOf(v); if (j >= 0 && (j === st[k][1] + 1 || j === st[k][1])) { if (j !== st[k][1]) st.length = k + 1; st[k][1] = j; return k; } }
+      const kd = KINDS.find(x => x[1][0] === v) || (force && !n && KINDS.find(x => x[1].includes(v))); if (!kd) return -1;
+      const same = st.findIndex(x => x[0] === kd[0]); if (same >= 0) st.length = same; else if (!(st.length === 1 && /[ran]/.test(st[0][0]) && /[ra]/.test(kd[0]))) st.length = 0;
+      st.push([kd[0], kd[1].indexOf(v)]); return st.length - 1;
+    };
+    txt.forEach((t, i) => {
+      if (ORL.test(t)) { out.push({ or: 1 }); return; }
+      const m = LAB.exec(t); if (!m) { out.push(null); return; }
+      const labs = m[1].match(/\(\w+\)/g), keep = st.map(x => x.slice()), a = put(labs[0].slice(1, -1)); if (a < 0) { out.push(null); return; }
+      let cut = m[0].length, use = labs;
+      if (labs[1]) { const b = put(labs[1].slice(1, -1)); if (b <= a) { use = [labs[0]]; cut = t.indexOf(labs[1]); if (b >= 0 && keep) st.length = Math.max(1, a + 1); } }
+      const ob = ORB.exec(t.slice(cut)); out.push({ labs: use, d: a, cut: cut + (ob ? ob[0].length : 0), orb: !!ob }); n++; last = i;
+    });
+    if (n < 2 && !(force && n)) return out.some(x => x && x.or) ? out.map(x => (x && x.or ? x : null)) : null;
+    /* a line without a label belongs to the part above it; what follows the last part belongs to it only in a solution (not the closing "Hence, option (B) is correct.") */
+    let cur = null, end = false;
+    return out.map((x, i) => { if (x) { if (!x.or) cur = x; return x; } if (!cur || (i > last && (!sol || end || (end = /^\s*(\**\s*(Note|Remark|Hints?)\b|Every student|(Hence|Therefore|So|Thus|∴),? .{0,40}(option|answer|correct|matching)|Ans)/i.test(txt[i]))))) return null; return { more: 1 }; });
+  }
+  const QBOX = '.qp-q,.qp-s,.dl-fullq,.dl-sol,.ex-q,.pt-qt,.pt-rv-sol,.fp-q', isBr = n => n.nodeType === 1 && (n.tagName === 'BR' || n.classList.contains('pq-or') || n.classList.contains('av-or'));
+  function parts(root, force) {
+    addCss();
+    const own = root.matches && (force || root.matches(QBOX)) ? [root] : [];
+    own.concat(force ? [] : [...root.querySelectorAll(QBOX)]).forEach(box => {
+      if (box.dataset.avParts || (!force && paper(box))) return; box.dataset.avParts = '1';
+      const sol = force === 'sol' || /\b(qp-s|dl-sol|pt-rv-sol|fp-solt)\b/.test(box.className);
+      if (force) [...box.childNodes].forEach(n => { if (n.nodeType !== 3 || n.nodeValue.indexOf('\n') < 0) return; const f = document.createDocumentFragment(); n.nodeValue.split('\n').forEach((t, i) => { if (i) f.appendChild(document.createElement('br')); if (t) f.appendChild(document.createTextNode(t)); }); n.replaceWith(f); });
+      const lines = [{ br: null, k: [] }]; [...box.childNodes].forEach(n => { if (isBr(n)) lines.push({ br: n, k: [] }); else if (n.nodeType === 1 && n.tagName === 'TABLE') lines.push({ br: null, k: [n], tb: 1 }, { br: null, k: [] }); else lines[lines.length - 1].k.push(n); });
+      const text = n => (n.nodeType === 3 ? n.nodeValue : n.nodeType !== 1 ? '' : n.classList.contains('katex') || n.querySelector('.katex') || /^(IMG|TABLE)$/.test(n.tagName) ? '\ue000' : n.textContent);
+      const pl = plan(lines.map(l => (l.tb ? '\ue000' : l.k.map(text).join(''))), sol, force === 'q1'); if (!pl) return;
+      let cont = null; const mk = (t, c) => { const e = document.createElement(t); e.className = c; return e; };
+      const orl = at => { const o = mk('div', 'av-or'); o.textContent = 'OR'; box.insertBefore(o, at); };
+      const drop = (nodes, n) => { for (const x of nodes) { if (n <= 0) break; const w = document.createTreeWalker(x, NodeFilter.SHOW_TEXT), ts = x.nodeType === 3 ? [x] : []; while (w.nextNode()) ts.push(w.currentNode); for (const t of ts) { const c = Math.min(n, t.nodeValue.length); t.nodeValue = t.nodeValue.slice(c); n -= c; if (n <= 0) break; } if (x.nodeType === 1 && !x.textContent) x.remove(); } };
+      lines.forEach((l, i) => {
+        const p = pl[i], hard = l.br && l.br.tagName !== 'BR';
+        if (!p) { if (cont && l.br && !hard) l.br.remove(); cont = null; return; }
+        const at = l.k[0] || l.br || null;
+        if (p.or) { if (at) orl(at); l.k.forEach(n => n.remove()); if (l.br) l.br.remove(); cont = null; return; }
+        if (p.more) { if (hard) { cont = null; return; } if (cont) { if (l.br) cont.appendChild(l.br); l.k.forEach(n => cont.appendChild(n)); } return; }
+        const row = mk('div', 'av-pt' + (p.d ? ' av-p2' : '')), body = mk('div', 'av-pb');
+        if (p.orb) orl(at); box.insertBefore(row, at); if (l.br && !hard) l.br.remove();
+        p.labs.forEach(t => { const b = mk('b', 'av-pl'); b.textContent = t; row.appendChild(b); }); drop(l.k, p.cut); l.k.forEach(n => body.appendChild(n)); row.appendChild(body); cont = body;
+      });
+      /* the line right after a part or an OR needs no <br>: they are blocks */
+      box.querySelectorAll(':scope > .av-or + br, :scope > .av-pt + br').forEach(b => { let p = b.previousSibling; while (p && p.nodeType === 3 && !p.nodeValue.trim()) p = p.previousSibling; if (p && p.nodeType === 1 && /av-(or|pt)/.test(p.className)) b.remove(); });
+    });
+  }
   function fit(root, again) {
     if (!root || !root.querySelectorAll) return;
     addCss();
     /* the KaTeX fonts load late: measured with the narrower stand-in font a long formula looks short enough, so measure again once they are in */
-    if (!again && document.fonts && document.fonts.status !== 'loaded') { try { document.fonts.ready.then(() => fit(root, true)); try { lists(root); arrows(root); glue(root); allSteps(root); } catch (e) { /* only a polish */ } return; } catch (e) { /* measure now */ } }
-    try { lists(root); arrows(root); glue(root); allSteps(root); } catch (e) { /* only a polish */ }
+    if (!again && document.fonts && document.fonts.status !== 'loaded') { try { document.fonts.ready.then(() => fit(root, true)); try { lists(root); parts(root); arrows(root); glue(root); allSteps(root); } catch (e) { /* only a polish */ } return; } catch (e) { /* measure now */ } }
+    try { lists(root); parts(root); arrows(root); glue(root); allSteps(root); } catch (e) { /* only a polish */ }
     root.querySelectorAll('.katex-display.av-steps').forEach(el => { if (!top(el)) return; const c = box(el); if (!c) return; stepSize(el, c, 8); el.dataset.fit = '1';
       const ann = parseFloat(el.style.fontSize) < 75 && !el.dataset.loose && window.katex && el.querySelector('annotation[encoding="application/x-tex"]');   /* one piece is far too wide: draw it with brackets that can break */
       if (!ann) return; el.dataset.loose = '1'; const tx = loose(ann.textContent); if (tx === ann.textContent) return;
@@ -317,5 +402,5 @@
   window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { if (window.innerWidth === lastW) return; lastW = window.innerWidth; redo(); }, 250); });
   /* document.fonts says "loaded" also BEFORE the first formula has asked for its font: a formula measured then was too wide once the real font came in. Measure again after every font that arrives. */
   try { let f = null; document.fonts.addEventListener('loadingdone', () => { clearTimeout(f); f = setTimeout(redo, 60); }); } catch (e) { /* only a polish */ }
-  window.AvantiMathFit = Object.freeze({ fit, prose });
+  window.AvantiMathFit = Object.freeze({ fit, prose, lines, parts });
 })();

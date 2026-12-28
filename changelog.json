@@ -1,5 +1,15 @@
 [
   {
+    "v": "1262",
+    "date": "28 Dec 2026",
+    "items": [
+      "Questions with parts are easier to read: (i), (ii), (iii) and (a), (b) are bold and a little indented, and OR stands in the middle.",
+      "Solutions: every sentence starts on a new line, with steps in mathematical signs (therefore, implies). The CBSE 2024 and ISC 2024, 2023 and 2020 solutions are shorter and use tables for corner points.",
+      "Graphs are added to the solutions of the linear programming and area questions of CBSE 2024 and ISC 2024, 2023 and 2020.",
+      "CBSE 2024 and ISC 2024, 2023 and 2020: spacing, letters in formulas and labels in the figures are tidied up."
+    ]
+  },
+  {
     "v": "1261",
     "date": "28 Dec 2026",
     "items": [

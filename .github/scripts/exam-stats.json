@@ -19452,8 +19452,8 @@
       "L3": 0
      },
      "by_topic": {
-      "Inverse Relation": 4,
-      "Types of Relation": 3
+      "Inverse Relation": 1,
+      "Types of Relation": 6
      },
      "by_year": {
       "2023": 1,
@@ -19491,16 +19491,16 @@
      "src": "11M2",
      "topics_lv": {
       "Inverse Relation": {
-       "L1": 4,
+       "L1": 1,
        "L2": 0,
        "L3": 0,
-       "n": 4
+       "n": 1
       },
       "Types of Relation": {
-       "L1": 3,
+       "L1": 6,
        "L2": 0,
        "L3": 0,
-       "n": 3
+       "n": 6
       }
      }
     },
@@ -21593,8 +21593,8 @@
      "L3": 0
     },
     "by_topic": {
-     "Inverse Relation": 4,
-     "Types of Relation": 3
+     "Inverse Relation": 1,
+     "Types of Relation": 6
     },
     "by_year": {
      "2023": 1,
@@ -21631,16 +21631,16 @@
     "questions": 7,
     "topics_lv": {
      "Inverse Relation": {
-      "L1": 4,
+      "L1": 1,
       "L2": 0,
       "L3": 0,
-      "n": 4
+      "n": 1
      },
      "Types of Relation": {
-      "L1": 3,
+      "L1": 6,
       "L2": 0,
       "L3": 0,
-      "n": 3
+      "n": 6
      }
     }
    },

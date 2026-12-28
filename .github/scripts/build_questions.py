@@ -152,6 +152,7 @@ def raw_html(strings):
     for t in strings:
         t = re.sub(r'\\\(.*?\\\)|\\\[.*?\\\]', lambda m: re.sub(r'\s*\n\s*', ' ', m.group(0)), str(t or ''), flags=re.S)   # a formula stored over several lines stays one formula (a <br> inside it would break it)
         t = html.escape(re.sub(r'^\s*Para(graph)?:\s*', '', str(t or '')), quote=False)   # the bank's internal "Para:" marker is never shown (owner: no PARA word outside the box)
+        t = re.sub(r'[ \t]*\n[ \t]*((?:\([ivx]{1,4}\)\s*)?\([a-z]\))\s*\[OR\][ \t]*', r'\nOR\n\1 ', t)   # a case-study choice: "OR" on its own line (mathfit.js sets it bold in the middle)
         t = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', t)
         t = re.sub(r'\{\{graph:([a-z0-9-]+)\}\}', r'<img class="opt-fig" src="/img/opt/\1.svg" width="230" height="170" alt="Graph">', t)   # a small graph inside an option
         out.append(t.replace('\n', '<br>'))

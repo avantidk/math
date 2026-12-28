@@ -68,67 +68,67 @@
 "2026-12-26"
 ],
 "cbse/maths-2024-65-1-1": [
-"f2293d55c60c",
+"c5a622c576c1",
 "2026-12-28"
 ],
 "cbse/maths-2024-65-1-2": [
-"d997b03889aa",
+"4ea881f5e89a",
 "2026-12-28"
 ],
 "cbse/maths-2024-65-1-3": [
-"36467508a6d0",
+"1701455aff9c",
 "2026-12-28"
 ],
 "cbse/maths-2024-65-2-1": [
-"d8011d1e74d9",
+"00447f5f61f4",
 "2026-12-28"
 ],
 "cbse/maths-2024-65-2-2": [
-"0b03e2f08092",
+"8cd161d2f4c5",
 "2026-12-28"
 ],
 "cbse/maths-2024-65-2-3": [
-"37eb4688654b",
+"7e5cad1618a7",
 "2026-12-28"
 ],
 "cbse/maths-2024-65-3-1": [
-"5640b6bec995",
+"545f198aba09",
 "2026-12-28"
 ],
 "cbse/maths-2024-65-3-2": [
-"37921f603b12",
+"8140ac09c83d",
 "2026-12-28"
 ],
 "cbse/maths-2024-65-3-3": [
-"593f31e7e1c2",
+"b0fff5160938",
 "2026-12-28"
 ],
 "cbse/maths-2024-65-4-1": [
-"6ba1a5fa6517",
+"52479e152eba",
 "2026-12-28"
 ],
 "cbse/maths-2024-65-4-2": [
-"a342f651d866",
+"7fa7359a0dd1",
 "2026-12-28"
 ],
 "cbse/maths-2024-65-4-3": [
-"4a1a3ab4c4d4",
+"3e524dc57290",
 "2026-12-28"
 ],
 "cbse/maths-2024-65-5-1": [
-"684ff94875ea",
+"24a36b3ee48a",
 "2026-12-28"
 ],
 "cbse/maths-2024-65-5-2": [
-"cdb5a16c4b78",
+"382c7ce9cac5",
 "2026-12-28"
 ],
 "cbse/maths-2024-65-5-3": [
-"18632666190e",
+"5d8e80b236d2",
 "2026-12-28"
 ],
 "cbse/maths-2024-65-b": [
-"c3e53bf9566c",
+"1b33bc55d442",
 "2026-12-28"
 ],
 "cbse/maths-2025-65-1-1": [
@@ -452,15 +452,15 @@
 "2026-12-28"
 ],
 "games/cricket-run-chase": [
-"3caa66388c21",
+"f95347995386",
 "2026-12-28"
 ],
 "games/relay-race": [
-"f5e1d145a024",
+"25ad1a19822e",
 "2026-12-28"
 ],
 "games/tug-of-war": [
-"b4856c0cf22a",
+"6ef7ebfab6d4",
 "2026-12-28"
 ],
 "iat/maths-2017": [
@@ -644,15 +644,15 @@
 "2026-12-28"
 ],
 "isc/maths-2020": [
-"12a348978c4e",
+"87af2c4a3ed7",
 "2026-12-28"
 ],
 "isc/maths-2023": [
-"db8e2de1bddf",
+"cf3707a69ff2",
 "2026-12-28"
 ],
 "isc/maths-2024": [
-"cbac9355042b",
+"ac34268c8b74",
 "2026-12-28"
 ],
 "isc/maths-2025": [
@@ -1908,7 +1908,7 @@
 "2026-12-26"
 ],
 "q/assertion-if-then-reason-which-one-of-the-following-is-correct-dceb76": [
-"1647eb196e57",
+"3101d23399ed",
 "2026-12-28"
 ],
 "q/assertion-in-an-experiment-of-throwing-an-unbiased-die-for-any-two-events-and-6a6f44": [
@@ -2404,7 +2404,7 @@
 "2026-12-26"
 ],
 "q/considering-only-the-principal-values-of-the-inverse-trigonometric-functions-the-75af5f": [
-"f40001aa639e",
+"d51334e29007",
 "2026-12-28"
 ],
 "q/considering-only-the-principal-values-of-the-inverse-trigonometric-functions-the-d0eae2": [
@@ -2468,7 +2468,7 @@
 "2026-12-27"
 ],
 "q/die-is-thrown-three-times-if-the-first-throw-of-getting-as-sum-is-da6126": [
-"f804c3477205",
+"eca571ccd084",
 "2026-12-28"
 ],
 "q/die-is-thrown-thrice-if-the-first-throw-is-as-the-total-sum-is-03708f": [
@@ -2540,7 +2540,7 @@
 "2026-12-27"
 ],
 "q/evaluate-int-dx-x-3-x-2-x-1-1da02d": [
-"08972980c3a1",
+"2d418fd0b448",
 "2026-12-28"
 ],
 "q/evaluate-lim-x-0-sin-pi-cos-2-x-x-2-80e1c2": [
@@ -2596,11 +2596,11 @@
 "2026-12-28"
 ],
 "q/find-the-foot-of-perpendicular-from-the-point-to-given-point-to-the-line-a00dbb": [
-"f7027e94fc22",
+"2523b0ab255d",
 "2026-12-28"
 ],
 "q/find-the-general-solution-for-the-following-differential-equation-d321d1": [
-"10b7b6a06e49",
+"92cf89b42c26",
 "2026-12-28"
 ],
 "q/find-the-general-solution-of-the-following-differential-equation-4b995f": [
@@ -2672,7 +2672,7 @@
 "2026-12-27"
 ],
 "q/for-any-three-vectors-and-statement-is-scalar-of-the-following-is-correct-cd1d43": [
-"040613051aff",
+"6d8f422b3f7c",
 "2026-12-28"
 ],
 "q/for-any-two-events-and-which-of-the-following-from-the-options-given-below-937cd1": [
@@ -2760,7 +2760,7 @@
 "2026-12-26"
 ],
 "q/for-matrix-whose-element-is-given-by-what-is-the-element-86a6ce": [
-"77ea52b7aa5b",
+"5e657a18d931",
 "2026-12-28"
 ],
 "q/for-matrix-whose-elements-are-real-numbers-denote-by-statements-is-true-for-all-2dd68b": [
@@ -3060,7 +3060,7 @@
 "2026-12-26"
 ],
 "q/for-vector-and-then-is-equal-to-033120": [
-"ee4078ff92e9",
+"2449e4c991c5",
 "2026-12-28"
 ],
 "q/for-what-value-of-is-singular-matrix-23ff7f": [
@@ -3072,7 +3072,7 @@
 "2026-12-27"
 ],
 "q/for-what-values-of-is-the-function-invertible-also-find-the-inverse-function-8d96d1": [
-"7249852d8fda",
+"072e17c0da0c",
 "2026-12-28"
 ],
 "q/for-where-are-the-roots-of-the-equation-then-from-the-options-given-below-71b697": [
@@ -3636,8 +3636,8 @@
 "2026-12-27"
 ],
 "q/if-and-the-relation-then-assertion-is-not-an-relation-reason-is-reflexive-relation-1c16e3": [
-"0aebdbbd36ea",
-"2026-12-27"
+"b466d5157f02",
+"2026-12-28"
 ],
 "q/if-and-then-is-equal-to-05827d": [
 "d26ccf269563",
@@ -5452,7 +5452,7 @@
 "2026-12-27"
 ],
 "q/if-then-find-the-value-of-84e111": [
-"3c4f1fd5a4cd",
+"4a20ad243b69",
 "2026-12-28"
 ],
 "q/if-then-find-using-solve-the-system-of-linear-equation-given-below-c7d1b8": [
@@ -5508,7 +5508,7 @@
 "2026-12-26"
 ],
 "q/if-then-prove-that-hence-solve-the-equation-7bed51": [
-"f4e444bea9e3",
+"46ec09b06650",
 "2026-12-28"
 ],
 "q/if-then-the-angle-between-and-is-equal-to-9c5379": [
@@ -5592,7 +5592,7 @@
 "2026-12-27"
 ],
 "q/if-then-the-value-of-is-0a11fe": [
-"f295563f0067",
+"42ff055752b2",
 "2026-12-28"
 ],
 "q/if-then-the-value-of-is-122635": [
@@ -5616,7 +5616,7 @@
 "2026-12-27"
 ],
 "q/if-then-the-value-of-is-4e3bc7": [
-"5a1e6a10e7a6",
+"51ce1b2cb411",
 "2026-12-28"
 ],
 "q/if-then-the-value-of-is-62e52d": [
@@ -5644,7 +5644,7 @@
 "2026-12-27"
 ],
 "q/if-then-the-value-of-is-94f969": [
-"b65573b1fcda",
+"d3ba230ff836",
 "2026-12-28"
 ],
 "q/if-then-the-value-of-is-ac81e9": [
@@ -6092,7 +6092,7 @@
 "2026-12-26"
 ],
 "q/if-y-x-tan-x-show-that-cos-2-2-y-2-x-0-e8f0ca": [
-"5bf59278e812",
+"cde26d2f4bcb",
 "2026-12-28"
 ],
 "q/if-y-x-x-sin-x-then-dy-dx-eb4838": [
@@ -7260,7 +7260,7 @@
 "2026-12-26"
 ],
 "q/let-be-function-with-domain-then-the-domain-of-is-f4e9dd": [
-"8f9a91ca0780",
+"02198b546e1e",
 "2026-12-28"
 ],
 "q/let-be-geometric-progression-of-positive-integers-such-that-what-is-the-value-of-3d5306": [
@@ -7336,7 +7336,7 @@
 "2026-12-26"
 ],
 "q/let-be-matrix-such-that-then-is-a1b7f6": [
-"b46cc392d27f",
+"6564e41838ef",
 "2026-12-28"
 ],
 "q/let-be-matrix-such-that-then-is-equal-to-a5e222": [
@@ -8116,7 +8116,7 @@
 "2026-12-26"
 ],
 "q/let-if-and-denote-the-minimum-and-the-maximum-of-the-expression-respectively-then-782449": [
-"61e46d1eb7be",
+"6e5ea1f73dd8",
 "2026-12-28"
 ],
 "q/let-if-and-denote-the-number-of-points-where-respectively-then-is-equal-to-38ab19": [
@@ -8348,7 +8348,7 @@
 "2026-12-26"
 ],
 "q/let-tan-1-y-tan-1-x-tan-1-x-2-then-y-is-29b42e": [
-"4a5a8cbb213c",
+"e8a70062d0d3",
 "2026-12-28"
 ],
 "q/let-the-angles-made-with-the-positive-axis-by-then-the-value-of-is-44a277": [
@@ -8880,7 +8880,7 @@
 "2026-12-27"
 ],
 "q/manufacturing-company-produces-airtight-cylindrical-cylindrical-container-78fc77": [
-"36c44b543103",
+"1a00ea2962c8",
 "2026-12-28"
 ],
 "q/match-each-entry-in-list-to-the-correct-entry-is-is-is-is-is-bb9df0": [
@@ -9428,8 +9428,8 @@
 "2026-12-27"
 ],
 "q/para-an-online-delivery-company-in-city-has-which-is-increasing-and-decreasing-5ae28e": [
-"3dcfd2d004df",
-"2026-12-27"
+"8da1246c1508",
+"2026-12-28"
 ],
 "q/para-consider-the-curve-given-by-for-and-the-that-the-value-of-is-3f07be": [
 "424f10c07ea1",
@@ -9484,8 +9484,8 @@
 "2026-12-27"
 ],
 "q/para-in-an-online-jackpot-there-is-one-first-tickets-he-wins-the-jackpot-b8f30a": [
-"ad6c1b4e94df",
-"2026-12-27"
+"5350e77f2351",
+"2026-12-28"
 ],
 "q/para-let-and-be-defined-by-and-where-for-interval-the-value-of-is-66c788": [
 "a53f5843aa8e",
@@ -9540,7 +9540,7 @@
 "2026-12-27"
 ],
 "q/para-let-be-differential-equation-what-is-the-solution-of-the-differential-4b9689": [
-"d54d7bdb932e",
+"6b54b54b1b0d",
 "2026-12-28"
 ],
 "q/para-let-be-random-variable-following-binomial-distribution-what-is-the-value-of-ca7acc": [
@@ -10760,7 +10760,7 @@
 "2026-12-27"
 ],
 "q/the-equation-sin-1-x-cos-1-x-sin-1-1-2-has-90d5bf": [
-"a58b2f067f07",
+"05505698fb76",
 "2026-12-28"
 ],
 "q/the-events-and-are-independent-among-three-events-and-what-is-the-value-of-da59ea": [
@@ -10788,7 +10788,7 @@
 "2026-12-26"
 ],
 "q/the-feasible-region-for-linear-programming-problem-is-of-the-objective-function-24dfdc": [
-"1d22cb67c730",
+"399f95bc0c9c",
 "2026-12-28"
 ],
 "q/the-feasible-region-for-linear-programming-problem-is-shown-of-occurs-at-the-point-68771a": [
@@ -11124,7 +11124,7 @@
 "2026-12-26"
 ],
 "q/the-inverse-of-the-function-given-by-is-d3a81a": [
-"83ce8ff1801c",
+"f67a92ffa904",
 "2026-12-28"
 ],
 "q/the-inverse-of-the-matrix-is-c7dab5": [
@@ -11556,7 +11556,7 @@
 "2026-12-26"
 ],
 "q/the-number-of-solutions-of-the-equation-with-is-d2e4b4": [
-"82926a30ea84",
+"d601bcc30cb9",
 "2026-12-28"
 ],
 "q/the-number-of-solutions-of-where-is-equal-to-5ec568": [
@@ -11800,7 +11800,7 @@
 "2026-12-27"
 ],
 "q/the-principal-value-of-tan-1-sqrt-3-tan-1-1-is-f7084e": [
-"ba8cf9e8db31",
+"aab65acc636b",
 "2026-12-28"
 ],
 "q/the-probabilities-that-man-and-his-wife-live-after-wife-lives-after-years-is-43f559": [
@@ -12620,7 +12620,7 @@
 "2026-12-27"
 ],
 "q/the-value-of-int-cos-x-1-sin-x-2-sin-x-dx-is-29a3f6": [
-"deb25e20bb18",
+"d845bc56ed11",
 "2026-12-28"
 ],
 "q/the-value-of-int-dx-1-sqrt-x-is-39853a": [
@@ -12724,11 +12724,11 @@
 "2026-12-27"
 ],
 "q/the-value-of-sin-1-12-13-cos-1-tan-1-63-16-is-3b8f17": [
-"c2017e176fda",
+"3a439dbd9cc4",
 "2026-12-28"
 ],
 "q/the-value-of-sin-1-cos-sin-1-sqrt-3-2-is-82234c": [
-"ebe6f5ddc5aa",
+"f4811b8a8266",
 "2026-12-28"
 ],
 "q/the-value-of-sin-10-sin-30-sin-50-sin-70-is-c08751": [
@@ -12792,7 +12792,7 @@
 "2026-12-27"
 ],
 "q/the-value-of-the-integral-is-24908c": [
-"5c310b4e4539",
+"1a18adb81100",
 "2026-12-28"
 ],
 "q/the-value-of-the-integral-is-2be528": [
@@ -12992,7 +12992,7 @@
 "2026-12-26"
 ],
 "q/three-forces-act-simultaneously-on-space-satellite-in-angle-between-the-forces-and-9d16a9": [
-"f1c6f42b9c55",
+"c8b4da7874be",
 "2026-12-28"
 ],
 "q/three-partners-ramesh-suresh-and-mahesh-shared-the-ratio-of-their-investments-is-e4ab2a": [
