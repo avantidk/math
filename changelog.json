@@ -1,5 +1,13 @@
 [
   {
+    "v": "1257",
+    "date": "28 Dec 2026",
+    "items": [
+      "Game pages: a smaller banner, the settings come first and use the full width of the screen.",
+      "Start Game stays in view while you choose the settings, so there is almost no scrolling, also on phones."
+    ]
+  },
+  {
     "v": "1256",
     "date": "28 Dec 2026",
     "items": [
