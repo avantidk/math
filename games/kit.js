@@ -89,15 +89,18 @@ function far(c, y, d) {
 const FANS = ['#f1efe9', '#c7d3e2', '#e6dcc0', '#b4c0ca'];   /* shirts of the spectators */
 /* the sheet of one person with the shirt in a colour: the shirts are rendered grey, <name>m holds their shape */
 const dyed = {}, order = [];
-function dye(name, col) {
+function dye(name, col, toon) {   /* toon = the cartoon people: no white line, no brighter shirt */
   const key = name + col; if (dyed[key]) return dyed[key];
   if (order.length > 30) order.splice(0, 8).forEach(k => delete dyed[k]); order.push(key);
   return (dyed[key] = Promise.all([img(name), img(name + 'm')]).then(([s, m]) => {
     const w = s.naturalWidth, h = s.naturalHeight, t = canvas(w, h), g = t.getContext('2d'); g.drawImage(m, 0, 0, w, h); g.globalCompositeOperation = 'source-in'; g.drawImage(s, 0, 0);
     g.globalCompositeOperation = 'multiply'; g.fillStyle = mixc(col, '#ffffff', .1); g.fillRect(0, 0, w, h); g.globalCompositeOperation = 'destination-in'; g.drawImage(m, 0, 0, w, h); g.globalCompositeOperation = 'source-over';
-    const c = canvas(w, h), q = c.getContext('2d'); q.drawImage(s, 0, 0); q.drawImage(t, 0, 0); if (!/crowd/.test(name)) { q.globalCompositeOperation = 'lighter'; q.globalAlpha = .34; q.drawImage(t, 0, 0); q.globalAlpha = .1; q.globalCompositeOperation = 'source-atop'; q.fillStyle = '#fff'; q.fillRect(0, 0, w, h); c.rim = rim(name, s); } return c;
+    const c = canvas(w, h), q = c.getContext('2d'); q.drawImage(s, 0, 0); q.drawImage(t, 0, 0); if (!toon && !/crowd/.test(name)) { q.globalCompositeOperation = 'lighter'; q.globalAlpha = .34; q.drawImage(t, 0, 0); q.globalAlpha = .1; q.globalCompositeOperation = 'source-atop'; q.fillStyle = '#fff'; q.fillRect(0, 0, w, h); c.rim = rim(name, s); } return c;
   }).catch(e => { delete dyed[key]; throw e; }));
 }
 
-window.AvantiKit = { TEAMS, sides, kits, skin, svg, snd, ac, tone, noise, text, maths, fitMaths, seen, deal, clamp, lerp, mod, mixc, rnd, canvas, img, dye, person, far, FANS };
+/* the picture of a person who is not needed any more (key = name + colour) */
+const undye = k => { delete dyed[k]; const i = order.indexOf(k); if (i >= 0) order.splice(i, 1); };
+const dark = c => c !== '#f7c600';   /* white letters on this shirt colour? */
+window.AvantiKit = { DRESS, dark, undye, TEAMS, sides, kits, skin, svg, snd, ac, tone, noise, text, maths, fitMaths, seen, deal, clamp, lerp, mod, mixc, rnd, canvas, img, dye, person, far, FANS };
 })();

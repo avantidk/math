@@ -7,7 +7,8 @@ const d = document, V = (/[?&]v=(\w+)/.exec(d.currentScript.src) || [])[1] || ''
 /* the picture list of a game: on the page of all games its script is loaded first (never read as text: the live copy is compressed) */
 const art = (name, src) => async () => { if (!window[name]) await new Promise((ok, no) => { const s = d.createElement('script'); s.src = src + '?v=' + V; s.onload = ok; s.onerror = () => no(new Error(src)); d.head.append(s); }); return window[name].files; };
 const FILES = { 'tug-of-war': { name: 'Tug-of-War-unkganit.html', json: '/games/l1.json', files: art('TUG_ART', '/games/tug-art.js') },
-  'cricket-run-chase': { name: 'Cricket-Run-Chase-unkganit.html', json: '/games/l1.json', files: art('CRICKET_ART', '/games/cricket-art.js') } };
+  'cricket-run-chase': { name: 'Cricket-Run-Chase-unkganit.html', json: '/games/l1.json', files: art('CRICKET_ART', '/games/cricket-art.js') },
+  'relay-race': { name: 'Relay-Race-unkganit.html', json: '/games/l1.json', files: art('RELAY_ART', '/games/relay-art.js') } };
 /* one file; a second try after a short wait, because a school line can be weak */
 const get = async (u, again) => { try { const r = await fetch(u); if (!r.ok) throw new Error(u + ' ' + r.status); return r; } catch (e) { if (again) throw e; await new Promise(ok => setTimeout(ok, 800)); return get(u, true); } }, v = u => u + (/\?/.test(u) ? '' : '?v=' + V);
 const data = async u => { const b = await (await get(u)).blob(); return new Promise((ok, no) => { const f = new FileReader(); f.onload = () => ok(f.result); f.onerror = no; f.readAsDataURL(b); }); };

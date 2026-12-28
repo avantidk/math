@@ -4,7 +4,7 @@
    (PENDING) and is sent on the next visit of a games page. */
 (function () {
 'use strict';
-const d = document, PENDING = 'avanti-games-pending', GAME = { 'tug-of-war': 'Tug of War', 'cricket-run-chase': 'Cricket Run Chase' };
+const d = document, PENDING = 'avanti-games-pending', GAME = { 'tug-of-war': 'Tug of War', 'cricket-run-chase': 'Cricket Run Chase', 'relay-race': 'Relay Race' };
 const read = () => { try { const v = JSON.parse(localStorage.getItem(PENDING) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } };
 const write = v => { try { if (v.length) localStorage.setItem(PENDING, JSON.stringify(v.slice(-20))); else localStorage.removeItem(PENDING); } catch (e) { /* private mode */ } };
 function h(tag, props, ...kids) {

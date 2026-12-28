@@ -1447,7 +1447,29 @@ def cricket_page(g):
     return games_shell(page('Cricket Maths Game for Class 11, 12 | अंक-IT', 'Free maths cricket game for the classroom smart board: answer easy CBSE, ISC, KCET and NDA questions fast to hit fours and sixes. No login needed.', f'{SITE}/games/cricket-run-chase', body, 0, jsonld=ld),
                        f'mathfit.js{v}', 'vendor/katex-0.16.22.min.js', 'vendor/katex-auto-render-0.16.22.min.js', f'opts.js{v}', f'games/cricket-art.js{v}', f'games/kit.js{v}', f'games/cricket-scene.js{v}', f'games/cricket.js{v}')
 
-GAMES = [{'slug': 'cricket-run-chase', 'name': 'Cricket Run Chase', 'text': 'Answer fast to hit fours and sixes, then defend your score or chase the target.', 'tags': ('2 teams or 1 player', 'Smart board', 'Easy questions'), 'page': cricket_page},
+def relay_page(g):
+    n = len(json.load(open('games/l1.json', encoding='utf-8'))['q']); steps = [
+        ('Four houses, four runners each', 'It is a 4 &times; 100 m relay race. Every house has four runners and one baton.'),
+        ('One question for each house', 'Blue, Green, Red, Yellow: each house gets its own question and touches the answer on the board.'),
+        ('Fast answers win metres', 'The lead is inversely proportional to the time: 60 &divide; seconds. In 10 seconds you win 6 m, in 5 seconds 12 m. A wrong or late answer wins nothing.'),
+        ('Run and pass the baton', 'After four questions all four run and hand the baton to the next runner. After 4 rounds and 16 questions the house in front wins.')]
+    how = ''.join(f'<li><b>{E(a)}</b><span>{b}</span></li>' for a, b in steps)
+    crumbs = '<a href="/">Home</a> &rsaquo; <a href="/games">Games</a> &rsaquo; <span aria-current="page">Relay Race</span>'
+    body = f"""<section class="gm-hero rl-hero"><div class="swrap"><nav class="pg-crumbs" aria-label="Breadcrumb">{crumbs}</nav><h1>Relay Race: Maths Game</h1><p>A 4 &times; 100 m relay for the four houses of your class, with easy maths questions from real CBSE, ISC, KCET and NDA papers. The faster you answer, the farther ahead you run.</p><p class="gm-badges"><b>No login needed</b><b>100% free</b></p><div class="gm-act"><a class="sb sb-gold sb-lg" href="#setup">Play now</a>{offline_btn(g)}</div></div><canvas id="rlPreview" role="img" aria-label="Four children in blue, green, red and yellow shirts running a relay race in a stadium"></canvas></section>
+<main id="main" class="swrap gm-wrap">
+<section class="gm-card"><h2>How to play</h2><ol class="gm-how">{how}</ol>
+<ul class="gm-tips"><li><b>In class:</b> make four rows or four houses. Type your own house names or use the JNV houses, and choose the shirt colours.</li><li><b>Alone:</b> you run against three computer houses, with two questions for each runner.</li><li><b>Keyboard:</b> A to D or 1 to 4 for the answers. P pauses the race.</li></ul></section>
+<section class="gm-card" id="setup"><h2>Set up your race</h2><div id="rlSetup"><p class="gm-mute">Loading the game&hellip;</p></div></section>
+<section class="gm-card gm-off"><div><h2>Play without internet</h2><p>Download the whole game as one file. Copy it to the smart board, a laptop or a pen drive and open it with a double click: all questions and pictures are inside.</p></div>{offline_btn(g)}</section>
+<section class="gm-card"><h2>Your scores</h2><div data-scores="relay-race"></div></section>
+<section class="gm-card gm-about"><h2>About the questions</h2><p>All {n:,} questions are Level 1 (one idea, one or two steps) multiple choice questions of real past papers. Choose one exam or one chapter, or mix everything. After the race you see every question with its answer and a link to the full solution.</p></section></main>"""
+    ld = [crumb_ld(('Home', '/'), ('Games', '/games'), ('Relay Race', '/games/relay-race')), {'@context': 'https://schema.org', '@type': 'VideoGame', 'name': 'Relay Race: Maths Game', 'url': f'{SITE}/games/relay-race', 'image': f'{SITE}/img/games/relay-race.webp', 'gamePlatform': 'Web browser', 'applicationCategory': 'Game', 'operatingSystem': 'Any', 'isAccessibleForFree': True, 'inLanguage': LANG, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'INR'}}]
+    v = f'?v={VER}'
+    return games_shell(page('Relay Race Maths Game for 4 Teams, Class 11, 12 | अंक-IT', 'Free maths relay race for four houses on the classroom smart board: 16 easy CBSE, ISC, KCET and NDA questions. Fast answers run ahead. No login needed.', f'{SITE}/games/relay-race', body, 0, jsonld=ld),
+                       f'mathfit.js{v}', 'vendor/katex-0.16.22.min.js', 'vendor/katex-auto-render-0.16.22.min.js', f'opts.js{v}', f'games/relay-art.js{v}', f'games/kit.js{v}', f'games/relay-scene.js{v}', f'games/relay.js{v}')
+
+GAMES = [{'slug': 'relay-race', 'name': 'Relay Race', 'text': 'A 4 × 100 m relay for four houses. The faster the answer, the farther ahead the runner.', 'tags': ('4 teams or 1 player', 'Smart board', 'Easy questions'), 'page': relay_page},
+         {'slug': 'cricket-run-chase', 'name': 'Cricket Run Chase', 'text': 'Answer fast to hit fours and sixes, then defend your score or chase the target.', 'tags': ('2 teams or 1 player', 'Smart board', 'Easy questions'), 'page': cricket_page},
          {'slug': 'tug-of-war', 'name': 'Tug of War', 'text': 'The first team with the correct answer pulls the rope. Pull the flag over your line to win.', 'tags': ('2 teams or 1 player', 'Smart board', 'Easy questions'), 'page': tug_page}]
 def games_page():
     cards = ''.join(f'<div class="gm-item"><a class="gm-game" href="/games/{g["slug"]}"><img src="/img/games/{g["slug"]}.webp?v={VER}" alt="" width="960" height="480"><span class="gm-gt"><b>{E(g["name"])}</b><span>{E(g["text"])}</span><small>{"".join(f"<i>{E(t)}</i>" for t in g["tags"])}</small><em>Play free &rarr;</em></span></a>{offline_btn(g)}</div>' for g in GAMES)

@@ -23,3 +23,12 @@ The same people, with bat, pads, gloves, helmet and umpire's hat (`cricket.py`);
     v/bin/python packc.py <repository>                      # writes games/cricket/*.webp and games/cricket-art.js
 
 The comments in `batframes()`, `bowler()`, `keeper()` and `umpire()` name the frames; `frames()` in `games/cricket-scene.js` picks them.
+
+## The cartoon cast and Relay Race (games/relay/)
+
+`toon.py` draws the cartoon people (all shapes are made by the script; only the skeleton, the joints and the poses come from `people.py`). In a folder of their own,
+`cast.py` must hold just `from toon import CAST`.
+
+    printf "%s\n" b0 g0 b1 g1 b2 g2 b3 g3 | xargs -P3 -n1 v/bin/python relay.py      # 52 frames each in fr/<name>/, about 12 seconds a frame; frames() names them
+    v/bin/python stadium.py 0 56 24 crowd0.png ; v/bin/python stadium.py 1 56 24 crowd1.png      # the stand, sitting and cheering; it repeats sideways
+    v/bin/python packr.py <repository>                       # writes games/relay/*.webp and games/relay-art.js
