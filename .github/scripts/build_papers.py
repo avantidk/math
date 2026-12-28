@@ -326,35 +326,43 @@ def exam_hub(ex, allp):
     title = B.pick_title(f'{name} {M} Question Papers {yr} with Answer Key', f'{name} {M} Question Papers {yr}', f'{name} {M} Question Papers')
     desc = B.compose(f'{name} {M} question papers of {yr.replace("–", " to ")}: {f"{len(ps)} papers, {tot:,} questions, each" if len(ps) > 1 else f"the whole paper, {tot:,} questions and parts,"} on one page with its answer key.', 'Read online, download the PDF or take a timed test.', 'Free, no login needed.')
     years = list(dict.fromkeys(p['y'] for p in ps)); lab = 'Set' if ex == 'CBSE' else 'Paper'
-    def rows(q): return ''.join(f'<tr data-y="{p["y"]}"><td><a href="/{p["path"]}"><b>{E(p["head"])}</b></a></td><td class="num">{p["n"]}</td><td class="num">{num(p["max"]) if p["max"] else "&ndash;"}</td><td class="num">{p["L1"]}</td><td class="num">{p["L2"]}</td><td class="num">{p["L3"]}</td><td>{", ".join(f"{E(v["name"])} ({v["n"]})" for v in list(p["by"].values())[:2])}</td></tr>' for p in q)
-    head = [lab, 'Questions', 'Marks', B.LVH, 'Most-asked chapters']
+    label = B.tough_label(sorted(map(tough, ps))); q_ = lambda p: {**{k: p[k] for k in B.LV}, 'n': len(p['rs'])}
+    def rows(q): return ''.join(f'<tr data-y="{p["y"]}"><td><a href="/{p["path"]}"><b>{E(p["head"])}</b></a></td><td class="num">{p["n"]}</td><td class="num">{num(p["max"]) if p["max"] else "&ndash;"}</td>' + ''.join(f'<td class="num lc l{k[1]}">{p[k]}</td>' for k in B.LV) + f'<td>{B.lv_bar(q_(p))}</td>{B.tough_cell(tough(p), label)}</tr>' for p in q)
+    head = [lab, 'Questions', 'Marks', B.LVH, 'Mix', 'Toughness']   # the paper wise analysis stands in this list (owner's order, 28 Dec 2026, v1274): toughness, never the most-asked chapters (those are on the chapterwise pages)
     split = len(ps) > 40   # JEE Main: one table a year
     # the year filter (owner, 26 Dec 2026, v1234): buttons on the list page of EVERY exam with more than one year; site.js shows only the rows (or, for JEE Main, the tables) of that year
     pick = '<div class="yrs" data-yrs role="group" aria-label="Year" hidden><b>Choose year</b><button type="button" aria-pressed="true" data-y="">All years</button>' + ''.join(f'<button type="button" aria-pressed="false" data-y="{y}">{y}</button>' for y in years) + '</div>' if len(years) > 1 else ''
     if split: tables = pick + ''.join(f'<section data-y="{y}"><h2 id="y{y}">{name} {y} {M} question papers</h2>' + B.tbl(head, rows([p for p in ps if p['y'] == y]), 'pq-t', (1, 2)) + '</section>' for y in years)
     else: tables = f'<h2 id="papers">{"All papers: " + str(len(ps)) + ", " + yr if len(ps) > 1 else "The " + yr + " paper"}</h2>' + pick + B.tbl(head, rows(ps), 'pq-t', (1, 2))
-    by = {}
-    for p in ps:
-        for c, v in p['by'].items(): e = by.setdefault(c, [0, v['name']]); e[0] += v['n']
-    crows = ''.join(f'<tr><td>{ch_link(c, n, ex)}</td><td class="num">{v}</td><td class="num">{v / len(ps):.1f}</td><td class="num">{100 * v / tot:.1f}%</td></tr>' for c, (v, n) in sorted(by.items(), key=lambda kv: (-kv[1][0], kv[0])))
+    L = [sum(p[k] for p in ps) for k in B.LV]; avg = sum(map(tough, ps)) / len(ps); pct = lambda a, n: f'{round(100 * a / n)}%'
+    tiles = (f'<div class="gd-tiles"><div><b>{len(ps)}</b><span>paper{"" if len(ps) == 1 else "s"} analysed</span></div><div><b>{tot:,}</b><span>questions</span></div><div><b class="lv3">{" · ".join(pct(a, tot) for a in L)}</b><span>L1 · L2 · L3</span></div><div><b>{avg:.2f}/3</b><span>average toughness</span></div></div>')
+    yrows = ''
+    for y in years:
+        ys = [p for p in ps if p['y'] == y]; n = sum(len(p['rs']) for p in ys)
+        yrows += f'<tr><th scope="row">{y}</th><td class="num">{len(ys)}</td><td class="num">{n:,}</td>' + ''.join(f'<td class="num lc l{k[1]}">{pct(sum(p[k] for p in ys), n)}</td>' for k in B.LV) + f'{B.tough_cell(sum(map(tough, ys)) / len(ys), label)}</tr>'
+    ana = f'<h2 id="years">Year by year</h2><p class="pg-fine">Average of the papers of each year: share of easy (L1), medium (L2) and hard (L3) questions, and the toughness.</p>{B.tbl(["Year", "Papers", "Questions", B.LVH, "Toughness"], yrows, "", (1, 2))}' if len(years) > 1 else ''
+    if len(ps) >= 10:
+        top5 = lambda lst: ''.join(f'<li><b><a href="/{p["path"]}">{E(p["head"])}</a></b><span>{p["L1"]} L1 · {p["L2"]} L2 · {p["L3"]} L3</span><em>{tough(p):.2f}</em></li>' for p in lst)
+        ana += f'<h2 id="extremes">Toughest and easiest papers</h2><div class="pw-two"><div><h3>Toughest 5</h3><ol class="pw-list">{top5(sorted(ps, key=tough, reverse=True)[:5])}</ol></div><div><h3>Easiest 5</h3><ol class="pw-list">{top5(sorted(ps, key=tough)[:5])}</ol></div></div>'
+    same = '' if len(ps) < 2 else f' The label compares a paper with our {len(ps)} {E(name)} papers: the easiest fifth are Easy, the toughest fifth Very tough.'
+    e = next((x for x in B.ALL_EXAMS + [B.JAM] if x[2] == (sl or d)), None)
     old = {'AIEEE': ' AIEEE became JEE Main in 2013.', 'IIT': ' IIT-JEE became JEE Advanced in 2013.'}.get(ex, '')
-    rel = [('question-papers', 'Question papers of every exam')] + ([] if jam else [(f'{B.ANA}/{sl}', f'{name} chapter-wise analysis')] + ([(f'exams/{sl}', f'{name}: {"pattern, marks" if ex in ("CBSE", "ISC") else "pattern, cutoff"} and dates')]))
-    main = f'''<p class="pg-lead">{f"{len(ps)} {E(name)} {M} question papers" if len(ps) > 1 else f"The {E(name)} {M} question paper"}{" of " + yr if y0 == y1 else f" from {y0} to {y1}"}, {"each " if len(ps) > 1 else ""}on one page with its marking scheme and answer key.{old} Open {"a" if len(ps) > 1 else "the"} paper to read it, share it or save it as a PDF: no login needed.</p>
+    rel = [('question-papers', 'Papers of every exam')] + ([] if jam else [(f'{B.ANA}/{sl}', f'{name} chapterwise questions')]) + [(f'marking-scheme/{d}', f'{name} marking scheme')] + ([] if jam else [(f'exams/{sl}', f'{name}: {"pattern, marks" if ex in ("CBSE", "ISC") else "pattern, cutoff"} and dates')])
+    main = f'''{B.res_tabs(e, 'pp')}
+<p class="pg-lead">{f"{len(ps)} {E(name)} {M} question papers" if len(ps) > 1 else f"The {E(name)} {M} question paper"}{" of " + yr if y0 == y1 else f" from {y0} to {y1}"}, {"each " if len(ps) > 1 else ""}on one page with its marking scheme and answer key.{old} Open {"a" if len(ps) > 1 else "the"} paper to read it, share it or save it as a PDF: no login needed.</p>
 {f'''<div class="know"><div><b>Try the latest {E(name)} paper as a real test</b><span>With the clock, your score and full solutions at the end. No login needed.</span></div><a class="know-btn" href="/free-paper/{logo}">{B.BOOK}Start the free paper{B.ARROW}</a></div>'''}
-<p class="pg-fine">L1 easy, L2 medium, L3 hard: our level of every question.</p>
+{tiles}
 {tables}
-<h2 id="chapters">Which chapters {E(name)} asks most</h2>
-<p>Counted over {f"these {len(ps)} papers" if len(ps) > 1 else "this paper"} ({tot:,} questions).</p>
-{B.tbl(["Chapter", "Questions", "Per paper", "Share"], crows, "", (1, 2, 3))}
+<p class="pg-fine">L1 easy, L2 medium, L3 hard: our level of every question. Toughness is the average level of a paper's questions, from 1 (all easy) to 3 (all hard).{same}</p>
+{ana}
 {B.related("/", *rel)}'''
-    e = next((x for x in B.CH_EXAMS if x[0] == stat), None)
     if not jam: main += '\n' + B.cta(2, f'Practise {name} questions chapter-wise and take whole papers in exam format. Starting is free.', exam=e)
     crumbs = f'<a href="/">Home</a> &rsaquo; <a href="/question-papers">Question papers</a> &rsaquo; <span aria-current="page">{E(name)}</span>'
     path = f'{d}/maths-question-papers'
     ld = [B.crumb_ld(('Home', '/'), ('Question papers', '/question-papers'), (name, '/' + path)),
           {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': title, 'url': f'{B.SITE}/{path}', 'description': desc, 'inLanguage': B.LANG,
            'mainEntity': {'@type': 'ItemList', 'numberOfItems': len(ps), 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': f'{p["head"]} {M}', 'url': f'{B.SITE}/{p["path"]}'} for i, p in enumerate(ps)]}}]
-    return path, B.page(title, desc, f'{B.SITE}/{path}', B.band(crumbs, f'{E(name)} {M} Question Papers {yr} with Answer Key') + '\n' + B.grid(main, 2, sl or None), 2, ld)
+    return path, B.page(title, desc, f'{B.SITE}/{path}', B.band(crumbs, f'{E(name)}: {M if jam else "Math"} Paperwise Questions (PYPs) {yr}') + '\n' + B.grid(main, 2, sl or None), 2, ld)
 
 
 def main(work):
@@ -372,7 +380,7 @@ def main(work):
         keep = {p['path'] for p in allp if p['exam'] == ex} | {path}
         for fn in os.listdir(d):
             if fn.endswith('.html') and f'{d}/{fn[:-5]}' not in keep: print('removed old page', f'{d}/{fn}'); os.remove(f'{d}/{fn}')
-    rows = [{'ex': EXAMS[p['exam']][2] or p['exam'], 'e': p['exam'], 'dir': EXAMS[p['exam']][0], 'p': p['rs'][0]['paper'], 'y': p['y'], 'path': p['path'], 'head': p['head'], 'n': p['n'], 'q': len(p['rs']), 'key': p['key']} for p in allp]
+    rows = [{'ex': EXAMS[p['exam']][2] or p['exam'], 'e': p['exam'], 'dir': EXAMS[p['exam']][0], 'p': p['rs'][0]['paper'], 'y': p['y'], 'path': p['path'], 'head': p['head'], 'n': p['n'], 'q': len(p['rs']), 'L1': p['L1'], 'L2': p['L2'], 'L3': p['L3'], 'key': p['key']} for p in allp]
     json.dump(rows, open(B.PAPERS_FILE, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     B.PAPERS[:] = rows; Q.sitemap([], Q.load_manifest()); B.stamp_sitemaps()
     print(len(allp), 'paper pages,', len(exs), 'exam lists')

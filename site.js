@@ -97,7 +97,7 @@
         if (u.hash || u.search) return;
         var base = u.pathname.replace(/index\.html$/, '');
         if (base === '/' ) return;
-        if (path === base || path.indexOf(base) === 0 || (/\/resources\//.test(path) && /\/resources\//.test(base))) mark(a);
+        if (path === base || path.indexOf(base) === 0 || (a.parentNode.classList.contains('rel') && /^\/(resources|syllabus|marking-scheme|question-papers|chapter-weightage)(\/|$)|\/maths-/.test(path))) mark(a);   /* .rel = Resources: its pages have several addresses */
       });
     })();
     /* phone menu: closes when you click anywhere else, press Escape, or choose a link */

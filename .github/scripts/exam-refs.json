@@ -1,0 +1,6756 @@
+{
+"syllabus": {
+"jee": [
+{
+"c": "11M1",
+"n": "Fundamental of Mathematics",
+"t": [
+[
+"Linear, Polynomial and Rational Inequalities (Wavy Curve Method)",
+"y",
+"y"
+],
+[
+"Irrational Equations and Inequalities",
+"y",
+"y"
+],
+[
+"Modulus Equations and Inequalities",
+"y",
+"y"
+],
+[
+"Laws of Logarithms and Change of Base",
+"y",
+"y"
+],
+[
+"Exponential and Logarithmic Equations",
+"y",
+"y"
+],
+[
+"Exponential and Logarithmic Inequalities",
+"y",
+"y"
+],
+[
+"Divisibility, HCF, LCM and Number Systems",
+"s",
+"o"
+],
+[
+"Indices, Surds and Algebraic Identities",
+"s",
+"s"
+],
+[
+"Polynomials: Factorisation, Remainder Theorem and Higher Degree Equations",
+"s",
+"s"
+],
+[
+"Simultaneous Equations, Ratio and Proportion",
+"s",
+"s"
+],
+[
+"Characteristic, Mantissa and Number of Digits",
+"o",
+"o"
+]
+]
+},
+{
+"c": "11M2",
+"n": "Sets, Relations and Functions",
+"t": [
+[
+"Representation of Sets and Types of Sets",
+"y",
+"y"
+],
+[
+"Subsets and Power Set",
+"y",
+"y"
+],
+[
+"Operations on Sets and Venn Diagrams",
+"y",
+"y"
+],
+[
+"Number of Elements in a Union: Word Problems on 2 and 3 Sets",
+"y",
+"y"
+],
+[
+"Cartesian Product of Sets",
+"y",
+"y"
+],
+[
+"Domain, Range, Number and Inverse of a Relation",
+"y",
+"y"
+],
+[
+"Reflexive, Symmetric and Transitive Relations",
+"y",
+"y"
+],
+[
+"Equivalence Relations and Equivalence Classes",
+"y",
+"y"
+],
+[
+"Counting Relations of a Given Type and Smallest Relation Containing R",
+"y",
+"y"
+]
+]
+},
+{
+"c": "11M3",
+"n": "Trigonometry",
+"t": [
+[
+"Degree and Radian Measure, Arc Length and Sector",
+"y",
+"y"
+],
+[
+"Signs, Values and Graphs of Trigonometric Functions",
+"y",
+"y"
+],
+[
+"Allied Angles",
+"y",
+"y"
+],
+[
+"Identities Between sin, cos, tan and Finding One Ratio From Another",
+"y",
+"y"
+],
+[
+"Sum and Difference of Angles",
+"y",
+"y"
+],
+[
+"Sum to Product and Product to Sum Formulae",
+"y",
+"y"
+],
+[
+"Double, Triple and Half Angles",
+"y",
+"y"
+],
+[
+"Product and Sum Series of Sines and Cosines (Angles in A.P. or G.P.)",
+"y",
+"y"
+],
+[
+"Conditional Identities (A + B + C = π)",
+"y",
+"y"
+],
+[
+"Greatest and Least Values of Trigonometric Expressions",
+"y",
+"y"
+],
+[
+"General Solution of Trigonometric Equations",
+"s",
+"y"
+],
+[
+"Number and Sum of Solutions in a Given Interval",
+"s",
+"y"
+],
+[
+"Equations Solved by Boundedness or by Graphs",
+"s",
+"y"
+],
+[
+"Trigonometric Inequalities",
+"s",
+"s"
+]
+]
+},
+{
+"c": "11M4",
+"n": "Quadratic Equations",
+"t": [
+[
+"Solving Equations Reducible to Quadratic Form",
+"y",
+"y"
+],
+[
+"Equations With Modulus, Greatest Integer or Exponentials",
+"y",
+"y"
+],
+[
+"Nature of Roots and Discriminant",
+"y",
+"y"
+],
+[
+"Rational, Integral and Equal Roots",
+"y",
+"y"
+],
+[
+"Symmetric Functions of the Roots",
+"y",
+"y"
+],
+[
+"Forming a Quadratic From Given Roots or Conditions",
+"y",
+"y"
+],
+[
+"Newton's Relation: Sums of Powers αⁿ + βⁿ",
+"y",
+"y"
+],
+[
+"Common Roots",
+"y",
+"y"
+],
+[
+"Cubic and Higher Degree Equations: Roots and Coefficients",
+"y",
+"y"
+],
+[
+"Graph and Range of Rational Expression",
+"y",
+"y"
+],
+[
+"Location of Roots",
+"y",
+"y"
+],
+[
+"Quadratic Expression in Two Variables",
+"o",
+"o"
+],
+[
+"Quadratic, Rational, Irrational and Modulus Inequalities",
+"y",
+"y"
+],
+[
+"Remainder and Factor Theorem, Finding a Polynomial",
+"y",
+"y"
+]
+]
+},
+{
+"c": "11M5",
+"n": "Complex Numbers",
+"t": [
+[
+"Powers of i",
+"y",
+"y"
+],
+[
+"Algebra of Complex Numbers: Real and Imaginary Parts",
+"y",
+"y"
+],
+[
+"Purely Real and Purely Imaginary Conditions",
+"y",
+"y"
+],
+[
+"Square Root of a Complex Number",
+"y",
+"y"
+],
+[
+"Conjugate and Its Properties",
+"y",
+"y"
+],
+[
+"Modulus and Its Properties",
+"y",
+"y"
+],
+[
+"Greatest and Least Value of |z| (Triangle Inequality)",
+"y",
+"y"
+],
+[
+"Argument and Its Properties",
+"y",
+"y"
+],
+[
+"Polar and Euler Form",
+"y",
+"y"
+],
+[
+"Equations in z",
+"y",
+"y"
+],
+[
+"Quadratic Equations With Complex Coefficients or Roots",
+"y",
+"y"
+],
+[
+"De Moivre's Theorem",
+"y",
+"y"
+],
+[
+"Cube Roots of Unity",
+"y",
+"y"
+],
+[
+"nth Roots of Unity",
+"y",
+"y"
+],
+[
+"Rotation and Triangles, Squares in the Argand Plane",
+"y",
+"y"
+],
+[
+"Locus: Straight Line and Circle",
+"y",
+"y"
+],
+[
+"Locus: Ellipse, Hyperbola, Arcs and Regions",
+"y",
+"y"
+]
+]
+},
+{
+"c": "11M6",
+"n": "Sequences and Series",
+"t": [
+[
+"nth Term and Sum of an A.P.",
+"y",
+"y"
+],
+[
+"Properties of an A.P. and Choosing Terms",
+"y",
+"y"
+],
+[
+"Common Terms of Two A.P.s and Sums of Selected Integers",
+"y",
+"y"
+],
+[
+"nth Term and Finite Sum of a G.P.",
+"y",
+"y"
+],
+[
+"Infinite G.P.",
+"y",
+"y"
+],
+[
+"Problems Joining A.P. and G.P.",
+"y",
+"y"
+],
+[
+"Harmonic Progression",
+"o",
+"o"
+],
+[
+"Inserting Arithmetic, Geometric and Harmonic Means",
+"y",
+"y"
+],
+[
+"A.M. ≥ G.M. Inequality and Its Use for Maximum and Minimum",
+"y",
+"y"
+],
+[
+"Arithmetico-Geometric Series",
+"y",
+"y"
+],
+[
+"Sums Using Σn, Σn² and Σn³",
+"y",
+"y"
+],
+[
+"Telescoping Series (Method of Differences, Partial Fractions)",
+"y",
+"y"
+],
+[
+"Recurrence Relations",
+"y",
+"y"
+],
+[
+"Exponential and Logarithmic Series",
+"s",
+"o"
+]
+]
+},
+{
+"c": "11M7",
+"n": "Permutations and Combinations",
+"t": [
+[
+"Fundamental Principle of Counting",
+"y",
+"y"
+],
+[
+"Factorials and Highest Power of a Prime in n!",
+"y",
+"y"
+],
+[
+"Equations in nPr and nCr",
+"y",
+"y"
+],
+[
+"Forming Numbers With Given Digits",
+"y",
+"y"
+],
+[
+"Sum and Divisibility of the Numbers Formed",
+"y",
+"y"
+],
+[
+"Arranging Letters of a Word",
+"y",
+"y"
+],
+[
+"Rank of a Word in Dictionary Order",
+"y",
+"y"
+],
+[
+"Arrangements With Conditions: Together, Separate, Alternate",
+"y",
+"y"
+],
+[
+"Circular Permutations",
+"y",
+"y"
+],
+[
+"Selections and Committees",
+"y",
+"y"
+],
+[
+"Selecting With Repeated or Identical Objects; Number of Divisors",
+"y",
+"y"
+],
+[
+"Counting Points, Lines, Triangles and Diagonals",
+"y",
+"y"
+],
+[
+"Division Into Groups and Distribution of Distinct Objects",
+"y",
+"y"
+],
+[
+"Distribution of Identical Objects and Integral Solutions",
+"y",
+"y"
+],
+[
+"Derangements and Inclusion-Exclusion",
+"y",
+"y"
+],
+[
+"Counting Functions, Subsets, Matrices and Grid Paths",
+"y",
+"y"
+]
+]
+},
+{
+"c": "11M8",
+"n": "Binomial Theorem",
+"t": [
+[
+"General Term (Also From the End) and Coefficient of a Given Power",
+"y",
+"y"
+],
+[
+"Term Independent of x",
+"y",
+"y"
+],
+[
+"Middle Term",
+"y",
+"y"
+],
+[
+"Numerically Greatest Term and Greatest Coefficient",
+"y",
+"y"
+],
+[
+"Rational, Irrational and Integral Terms",
+"y",
+"y"
+],
+[
+"Consecutive Terms or Coefficients in a Given Ratio, A.P. or G.P.",
+"y",
+"y"
+],
+[
+"Coefficient in a Product or Sum of Expansions",
+"y",
+"y"
+],
+[
+"Multinomial Expansion and Number of Terms",
+"y",
+"y"
+],
+[
+"Sum of Coefficients",
+"y",
+"y"
+],
+[
+"Sums of Series of Binomial Coefficients (Including Differentiation and Integration)",
+"y",
+"y"
+],
+[
+"Sums of Products of Binomial Coefficients (Vandermonde)",
+"y",
+"y"
+],
+[
+"Remainder, Divisibility and Last Digits",
+"y",
+"y"
+],
+[
+"Integral and Fractional Part of (a + √b)ⁿ",
+"y",
+"y"
+],
+[
+"Binomial Theorem for Any Index and Approximation",
+"o",
+"o"
+],
+[
+"Mathematical Induction",
+"o",
+"o"
+]
+]
+},
+{
+"c": "11M9",
+"n": "Straight Lines",
+"t": [
+[
+"Distance and Section Formula",
+"y",
+"y"
+],
+[
+"Area of a Triangle or Polygon and Collinear Points",
+"y",
+"y"
+],
+[
+"Centroid, Incentre, Circumcentre and Orthocentre",
+"y",
+"y"
+],
+[
+"Locus of a Point",
+"y",
+"y"
+],
+[
+"Slope and Angle Between Two Lines",
+"y",
+"y"
+],
+[
+"Parallel and Perpendicular Lines; Special Triangles and Quadrilaterals",
+"y",
+"y"
+],
+[
+"Slope, Intercept, Two-Point and Normal Forms of a Line",
+"y",
+"y"
+],
+[
+"Parametric (Distance) Form of a Line",
+"y",
+"y"
+],
+[
+"Distance of a Point From a Line and Between Parallel Lines",
+"y",
+"y"
+],
+[
+"Foot of Perpendicular, Image and Reflection of Light",
+"y",
+"y"
+],
+[
+"Position of a Point With Respect to a Line or Triangle",
+"y",
+"y"
+],
+[
+"Concurrent Lines and Family of Lines",
+"y",
+"y"
+],
+[
+"Angle Bisectors",
+"y",
+"y"
+],
+[
+"Shortest Path and Maximum-Minimum Problems",
+"y",
+"y"
+],
+[
+"Shifting of Origin and Rotation of Axes",
+"o",
+"y"
+],
+[
+"Pair of Straight Lines and Homogenisation",
+"o",
+"o"
+],
+[
+"Plane Geometry Revision: Triangles and Circles",
+"o",
+"o"
+]
+]
+},
+{
+"c": "11M10",
+"n": "Circle",
+"t": [
+[
+"Centre and Radius, General and Diameter Form",
+"y",
+"y"
+],
+[
+"Circle Through Given Points; Concyclic Points",
+"y",
+"y"
+],
+[
+"Intercepts on the Axes and Circles Touching the Axes",
+"y",
+"y"
+],
+[
+"Circle Touching Given Lines or With Centre on a Line",
+"y",
+"y"
+],
+[
+"Position of a Point; Greatest and Least Distance From a Circle",
+"y",
+"y"
+],
+[
+"Line and Circle: Chord Length and Condition of Tangency",
+"y",
+"y"
+],
+[
+"Equation of Tangent and Normal",
+"s",
+"y"
+],
+[
+"Length of Tangent, Pair of Tangents and Director Circle",
+"s",
+"y"
+],
+[
+"Chord of Contact",
+"o",
+"y"
+],
+[
+"Chord With a Given Midpoint and Locus of Midpoints",
+"s",
+"y"
+],
+[
+"Relative Position of Two Circles and Number of Common Tangents",
+"y",
+"y"
+],
+[
+"Common Chord, Radical Axis and Orthogonal Circles",
+"s",
+"y"
+],
+[
+"Family of Circles",
+"s",
+"y"
+],
+[
+"Locus Problems on Circles",
+"y",
+"y"
+]
+]
+},
+{
+"c": "11M11",
+"n": "Conic Sections",
+"t": [
+[
+"Conic From Focus, Directrix and Eccentricity",
+"y",
+"y"
+],
+[
+"Parabola: Vertex, Focus, Directrix and Latus Rectum",
+"y",
+"y"
+],
+[
+"Parabola: Parametric Points and Focal Chord",
+"y",
+"y"
+],
+[
+"Parabola: Chords, Chord of Contact and Midpoint Chord",
+"y",
+"y"
+],
+[
+"Parabola: Tangents",
+"s",
+"y"
+],
+[
+"Parabola: Normals",
+"s",
+"y"
+],
+[
+"Ellipse: Equation, Eccentricity, Foci and Latus Rectum",
+"y",
+"y"
+],
+[
+"Ellipse: Focal Distances, Auxiliary Circle and Eccentric Angle",
+"y",
+"y"
+],
+[
+"Ellipse: Chords and Midpoint Chord",
+"y",
+"y"
+],
+[
+"Ellipse: Tangents and Normals",
+"s",
+"y"
+],
+[
+"Hyperbola: Equation, Eccentricity, Foci and Latus Rectum",
+"y",
+"y"
+],
+[
+"Hyperbola: Chords, Focal Distances and Midpoint Chord",
+"y",
+"y"
+],
+[
+"Hyperbola: Tangents, Normals and Asymptotes",
+"s",
+"y"
+],
+[
+"Rectangular Hyperbola",
+"y",
+"y"
+],
+[
+"Common Tangents of Two Curves",
+"s",
+"y"
+],
+[
+"Problems Joining Two Conics (Confocal, Intersecting, Shared Foci)",
+"y",
+"y"
+],
+[
+"Area and Maximum-Minimum Problems on Conics",
+"y",
+"y"
+],
+[
+"Locus Problems on Conics",
+"y",
+"y"
+]
+]
+},
+{
+"c": "11M12",
+"n": "Statistics",
+"t": [
+[
+"Mean",
+"y",
+"y"
+],
+[
+"Combined Mean and Corrected Mean",
+"y",
+"y"
+],
+[
+"Median",
+"y",
+"y"
+],
+[
+"Mode and the Relation Between Mean, Median and Mode",
+"y",
+"y"
+],
+[
+"Range and Mean Deviation",
+"y",
+"y"
+],
+[
+"Variance, Standard Deviation and Coefficient of Variation",
+"y",
+"y"
+],
+[
+"Finding Missing Observations From Mean and Variance",
+"y",
+"y"
+],
+[
+"Correcting, Adding or Removing an Observation",
+"y",
+"y"
+],
+[
+"Effect of Change of Origin and Scale",
+"y",
+"y"
+],
+[
+"Mean and Variance of a Frequency Distribution",
+"y",
+"y"
+],
+[
+"Combined Variance of Two Groups",
+"y",
+"y"
+],
+[
+"Variance of Special Series (First n Numbers, A.P.)",
+"y",
+"y"
+],
+[
+"Correlation and Regression",
+"o",
+"o"
+],
+[
+"Pie Charts, Histograms and Other Graphs",
+"o",
+"o"
+]
+]
+},
+{
+"c": "12M13",
+"n": "Functions",
+"t": [
+[
+"Domain of a Function",
+"y",
+"y"
+],
+[
+"Range of a Function",
+"y",
+"y"
+],
+[
+"Value of a Function and Equal Functions",
+"y",
+"y"
+],
+[
+"Standard Functions, Their Graphs and Number of Solutions",
+"y",
+"y"
+],
+[
+"Greatest Integer and Fractional Part Functions",
+"y",
+"y"
+],
+[
+"One-One, Many-One, Onto and Into Functions",
+"y",
+"y"
+],
+[
+"Number of Functions Between Finite Sets",
+"y",
+"y"
+],
+[
+"Even and Odd Functions",
+"y",
+"y"
+],
+[
+"Periodic Functions",
+"y",
+"y"
+],
+[
+"Composition of Functions",
+"y",
+"y"
+],
+[
+"Repeated Composition (f of f of f ...)",
+"y",
+"y"
+],
+[
+"Inverse of a Function",
+"y",
+"y"
+],
+[
+"Functional Equations",
+"y",
+"y"
+],
+[
+"Sums Using f(x) + f(1 − x) = Constant",
+"y",
+"y"
+],
+[
+"Binary Operations",
+"o",
+"o"
+]
+]
+},
+{
+"c": "12M14",
+"n": "Inverse Trigonometric Functions",
+"t": [
+[
+"Principal Values",
+"y",
+"y"
+],
+[
+"Domain and Range",
+"y",
+"y"
+],
+[
+"Graphs and Maximum-Minimum of Inverse Functions",
+"y",
+"y"
+],
+[
+"sin⁻¹(sin x) and Similar Forms Outside the Principal Range",
+"y",
+"y"
+],
+[
+"Complementary Pairs (sin⁻¹x + cos⁻¹x = π/2)",
+"y",
+"y"
+],
+[
+"Changing One Inverse Function Into Another",
+"y",
+"y"
+],
+[
+"Sum and Difference Formulae",
+"y",
+"y"
+],
+[
+"Double and Triple Angle Forms (2tan⁻¹x, 3sin⁻¹x)",
+"y",
+"y"
+],
+[
+"Simplification by Substitution",
+"y",
+"y"
+],
+[
+"Sum of a Series of Inverse Functions (Telescoping)",
+"y",
+"y"
+],
+[
+"Equations and Number of Solutions",
+"y",
+"y"
+],
+[
+"Inequalities",
+"s",
+"s"
+]
+]
+},
+{
+"c": "12M15",
+"n": "Matrices and Determinants",
+"t": [
+[
+"Order, Types, Equality and Trace of Matrices",
+"y",
+"y"
+],
+[
+"Addition, Multiplication and Polynomial Matrix Equations",
+"y",
+"y"
+],
+[
+"Powers of a Matrix",
+"y",
+"y"
+],
+[
+"Counting Matrices With Given Entries",
+"y",
+"y"
+],
+[
+"Transpose, Symmetric and Skew-Symmetric Matrices",
+"y",
+"y"
+],
+[
+"Orthogonal, Idempotent, Involutory and Nilpotent Matrices",
+"y",
+"y"
+],
+[
+"Value of a Determinant, Minors and Cofactors",
+"y",
+"y"
+],
+[
+"Properties of Determinants",
+"y",
+"y"
+],
+[
+"Determinant of a Product, Power or Multiple of a Matrix",
+"y",
+"y"
+],
+[
+"Determinants as Functions: Equations, Maximum, Derivative",
+"y",
+"y"
+],
+[
+"Area of a Triangle by Determinants",
+"y",
+"y"
+],
+[
+"Adjoint and Its Properties",
+"y",
+"y"
+],
+[
+"Inverse of a Matrix",
+"y",
+"y"
+],
+[
+"Cayley-Hamilton Type Relations (A² + aA + bI = O)",
+"y",
+"y"
+],
+[
+"Row and Column Operations",
+"y",
+"y"
+],
+[
+"Matrix Equations AX = B",
+"y",
+"y"
+],
+[
+"System of Equations: Unique, No or Infinitely Many Solutions",
+"y",
+"y"
+],
+[
+"Homogeneous Systems and Non-Trivial Solutions",
+"y",
+"y"
+]
+]
+},
+{
+"c": "12M16",
+"n": "Limits",
+"t": [
+[
+"Existence of a Limit, Left and Right Hand Limits",
+"y",
+"y"
+],
+[
+"Limits With Greatest Integer, Modulus or Fractional Part",
+"y",
+"y"
+],
+[
+"Algebraic Limits: Factorising and Rationalising",
+"y",
+"y"
+],
+[
+"Limits at Infinity",
+"y",
+"y"
+],
+[
+"Trigonometric Limits",
+"y",
+"y"
+],
+[
+"Exponential and Logarithmic Limits",
+"y",
+"y"
+],
+[
+"Limits of the Form 1^∞, 0⁰ and ∞⁰",
+"y",
+"y"
+],
+[
+"Limits by Series Expansion",
+"y",
+"y"
+],
+[
+"L'Hospital's Rule",
+"y",
+"y"
+],
+[
+"Finding Unknown Constants From a Given Limit",
+"y",
+"y"
+],
+[
+"Sandwich Theorem and Limits of Sums",
+"y",
+"y"
+],
+[
+"Limits Given Through f(x) or f'(x)",
+"y",
+"y"
+]
+]
+},
+{
+"c": "12M17",
+"n": "Continuity and Differentiability",
+"t": [
+[
+"Continuity at a Point",
+"y",
+"y"
+],
+[
+"Finding Constants for Continuity",
+"y",
+"y"
+],
+[
+"Points and Types of Discontinuity",
+"y",
+"y"
+],
+[
+"Continuity on an Interval and Intermediate Value Theorem",
+"y",
+"y"
+],
+[
+"Differentiability at a Point",
+"y",
+"y"
+],
+[
+"Finding Constants for Differentiability",
+"y",
+"y"
+],
+[
+"Number of Points of Non-Differentiability (Modulus, [x], max-min)",
+"y",
+"y"
+],
+[
+"Differentiable Functions Satisfying a Functional Equation",
+"y",
+"y"
+],
+[
+"Product, Quotient and Chain Rule",
+"y",
+"y"
+],
+[
+"Derivative of Inverse Trigonometric Functions by Substitution",
+"y",
+"y"
+],
+[
+"Implicit Differentiation",
+"y",
+"y"
+],
+[
+"Parametric Differentiation; One Function With Respect to Another",
+"y",
+"y"
+],
+[
+"Logarithmic Differentiation",
+"y",
+"y"
+],
+[
+"Derivative of an Inverse Function",
+"y",
+"y"
+],
+[
+"Derivative of a Determinant",
+"y",
+"y"
+],
+[
+"Second Order Derivatives and Proving a Differential Relation",
+"y",
+"y"
+]
+]
+},
+{
+"c": "12M18",
+"n": "Application of Derivative",
+"t": [
+[
+"Rate of Change",
+"y",
+"y"
+],
+[
+"Approximations and Errors",
+"o",
+"o"
+],
+[
+"Tangents and Normals",
+"o",
+"y"
+],
+[
+"Angle Between Curves and Orthogonal Curves",
+"o",
+"y"
+],
+[
+"Intervals of Increase and Decrease",
+"y",
+"y"
+],
+[
+"Finding Parameters for a Monotonic Function",
+"y",
+"y"
+],
+[
+"Local Maxima and Minima",
+"y",
+"y"
+],
+[
+"Finding a Polynomial or Constants From Its Extrema",
+"y",
+"y"
+],
+[
+"Absolute Maximum and Minimum on an Interval",
+"y",
+"y"
+],
+[
+"Word Problems: Geometry (Area, Volume, Distance)",
+"y",
+"y"
+],
+[
+"Word Problems: Cost, Profit and Numbers",
+"y",
+"y"
+],
+[
+"Concavity and Points of Inflection",
+"s",
+"s"
+],
+[
+"Rolle's Theorem and Lagrange's Mean Value Theorem",
+"s",
+"y"
+],
+[
+"Number of Real Roots by Calculus",
+"y",
+"y"
+],
+[
+"Proving Inequalities by Monotonicity",
+"y",
+"y"
+]
+]
+},
+{
+"c": "12M19",
+"n": "Indefinite Integration",
+"t": [
+[
+"Integrals by Standard Formulae and Algebraic Simplification",
+"y",
+"y"
+],
+[
+"Substitution: Algebraic Functions",
+"y",
+"y"
+],
+[
+"Substitution: Trigonometric, Exponential and Logarithmic Functions",
+"y",
+"y"
+],
+[
+"Powers and Products of Trigonometric Functions",
+"y",
+"y"
+],
+[
+"Integrals of 1/(a + b sin x + c cos x) Type",
+"y",
+"y"
+],
+[
+"Quadratic in the Denominator or Under a Root",
+"y",
+"y"
+],
+[
+"Partial Fractions",
+"y",
+"y"
+],
+[
+"Integration by Parts",
+"y",
+"y"
+],
+[
+"The Form ∫eˣ[f(x) + f'(x)]dx",
+"y",
+"y"
+],
+[
+"Irrational Functions and Taking a Power of x Common",
+"y",
+"y"
+],
+[
+"Reduction Formulae",
+"y",
+"y"
+],
+[
+"Finding f(x) or Constants From a Given Integral",
+"y",
+"y"
+]
+]
+},
+{
+"c": "12M20",
+"n": "Definite Integration and Area Under the Curve",
+"t": [
+[
+"Evaluation by the Fundamental Theorem and Substitution",
+"y",
+"y"
+],
+[
+"Evaluation by Parts and Partial Fractions",
+"y",
+"y"
+],
+[
+"Integrals With Modulus, Max-Min and Piecewise Functions",
+"y",
+"y"
+],
+[
+"Integrals With Greatest Integer or Fractional Part",
+"y",
+"y"
+],
+[
+"The Property x → a + b − x",
+"y",
+"y"
+],
+[
+"Even and Odd Functions",
+"y",
+"y"
+],
+[
+"Periodic Functions",
+"y",
+"y"
+],
+[
+"Reduction Formulae, Beta Type and Relations Between Integrals",
+"y",
+"y"
+],
+[
+"Differentiation Under the Integral Sign (Leibnitz Rule)",
+"y",
+"y"
+],
+[
+"Integral Equations: Finding f(x)",
+"y",
+"y"
+],
+[
+"Definite Integral as the Limit of a Sum",
+"y",
+"y"
+],
+[
+"Inequalities and Estimation of Integrals",
+"y",
+"y"
+],
+[
+"Area Between a Curve and the Axes",
+"y",
+"y"
+],
+[
+"Area Between a Line and a Curve",
+"y",
+"y"
+],
+[
+"Area Between Two Curves",
+"y",
+"y"
+],
+[
+"Area of Regions With Modulus, Max-Min or Inequalities",
+"y",
+"y"
+],
+[
+"Area Involving Tangents, Unknown Parameters or Ratios",
+"y",
+"y"
+],
+[
+"Consumer Surplus and Producer Surplus",
+"o",
+"o"
+]
+]
+},
+{
+"c": "12M21",
+"n": "Differential Equations",
+"t": [
+[
+"Order and Degree",
+"y",
+"y"
+],
+[
+"Forming a Differential Equation",
+"s",
+"y"
+],
+[
+"Variables Separable",
+"y",
+"y"
+],
+[
+"Equations Reducible to Variables Separable (dy/dx = f(ax + by + c))",
+"y",
+"y"
+],
+[
+"Homogeneous Equations",
+"y",
+"y"
+],
+[
+"Equations Reducible to Homogeneous Form",
+"s",
+"s"
+],
+[
+"Linear Equations in y",
+"y",
+"y"
+],
+[
+"Linear Equations in x (dx/dy + Px = Q)",
+"y",
+"y"
+],
+[
+"Bernoulli's Equation and Reducible to Linear Form",
+"y",
+"y"
+],
+[
+"Exact Differentials (Solving by Inspection)",
+"y",
+"y"
+],
+[
+"Finding a Curve From Its Slope or Tangent",
+"y",
+"y"
+],
+[
+"Growth, Decay, Cooling and Mixing Problems",
+"y",
+"y"
+],
+[
+"Integral Equations and Differential Inequalities",
+"y",
+"y"
+],
+[
+"Orthogonal Trajectories",
+"o",
+"o"
+]
+]
+},
+{
+"c": "12M22",
+"n": "Vectors",
+"t": [
+[
+"Magnitude, Unit Vector and Position Vector",
+"y",
+"y"
+],
+[
+"Addition of Vectors; Polygon Law",
+"y",
+"y"
+],
+[
+"Direction Cosines and Angles With the Axes",
+"y",
+"y"
+],
+[
+"Section Formula, Centroid and Collinear Points",
+"y",
+"y"
+],
+[
+"Vector Along the Angle Bisector",
+"y",
+"y"
+],
+[
+"Linear Combination and Coplanar Vectors",
+"y",
+"y"
+],
+[
+"Dot Product and Angle Between Two Vectors",
+"y",
+"y"
+],
+[
+"Projection and Components of a Vector",
+"y",
+"y"
+],
+[
+"Magnitude of Sums: |a + b|, |a + b + c|",
+"y",
+"y"
+],
+[
+"Cross Product and Unit Vector Perpendicular to Two Vectors",
+"y",
+"y"
+],
+[
+"Area of a Triangle and Parallelogram",
+"y",
+"y"
+],
+[
+"Finding an Unknown Vector From Dot and Cross Conditions",
+"y",
+"y"
+],
+[
+"Scalar Triple Product and Volume",
+"s",
+"y"
+],
+[
+"Vector Triple Product and Products of Four Vectors",
+"s",
+"y"
+],
+[
+"Lines and Geometry by Vectors",
+"y",
+"y"
+],
+[
+"Forces, Velocity and Projectiles (AIEEE Mechanics)",
+"o",
+"o"
+]
+]
+},
+{
+"c": "12M23",
+"n": "Three Dimensional Geometry",
+"t": [
+[
+"Distance, Section Formula and Centroid in Space",
+"y",
+"y"
+],
+[
+"Direction Cosines and Direction Ratios",
+"y",
+"y"
+],
+[
+"Angle Between Two Lines",
+"y",
+"y"
+],
+[
+"Equation of a Line",
+"y",
+"y"
+],
+[
+"Intersection of Two Lines; Coplanar Lines",
+"y",
+"y"
+],
+[
+"Shortest Distance Between Skew and Parallel Lines",
+"y",
+"y"
+],
+[
+"Line of Shortest Distance and Its End Points",
+"y",
+"y"
+],
+[
+"Distance of a Point From a Line (Perpendicular or Along a Direction)",
+"y",
+"y"
+],
+[
+"Foot of Perpendicular and Image in a Line",
+"y",
+"y"
+],
+[
+"Area of Triangles and Quadrilaterals in Space",
+"y",
+"y"
+],
+[
+"Equation of a Plane",
+"o",
+"y"
+],
+[
+"Distance of a Point From a Plane",
+"o",
+"y"
+],
+[
+"Foot of Perpendicular, Image and Projection in a Plane",
+"o",
+"y"
+],
+[
+"Angle Between Planes, Family of Planes and Line of Intersection",
+"o",
+"y"
+],
+[
+"Line and Plane: Intersection, Angle and Line in a Plane",
+"o",
+"y"
+],
+[
+"Tetrahedron, Cube and Locus in Space",
+"o",
+"s"
+],
+[
+"Sphere",
+"o",
+"o"
+]
+]
+},
+{
+"c": "12M24",
+"n": "Probability",
+"t": [
+[
+"Events and Laws of Probability (Union, Intersection, Complement)",
+"y",
+"y"
+],
+[
+"Classical Probability: Coins, Dice and Cards",
+"y",
+"y"
+],
+[
+"Classical Probability by Counting: Numbers, Words, Selections",
+"y",
+"y"
+],
+[
+"Probability in Geometry, Matrices, Equations and Sets",
+"y",
+"y"
+],
+[
+"Conditional Probability",
+"y",
+"y"
+],
+[
+"Multiplication Theorem and Drawing Without Replacement",
+"y",
+"y"
+],
+[
+"Independent Events",
+"y",
+"y"
+],
+[
+"Repeated Trials Until a Success; Games Between Players",
+"y",
+"y"
+],
+[
+"Total Probability",
+"y",
+"y"
+],
+[
+"Bayes' Theorem",
+"y",
+"y"
+],
+[
+"Probability Distribution of a Random Variable",
+"y",
+"y"
+],
+[
+"Mean and Variance of a Random Variable",
+"y",
+"y"
+],
+[
+"Binomial Distribution",
+"s",
+"s"
+],
+[
+"Poisson and Normal Distribution",
+"o",
+"o"
+]
+]
+},
+{
+"c": "12M25",
+"n": "Linear Programming",
+"t": [
+[
+"Forming a Linear Programming Problem",
+"o",
+"o"
+],
+[
+"Graphical Solution and Feasible Region",
+"o",
+"o"
+],
+[
+"Corner Point Method: Maximum and Minimum",
+"o",
+"o"
+],
+[
+"Unbounded Region, No Solution and Many Optimal Solutions",
+"o",
+"o"
+]
+]
+},
+{
+"c": "12M26",
+"n": "Mathematical Reasoning",
+"t": [
+[
+"Truth Value of a Compound Statement",
+"o",
+"o"
+],
+[
+"Logical Equivalence and Simplifying Statements",
+"o",
+"o"
+],
+[
+"Tautology and Contradiction",
+"o",
+"o"
+],
+[
+"Converse, Inverse and Contrapositive",
+"o",
+"o"
+],
+[
+"Negation of Statements and Quantifiers",
+"o",
+"o"
+]
+]
+},
+{
+"c": "12M27",
+"n": "Solution of Triangle",
+"t": [
+[
+"Sine Rule, Cosine Rule and Projection Formula",
+"s",
+"s"
+],
+[
+"Half Angle Formulae and Napier's Analogy",
+"o",
+"o"
+],
+[
+"Area of a Triangle",
+"o",
+"o"
+],
+[
+"Medians, Altitudes and Angle Bisectors",
+"o",
+"o"
+],
+[
+"Circumradius, Inradius and Exradii",
+"s",
+"s"
+],
+[
+"Solving a Triangle and the Ambiguous Case",
+"o",
+"o"
+],
+[
+"Maximum-Minimum and Inequalities in a Triangle",
+"o",
+"o"
+],
+[
+"Regular Polygons and Cyclic Quadrilaterals",
+"o",
+"o"
+]
+]
+},
+{
+"c": "12M28",
+"n": "Height and Distance",
+"t": [
+[
+"Single Tower or Pole Seen From One Point",
+"o",
+"o"
+],
+[
+"Two Observation Points in One Line; Moving Object",
+"o",
+"o"
+],
+[
+"Two Towers or Poles",
+"o",
+"o"
+],
+[
+"Observation Points in Different Directions (Three-Dimensional Figures)",
+"o",
+"o"
+],
+[
+"Inclined Planes and Leaning Objects",
+"o",
+"o"
+]
+]
+}
+],
+"ncert": [
+{
+"c": "11N1",
+"n": "Sets",
+"t": [
+[
+"Roster and Set-Builder Form; Empty, Finite and Equal Sets",
+"y"
+],
+[
+"Subsets, Power Set and Intervals",
+"y"
+],
+[
+"Union, Intersection, Difference and Complement",
+"y"
+],
+[
+"Venn Diagrams and De Morgan's Laws",
+"y"
+],
+[
+"Word Problems on Number of Elements",
+"o"
+]
+]
+},
+{
+"c": "11N2",
+"n": "Relations and Functions (Class 11)",
+"t": [
+[
+"Cartesian Product of Sets",
+"y"
+],
+[
+"Relations: Domain, Codomain, Range and Number of Relations",
+"y"
+],
+[
+"Value of a Function",
+"y"
+],
+[
+"Domain and Range of Real Functions",
+"y"
+],
+[
+"Modulus, Signum, Greatest Integer and Other Standard Functions With Graphs",
+"y"
+],
+[
+"Sum, Difference, Product and Quotient of Functions",
+"y"
+],
+[
+"Functional Equations",
+"o"
+],
+[
+"Even, Odd and Periodic Functions",
+"o"
+],
+[
+"Logarithms",
+"o"
+]
+]
+},
+{
+"c": "11N3",
+"n": "Trigonometric Functions",
+"t": [
+[
+"Degree and Radian Measure; Arc Length",
+"y"
+],
+[
+"Signs, Values, Domain, Range and Graphs",
+"y"
+],
+[
+"Allied Angles",
+"y"
+],
+[
+"Sum and Difference of Angles",
+"y"
+],
+[
+"Double, Triple and Half Angles",
+"y"
+],
+[
+"Sum to Product and Product to Sum Formulae",
+"y"
+],
+[
+"Proving Trigonometric Identities",
+"y"
+],
+[
+"Greatest and Least Values",
+"o"
+],
+[
+"Trigonometric Equations",
+"o"
+],
+[
+"Sine Rule, Cosine Rule and Triangles",
+"o"
+],
+[
+"Heights and Distances",
+"o"
+]
+]
+},
+{
+"c": "11N4",
+"n": "Complex Numbers and Quadratic Equations",
+"t": [
+[
+"Powers of i",
+"y"
+],
+[
+"Algebra of Complex Numbers; Form a + ib",
+"y"
+],
+[
+"Modulus and Conjugate",
+"y"
+],
+[
+"Argand Plane",
+"y"
+],
+[
+"Argument and Polar Form",
+"o"
+],
+[
+"De Moivre's Theorem and Roots of Unity",
+"o"
+],
+[
+"Quadratic Equations With Complex Roots",
+"o"
+],
+[
+"Nature, Sum and Product of Roots",
+"o"
+],
+[
+"Common Roots and Equations of Higher Degree",
+"o"
+]
+]
+},
+{
+"c": "11N5",
+"n": "Linear Inequalities",
+"t": [
+[
+"Linear Inequalities in One Variable and the Number Line",
+"y"
+],
+[
+"Word Problems on Inequalities",
+"y"
+],
+[
+"Modulus and Rational Inequalities",
+"o"
+]
+]
+},
+{
+"c": "11N6",
+"n": "Permutations and Combinations",
+"t": [
+[
+"Fundamental Principle of Counting",
+"y"
+],
+[
+"Factorial Notation",
+"y"
+],
+[
+"Permutations of Distinct Objects; Forming Numbers",
+"y"
+],
+[
+"Permutations With Repeated Letters and With Conditions",
+"y"
+],
+[
+"Combinations and Properties of nCr",
+"y"
+],
+[
+"Selections and Committees",
+"y"
+],
+[
+"Points, Lines, Triangles and Diagonals",
+"y"
+]
+]
+},
+{
+"c": "11N7",
+"n": "Binomial Theorem",
+"t": [
+[
+"Binomial Expansion for a Positive Integral Index",
+"y"
+],
+[
+"General Term, Middle Term and Coefficients",
+"o"
+],
+[
+"Sums of Binomial Coefficients",
+"o"
+],
+[
+"Approximation, Divisibility and Remainders",
+"y"
+],
+[
+"Mathematical Induction",
+"o"
+]
+]
+},
+{
+"c": "11N8",
+"n": "Sequences and Series",
+"t": [
+[
+"nth Term of a Sequence",
+"y"
+],
+[
+"Arithmetic Progression and Arithmetic Mean",
+"y"
+],
+[
+"nth Term and Sum of a G.P.",
+"y"
+],
+[
+"Infinite G.P.",
+"y"
+],
+[
+"Geometric Mean and Relation Between A.M. and G.M.",
+"y"
+],
+[
+"Harmonic Progression",
+"o"
+],
+[
+"Sums of Special Series",
+"o"
+]
+]
+},
+{
+"c": "11N9",
+"n": "Straight Lines",
+"t": [
+[
+"Distance, Section Formula and Area of a Triangle",
+"y"
+],
+[
+"Slope; Parallel and Perpendicular Lines",
+"y"
+],
+[
+"Angle Between Two Lines",
+"y"
+],
+[
+"Point-Slope, Two-Point, Slope-Intercept and Intercept Forms",
+"y"
+],
+[
+"Distance of a Point From a Line and Between Parallel Lines",
+"y"
+],
+[
+"Foot of Perpendicular and Image",
+"y"
+],
+[
+"Concurrent Lines, Locus and Pair of Lines",
+"o"
+]
+]
+},
+{
+"c": "11N10",
+"n": "Conic Sections",
+"t": [
+[
+"Sections of a Cone",
+"y"
+],
+[
+"Circle: Centre, Radius and Equation",
+"y"
+],
+[
+"Parabola",
+"y"
+],
+[
+"Ellipse",
+"y"
+],
+[
+"Hyperbola",
+"y"
+],
+[
+"Tangents, Normals and Chords",
+"o"
+]
+]
+},
+{
+"c": "11N11",
+"n": "Introduction to Three-Dimensional Geometry",
+"t": [
+[
+"Coordinate Axes, Planes and Octants",
+"y"
+],
+[
+"Distance Between Two Points",
+"y"
+],
+[
+"Section Formula and Centroid",
+"o"
+],
+[
+"Locus and Sphere",
+"o"
+]
+]
+},
+{
+"c": "11N12",
+"n": "Limits and Derivatives",
+"t": [
+[
+"Left and Right Hand Limits",
+"y"
+],
+[
+"Limits of Polynomials and Rational Functions",
+"y"
+],
+[
+"Limits of Trigonometric Functions",
+"y"
+],
+[
+"Exponential and Logarithmic Limits",
+"y"
+],
+[
+"Derivative by First Principle",
+"y"
+],
+[
+"Derivatives of Polynomials and Trigonometric Functions; Product and Quotient Rule",
+"y"
+]
+]
+},
+{
+"c": "11N13",
+"n": "Statistics",
+"t": [
+[
+"Mean, Median and Mode",
+"o"
+],
+[
+"Range and Mean Deviation",
+"y"
+],
+[
+"Variance and Standard Deviation",
+"y"
+],
+[
+"Effect of Change in the Data on Mean and Variance",
+"y"
+],
+[
+"Correlation and Regression",
+"o"
+],
+[
+"Pie Charts, Histograms and Other Data Graphs",
+"o"
+]
+]
+},
+{
+"c": "11N14",
+"n": "Probability (Class 11)",
+"t": [
+[
+"Sample Space and Types of Events",
+"y"
+],
+[
+"Axioms of Probability; Probability of 'Not A'",
+"y"
+],
+[
+"Classical Probability: Coins, Dice, Cards and Selections",
+"y"
+],
+[
+"Addition Rule: 'A or B'",
+"y"
+]
+]
+},
+{
+"c": "12N1",
+"n": "Relations and Functions (Class 12)",
+"t": [
+[
+"Reflexive, Symmetric and Transitive Relations",
+"y"
+],
+[
+"Proving an Equivalence Relation; Equivalence Classes",
+"y"
+],
+[
+"One-One and Onto Functions",
+"y"
+],
+[
+"Number of Relations and Functions Between Finite Sets",
+"y"
+],
+[
+"Composition of Functions",
+"o"
+],
+[
+"Inverse of a Function",
+"o"
+],
+[
+"Binary Operations",
+"o"
+]
+]
+},
+{
+"c": "12N2",
+"n": "Inverse Trigonometric Functions",
+"t": [
+[
+"Principal Values",
+"y"
+],
+[
+"Domain and Range",
+"y"
+],
+[
+"Graphs",
+"y"
+],
+[
+"sin⁻¹(sin x) Forms and Properties",
+"y"
+],
+[
+"Simplification by Substitution",
+"y"
+],
+[
+"Sum and Difference Formulae; Equations",
+"o"
+]
+]
+},
+{
+"c": "12N3",
+"n": "Matrices",
+"t": [
+[
+"Order, Types and Equality of Matrices",
+"y"
+],
+[
+"Addition and Multiplication by a Scalar",
+"y"
+],
+[
+"Multiplication of Matrices",
+"y"
+],
+[
+"Powers of a Matrix and Matrix Polynomials",
+"y"
+],
+[
+"Transpose; Symmetric and Skew-Symmetric Matrices",
+"y"
+],
+[
+"Matrix as a Sum of Symmetric and Skew-Symmetric Matrices",
+"y"
+],
+[
+"Elementary Row and Column Operations",
+"o"
+]
+]
+},
+{
+"c": "12N4",
+"n": "Determinants",
+"t": [
+[
+"Value of a Determinant",
+"y"
+],
+[
+"|kA|, |AB| and |Aⁿ|",
+"y"
+],
+[
+"Properties of Determinants",
+"o"
+],
+[
+"Area of a Triangle and Collinear Points",
+"y"
+],
+[
+"Minors and Cofactors",
+"y"
+],
+[
+"Adjoint and Its Determinant",
+"y"
+],
+[
+"Inverse of a Matrix",
+"y"
+],
+[
+"Solving Linear Equations by the Matrix Method",
+"y"
+],
+[
+"Word Problems on Linear Equations",
+"y"
+],
+[
+"Consistent and Inconsistent Systems",
+"y"
+]
+]
+},
+{
+"c": "12N5",
+"n": "Continuity and Differentiability",
+"t": [
+[
+"Continuity at a Point and on an Interval",
+"y"
+],
+[
+"Finding a Constant for Continuity",
+"y"
+],
+[
+"Differentiability at a Point; Modulus and Greatest Integer Functions",
+"y"
+],
+[
+"Chain Rule",
+"y"
+],
+[
+"Derivatives of Inverse Trigonometric Functions",
+"y"
+],
+[
+"Implicit Functions",
+"y"
+],
+[
+"Exponential and Logarithmic Functions",
+"y"
+],
+[
+"Logarithmic Differentiation",
+"y"
+],
+[
+"Parametric Functions",
+"y"
+],
+[
+"One Function With Respect to Another",
+"y"
+],
+[
+"Second Order Derivatives",
+"y"
+],
+[
+"Rolle's and Mean Value Theorems",
+"o"
+]
+]
+},
+{
+"c": "12N6",
+"n": "Application of Derivatives",
+"t": [
+[
+"Rate of Change of Quantities",
+"y"
+],
+[
+"Increasing and Decreasing Functions",
+"y"
+],
+[
+"Local Maxima and Minima",
+"y"
+],
+[
+"Absolute Maximum and Minimum",
+"y"
+],
+[
+"Word Problems on Maxima and Minima",
+"y"
+],
+[
+"Tangents and Normals",
+"o"
+],
+[
+"Approximations",
+"o"
+],
+[
+"Marginal Cost and Marginal Revenue",
+"o"
+]
+]
+},
+{
+"c": "12N7",
+"n": "Integrals",
+"t": [
+[
+"Integrals by Standard Formulae",
+"y"
+],
+[
+"Integration by Substitution",
+"y"
+],
+[
+"Integrals Using Trigonometric Identities",
+"y"
+],
+[
+"Special Forms: Quadratic in the Denominator or Under a Root",
+"y"
+],
+[
+"Partial Fractions",
+"y"
+],
+[
+"Integration by Parts",
+"y"
+],
+[
+"The Form ∫eˣ[f(x) + f'(x)]dx",
+"y"
+],
+[
+"Definite Integrals by the Fundamental Theorem",
+"y"
+],
+[
+"Definite Integrals by Substitution",
+"y"
+],
+[
+"Properties of Definite Integrals",
+"y"
+],
+[
+"Modulus and Greatest Integer Integrals",
+"y"
+],
+[
+"Definite Integral as the Limit of a Sum",
+"o"
+]
+]
+},
+{
+"c": "12N8",
+"n": "Application of Integrals",
+"t": [
+[
+"Area Under a Line or a Curve and the x-axis or y-axis",
+"y"
+],
+[
+"Area of a Circle, Ellipse and Parabola",
+"y"
+],
+[
+"Area Between Two Curves or a Curve and a Line",
+"o"
+],
+[
+"Area of a Triangle by Integration",
+"o"
+],
+[
+"Consumer and Producer Surplus",
+"o"
+]
+]
+},
+{
+"c": "12N9",
+"n": "Differential Equations",
+"t": [
+[
+"Order and Degree",
+"y"
+],
+[
+"General and Particular Solutions; Verifying a Solution",
+"y"
+],
+[
+"Forming a Differential Equation",
+"o"
+],
+[
+"Variables Separable",
+"y"
+],
+[
+"Homogeneous Equations",
+"y"
+],
+[
+"Linear Equations in y and in x",
+"y"
+],
+[
+"Integrating Factor",
+"y"
+],
+[
+"Growth, Decay and Other Applications",
+"y"
+]
+]
+},
+{
+"c": "12N10",
+"n": "Vector Algebra",
+"t": [
+[
+"Magnitude, Unit Vector and Types of Vectors",
+"y"
+],
+[
+"Direction Cosines and Direction Ratios of a Vector",
+"y"
+],
+[
+"Addition, Scalar Multiple and Collinear Vectors",
+"y"
+],
+[
+"Section Formula and Position Vectors",
+"y"
+],
+[
+"Dot Product and Angle Between Vectors",
+"y"
+],
+[
+"Projection of a Vector",
+"y"
+],
+[
+"Cross Product and Perpendicular Unit Vector",
+"y"
+],
+[
+"Area of a Triangle and Parallelogram",
+"y"
+],
+[
+"Scalar and Vector Triple Products",
+"o"
+]
+]
+},
+{
+"c": "12N11",
+"n": "Three Dimensional Geometry",
+"t": [
+[
+"Direction Cosines and Direction Ratios",
+"y"
+],
+[
+"Equation of a Line: Vector and Cartesian Forms",
+"y"
+],
+[
+"Angle Between Two Lines; Parallel and Perpendicular Lines",
+"y"
+],
+[
+"Shortest Distance Between Two Lines",
+"y"
+],
+[
+"Point of Intersection of Two Lines",
+"y"
+],
+[
+"Foot of Perpendicular and Image in a Line",
+"y"
+],
+[
+"Point on a Line at a Given Distance",
+"y"
+],
+[
+"The Plane",
+"o"
+]
+]
+},
+{
+"c": "12N12",
+"n": "Linear Programming",
+"t": [
+[
+"Terms, Constraints and Objective Function",
+"y"
+],
+[
+"Forming a Linear Programming Problem",
+"o"
+],
+[
+"Feasible Region From a Graph; Finding the Constraints",
+"y"
+],
+[
+"Maximum and Minimum by the Corner Point Method",
+"y"
+],
+[
+"Many Optimal Solutions; Condition on the Objective Function",
+"y"
+],
+[
+"Unbounded and Infeasible Regions",
+"y"
+]
+]
+},
+{
+"c": "12N13",
+"n": "Probability (Class 12)",
+"t": [
+[
+"Conditional Probability",
+"y"
+],
+[
+"Multiplication Theorem",
+"y"
+],
+[
+"Independent Events",
+"y"
+],
+[
+"Problem Solved by Two or Three Persons (At Least One)",
+"y"
+],
+[
+"Total Probability",
+"y"
+],
+[
+"Bayes' Theorem",
+"y"
+],
+[
+"Probability Distribution of a Random Variable",
+"o"
+],
+[
+"Mean of a Random Variable",
+"o"
+],
+[
+"Variance of a Random Variable",
+"o"
+],
+[
+"Binomial and Poisson Distributions",
+"o"
+],
+[
+"Normal Distribution",
+"o"
+]
+]
+}
+],
+"isc": [
+{
+"c": "12I1",
+"n": "Relations",
+"t": [
+[
+"Reflexive, Symmetric and Transitive Relations",
+"y"
+],
+[
+"Equivalence Relations and Equivalence Classes",
+"y"
+],
+[
+"Number of Relations on a Finite Set",
+"y"
+]
+]
+},
+{
+"c": "12I2",
+"n": "Functions",
+"t": [
+[
+"One-One, Many-One, Onto and Into Functions",
+"y"
+],
+[
+"Number of Functions Between Finite Sets",
+"y"
+],
+[
+"Composition of Functions",
+"y"
+],
+[
+"Inverse of a Function",
+"y"
+],
+[
+"Domain, Range and Functional Relations",
+"y"
+]
+]
+},
+{
+"c": "12I3",
+"n": "Binary Operations",
+"t": [
+[
+"Closure, Commutative and Associative Laws",
+"o"
+],
+[
+"Identity and Inverse Element",
+"o"
+]
+]
+},
+{
+"c": "12I4",
+"n": "Inverse Trigonometric Functions",
+"t": [
+[
+"Principal Values, Domain and Range",
+"y"
+],
+[
+"Sum and Difference Formulae",
+"y"
+],
+[
+"Multiple Angle Forms and Conversions",
+"y"
+],
+[
+"Proving Identities",
+"y"
+],
+[
+"Solving Equations",
+"y"
+]
+]
+},
+{
+"c": "12I5",
+"n": "Determinants",
+"t": [
+[
+"Value of a Determinant, Minors and Cofactors",
+"y"
+],
+[
+"Proving Results by Properties of Determinants",
+"y"
+],
+[
+"Solving Equations in Determinant Form",
+"y"
+],
+[
+"Area of a Triangle and Collinear Points",
+"y"
+],
+[
+"Determinant of kA, AB and Aⁿ",
+"y"
+]
+]
+},
+{
+"c": "12I6",
+"n": "Matrices",
+"t": [
+[
+"Order, Types and Equality of Matrices",
+"y"
+],
+[
+"Addition and Multiplication of Matrices",
+"y"
+],
+[
+"Transpose, Symmetric and Skew-Symmetric Matrices",
+"y"
+],
+[
+"Matrix Polynomial Equations",
+"y"
+],
+[
+"Adjoint and Inverse",
+"y"
+],
+[
+"Solving Linear Equations by the Matrix Method (Martin's Rule)",
+"y"
+],
+[
+"Word Problems on Linear Equations",
+"y"
+]
+]
+},
+{
+"c": "12I7",
+"n": "Continuity and Differentiability of Functions",
+"t": [
+[
+"Continuity at a Point",
+"y"
+],
+[
+"Finding Constants for Continuity",
+"y"
+],
+[
+"Differentiability and Its Relation With Continuity",
+"y"
+]
+]
+},
+{
+"c": "12I8",
+"n": "Differentiation",
+"t": [
+[
+"Chain Rule",
+"y"
+],
+[
+"Inverse Trigonometric Functions by Substitution",
+"y"
+],
+[
+"Implicit Functions",
+"y"
+],
+[
+"Logarithmic Differentiation",
+"y"
+],
+[
+"Parametric Functions; One Function With Respect to Another",
+"y"
+],
+[
+"Second Order Derivatives and Proving a Relation",
+"y"
+]
+]
+},
+{
+"c": "12I9",
+"n": "Indeterminate Forms of Limits",
+"t": [
+[
+"Forms 0/0 and ∞/∞ by L'Hospital's Rule",
+"o"
+],
+[
+"Forms 0·∞, ∞ − ∞, 1^∞, 0⁰ and ∞⁰",
+"o"
+]
+]
+},
+{
+"c": "12I10",
+"n": "Mean Value Theorems",
+"t": [
+[
+"Rolle's Theorem",
+"o"
+],
+[
+"Lagrange's Mean Value Theorem",
+"o"
+]
+]
+},
+{
+"c": "12I11",
+"n": "Applications of Derivatives",
+"t": [
+[
+"Rate of Change",
+"y"
+],
+[
+"Increasing and Decreasing Functions",
+"y"
+],
+[
+"Tangents and Normals",
+"y"
+],
+[
+"Angle Between Curves",
+"y"
+],
+[
+"Approximations",
+"o"
+]
+]
+},
+{
+"c": "12I12",
+"n": "Maxima and Minima",
+"t": [
+[
+"Local Maxima and Minima; Points of Inflection",
+"y"
+],
+[
+"Absolute Maximum and Minimum",
+"y"
+],
+[
+"Word Problems: Area, Volume and Distance",
+"y"
+],
+[
+"Word Problems: Cost, Profit and Numbers",
+"y"
+]
+]
+},
+{
+"c": "12I13",
+"n": "Indefinite Integral – 1",
+"t": [
+[
+"Standard Formulae",
+"y"
+],
+[
+"Substitution",
+"y"
+],
+[
+"Powers and Products of Trigonometric Functions",
+"y"
+]
+]
+},
+{
+"c": "12I14",
+"n": "Indefinite Integral – 2",
+"t": [
+[
+"Quadratic in the Denominator or Under a Root",
+"y"
+],
+[
+"Integrals of 1/(a + b sin x + c cos x) Type",
+"y"
+],
+[
+"Integration by Parts",
+"y"
+],
+[
+"The Form ∫eˣ[f(x) + f'(x)]dx",
+"y"
+]
+]
+},
+{
+"c": "12I15",
+"n": "Indefinite Integral – 3",
+"t": [
+[
+"Linear Factors",
+"y"
+],
+[
+"Repeated and Quadratic Factors",
+"y"
+],
+[
+"Substitution Followed by Partial Fractions",
+"y"
+]
+]
+},
+{
+"c": "12I16",
+"n": "Definite Integrals",
+"t": [
+[
+"Evaluation by the Fundamental Theorem",
+"y"
+],
+[
+"Evaluation by Substitution or Parts",
+"y"
+],
+[
+"Properties of Definite Integrals",
+"y"
+],
+[
+"Modulus and Piecewise Functions",
+"y"
+],
+[
+"Even and Odd Functions",
+"y"
+],
+[
+"Definite Integral as the Limit of a Sum",
+"o"
+]
+]
+},
+{
+"c": "12I17",
+"n": "Differential Equations",
+"t": [
+[
+"Order and Degree",
+"y"
+],
+[
+"Forming a Differential Equation",
+"y"
+],
+[
+"Variables Separable",
+"y"
+],
+[
+"Homogeneous Equations",
+"y"
+],
+[
+"Linear Equations in y and in x",
+"y"
+],
+[
+"Growth, Decay and Other Applications",
+"o"
+]
+]
+},
+{
+"c": "12I18",
+"n": "Probability",
+"t": [
+[
+"Conditional Probability",
+"y"
+],
+[
+"Multiplication Theorem",
+"y"
+],
+[
+"Independent Events",
+"y"
+],
+[
+"Problem Solved by Two or Three Persons (At Least One)",
+"y"
+]
+]
+},
+{
+"c": "12I19",
+"n": "Bayes’ Theorem",
+"t": [
+[
+"Total Probability",
+"y"
+],
+[
+"Bayes' Theorem",
+"y"
+]
+]
+},
+{
+"c": "12I20",
+"n": "Theoretical Probability Distribution",
+"t": [
+[
+"Probability Distribution of a Random Variable",
+"y"
+],
+[
+"Mean of a Random Variable",
+"y"
+],
+[
+"Variance of a Random Variable",
+"o"
+],
+[
+"Binomial Distribution",
+"o"
+]
+]
+},
+{
+"c": "12I21",
+"n": "Vectors",
+"t": [
+[
+"Magnitude, Unit Vector and Direction Cosines",
+"y"
+],
+[
+"Addition, Section Formula and Collinear Points",
+"y"
+],
+[
+"Dot Product, Angle and Projection",
+"y"
+]
+]
+},
+{
+"c": "12I22",
+"n": "Vectors (Continued)",
+"t": [
+[
+"Cross Product and Perpendicular Unit Vector",
+"y"
+],
+[
+"Area of a Triangle and Parallelogram",
+"y"
+],
+[
+"Scalar Triple Product and Coplanar Vectors",
+"o"
+]
+]
+},
+{
+"c": "12I23",
+"n": "Three-Dimensional Geometry",
+"t": [
+[
+"Direction Cosines and Direction Ratios",
+"y"
+],
+[
+"Equation of a Line: Vector and Cartesian Forms",
+"y"
+],
+[
+"Angle Between Two Lines",
+"y"
+],
+[
+"Intersection of Lines and Shortest Distance",
+"y"
+],
+[
+"Foot of Perpendicular and Image in a Line",
+"y"
+]
+]
+},
+{
+"c": "12I24",
+"n": "The Plane",
+"t": [
+[
+"Equation of a Plane (Normal, Intercept and Three-Point Forms)",
+"y"
+],
+[
+"Distance of a Point From a Plane; Foot and Image",
+"y"
+],
+[
+"Angle Between Planes and Between a Line and a Plane",
+"y"
+],
+[
+"Plane Through the Intersection of Two Planes",
+"o"
+],
+[
+"Line in a Plane and Coplanar Lines",
+"y"
+]
+]
+},
+{
+"c": "12I25",
+"n": "Application of Integrals",
+"t": [
+[
+"Area Between a Curve and the Axes",
+"y"
+],
+[
+"Area Between a Line and a Curve",
+"y"
+],
+[
+"Area Between Two Curves",
+"y"
+]
+]
+},
+{
+"c": "12I26",
+"n": "Application of Calculus in Commerce and Economics",
+"t": [
+[
+"Cost, Average Cost and Marginal Cost",
+"o"
+],
+[
+"Demand, Revenue and Marginal Revenue",
+"o"
+],
+[
+"Break-Even Point and Profit Function",
+"o"
+],
+[
+"Maximum Profit and Minimum Average Cost",
+"o"
+]
+]
+},
+{
+"c": "12I27",
+"n": "Linear Regression",
+"t": [
+[
+"Regression Lines From Data",
+"o"
+],
+[
+"Regression Coefficients and Correlation Coefficient",
+"o"
+],
+[
+"Identifying the Two Regression Lines; Estimation",
+"o"
+]
+]
+},
+{
+"c": "12I28",
+"n": "Linear Programming",
+"t": [
+[
+"Forming a Linear Programming Problem",
+"y"
+],
+[
+"Graphical Solution by Corner Points",
+"y"
+],
+[
+"Maximum Profit and Minimum Cost Problems",
+"y"
+]
+]
+}
+],
+"jam": [
+{
+"c": "JAM1",
+"n": "Sequences and Series of Real Numbers",
+"t": [
+[
+"Limit of a Sequence (Standard Limits, Products and Roots)"
+],
+[
+"Convergence and Divergence of a Sequence"
+],
+[
+"Bounded and Monotone Sequences; Recursive Sequences"
+],
+[
+"Cauchy Sequences"
+],
+[
+"Subsequences, Limit Points and Bolzano-Weierstrass Theorem"
+],
+[
+"Sum of a Series (Telescoping and Known Series)"
+],
+[
+"Comparison and Limit Comparison Tests"
+],
+[
+"Ratio Test and Root Test"
+],
+[
+"Absolute and Conditional Convergence; Alternating Series"
+],
+[
+"Power Series: Radius and Interval of Convergence"
+],
+[
+"Term-wise Differentiation and Integration; Sum of a Power Series"
+]
+]
+},
+{
+"c": "JAM2",
+"n": "Functions of One Real Variable",
+"t": [
+[
+"Limit of a Function"
+],
+[
+"Continuity and Points of Discontinuity"
+],
+[
+"Intermediate Value Property and Number of Roots"
+],
+[
+"Continuous Functions on an Interval: Boundedness, Fixed Points and Images"
+],
+[
+"Differentiability and Derivatives"
+],
+[
+"Rolle's Theorem and Mean Value Theorem"
+],
+[
+"Inequalities by the Mean Value Theorem and Monotonicity"
+],
+[
+"L'Hospital's Rule"
+],
+[
+"Taylor's Theorem and Remainder"
+],
+[
+"Taylor Series and Its Coefficients"
+],
+[
+"Local Maxima and Minima"
+],
+[
+"Absolute Maximum and Minimum"
+],
+[
+"Riemann Integrability"
+],
+[
+"Evaluation and Properties of Definite Integrals"
+],
+[
+"Limit of a Sum and Limits of Integrals"
+],
+[
+"Fundamental Theorem of Calculus and Derivative of an Integral"
+]
+]
+},
+{
+"c": "JAM3",
+"n": "Functions of Two or Three Real Variables",
+"t": [
+[
+"Limit of a Function of Several Variables"
+],
+[
+"Continuity of a Function of Several Variables"
+],
+[
+"First Order Partial Derivatives"
+],
+[
+"Second Order and Mixed Partial Derivatives"
+],
+[
+"Chain Rule and Homogeneous Functions (Euler's Theorem)"
+],
+[
+"Differentiability and Total Derivative"
+],
+[
+"Gradient, Directional Derivative and Tangent Plane"
+],
+[
+"Local Maxima, Minima and Saddle Points"
+],
+[
+"Absolute and Constrained Extrema (Lagrange Multipliers)"
+]
+]
+},
+{
+"c": "JAM4",
+"n": "Integral Calculus",
+"t": [
+[
+"Double Integral Over a Region"
+],
+[
+"Double Integral in Polar Coordinates and Change of Variables"
+],
+[
+"Change of Order of Integration"
+],
+[
+"Area of a Plane Region"
+],
+[
+"Triple Integrals"
+],
+[
+"Volume Using Double Integrals"
+],
+[
+"Surface Area"
+],
+[
+"Volume Using Triple Integrals (Cylindrical and Spherical Coordinates)"
+]
+]
+},
+{
+"c": "JAM5",
+"n": "Differential Equations",
+"t": [
+[
+"Separation of Variables"
+],
+[
+"Homogeneous Differential Equations"
+],
+[
+"Exact Differential Equations"
+],
+[
+"Integrating Factors"
+],
+[
+"First Order Linear Equations"
+],
+[
+"Bernoulli's Equation"
+],
+[
+"Orthogonal Trajectories"
+],
+[
+"Second Order Linear Equations: Homogeneous, Constant Coefficients"
+],
+[
+"Second Order Linear Equations: Particular Integral"
+],
+[
+"Behaviour of Solutions, Initial and Boundary Value Problems"
+],
+[
+"Variation of Parameters and the Wronskian"
+],
+[
+"Cauchy-Euler Equation"
+]
+]
+},
+{
+"c": "JAM6",
+"n": "Basic Algebra",
+"t": [
+[
+"Permutations and Combinations"
+],
+[
+"Binomial Theorem and Binomial Coefficients"
+]
+]
+},
+{
+"c": "JAM7",
+"n": "Matrices",
+"t": [
+[
+"Consistency and Solutions of a Linear System"
+],
+[
+"Rank of a Matrix"
+],
+[
+"Nullity and Rank-Nullity Theorem for Matrices"
+],
+[
+"Inverse of a Matrix"
+],
+[
+"Determinants"
+],
+[
+"Eigenvalues and Characteristic Polynomial"
+],
+[
+"Eigenvectors and Diagonalisation"
+],
+[
+"Cayley-Hamilton Theorem and Powers of a Matrix"
+],
+[
+"Special Matrices: Symmetric, Orthogonal, Nilpotent, Idempotent"
+]
+]
+},
+{
+"c": "JAM8",
+"n": "Finite Dimensional Vector Spaces",
+"t": [
+[
+"Vector Spaces and Subspaces"
+],
+[
+"Linear Independence and Span"
+],
+[
+"Basis and Dimension"
+],
+[
+"Sum and Intersection of Subspaces"
+],
+[
+"Linear Transformations"
+],
+[
+"Matrix of a Linear Transformation and Change of Basis"
+],
+[
+"Range Space and Null Space"
+],
+[
+"Rank-Nullity Theorem for Linear Transformations"
+]
+]
+},
+{
+"c": "JAM9",
+"n": "Groups",
+"t": [
+[
+"Groups, Abelian and Non-Abelian Groups"
+],
+[
+"Order of an Element"
+],
+[
+"Subgroups"
+],
+[
+"Lagrange's Theorem and Cosets"
+],
+[
+"Cyclic Groups and Their Generators"
+],
+[
+"Groups ℤₙ and U(n)"
+],
+[
+"Permutation Groups: Cycles, Order and Parity"
+],
+[
+"Normal Subgroups"
+],
+[
+"Quotient Groups"
+],
+[
+"Homomorphisms, Kernel and Image"
+],
+[
+"Isomorphisms, Automorphisms and Counting Homomorphisms"
+]
+]
+}
+],
+"applied": [
+{
+"c": "12M29",
+"n": "Numbers, Quantification and Numerical Applications",
+"t": [
+[
+"Modulo Arithmetic"
+],
+[
+"Congruence Modulo"
+],
+[
+"Alligation and Mixture"
+],
+[
+"Numerical Problems"
+],
+[
+"Boats and Streams"
+],
+[
+"Pipes and Cisterns"
+],
+[
+"Races and Games"
+],
+[
+"Numerical Inequalities"
+]
+]
+},
+{
+"c": "12M30",
+"n": "Index Numbers and Time Based Data",
+"t": [
+[
+"Time Series"
+],
+[
+"Components of Time Series"
+],
+[
+"Time Series Analysis for Univariate Data"
+],
+[
+"Secular Trend"
+],
+[
+"Methods of Measuring Trend"
+],
+[
+"Index Numbers"
+]
+]
+},
+{
+"c": "12M31",
+"n": "Inferential Statistics",
+"t": [
+[
+"Population and Sample"
+],
+[
+"Parameter and Statistics and Statistical Inferences"
+],
+[
+"t-Test (One Sample and Two Independent Groups)"
+]
+]
+},
+{
+"c": "12M32",
+"n": "Financial Mathematics",
+"t": [
+[
+"Perpetuity and Sinking Funds"
+],
+[
+"Calculation of EMI"
+],
+[
+"Calculation of Returns and Nominal Rate of Return"
+],
+[
+"Compound Annual Growth Rate"
+],
+[
+"Linear Method of Depreciation"
+]
+]
+}
+]
+},
+"marking": {
+"current": [
+[
+"Exam",
+"Maths questions",
+"Marks",
+"Time",
+"Correct",
+"Wrong",
+"2027 pattern confirmed?"
+],
+[
+[
+"JEE Main",
+"25 (20 MCQ + 5 numerical, all compulsory)",
+"100 (whole paper 300)",
+"3 hours for 75 questions; about 60 minutes for Maths",
+"+4",
+"−1, also in numerical questions",
+"No, same as 2026"
+],
+[
+"JEE Advanced",
+"Changes every year: 16 to 18 in each of 2 papers",
+"60 in each paper (whole exam 360)",
+"3 hours for each paper",
+"By section, see below",
+"By section, see below",
+"No, the pattern is printed only on the paper"
+],
+[
+"CBSE Class 12 (041)",
+"38",
+"80 + 20 internal",
+"3 hours + 15 minutes to read",
+"By section, see below",
+"0",
+"Yes, 2026-27 pattern"
+],
+[
+"ISC Class 12 (860)",
+"20, all compulsory (new)",
+"80 + 20 project",
+"3 hours + 15 minutes to read",
+"By section, see below",
+"0",
+"Yes, 2027 specimen paper"
+],
+[
+"CUET-UG",
+"50 (Section A 15 + Section B1 or B2 35)",
+"250",
+"60 minutes",
+"+5",
+"−1",
+"No, same as 2026"
+],
+[
+"KCET",
+"60",
+"60",
+"80 minutes",
+"+1",
+"0",
+"No, same as 2026"
+],
+[
+"NDA, Paper 1",
+"120",
+"300",
+"2 hours 30 minutes",
+"+2.5",
+"−0.83 (one third)",
+"No, same as 2026"
+],
+[
+"IAT (IISER)",
+"15",
+"60 (whole paper 240)",
+"3 hours for 60 questions",
+"+4",
+"−1",
+"No, same as 2026"
+],
+[
+"IIT JAM (MA)",
+"60",
+"100",
+"3 hours",
+"+1 or +2 by section",
+"−1/3 or −2/3 in MCQs only",
+"No, same as 2026"
+]
+]
+],
+"years": {
+"JEE Main": [
+{
+"h": "2025 to 2026",
+"papers": 38,
+"marks": "100",
+"unknown": "",
+"table": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"A",
+"20",
+"one correct",
+"+4",
+"−1"
+],
+[
+"B",
+"5",
+"numerical / integer answer",
+"+4",
+"−1"
+]
+]
+]
+},
+{
+"h": "2022 to 2024",
+"papers": 68,
+"marks": "100",
+"unknown": "",
+"table": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"A",
+"20",
+"one correct",
+"+4",
+"−1"
+],
+[
+"B",
+"10 (any 5)",
+"numerical / integer answer",
+"+4",
+"−1"
+]
+]
+]
+},
+{
+"h": "2021",
+"papers": 30,
+"marks": "100",
+"unknown": "",
+"table": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"A",
+"20",
+"one correct",
+"+4",
+"−1"
+],
+[
+"B",
+"10 (any 5)",
+"numerical / integer answer",
+"+4",
+"0"
+]
+]
+]
+},
+{
+"h": "2020",
+"papers": 16,
+"marks": "100",
+"unknown": "",
+"table": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"A",
+"20",
+"one correct",
+"+4",
+"−1"
+],
+[
+"B",
+"5",
+"numerical / integer answer",
+"+4",
+"0"
+]
+]
+]
+},
+{
+"h": "2013 to 2019",
+"papers": 39,
+"marks": "120",
+"unknown": "",
+"table": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"A",
+"30",
+"one correct",
+"+4",
+"−1"
+]
+]
+]
+}
+],
+"JEE Advanced": [
+{
+"h": "2026 Paper 1",
+"papers": 1,
+"marks": "60",
+"unknown": "",
+"table": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"1",
+"4",
+"one correct",
+"+3",
+"−1"
+],
+[
+"2",
+"4",
+"one or more correct",
+"+4, partial +1 for each correct option chosen",
+"−1"
+],
+[
+"3",
+"4",
+"numerical / integer answer",
+"+4",
+"0"
+],
+[
+"4",
+"4",
+"matching (one correct choice)",
+"+4",
+"−1"
+]
+]
+]
+},
+{
+"h": "2026 Paper 2",
+"papers": 1,
+"marks": "60",
+"unknown": "",
+"table": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"1",
+"4",
+"one correct",
+"+3",
+"−1"
+],
+[
+"2",
+"5",
+"one or more correct",
+"+4, partial +1 for each correct option chosen",
+"−1"
+],
+[
+"3",
+"5",
+"numerical / integer answer",
+"+4",
+"0"
+],
+[
+"4",
+"4",
+"numerical / integer answer",
+"+2",
+"0"
+]
+]
+]
+},
+{
+"h": "2025 Paper 1",
+"papers": 1,
+"marks": "60",
+"unknown": "",
+"table": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"1",
+"4",
+"one correct",
+"+3",
+"−1"
+],
+[
+"2",
+"3",
+"one or more correct",
+"+4, partial +1 for each correct option chosen",
+"−2"
+],
+[
+"3",
+"6",
+"numerical / integer answer",
+"+4",
+"0"
+],
+[
+"4",
+"3",
+"matching (one correct choice)",
+"+4",
+"−1"
+]
+]
+]
+},
+{
+"h": "2025 Paper 2",
+"papers": 1,
+"marks": "60",
+"unknown": "",
+"table": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"1",
+"4",
+"one correct",
+"+3",
+"−1"
+],
+[
+"2",
+"4",
+"one or more correct",
+"+4, partial +1 for each correct option chosen",
+"−2"
+],
+[
+"3",
+"8",
+"numerical / integer answer",
+"+4",
+"0"
+]
+]
+]
+},
+{
+"h": "2024 Paper 1",
+"papers": 1,
+"marks": "60",
+"unknown": "",
+"table": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"1",
+"4",
+"one correct",
+"+3",
+"−1"
+],
+[
+"2",
+"3",
+"one or more correct",
+"+4, partial +1 for each correct option chosen",
+"−2"
+],
+[
+"3",
+"6",
+"numerical / integer answer",
+"+4",
+"0"
+],
+[
+"4",
+"4",
+"matching (one correct choice)",
+"+3",
+"−1"
+]
+]
+]
+},
+{
+"h": "2024 Paper 2",
+"papers": 1,
+"marks": "60",
+"unknown": "",
+"table": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"1",
+"4",
+"one correct",
+"+3",
+"−1"
+],
+[
+"2",
+"3",
+"one or more correct",
+"+4, partial +1 for each correct option chosen",
+"−2"
+],
+[
+"3",
+"6",
+"numerical / integer answer",
+"+4",
+"0"
+],
+[
+"4",
+"4",
+"numerical / integer answer",
+"+3",
+"0"
+]
+]
+]
+},
+{
+"h": "2023 Paper 2",
+"papers": 1,
+"marks": "60",
+"unknown": "",
+"table": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"1",
+"4",
+"one correct",
+"+3",
+"−1"
+],
+[
+"2",
+"3",
+"one or more correct",
+"+4, partial +1 for each correct option chosen",
+"−2"
+],
+[
+"3",
+"6",
+"numerical / integer answer",
+"+4",
+"0"
+],
+[
+"4",
+"4",
+"numerical / integer answer",
+"+3",
+"0"
+]
+]
+]
+},
+{
+"h": "2023 Paper 1",
+"papers": 1,
+"marks": "60",
+"unknown": "",
+"table": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"1",
+"3",
+"one or more correct",
+"+4, partial +1 for each correct option chosen",
+"−2"
+],
+[
+"2",
+"4",
+"one correct",
+"+3",
+"−1"
+],
+[
+"3",
+"6",
+"numerical / integer answer",
+"+4",
+"0"
+],
+[
+"4",
+"4",
+"matching (one correct choice)",
+"+3",
+"−1"
+]
+]
+]
+},
+{
+"h": "2022 Paper 1",
+"papers": 1,
+"marks": "60",
+"unknown": "",
+"table": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"1",
+"8",
+"numerical / integer answer",
+"+3",
+"0"
+],
+[
+"2",
+"6",
+"one or more correct",
+"+4, partial +1 for each correct option chosen",
+"−2"
+],
+[
+"3",
+"4",
+"matching (one correct choice)",
+"+3",
+"−1"
+]
+]
+]
+},
+{
+"h": "2022 Paper 2",
+"papers": 1,
+"marks": "60",
+"unknown": "",
+"table": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"1",
+"8",
+"numerical / integer answer",
+"+3",
+"−1"
+],
+[
+"2",
+"6",
+"one or more correct",
+"+4, partial +1 for each correct option chosen",
+"−2"
+],
+[
+"3",
+"4",
+"one correct",
+"+3",
+"−1"
+]
+]
+]
+},
+{
+"h": "2021 Paper 1",
+"papers": 1,
+"marks": "60",
+"unknown": "",
+"table": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"1",
+"4",
+"one correct",
+"+3",
+"−1"
+],
+[
+"2",
+"6",
+"numerical / integer answer",
+"+2",
+"0"
+],
+[
+"3",
+"6",
+"one or more correct",
+"+4, partial +1 for each correct option chosen",
+"−2"
+],
+[
+"4",
+"3",
+"numerical / integer answer",
+"+4",
+"0"
+]
+]
+]
+},
+{
+"h": "2021 Paper 2",
+"papers": 1,
+"marks": "60",
+"unknown": "",
+"table": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"1",
+"6",
+"one or more correct",
+"+4, partial +1 for each correct option chosen",
+"−2"
+],
+[
+"2",
+"6",
+"numerical / integer answer",
+"+2",
+"0"
+],
+[
+"3",
+"4",
+"one correct",
+"+3",
+"−1"
+],
+[
+"4",
+"3",
+"numerical / integer answer",
+"+4",
+"0"
+]
+]
+]
+},
+{
+"h": "2020 Paper 1",
+"papers": 1,
+"marks": "66",
+"unknown": "",
+"table": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"1",
+"6",
+"one correct",
+"+3",
+"−1"
+],
+[
+"2",
+"6",
+"one or more correct",
+"+4, partial +1 for each correct option chosen",
+"−2"
+],
+[
+"3",
+"6",
+"numerical / integer answer",
+"+4",
+"0"
+]
+]
+]
+},
+{
+"h": "2020 Paper 2",
+"papers": 1,
+"marks": "66",
+"unknown": "",
+"table": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"1",
+"6",
+"numerical / integer answer",
+"+3",
+"−1"
+],
+[
+"2",
+"6",
+"one or more correct",
+"+4, partial +1 for each correct option chosen",
+"−2"
+],
+[
+"3",
+"6",
+"numerical / integer answer",
+"+4",
+"0"
+]
+]
+]
+},
+{
+"h": "2019 Paper 1",
+"papers": 1,
+"marks": "62",
+"unknown": "",
+"table": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"1",
+"4",
+"one correct",
+"+3",
+"−1"
+],
+[
+"2",
+"8",
+"one or more correct",
+"+4, partial +1 for each correct option chosen",
+"−1"
+],
+[
+"3",
+"6",
+"numerical / integer answer",
+"+3",
+"0"
+]
+]
+]
+},
+{
+"h": "2019 Paper 2",
+"papers": 1,
+"marks": "62",
+"unknown": "",
+"table": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"1",
+"8",
+"one or more correct",
+"+4, partial +1 for each correct option chosen",
+"−1"
+],
+[
+"2",
+"6",
+"numerical / integer answer",
+"+3",
+"0"
+],
+[
+"3",
+"4",
+"one correct",
+"+3",
+"−1"
+]
+]
+]
+},
+{
+"h": "2018 Paper 1",
+"papers": 1,
+"marks": "60",
+"unknown": "",
+"table": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"1",
+"6",
+"one or more correct",
+"+4, partial +1 for each correct option chosen",
+"−2"
+],
+[
+"2",
+"8",
+"numerical / integer answer",
+"+3",
+"0"
+],
+[
+"3",
+"4",
+"one correct",
+"+3",
+"−1"
+]
+]
+]
+},
+{
+"h": "2018 Paper 2",
+"papers": 1,
+"marks": "60",
+"unknown": "",
+"table": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"1",
+"6",
+"one or more correct",
+"+4, partial +1 for each correct option chosen",
+"−2"
+],
+[
+"2",
+"8",
+"numerical / integer answer",
+"+3",
+"0"
+],
+[
+"3",
+"4",
+"matching (one correct choice)",
+"+3",
+"−1"
+]
+]
+]
+},
+{
+"h": "2017 Paper 1",
+"papers": 1,
+"marks": "61",
+"unknown": "",
+"table": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"1",
+"7",
+"one or more correct",
+"+4, partial +1 for each correct option chosen",
+"−2"
+],
+[
+"2",
+"5",
+"numerical / integer answer",
+"+3",
+"0"
+],
+[
+"3",
+"6",
+"one correct",
+"+3",
+"−1"
+]
+]
+]
+},
+{
+"h": "2017 Paper 2",
+"papers": 1,
+"marks": "61",
+"unknown": "",
+"table": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"1",
+"7",
+"one correct",
+"+3",
+"−1"
+],
+[
+"2",
+"7",
+"one or more correct",
+"+4, partial +1 for each correct option chosen",
+"−2"
+],
+[
+"3",
+"4",
+"one correct",
+"+3",
+"0"
+]
+]
+]
+},
+{
+"h": "2016 Paper 1",
+"papers": 1,
+"marks": "62",
+"unknown": "",
+"table": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"1",
+"5",
+"one correct",
+"+3",
+"−1"
+],
+[
+"2",
+"8",
+"one or more correct",
+"+4, partial +1 for each correct option chosen",
+"−2"
+],
+[
+"3",
+"5",
+"numerical / integer answer",
+"+3",
+"0"
+]
+]
+]
+},
+{
+"h": "2016 Paper 2",
+"papers": 1,
+"marks": "62",
+"unknown": "",
+"table": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"1",
+"6",
+"one correct",
+"+3",
+"−1"
+],
+[
+"2",
+"8",
+"one or more correct",
+"+4, partial +1 for each correct option chosen",
+"−2"
+],
+[
+"3",
+"4",
+"one correct",
+"+3",
+"0"
+]
+]
+]
+},
+{
+"h": "2015 Paper 1",
+"papers": 1,
+"marks": "88",
+"unknown": "",
+"table": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"1",
+"8",
+"numerical / integer answer",
+"+4",
+"0"
+],
+[
+"2",
+"10",
+"one or more correct",
+"+4",
+"−2"
+],
+[
+"3",
+"2",
+"matching (one correct choice)",
+"+8",
+"0"
+]
+]
+]
+},
+{
+"h": "2015 Paper 2",
+"papers": 1,
+"marks": "80",
+"unknown": "",
+"table": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"1",
+"8",
+"numerical / integer answer",
+"+4",
+"0"
+],
+[
+"2",
+"8",
+"one or more correct",
+"+4",
+"−2"
+],
+[
+"3",
+"4",
+"one or more correct",
+"+4",
+"−2"
+]
+]
+]
+},
+{
+"h": "2014 Paper 1",
+"papers": 1,
+"marks": "60",
+"unknown": "",
+"table": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"1",
+"10",
+"one or more correct",
+"+3",
+"0"
+],
+[
+"2",
+"10",
+"numerical / integer answer",
+"+3",
+"0"
+]
+]
+]
+},
+{
+"h": "2014 Paper 2",
+"papers": 1,
+"marks": "60",
+"unknown": "",
+"table": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"1",
+"10",
+"one correct",
+"+3",
+"−1"
+],
+[
+"2",
+"6",
+"one correct",
+"+3",
+"−1"
+],
+[
+"3",
+"4",
+"matching (one correct choice)",
+"+3",
+"−1"
+]
+]
+]
+},
+{
+"h": "2013 Paper 1",
+"papers": 1,
+"marks": "60",
+"unknown": "",
+"table": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"1",
+"10",
+"one correct",
+"+2",
+"0"
+],
+[
+"2",
+"5",
+"one or more correct",
+"+4",
+"−1"
+],
+[
+"3",
+"5",
+"numerical / integer answer",
+"+4",
+"−1"
+]
+]
+]
+},
+{
+"h": "2013 Paper 2",
+"papers": 1,
+"marks": "60",
+"unknown": "",
+"table": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"1",
+"8",
+"one or more correct",
+"+3",
+"−1"
+],
+[
+"2",
+"8",
+"one correct",
+"+3",
+"−1"
+],
+[
+"3",
+"4",
+"matching (one correct choice)",
+"+3",
+"−1"
+]
+]
+]
+}
+],
+"IIT-JEE": [
+{
+"h": "8 Apr 2012 Paper 1",
+"papers": 1,
+"marks": "70",
+"unknown": "",
+"table": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"I",
+"10",
+"one correct",
+"+3",
+"−1"
+],
+[
+"II",
+"5",
+"one or more correct",
+"+4",
+"0"
+],
+[
+"III",
+"5",
+"numerical / integer answer",
+"+4",
+"0"
+]
+]
+]
+},
+{
+"h": "8 Apr 2012 Paper 2",
+"papers": 1,
+"marks": "66",
+"unknown": "",
+"table": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"I",
+"8",
+"one correct",
+"+3",
+"−1"
+],
+[
+"II",
+"6",
+"one correct",
+"+3",
+"−1"
+],
+[
+"III",
+"6",
+"one or more correct",
+"+4",
+"0"
+]
+]
+]
+},
+{
+"h": "10 Apr 2011 Paper 1",
+"papers": 1,
+"marks": "80",
+"unknown": "",
+"table": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"I",
+"7",
+"one correct",
+"+3",
+"−1"
+],
+[
+"II",
+"4",
+"one or more correct",
+"+4",
+"0"
+],
+[
+"III",
+"5",
+"one correct",
+"+3",
+"−1"
+],
+[
+"IV",
+"7",
+"numerical / integer answer",
+"+4",
+"0"
+]
+]
+]
+},
+{
+"h": "10 Apr 2011 Paper 2",
+"papers": 1,
+"marks": "80",
+"unknown": "",
+"table": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"I",
+"8",
+"one correct",
+"+3",
+"−1"
+],
+[
+"II",
+"4",
+"one or more correct",
+"+4",
+"0"
+],
+[
+"III",
+"6",
+"numerical / integer answer",
+"+4",
+"0"
+],
+[
+"IV",
+"2",
+"matching (one correct choice)",
+"+8",
+"0"
+]
+]
+]
+},
+{
+"h": "11 Apr 2010 Paper 1",
+"papers": 1,
+"marks": "84",
+"unknown": "",
+"table": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"I",
+"8",
+"one correct",
+"+3",
+"−1"
+],
+[
+"II",
+"5",
+"one or more correct",
+"+3",
+"0"
+],
+[
+"III",
+"5",
+"one correct",
+"+3",
+"−1"
+],
+[
+"IV",
+"10",
+"numerical / integer answer",
+"+3",
+"0"
+]
+]
+]
+},
+{
+"h": "11 Apr 2010 Paper 2",
+"papers": 1,
+"marks": "79",
+"unknown": "",
+"table": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"I",
+"6",
+"one correct",
+"+5",
+"−2"
+],
+[
+"II",
+"5",
+"numerical / integer answer",
+"+3",
+"0"
+],
+[
+"III",
+"6",
+"one correct",
+"+3",
+"−1"
+],
+[
+"IV",
+"2",
+"matching (one correct choice)",
+"+8",
+"0"
+]
+]
+]
+},
+{
+"h": "12 Apr 2009 Paper 1",
+"papers": 1,
+"marks": "80",
+"unknown": "",
+"table": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"I",
+"8",
+"one correct",
+"+3",
+"−1"
+],
+[
+"II",
+"4",
+"one or more correct",
+"+4",
+"−1"
+],
+[
+"III",
+"6",
+"one correct",
+"+4",
+"−1"
+],
+[
+"IV",
+"2",
+"matching (one correct choice)",
+"+8",
+"0"
+]
+]
+]
+},
+{
+"h": "12 Apr 2009 Paper 2",
+"papers": 1,
+"marks": "80",
+"unknown": "",
+"table": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"I",
+"4",
+"one correct",
+"+3",
+"−1"
+],
+[
+"II",
+"5",
+"one or more correct",
+"+4",
+"−1"
+],
+[
+"III",
+"2",
+"matching (one correct choice)",
+"+8",
+"0"
+],
+[
+"IV",
+"8",
+"numerical / integer answer",
+"+4",
+"−1"
+]
+]
+]
+},
+{
+"h": "13 Apr 2008 Paper 1",
+"papers": 1,
+"marks": "82",
+"unknown": "",
+"table": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"I",
+"6",
+"one correct",
+"+3",
+"−1"
+],
+[
+"II",
+"4",
+"one or more correct",
+"+4",
+"0"
+],
+[
+"III",
+"4",
+"one correct",
+"+3",
+"−1"
+],
+[
+"IV",
+"9",
+"one correct",
+"+4",
+"−1"
+]
+]
+]
+},
+{
+"h": "13 Apr 2008 Paper 2",
+"papers": 1,
+"marks": "81",
+"unknown": "",
+"table": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"I",
+"9",
+"one correct",
+"+3",
+"−1"
+],
+[
+"II",
+"4",
+"one correct",
+"+3",
+"−1"
+],
+[
+"III",
+"6",
+"one correct",
+"+4",
+"−1"
+],
+[
+"IV",
+"3",
+"matching (one correct choice)",
+"+6",
+"0"
+]
+]
+]
+},
+{
+"h": "8 Apr 2007 Paper 1",
+"papers": 1,
+"marks": "81",
+"unknown": "",
+"table": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"I",
+"9",
+"one correct",
+"+3",
+"−1"
+],
+[
+"II",
+"4",
+"one correct",
+"+3",
+"−1"
+],
+[
+"III",
+"6",
+"one correct",
+"+4",
+"−1"
+],
+[
+"IV",
+"3",
+"matching (one correct choice)",
+"+6",
+"0"
+]
+]
+]
+},
+{
+"h": "8 Apr 2007 Paper 2",
+"papers": 1,
+"marks": "81",
+"unknown": "",
+"table": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"I",
+"9",
+"one correct",
+"+3",
+"−1"
+],
+[
+"II",
+"4",
+"one correct",
+"+3",
+"−1"
+],
+[
+"III",
+"6",
+"one correct",
+"+4",
+"−1"
+],
+[
+"IV",
+"3",
+"matching (one correct choice)",
+"+6",
+"0"
+]
+]
+]
+},
+{
+"h": "9 Apr 2006",
+"papers": 1,
+"marks": "184",
+"unknown": "",
+"table": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"I",
+"12",
+"one correct",
+"+3",
+"−1"
+],
+[
+"II",
+"8",
+"one or more correct",
+"+5",
+"−1"
+],
+[
+"III",
+"12",
+"one correct",
+"+5",
+"−2"
+],
+[
+"IV",
+"4",
+"numerical / integer answer",
+"+6",
+"0"
+],
+[
+"V",
+"4",
+"matching (one correct choice)",
+"+6",
+"0"
+]
+]
+]
+},
+{
+"h": "10 Apr 2005 Screening",
+"papers": 1,
+"marks": "84",
+"unknown": "",
+"table": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"I",
+"28",
+"one correct",
+"+3",
+"−1"
+]
+]
+]
+},
+{
+"h": "22 May 2005 Mains",
+"papers": 1,
+"marks": "60",
+"unknown": "",
+"table": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"I",
+"8",
+"written answer",
+"+2",
+"0"
+],
+[
+"II",
+"8",
+"written answer",
+"+4",
+"0"
+],
+[
+"III",
+"2",
+"written answer",
+"+6",
+"0"
+]
+]
+]
+},
+{
+"h": "11 Apr 2004 Mains",
+"papers": 1,
+"marks": "60",
+"unknown": "",
+"table": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"A",
+"10",
+"written answer",
+"+2",
+"0"
+],
+[
+"B",
+"10",
+"written answer",
+"+4",
+"0"
+]
+]
+]
+},
+{
+"h": "25 May 2003 Mains",
+"papers": 1,
+"marks": "60",
+"unknown": "",
+"table": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"A",
+"10",
+"written answer",
+"+2",
+"0"
+],
+[
+"B",
+"10",
+"written answer",
+"+4",
+"0"
+]
+]
+]
+},
+{
+"h": "20 Apr 2003 Screening",
+"papers": 1,
+"marks": "84",
+"unknown": "",
+"table": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"All",
+"28",
+"one correct",
+"+3",
+"−1"
+]
+]
+]
+},
+{
+"h": "11 Apr 2002 Screening",
+"papers": 1,
+"marks": "90",
+"unknown": "",
+"table": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"All",
+"30",
+"one correct",
+"+3",
+"−1"
+]
+]
+]
+},
+{
+"h": "26 May 2002 Mains",
+"papers": 1,
+"marks": "60",
+"unknown": "",
+"table": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"I",
+"12",
+"written answer",
+"+5",
+"0"
+]
+]
+]
+},
+{
+"h": "11 Apr 2001 Screening",
+"papers": 1,
+"marks": "",
+"unknown": "35",
+"table": null
+},
+{
+"h": "20 May 2001 Mains",
+"papers": 1,
+"marks": "95",
+"unknown": "",
+"table": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"A",
+"19",
+"written answer",
+"+5",
+"0"
+]
+]
+]
+},
+{
+"h": "11 Apr 2000 Screening",
+"papers": 1,
+"marks": "35",
+"unknown": "",
+"table": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"A",
+"35",
+"one correct",
+"+1",
+"0"
+]
+]
+]
+},
+{
+"h": "7 May 2000 Mains",
+"papers": 1,
+"marks": "",
+"unknown": "10",
+"table": null
+}
+],
+"AIEEE": [
+{
+"h": "2011 to 2012",
+"papers": 6,
+"marks": "120",
+"unknown": "",
+"table": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"A",
+"30",
+"one correct",
+"+4",
+"−1"
+]
+]
+]
+},
+{
+"h": "2009 to 2010",
+"papers": 2,
+"marks": "144",
+"unknown": "",
+"table": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"A",
+"24",
+"one correct",
+"+4",
+"−1"
+],
+[
+"B",
+"6",
+"one correct",
+"+8",
+"−2"
+]
+]
+]
+},
+{
+"h": "2008",
+"papers": 1,
+"marks": "105",
+"unknown": "",
+"table": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"A",
+"35",
+"one correct",
+"+3",
+"−1"
+]
+]
+]
+},
+{
+"h": "2007",
+"papers": 1,
+"marks": "120",
+"unknown": "",
+"table": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"A",
+"40",
+"one correct",
+"+3",
+"−1"
+]
+]
+]
+},
+{
+"h": "2006",
+"papers": 1,
+"marks": "180",
+"unknown": "",
+"table": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"A",
+"20",
+"one correct",
+"+3",
+"−1"
+],
+[
+"B",
+"20",
+"one correct",
+"+6",
+"−2"
+]
+]
+]
+},
+{
+"h": "2005",
+"papers": 1,
+"marks": "225",
+"unknown": "",
+"table": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"A",
+"10",
+"one correct",
+"+1.5",
+"−0.5"
+],
+[
+"B",
+"55",
+"one correct",
+"+3",
+"−1"
+],
+[
+"C",
+"10",
+"one correct",
+"+4.5",
+"−1.5"
+]
+]
+]
+},
+{
+"h": "2002 to 2004",
+"papers": 3,
+"marks": "225",
+"unknown": "",
+"table": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"A",
+"75",
+"one correct",
+"+3",
+"−1"
+]
+]
+]
+}
+],
+"ISC Class 12": [
+[
+"Year",
+"Marks",
+"Pattern"
+],
+[
+[
+"2020",
+"80 + 20",
+"Section A compulsory (80 marks), then Section B or C (20 marks). No MCQ."
+],
+[
+"2023, 2024",
+"80",
+"Section A compulsory (65), then Section B or C (15). 14 MCQs of 1 mark in the whole paper."
+],
+[
+"2025, 2025 Improvement",
+"80",
+"Same sections. 15 MCQs of 1 mark in the whole paper."
+],
+[
+"2026, 2026 Improvement",
+"80",
+"Same sections. 16 MCQs of 1 mark in the whole paper."
+],
+[
+"2027",
+"80",
+"New pattern, every question compulsory: see \"Current patterns\"."
+]
+]
+],
+"CUET-UG": [
+[
+"Year",
+"Questions to answer",
+"Marks",
+"Choice"
+],
+[
+[
+"2023, 2024",
+"40",
+"200",
+"Section A (15, compulsory) + any 25 of the 35 questions of Section B1 (Mathematics) or B2 (Applied Mathematics)"
+],
+[
+"2026",
+"50",
+"250",
+"Section A (15) + all 35 questions of Section B1 or B2"
+]
+]
+],
+"KCET": [
+{
+"h": "2017 to 2026",
+"papers": 10,
+"marks": "60",
+"unknown": "",
+"table": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"All",
+"60",
+"one correct",
+"+1",
+"0"
+]
+]
+]
+}
+],
+"NDA": [
+{
+"h": "2020 to 2026",
+"papers": 13,
+"marks": "300",
+"unknown": "",
+"table": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"All",
+"120",
+"one correct",
+"+2.5",
+"−0.83"
+]
+]
+]
+}
+],
+"IAT": [
+{
+"h": "2023 to 2026",
+"papers": 4,
+"marks": "60",
+"unknown": "",
+"table": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"All",
+"15",
+"one correct",
+"+4",
+"−1"
+]
+]
+]
+},
+{
+"h": "2017 to 2022",
+"papers": 6,
+"marks": "45",
+"unknown": "",
+"table": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"All",
+"15",
+"one correct",
+"+3",
+"−0.75"
+]
+]
+]
+}
+]
+},
+"cbse": [
+[
+"Section",
+"Questions",
+"Type",
+"Marks each",
+"Total",
+"Internal choice"
+],
+[
+[
+"A",
+"20 (18 MCQ + 2 assertion-reason)",
+"one correct",
+"1",
+"20",
+"none"
+],
+[
+"B",
+"5",
+"very short answer",
+"2",
+"10",
+"in 2 questions"
+],
+[
+"C",
+"6",
+"short answer",
+"3",
+"18",
+"in 3 questions"
+],
+[
+"D",
+"4",
+"long answer",
+"5",
+"20",
+"in 2 questions"
+],
+[
+"E",
+"3",
+"case study with parts",
+"4",
+"12",
+"in 2 questions"
+]
+]
+],
+"isc": [
+[
+"Section",
+"Questions",
+"Marks each",
+"Total"
+],
+[
+[
+"A",
+"1 question with 20 short parts (MCQ, assertion-reason, very short answer)",
+"1 for each part",
+"20"
+],
+[
+"B",
+"7",
+"2",
+"14"
+],
+[
+"C",
+"7",
+"3",
+"21"
+],
+[
+"D",
+"5",
+"5",
+"25"
+]
+]
+],
+"jam": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"A, Q.1 to Q.10",
+"10",
+"MCQ",
+"+1",
+"−1/3"
+],
+[
+"A, Q.11 to Q.30",
+"20",
+"MCQ",
+"+2",
+"−2/3"
+],
+[
+"B, Q.31 to Q.40",
+"10",
+"one or more correct",
+"+2",
+"0, no partial marks"
+],
+[
+"C, Q.41 to Q.50",
+"10",
+"numerical",
+"+1",
+"0"
+],
+[
+"C, Q.51 to Q.60",
+"10",
+"numerical",
+"+2",
+"0"
+]
+]
+],
+"whole": [
+[
+"Exam and year",
+"Whole paper"
+],
+[
+[
+"AIEEE 2002 to 2005",
+"225 questions, 675 marks"
+],
+[
+"AIEEE 2006",
+"540 marks"
+],
+[
+"AIEEE 2007",
+"120 questions, 360 marks"
+],
+[
+"AIEEE 2008",
+"105 questions, 315 marks"
+],
+[
+"AIEEE 2009, 2010",
+"90 questions, 432 marks"
+],
+[
+"AIEEE 2011, 2012",
+"90 questions, 360 marks"
+],
+[
+"IIT-JEE 2010",
+"489 marks"
+],
+[
+"IIT-JEE 2011",
+"480 marks"
+],
+[
+"IIT-JEE 2012",
+"408 marks (Paper 1: 210, Paper 2: 198)"
+]
+]
+]
+}
+}

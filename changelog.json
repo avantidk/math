@@ -1,5 +1,16 @@
 [
   {
+    "v": "1274",
+    "date": "28 Dec 2026",
+    "items": [
+      "New Resources menu with five items: Math Chapterwise Questions (PYQs), Math Paperwise Questions (PYPs), Math Syllabus, Marking Scheme, and Important Exams after Class 12.",
+      "Chapterwise Questions: the old Questions Analysis and the list of chapters are now one page. Choose an exam or a chapter there.",
+      "Paperwise Questions: the old Paper Wise Analysis is now inside the question papers. The list of every exam shows the levels and the toughness of each paper, the averages of each year, and the toughest and easiest papers.",
+      "New: the maths syllabus of 9 exams, chapter by chapter with every topic, and the marking scheme of 11 exams, year by year.",
+      "The logo no longer has a white box behind it."
+    ]
+  },
+  {
     "v": "1273",
     "date": "28 Dec 2026",
     "items": [

@@ -1,6 +1,6 @@
 {
 "about": [
-"7e1f91952ec4",
+"1097d9e02faf",
 "2026-12-28"
 ],
 "aieee/maths-2002": [
@@ -64,8 +64,8 @@
 "2026-12-26"
 ],
 "aieee/maths-question-papers": [
-"a59791e78495",
-"2026-12-26"
+"39764864d68b",
+"2026-12-28"
 ],
 "cbse/maths-2024-65-1-1": [
 "a63711ec3031",
@@ -272,16 +272,16 @@
 "2026-12-26"
 ],
 "cbse/maths-question-papers": [
-"855879abbe35",
+"c3e8639b0ed5",
 "2026-12-28"
 ],
 "chapter-weightage": [
-"44e872cdc51f",
+"d96c96210da3",
 "2026-12-28"
 ],
 "contact": [
-"8b510106a457",
-"2026-12-26"
+"f76b65196ef4",
+"2026-12-28"
 ],
 "cuet-ug/maths-2023-15-june-shift-2": [
 "243a8d8f38a1",
@@ -352,52 +352,52 @@
 "2026-12-28"
 ],
 "cuet-ug/maths-question-papers": [
-"af43fa457e11",
-"2026-12-27"
+"709926d64d21",
+"2026-12-28"
 ],
 "exams": [
-"9eb85a711416",
+"bfe74b559182",
 "2026-12-28"
 ],
 "exams/aieee": [
-"190fbd888ba8",
-"2026-12-26"
+"2ef1b3a47750",
+"2026-12-28"
 ],
 "exams/cbse": [
-"bbdc4f4678e6",
+"5e62e1b5ff32",
 "2026-12-28"
 ],
 "exams/cuet": [
-"aecdfe4a2a54",
-"2026-12-26"
+"89f60bc92d85",
+"2026-12-28"
 ],
 "exams/iat": [
-"dcfe802837fa",
-"2026-12-26"
+"91b4b53dce99",
+"2026-12-28"
 ],
 "exams/iit-jee": [
-"5098eadeab6f",
-"2026-12-26"
+"49a36615e3b1",
+"2026-12-28"
 ],
 "exams/isc": [
-"e85ca678d8bc",
+"5a6183270c9e",
 "2026-12-28"
 ],
 "exams/jee-advanced": [
-"5ed35675f981",
-"2026-12-26"
+"903611f773ae",
+"2026-12-28"
 ],
 "exams/jee-main": [
-"520e6df21e83",
-"2026-12-26"
+"e04326553d20",
+"2026-12-28"
 ],
 "exams/kcet": [
-"4b59bd26974a",
-"2026-12-26"
+"d86fa96f4b8c",
+"2026-12-28"
 ],
 "exams/nda": [
-"723e91fb020a",
-"2026-12-26"
+"f45cf3c1acef",
+"2026-12-28"
 ],
 "free-paper": [
 "b92b68e1d4cb",
@@ -504,8 +504,8 @@
 "2026-12-26"
 ],
 "iat/maths-question-papers": [
-"e619ef167593",
-"2026-12-27"
+"6f7279de94a6",
+"2026-12-28"
 ],
 "iit-jam/maths-2020": [
 "1f039d55b0ad",
@@ -536,8 +536,8 @@
 "2026-12-26"
 ],
 "iit-jam/maths-question-papers": [
-"05d483f064f4",
-"2026-12-26"
+"3e63aa8013e8",
+"2026-12-28"
 ],
 "iit-jee/maths-2000-mains": [
 "109dcd58e60b",
@@ -636,11 +636,11 @@
 "2026-12-26"
 ],
 "iit-jee/maths-question-papers": [
-"14c76ab303b5",
-"2026-12-26"
+"a6dc5f9b2d9a",
+"2026-12-28"
 ],
 "index": [
-"7b005f1665ec",
+"e04199739cac",
 "2026-12-28"
 ],
 "isc/maths-2020": [
@@ -672,7 +672,7 @@
 "2026-12-28"
 ],
 "isc/maths-question-papers": [
-"b44cc1be9ba6",
+"9b0687b1e4ab",
 "2026-12-28"
 ],
 "jee-advanced/maths-2013-paper-1": [
@@ -788,8 +788,8 @@
 "2026-12-26"
 ],
 "jee-advanced/maths-question-papers": [
-"060a5dd3b391",
-"2026-12-26"
+"e0f8bec6a03d",
+"2026-12-28"
 ],
 "jee-main/maths-2013-22-april-shift-1": [
 "666c75a0032b",
@@ -1556,8 +1556,8 @@
 "2026-12-26"
 ],
 "jee-main/maths-question-papers": [
-"ccf7390d46bf",
-"2026-12-26"
+"96aeb1f953f5",
+"2026-12-28"
 ],
 "kcet/maths-2017": [
 "06caeb02735f",
@@ -1600,107 +1600,155 @@
 "2026-12-28"
 ],
 "kcet/maths-question-papers": [
-"35e28565b4fd",
-"2026-12-27"
+"36bd9070ea2a",
+"2026-12-28"
+],
+"marking-scheme": [
+"4a9b209cba13",
+"2026-12-28"
+],
+"marking-scheme/aieee": [
+"47cfea714906",
+"2026-12-28"
+],
+"marking-scheme/cbse": [
+"c6723a06ef94",
+"2026-12-28"
+],
+"marking-scheme/cuet-ug": [
+"6b9c9999816f",
+"2026-12-28"
+],
+"marking-scheme/iat": [
+"7de8eb2d16c7",
+"2026-12-28"
+],
+"marking-scheme/iit-jam": [
+"009f1d32652a",
+"2026-12-28"
+],
+"marking-scheme/iit-jee": [
+"fc69d47f0ad1",
+"2026-12-28"
+],
+"marking-scheme/isc": [
+"3d5ac2da66e9",
+"2026-12-28"
+],
+"marking-scheme/jee-advanced": [
+"8d7989797034",
+"2026-12-28"
+],
+"marking-scheme/jee-main": [
+"8b86ba536435",
+"2026-12-28"
+],
+"marking-scheme/kcet": [
+"8fb99bdc38d9",
+"2026-12-28"
+],
+"marking-scheme/nda": [
+"2591c2a3bd00",
+"2026-12-28"
 ],
 "maths": [
-"cce2ddc35afa",
+"3515adcb304c",
 "2026-12-28"
 ],
 "maths/application-of-derivatives": [
-"d95d17d2ea4e",
+"153888cdb362",
 "2026-12-28"
 ],
 "maths/binomial-theorem": [
-"74245e0af34e",
+"79d1c054414f",
 "2026-12-28"
 ],
 "maths/circle": [
-"fde76ddbca05",
+"369de2d0237e",
 "2026-12-28"
 ],
 "maths/complex-numbers": [
-"8bcf6a47bf47",
+"16e5af2855bb",
 "2026-12-28"
 ],
 "maths/conic-sections": [
-"5bef6668e451",
+"b3ec9162c155",
 "2026-12-28"
 ],
 "maths/continuity-and-differentiability": [
-"91ec52aa6c3f",
+"d9c30dae7ee2",
 "2026-12-28"
 ],
 "maths/definite-integration": [
-"7316900b88d0",
+"a48de3af661e",
 "2026-12-28"
 ],
 "maths/differential-equations": [
-"8939c0bf8c8d",
+"25b0c43cb6ef",
 "2026-12-28"
 ],
 "maths/functions": [
-"399cfcb2ddaf",
+"1ea6dfdb4338",
 "2026-12-28"
 ],
 "maths/fundamentals-of-mathematics": [
-"92d4ad152244",
+"727a76389dac",
 "2026-12-28"
 ],
 "maths/indefinite-integration": [
-"03dff6b7b5c0",
+"c6be07c68e23",
 "2026-12-28"
 ],
 "maths/inverse-trigonometric-functions": [
-"6497f2173ade",
+"cf11f70d7005",
 "2026-12-28"
 ],
 "maths/limits": [
-"971bd62a03fc",
+"276b5b29c8c2",
 "2026-12-28"
 ],
 "maths/matrices-and-determinants": [
-"21d9637c2da9",
+"f54f79091e2d",
 "2026-12-28"
 ],
 "maths/permutations-and-combinations": [
-"a56c3b409cd3",
+"1cb0b067b4a1",
 "2026-12-28"
 ],
 "maths/probability": [
-"6b565e456f4a",
+"ec86980d6756",
 "2026-12-28"
 ],
 "maths/quadratic-equations": [
-"a6807de56e9d",
+"4eb4549a1c15",
 "2026-12-28"
 ],
 "maths/sequences-and-series": [
-"ef2def116251",
+"5588cb8bd71d",
 "2026-12-28"
 ],
 "maths/sets-relations-and-functions": [
-"c767895383dc",
+"823a79b8acf4",
 "2026-12-28"
 ],
 "maths/statistics": [
-"13694b07a883",
+"37e0abe05916",
 "2026-12-28"
 ],
 "maths/straight-lines": [
-"73de570c4954",
+"d69b7561af90",
 "2026-12-28"
 ],
 "maths/three-dimensional-geometry": [
-"a19d41c099dd",
+"dc1fbb74ceba",
 "2026-12-28"
 ],
 "maths/trigonometry": [
-"d32c8b5c1040",
+"12c71d8ebe76",
 "2026-12-28"
 ],
 "maths/vectors": [
-"9d140a0e0772",
+"7ae540fdfe72",
 "2026-12-28"
 ],
 "most-important/aieee": [
@@ -1772,12 +1820,12 @@
 "2026-12-26"
 ],
 "nda/maths-question-papers": [
-"568f790e7af4",
-"2026-12-27"
+"48c35efc283c",
+"2026-12-28"
 ],
 "privacy": [
-"9242cd4d1e70",
-"2026-12-26"
+"f82744a44644",
+"2026-12-28"
 ],
 "q/16-sin-20-sin-40-sin-80-is-equal-to-4ea19d": [
 "e6017926ae41",
@@ -13560,307 +13608,307 @@
 "2026-12-28"
 ],
 "question-papers": [
-"5a9b3736e149",
+"022e88f39604",
 "2026-12-28"
 ],
 "refund-policy": [
-"f5429d3b6d2a",
-"2026-12-26"
-],
-"resources/important-exams": [
-"da225ff1ce3f",
-"2026-12-26"
-],
-"resources/paper-wise-analysis": [
-"8a843f25de7d",
-"2026-12-26"
-],
-"resources/paper-wise-analysis/aieee": [
-"0ec3918833aa",
-"2026-12-26"
-],
-"resources/paper-wise-analysis/cuet": [
-"c930ff15ba99",
-"2026-12-27"
-],
-"resources/paper-wise-analysis/iat": [
-"f91fc0aaee96",
-"2026-12-27"
-],
-"resources/paper-wise-analysis/iit-jee": [
-"1d672b6efe7e",
-"2026-12-26"
-],
-"resources/paper-wise-analysis/jee-advanced": [
-"3e9c0ec79733",
-"2026-12-26"
-],
-"resources/paper-wise-analysis/jee-main": [
-"d62d0f5095f5",
+"52afcc9891a6",
 "2026-12-28"
 ],
-"resources/paper-wise-analysis/kcet": [
-"29cd86de01dc",
-"2026-12-27"
-],
-"resources/paper-wise-analysis/nda": [
-"ae111c1b9aa7",
-"2026-12-27"
-],
-"resources/questions-analysis": [
-"69639a804edf",
+"resources/important-exams": [
+"d57515b546f6",
 "2026-12-28"
 ],
 "resources/questions-analysis/aieee": [
-"d3e772cf91eb",
-"2026-12-26"
+"a9fe8ea78c13",
+"2026-12-28"
 ],
 "resources/questions-analysis/cbse": [
-"72f81ad74145",
+"ce0d127e963c",
 "2026-12-28"
 ],
 "resources/questions-analysis/cbse/linear-programming-problem": [
-"338ee40181b8",
+"e2a3812440c4",
 "2026-12-28"
 ],
 "resources/questions-analysis/cuet": [
-"0ede4ea860b9",
-"2026-12-27"
+"6c12dbef08d3",
+"2026-12-28"
 ],
 "resources/questions-analysis/cuet/financial-mathematics": [
-"da62558697ea",
-"2026-12-27"
+"cbc3de7fcb0c",
+"2026-12-28"
 ],
 "resources/questions-analysis/cuet/index-numbers-and-time-based-data": [
-"e7983f1c3b03",
-"2026-12-27"
+"58cf81209c8e",
+"2026-12-28"
 ],
 "resources/questions-analysis/cuet/inferential-statistics": [
-"5188f8dbb530",
-"2026-12-27"
+"902b4f3bdce2",
+"2026-12-28"
 ],
 "resources/questions-analysis/cuet/linear-programming-problem": [
-"20871a16d246",
+"2627ea1f20b2",
 "2026-12-28"
 ],
 "resources/questions-analysis/cuet/numbers-quantification-and-numerical-applications": [
-"cc93bf3839c2",
-"2026-12-26"
+"e4c9d94c3749",
+"2026-12-28"
 ],
 "resources/questions-analysis/iat": [
-"0cbf2cdf02f8",
-"2026-12-27"
+"6551ad0606b2",
+"2026-12-28"
 ],
 "resources/questions-analysis/iit-jee": [
-"1a22c60e7bb3",
+"99ab09ddecea",
 "2026-12-28"
 ],
 "resources/questions-analysis/isc": [
-"ea59b0d0a616",
+"6b11e535dfc1",
 "2026-12-28"
 ],
 "resources/questions-analysis/jee-advanced": [
-"e49d29efd89d",
-"2026-12-26"
+"9e9db87ff15d",
+"2026-12-28"
 ],
 "resources/questions-analysis/jee-advanced/application-of-derivatives": [
-"6113f0fa487c",
+"39068b5a9d07",
 "2026-12-28"
 ],
 "resources/questions-analysis/jee-advanced/circle": [
-"4a7374fc590a",
+"3ffd367249e3",
 "2026-12-28"
 ],
 "resources/questions-analysis/jee-advanced/complex-numbers": [
-"138daf1ebd90",
+"bcc1ea63dad7",
 "2026-12-28"
 ],
 "resources/questions-analysis/jee-advanced/conic-sections": [
-"47ecf6c7eb47",
+"f6d37bfbed5a",
 "2026-12-28"
 ],
 "resources/questions-analysis/jee-advanced/continuity-and-differentiability": [
-"0fed4973da30",
+"6201d216e882",
 "2026-12-28"
 ],
 "resources/questions-analysis/jee-advanced/definite-integration": [
-"f87b095024da",
+"fa737198eb82",
 "2026-12-28"
 ],
 "resources/questions-analysis/jee-advanced/differential-equations": [
-"c016c32935ce",
+"d1e48469a87d",
 "2026-12-28"
 ],
 "resources/questions-analysis/jee-advanced/functions": [
-"9d491a306bcb",
+"a904955a68b4",
 "2026-12-28"
 ],
 "resources/questions-analysis/jee-advanced/inverse-trigonometric-functions": [
-"d4a12502b820",
+"d93808a836e7",
 "2026-12-28"
 ],
 "resources/questions-analysis/jee-advanced/limits": [
-"f4ef2ee088ce",
+"976c386c939f",
 "2026-12-28"
 ],
 "resources/questions-analysis/jee-advanced/matrices-and-determinants": [
-"2ad1cba291db",
+"1cb767860c3e",
 "2026-12-28"
 ],
 "resources/questions-analysis/jee-advanced/permutations-and-combinations": [
-"a077bbaab001",
+"95dc6507f444",
 "2026-12-28"
 ],
 "resources/questions-analysis/jee-advanced/probability": [
-"43d87a1af840",
+"742b0e2973ff",
 "2026-12-28"
 ],
 "resources/questions-analysis/jee-advanced/quadratic-equations": [
-"f747a492d5c7",
+"839d3ecc865c",
 "2026-12-28"
 ],
 "resources/questions-analysis/jee-advanced/sequences-and-series": [
-"9a5a18605ba8",
+"57326bbf2a80",
 "2026-12-28"
 ],
 "resources/questions-analysis/jee-advanced/solution-of-triangle": [
-"132ae618a04d",
+"a22dff052cad",
 "2026-12-28"
 ],
 "resources/questions-analysis/jee-advanced/three-dimensional-geometry": [
-"800732d65af9",
+"ad922039391f",
 "2026-12-28"
 ],
 "resources/questions-analysis/jee-advanced/trigonometry": [
-"b3185110b1b4",
+"09e6a491b380",
 "2026-12-28"
 ],
 "resources/questions-analysis/jee-advanced/vectors": [
-"12436c008f91",
+"5ae3f5ab1204",
 "2026-12-28"
 ],
 "resources/questions-analysis/jee-main": [
-"c6ce81f19795",
+"cab0eb6bedba",
 "2026-12-28"
 ],
 "resources/questions-analysis/jee-main/application-of-derivatives": [
-"f49b9283e3af",
+"48543052261c",
 "2026-12-28"
 ],
 "resources/questions-analysis/jee-main/binomial-theorem": [
-"3cf58aadfce0",
+"aca23827a647",
 "2026-12-28"
 ],
 "resources/questions-analysis/jee-main/circle": [
-"6b24f5aafb58",
+"330e0a7f05b7",
 "2026-12-28"
 ],
 "resources/questions-analysis/jee-main/complex-numbers": [
-"de13c0b389c0",
+"5c18cde923f5",
 "2026-12-28"
 ],
 "resources/questions-analysis/jee-main/conic-sections": [
-"82342b0c8bb1",
+"416d048d069d",
 "2026-12-28"
 ],
 "resources/questions-analysis/jee-main/continuity-and-differentiability": [
-"e176b466df75",
+"1e15f310c59f",
 "2026-12-28"
 ],
 "resources/questions-analysis/jee-main/definite-integration": [
-"1c092f9c3450",
+"14c6c57f2ff0",
 "2026-12-28"
 ],
 "resources/questions-analysis/jee-main/differential-equations": [
-"23f714f948a2",
+"10bd0644124d",
 "2026-12-28"
 ],
 "resources/questions-analysis/jee-main/functions": [
-"82a523f229a7",
+"b9d8efaf362e",
 "2026-12-28"
 ],
 "resources/questions-analysis/jee-main/fundamentals-of-mathematics": [
-"34f253806408",
+"93ee6d8c8de9",
 "2026-12-28"
 ],
 "resources/questions-analysis/jee-main/height-and-distance": [
-"9354bde0a687",
+"9417fbc762d9",
 "2026-12-28"
 ],
 "resources/questions-analysis/jee-main/indefinite-integration": [
-"354573cb44c4",
+"f5c6a3426997",
 "2026-12-28"
 ],
 "resources/questions-analysis/jee-main/inverse-trigonometric-functions": [
-"fea539c53c0d",
+"1f4bb2b88adb",
 "2026-12-28"
 ],
 "resources/questions-analysis/jee-main/limits": [
-"9d194a00adbb",
+"16a53b600138",
 "2026-12-28"
 ],
 "resources/questions-analysis/jee-main/mathematical-reasoning": [
-"54d8d8fcce11",
+"df5fad5ff20f",
 "2026-12-28"
 ],
 "resources/questions-analysis/jee-main/matrices-and-determinants": [
-"aa3d283e9749",
+"23acbd29b87e",
 "2026-12-28"
 ],
 "resources/questions-analysis/jee-main/permutations-and-combinations": [
-"163759808f98",
+"417b6f6aef37",
 "2026-12-28"
 ],
 "resources/questions-analysis/jee-main/probability": [
-"754a2d56ef21",
+"79ece8edf3c1",
 "2026-12-28"
 ],
 "resources/questions-analysis/jee-main/quadratic-equations": [
-"9679be32b13f",
+"fbf5e32189da",
 "2026-12-28"
 ],
 "resources/questions-analysis/jee-main/sequences-and-series": [
-"f6235ef212c3",
+"a0f376c20c55",
 "2026-12-28"
 ],
 "resources/questions-analysis/jee-main/sets-relations-and-functions": [
-"ba8d792214c8",
+"91c0431143e4",
 "2026-12-28"
 ],
 "resources/questions-analysis/jee-main/solution-of-triangle": [
-"95638b3a045a",
+"d6673a0d209a",
 "2026-12-28"
 ],
 "resources/questions-analysis/jee-main/statistics": [
-"906334d053bd",
+"ea9632972fb8",
 "2026-12-28"
 ],
 "resources/questions-analysis/jee-main/straight-lines": [
-"2cac1106aa05",
+"2263d9e58a2d",
 "2026-12-28"
 ],
 "resources/questions-analysis/jee-main/three-dimensional-geometry": [
-"19229093a78e",
+"d555d14ddbc9",
 "2026-12-28"
 ],
 "resources/questions-analysis/jee-main/trigonometry": [
-"7c5803db9374",
+"0e97c3a65f32",
 "2026-12-28"
 ],
 "resources/questions-analysis/jee-main/vectors": [
-"ee24a8e3f517",
+"eae396914316",
 "2026-12-28"
 ],
 "resources/questions-analysis/kcet": [
-"086cfbd4c728",
-"2026-12-27"
+"92a6d262cc80",
+"2026-12-28"
 ],
 "resources/questions-analysis/nda": [
-"4cba4fef5bb9",
-"2026-12-27"
+"617c6bfc0691",
+"2026-12-28"
+],
+"syllabus": [
+"34b7ab57558a",
+"2026-12-28"
+],
+"syllabus/cbse": [
+"38f9d4d48e8d",
+"2026-12-28"
+],
+"syllabus/cuet-ug": [
+"a86eb242c2aa",
+"2026-12-28"
+],
+"syllabus/iat": [
+"50a45e46016f",
+"2026-12-28"
+],
+"syllabus/iit-jam": [
+"64b4aee9936e",
+"2026-12-28"
+],
+"syllabus/isc": [
+"6baf5684e6e6",
+"2026-12-28"
+],
+"syllabus/jee-advanced": [
+"328788ccfbd5",
+"2026-12-28"
+],
+"syllabus/jee-main": [
+"b59dc260ef7f",
+"2026-12-28"
+],
+"syllabus/kcet": [
+"515f8674c960",
+"2026-12-28"
+],
+"syllabus/nda": [
+"5909f0c3e4c8",
+"2026-12-28"
 ],
 "terms": [
-"ee5501a95ced",
-"2026-12-26"
+"7378c74c20a4",
+"2026-12-28"
 ]
 }
