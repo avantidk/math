@@ -1,7 +1,7 @@
 {
 "about": [
-"83071faf11ab",
-"2026-12-27"
+"e5a3bad26159",
+"2026-12-28"
 ],
 "aieee/maths-2002": [
 "4cea649ca734",
@@ -212,8 +212,8 @@
 "2026-12-27"
 ],
 "chapter-weightage": [
-"8db73774d43d",
-"2026-12-27"
+"b530f26fd527",
+"2026-12-28"
 ],
 "contact": [
 "8b510106a457",
@@ -292,8 +292,8 @@
 "2026-12-27"
 ],
 "exams": [
-"00371cdab8f8",
-"2026-12-27"
+"9d003b054f65",
+"2026-12-28"
 ],
 "exams/aieee": [
 "190fbd888ba8",
@@ -316,8 +316,8 @@
 "2026-12-26"
 ],
 "exams/isc": [
-"377a7101a645",
-"2026-12-27"
+"e85ca678d8bc",
+"2026-12-28"
 ],
 "exams/jee-advanced": [
 "5ed35675f981",
@@ -476,44 +476,44 @@
 "2026-12-26"
 ],
 "iit-jee/maths-2000-mains": [
-"8f118b77c2f4",
-"2026-12-26"
+"109dcd58e60b",
+"2026-12-28"
 ],
 "iit-jee/maths-2000-screening": [
 "63565ec61992",
 "2026-12-26"
 ],
 "iit-jee/maths-2001-mains": [
-"182470d65977",
-"2026-12-26"
+"0ca1bff6c422",
+"2026-12-28"
 ],
 "iit-jee/maths-2001-screening": [
 "ce6376329220",
 "2026-12-26"
 ],
 "iit-jee/maths-2002-mains": [
-"92ae55d99f75",
-"2026-12-26"
+"a87ca551c0a3",
+"2026-12-28"
 ],
 "iit-jee/maths-2002-screening": [
 "14c78bd7888d",
 "2026-12-26"
 ],
 "iit-jee/maths-2003-mains": [
-"aa546d78d937",
-"2026-12-26"
+"4c46159f6549",
+"2026-12-28"
 ],
 "iit-jee/maths-2003-screening": [
 "dd7fdffd2c16",
 "2026-12-26"
 ],
 "iit-jee/maths-2004-mains": [
-"9f58172abf8d",
-"2026-12-26"
+"a43bead92cea",
+"2026-12-28"
 ],
 "iit-jee/maths-2005-mains": [
-"5de427aa8b27",
-"2026-12-26"
+"49dfd0d4c38a",
+"2026-12-28"
 ],
 "iit-jee/maths-2005-screening": [
 "abb0a6a2a566",
@@ -576,8 +576,20 @@
 "2026-12-26"
 ],
 "index": [
-"5aea16bd635a",
-"2026-12-27"
+"3859fcef0cd9",
+"2026-12-28"
+],
+"isc/maths-2020": [
+"12a348978c4e",
+"2026-12-28"
+],
+"isc/maths-2023": [
+"db8e2de1bddf",
+"2026-12-28"
+],
+"isc/maths-2024": [
+"cbac9355042b",
+"2026-12-28"
 ],
 "isc/maths-2025": [
 "c0863c43817d",
@@ -596,8 +608,8 @@
 "2026-12-27"
 ],
 "isc/maths-question-papers": [
-"d0c74dc52192",
-"2026-12-27"
+"b44cc1be9ba6",
+"2026-12-28"
 ],
 "jee-advanced/maths-2013-paper-1": [
 "3888c6318e67",
@@ -1532,8 +1544,8 @@
 "2026-12-26"
 ],
 "maths/application-of-derivatives": [
-"17a905e09081",
-"2026-12-27"
+"ee5d726a1a02",
+"2026-12-28"
 ],
 "maths/binomial-theorem": [
 "838551201a15",
@@ -1552,48 +1564,48 @@
 "2026-12-27"
 ],
 "maths/continuity-and-differentiability": [
-"e452b658ad23",
-"2026-12-27"
+"58cfab4b5ba9",
+"2026-12-28"
 ],
 "maths/definite-integration": [
-"2b521a93df63",
-"2026-12-27"
+"f70645a61249",
+"2026-12-28"
 ],
 "maths/differential-equations": [
-"d27d05617b31",
-"2026-12-27"
+"46188bcd699e",
+"2026-12-28"
 ],
 "maths/functions": [
-"ae33ec392fd4",
-"2026-12-27"
+"babc9e93dbbc",
+"2026-12-28"
 ],
 "maths/fundamentals-of-mathematics": [
 "7c7a1d966bfd",
 "2026-12-27"
 ],
 "maths/indefinite-integration": [
-"b21b76e47d87",
-"2026-12-27"
+"8b446f47bce5",
+"2026-12-28"
 ],
 "maths/inverse-trigonometric-functions": [
-"3c6f1ee31100",
-"2026-12-27"
+"5763081225b2",
+"2026-12-28"
 ],
 "maths/limits": [
-"85c2a82e8aef",
-"2026-12-27"
+"6752dac1340f",
+"2026-12-28"
 ],
 "maths/matrices-and-determinants": [
-"def82d7988dd",
-"2026-12-27"
+"d2cf4ca05be4",
+"2026-12-28"
 ],
 "maths/permutations-and-combinations": [
 "10e50156e4db",
 "2026-12-27"
 ],
 "maths/probability": [
-"db770f66e5ce",
-"2026-12-27"
+"afd91303693b",
+"2026-12-28"
 ],
 "maths/quadratic-equations": [
 "ef2409f7b286",
@@ -1604,28 +1616,28 @@
 "2026-12-27"
 ],
 "maths/sets-relations-and-functions": [
-"1ff1a7b0153d",
-"2026-12-27"
+"69aa4cf33f64",
+"2026-12-28"
 ],
 "maths/statistics": [
-"4d9264f6ff0b",
-"2026-12-27"
+"4656190cc4ac",
+"2026-12-28"
 ],
 "maths/straight-lines": [
 "dd9cfb104f65",
 "2026-12-27"
 ],
 "maths/three-dimensional-geometry": [
-"b2714c5e9347",
-"2026-12-27"
+"6d057254a03c",
+"2026-12-28"
 ],
 "maths/trigonometry": [
 "c7a7b1dac1e8",
 "2026-12-27"
 ],
 "maths/vectors": [
-"f5bee4b93fb6",
-"2026-12-27"
+"a3b7b5d9f99d",
+"2026-12-28"
 ],
 "most-important/aieee": [
 "2c8bb670ead7",
@@ -1832,8 +1844,8 @@
 "2026-12-26"
 ],
 "q/assertion-if-then-reason-which-one-of-the-following-is-correct-dceb76": [
-"a45e5f96dc32",
-"2026-12-27"
+"1647eb196e57",
+"2026-12-28"
 ],
 "q/assertion-in-an-experiment-of-throwing-an-unbiased-die-for-any-two-events-and-6a6f44": [
 "6c73cad2e28a",
@@ -2248,8 +2260,8 @@
 "2026-12-26"
 ],
 "q/consider-the-graph-given-below-of-the-function-and-of-the-following-is-correct-556615": [
-"4e42ccbe75ef",
-"2026-12-27"
+"fa3953f419b8",
+"2026-12-28"
 ],
 "q/consider-the-matrices-and-if-matrices-and-are-such-the-diagonal-elements-of-is-c34622": [
 "b106ffc943c3",
@@ -2328,8 +2340,8 @@
 "2026-12-26"
 ],
 "q/considering-only-the-principal-values-of-the-inverse-trigonometric-functions-the-75af5f": [
-"27b0bd3a69d1",
-"2026-12-26"
+"f40001aa639e",
+"2026-12-28"
 ],
 "q/considering-only-the-principal-values-of-the-inverse-trigonometric-functions-the-d0eae2": [
 "88f6b5e12dcc",
@@ -2392,8 +2404,8 @@
 "2026-12-27"
 ],
 "q/die-is-thrown-three-times-if-the-first-throw-of-getting-as-sum-is-da6126": [
-"efc27b225286",
-"2026-12-27"
+"f804c3477205",
+"2026-12-28"
 ],
 "q/die-is-thrown-thrice-if-the-first-throw-is-as-the-total-sum-is-03708f": [
 "1db3ae9e9b89",
@@ -2464,8 +2476,8 @@
 "2026-12-27"
 ],
 "q/evaluate-int-dx-x-3-x-2-x-1-1da02d": [
-"18f49c649e27",
-"2026-12-27"
+"08972980c3a1",
+"2026-12-28"
 ],
 "q/evaluate-lim-x-0-sin-pi-cos-2-x-x-2-80e1c2": [
 "0bc43e7f9e98",
@@ -2516,16 +2528,16 @@
 "2026-12-27"
 ],
 "q/find-the-equation-of-the-tangent-to-the-curve-at-b05e1e": [
-"41233b234184",
-"2026-12-27"
+"96bd28a7ac81",
+"2026-12-28"
 ],
 "q/find-the-foot-of-perpendicular-from-the-point-to-given-point-to-the-line-a00dbb": [
-"4ae033ff7c5a",
-"2026-12-27"
+"f7027e94fc22",
+"2026-12-28"
 ],
 "q/find-the-general-solution-for-the-following-differential-equation-d321d1": [
-"664c17ce5c7c",
-"2026-12-27"
+"10b7b6a06e49",
+"2026-12-28"
 ],
 "q/find-the-general-solution-of-the-following-differential-equation-4b995f": [
 "99ba679a2279",
@@ -2568,8 +2580,8 @@
 "2026-12-26"
 ],
 "q/football-club-purchased-footballs-manufactured-at-three-produced-in-mumbai-factory-22d598": [
-"b3830b4f1218",
-"2026-12-27"
+"d33083c01c0e",
+"2026-12-28"
 ],
 "q/for-all-twice-differentiable-functions-with-91b22f": [
 "bad03adb61ba",
@@ -2596,8 +2608,8 @@
 "2026-12-27"
 ],
 "q/for-any-three-vectors-and-statement-is-scalar-of-the-following-is-correct-cd1d43": [
-"5e4e5f22e3d5",
-"2026-12-27"
+"040613051aff",
+"2026-12-28"
 ],
 "q/for-any-two-events-and-which-of-the-following-from-the-options-given-below-937cd1": [
 "6d6533669188",
@@ -2740,8 +2752,8 @@
 "2026-12-27"
 ],
 "q/for-square-matrix-in-the-matrix-equation-which-following-statements-is-incorrect-f86c74": [
-"ede9a30793c1",
-"2026-12-27"
+"5b08c4a99443",
+"2026-12-28"
 ],
 "q/for-suitably-chosen-real-constant-let-function-be-defined-and-then-is-equal-to-7415ae": [
 "f4d047002f3d",
@@ -2984,8 +2996,8 @@
 "2026-12-26"
 ],
 "q/for-vector-and-then-is-equal-to-033120": [
-"577055379187",
-"2026-12-27"
+"ee4078ff92e9",
+"2026-12-28"
 ],
 "q/for-what-value-of-is-singular-matrix-23ff7f": [
 "20e6d2800a60",
@@ -2996,8 +3008,8 @@
 "2026-12-27"
 ],
 "q/for-what-values-of-is-the-function-invertible-also-find-the-inverse-function-8d96d1": [
-"13e18301b9a8",
-"2026-12-27"
+"7249852d8fda",
+"2026-12-28"
 ],
 "q/for-where-are-the-roots-of-the-equation-then-from-the-options-given-below-71b697": [
 "785df331704f",
@@ -3380,8 +3392,8 @@
 "2026-12-27"
 ],
 "q/if-and-are-matrices-of-same-order-then-is-bb90f7": [
-"c0a173104ff8",
-"2026-12-27"
+"bfa720dbf48c",
+"2026-12-28"
 ],
 "q/if-and-are-non-singular-matrices-of-order-then-from-the-options-given-below-7c7d6b": [
 "fc25921da3d8",
@@ -3504,8 +3516,8 @@
 "2026-12-27"
 ],
 "q/if-and-are-two-independent-events-such-that-and-calculate-7c9202": [
-"95567ef05be8",
-"2026-12-27"
+"0a5e1dc3a1ca",
+"2026-12-28"
 ],
 "q/if-and-are-two-independent-events-such-that-then-from-the-options-given-below-221270": [
 "4361a342420b",
@@ -3700,8 +3712,8 @@
 "2026-12-26"
 ],
 "q/if-and-then-the-unit-vector-in-the-direction-of-is-e82c3a": [
-"0ff4fbb4f36c",
-"2026-12-27"
+"e966d2d9d72a",
+"2026-12-28"
 ],
 "q/if-and-then-the-unit-vector-in-the-direction-of-is-equal-to-bdb33d": [
 "6339b51f538f",
@@ -5376,8 +5388,8 @@
 "2026-12-27"
 ],
 "q/if-then-find-the-value-of-84e111": [
-"6dc85a52ec06",
-"2026-12-27"
+"3c4f1fd5a4cd",
+"2026-12-28"
 ],
 "q/if-then-find-using-solve-the-system-of-linear-equation-given-below-c7d1b8": [
 "edf5b8f8a624",
@@ -5432,8 +5444,8 @@
 "2026-12-26"
 ],
 "q/if-then-prove-that-hence-solve-the-equation-7bed51": [
-"c8ee89ebdcbd",
-"2026-12-27"
+"f4e444bea9e3",
+"2026-12-28"
 ],
 "q/if-then-the-angle-between-and-is-equal-to-9c5379": [
 "4d6beb475dac",
@@ -5516,8 +5528,8 @@
 "2026-12-27"
 ],
 "q/if-then-the-value-of-is-0a11fe": [
-"4f4d02caf056",
-"2026-12-27"
+"f295563f0067",
+"2026-12-28"
 ],
 "q/if-then-the-value-of-is-122635": [
 "ffaff71693ce",
@@ -5540,8 +5552,8 @@
 "2026-12-27"
 ],
 "q/if-then-the-value-of-is-4e3bc7": [
-"a52b2ef18036",
-"2026-12-27"
+"5a1e6a10e7a6",
+"2026-12-28"
 ],
 "q/if-then-the-value-of-is-62e52d": [
 "e537e0850da9",
@@ -5568,8 +5580,8 @@
 "2026-12-27"
 ],
 "q/if-then-the-value-of-is-94f969": [
-"aec12c64315a",
-"2026-12-27"
+"b65573b1fcda",
+"2026-12-28"
 ],
 "q/if-then-the-value-of-is-ac81e9": [
 "0f9ebcd7c054",
@@ -5648,8 +5660,8 @@
 "2026-12-27"
 ],
 "q/if-then-the-values-of-are-e735f6": [
-"c851d3814d95",
-"2026-12-27"
+"9629f4319eb2",
+"2026-12-28"
 ],
 "q/if-then-what-is-at-equal-to-def56a": [
 "d93f47d8f086",
@@ -6016,8 +6028,8 @@
 "2026-12-26"
 ],
 "q/if-y-x-tan-x-show-that-cos-2-2-y-2-x-0-e8f0ca": [
-"495b4f97b57c",
-"2026-12-27"
+"5bf59278e812",
+"2026-12-28"
 ],
 "q/if-y-x-x-sin-x-then-dy-dx-eb4838": [
 "2b5ff0fa719a",
@@ -7184,8 +7196,8 @@
 "2026-12-26"
 ],
 "q/let-be-function-with-domain-then-the-domain-of-is-f4e9dd": [
-"302ab45c5beb",
-"2026-12-27"
+"8f9a91ca0780",
+"2026-12-28"
 ],
 "q/let-be-geometric-progression-of-positive-integers-such-that-what-is-the-value-of-3d5306": [
 "36e1b2d35a85",
@@ -8040,8 +8052,8 @@
 "2026-12-26"
 ],
 "q/let-if-and-denote-the-minimum-and-the-maximum-of-the-expression-respectively-then-782449": [
-"e8e3fe6d3b13",
-"2026-12-27"
+"61e46d1eb7be",
+"2026-12-28"
 ],
 "q/let-if-and-denote-the-number-of-points-where-respectively-then-is-equal-to-38ab19": [
 "e15f245d0dcc",
@@ -8272,8 +8284,8 @@
 "2026-12-26"
 ],
 "q/let-tan-1-y-tan-1-x-tan-1-x-2-then-y-is-29b42e": [
-"1301a2f72234",
-"2026-12-27"
+"4a5a8cbb213c",
+"2026-12-28"
 ],
 "q/let-the-angles-made-with-the-positive-axis-by-then-the-value-of-is-44a277": [
 "6e44644623b3",
@@ -8804,8 +8816,8 @@
 "2026-12-27"
 ],
 "q/manufacturing-company-produces-airtight-cylindrical-cylindrical-container-78fc77": [
-"754acba1430b",
-"2026-12-27"
+"36c44b543103",
+"2026-12-28"
 ],
 "q/match-each-entry-in-list-to-the-correct-entry-is-is-is-is-is-bb9df0": [
 "d23115b458b1",
@@ -9628,12 +9640,12 @@
 "2026-12-26"
 ],
 "q/prove-that-is-an-increasing-function-in-b422ea": [
-"4852f65bdff4",
-"2026-12-27"
+"eb31271f33aa",
+"2026-12-28"
 ],
 "q/prove-that-the-function-defined-by-is-bijective-function-83c30a": [
-"0fc75e59ca41",
-"2026-12-27"
+"253c64a61389",
+"2026-12-28"
 ],
 "q/pump-can-fill-tank-with-water-in-hours-because-the-water-of-the-tank-5e4f60": [
 "8311a8362c67",
@@ -9768,12 +9780,12 @@
 "2026-12-26"
 ],
 "q/school-conducted-an-inter-house-quiz-competition-the-attain-the-expected-score-of-d1e356": [
-"c51e84714cd0",
-"2026-12-27"
+"f7af8b5f29b0",
+"2026-12-28"
 ],
 "q/school-media-team-identifies-three-points-and-on-large-the-area-of-the-triangle-94b476": [
-"c58a337de8aa",
-"2026-12-27"
+"4a9820f59bc6",
+"2026-12-28"
 ],
 "q/school-runs-two-training-modules-for-sports-competition-average-training-hours-are-e20be3": [
 "191c0d147947",
@@ -10488,16 +10500,16 @@
 "2026-12-27"
 ],
 "q/the-derivative-of-with-respect-to-at-where-is-ce8d89": [
-"cb9356a7259f",
-"2026-12-27"
+"b55372e52135",
+"2026-12-28"
 ],
 "q/the-derivative-of-with-respect-to-is-330583": [
 "c93374950770",
 "2026-12-27"
 ],
 "q/the-derivative-of-with-respect-to-is-aa1a68": [
-"ca62abc2a410",
-"2026-12-27"
+"cb354448ba8d",
+"2026-12-28"
 ],
 "q/the-derivative-of-with-respect-to-where-is-a3ecc9": [
 "13a99e89abba",
@@ -10508,8 +10520,8 @@
 "2026-12-27"
 ],
 "q/the-differential-coefficient-of-with-respect-to-is-915dd4": [
-"08f759517725",
-"2026-12-27"
+"5074ef9389e9",
+"2026-12-28"
 ],
 "q/the-differential-equation-of-the-family-of-curves-where-and-are-parameters-is-41dd92": [
 "0cbc014109e7",
@@ -10684,8 +10696,8 @@
 "2026-12-27"
 ],
 "q/the-equation-sin-1-x-cos-1-x-sin-1-1-2-has-90d5bf": [
-"c72a158c02bb",
-"2026-12-27"
+"a58b2f067f07",
+"2026-12-28"
 ],
 "q/the-events-and-are-independent-among-three-events-and-what-is-the-value-of-da59ea": [
 "a165764359d8",
@@ -10712,8 +10724,8 @@
 "2026-12-26"
 ],
 "q/the-feasible-region-for-linear-programming-problem-is-of-the-objective-function-24dfdc": [
-"9ff9350517b9",
-"2026-12-27"
+"1d22cb67c730",
+"2026-12-28"
 ],
 "q/the-feasible-region-for-linear-programming-problem-is-shown-of-occurs-at-the-point-68771a": [
 "d7bde07ce869",
@@ -11048,8 +11060,8 @@
 "2026-12-26"
 ],
 "q/the-inverse-of-the-function-given-by-is-d3a81a": [
-"b8749cc65d7c",
-"2026-12-27"
+"83ce8ff1801c",
+"2026-12-28"
 ],
 "q/the-inverse-of-the-matrix-is-c7dab5": [
 "e9eea9e00f4f",
@@ -11480,8 +11492,8 @@
 "2026-12-26"
 ],
 "q/the-number-of-solutions-of-the-equation-with-is-d2e4b4": [
-"3e209622585b",
-"2026-12-27"
+"82926a30ea84",
+"2026-12-28"
 ],
 "q/the-number-of-solutions-of-where-is-equal-to-5ec568": [
 "047afd788b95",
@@ -11600,8 +11612,8 @@
 "2026-12-26"
 ],
 "q/the-plane-containing-the-point-and-the-line-is-7f560d": [
-"805e937394ef",
-"2026-12-27"
+"96c4ea5933a9",
+"2026-12-28"
 ],
 "q/the-point-at-which-the-function-given-by-is-continuous-is-are-2c382c": [
 "1f0f6dbba088",
@@ -11724,8 +11736,8 @@
 "2026-12-27"
 ],
 "q/the-principal-value-of-tan-1-sqrt-3-tan-1-1-is-f7084e": [
-"40f81aef57a3",
-"2026-12-27"
+"7c2ac8638c92",
+"2026-12-28"
 ],
 "q/the-probabilities-that-man-and-his-wife-live-after-wife-lives-after-years-is-43f559": [
 "28ed7d494e36",
@@ -11800,8 +11812,8 @@
 "2026-12-27"
 ],
 "q/the-probability-that-missile-hits-target-successfully-is-in-is-not-less-than-is-23bfbd": [
-"b6a0b4fced93",
-"2026-12-26"
+"a74a5b3eb7e1",
+"2026-12-28"
 ],
 "q/the-probability-that-student-is-not-swimmer-is-then-students-four-are-swimmers-is-81075d": [
 "0376dabf6296",
@@ -11972,8 +11984,8 @@
 "2026-12-27"
 ],
 "q/the-set-of-values-of-for-which-the-system-equations-gives-unique-solution-is-5884d9": [
-"5f1589fdc249",
-"2026-12-27"
+"46a81083630a",
+"2026-12-28"
 ],
 "q/the-set-of-values-of-satisfying-is-ca870e": [
 "186d466a2cde",
@@ -12512,8 +12524,8 @@
 "2026-12-27"
 ],
 "q/the-value-of-int-0-1-x-1-dx-is-39c31e": [
-"d19e6fe1b25a",
-"2026-12-27"
+"a7e745b5776f",
+"2026-12-28"
 ],
 "q/the-value-of-int-0-3-2-x-6-dx-is-ccd9b7": [
 "879f97aa985d",
@@ -12544,8 +12556,8 @@
 "2026-12-27"
 ],
 "q/the-value-of-int-cos-x-1-sin-x-2-sin-x-dx-is-29a3f6": [
-"be9b7fb9647d",
-"2026-12-27"
+"deb25e20bb18",
+"2026-12-28"
 ],
 "q/the-value-of-int-dx-1-sqrt-x-is-39853a": [
 "e6c87dba061f",
@@ -12648,12 +12660,12 @@
 "2026-12-27"
 ],
 "q/the-value-of-sin-1-12-13-cos-1-tan-1-63-16-is-3b8f17": [
-"e9b0e9bdad2e",
-"2026-12-27"
+"c2017e176fda",
+"2026-12-28"
 ],
 "q/the-value-of-sin-1-cos-sin-1-sqrt-3-2-is-82234c": [
-"7e2793f7c870",
-"2026-12-27"
+"ab652f7fc43d",
+"2026-12-28"
 ],
 "q/the-value-of-sin-10-sin-30-sin-50-sin-70-is-c08751": [
 "2bcf72e7eaf9",
@@ -12916,8 +12928,8 @@
 "2026-12-26"
 ],
 "q/three-forces-act-simultaneously-on-space-satellite-in-angle-between-the-forces-and-9d16a9": [
-"cc4e6ef1ab0c",
-"2026-12-27"
+"f1c6f42b9c55",
+"2026-12-28"
 ],
 "q/three-partners-ramesh-suresh-and-mahesh-shared-the-ratio-of-their-investments-is-e4ab2a": [
 "51652dbfbc9a",
@@ -13088,8 +13100,8 @@
 "2026-12-26"
 ],
 "q/water-treatment-plant-uses-large-cylindrical-storage-that-the-engineer-recorded-b9a54a": [
-"89e1145a50a9",
-"2026-12-27"
+"db222e071a92",
+"2026-12-28"
 ],
 "q/what-is-1-a-bc-a-3-1-a-3-c-3-equal-to-391c71": [
 "897c40c2896d",
@@ -13484,8 +13496,8 @@
 "2026-12-27"
 ],
 "question-papers": [
-"ff2117cd46f1",
-"2026-12-27"
+"c39417e5eb3c",
+"2026-12-28"
 ],
 "refund-policy": [
 "f5429d3b6d2a",
@@ -13532,8 +13544,8 @@
 "2026-12-27"
 ],
 "resources/questions-analysis": [
-"0e944ac5d4e7",
-"2026-12-27"
+"2c57e4bd65b6",
+"2026-12-28"
 ],
 "resources/questions-analysis/aieee": [
 "d3e772cf91eb",
@@ -13580,8 +13592,8 @@
 "2026-12-26"
 ],
 "resources/questions-analysis/isc": [
-"12da9f034f24",
-"2026-12-27"
+"ea59b0d0a616",
+"2026-12-28"
 ],
 "resources/questions-analysis/jee-advanced": [
 "e49d29efd89d",

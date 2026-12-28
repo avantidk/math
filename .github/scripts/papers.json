@@ -1368,6 +1368,18 @@
 "key": "Main-2024-4-Apr-2024-Shift-2-bbbacd"
 },
 {
+"ex": "ISC",
+"e": "ISC",
+"dir": "isc",
+"p": "2024",
+"y": 2024,
+"path": "isc/maths-2024",
+"head": "ISC Class 12 2024",
+"n": 22,
+"q": 54,
+"key": "ISC-2024-2024-c7c2b5"
+},
+{
 "ex": "IIT JAM",
 "e": "IIT JAM",
 "dir": "iit-jam",
@@ -1810,6 +1822,18 @@
 "n": 30,
 "q": 30,
 "key": "Main-2023-6-Apr-2023-Shift-2-ba6ae6"
+},
+{
+"ex": "ISC",
+"e": "ISC",
+"dir": "isc",
+"p": "2023",
+"y": 2023,
+"path": "isc/maths-2023",
+"head": "ISC Class 12 2023",
+"n": 22,
+"q": 54,
+"key": "ISC-2023-2023-1be728"
 },
 {
 "ex": "IIT JAM",
@@ -2962,6 +2986,18 @@
 "n": 120,
 "q": 120,
 "key": "NDA-2020-19-Apr-2020-NDA-I-II-98bbd6"
+},
+{
+"ex": "ISC",
+"e": "ISC",
+"dir": "isc",
+"p": "2020",
+"y": 2020,
+"path": "isc/maths-2020",
+"head": "ISC Class 12 2020",
+"n": 22,
+"q": 44,
+"key": "ISC-2020-2020-f6f541"
 },
 {
 "ex": "IIT JAM",

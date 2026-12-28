@@ -72,7 +72,7 @@ def rule_of(r, sch):
 
 def max_marks(rs, sch):
     if rs[0]['exam'] == 'CUET-UG': return 250.0 if rs[0]['year'] >= 2025 else 200.0   # 2023 and 2024: 15 + any 25 of 35 = 40 answers
-    if rs[0]['exam'] == 'ISC': return 80.0   # Section A 65 + Section B or C 15
+    if rs[0]['exam'] == 'ISC': return 80.0 if rs[0]['year'] >= 2023 else 100.0   # Section A 65 + Section B or C 15; the 2020 pattern: 80 + 20
     tot, cnt, seen = 0, {}, set()
     for r in rs:
         k = re.sub(r'(Q\d+)[AB]$', r'\1', r['id']) if r['exam'] == 'CBSE' else r['id']
@@ -266,7 +266,7 @@ def paper_page(p, allp, slug_of, free):
     M = 'Mathematics' if jam else 'Maths'; nq = p['n']
     title = B.pick_title(f'{p["head"]} {M} Question Paper & Answer Key', f'{p["head"]} {M} Paper with Answer Key', f'{p["head"]} {M} Paper & Answers', f'{p["head"]} {M} Question Paper', f'{p["head"]} {M} Paper')
     mk = f'{num(p["max"])} marks' if p['max'] else ''
-    desc = B.compose(f'{p["head"]} {M} question paper with answer key: all {nq} questions on one page{", " + mk if mk else ""}.', 'Read it free, download the PDF or take ' + ('its MCQs' if p['mcq'] else 'it') + ' as a timed test.', 'No login needed to read.', 'Solutions included.')
+    desc = B.compose(f'{p["head"]} {M} question paper with answer key: all {nq} questions on one page{", " + mk if mk else ""}.', 'Read it free and download the PDF.' if p['written'] and not p['mcq'] else 'Read it free, download the PDF or take ' + ('its MCQs' if p['mcq'] else 'it') + ' as a timed test.', 'No login needed to read.', 'Solutions included.')
     if len(desc) < B.DESC_MIN: desc = B.compose(desc, 'Step-by-step solution of every question.')
     hub = f'{d}/maths-question-papers'
     if p['written'] and not p['mcq']: go = ''
