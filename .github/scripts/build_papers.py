@@ -5,7 +5,7 @@
 
 <work folder> = copies from the private bucket / database (never committed): papers/<key>.json, qb/data/figures.json and marking.json (the paper_marking rows).
 Writes /<exam>/maths-<...>.html (the paper: heading, time, marks, instructions, sections, questions in their own order, answer key at the end, short analysis),
-/<exam>/maths-question-papers.html (the list of one exam), /question-papers.html (all exams), .github/scripts/papers.json (light facts read by build_seo.py)
+/exams/<exam>/math-pyps.html (the list of one exam), .github/scripts/papers.json (light facts read by build_seo.py)
 and the sitemaps again. Run it AFTER build_questions.py (the pages link to the /q/ pages of the questions) and BEFORE the last build_seo.py.
 A page holds NO worked solutions and never a practice question; PDFs with solutions, practice questions and handouts are Premium.
 IIT JAM has its own syllabus: its pages never link to the JEE / school chapter pages."""
@@ -140,7 +140,7 @@ def analysis(rs):
 def ch_link(code, name, exam):
     if exam == 'IIT JAM': return E(name)
     stat = EXAMS[exam][2]; d = B.book(stat)['chapters'].get(code) if stat in B.STATS else None
-    return f'<a href="/{B.ANA}/{EXAMS[exam][3]}/{B.ANY_SLUG[code]}">{E(name)}</a>' if d and code in B.ANY_SLUG else E(name)
+    return f'<a href="/exams/{EXAMS[exam][0]}/math-pyqs/{B.ANY_SLUG[code]}">{E(name)}</a>' if d and code in B.ANY_SLUG else E(name)
 
 
 def full_names():
@@ -268,7 +268,7 @@ def paper_page(p, allp, slug_of, free):
     mk = f'{num(p["max"])} marks' if p['max'] else ''
     desc = B.compose(f'{p["head"]} {M} question paper with answer key: all {nq} questions on one page{", " + mk if mk else ""}.', 'Read it free and download the PDF.' if p['written'] and not p['mcq'] else 'Read it free, download the PDF or take ' + ('its MCQs' if p['mcq'] else 'it') + ' as a timed test.', 'No login needed to read.', 'Solutions included.')
     if len(desc) < B.DESC_MIN: desc = B.compose(desc, 'Step-by-step solution of every question.')
-    hub = f'{d}/maths-question-papers'
+    hub = f'exams/{d}/math-pyps'
     if p['written'] and not p['mcq']: go = ''
     elif p['key'] in free: go = f'<a class="sb sb-gold sb-lg" href="{free[p["key"]]}">{f"Take the {p['mcq']} MCQs as a test, free" if p["mcq"] else "Take it as a timed test, free"}</a>'
     else:
@@ -290,9 +290,9 @@ def paper_page(p, allp, slug_of, free):
     elif ex == 'ISC': who = 'Every answer is worked out by us. CISCE does not print an answer key with the paper: this key has not been compared with an official one.'
     else: who = 'Every question was worked out again by us and compared with the official or published answer key. Where a key is clearly wrong, the page of that question says so.'
     prem = 'A PDF of the paper <b>with full solutions</b>, practice questions, DPPs and handouts are part of Premium.'
-    links = [] if jam else [f'<a href="/{B.ANA}/{sl}">{name} chapter-wise analysis</a>'] + ([f'<a href="/exams/{sl}">{name}: {"pattern, marks" if ex in ("CBSE", "ISC") else "pattern, cutoff"} and dates</a>'])
-    links = [f'<a href="/{hub}">All {name} maths question papers</a>', '<a href="/question-papers">Question papers of every exam</a>'] + links
-    crumbs = f'<a href="/">Home</a> &rsaquo; <a href="/question-papers">Question papers</a> &rsaquo; <a href="/{hub}">{E(name)}</a> &rsaquo; <span aria-current="page">{E(p["when"])}</span>'
+    links = [] if jam else [f'<a href="/exams/{d}/math-pyqs">{name} chapterwise questions (PYQs)</a>'] + ([f'<a href="/exams/{d}">{name}: Basic Info</a>'])
+    links = [f'<a href="/{hub}">All {name} previous year papers (PYPs)</a>', '<a href="/math-pyps">Previous year papers of every exam</a>'] + links
+    crumbs = f'<a href="/">Home</a> &rsaquo; <a href="/math-pyps">Math PYPs</a> &rsaquo; <a href="/{hub}">{E(name)}</a> &rsaquo; <span aria-current="page">{E(p["when"])}</span>'
     body = f'''<section class="pg-hero"><div class="swrap"><nav class="pg-crumbs" aria-label="Breadcrumb">{crumbs}</nav><h1>{E(p["headl"])} {M} Question Paper</h1>
 <p class="qp-meta">{nq} questions{" &middot; " + mk if mk else ""}{" &middot; " + time_text(p) if time_text(p) else ""} &middot; with answer key</p></div></section>
 <div class="swrap pq-wrap"><main id="main">
@@ -308,7 +308,7 @@ def paper_page(p, allp, slug_of, free):
 </div>'''
     cu = f'{B.SITE}/{p["path"]}'
     ld = [{'@context': 'https://schema.org', '@type': 'LearningResource', 'name': title, 'url': cu, 'description': desc, 'inLanguage': B.LANG, 'learningResourceType': 'Question paper', 'isAccessibleForFree': True, 'about': 'Mathematics', 'isPartOf': {'@type': 'WebSite', 'name': 'अंक-IT Mathematics Dashboard', 'url': B.SITE + '/'}},
-          B.crumb_ld(('Home', '/'), ('Question papers', '/question-papers'), (name, '/' + hub), (p['when'], '/' + p['path']))]
+          B.crumb_ld(('Home', '/'), ('Math PYPs', '/math-pyps'), (name, '/' + hub), (p['when'], '/' + p['path']))]
     return Q.lean_page(title, desc, cu, body, ld, False)
 
 
@@ -347,7 +347,7 @@ def exam_hub(ex, allp):
     same = '' if len(ps) < 2 else f' The label compares a paper with our {len(ps)} {E(name)} papers: the easiest fifth are Easy, the toughest fifth Very tough.'
     e = next((x for x in B.ALL_EXAMS + [B.JAM] if x[2] == (sl or d)), None)
     old = {'AIEEE': ' AIEEE became JEE Main in 2013.', 'IIT': ' IIT-JEE became JEE Advanced in 2013.'}.get(ex, '')
-    rel = [('question-papers', 'Papers of every exam')] + ([] if jam else [(f'{B.ANA}/{sl}', f'{name} chapterwise questions')]) + [(f'marking-scheme/{d}', f'{name} marking scheme')] + ([] if jam else [(f'exams/{sl}', f'{name}: {"pattern, marks" if ex in ("CBSE", "ISC") else "pattern, cutoff"} and dates')])
+    rel = [('math-pyps', 'Papers of every exam')] + ([] if jam else [(f'exams/{d}/math-pyqs', f'{name} chapterwise questions (PYQs)')]) + [(f'exams/{d}/marking-scheme', f'{name} marking scheme')] + ([] if jam else [(f'exams/{d}', f'{name}: Basic Info')])
     main = f'''{B.res_tabs(e, 'pp')}
 <p class="pg-lead">{f"{len(ps)} {E(name)} {M} question papers" if len(ps) > 1 else f"The {E(name)} {M} question paper"}{" of " + yr if y0 == y1 else f" from {y0} to {y1}"}, {"each " if len(ps) > 1 else ""}on one page with its marking scheme and answer key.{old} Open {"a" if len(ps) > 1 else "the"} paper to read it, share it or save it as a PDF: no login needed.</p>
 {f'''<div class="know"><div><b>Try the latest {E(name)} paper as a real test</b><span>With the clock, your score and full solutions at the end. No login needed.</span></div><a class="know-btn" href="/free-paper/{logo}">{B.BOOK}Start the free paper{B.ARROW}</a></div>'''}
@@ -357,12 +357,12 @@ def exam_hub(ex, allp):
 {ana}
 {B.related("/", *rel)}'''
     if not jam: main += '\n' + B.cta(2, f'Practise {name} questions chapter-wise and take whole papers in exam format. Starting is free.', exam=e)
-    crumbs = f'<a href="/">Home</a> &rsaquo; <a href="/question-papers">Question papers</a> &rsaquo; <span aria-current="page">{E(name)}</span>'
-    path = f'{d}/maths-question-papers'
-    ld = [B.crumb_ld(('Home', '/'), ('Question papers', '/question-papers'), (name, '/' + path)),
+    crumbs = f'<a href="/">Home</a> &rsaquo; <a href="/math-pyps">Math PYPs</a> &rsaquo; <span aria-current="page">{E(name)}</span>'
+    path = f'exams/{d}/math-pyps'
+    ld = [B.crumb_ld(('Home', '/'), ('Math PYPs', '/math-pyps'), (name, '/' + path)),
           {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': title, 'url': f'{B.SITE}/{path}', 'description': desc, 'inLanguage': B.LANG,
            'mainEntity': {'@type': 'ItemList', 'numberOfItems': len(ps), 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': f'{p["head"]} {M}', 'url': f'{B.SITE}/{p["path"]}'} for i, p in enumerate(ps)]}}]
-    return path, B.page(title, desc, f'{B.SITE}/{path}', B.band(crumbs, f'{E(name)}: {M if jam else "Math"} Paperwise Questions (PYPs) {yr}') + '\n' + B.grid(main, 2, sl or None), 2, ld)
+    return path, B.page(title, desc, f'{B.SITE}/{path}', B.band(crumbs, f'{E(name)}: {M if jam else "Math"} Previous Year Papers (PYPs) {yr}') + '\n' + B.grid(main, 2, sl or None), 2, ld, wide=True)
 
 
 def main(work):
@@ -376,10 +376,9 @@ def main(work):
     exs = [e for e in EXAMS if any(p['exam'] == e for p in allp)]
     for ex in exs:
         path, h = exam_hub(ex, allp); B.write(path + '.html', h); d = EXAMS[ex][0]
-        B.write(f'{d}/index.html', B.redirect_page(path, 1, f'{EXAMS[ex][1]} Maths Question Papers'))
-        keep = {p['path'] for p in allp if p['exam'] == ex} | {path}
+        keep = {p['path'] for p in allp if p['exam'] == ex}   # the redirect maths-question-papers in this folder is build_seo.py's
         for fn in os.listdir(d):
-            if fn.endswith('.html') and f'{d}/{fn[:-5]}' not in keep: print('removed old page', f'{d}/{fn}'); os.remove(f'{d}/{fn}')
+            if fn.startswith('maths-') and fn != 'maths-question-papers.html' and fn.endswith('.html') and f'{d}/{fn[:-5]}' not in keep: print('removed old page', f'{d}/{fn}'); os.remove(f'{d}/{fn}')
     rows = [{'ex': EXAMS[p['exam']][2] or p['exam'], 'e': p['exam'], 'dir': EXAMS[p['exam']][0], 'p': p['rs'][0]['paper'], 'y': p['y'], 'path': p['path'], 'head': p['head'], 'n': p['n'], 'q': len(p['rs']), 'L1': p['L1'], 'L2': p['L2'], 'L3': p['L3'], 'key': p['key']} for p in allp]
     json.dump(rows, open(B.PAPERS_FILE, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     B.PAPERS[:] = rows; Q.sitemap([], Q.load_manifest()); B.stamp_sitemaps()

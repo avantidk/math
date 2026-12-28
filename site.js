@@ -97,7 +97,9 @@
         if (u.hash || u.search) return;
         var base = u.pathname.replace(/index\.html$/, '');
         if (base === '/' ) return;
-        if (path === base || path.indexOf(base) === 0 || (a.parentNode.classList.contains('rel') && /^\/(resources|syllabus|marking-scheme|question-papers|chapter-weightage)(\/|$)|\/maths-/.test(path))) mark(a);   /* .rel = Resources: its pages have several addresses */
+        var rel = a.parentNode.classList.contains('rel');   /* .rel = Resources: its pages have several addresses; /exams/<exam> (Basic Info) belongs to Exams */
+        var sub = /^\/exams\/[a-z-]+\/(math-py|syllabus|marking-scheme)/.test(path);
+        if (path === base || (path.indexOf(base + '/') === 0 && !sub) || (rel && (sub || /^\/(resources|maths|math-pyqs|math-pyps|syllabus|marking-scheme|chapter-weightage)(\/|$)|^\/[a-z-]+\/maths-/.test(path)))) mark(a);
       });
     })();
     /* phone menu: closes when you click anywhere else, press Escape, or choose a link */

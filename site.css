@@ -716,7 +716,7 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:76px}
 .pw-y > summary:hover { background: #f6f8fd; border-radius: 14px; }
 
 /* Resources menu: five rows with an icon (owner, 28 Dec 2026, v1274) */
-.pn-res { width: 390px; gap: 2px; padding: 10px; }
+.pn-res { width: 440px; gap: 2px; padding: 10px; }
 .pn-in a.rm { flex-direction: row; align-items: center; gap: 13px; padding: 9px 12px 9px 9px; }
 .rm i { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; } .rm span { display: flex; flex-direction: column; gap: 2px; min-width: 0; white-space: nowrap; }
 .pn-in a.rm b { font-size: 15px; line-height: 1.3; } .pn-in a.rm small { font-size: 13px; line-height: 1.35; font-weight: 400; }
@@ -978,4 +978,27 @@ html.qp-pop-on{overflow:hidden}
 .yrs button[aria-pressed=true]{border-color:var(--navy);background:var(--navy);color:#fff}
 .pq-t .lvbar { width: 72px; } .pq-t td, .pq-t th { padding-left: 11px; padding-right: 11px; } .gd-tiles b.lv3 { font-size: 18px; line-height: 29px; white-space: nowrap; }
 /* past papers in the full width of the screen (owner's order, 28 Dec 2026, v1275); only on the screen: the PDF and the print keep their A4 design */
-@media screen and (min-width:981px) { body:has(.pq-sheet) .swrap { max-width: none; padding-left: clamp(20px, 2.4vw, 56px); padding-right: clamp(20px, 2.4vw, 56px); } }
+@media screen and (min-width:981px) { body:is(.pg-wide, :has(.pq-sheet)) .swrap { max-width: none; padding-left: clamp(20px, 2.4vw, 56px); padding-right: clamp(20px, 2.4vw, 56px); } }
+/* exam pages, chapter pages and lists in the full width too (owner's order, 28 Dec 2026, v1276): long sentences keep a readable length */
+@media screen and (min-width:981px) { .pg-wide .pg-main > p, .pg-wide .pg-main .gd-sec p, .pg-wide .pg-main > ul:not([class]) { max-width: 105ch; } }
+/* questions of a chapter with the exam as a filter (chq.js) */
+.cq { margin: 40px 0 10px; scroll-margin-top: 80px; } .pg-main .cq > h2 { margin-top: 0; }
+.cq-ex { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 12px; }
+.cq-ex button { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 7px 14px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--navy); font: 600 14.5px var(--body); cursor: pointer; }
+.cq-ex button img { width: 24px; height: 24px; object-fit: contain; border-radius: 5px; background: #fff; } .cq-ex button small { font-size: 12.5px; font-weight: 600; color: var(--mute); }
+.cq-ex button:hover { border-color: var(--blue); background: #f4f7ff; } .cq-ex button[aria-pressed=true] { border-color: var(--navy); background: var(--navy); color: #fff; } .cq-ex button[aria-pressed=true] small { color: #cdd8f6; }
+.cq-f { display: flex; flex-wrap: wrap; gap: 10px; } .cq-f[hidden] { display: none; }
+.cq-f label { display: flex; flex-direction: column; gap: 4px; font: 600 13px var(--body); color: var(--mute); min-width: 0; } .cq-f .cq-ft { flex: 0 1 420px; }
+.cq-f select { width: 100%; min-width: 140px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 11px; background: #fff; color: var(--navy); font: 600 16px var(--body); text-overflow: ellipsis; }
+.pg-main .cq-n { margin: 14px 0 10px; font-weight: 600; font-size: 14.5px; color: var(--mute); }
+.pg-main .cq-l { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin: 0 0 18px; padding: 0; list-style: none; }
+.pg-main .cq-i { margin: 0; padding: 16px 20px 18px; border: 1px solid var(--line); border-radius: 16px; background: #fff; outline: 0; }
+.cq-m { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid var(--line); font-size: 14px; } .cq-no { font-size: 16px; color: var(--navy); } .cq-p { font-weight: 600; color: var(--blue); } .cq-m .cq-t { color: var(--mute); }
+.cq-m .lv-1 { background: #dff3e8; color: #17794a; } .cq-m .lv-2 { background: #fdf0cf; color: #8a6200; } .cq-m .lv-3 { background: #fbd5da; color: #b0182c; }
+.pg-main .cq-al { margin: -4px 0 10px; font-size: 13.5px; color: var(--mute); } .pg-main .cq-w { margin: 0; min-height: 90px; color: var(--mute); }
+.cq-i .qp-q { color: var(--ink); line-height: 1.7; overflow-wrap: anywhere; } .cq-i .qp-q img, .cq-s img { max-width: 100%; height: auto; }
+.cq-a { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 14px; } .cq-a a { font-weight: 600; font-size: 14.5px; text-decoration: none; }
+.cq-i button { min-height: 42px; padding: 8px 16px; border: 1px solid var(--navy); border-radius: 11px; background: #fff; color: var(--navy); font: 600 14.5px var(--body); cursor: pointer; } .cq-i button:hover { background: var(--navy); color: #fff; }
+.cq-s { margin-top: 14px; padding: 14px 18px; border-radius: 12px; background: var(--bg); line-height: 1.7; overflow-wrap: anywhere; } .cq-more { cursor: pointer; border: 0; } .cq-more[hidden] { display: none; }
+@media (max-width: 640px) { .cq-ex button { padding: 7px 11px; font-size: 14px; } .cq-f label { flex: 1 1 130px; } .cq-f .cq-ft { flex: 1 1 100%; order: 3; } .pg-main .cq-i { padding: 14px 14px 16px; } .cq-s { padding: 12px 13px; } .cq-more { width: 100%; } }
+.cq-i span:has(> .katex-display) + br, .cq-i .katex-display + br, .cq-i .qp-fig + br, .cq-i br:has(+ .qp-fig) { display: none; }

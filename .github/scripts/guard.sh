@@ -66,6 +66,18 @@ for f in maths/*.html; do
   [ "$(grep -o 'href="/q/[^"]*"' "$f" | sort -u | wc -l)" -le 10 ] || bad "$f links to more than 10 question pages."
 done
 
+# The question lists of the chapter pages (maths/list, chapter_lists.py; owner's order, 28 Dec 2026): only addresses of public past-paper pages that exist, never a practice question.
+python3 - <<'PY' || bad "a chapter question list is wrong: run chapter_lists.py (see above)."
+import json, glob, os, sys
+man = {k for k in json.load(open('.github/scripts/q-manifest.json'))}; no = []
+for f in glob.glob('maths/list/*.json'):
+    d = json.load(open(f)); n = len(json.load(open('bank/pyq/' + os.path.basename(f)))); x = [r[0] for r in d['r'] if r[0] not in man or not os.path.exists(f'q/{r[0]}.html')]
+    if x: no.append(f'{f}: {len(x)} questions without a page, for example {x[0]}')
+    if n != len(d['r']): no.append(f'{f} has {len(d["r"])} questions, the bank {n}')
+if len(glob.glob('maths/list/*.json')) != 24: no.append('maths/list must hold the 24 chapters')
+print('\n'.join(no)); sys.exit(1 if no else 0)
+PY
+
 # Question paper pages (/<exam>/maths-..., build_papers.py; owner's order, 26 Dec 2026): the third place where a public page may hold a list of questions, and
 # only of PAST PAPERS: a paper must be listed in papers.json, holds no worked solution and nothing of the practice bank or the handouts.
 python3 - <<'PY' || bad "a question paper page breaks the rules (see above)."
@@ -73,11 +85,13 @@ import json, re, os, sys, glob
 P = json.load(open('.github/scripts/papers.json')); known = {x['path'] + '.html' for x in P}; no = []
 for d in sorted({x['dir'] for x in P} | {'jee-main', 'jee-advanced', 'iit-jee', 'aieee', 'kcet', 'nda', 'iat', 'cuet-ug', 'cbse', 'isc', 'iit-jam'}):
     for f in glob.glob(d + '/*.html'):
-        h = open(f, encoding='utf-8').read(); hub = f.endswith('/maths-question-papers.html')
+        h = open(f, encoding='utf-8').read(); hub = f.endswith('/maths-question-papers.html')   # only a redirect since v1276
         if f not in known and not hub: no.append(f + ' is not a known past paper')
         if hub and 'class="pq-q"' in h: no.append(f + ' holds questions')
         if 'qp-sol' in h or '{{sol' in h: no.append(f + ' holds a worked solution')
         if re.search(r'\b(CG|BB|AL)-\d|nonpyq|sol-np|handouts/|"/np/', h): no.append(f + ' names practice content')
+for f in glob.glob('exams/*/math-pyps.html'):   # the list of an exam's papers: titles only
+    if 'class="pq-q"' in open(f, encoding='utf-8').read(): no.append(f + ' holds questions')
 no += [f + ' is missing' for f in known if not os.path.exists(f)]
 print('\n'.join(no)); sys.exit(1 if no else 0)
 PY

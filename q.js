@@ -7,6 +7,11 @@
     var h = document.querySelector('header.sh'), f = document.querySelector('footer.sf');
     if (h) { h.insertAdjacentHTML('beforebegin', c.h); h.remove(); }
     if (f) { f.insertAdjacentHTML('beforebegin', c.f); f.remove(); }
+    /* question pages made before v1276 name the addresses of that time: the links go straight to the page of today */
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      var u = a.getAttribute('href'), n = u.replace(/^\/maths$/, '/math-pyqs').replace(/^\/resources\/questions-analysis\/([a-z-]+)/, function (m, e) { return '/exams/' + (e === 'cuet' ? 'cuet-ug' : e) + '/math-pyqs'; });
+      if (n !== u) a.setAttribute('href', n);
+    });
     window.dispatchEvent(new Event('avanti-chrome'));   /* site.js has usually run already: it sets up the new top bar and footer now */
   })();
   /* sidebar (owner's order, 26 Dec 2026): under the share icons the latest 10 papers of the exam and the 5 most important questions of all time */
@@ -22,7 +27,7 @@
         var li = mk('li'), a = mk('a', null, x[1]); a.href = '/' + x[0]; if (own && own.getAttribute('href') === a.getAttribute('href')) a.setAttribute('aria-current', 'true');   /* the paper this question is from */
         li.appendChild(a); ul.appendChild(li);
       });
-      more.href = '/' + d.d + '/maths-question-papers'; box.appendChild(ul); box.appendChild(more); w.appendChild(box);
+      more.href = '/exams/' + d.d + '/math-pyps'; box.appendChild(ul); box.appendChild(more); w.appendChild(box);
     }
     var card = mk('div', 'qp-card qp-wid'), ol = mk('ol', 'qp-wl'); card.appendChild(mk('h2', 'qp-h', '5 most important questions of all time'));
     (d.i || []).forEach(function (x) {
@@ -50,6 +55,19 @@
   }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   var CACHE = {};
+  function pageOf(slug) { return CACHE[slug] || (CACHE[slug] = fetch('/q/' + slug, { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).catch(function (e) { delete CACHE[slug]; throw e; })); }
+  /* for chq.js (chapter pages): the parts of one question from its own page, and the drawing of formulas and options */
+  window.AvantiQ = {
+    draw: drawMath,
+    get: function (slug) {
+      return pageOf(slug).then(function (html) {
+        var d = new DOMParser().parseFromString(html, 'text/html'), qc = d.querySelector('.qp-qc'), sol = d.querySelector('.qp-sol');
+        if (!qc) throw new Error('no question');
+        function kids(x, not) { return x ? [].filter.call(x.children, function (c) { return !c.matches(not); }).map(function (c) { return document.importNode(c, true); }) : []; }
+        return { q: kids(qc, 'h2,.qp-rep'), sol: kids(sol, 'h2') };
+      });
+    }
+  };
   function similarPop(btn) {
     var slug = btn.getAttribute('data-q'); if (!/^[a-z0-9-]+$/.test(slug || '')) return;
     var back = el('div', 'qp-pop-back'), box = el('div', 'qp-pop'), head = el('div', 'qp-pop-h'), body = el('div', 'qp-pop-b');
@@ -63,7 +81,7 @@
     function key(e) { if (e.key === 'Escape') shut(); }
     close.addEventListener('click', shut); back.addEventListener('click', function (e) { if (e.target === back) shut(); }); document.addEventListener('keydown', key);
     document.body.appendChild(back); document.documentElement.classList.add('qp-pop-on'); close.focus();
-    (CACHE[slug] || (CACHE[slug] = fetch('/q/' + slug, { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })))
+    pageOf(slug)
       .then(function (html) {
         var d = new DOMParser().parseFromString(html, 'text/html'), qc = d.querySelector('.qp-qc'), sol = d.querySelector('.qp-sol');
         if (!qc) throw new Error('no question');
@@ -78,7 +96,7 @@
         }
         drawMath(body);
       })
-      .catch(function () { delete CACHE[slug]; body.textContent = ''; body.appendChild(el('p', 'qp-pop-msg', 'Could not load this question. Check your connection and try again.')); });
+      .catch(function () { body.textContent = ''; body.appendChild(el('p', 'qp-pop-msg', 'Could not load this question. Check your connection and try again.')); });
   }
   document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.qp-repq'); if (b) { e.preventDefault(); similarPop(b); } });
   /* Question paper pages (/<exam>/maths-...): 15 to 120 questions, so the formulas are drawn in slices (the page stays usable on a phone), and

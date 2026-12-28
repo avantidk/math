@@ -1,5 +1,16 @@
 [
   {
+    "v": "1276",
+    "date": "28 Dec 2026",
+    "items": [
+      "One simple address for every exam: unkganit.com/exams/jee-main opens its Basic Info, and /exams/jee-main/math-pyqs, /math-pyps, /syllabus and /marking-scheme are its four subpages. The same for every other exam. All old links still work.",
+      "The five pages of an exam now have the same tabs: Basic Info, Chapterwise (PYQs), Paperwise (PYPs), Syllabus, Marking scheme.",
+      "New names: Math Chapterwise Previous Year Questions (PYQs) at /math-pyqs and Math Previous Year Papers (PYPs) at /math-pyps.",
+      "Chapter pages: first everything about the chapter, then all its past-paper questions with answers and solutions. Choose an exam, a year, a topic or a level.",
+      "Exam pages, chapter pages and the lists use the full width of the screen."
+    ]
+  },
+  {
     "v": "1275",
     "date": "28 Dec 2026",
     "items": [
