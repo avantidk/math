@@ -317,5 +317,6 @@
   window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { if (window.innerWidth === lastW) return; lastW = window.innerWidth; redo(); }, 250); });
   /* document.fonts says "loaded" also BEFORE the first formula has asked for its font: a formula measured then was too wide once the real font came in. Measure again after every font that arrives. */
   try { let f = null; document.fonts.addEventListener('loadingdone', () => { clearTimeout(f); f = setTimeout(redo, 60); }); } catch (e) { /* only a polish */ }
+  addCss();   /* at once: the room around fractions must not come in after a page has measured its text (it cut the options of the games) */
   window.AvantiMathFit = Object.freeze({ fit, prose });
 })();

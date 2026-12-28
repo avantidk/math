@@ -4,7 +4,7 @@
    after the last question wins; a level match goes to at most GOLD golden questions. */
 (function () {
 'use strict';
-const d = document, { h, save, scores } = window.AvantiGames, { TEAMS, kits, svg, snd, ac, tone, noise, text, maths, fitMaths, seen, deal, chapters, inCh, few } = window.AvantiKit, L = 'ABCD', WIN = window.TugScene.WIN, GOLD = 3, V = (/[?&]v=(\w+)/.exec(d.currentScript.src) || [])[1] || '';
+const d = document, { h, save, scores } = window.AvantiGames, { TEAMS, kits, svg, snd, ac, tone, noise, text, maths, fitMaths, keepFit, seen, deal, chapters, inCh, few } = window.AvantiKit, L = 'ABCD', WIN = window.TugScene.WIN, GOLD = 3, V = (/[?&]v=(\w+)/.exec(d.currentScript.src) || [])[1] || '';
 /* the computer: how often it is right, and when it answers (seconds) */
 const BOT = { easy: ['Easy', .5, 26, 48], medium: ['Medium', .7, 17, 36], hard: ['Hard', .88, 9, 23] };
 const S = { mode: 'teams', team: 'bg', an: '', bn: '', ca: '', cb: '', bot: 'medium', exam: '', ch: [], n: 10, sec: 60, next: 'auto' };
@@ -83,10 +83,11 @@ function play() {
 
   /* the largest letters with which question and options fit into the upper half */
   function fit() {
-    if (!stem.firstChild) return; const max = Math.min(up.clientWidth / 19, up.clientHeight / 8.2, 74), min = 15; let lo = min, hi = Math.max(min, max), ok = min;
+    if (!stem.firstChild) return; const max = Math.min(up.clientWidth / 19, up.clientHeight / 8.2, 74), min = innerHeight < 480 ? 11 : innerHeight < 700 || innerWidth < 480 ? 13 : 15; let lo = min, hi = Math.max(min, max), ok = min;
     const test = f => { card.style.fontSize = f + 'px'; if (window.AvantiOpts) window.AvantiOpts.layout(opts); return card.scrollHeight <= card.clientHeight + 1 && ![...card.querySelectorAll('.katex-html, .katex-display')].some(x => x.getBoundingClientRect().right > x.closest('.tg-stem, .tg-opt').getBoundingClientRect().right + 1); };
-    if (!test(hi)) { for (let n = 0; n < 7; n++) { const m = (lo + hi) / 2; if (test(m)) { ok = m; lo = m; } else hi = m; } if (!test(ok)) fitMaths(card); }
+    if (!test(hi)) { for (let n = 0; n < 7; n++) { const m = (lo + hi) / 2; if (test(m)) { ok = m; lo = m; } else hi = m; } if (!test(ok)) { fitMaths(card); if (card.scrollHeight > card.clientHeight + 1 && !root.classList.contains('tall')) { root.classList.add('tall'); scene.size(); fit(); } } }   /* a very long question gets more room */
   }
+  keepFit(card, fit);
   const draw = () => {
     ['a', 'b'].forEach(s => { sc[s].textContent = st[s].ok; const n = WIN - (s === 'a' ? -pos : pos); need[s].textContent = n <= 0 ? 'Won the rope' : n + (n > 1 ? ' pulls' : ' pull') + ' to win'; });
     qn.textContent = i < 0 ? '' : i >= N ? 'Golden question' : 'Question ' + (i + 1) + ' of ' + N; if (solo) ptsEl.textContent = pts + ' points';
@@ -99,7 +100,7 @@ function play() {
     if (over) return; next = 0; i++; const q = all[i]; seen.add(q[5]); st.a.out = st.b.out = false; left = lim; used = 0; tickAt = 6; opts.className = 'tg-opts'; card.scrollTop = 0;
     stem.innerHTML = text(q[2], true); opts.textContent = '';
     q[3].forEach((o, k) => { const x = h(solo ? 'button' : 'div', { class: 'tg-opt', type: solo ? 'button' : null, 'data-k': k, onclick: solo ? () => answer('a', k) : null }, h('i', { text: L[k] }), h('span', { html: text(o) })); opts.append(x); });
-    maths(card); ['a', 'b'].forEach(s => padB[s].forEach(b => { b.disabled = false; b.className = ''; })); pads.querySelectorAll('.tg-pad').forEach(p => p.classList.remove('out')); say(i >= N ? 'Level match! The next correct answer wins.' : '', 'gold'); draw(); fit();
+    if (root.classList.contains('tall')) { root.classList.remove('tall'); scene.size(); } maths(card); ['a', 'b'].forEach(s => padB[s].forEach(b => { b.disabled = false; b.className = ''; })); pads.querySelectorAll('.tg-pad').forEach(p => p.classList.remove('out')); say(i >= N ? 'Level match! The next correct answer wins.' : '', 'gold'); draw(); fit();
     if (d.fonts && d.fonts.status !== 'loaded') d.fonts.ready.then(() => { if (!over) fit(); });
     if (solo) { const b = BOT[S.bot], f = lim ? Math.min(1.25, lim / 60) : 1; bot = { at: (b[2] + Math.random() * (b[3] - b[2])) * f, ok: Math.random() < b[1] }; if (lim) bot.at = Math.min(bot.at, lim - 1.5); }
     live = true; time();

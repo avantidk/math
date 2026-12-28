@@ -4,7 +4,7 @@
    (half the time = double the lead); a wrong or late answer wins nothing. The largest total wins. Questions: games/l1.json. Picture: relay-scene.js. Saving: games.js. */
 (function () {
 'use strict';
-const d = document, { h, save, scores } = window.AvantiGames, { DRESS, dark, svg, snd, ac, tone, noise, text, maths, fitMaths, seen, deal, chapters, inCh, few } = window.AvantiKit, L = 'ABCD', V = (/[?&]v=(\w+)/.exec(d.currentScript.src) || [])[1] || '';
+const d = document, { h, save, scores } = window.AvantiGames, { DRESS, dark, svg, snd, ac, tone, noise, text, maths, fitMaths, keepFit, seen, deal, chapters, inCh, few } = window.AvantiKit, L = 'ABCD', V = (/[?&]v=(\w+)/.exec(d.currentScript.src) || [])[1] || '';
 const GAIN = 60, MOST = 20, LEGS = 4, PLACE = ['', '1st', '2nd', '3rd', '4th'];
 const HOUSE = [['Blue House', '#2563eb'], ['Green House', '#0c9a48'], ['Red House', '#d9202c'], ['Yellow House', '#f7c600']], JNV = ['Aravali House', 'Nilgiri House', 'Shivalik House', 'Udaigiri House'];
 /* the computer houses: how often they are right, and after how many seconds they answer */
@@ -88,6 +88,7 @@ function play() {
     const test = f => { card.style.fontSize = f + 'px'; if (window.AvantiOpts) window.AvantiOpts.layout(opts); return card.scrollHeight <= card.clientHeight + 1 && ![...card.querySelectorAll('.katex-html, .katex-display')].some(x => x.getBoundingClientRect().right > x.closest('.tg-stem, .tg-opt').getBoundingClientRect().right + 1); };
     if (!test(hi)) { for (let n = 0; n < 7; n++) { const m = (lo + hi) / 2; if (test(m)) { good = m; lo = m; } else hi = m; } if (!test(good)) { fitMaths(card); if (card.scrollHeight > card.clientHeight + 1 && !root.classList.contains('tall')) { root.classList.add('tall'); scene.size(); fit(); } } }   /* a very long question gets more room */
   }
+  keepFit(card, fit);
   const ranks = () => sum.map(v => 1 + sum.filter(x => x > v + 1e-6).length);
   const draw = () => { const r = ranks(), any = sum.some(v => v); tile.forEach((t, k) => { t.m.textContent = m1(sum[k]); t.p.textContent = any ? PLACE[r[k]] : ''; t.box.classList.toggle('lead', any && r[k] === 1); }); };
   let drawn = 0; const time = () => { const n = performance.now(); if (live && n - drawn < 95 && left) return; drawn = n;   /* ten times a second is enough */ clock.textContent = lim ? Math.ceil(left) : '∞'; clock.style.setProperty('--p', (lim ? left / lim : 1).toFixed(3)); clock.classList.toggle('low', !!lim && left <= 5.5 && live); if (live) worth.textContent = '+' + m1(gain(used)); };

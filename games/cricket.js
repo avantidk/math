@@ -4,7 +4,7 @@
    the fielding team answers (CATCH seconds); a correct answer is a wicket, otherwise no run. The second team chases the score of the first. */
 (function () {
 'use strict';
-const d = document, { h, save, scores } = window.AvantiGames, { TEAMS, kits, svg, snd, ac, tone, noise, text, maths, fitMaths, seen, deal, chapters, inCh, few } = window.AvantiKit, L = 'ABCD', V = (/[?&]v=(\w+)/.exec((d.currentScript || {}).src) || [])[1] || '';
+const d = document, { h, save, scores } = window.AvantiGames, { TEAMS, kits, svg, snd, ac, tone, noise, text, maths, fitMaths, keepFit, seen, deal, chapters, inCh, few } = window.AvantiKit, L = 'ABCD', V = (/[?&]v=(\w+)/.exec((d.currentScript || {}).src) || [])[1] || '';
 const RUNS = [[.3, 6], [.55, 4], [.8, 2], [9, 1]], CATCH = 15, POINT = 5, WINPT = 25;
 const BOT = { easy: ['Easy', 1.3, 1.9], medium: ['Medium', 2, 2.8], hard: ['Hard', 3, 3.9] };   /* the computer's runs for each ball */
 const S = { mode: 'teams', team: 'bg', an: '', bn: '', ca: '', cb: '', bot: 'medium', exam: '', ch: [], ov: 2, wk: 3, sec: 60, next: 'auto' };
@@ -68,10 +68,11 @@ function play() {
   d.addEventListener('fullscreenchange', onFull); d.addEventListener('visibilitychange', onHide); window.addEventListener('resize', onSize); d.addEventListener('keydown', onKey);
   function leave(again) { over = true; cancelAnimationFrame(raf); scene.stop(); clearInterval(count); d.removeEventListener('fullscreenchange', onFull); d.removeEventListener('visibilitychange', onHide); window.removeEventListener('resize', onSize); d.removeEventListener('keydown', onKey); if (lock) lock.release().catch(() => {}); if (again !== true) full(false); root.remove(); d.documentElement.classList.remove('tg-open'); if (prev) prev.start(); scores(); }
   function fit() {   /* the largest letters with which question and options fit */
-    if (!stem.firstChild) return; const max = Math.min(card.clientWidth / 19, card.clientHeight / 6.6, 74), min = 15; let lo = min, hi = Math.max(min, max), ok = min;
+    if (!stem.firstChild) return; const max = Math.min(card.clientWidth / 19, card.clientHeight / 6.6, 74), min = innerHeight < 480 ? 11 : innerHeight < 700 || innerWidth < 480 ? 13 : 15; let lo = min, hi = Math.max(min, max), ok = min;
     const test = f => { card.style.fontSize = f + 'px'; if (window.AvantiOpts) window.AvantiOpts.layout(opts); return card.scrollHeight <= card.clientHeight + 1 && ![...card.querySelectorAll('.katex-html, .katex-display')].some(x => x.getBoundingClientRect().right > x.closest('.tg-stem, .tg-opt').getBoundingClientRect().right + 1); };
-    if (!test(hi)) { for (let n = 0; n < 7; n++) { const m = (lo + hi) / 2; if (test(m)) { ok = m; lo = m; } else hi = m; } if (!test(ok)) fitMaths(card); }
+    if (!test(hi)) { for (let n = 0; n < 7; n++) { const m = (lo + hi) / 2; if (test(m)) { ok = m; lo = m; } else hi = m; } if (!test(ok)) { fitMaths(card); if (card.scrollHeight > card.clientHeight + 1 && !root.classList.contains('tall')) { root.classList.add('tall'); scene.size(); fit(); } } }   /* a very long question gets more room */
   }
+  keepFit(card, fit);
   const ovs = n => (n / 6 | 0) + '.' + n % 6, runs = n => n + (n === 1 ? ' run' : ' runs'), balls = n => n + (n === 1 ? ' ball' : ' balls');
   const draw = () => {
     ['a', 'b'].forEach(s => { const x = st[s]; sc[s].textContent = !target && s === 'b' ? '–' : x.r + '/' + x.w; info[s].textContent = s === bat ? (innerWidth < 700 ? '' : 'Batting · ') + ovs(x.b) + ' of ' + S.ov + (S.ov > 1 ? ' overs' : ' over') : target ? 'Made ' + runs(x.r) : 'Fielding'; root.querySelector('.tg-side.' + s).classList.toggle('bat', s === bat); });
@@ -85,7 +86,7 @@ function play() {
   function ask() {
     if (over) return; next = 0; i++; const q = all[i % all.length]; seen.add(q[5]); turn = bat; left = lim; used = 0; tickAt = 6; opts.className = 'tg-opts'; card.scrollTop = 0; stem.innerHTML = text(q[2], true); opts.textContent = '';
     q[3].forEach((o, k) => opts.append(h(solo ? 'button' : 'div', { class: 'tg-opt', type: solo ? 'button' : null, onclick: solo ? () => answer('a', k) : null }, h('i', { text: L[k] }), h('span', { html: text(o) })))); maths(card); ['a', 'b'].forEach(s => padB[s].forEach(b => { b.className = ''; })); open(bat);
-    say(solo ? '' : T[bat].name + ' are batting. Answer fast for a six!', bat); draw(); fit(); if (d.fonts && d.fonts.status !== 'loaded') d.fonts.ready.then(() => { if (!over) fit(); }); live = true; time();
+    say(solo ? '' : T[bat].name + ' are batting. Answer fast for a six!', bat); draw(); if (root.classList.contains('tall')) { root.classList.remove('tall'); scene.size(); } fit(); if (d.fonts && d.fonts.status !== 'loaded') d.fonts.ready.then(() => { if (!over) fit(); }); live = true; time();
   }
   function answer(s, k) {
     if (!live || paused || over || s !== turn) return; const q = all[i % all.length], o = opts.children[k], good = k === q[4]; if (o.classList.contains('bad')) return; if (padB[s][k]) padB[s][k].className = good ? 'ok' : 'bad';

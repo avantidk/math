@@ -80,6 +80,11 @@ function maths(n) {
   if (window.renderMathInElement) try { window.renderMathInElement(n, { delimiters: [{ left: '\\[', right: '\\]', display: true }, { left: '\\(', right: '\\)', display: false }], throwOnError: false, strict: 'ignore', trust: false }); } catch (e) { /* the TeX text stays readable */ }
 }
 const fitMaths = n => { if (window.AvantiMathFit) try { window.AvantiMathFit.fit(n); } catch (e) { /* only a polish */ } };
+/* the question must ALWAYS fit into its card: whenever something in it grows after the letters were chosen (a font arrives, spacing changes), choose them again */
+function keepFit(card, fit) {
+  const kids = [...card.children]; let raf = 0; const look = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { if (kids.every(x => x.isConnected) && card.scrollHeight > card.clientHeight + 1) fit(); }); };
+  if (window.ResizeObserver) { const ro = new ResizeObserver(look); kids.forEach(x => ro.observe(x)); ro.observe(card); }
+}
 
 const seen = new Set();   /* questions already used on this visit come last */
 function deal(p, n) {
@@ -136,5 +141,5 @@ function stand(s0, s1, w, h, d, strip, title) {
 /* the picture of a person who is not needed any more (key = name + colour) */
 const undye = k => { delete dyed[k]; const i = order.indexOf(k); if (i >= 0) order.splice(i, 1); };
 const dark = c => c !== '#f7c600';   /* white letters on this shirt colour? */
-window.AvantiKit = { DRESS, dark, undye, TEAMS, sides, kits, chapters, inCh, few, skin, svg, snd, ac, tone, noise, text, maths, fitMaths, seen, deal, clamp, lerp, mod, mixc, rnd, canvas, img, dye, play, speed, stand };
+window.AvantiKit = { DRESS, dark, undye, TEAMS, sides, kits, chapters, inCh, few, skin, svg, snd, ac, tone, noise, text, maths, fitMaths, keepFit, seen, deal, clamp, lerp, mod, mixc, rnd, canvas, img, dye, play, speed, stand };
 })();
