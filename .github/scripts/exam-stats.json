@@ -2066,13 +2066,20 @@
      "L3": 1
     },
     "by_topic": {
-     "Adjoint and Inverse of a Square Matrix": 4,
-     "Algebra of Matrices": 8,
-     "Determinant of a Square Matrix": 3,
-     "Properties of Determinants": 9,
-     "Special Matrices": 4,
-     "System of Linear Equations": 7,
-     "System of Simultaneous Linear Equations": 1
+     "Addition, Multiplication and Polynomial Matrix Equations": 6,
+     "Adjoint and Its Properties": 1,
+     "Cayley-Hamilton Type Relations (A² + aA + bI = O)": 1,
+     "Counting Matrices With Given Entries": 1,
+     "Determinant of a Product, Power or Multiple of a Matrix": 2,
+     "Determinants as Functions: Equations, Maximum, Derivative": 1,
+     "Homogeneous Systems and Non-Trivial Solutions": 4,
+     "Inverse of a Matrix": 2,
+     "Matrix Equations AX = B": 1,
+     "Orthogonal, Idempotent, Involutory and Nilpotent Matrices": 4,
+     "Powers of a Matrix": 1,
+     "Properties of Determinants": 8,
+     "System of Equations: Unique, No or Infinitely Many Solutions": 3,
+     "Transpose, Symmetric and Skew-Symmetric Matrices": 1
     },
     "by_year": {
      "2003": 4,
@@ -2150,43 +2157,85 @@
     },
     "questions": 36,
     "topics_lv": {
-     "Adjoint and Inverse of a Square Matrix": {
+     "Addition, Multiplication and Polynomial Matrix Equations": {
       "L1": 4,
+      "L2": 2,
+      "L3": 0,
+      "n": 6
+     },
+     "Adjoint and Its Properties": {
+      "L1": 1,
       "L2": 0,
+      "L3": 0,
+      "n": 1
+     },
+     "Cayley-Hamilton Type Relations (A² + aA + bI = O)": {
+      "L1": 1,
+      "L2": 0,
+      "L3": 0,
+      "n": 1
+     },
+     "Counting Matrices With Given Entries": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Determinant of a Product, Power or Multiple of a Matrix": {
+      "L1": 1,
+      "L2": 1,
+      "L3": 0,
+      "n": 2
+     },
+     "Determinants as Functions: Equations, Maximum, Derivative": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Homogeneous Systems and Non-Trivial Solutions": {
+      "L1": 1,
+      "L2": 3,
       "L3": 0,
       "n": 4
      },
-     "Algebra of Matrices": {
-      "L1": 5,
+     "Inverse of a Matrix": {
+      "L1": 2,
+      "L2": 0,
+      "L3": 0,
+      "n": 2
+     },
+     "Matrix Equations AX = B": {
+      "L1": 1,
+      "L2": 0,
+      "L3": 0,
+      "n": 1
+     },
+     "Orthogonal, Idempotent, Involutory and Nilpotent Matrices": {
+      "L1": 1,
       "L2": 3,
       "L3": 0,
-      "n": 8
+      "n": 4
      },
-     "Determinant of a Square Matrix": {
-      "L1": 1,
-      "L2": 2,
+     "Powers of a Matrix": {
+      "L1": 0,
+      "L2": 1,
       "L3": 0,
-      "n": 3
+      "n": 1
      },
      "Properties of Determinants": {
       "L1": 2,
-      "L2": 6,
+      "L2": 5,
       "L3": 1,
-      "n": 9
+      "n": 8
      },
-     "Special Matrices": {
-      "L1": 1,
-      "L2": 3,
+     "System of Equations: Unique, No or Infinitely Many Solutions": {
+      "L1": 2,
+      "L2": 1,
       "L3": 0,
-      "n": 4
+      "n": 3
      },
-     "System of Linear Equations": {
-      "L1": 3,
-      "L2": 4,
-      "L3": 0,
-      "n": 7
-     },
-     "System of Simultaneous Linear Equations": {
+     "Transpose, Symmetric and Skew-Symmetric Matrices": {
       "L1": 1,
       "L2": 0,
       "L3": 0,
@@ -2315,13 +2364,17 @@
      "L3": 0
     },
     "by_topic": {
-     "Continuity": 5,
-     "Differentiability": 9,
-     "Differentiation Using Logarithm": 3,
-     "Differentiation of Composite Functions (Chain Rule)": 2,
-     "Differentiation of Implicit Functions": 2,
-     "Higher Order Derivatives": 2,
-     "Types of Discontinuity": 1
+     "Continuity at a Point": 2,
+     "Differentiability at a Point": 5,
+     "Differentiable Functions Satisfying a Functional Equation": 1,
+     "Finding Constants for Continuity": 3,
+     "Finding Constants for Differentiability": 1,
+     "Implicit Differentiation": 2,
+     "Logarithmic Differentiation": 3,
+     "Number of Points of Non-Differentiability (Modulus, [x], max-min)": 2,
+     "Points and Types of Discontinuity": 1,
+     "Product, Quotient and Chain Rule": 2,
+     "Second Order Derivatives and Proving a Differential Relation": 2
     },
     "by_year": {
      "2002": 3,
@@ -2406,47 +2459,71 @@
     },
     "questions": 24,
     "topics_lv": {
-     "Continuity": {
+     "Continuity at a Point": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
+     },
+     "Differentiability at a Point": {
       "L1": 1,
       "L2": 4,
       "L3": 0,
       "n": 5
      },
-     "Differentiability": {
-      "L1": 2,
-      "L2": 7,
+     "Differentiable Functions Satisfying a Functional Equation": {
+      "L1": 0,
+      "L2": 1,
       "L3": 0,
-      "n": 9
+      "n": 1
      },
-     "Differentiation Using Logarithm": {
+     "Finding Constants for Continuity": {
+      "L1": 1,
+      "L2": 2,
+      "L3": 0,
+      "n": 3
+     },
+     "Finding Constants for Differentiability": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Implicit Differentiation": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
+     },
+     "Logarithmic Differentiation": {
       "L1": 0,
       "L2": 3,
       "L3": 0,
       "n": 3
      },
-     "Differentiation of Composite Functions (Chain Rule)": {
-      "L1": 0,
-      "L2": 2,
+     "Number of Points of Non-Differentiability (Modulus, [x], max-min)": {
+      "L1": 1,
+      "L2": 1,
       "L3": 0,
       "n": 2
      },
-     "Differentiation of Implicit Functions": {
-      "L1": 0,
-      "L2": 2,
-      "L3": 0,
-      "n": 2
-     },
-     "Higher Order Derivatives": {
-      "L1": 0,
-      "L2": 2,
-      "L3": 0,
-      "n": 2
-     },
-     "Types of Discontinuity": {
+     "Points and Types of Discontinuity": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
+     },
+     "Product, Quotient and Chain Rule": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
+     },
+     "Second Order Derivatives and Proving a Differential Relation": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
      }
     }
    },
@@ -2457,15 +2534,18 @@
      "L3": 0
     },
     "by_topic": {
-     "Applications of Maxima and Minima": 7,
-     "Concept of Global (Absolute) Maximum and Minimum": 3,
-     "Extremum": 1,
-     "Interpretation of dy/dx as a Rate Measure": 8,
-     "Mean Value Theorem (Rolle's and Lagrange's)": 6,
-     "Monotonicity": 5,
-     "Roots of Equations and Polynomials": 2,
-     "Tangents, Normals and Angle Between Curves": 6,
-     "Tests for Local Maximum and Minimum": 5
+     "Absolute Maximum and Minimum on an Interval": 3,
+     "Angle Between Curves and Orthogonal Curves": 1,
+     "Finding a Polynomial or Constants From Its Extrema": 3,
+     "Intervals of Increase and Decrease": 4,
+     "Local Maxima and Minima": 3,
+     "Number of Real Roots by Calculus": 2,
+     "Proving Inequalities by Monotonicity": 1,
+     "Rate of Change": 8,
+     "Rolle's Theorem and Lagrange's Mean Value Theorem": 6,
+     "Tangents and Normals": 5,
+     "Word Problems: Cost, Profit and Numbers": 2,
+     "Word Problems: Geometry (Area, Volume, Distance)": 5
     },
     "by_year": {
      "2002": 3,
@@ -2550,57 +2630,75 @@
     },
     "questions": 43,
     "topics_lv": {
-     "Applications of Maxima and Minima": {
-      "L1": 2,
-      "L2": 5,
-      "L3": 0,
-      "n": 7
-     },
-     "Concept of Global (Absolute) Maximum and Minimum": {
+     "Absolute Maximum and Minimum on an Interval": {
       "L1": 0,
       "L2": 3,
       "L3": 0,
       "n": 3
      },
-     "Extremum": {
-      "L1": 1,
-      "L2": 0,
+     "Angle Between Curves and Orthogonal Curves": {
+      "L1": 0,
+      "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Interpretation of dy/dx as a Rate Measure": {
-      "L1": 4,
-      "L2": 4,
-      "L3": 0,
-      "n": 8
-     },
-     "Mean Value Theorem (Rolle's and Lagrange's)": {
-      "L1": 2,
-      "L2": 4,
-      "L3": 0,
-      "n": 6
-     },
-     "Monotonicity": {
-      "L1": 2,
+     "Finding a Polynomial or Constants From Its Extrema": {
+      "L1": 0,
       "L2": 3,
       "L3": 0,
-      "n": 5
+      "n": 3
      },
-     "Roots of Equations and Polynomials": {
+     "Intervals of Increase and Decrease": {
+      "L1": 2,
+      "L2": 2,
+      "L3": 0,
+      "n": 4
+     },
+     "Local Maxima and Minima": {
+      "L1": 2,
+      "L2": 1,
+      "L3": 0,
+      "n": 3
+     },
+     "Number of Real Roots by Calculus": {
       "L1": 1,
       "L2": 1,
       "L3": 0,
       "n": 2
      },
-     "Tangents, Normals and Angle Between Curves": {
-      "L1": 3,
-      "L2": 3,
+     "Proving Inequalities by Monotonicity": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Rate of Change": {
+      "L1": 4,
+      "L2": 4,
+      "L3": 0,
+      "n": 8
+     },
+     "Rolle's Theorem and Lagrange's Mean Value Theorem": {
+      "L1": 2,
+      "L2": 4,
       "L3": 0,
       "n": 6
      },
-     "Tests for Local Maximum and Minimum": {
-      "L1": 1,
-      "L2": 4,
+     "Tangents and Normals": {
+      "L1": 3,
+      "L2": 2,
+      "L3": 0,
+      "n": 5
+     },
+     "Word Problems: Cost, Profit and Numbers": {
+      "L1": 2,
+      "L2": 0,
+      "L3": 0,
+      "n": 2
+     },
+     "Word Problems: Geometry (Area, Volume, Distance)": {
+      "L1": 0,
+      "L2": 5,
       "L3": 0,
       "n": 5
      }
@@ -2720,14 +2818,22 @@
      "L3": 0
     },
     "by_topic": {
-     "Definite Integration of Odd and Even Functions": 3,
-     "Definite Integration of Periodic Functions": 2,
-     "Different Cases of Bounded Area": 16,
-     "Inequalities": 2,
-     "Introduction to Definite Integration": 6,
-     "Leibnitz’s Rule": 4,
-     "Limit as a Sum": 3,
-     "Properties of Definite Integration": 17
+     "Area Between Two Curves": 4,
+     "Area Between a Curve and the Axes": 2,
+     "Area Between a Line and a Curve": 3,
+     "Area Involving Tangents, Unknown Parameters or Ratios": 4,
+     "Area of Regions With Modulus, Max-Min or Inequalities": 3,
+     "Definite Integral as the Limit of a Sum": 3,
+     "Differentiation Under the Integral Sign (Leibnitz Rule)": 4,
+     "Evaluation by Parts and Partial Fractions": 2,
+     "Evaluation by the Fundamental Theorem and Substitution": 4,
+     "Even and Odd Functions": 3,
+     "Inequalities and Estimation of Integrals": 2,
+     "Integrals With Greatest Integer or Fractional Part": 4,
+     "Integrals With Modulus, Max-Min and Piecewise Functions": 1,
+     "Periodic Functions": 2,
+     "Reduction Formulae, Beta Type and Relations Between Integrals": 2,
+     "The Property x → a + b − x": 10
     },
     "by_year": {
      "2002": 6,
@@ -2812,53 +2918,101 @@
     },
     "questions": 53,
     "topics_lv": {
-     "Definite Integration of Odd and Even Functions": {
+     "Area Between Two Curves": {
       "L1": 0,
-      "L2": 3,
-      "L3": 0,
-      "n": 3
-     },
-     "Definite Integration of Periodic Functions": {
-      "L1": 2,
-      "L2": 0,
-      "L3": 0,
-      "n": 2
-     },
-     "Different Cases of Bounded Area": {
-      "L1": 4,
-      "L2": 12,
-      "L3": 0,
-      "n": 16
-     },
-     "Inequalities": {
-      "L1": 0,
-      "L2": 2,
-      "L3": 0,
-      "n": 2
-     },
-     "Introduction to Definite Integration": {
-      "L1": 2,
       "L2": 4,
-      "L3": 0,
-      "n": 6
-     },
-     "Leibnitz’s Rule": {
-      "L1": 2,
-      "L2": 2,
       "L3": 0,
       "n": 4
      },
-     "Limit as a Sum": {
+     "Area Between a Curve and the Axes": {
+      "L1": 1,
+      "L2": 1,
+      "L3": 0,
+      "n": 2
+     },
+     "Area Between a Line and a Curve": {
       "L1": 1,
       "L2": 2,
       "L3": 0,
       "n": 3
      },
-     "Properties of Definite Integration": {
-      "L1": 7,
-      "L2": 10,
+     "Area Involving Tangents, Unknown Parameters or Ratios": {
+      "L1": 0,
+      "L2": 4,
       "L3": 0,
-      "n": 17
+      "n": 4
+     },
+     "Area of Regions With Modulus, Max-Min or Inequalities": {
+      "L1": 2,
+      "L2": 1,
+      "L3": 0,
+      "n": 3
+     },
+     "Definite Integral as the Limit of a Sum": {
+      "L1": 1,
+      "L2": 2,
+      "L3": 0,
+      "n": 3
+     },
+     "Differentiation Under the Integral Sign (Leibnitz Rule)": {
+      "L1": 2,
+      "L2": 2,
+      "L3": 0,
+      "n": 4
+     },
+     "Evaluation by Parts and Partial Fractions": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
+     },
+     "Evaluation by the Fundamental Theorem and Substitution": {
+      "L1": 2,
+      "L2": 2,
+      "L3": 0,
+      "n": 4
+     },
+     "Even and Odd Functions": {
+      "L1": 0,
+      "L2": 3,
+      "L3": 0,
+      "n": 3
+     },
+     "Inequalities and Estimation of Integrals": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
+     },
+     "Integrals With Greatest Integer or Fractional Part": {
+      "L1": 0,
+      "L2": 4,
+      "L3": 0,
+      "n": 4
+     },
+     "Integrals With Modulus, Max-Min and Piecewise Functions": {
+      "L1": 1,
+      "L2": 0,
+      "L3": 0,
+      "n": 1
+     },
+     "Periodic Functions": {
+      "L1": 2,
+      "L2": 0,
+      "L3": 0,
+      "n": 2
+     },
+     "Reduction Formulae, Beta Type and Relations Between Integrals": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
+     },
+     "The Property x → a + b − x": {
+      "L1": 6,
+      "L2": 4,
+      "L3": 0,
+      "n": 10
      }
     }
    },
@@ -5431,17 +5585,22 @@
      "L3": 1
     },
     "by_topic": {
-     "Adjoint and Inverse of a Square Matrix": 58,
-     "Algebra of Matrices": 89,
-     "Classification of Matrices": 23,
-     "Determinant of a Square Matrix": 11,
-     "Introduction": 5,
-     "Introduction to Determinants": 15,
-     "Properties of Determinants": 22,
-     "Some Important Determinants": 5,
-     "Special Matrices": 47,
-     "System of Linear Equations": 2,
-     "System of Simultaneous Linear Equations": 51
+     "Addition, Multiplication and Polynomial Matrix Equations": 52,
+     "Adjoint and Its Properties": 17,
+     "Area of a Triangle by Determinants": 9,
+     "Cayley-Hamilton Type Relations (A² + aA + bI = O)": 3,
+     "Counting Matrices With Given Entries": 5,
+     "Determinant of a Product, Power or Multiple of a Matrix": 9,
+     "Determinants as Functions: Equations, Maximum, Derivative": 20,
+     "Inverse of a Matrix": 34,
+     "Matrix Equations AX = B": 57,
+     "Order, Types, Equality and Trace of Matrices": 40,
+     "Orthogonal, Idempotent, Involutory and Nilpotent Matrices": 8,
+     "Powers of a Matrix": 8,
+     "Properties of Determinants": 10,
+     "System of Equations: Unique, No or Infinitely Many Solutions": 2,
+     "Transpose, Symmetric and Skew-Symmetric Matrices": 46,
+     "Value of a Determinant, Minors and Cofactors": 8
     },
     "by_year": {
      "2024": 108,
@@ -5470,71 +5629,101 @@
     },
     "questions": 328,
     "topics_lv": {
-     "Adjoint and Inverse of a Square Matrix": {
-      "L1": 40,
-      "L2": 18,
-      "L3": 0,
-      "n": 58
-     },
-     "Algebra of Matrices": {
-      "L1": 83,
-      "L2": 6,
-      "L3": 0,
-      "n": 89
-     },
-     "Classification of Matrices": {
-      "L1": 23,
+     "Addition, Multiplication and Polynomial Matrix Equations": {
+      "L1": 52,
       "L2": 0,
       "L3": 0,
-      "n": 23
+      "n": 52
      },
-     "Determinant of a Square Matrix": {
-      "L1": 8,
-      "L2": 3,
+     "Adjoint and Its Properties": {
+      "L1": 17,
+      "L2": 0,
       "L3": 0,
-      "n": 11
+      "n": 17
      },
-     "Introduction": {
+     "Area of a Triangle by Determinants": {
+      "L1": 9,
+      "L2": 0,
+      "L3": 0,
+      "n": 9
+     },
+     "Cayley-Hamilton Type Relations (A² + aA + bI = O)": {
+      "L1": 3,
+      "L2": 0,
+      "L3": 0,
+      "n": 3
+     },
+     "Counting Matrices With Given Entries": {
       "L1": 5,
       "L2": 0,
       "L3": 0,
       "n": 5
      },
-     "Introduction to Determinants": {
-      "L1": 15,
+     "Determinant of a Product, Power or Multiple of a Matrix": {
+      "L1": 9,
       "L2": 0,
       "L3": 0,
-      "n": 15
+      "n": 9
+     },
+     "Determinants as Functions: Equations, Maximum, Derivative": {
+      "L1": 14,
+      "L2": 6,
+      "L3": 0,
+      "n": 20
+     },
+     "Inverse of a Matrix": {
+      "L1": 20,
+      "L2": 14,
+      "L3": 0,
+      "n": 34
+     },
+     "Matrix Equations AX = B": {
+      "L1": 5,
+      "L2": 51,
+      "L3": 1,
+      "n": 57
+     },
+     "Order, Types, Equality and Trace of Matrices": {
+      "L1": 40,
+      "L2": 0,
+      "L3": 0,
+      "n": 40
+     },
+     "Orthogonal, Idempotent, Involutory and Nilpotent Matrices": {
+      "L1": 5,
+      "L2": 3,
+      "L3": 0,
+      "n": 8
+     },
+     "Powers of a Matrix": {
+      "L1": 5,
+      "L2": 3,
+      "L3": 0,
+      "n": 8
      },
      "Properties of Determinants": {
-      "L1": 16,
-      "L2": 6,
-      "L3": 0,
-      "n": 22
-     },
-     "Some Important Determinants": {
-      "L1": 5,
-      "L2": 0,
-      "L3": 0,
-      "n": 5
-     },
-     "Special Matrices": {
-      "L1": 44,
+      "L1": 7,
       "L2": 3,
       "L3": 0,
-      "n": 47
+      "n": 10
      },
-     "System of Linear Equations": {
-      "L1": 1,
-      "L2": 1,
+     "System of Equations: Unique, No or Infinitely Many Solutions": {
+      "L1": 2,
+      "L2": 0,
       "L3": 0,
       "n": 2
      },
-     "System of Simultaneous Linear Equations": {
-      "L1": 4,
-      "L2": 46,
-      "L3": 1,
-      "n": 51
+     "Transpose, Symmetric and Skew-Symmetric Matrices": {
+      "L1": 43,
+      "L2": 3,
+      "L3": 0,
+      "n": 46
+     },
+     "Value of a Determinant, Minors and Cofactors": {
+      "L1": 8,
+      "L2": 0,
+      "L3": 0,
+      "n": 8
      }
     }
    },
@@ -5545,17 +5734,19 @@
      "L3": 0
     },
     "by_topic": {
-     "Continuity": 57,
-     "Derivative of Some Standard Functions": 3,
-     "Differentiability": 38,
-     "Differentiation Using Logarithm": 33,
-     "Differentiation Using Some Standard Substitutions": 13,
-     "Differentiation of Composite Functions (Chain Rule)": 29,
-     "Differentiation of Determinants": 1,
-     "Differentiation of Functions in Parametric Form": 9,
-     "Differentiation of Implicit Functions": 37,
-     "Differentiation of one function w.r.t. Other function": 23,
-     "Higher Order Derivatives": 25
+     "Continuity at a Point": 14,
+     "Derivative of Inverse Trigonometric Functions by Substitution": 5,
+     "Derivative of a Determinant": 1,
+     "Differentiability at a Point": 26,
+     "Finding Constants for Continuity": 34,
+     "Finding Constants for Differentiability": 1,
+     "Implicit Differentiation": 45,
+     "Logarithmic Differentiation": 32,
+     "Number of Points of Non-Differentiability (Modulus, [x], max-min)": 11,
+     "Parametric Differentiation; One Function With Respect to Another": 32,
+     "Points and Types of Discontinuity": 9,
+     "Product, Quotient and Chain Rule": 33,
+     "Second Order Derivatives and Proving a Differential Relation": 25
     },
     "by_year": {
      "2024": 94,
@@ -5584,67 +5775,79 @@
     },
     "questions": 268,
     "topics_lv": {
-     "Continuity": {
-      "L1": 54,
-      "L2": 3,
+     "Continuity at a Point": {
+      "L1": 14,
+      "L2": 0,
       "L3": 0,
-      "n": 57
+      "n": 14
      },
-     "Derivative of Some Standard Functions": {
-      "L1": 2,
+     "Derivative of Inverse Trigonometric Functions by Substitution": {
+      "L1": 4,
       "L2": 1,
       "L3": 0,
-      "n": 3
+      "n": 5
      },
-     "Differentiability": {
-      "L1": 28,
-      "L2": 10,
-      "L3": 0,
-      "n": 38
-     },
-     "Differentiation Using Logarithm": {
-      "L1": 4,
-      "L2": 29,
-      "L3": 0,
-      "n": 33
-     },
-     "Differentiation Using Some Standard Substitutions": {
-      "L1": 4,
-      "L2": 9,
-      "L3": 0,
-      "n": 13
-     },
-     "Differentiation of Composite Functions (Chain Rule)": {
-      "L1": 20,
-      "L2": 9,
-      "L3": 0,
-      "n": 29
-     },
-     "Differentiation of Determinants": {
+     "Derivative of a Determinant": {
       "L1": 1,
       "L2": 0,
       "L3": 0,
       "n": 1
      },
-     "Differentiation of Functions in Parametric Form": {
-      "L1": 5,
-      "L2": 4,
+     "Differentiability at a Point": {
+      "L1": 17,
+      "L2": 9,
+      "L3": 0,
+      "n": 26
+     },
+     "Finding Constants for Continuity": {
+      "L1": 31,
+      "L2": 3,
+      "L3": 0,
+      "n": 34
+     },
+     "Finding Constants for Differentiability": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Implicit Differentiation": {
+      "L1": 20,
+      "L2": 25,
+      "L3": 0,
+      "n": 45
+     },
+     "Logarithmic Differentiation": {
+      "L1": 3,
+      "L2": 29,
+      "L3": 0,
+      "n": 32
+     },
+     "Number of Points of Non-Differentiability (Modulus, [x], max-min)": {
+      "L1": 11,
+      "L2": 0,
+      "L3": 0,
+      "n": 11
+     },
+     "Parametric Differentiation; One Function With Respect to Another": {
+      "L1": 18,
+      "L2": 14,
+      "L3": 0,
+      "n": 32
+     },
+     "Points and Types of Discontinuity": {
+      "L1": 9,
+      "L2": 0,
       "L3": 0,
       "n": 9
      },
-     "Differentiation of Implicit Functions": {
-      "L1": 20,
-      "L2": 17,
-      "L3": 0,
-      "n": 37
-     },
-     "Differentiation of one function w.r.t. Other function": {
-      "L1": 13,
+     "Product, Quotient and Chain Rule": {
+      "L1": 23,
       "L2": 10,
       "L3": 0,
-      "n": 23
+      "n": 33
      },
-     "Higher Order Derivatives": {
+     "Second Order Derivatives and Proving a Differential Relation": {
       "L1": 13,
       "L2": 12,
       "L3": 0,
@@ -5659,11 +5862,15 @@
      "L3": 0
     },
     "by_topic": {
-     "Applications of Maxima and Minima": 47,
-     "Concept of Global (Absolute) Maximum and Minimum": 18,
-     "Interpretation of dy/dx as a Rate Measure": 44,
-     "Monotonicity": 65,
-     "Tests for Local Maximum and Minimum": 22
+     "Absolute Maximum and Minimum on an Interval": 22,
+     "Concavity and Points of Inflection": 1,
+     "Finding Parameters for a Monotonic Function": 15,
+     "Finding a Polynomial or Constants From Its Extrema": 3,
+     "Intervals of Increase and Decrease": 50,
+     "Local Maxima and Minima": 17,
+     "Rate of Change": 44,
+     "Word Problems: Cost, Profit and Numbers": 14,
+     "Word Problems: Geometry (Area, Volume, Distance)": 30
     },
     "by_year": {
      "2024": 64,
@@ -5692,35 +5899,59 @@
     },
     "questions": 196,
     "topics_lv": {
-     "Applications of Maxima and Minima": {
-      "L1": 9,
-      "L2": 38,
-      "L3": 0,
-      "n": 47
-     },
-     "Concept of Global (Absolute) Maximum and Minimum": {
-      "L1": 11,
+     "Absolute Maximum and Minimum on an Interval": {
+      "L1": 15,
       "L2": 7,
       "L3": 0,
-      "n": 18
+      "n": 22
      },
-     "Interpretation of dy/dx as a Rate Measure": {
+     "Concavity and Points of Inflection": {
+      "L1": 1,
+      "L2": 0,
+      "L3": 0,
+      "n": 1
+     },
+     "Finding Parameters for a Monotonic Function": {
+      "L1": 13,
+      "L2": 2,
+      "L3": 0,
+      "n": 15
+     },
+     "Finding a Polynomial or Constants From Its Extrema": {
+      "L1": 0,
+      "L2": 3,
+      "L3": 0,
+      "n": 3
+     },
+     "Intervals of Increase and Decrease": {
+      "L1": 31,
+      "L2": 19,
+      "L3": 0,
+      "n": 50
+     },
+     "Local Maxima and Minima": {
+      "L1": 9,
+      "L2": 8,
+      "L3": 0,
+      "n": 17
+     },
+     "Rate of Change": {
       "L1": 23,
       "L2": 21,
       "L3": 0,
       "n": 44
      },
-     "Monotonicity": {
-      "L1": 44,
-      "L2": 21,
+     "Word Problems: Cost, Profit and Numbers": {
+      "L1": 5,
+      "L2": 9,
       "L3": 0,
-      "n": 65
+      "n": 14
      },
-     "Tests for Local Maximum and Minimum": {
-      "L1": 11,
-      "L2": 11,
+     "Word Problems: Geometry (Area, Volume, Distance)": {
+      "L1": 1,
+      "L2": 29,
       "L3": 0,
-      "n": 22
+      "n": 30
      }
     }
    },
@@ -5845,10 +6076,16 @@
      "L3": 0
     },
     "by_topic": {
-     "Definite Integration of Odd and Even Functions": 21,
-     "Different Cases of Bounded Area": 88,
-     "Introduction to Definite Integration": 49,
-     "Properties of Definite Integration": 43
+     "Area Between a Curve and the Axes": 71,
+     "Area Between a Line and a Curve": 7,
+     "Area Involving Tangents, Unknown Parameters or Ratios": 4,
+     "Area of Regions With Modulus, Max-Min or Inequalities": 6,
+     "Evaluation by Parts and Partial Fractions": 11,
+     "Evaluation by the Fundamental Theorem and Substitution": 39,
+     "Even and Odd Functions": 21,
+     "Integrals With Modulus, Max-Min and Piecewise Functions": 13,
+     "Reduction Formulae, Beta Type and Relations Between Integrals": 1,
+     "The Property x → a + b − x": 28
     },
     "by_year": {
      "2024": 66,
@@ -5877,29 +6114,65 @@
     },
     "questions": 201,
     "topics_lv": {
-     "Definite Integration of Odd and Even Functions": {
+     "Area Between a Curve and the Axes": {
+      "L1": 37,
+      "L2": 34,
+      "L3": 0,
+      "n": 71
+     },
+     "Area Between a Line and a Curve": {
+      "L1": 4,
+      "L2": 3,
+      "L3": 0,
+      "n": 7
+     },
+     "Area Involving Tangents, Unknown Parameters or Ratios": {
+      "L1": 0,
+      "L2": 4,
+      "L3": 0,
+      "n": 4
+     },
+     "Area of Regions With Modulus, Max-Min or Inequalities": {
+      "L1": 0,
+      "L2": 6,
+      "L3": 0,
+      "n": 6
+     },
+     "Evaluation by Parts and Partial Fractions": {
+      "L1": 1,
+      "L2": 10,
+      "L3": 0,
+      "n": 11
+     },
+     "Evaluation by the Fundamental Theorem and Substitution": {
+      "L1": 21,
+      "L2": 18,
+      "L3": 0,
+      "n": 39
+     },
+     "Even and Odd Functions": {
       "L1": 13,
       "L2": 8,
       "L3": 0,
       "n": 21
      },
-     "Different Cases of Bounded Area": {
-      "L1": 41,
-      "L2": 47,
+     "Integrals With Modulus, Max-Min and Piecewise Functions": {
+      "L1": 4,
+      "L2": 9,
       "L3": 0,
-      "n": 88
+      "n": 13
      },
-     "Introduction to Definite Integration": {
-      "L1": 21,
-      "L2": 28,
+     "Reduction Formulae, Beta Type and Relations Between Integrals": {
+      "L1": 0,
+      "L2": 1,
       "L3": 0,
-      "n": 49
+      "n": 1
      },
-     "Properties of Definite Integration": {
-      "L1": 12,
-      "L2": 31,
+     "The Property x → a + b − x": {
+      "L1": 7,
+      "L2": 21,
       "L3": 0,
-      "n": 43
+      "n": 28
      }
     }
    },
@@ -9782,19 +10055,24 @@
      "L3": 0
     },
     "by_topic": {
-     "Adjoint and Inverse of a Square Matrix": 49,
-     "Algebra of Matrices": 58,
-     "Classification of Matrices": 12,
-     "Determinant of a Square Matrix": 8,
-     "Equivalent Matrices": 1,
-     "Introduction": 3,
-     "Introduction to Determinants": 31,
-     "Product of Two Determinants": 2,
-     "Properties of Determinants": 22,
-     "Some Important Determinants": 7,
-     "Special Matrices": 35,
-     "System of Linear Equations": 5,
-     "System of Simultaneous Linear Equations": 2
+     "Addition, Multiplication and Polynomial Matrix Equations": 36,
+     "Adjoint and Its Properties": 29,
+     "Area of a Triangle by Determinants": 5,
+     "Cayley-Hamilton Type Relations (A² + aA + bI = O)": 2,
+     "Counting Matrices With Given Entries": 2,
+     "Determinant of a Product, Power or Multiple of a Matrix": 13,
+     "Determinants as Functions: Equations, Maximum, Derivative": 16,
+     "Homogeneous Systems and Non-Trivial Solutions": 1,
+     "Inverse of a Matrix": 11,
+     "Matrix Equations AX = B": 3,
+     "Order, Types, Equality and Trace of Matrices": 22,
+     "Orthogonal, Idempotent, Involutory and Nilpotent Matrices": 6,
+     "Powers of a Matrix": 5,
+     "Properties of Determinants": 15,
+     "Row and Column Operations": 1,
+     "System of Equations: Unique, No or Infinitely Many Solutions": 6,
+     "Transpose, Symmetric and Skew-Symmetric Matrices": 38,
+     "Value of a Determinant, Minors and Cofactors": 24
     },
     "by_year": {
      "2023": 98,
@@ -9823,83 +10101,113 @@
     },
     "questions": 235,
     "topics_lv": {
-     "Adjoint and Inverse of a Square Matrix": {
+     "Addition, Multiplication and Polynomial Matrix Equations": {
       "L1": 31,
-      "L2": 18,
+      "L2": 5,
       "L3": 0,
-      "n": 49
+      "n": 36
      },
-     "Algebra of Matrices": {
-      "L1": 51,
-      "L2": 7,
+     "Adjoint and Its Properties": {
+      "L1": 20,
+      "L2": 9,
       "L3": 0,
-      "n": 58
+      "n": 29
      },
-     "Classification of Matrices": {
-      "L1": 11,
+     "Area of a Triangle by Determinants": {
+      "L1": 3,
+      "L2": 2,
+      "L3": 0,
+      "n": 5
+     },
+     "Cayley-Hamilton Type Relations (A² + aA + bI = O)": {
+      "L1": 2,
+      "L2": 0,
+      "L3": 0,
+      "n": 2
+     },
+     "Counting Matrices With Given Entries": {
+      "L1": 1,
       "L2": 1,
       "L3": 0,
-      "n": 12
+      "n": 2
      },
-     "Determinant of a Square Matrix": {
-      "L1": 5,
-      "L2": 3,
+     "Determinant of a Product, Power or Multiple of a Matrix": {
+      "L1": 11,
+      "L2": 2,
       "L3": 0,
-      "n": 8
+      "n": 13
      },
-     "Equivalent Matrices": {
+     "Determinants as Functions: Equations, Maximum, Derivative": {
+      "L1": 10,
+      "L2": 6,
+      "L3": 0,
+      "n": 16
+     },
+     "Homogeneous Systems and Non-Trivial Solutions": {
       "L1": 1,
       "L2": 0,
       "L3": 0,
       "n": 1
      },
-     "Introduction": {
-      "L1": 3,
-      "L2": 0,
+     "Inverse of a Matrix": {
+      "L1": 7,
+      "L2": 4,
+      "L3": 0,
+      "n": 11
+     },
+     "Matrix Equations AX = B": {
+      "L1": 0,
+      "L2": 3,
       "L3": 0,
       "n": 3
      },
-     "Introduction to Determinants": {
-      "L1": 21,
-      "L2": 10,
-      "L3": 0,
-      "n": 31
-     },
-     "Product of Two Determinants": {
-      "L1": 2,
+     "Order, Types, Equality and Trace of Matrices": {
+      "L1": 22,
       "L2": 0,
-      "L3": 0,
-      "n": 2
-     },
-     "Properties of Determinants": {
-      "L1": 12,
-      "L2": 10,
       "L3": 0,
       "n": 22
      },
-     "Some Important Determinants": {
+     "Orthogonal, Idempotent, Involutory and Nilpotent Matrices": {
       "L1": 2,
-      "L2": 5,
-      "L3": 0,
-      "n": 7
-     },
-     "Special Matrices": {
-      "L1": 32,
-      "L2": 3,
-      "L3": 0,
-      "n": 35
-     },
-     "System of Linear Equations": {
-      "L1": 1,
       "L2": 4,
+      "L3": 0,
+      "n": 6
+     },
+     "Powers of a Matrix": {
+      "L1": 4,
+      "L2": 1,
       "L3": 0,
       "n": 5
      },
-     "System of Simultaneous Linear Equations": {
+     "Properties of Determinants": {
+      "L1": 5,
+      "L2": 10,
+      "L3": 0,
+      "n": 15
+     },
+     "Row and Column Operations": {
       "L1": 1,
+      "L2": 0,
+      "L3": 0,
+      "n": 1
+     },
+     "System of Equations: Unique, No or Infinitely Many Solutions": {
+      "L1": 1,
+      "L2": 5,
+      "L3": 0,
+      "n": 6
+     },
+     "Transpose, Symmetric and Skew-Symmetric Matrices": {
+      "L1": 37,
       "L2": 1,
       "L3": 0,
-      "n": 2
+      "n": 38
+     },
+     "Value of a Determinant, Minors and Cofactors": {
+      "L1": 15,
+      "L2": 9,
+      "L3": 0,
+      "n": 24
      }
     }
    },
@@ -9910,23 +10218,20 @@
      "L3": 0
     },
     "by_topic": {
-     "Continuity": 15,
-     "Continuity of Some Functions": 3,
-     "Derivative of Some Standard Functions": 8,
-     "Differentiability": 12,
-     "Differentiation Using Logarithm": 3,
-     "Differentiation Using Some Standard Substitutions": 3,
-     "Differentiation of Composite Functions (Chain Rule)": 6,
-     "Differentiation of Functions in Parametric Form": 7,
-     "Differentiation of Implicit Functions": 9,
-     "Differentiation of one function w.r.t. Other function": 3,
-     "Geometrical Meaning of a Derivative": 1,
-     "Higher Order Derivatives": 30,
-     "Introduction": 1,
-     "Mixed Problems on Continuity and Differentiability": 1,
-     "Theorems on Continuity": 1,
-     "Theorems on Derivatives": 2,
-     "Types of Discontinuity": 1
+     "Continuity at a Point": 4,
+     "Continuity on an Interval and Intermediate Value Theorem": 2,
+     "Derivative of Inverse Trigonometric Functions by Substitution": 3,
+     "Differentiability at a Point": 9,
+     "Differentiable Functions Satisfying a Functional Equation": 2,
+     "Finding Constants for Continuity": 9,
+     "Finding Constants for Differentiability": 3,
+     "Implicit Differentiation": 9,
+     "Logarithmic Differentiation": 3,
+     "Number of Points of Non-Differentiability (Modulus, [x], max-min)": 1,
+     "Parametric Differentiation; One Function With Respect to Another": 10,
+     "Points and Types of Discontinuity": 4,
+     "Product, Quotient and Chain Rule": 17,
+     "Second Order Derivatives and Proving a Differential Relation": 30
     },
     "by_year": {
      "2023": 55,
@@ -9955,107 +10260,89 @@
     },
     "questions": 106,
     "topics_lv": {
-     "Continuity": {
-      "L1": 9,
-      "L2": 6,
-      "L3": 0,
-      "n": 15
-     },
-     "Continuity of Some Functions": {
-      "L1": 2,
+     "Continuity at a Point": {
+      "L1": 3,
       "L2": 1,
       "L3": 0,
-      "n": 3
+      "n": 4
      },
-     "Derivative of Some Standard Functions": {
-      "L1": 6,
-      "L2": 2,
+     "Continuity on an Interval and Intermediate Value Theorem": {
+      "L1": 1,
+      "L2": 1,
       "L3": 0,
-      "n": 8
+      "n": 2
      },
-     "Differentiability": {
-      "L1": 6,
-      "L2": 6,
-      "L3": 0,
-      "n": 12
-     },
-     "Differentiation Using Logarithm": {
+     "Derivative of Inverse Trigonometric Functions by Substitution": {
       "L1": 1,
       "L2": 2,
       "L3": 0,
       "n": 3
      },
-     "Differentiation Using Some Standard Substitutions": {
-      "L1": 1,
+     "Differentiability at a Point": {
+      "L1": 6,
+      "L2": 3,
+      "L3": 0,
+      "n": 9
+     },
+     "Differentiable Functions Satisfying a Functional Equation": {
+      "L1": 0,
       "L2": 2,
       "L3": 0,
-      "n": 3
+      "n": 2
      },
-     "Differentiation of Composite Functions (Chain Rule)": {
-      "L1": 5,
-      "L2": 1,
-      "L3": 0,
-      "n": 6
-     },
-     "Differentiation of Functions in Parametric Form": {
-      "L1": 6,
-      "L2": 1,
-      "L3": 0,
-      "n": 7
-     },
-     "Differentiation of Implicit Functions": {
+     "Finding Constants for Continuity": {
       "L1": 5,
       "L2": 4,
       "L3": 0,
       "n": 9
      },
-     "Differentiation of one function w.r.t. Other function": {
+     "Finding Constants for Differentiability": {
+      "L1": 0,
+      "L2": 3,
+      "L3": 0,
+      "n": 3
+     },
+     "Implicit Differentiation": {
+      "L1": 5,
+      "L2": 4,
+      "L3": 0,
+      "n": 9
+     },
+     "Logarithmic Differentiation": {
       "L1": 1,
       "L2": 2,
       "L3": 0,
       "n": 3
      },
-     "Geometrical Meaning of a Derivative": {
+     "Number of Points of Non-Differentiability (Modulus, [x], max-min)": {
       "L1": 1,
       "L2": 0,
       "L3": 0,
       "n": 1
      },
-     "Higher Order Derivatives": {
+     "Parametric Differentiation; One Function With Respect to Another": {
+      "L1": 7,
+      "L2": 3,
+      "L3": 0,
+      "n": 10
+     },
+     "Points and Types of Discontinuity": {
+      "L1": 4,
+      "L2": 0,
+      "L3": 0,
+      "n": 4
+     },
+     "Product, Quotient and Chain Rule": {
+      "L1": 14,
+      "L2": 3,
+      "L3": 0,
+      "n": 17
+     },
+     "Second Order Derivatives and Proving a Differential Relation": {
       "L1": 10,
       "L2": 20,
       "L3": 0,
       "n": 30
-     },
-     "Introduction": {
-      "L1": 1,
-      "L2": 0,
-      "L3": 0,
-      "n": 1
-     },
-     "Mixed Problems on Continuity and Differentiability": {
-      "L1": 0,
-      "L2": 1,
-      "L3": 0,
-      "n": 1
-     },
-     "Theorems on Continuity": {
-      "L1": 1,
-      "L2": 0,
-      "L3": 0,
-      "n": 1
-     },
-     "Theorems on Derivatives": {
-      "L1": 2,
-      "L2": 0,
-      "L3": 0,
-      "n": 2
-     },
-     "Types of Discontinuity": {
-      "L1": 1,
-      "L2": 0,
-      "L3": 0,
-      "n": 1
      }
     }
    },
@@ -10066,16 +10353,18 @@
      "L3": 0
     },
     "by_topic": {
-     "Applications of Maxima and Minima": 17,
-     "Approximations": 2,
-     "Concept of Global (Absolute) Maximum and Minimum": 15,
-     "Extremum": 11,
-     "Interpretation of dy/dx as a Rate Measure": 15,
-     "Marginal Cost and Marginal Revenue": 18,
-     "Mean Value Theorem (Rolle's and Lagrange's)": 3,
-     "Monotonicity": 35,
-     "Tangents, Normals and Angle Between Curves": 16,
-     "Tests for Local Maximum and Minimum": 12
+     "Absolute Maximum and Minimum on an Interval": 25,
+     "Angle Between Curves and Orthogonal Curves": 2,
+     "Approximations and Errors": 2,
+     "Finding Parameters for a Monotonic Function": 7,
+     "Finding a Polynomial or Constants From Its Extrema": 2,
+     "Intervals of Increase and Decrease": 28,
+     "Local Maxima and Minima": 13,
+     "Rate of Change": 15,
+     "Rolle's Theorem and Lagrange's Mean Value Theorem": 3,
+     "Tangents and Normals": 14,
+     "Word Problems: Cost, Profit and Numbers": 24,
+     "Word Problems: Geometry (Area, Volume, Distance)": 9
     },
     "by_year": {
      "2023": 75,
@@ -10104,65 +10393,77 @@
     },
     "questions": 144,
     "topics_lv": {
-     "Applications of Maxima and Minima": {
-      "L1": 5,
-      "L2": 12,
+     "Absolute Maximum and Minimum on an Interval": {
+      "L1": 15,
+      "L2": 10,
       "L3": 0,
-      "n": 17
+      "n": 25
      },
-     "Approximations": {
+     "Angle Between Curves and Orthogonal Curves": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
+     },
+     "Approximations and Errors": {
       "L1": 2,
       "L2": 0,
       "L3": 0,
       "n": 2
      },
-     "Concept of Global (Absolute) Maximum and Minimum": {
-      "L1": 9,
-      "L2": 6,
-      "L3": 0,
-      "n": 15
-     },
-     "Extremum": {
+     "Finding Parameters for a Monotonic Function": {
       "L1": 5,
-      "L2": 6,
+      "L2": 2,
       "L3": 0,
-      "n": 11
+      "n": 7
      },
-     "Interpretation of dy/dx as a Rate Measure": {
+     "Finding a Polynomial or Constants From Its Extrema": {
+      "L1": 1,
+      "L2": 1,
+      "L3": 0,
+      "n": 2
+     },
+     "Intervals of Increase and Decrease": {
+      "L1": 15,
+      "L2": 13,
+      "L3": 0,
+      "n": 28
+     },
+     "Local Maxima and Minima": {
+      "L1": 5,
+      "L2": 8,
+      "L3": 0,
+      "n": 13
+     },
+     "Rate of Change": {
       "L1": 11,
       "L2": 4,
       "L3": 0,
       "n": 15
      },
-     "Marginal Cost and Marginal Revenue": {
-      "L1": 13,
-      "L2": 5,
-      "L3": 0,
-      "n": 18
-     },
-     "Mean Value Theorem (Rolle's and Lagrange's)": {
+     "Rolle's Theorem and Lagrange's Mean Value Theorem": {
       "L1": 2,
       "L2": 1,
       "L3": 0,
       "n": 3
      },
-     "Monotonicity": {
-      "L1": 20,
-      "L2": 15,
-      "L3": 0,
-      "n": 35
-     },
-     "Tangents, Normals and Angle Between Curves": {
+     "Tangents and Normals": {
       "L1": 10,
-      "L2": 6,
+      "L2": 4,
       "L3": 0,
-      "n": 16
+      "n": 14
      },
-     "Tests for Local Maximum and Minimum": {
-      "L1": 5,
-      "L2": 7,
+     "Word Problems: Cost, Profit and Numbers": {
+      "L1": 16,
+      "L2": 8,
       "L3": 0,
-      "n": 12
+      "n": 24
+     },
+     "Word Problems: Geometry (Area, Volume, Distance)": {
+      "L1": 0,
+      "L2": 9,
+      "L3": 0,
+      "n": 9
      }
     }
    },
@@ -10266,11 +10567,18 @@
      "L3": 0
     },
     "by_topic": {
+     "Area Between Two Curves": 3,
+     "Area Between a Curve and the Axes": 30,
+     "Area Between a Line and a Curve": 11,
+     "Area Involving Tangents, Unknown Parameters or Ratios": 2,
+     "Area of Regions With Modulus, Max-Min or Inequalities": 11,
      "Consumer Surplus and Producer Surplus": 1,
-     "Definite Integration of Odd and Even Functions": 5,
-     "Different Cases of Bounded Area": 57,
-     "Introduction to Definite Integration": 13,
-     "Properties of Definite Integration": 19
+     "Evaluation by Parts and Partial Fractions": 3,
+     "Evaluation by the Fundamental Theorem and Substitution": 10,
+     "Even and Odd Functions": 5,
+     "Integrals With Greatest Integer or Fractional Part": 3,
+     "Integrals With Modulus, Max-Min and Piecewise Functions": 7,
+     "The Property x → a + b − x": 9
     },
     "by_year": {
      "2023": 39,
@@ -10299,35 +10607,77 @@
     },
     "questions": 95,
     "topics_lv": {
+     "Area Between Two Curves": {
+      "L1": 1,
+      "L2": 2,
+      "L3": 0,
+      "n": 3
+     },
+     "Area Between a Curve and the Axes": {
+      "L1": 25,
+      "L2": 5,
+      "L3": 0,
+      "n": 30
+     },
+     "Area Between a Line and a Curve": {
+      "L1": 11,
+      "L2": 0,
+      "L3": 0,
+      "n": 11
+     },
+     "Area Involving Tangents, Unknown Parameters or Ratios": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
+     },
+     "Area of Regions With Modulus, Max-Min or Inequalities": {
+      "L1": 6,
+      "L2": 5,
+      "L3": 0,
+      "n": 11
+     },
      "Consumer Surplus and Producer Surplus": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Definite Integration of Odd and Even Functions": {
+     "Evaluation by Parts and Partial Fractions": {
+      "L1": 0,
+      "L2": 3,
+      "L3": 0,
+      "n": 3
+     },
+     "Evaluation by the Fundamental Theorem and Substitution": {
+      "L1": 7,
+      "L2": 3,
+      "L3": 0,
+      "n": 10
+     },
+     "Even and Odd Functions": {
       "L1": 1,
       "L2": 4,
       "L3": 0,
       "n": 5
      },
-     "Different Cases of Bounded Area": {
-      "L1": 43,
-      "L2": 14,
+     "Integrals With Greatest Integer or Fractional Part": {
+      "L1": 1,
+      "L2": 2,
       "L3": 0,
-      "n": 57
+      "n": 3
      },
-     "Introduction to Definite Integration": {
-      "L1": 7,
-      "L2": 6,
+     "Integrals With Modulus, Max-Min and Piecewise Functions": {
+      "L1": 5,
+      "L2": 2,
       "L3": 0,
-      "n": 13
+      "n": 7
      },
-     "Properties of Definite Integration": {
-      "L1": 10,
-      "L2": 9,
+     "The Property x → a + b − x": {
+      "L1": 4,
+      "L2": 5,
       "L3": 0,
-      "n": 19
+      "n": 9
      }
     }
    },
@@ -14678,12 +15028,15 @@
      "L3": 2
     },
     "by_topic": {
-     "Adjoint and Inverse of a Square Matrix": 1,
-     "Algebra of Matrices": 2,
-     "Determinant of a Square Matrix": 5,
+     "Cayley-Hamilton Type Relations (A² + aA + bI = O)": 2,
+     "Counting Matrices With Given Entries": 1,
+     "Determinant of a Product, Power or Multiple of a Matrix": 1,
+     "Determinants as Functions: Equations, Maximum, Derivative": 1,
+     "Homogeneous Systems and Non-Trivial Solutions": 2,
+     "Powers of a Matrix": 2,
      "Properties of Determinants": 1,
-     "Special Matrices": 2,
-     "System of Simultaneous Linear Equations": 1
+     "Transpose, Symmetric and Skew-Symmetric Matrices": 1,
+     "Value of a Determinant, Minors and Cofactors": 1
     },
     "by_year": {
      "2017": 1,
@@ -14754,23 +15107,41 @@
     },
     "questions": 12,
     "topics_lv": {
-     "Adjoint and Inverse of a Square Matrix": {
+     "Cayley-Hamilton Type Relations (A² + aA + bI = O)": {
       "L1": 0,
-      "L2": 1,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
+     },
+     "Counting Matrices With Given Entries": {
+      "L1": 1,
+      "L2": 0,
       "L3": 0,
       "n": 1
      },
-     "Algebra of Matrices": {
-      "L1": 0,
+     "Determinant of a Product, Power or Multiple of a Matrix": {
+      "L1": 1,
       "L2": 0,
-      "L3": 2,
+      "L3": 0,
+      "n": 1
+     },
+     "Determinants as Functions: Equations, Maximum, Derivative": {
+      "L1": 1,
+      "L2": 0,
+      "L3": 0,
+      "n": 1
+     },
+     "Homogeneous Systems and Non-Trivial Solutions": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 1,
       "n": 2
      },
-     "Determinant of a Square Matrix": {
-      "L1": 3,
-      "L2": 2,
-      "L3": 0,
-      "n": 5
+     "Powers of a Matrix": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 1,
+      "n": 2
      },
      "Properties of Determinants": {
       "L1": 1,
@@ -14778,15 +15149,15 @@
       "L3": 0,
       "n": 1
      },
-     "Special Matrices": {
-      "L1": 1,
-      "L2": 1,
-      "L3": 0,
-      "n": 2
-     },
-     "System of Simultaneous Linear Equations": {
+     "Transpose, Symmetric and Skew-Symmetric Matrices": {
       "L1": 0,
       "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Value of a Determinant, Minors and Cofactors": {
+      "L1": 1,
+      "L2": 0,
       "L3": 0,
       "n": 1
      }
@@ -14857,11 +15228,14 @@
      "L3": 1
     },
     "by_topic": {
-     "Continuity": 4,
-     "Differentiability": 4,
-     "Differentiation of one function w.r.t. Other function": 1,
-     "Higher Order Derivatives": 1,
-     "Theorems on Continuity": 1
+     "Continuity on an Interval and Intermediate Value Theorem": 2,
+     "Differentiability at a Point": 2,
+     "Differentiable Functions Satisfying a Functional Equation": 1,
+     "Finding Constants for Continuity": 2,
+     "Number of Points of Non-Differentiability (Modulus, [x], max-min)": 1,
+     "Parametric Differentiation; One Function With Respect to Another": 1,
+     "Points and Types of Discontinuity": 1,
+     "Second Order Derivatives and Proving a Differential Relation": 1
     },
     "by_year": {
      "2017": 2,
@@ -14925,31 +15299,49 @@
     },
     "questions": 11,
     "topics_lv": {
-     "Continuity": {
+     "Continuity on an Interval and Intermediate Value Theorem": {
       "L1": 0,
-      "L2": 4,
+      "L2": 2,
       "L3": 0,
-      "n": 4
+      "n": 2
      },
-     "Differentiability": {
+     "Differentiability at a Point": {
       "L1": 0,
-      "L2": 3,
-      "L3": 1,
-      "n": 4
-     },
-     "Differentiation of one function w.r.t. Other function": {
-      "L1": 1,
-      "L2": 0,
+      "L2": 2,
       "L3": 0,
-      "n": 1
+      "n": 2
      },
-     "Higher Order Derivatives": {
+     "Differentiable Functions Satisfying a Functional Equation": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Theorems on Continuity": {
+     "Finding Constants for Continuity": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
+     },
+     "Number of Points of Non-Differentiability (Modulus, [x], max-min)": {
+      "L1": 0,
+      "L2": 0,
+      "L3": 1,
+      "n": 1
+     },
+     "Parametric Differentiation; One Function With Respect to Another": {
+      "L1": 1,
+      "L2": 0,
+      "L3": 0,
+      "n": 1
+     },
+     "Points and Types of Discontinuity": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Second Order Derivatives and Proving a Differential Relation": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
@@ -14964,12 +15356,10 @@
      "L3": 0
     },
     "by_topic": {
-     "Applications of Maxima and Minima": 1,
-     "Extremum": 1,
-     "Mean Value Theorem (Rolle's and Lagrange's)": 1,
-     "Monotonicity": 4,
-     "Roots of Equations and Polynomials": 1,
-     "Tests for Local Maximum and Minimum": 1
+     "Intervals of Increase and Decrease": 4,
+     "Local Maxima and Minima": 2,
+     "Rolle's Theorem and Lagrange's Mean Value Theorem": 2,
+     "Word Problems: Geometry (Area, Volume, Distance)": 1
     },
     "by_year": {
      "2017": 2,
@@ -15012,37 +15402,25 @@
     },
     "questions": 9,
     "topics_lv": {
-     "Applications of Maxima and Minima": {
-      "L1": 0,
-      "L2": 1,
-      "L3": 0,
-      "n": 1
-     },
-     "Extremum": {
-      "L1": 0,
-      "L2": 1,
-      "L3": 0,
-      "n": 1
-     },
-     "Mean Value Theorem (Rolle's and Lagrange's)": {
-      "L1": 1,
-      "L2": 0,
-      "L3": 0,
-      "n": 1
-     },
-     "Monotonicity": {
+     "Intervals of Increase and Decrease": {
       "L1": 3,
       "L2": 1,
       "L3": 0,
       "n": 4
      },
-     "Roots of Equations and Polynomials": {
+     "Local Maxima and Minima": {
       "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
+     },
+     "Rolle's Theorem and Lagrange's Mean Value Theorem": {
+      "L1": 1,
       "L2": 1,
       "L3": 0,
-      "n": 1
+      "n": 2
      },
-     "Tests for Local Maximum and Minimum": {
+     "Word Problems: Geometry (Area, Volume, Distance)": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
@@ -15057,13 +15435,17 @@
      "L3": 1
     },
     "by_topic": {
-     "Definite Integration of Odd and Even Functions": 1,
-     "Different Cases of Bounded Area": 4,
-     "Inequalities": 2,
-     "Introduction to Definite Integration": 4,
-     "Leibnitz’s Rule": 1,
-     "Limit as a Sum": 1,
-     "Properties of Definite Integration": 5
+     "Area Between Two Curves": 1,
+     "Area Between a Curve and the Axes": 1,
+     "Area of Regions With Modulus, Max-Min or Inequalities": 2,
+     "Definite Integral as the Limit of a Sum": 1,
+     "Differentiation Under the Integral Sign (Leibnitz Rule)": 1,
+     "Evaluation by the Fundamental Theorem and Substitution": 3,
+     "Even and Odd Functions": 2,
+     "Inequalities and Estimation of Integrals": 2,
+     "Integrals With Greatest Integer or Fractional Part": 1,
+     "Integrals With Modulus, Max-Min and Piecewise Functions": 2,
+     "The Property x → a + b − x": 2
     },
     "by_year": {
      "2017": 1,
@@ -15141,47 +15523,71 @@
     },
     "questions": 18,
     "topics_lv": {
-     "Definite Integration of Odd and Even Functions": {
+     "Area Between Two Curves": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Different Cases of Bounded Area": {
+     "Area Between a Curve and the Axes": {
       "L1": 1,
-      "L2": 3,
+      "L2": 0,
       "L3": 0,
-      "n": 4
+      "n": 1
      },
-     "Inequalities": {
+     "Area of Regions With Modulus, Max-Min or Inequalities": {
       "L1": 0,
       "L2": 2,
       "L3": 0,
       "n": 2
      },
-     "Introduction to Definite Integration": {
+     "Definite Integral as the Limit of a Sum": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Differentiation Under the Integral Sign (Leibnitz Rule)": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Evaluation by the Fundamental Theorem and Substitution": {
       "L1": 1,
-      "L2": 2,
+      "L2": 1,
       "L3": 1,
-      "n": 4
+      "n": 3
      },
-     "Leibnitz’s Rule": {
+     "Even and Odd Functions": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
+     },
+     "Inequalities and Estimation of Integrals": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
+     },
+     "Integrals With Greatest Integer or Fractional Part": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Limit as a Sum": {
+     "Integrals With Modulus, Max-Min and Piecewise Functions": {
       "L1": 0,
-      "L2": 1,
+      "L2": 2,
       "L3": 0,
-      "n": 1
+      "n": 2
      },
-     "Properties of Definite Integration": {
+     "The Property x → a + b − x": {
       "L1": 0,
-      "L2": 5,
+      "L2": 2,
       "L3": 0,
-      "n": 5
+      "n": 2
      }
     }
    },
@@ -17802,14 +18208,19 @@
      "L3": 10
     },
     "by_topic": {
-     "Adjoint and Inverse of a Square Matrix": 6,
-     "Algebra of Matrices": 5,
-     "Determinant of a Square Matrix": 3,
-     "Properties of Determinants": 5,
-     "Some Important Determinants": 1,
-     "Special Matrices": 5,
-     "System of Linear Equations": 6,
-     "System of Simultaneous Linear Equations": 5
+     "Addition, Multiplication and Polynomial Matrix Equations": 2,
+     "Adjoint and Its Properties": 2,
+     "Cayley-Hamilton Type Relations (A² + aA + bI = O)": 1,
+     "Counting Matrices With Given Entries": 5,
+     "Determinants as Functions: Equations, Maximum, Derivative": 2,
+     "Homogeneous Systems and Non-Trivial Solutions": 5,
+     "Inverse of a Matrix": 2,
+     "Matrix Equations AX = B": 2,
+     "Orthogonal, Idempotent, Involutory and Nilpotent Matrices": 2,
+     "Powers of a Matrix": 1,
+     "Properties of Determinants": 4,
+     "System of Equations: Unique, No or Infinitely Many Solutions": 6,
+     "Transpose, Symmetric and Skew-Symmetric Matrices": 2
     },
     "by_year": {
      "2000": 2,
@@ -17908,53 +18319,83 @@
     },
     "questions": 36,
     "topics_lv": {
-     "Adjoint and Inverse of a Square Matrix": {
+     "Addition, Multiplication and Polynomial Matrix Equations": {
       "L1": 1,
-      "L2": 5,
+      "L2": 1,
       "L3": 0,
-      "n": 6
+      "n": 2
      },
-     "Algebra of Matrices": {
+     "Adjoint and Its Properties": {
       "L1": 1,
-      "L2": 4,
+      "L2": 1,
       "L3": 0,
-      "n": 5
+      "n": 2
      },
-     "Determinant of a Square Matrix": {
-      "L1": 0,
-      "L2": 0,
-      "L3": 3,
-      "n": 3
-     },
-     "Properties of Determinants": {
-      "L1": 0,
-      "L2": 4,
-      "L3": 1,
-      "n": 5
-     },
-     "Some Important Determinants": {
+     "Cayley-Hamilton Type Relations (A² + aA + bI = O)": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Special Matrices": {
-      "L1": 0,
-      "L2": 3,
-      "L3": 2,
-      "n": 5
-     },
-     "System of Linear Equations": {
-      "L1": 2,
-      "L2": 4,
-      "L3": 0,
-      "n": 6
-     },
-     "System of Simultaneous Linear Equations": {
+     "Counting Matrices With Given Entries": {
       "L1": 0,
       "L2": 1,
       "L3": 4,
       "n": 5
+     },
+     "Determinants as Functions: Equations, Maximum, Derivative": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
+     },
+     "Homogeneous Systems and Non-Trivial Solutions": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 0,
+      "n": 5
+     },
+     "Inverse of a Matrix": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
+     },
+     "Matrix Equations AX = B": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
+     },
+     "Orthogonal, Idempotent, Involutory and Nilpotent Matrices": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
+     },
+     "Powers of a Matrix": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Properties of Determinants": {
+      "L1": 0,
+      "L2": 3,
+      "L3": 1,
+      "n": 4
+     },
+     "System of Equations: Unique, No or Infinitely Many Solutions": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 4,
+      "n": 6
+     },
+     "Transpose, Symmetric and Skew-Symmetric Matrices": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 1,
+      "n": 2
      }
     }
    },
@@ -18100,14 +18541,16 @@
      "L3": 10
     },
     "by_topic": {
-     "Continuity": 3,
-     "Differentiability": 15,
-     "Differentiation of Implicit Functions": 2,
-     "Differentiation of one function w.r.t. Other function": 1,
-     "Higher Order Derivatives": 4,
-     "Theorems on Continuity": 2,
-     "Theorems on Derivatives": 4,
-     "Theorems on Differentiability": 3
+     "Continuity on an Interval and Intermediate Value Theorem": 2,
+     "Derivative of an Inverse Function": 2,
+     "Differentiability at a Point": 12,
+     "Differentiable Functions Satisfying a Functional Equation": 3,
+     "Finding Constants for Continuity": 1,
+     "Finding Constants for Differentiability": 1,
+     "Number of Points of Non-Differentiability (Modulus, [x], max-min)": 3,
+     "Parametric Differentiation; One Function With Respect to Another": 1,
+     "Points and Types of Discontinuity": 1,
+     "Second Order Derivatives and Proving a Differential Relation": 8
     },
     "by_year": {
      "2000": 3,
@@ -18206,53 +18649,65 @@
     },
     "questions": 34,
     "topics_lv": {
-     "Continuity": {
-      "L1": 0,
-      "L2": 1,
-      "L3": 2,
-      "n": 3
+     "Continuity on an Interval and Intermediate Value Theorem": {
+      "L1": 1,
+      "L2": 0,
+      "L3": 1,
+      "n": 2
      },
-     "Differentiability": {
-      "L1": 2,
-      "L2": 10,
-      "L3": 3,
-      "n": 15
-     },
-     "Differentiation of Implicit Functions": {
+     "Derivative of an Inverse Function": {
       "L1": 0,
       "L2": 2,
       "L3": 0,
       "n": 2
      },
-     "Differentiation of one function w.r.t. Other function": {
+     "Differentiability at a Point": {
+      "L1": 0,
+      "L2": 7,
+      "L3": 5,
+      "n": 12
+     },
+     "Differentiable Functions Satisfying a Functional Equation": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 1,
+      "n": 3
+     },
+     "Finding Constants for Continuity": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Higher Order Derivatives": {
-      "L1": 1,
-      "L2": 3,
+     "Finding Constants for Differentiability": {
+      "L1": 0,
+      "L2": 0,
+      "L3": 1,
+      "n": 1
+     },
+     "Number of Points of Non-Differentiability (Modulus, [x], max-min)": {
+      "L1": 2,
+      "L2": 1,
       "L3": 0,
-      "n": 4
-     },
-     "Theorems on Continuity": {
-      "L1": 1,
-      "L2": 0,
-      "L3": 1,
-      "n": 2
-     },
-     "Theorems on Derivatives": {
-      "L1": 0,
-      "L2": 3,
-      "L3": 1,
-      "n": 4
-     },
-     "Theorems on Differentiability": {
-      "L1": 0,
-      "L2": 0,
-      "L3": 3,
       "n": 3
+     },
+     "Parametric Differentiation; One Function With Respect to Another": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Points and Types of Discontinuity": {
+      "L1": 0,
+      "L2": 0,
+      "L3": 1,
+      "n": 1
+     },
+     "Second Order Derivatives and Proving a Differential Relation": {
+      "L1": 1,
+      "L2": 6,
+      "L3": 1,
+      "n": 8
      }
     }
    },
@@ -18263,14 +18718,16 @@
      "L3": 12
     },
     "by_topic": {
-     "Applications of Maxima and Minima": 1,
-     "Concept of Global (Absolute) Maximum and Minimum": 4,
-     "Extremum": 3,
-     "Mean Value Theorem (Rolle's and Lagrange's)": 7,
-     "Monotonicity": 14,
-     "Roots of Equations and Polynomials": 7,
-     "Tangents, Normals and Angle Between Curves": 4,
-     "Tests for Local Maximum and Minimum": 7
+     "Absolute Maximum and Minimum on an Interval": 4,
+     "Finding Parameters for a Monotonic Function": 1,
+     "Finding a Polynomial or Constants From Its Extrema": 4,
+     "Intervals of Increase and Decrease": 9,
+     "Local Maxima and Minima": 6,
+     "Number of Real Roots by Calculus": 7,
+     "Proving Inequalities by Monotonicity": 4,
+     "Rolle's Theorem and Lagrange's Mean Value Theorem": 7,
+     "Tangents and Normals": 4,
+     "Word Problems: Geometry (Area, Volume, Distance)": 1
     },
     "by_year": {
      "2000": 5,
@@ -18369,53 +18826,65 @@
     },
     "questions": 47,
     "topics_lv": {
-     "Applications of Maxima and Minima": {
-      "L1": 0,
-      "L2": 1,
-      "L3": 0,
-      "n": 1
-     },
-     "Concept of Global (Absolute) Maximum and Minimum": {
+     "Absolute Maximum and Minimum on an Interval": {
       "L1": 2,
       "L2": 2,
       "L3": 0,
       "n": 4
      },
-     "Extremum": {
-      "L1": 1,
-      "L2": 2,
-      "L3": 0,
-      "n": 3
-     },
-     "Mean Value Theorem (Rolle's and Lagrange's)": {
+     "Finding Parameters for a Monotonic Function": {
       "L1": 0,
-      "L2": 3,
-      "L3": 4,
-      "n": 7
+      "L2": 1,
+      "L3": 0,
+      "n": 1
      },
-     "Monotonicity": {
+     "Finding a Polynomial or Constants From Its Extrema": {
+      "L1": 0,
+      "L2": 4,
+      "L3": 0,
+      "n": 4
+     },
+     "Intervals of Increase and Decrease": {
       "L1": 1,
-      "L2": 8,
-      "L3": 5,
-      "n": 14
+      "L2": 6,
+      "L3": 2,
+      "n": 9
      },
-     "Roots of Equations and Polynomials": {
+     "Local Maxima and Minima": {
+      "L1": 1,
+      "L2": 3,
+      "L3": 2,
+      "n": 6
+     },
+     "Number of Real Roots by Calculus": {
       "L1": 1,
       "L2": 5,
       "L3": 1,
       "n": 7
      },
-     "Tangents, Normals and Angle Between Curves": {
+     "Proving Inequalities by Monotonicity": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 3,
+      "n": 4
+     },
+     "Rolle's Theorem and Lagrange's Mean Value Theorem": {
+      "L1": 0,
+      "L2": 3,
+      "L3": 4,
+      "n": 7
+     },
+     "Tangents and Normals": {
       "L1": 1,
       "L2": 3,
       "L3": 0,
       "n": 4
      },
-     "Tests for Local Maximum and Minimum": {
+     "Word Problems: Geometry (Area, Volume, Distance)": {
       "L1": 0,
-      "L2": 5,
-      "L3": 2,
-      "n": 7
+      "L2": 1,
+      "L3": 0,
+      "n": 1
      }
     }
    },
@@ -18512,13 +18981,20 @@
      "L3": 13
     },
     "by_topic": {
-     "Definite Integration of Odd and Even Functions": 6,
-     "Definite Integration of Periodic Functions": 2,
-     "Different Cases of Bounded Area": 12,
-     "Inequalities": 4,
-     "Introduction to Definite Integration": 5,
-     "Leibnitz’s Rule": 9,
-     "Properties of Definite Integration": 9
+     "Area Between Two Curves": 3,
+     "Area Between a Curve and the Axes": 5,
+     "Area Between a Line and a Curve": 1,
+     "Area Involving Tangents, Unknown Parameters or Ratios": 1,
+     "Area of Regions With Modulus, Max-Min or Inequalities": 2,
+     "Differentiation Under the Integral Sign (Leibnitz Rule)": 8,
+     "Evaluation by the Fundamental Theorem and Substitution": 4,
+     "Even and Odd Functions": 5,
+     "Inequalities and Estimation of Integrals": 4,
+     "Integral Equations: Finding f(x)": 1,
+     "Integrals With Modulus, Max-Min and Piecewise Functions": 2,
+     "Periodic Functions": 2,
+     "Reduction Formulae, Beta Type and Relations Between Integrals": 3,
+     "The Property x → a + b − x": 6
     },
     "by_year": {
      "2000": 4,
@@ -18617,47 +19093,89 @@
     },
     "questions": 47,
     "topics_lv": {
-     "Definite Integration of Odd and Even Functions": {
-      "L1": 1,
-      "L2": 5,
-      "L3": 0,
-      "n": 6
+     "Area Between Two Curves": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 1,
+      "n": 3
      },
-     "Definite Integration of Periodic Functions": {
+     "Area Between a Curve and the Axes": {
+      "L1": 1,
+      "L2": 1,
+      "L3": 3,
+      "n": 5
+     },
+     "Area Between a Line and a Curve": {
       "L1": 0,
       "L2": 1,
-      "L3": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Area Involving Tangents, Unknown Parameters or Ratios": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Area of Regions With Modulus, Max-Min or Inequalities": {
+      "L1": 1,
+      "L2": 1,
+      "L3": 0,
       "n": 2
      },
-     "Different Cases of Bounded Area": {
-      "L1": 2,
+     "Differentiation Under the Integral Sign (Leibnitz Rule)": {
+      "L1": 1,
       "L2": 6,
-      "L3": 4,
-      "n": 12
+      "L3": 1,
+      "n": 8
      },
-     "Inequalities": {
+     "Evaluation by the Fundamental Theorem and Substitution": {
+      "L1": 1,
+      "L2": 2,
+      "L3": 1,
+      "n": 4
+     },
+     "Even and Odd Functions": {
+      "L1": 1,
+      "L2": 4,
+      "L3": 0,
+      "n": 5
+     },
+     "Inequalities and Estimation of Integrals": {
       "L1": 0,
       "L2": 1,
       "L3": 3,
       "n": 4
      },
-     "Introduction to Definite Integration": {
-      "L1": 1,
-      "L2": 3,
-      "L3": 1,
-      "n": 5
-     },
-     "Leibnitz’s Rule": {
-      "L1": 1,
-      "L2": 6,
-      "L3": 2,
-      "n": 9
-     },
-     "Properties of Definite Integration": {
+     "Integral Equations: Finding f(x)": {
       "L1": 0,
-      "L2": 7,
+      "L2": 0,
+      "L3": 1,
+      "n": 1
+     },
+     "Integrals With Modulus, Max-Min and Piecewise Functions": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
+     },
+     "Periodic Functions": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 1,
+      "n": 2
+     },
+     "Reduction Formulae, Beta Type and Relations Between Integrals": {
+      "L1": 0,
+      "L2": 3,
+      "L3": 0,
+      "n": 3
+     },
+     "The Property x → a + b − x": {
+      "L1": 0,
+      "L2": 4,
       "L3": 2,
-      "n": 9
+      "n": 6
      }
     }
    },
@@ -20271,7 +20789,7 @@
       "L3": 0
      },
      "by_topic": {
-      "Mean Value Theorem (Rolle's and Lagrange's)": 2
+      "Rolle's Theorem and Lagrange's Mean Value Theorem": 2
      },
      "by_year": {
       "2020": 1,
@@ -20294,7 +20812,7 @@
      "questions": 2,
      "src": "12M18",
      "topics_lv": {
-      "Mean Value Theorem (Rolle's and Lagrange's)": {
+      "Rolle's Theorem and Lagrange's Mean Value Theorem": {
        "L1": 2,
        "L2": 0,
        "L3": 0,
@@ -20309,9 +20827,9 @@
       "L3": 0
      },
      "by_topic": {
-      "Interpretation of dy/dx as a Rate Measure": 6,
-      "Monotonicity": 5,
-      "Tangents, Normals and Angle Between Curves": 6
+      "Intervals of Increase and Decrease": 5,
+      "Rate of Change": 6,
+      "Tangents and Normals": 6
      },
      "by_year": {
       "2020": 2,
@@ -20355,19 +20873,19 @@
      "questions": 17,
      "src": "12M18",
      "topics_lv": {
-      "Interpretation of dy/dx as a Rate Measure": {
-       "L1": 6,
-       "L2": 0,
-       "L3": 0,
-       "n": 6
-      },
-      "Monotonicity": {
+      "Intervals of Increase and Decrease": {
        "L1": 5,
        "L2": 0,
        "L3": 0,
        "n": 5
       },
-      "Tangents, Normals and Angle Between Curves": {
+      "Rate of Change": {
+       "L1": 6,
+       "L2": 0,
+       "L3": 0,
+       "n": 6
+      },
+      "Tangents and Normals": {
        "L1": 4,
        "L2": 2,
        "L3": 0,
@@ -20382,9 +20900,10 @@
       "L3": 1
      },
      "by_topic": {
-      "Applications of Maxima and Minima": 8,
-      "Concept of Global (Absolute) Maximum and Minimum": 1,
-      "Tests for Local Maximum and Minimum": 2
+      "Absolute Maximum and Minimum on an Interval": 1,
+      "Local Maxima and Minima": 2,
+      "Word Problems: Cost, Profit and Numbers": 1,
+      "Word Problems: Geometry (Area, Volume, Distance)": 7
      },
      "by_year": {
       "2020": 2,
@@ -20428,23 +20947,29 @@
      "questions": 11,
      "src": "12M18",
      "topics_lv": {
-      "Applications of Maxima and Minima": {
-       "L1": 1,
-       "L2": 6,
-       "L3": 1,
-       "n": 8
-      },
-      "Concept of Global (Absolute) Maximum and Minimum": {
+      "Absolute Maximum and Minimum on an Interval": {
        "L1": 0,
        "L2": 1,
        "L3": 0,
        "n": 1
       },
-      "Tests for Local Maximum and Minimum": {
+      "Local Maxima and Minima": {
        "L1": 2,
        "L2": 0,
        "L3": 0,
        "n": 2
+      },
+      "Word Problems: Cost, Profit and Numbers": {
+       "L1": 1,
+       "L2": 0,
+       "L3": 0,
+       "n": 1
+      },
+      "Word Problems: Geometry (Area, Volume, Distance)": {
+       "L1": 0,
+       "L2": 6,
+       "L3": 1,
+       "n": 7
       }
      }
     },
@@ -20681,9 +21206,10 @@
       "L3": 0
      },
      "by_topic": {
-      "Definite Integration of Odd and Even Functions": 2,
-      "Introduction to Definite Integration": 4,
-      "Properties of Definite Integration": 9
+      "Evaluation by the Fundamental Theorem and Substitution": 2,
+      "Even and Odd Functions": 2,
+      "Integrals With Modulus, Max-Min and Piecewise Functions": 5,
+      "The Property x → a + b − x": 6
      },
      "by_year": {
       "2020": 1,
@@ -20727,23 +21253,29 @@
      "questions": 15,
      "src": "12M20",
      "topics_lv": {
-      "Definite Integration of Odd and Even Functions": {
+      "Evaluation by the Fundamental Theorem and Substitution": {
        "L1": 2,
        "L2": 0,
        "L3": 0,
        "n": 2
       },
-      "Introduction to Definite Integration": {
-       "L1": 4,
+      "Even and Odd Functions": {
+       "L1": 2,
        "L2": 0,
        "L3": 0,
-       "n": 4
+       "n": 2
       },
-      "Properties of Definite Integration": {
-       "L1": 4,
+      "Integrals With Modulus, Max-Min and Piecewise Functions": {
+       "L1": 5,
+       "L2": 0,
+       "L3": 0,
+       "n": 5
+      },
+      "The Property x → a + b − x": {
+       "L1": 1,
        "L2": 5,
        "L3": 0,
-       "n": 9
+       "n": 6
       }
      }
     },
@@ -21537,7 +22069,9 @@
       "L3": 0
      },
      "by_topic": {
-      "Different Cases of Bounded Area": 10
+      "Area Between Two Curves": 3,
+      "Area Between a Curve and the Axes": 3,
+      "Area Between a Line and a Curve": 4
      },
      "by_year": {
       "2020": 1,
@@ -21581,11 +22115,23 @@
      "questions": 10,
      "src": "12M20",
      "topics_lv": {
-      "Different Cases of Bounded Area": {
-       "L1": 3,
-       "L2": 7,
+      "Area Between Two Curves": {
+       "L1": 0,
+       "L2": 3,
        "L3": 0,
-       "n": 10
+       "n": 3
+      },
+      "Area Between a Curve and the Axes": {
+       "L1": 1,
+       "L2": 2,
+       "L3": 0,
+       "n": 3
+      },
+      "Area Between a Line and a Curve": {
+       "L1": 2,
+       "L2": 2,
+       "L3": 0,
+       "n": 4
       }
      }
     },
@@ -21596,7 +22142,7 @@
       "L3": 0
      },
      "by_topic": {
-      "Marginal Cost and Marginal Revenue": 30
+      "Word Problems: Cost, Profit and Numbers": 30
      },
      "by_year": {
       "2020": 4,
@@ -21640,7 +22186,7 @@
      "questions": 30,
      "src": "12M18",
      "topics_lv": {
-      "Marginal Cost and Marginal Revenue": {
+      "Word Problems: Cost, Profit and Numbers": {
        "L1": 27,
        "L2": 3,
        "L3": 0,
@@ -21926,10 +22472,12 @@
       "L3": 0
      },
      "by_topic": {
-      "Introduction to Determinants": 2,
-      "Properties of Determinants": 11,
-      "Some Important Determinants": 2,
-      "System of Linear Equations": 3
+      "Area of a Triangle by Determinants": 1,
+      "Determinant of a Product, Power or Multiple of a Matrix": 2,
+      "Determinants as Functions: Equations, Maximum, Derivative": 2,
+      "Properties of Determinants": 9,
+      "System of Equations: Unique, No or Infinitely Many Solutions": 3,
+      "Transpose, Symmetric and Skew-Symmetric Matrices": 1
      },
      "by_year": {
       "2020": 2,
@@ -21973,29 +22521,41 @@
      "questions": 18,
      "src": "12M15",
      "topics_lv": {
-      "Introduction to Determinants": {
+      "Area of a Triangle by Determinants": {
+       "L1": 1,
+       "L2": 0,
+       "L3": 0,
+       "n": 1
+      },
+      "Determinant of a Product, Power or Multiple of a Matrix": {
+       "L1": 2,
+       "L2": 0,
+       "L3": 0,
+       "n": 2
+      },
+      "Determinants as Functions: Equations, Maximum, Derivative": {
        "L1": 2,
        "L2": 0,
        "L3": 0,
        "n": 2
       },
       "Properties of Determinants": {
-       "L1": 9,
-       "L2": 2,
+       "L1": 5,
+       "L2": 4,
        "L3": 0,
-       "n": 11
+       "n": 9
       },
-      "Some Important Determinants": {
-       "L1": 0,
-       "L2": 2,
-       "L3": 0,
-       "n": 2
-      },
-      "System of Linear Equations": {
+      "System of Equations: Unique, No or Infinitely Many Solutions": {
        "L1": 3,
        "L2": 0,
        "L3": 0,
        "n": 3
+      },
+      "Transpose, Symmetric and Skew-Symmetric Matrices": {
+       "L1": 1,
+       "L2": 0,
+       "L3": 0,
+       "n": 1
       }
      }
     },
@@ -22006,12 +22566,14 @@
       "L3": 0
      },
      "by_topic": {
-      "Adjoint and Inverse of a Square Matrix": 3,
-      "Algebra of Matrices": 6,
-      "Classification of Matrices": 1,
-      "Introduction": 1,
-      "Special Matrices": 4,
-      "System of Simultaneous Linear Equations": 5
+      "Addition, Multiplication and Polynomial Matrix Equations": 4,
+      "Counting Matrices With Given Entries": 1,
+      "Inverse of a Matrix": 2,
+      "Matrix Equations AX = B": 5,
+      "Order, Types, Equality and Trace of Matrices": 1,
+      "Powers of a Matrix": 2,
+      "System of Equations: Unique, No or Infinitely Many Solutions": 1,
+      "Transpose, Symmetric and Skew-Symmetric Matrices": 4
      },
      "by_year": {
       "2020": 2,
@@ -22055,41 +22617,53 @@
      "questions": 20,
      "src": "12M15",
      "topics_lv": {
-      "Adjoint and Inverse of a Square Matrix": {
-       "L1": 2,
-       "L2": 1,
-       "L3": 0,
-       "n": 3
-      },
-      "Algebra of Matrices": {
-       "L1": 5,
-       "L2": 1,
-       "L3": 0,
-       "n": 6
-      },
-      "Classification of Matrices": {
-       "L1": 1,
-       "L2": 0,
-       "L3": 0,
-       "n": 1
-      },
-      "Introduction": {
-       "L1": 1,
-       "L2": 0,
-       "L3": 0,
-       "n": 1
-      },
-      "Special Matrices": {
+      "Addition, Multiplication and Polynomial Matrix Equations": {
        "L1": 4,
        "L2": 0,
        "L3": 0,
        "n": 4
       },
-      "System of Simultaneous Linear Equations": {
+      "Counting Matrices With Given Entries": {
        "L1": 1,
-       "L2": 4,
+       "L2": 0,
+       "L3": 0,
+       "n": 1
+      },
+      "Inverse of a Matrix": {
+       "L1": 2,
+       "L2": 0,
+       "L3": 0,
+       "n": 2
+      },
+      "Matrix Equations AX = B": {
+       "L1": 0,
+       "L2": 5,
        "L3": 0,
        "n": 5
+      },
+      "Order, Types, Equality and Trace of Matrices": {
+       "L1": 1,
+       "L2": 0,
+       "L3": 0,
+       "n": 1
+      },
+      "Powers of a Matrix": {
+       "L1": 1,
+       "L2": 1,
+       "L3": 0,
+       "n": 2
+      },
+      "System of Equations: Unique, No or Infinitely Many Solutions": {
+       "L1": 1,
+       "L2": 0,
+       "L3": 0,
+       "n": 1
+      },
+      "Transpose, Symmetric and Skew-Symmetric Matrices": {
+       "L1": 4,
+       "L2": 0,
+       "L3": 0,
+       "n": 4
       }
      }
     },
@@ -22100,9 +22674,10 @@
       "L3": 0
      },
      "by_topic": {
-      "Continuity": 3,
-      "Differentiability": 4,
-      "Theorems on Differentiability": 1
+      "Differentiability at a Point": 4,
+      "Finding Constants for Continuity": 2,
+      "Number of Points of Non-Differentiability (Modulus, [x], max-min)": 1,
+      "Points and Types of Discontinuity": 1
      },
      "by_year": {
       "2023": 1,
@@ -22139,19 +22714,25 @@
      "questions": 8,
      "src": "12M17",
      "topics_lv": {
-      "Continuity": {
-       "L1": 3,
-       "L2": 0,
-       "L3": 0,
-       "n": 3
-      },
-      "Differentiability": {
+      "Differentiability at a Point": {
        "L1": 4,
        "L2": 0,
        "L3": 0,
        "n": 4
       },
-      "Theorems on Differentiability": {
+      "Finding Constants for Continuity": {
+       "L1": 2,
+       "L2": 0,
+       "L3": 0,
+       "n": 2
+      },
+      "Number of Points of Non-Differentiability (Modulus, [x], max-min)": {
+       "L1": 1,
+       "L2": 0,
+       "L3": 0,
+       "n": 1
+      },
+      "Points and Types of Discontinuity": {
        "L1": 1,
        "L2": 0,
        "L3": 0,
@@ -22166,14 +22747,12 @@
       "L3": 0
      },
      "by_topic": {
-      "Derivative of Some Standard Functions": 1,
-      "Differentiation Using Logarithm": 3,
-      "Differentiation Using Some Standard Substitutions": 2,
-      "Differentiation of Functions in Parametric Form": 1,
-      "Differentiation of Implicit Functions": 1,
-      "Differentiation of one function w.r.t. Other function": 1,
-      "Geometrical Meaning of a Derivative": 1,
-      "Higher Order Derivatives": 7
+      "Derivative of Inverse Trigonometric Functions by Substitution": 2,
+      "Implicit Differentiation": 2,
+      "Logarithmic Differentiation": 2,
+      "Parametric Differentiation; One Function With Respect to Another": 2,
+      "Product, Quotient and Chain Rule": 2,
+      "Second Order Derivatives and Proving a Differential Relation": 7
      },
      "by_year": {
       "2020": 2,
@@ -22217,49 +22796,37 @@
      "questions": 17,
      "src": "12M17",
      "topics_lv": {
-      "Derivative of Some Standard Functions": {
-       "L1": 1,
-       "L2": 0,
-       "L3": 0,
-       "n": 1
-      },
-      "Differentiation Using Logarithm": {
-       "L1": 3,
-       "L2": 0,
-       "L3": 0,
-       "n": 3
-      },
-      "Differentiation Using Some Standard Substitutions": {
+      "Derivative of Inverse Trigonometric Functions by Substitution": {
        "L1": 1,
        "L2": 1,
        "L3": 0,
        "n": 2
       },
-      "Differentiation of Functions in Parametric Form": {
-       "L1": 1,
+      "Implicit Differentiation": {
+       "L1": 2,
        "L2": 0,
        "L3": 0,
-       "n": 1
+       "n": 2
       },
-      "Differentiation of Implicit Functions": {
-       "L1": 1,
+      "Logarithmic Differentiation": {
+       "L1": 2,
        "L2": 0,
        "L3": 0,
-       "n": 1
+       "n": 2
       },
-      "Differentiation of one function w.r.t. Other function": {
-       "L1": 1,
+      "Parametric Differentiation; One Function With Respect to Another": {
+       "L1": 2,
        "L2": 0,
        "L3": 0,
-       "n": 1
+       "n": 2
       },
-      "Geometrical Meaning of a Derivative": {
-       "L1": 1,
+      "Product, Quotient and Chain Rule": {
+       "L1": 2,
        "L2": 0,
        "L3": 0,
-       "n": 1
+       "n": 2
       },
-      "Higher Order Derivatives": {
+      "Second Order Derivatives and Proving a Differential Relation": {
        "L1": 1,
        "L2": 6,
        "L3": 0,
@@ -22723,16 +23290,18 @@
      "L3": 0
     },
     "by_topic": {
-     "Adjoint and Inverse of a Square Matrix": 3,
-     "Algebra of Matrices": 6,
-     "Classification of Matrices": 1,
-     "Introduction": 1,
-     "Introduction to Determinants": 2,
-     "Properties of Determinants": 11,
-     "Some Important Determinants": 2,
-     "Special Matrices": 4,
-     "System of Linear Equations": 3,
-     "System of Simultaneous Linear Equations": 5
+     "Addition, Multiplication and Polynomial Matrix Equations": 4,
+     "Area of a Triangle by Determinants": 1,
+     "Counting Matrices With Given Entries": 1,
+     "Determinant of a Product, Power or Multiple of a Matrix": 2,
+     "Determinants as Functions: Equations, Maximum, Derivative": 2,
+     "Inverse of a Matrix": 2,
+     "Matrix Equations AX = B": 5,
+     "Order, Types, Equality and Trace of Matrices": 1,
+     "Powers of a Matrix": 2,
+     "Properties of Determinants": 9,
+     "System of Equations: Unique, No or Infinitely Many Solutions": 4,
+     "Transpose, Symmetric and Skew-Symmetric Matrices": 5
     },
     "by_year": {
      "2020": 4,
@@ -22775,63 +23344,75 @@
     },
     "questions": 38,
     "topics_lv": {
-     "Adjoint and Inverse of a Square Matrix": {
-      "L1": 2,
-      "L2": 1,
-      "L3": 0,
-      "n": 3
-     },
-     "Algebra of Matrices": {
-      "L1": 5,
-      "L2": 1,
-      "L3": 0,
-      "n": 6
-     },
-     "Classification of Matrices": {
-      "L1": 1,
-      "L2": 0,
-      "L3": 0,
-      "n": 1
-     },
-     "Introduction": {
-      "L1": 1,
-      "L2": 0,
-      "L3": 0,
-      "n": 1
-     },
-     "Introduction to Determinants": {
-      "L1": 2,
-      "L2": 0,
-      "L3": 0,
-      "n": 2
-     },
-     "Properties of Determinants": {
-      "L1": 9,
-      "L2": 2,
-      "L3": 0,
-      "n": 11
-     },
-     "Some Important Determinants": {
-      "L1": 0,
-      "L2": 2,
-      "L3": 0,
-      "n": 2
-     },
-     "Special Matrices": {
+     "Addition, Multiplication and Polynomial Matrix Equations": {
       "L1": 4,
       "L2": 0,
       "L3": 0,
       "n": 4
      },
-     "System of Linear Equations": {
-      "L1": 3,
+     "Area of a Triangle by Determinants": {
+      "L1": 1,
       "L2": 0,
       "L3": 0,
-      "n": 3
+      "n": 1
      },
-     "System of Simultaneous Linear Equations": {
+     "Counting Matrices With Given Entries": {
       "L1": 1,
+      "L2": 0,
+      "L3": 0,
+      "n": 1
+     },
+     "Determinant of a Product, Power or Multiple of a Matrix": {
+      "L1": 2,
+      "L2": 0,
+      "L3": 0,
+      "n": 2
+     },
+     "Determinants as Functions: Equations, Maximum, Derivative": {
+      "L1": 2,
+      "L2": 0,
+      "L3": 0,
+      "n": 2
+     },
+     "Inverse of a Matrix": {
+      "L1": 2,
+      "L2": 0,
+      "L3": 0,
+      "n": 2
+     },
+     "Matrix Equations AX = B": {
+      "L1": 0,
+      "L2": 5,
+      "L3": 0,
+      "n": 5
+     },
+     "Order, Types, Equality and Trace of Matrices": {
+      "L1": 1,
+      "L2": 0,
+      "L3": 0,
+      "n": 1
+     },
+     "Powers of a Matrix": {
+      "L1": 1,
+      "L2": 1,
+      "L3": 0,
+      "n": 2
+     },
+     "Properties of Determinants": {
+      "L1": 5,
       "L2": 4,
+      "L3": 0,
+      "n": 9
+     },
+     "System of Equations: Unique, No or Infinitely Many Solutions": {
+      "L1": 4,
+      "L2": 0,
+      "L3": 0,
+      "n": 4
+     },
+     "Transpose, Symmetric and Skew-Symmetric Matrices": {
+      "L1": 5,
+      "L2": 0,
       "L3": 0,
       "n": 5
      }
@@ -22874,17 +23455,16 @@
      "L3": 0
     },
     "by_topic": {
-     "Continuity": 3,
-     "Derivative of Some Standard Functions": 1,
-     "Differentiability": 4,
-     "Differentiation Using Logarithm": 3,
-     "Differentiation Using Some Standard Substitutions": 2,
-     "Differentiation of Functions in Parametric Form": 1,
-     "Differentiation of Implicit Functions": 1,
-     "Differentiation of one function w.r.t. Other function": 1,
-     "Geometrical Meaning of a Derivative": 1,
-     "Higher Order Derivatives": 7,
-     "Theorems on Differentiability": 1
+     "Derivative of Inverse Trigonometric Functions by Substitution": 2,
+     "Differentiability at a Point": 4,
+     "Finding Constants for Continuity": 2,
+     "Implicit Differentiation": 2,
+     "Logarithmic Differentiation": 2,
+     "Number of Points of Non-Differentiability (Modulus, [x], max-min)": 1,
+     "Parametric Differentiation; One Function With Respect to Another": 2,
+     "Points and Types of Discontinuity": 1,
+     "Product, Quotient and Chain Rule": 2,
+     "Second Order Derivatives and Proving a Differential Relation": 7
     },
     "by_year": {
      "2020": 2,
@@ -22927,71 +23507,65 @@
     },
     "questions": 25,
     "topics_lv": {
-     "Continuity": {
-      "L1": 3,
-      "L2": 0,
-      "L3": 0,
-      "n": 3
-     },
-     "Derivative of Some Standard Functions": {
-      "L1": 1,
-      "L2": 0,
-      "L3": 0,
-      "n": 1
-     },
-     "Differentiability": {
-      "L1": 4,
-      "L2": 0,
-      "L3": 0,
-      "n": 4
-     },
-     "Differentiation Using Logarithm": {
-      "L1": 3,
-      "L2": 0,
-      "L3": 0,
-      "n": 3
-     },
-     "Differentiation Using Some Standard Substitutions": {
+     "Derivative of Inverse Trigonometric Functions by Substitution": {
       "L1": 1,
       "L2": 1,
       "L3": 0,
       "n": 2
      },
-     "Differentiation of Functions in Parametric Form": {
+     "Differentiability at a Point": {
+      "L1": 4,
+      "L2": 0,
+      "L3": 0,
+      "n": 4
+     },
+     "Finding Constants for Continuity": {
+      "L1": 2,
+      "L2": 0,
+      "L3": 0,
+      "n": 2
+     },
+     "Implicit Differentiation": {
+      "L1": 2,
+      "L2": 0,
+      "L3": 0,
+      "n": 2
+     },
+     "Logarithmic Differentiation": {
+      "L1": 2,
+      "L2": 0,
+      "L3": 0,
+      "n": 2
+     },
+     "Number of Points of Non-Differentiability (Modulus, [x], max-min)": {
       "L1": 1,
       "L2": 0,
       "L3": 0,
       "n": 1
      },
-     "Differentiation of Implicit Functions": {
+     "Parametric Differentiation; One Function With Respect to Another": {
+      "L1": 2,
+      "L2": 0,
+      "L3": 0,
+      "n": 2
+     },
+     "Points and Types of Discontinuity": {
       "L1": 1,
       "L2": 0,
       "L3": 0,
       "n": 1
      },
-     "Differentiation of one function w.r.t. Other function": {
-      "L1": 1,
+     "Product, Quotient and Chain Rule": {
+      "L1": 2,
       "L2": 0,
       "L3": 0,
-      "n": 1
+      "n": 2
      },
-     "Geometrical Meaning of a Derivative": {
-      "L1": 1,
-      "L2": 0,
-      "L3": 0,
-      "n": 1
-     },
-     "Higher Order Derivatives": {
+     "Second Order Derivatives and Proving a Differential Relation": {
       "L1": 1,
       "L2": 6,
       "L3": 0,
       "n": 7
-     },
-     "Theorems on Differentiability": {
-      "L1": 1,
-      "L2": 0,
-      "L3": 0,
-      "n": 1
      }
     }
    },
@@ -23002,14 +23576,14 @@
      "L3": 1
     },
     "by_topic": {
-     "Applications of Maxima and Minima": 8,
-     "Concept of Global (Absolute) Maximum and Minimum": 1,
-     "Interpretation of dy/dx as a Rate Measure": 6,
-     "Marginal Cost and Marginal Revenue": 30,
-     "Mean Value Theorem (Rolle's and Lagrange's)": 2,
-     "Monotonicity": 5,
-     "Tangents, Normals and Angle Between Curves": 6,
-     "Tests for Local Maximum and Minimum": 2
+     "Absolute Maximum and Minimum on an Interval": 1,
+     "Intervals of Increase and Decrease": 5,
+     "Local Maxima and Minima": 2,
+     "Rate of Change": 6,
+     "Rolle's Theorem and Lagrange's Mean Value Theorem": 2,
+     "Tangents and Normals": 6,
+     "Word Problems: Cost, Profit and Numbers": 31,
+     "Word Problems: Geometry (Area, Volume, Distance)": 7
     },
     "by_year": {
      "2020": 9,
@@ -23052,53 +23626,53 @@
     },
     "questions": 60,
     "topics_lv": {
-     "Applications of Maxima and Minima": {
-      "L1": 1,
-      "L2": 6,
-      "L3": 1,
-      "n": 8
-     },
-     "Concept of Global (Absolute) Maximum and Minimum": {
+     "Absolute Maximum and Minimum on an Interval": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Interpretation of dy/dx as a Rate Measure": {
-      "L1": 6,
-      "L2": 0,
-      "L3": 0,
-      "n": 6
-     },
-     "Marginal Cost and Marginal Revenue": {
-      "L1": 27,
-      "L2": 3,
-      "L3": 0,
-      "n": 30
-     },
-     "Mean Value Theorem (Rolle's and Lagrange's)": {
-      "L1": 2,
-      "L2": 0,
-      "L3": 0,
-      "n": 2
-     },
-     "Monotonicity": {
+     "Intervals of Increase and Decrease": {
       "L1": 5,
       "L2": 0,
       "L3": 0,
       "n": 5
      },
-     "Tangents, Normals and Angle Between Curves": {
+     "Local Maxima and Minima": {
+      "L1": 2,
+      "L2": 0,
+      "L3": 0,
+      "n": 2
+     },
+     "Rate of Change": {
+      "L1": 6,
+      "L2": 0,
+      "L3": 0,
+      "n": 6
+     },
+     "Rolle's Theorem and Lagrange's Mean Value Theorem": {
+      "L1": 2,
+      "L2": 0,
+      "L3": 0,
+      "n": 2
+     },
+     "Tangents and Normals": {
       "L1": 4,
       "L2": 2,
       "L3": 0,
       "n": 6
      },
-     "Tests for Local Maximum and Minimum": {
-      "L1": 2,
-      "L2": 0,
+     "Word Problems: Cost, Profit and Numbers": {
+      "L1": 28,
+      "L2": 3,
       "L3": 0,
-      "n": 2
+      "n": 31
+     },
+     "Word Problems: Geometry (Area, Volume, Distance)": {
+      "L1": 0,
+      "L2": 6,
+      "L3": 1,
+      "n": 7
      }
     }
    },
@@ -23223,10 +23797,13 @@
      "L3": 0
     },
     "by_topic": {
-     "Definite Integration of Odd and Even Functions": 2,
-     "Different Cases of Bounded Area": 10,
-     "Introduction to Definite Integration": 4,
-     "Properties of Definite Integration": 9
+     "Area Between Two Curves": 3,
+     "Area Between a Curve and the Axes": 3,
+     "Area Between a Line and a Curve": 4,
+     "Evaluation by the Fundamental Theorem and Substitution": 2,
+     "Even and Odd Functions": 2,
+     "Integrals With Modulus, Max-Min and Piecewise Functions": 5,
+     "The Property x → a + b − x": 6
     },
     "by_year": {
      "2020": 2,
@@ -23269,29 +23846,47 @@
     },
     "questions": 25,
     "topics_lv": {
-     "Definite Integration of Odd and Even Functions": {
+     "Area Between Two Curves": {
+      "L1": 0,
+      "L2": 3,
+      "L3": 0,
+      "n": 3
+     },
+     "Area Between a Curve and the Axes": {
+      "L1": 1,
+      "L2": 2,
+      "L3": 0,
+      "n": 3
+     },
+     "Area Between a Line and a Curve": {
+      "L1": 2,
+      "L2": 2,
+      "L3": 0,
+      "n": 4
+     },
+     "Evaluation by the Fundamental Theorem and Substitution": {
       "L1": 2,
       "L2": 0,
       "L3": 0,
       "n": 2
      },
-     "Different Cases of Bounded Area": {
-      "L1": 3,
-      "L2": 7,
-      "L3": 0,
-      "n": 10
-     },
-     "Introduction to Definite Integration": {
-      "L1": 4,
+     "Even and Odd Functions": {
+      "L1": 2,
       "L2": 0,
       "L3": 0,
-      "n": 4
+      "n": 2
      },
-     "Properties of Definite Integration": {
-      "L1": 4,
+     "Integrals With Modulus, Max-Min and Piecewise Functions": {
+      "L1": 5,
+      "L2": 0,
+      "L3": 0,
+      "n": 5
+     },
+     "The Property x → a + b − x": {
+      "L1": 1,
       "L2": 5,
       "L3": 0,
-      "n": 9
+      "n": 6
      }
     }
    },
@@ -25897,14 +26492,19 @@
      "L3": 21
     },
     "by_topic": {
-     "Adjoint and Inverse of a Square Matrix": 7,
-     "Algebra of Matrices": 11,
-     "Determinant of a Square Matrix": 5,
-     "Equivalent Matrices": 1,
-     "Properties of Determinants": 5,
-     "Special Matrices": 5,
-     "System of Linear Equations": 7,
-     "System of Simultaneous Linear Equations": 1
+     "Addition, Multiplication and Polynomial Matrix Equations": 3,
+     "Adjoint and Its Properties": 2,
+     "Cayley-Hamilton Type Relations (A² + aA + bI = O)": 2,
+     "Counting Matrices With Given Entries": 5,
+     "Determinant of a Product, Power or Multiple of a Matrix": 5,
+     "Determinants as Functions: Equations, Maximum, Derivative": 3,
+     "Inverse of a Matrix": 4,
+     "Orthogonal, Idempotent, Involutory and Nilpotent Matrices": 1,
+     "Powers of a Matrix": 4,
+     "Row and Column Operations": 1,
+     "System of Equations: Unique, No or Infinitely Many Solutions": 8,
+     "Transpose, Symmetric and Skew-Symmetric Matrices": 3,
+     "Value of a Determinant, Minors and Cofactors": 1
     },
     "by_year": {
      "2013": 2,
@@ -26010,49 +26610,79 @@
     },
     "questions": 42,
     "topics_lv": {
-     "Adjoint and Inverse of a Square Matrix": {
+     "Addition, Multiplication and Polynomial Matrix Equations": {
       "L1": 0,
       "L2": 2,
-      "L3": 5,
-      "n": 7
+      "L3": 1,
+      "n": 3
      },
-     "Algebra of Matrices": {
+     "Adjoint and Its Properties": {
       "L1": 0,
-      "L2": 7,
-      "L3": 4,
-      "n": 11
+      "L2": 1,
+      "L3": 1,
+      "n": 2
      },
-     "Determinant of a Square Matrix": {
+     "Cayley-Hamilton Type Relations (A² + aA + bI = O)": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 1,
+      "n": 2
+     },
+     "Counting Matrices With Given Entries": {
       "L1": 0,
       "L2": 4,
       "L3": 1,
       "n": 5
      },
-     "Equivalent Matrices": {
+     "Determinant of a Product, Power or Multiple of a Matrix": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 4,
+      "n": 5
+     },
+     "Determinants as Functions: Equations, Maximum, Derivative": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 1,
+      "n": 3
+     },
+     "Inverse of a Matrix": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 3,
+      "n": 4
+     },
+     "Orthogonal, Idempotent, Involutory and Nilpotent Matrices": {
+      "L1": 0,
+      "L2": 0,
+      "L3": 1,
+      "n": 1
+     },
+     "Powers of a Matrix": {
+      "L1": 0,
+      "L2": 3,
+      "L3": 1,
+      "n": 4
+     },
+     "Row and Column Operations": {
       "L1": 1,
       "L2": 0,
       "L3": 0,
       "n": 1
      },
-     "Properties of Determinants": {
-      "L1": 0,
-      "L2": 2,
-      "L3": 3,
-      "n": 5
-     },
-     "Special Matrices": {
-      "L1": 0,
-      "L2": 2,
-      "L3": 3,
-      "n": 5
-     },
-     "System of Linear Equations": {
+     "System of Equations: Unique, No or Infinitely Many Solutions": {
       "L1": 0,
       "L2": 3,
-      "L3": 4,
-      "n": 7
+      "L3": 5,
+      "n": 8
      },
-     "System of Simultaneous Linear Equations": {
+     "Transpose, Symmetric and Skew-Symmetric Matrices": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 1,
+      "n": 3
+     },
+     "Value of a Determinant, Minors and Cofactors": {
       "L1": 0,
       "L2": 0,
       "L3": 1,
@@ -26209,13 +26839,13 @@
      "L3": 15
     },
     "by_topic": {
-     "Continuity": 1,
-     "Continuity of Some Functions": 1,
-     "Differentiability": 13,
-     "Theorems on Continuity": 2,
-     "Theorems on Derivatives": 4,
-     "Theorems on Differentiability": 2,
-     "Types of Discontinuity": 1
+     "Continuity on an Interval and Intermediate Value Theorem": 3,
+     "Derivative of an Inverse Function": 2,
+     "Differentiability at a Point": 8,
+     "Differentiable Functions Satisfying a Functional Equation": 3,
+     "Number of Points of Non-Differentiability (Modulus, [x], max-min)": 6,
+     "Points and Types of Discontinuity": 1,
+     "Product, Quotient and Chain Rule": 1
     },
     "by_year": {
      "2014": 3,
@@ -26300,43 +26930,43 @@
     },
     "questions": 24,
     "topics_lv": {
-     "Continuity": {
+     "Continuity on an Interval and Intermediate Value Theorem": {
       "L1": 0,
       "L2": 0,
-      "L3": 1,
-      "n": 1
+      "L3": 3,
+      "n": 3
      },
-     "Continuity of Some Functions": {
+     "Derivative of an Inverse Function": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
+     },
+     "Differentiability at a Point": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 6,
+      "n": 8
+     },
+     "Differentiable Functions Satisfying a Functional Equation": {
+      "L1": 0,
+      "L2": 0,
+      "L3": 3,
+      "n": 3
+     },
+     "Number of Points of Non-Differentiability (Modulus, [x], max-min)": {
+      "L1": 0,
+      "L2": 3,
+      "L3": 3,
+      "n": 6
+     },
+     "Points and Types of Discontinuity": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Differentiability": {
-      "L1": 0,
-      "L2": 3,
-      "L3": 10,
-      "n": 13
-     },
-     "Theorems on Continuity": {
-      "L1": 0,
-      "L2": 0,
-      "L3": 2,
-      "n": 2
-     },
-     "Theorems on Derivatives": {
-      "L1": 0,
-      "L2": 3,
-      "L3": 1,
-      "n": 4
-     },
-     "Theorems on Differentiability": {
-      "L1": 0,
-      "L2": 1,
-      "L3": 1,
-      "n": 2
-     },
-     "Types of Discontinuity": {
+     "Product, Quotient and Chain Rule": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
@@ -26351,14 +26981,14 @@
      "L3": 14
     },
     "by_topic": {
-     "Applications of Maxima and Minima": 4,
-     "Concept of Global (Absolute) Maximum and Minimum": 3,
-     "Extremum": 3,
-     "Mean Value Theorem (Rolle's and Lagrange's)": 6,
-     "Monotonicity": 4,
-     "Roots of Equations and Polynomials": 2,
-     "Tangents, Normals and Angle Between Curves": 1,
-     "Tests for Local Maximum and Minimum": 10
+     "Absolute Maximum and Minimum on an Interval": 1,
+     "Intervals of Increase and Decrease": 4,
+     "Local Maxima and Minima": 10,
+     "Number of Real Roots by Calculus": 3,
+     "Proving Inequalities by Monotonicity": 4,
+     "Rolle's Theorem and Lagrange's Mean Value Theorem": 6,
+     "Tangents and Normals": 1,
+     "Word Problems: Geometry (Area, Volume, Distance)": 4
     },
     "by_year": {
      "2013": 7,
@@ -26457,53 +27087,53 @@
     },
     "questions": 33,
     "topics_lv": {
-     "Applications of Maxima and Minima": {
-      "L1": 0,
-      "L2": 2,
-      "L3": 2,
-      "n": 4
-     },
-     "Concept of Global (Absolute) Maximum and Minimum": {
-      "L1": 0,
-      "L2": 2,
-      "L3": 1,
-      "n": 3
-     },
-     "Extremum": {
-      "L1": 0,
-      "L2": 1,
-      "L3": 2,
-      "n": 3
-     },
-     "Mean Value Theorem (Rolle's and Lagrange's)": {
-      "L1": 0,
-      "L2": 2,
-      "L3": 4,
-      "n": 6
-     },
-     "Monotonicity": {
-      "L1": 0,
-      "L2": 4,
-      "L3": 0,
-      "n": 4
-     },
-     "Roots of Equations and Polynomials": {
-      "L1": 0,
-      "L2": 2,
-      "L3": 0,
-      "n": 2
-     },
-     "Tangents, Normals and Angle Between Curves": {
+     "Absolute Maximum and Minimum on an Interval": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Tests for Local Maximum and Minimum": {
+     "Intervals of Increase and Decrease": {
+      "L1": 0,
+      "L2": 3,
+      "L3": 1,
+      "n": 4
+     },
+     "Local Maxima and Minima": {
       "L1": 0,
       "L2": 5,
       "L3": 5,
       "n": 10
+     },
+     "Number of Real Roots by Calculus": {
+      "L1": 0,
+      "L2": 3,
+      "L3": 0,
+      "n": 3
+     },
+     "Proving Inequalities by Monotonicity": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 2,
+      "n": 4
+     },
+     "Rolle's Theorem and Lagrange's Mean Value Theorem": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 4,
+      "n": 6
+     },
+     "Tangents and Normals": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Word Problems: Geometry (Area, Volume, Distance)": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 2,
+      "n": 4
      }
     }
    },
@@ -26514,14 +27144,20 @@
      "L3": 35
     },
     "by_topic": {
-     "Definite Integration of Odd and Even Functions": 1,
-     "Definite Integration of Periodic Functions": 1,
-     "Different Cases of Bounded Area": 14,
-     "Inequalities": 6,
-     "Introduction to Definite Integration": 9,
-     "Leibnitz’s Rule": 13,
-     "Limit as a Sum": 5,
-     "Properties of Definite Integration": 13
+     "Area Between Two Curves": 2,
+     "Area Involving Tangents, Unknown Parameters or Ratios": 4,
+     "Area of Regions With Modulus, Max-Min or Inequalities": 8,
+     "Definite Integral as the Limit of a Sum": 5,
+     "Differentiation Under the Integral Sign (Leibnitz Rule)": 11,
+     "Evaluation by Parts and Partial Fractions": 3,
+     "Evaluation by the Fundamental Theorem and Substitution": 5,
+     "Even and Odd Functions": 1,
+     "Inequalities and Estimation of Integrals": 6,
+     "Integral Equations: Finding f(x)": 2,
+     "Integrals With Greatest Integer or Fractional Part": 2,
+     "Periodic Functions": 1,
+     "Reduction Formulae, Beta Type and Relations Between Integrals": 3,
+     "The Property x → a + b − x": 9
     },
     "by_year": {
      "2013": 3,
@@ -26627,53 +27263,89 @@
     },
     "questions": 62,
     "topics_lv": {
-     "Definite Integration of Odd and Even Functions": {
+     "Area Between Two Curves": {
       "L1": 0,
       "L2": 0,
-      "L3": 1,
-      "n": 1
+      "L3": 2,
+      "n": 2
      },
-     "Definite Integration of Periodic Functions": {
-      "L1": 0,
-      "L2": 0,
-      "L3": 1,
-      "n": 1
-     },
-     "Different Cases of Bounded Area": {
-      "L1": 0,
-      "L2": 11,
-      "L3": 3,
-      "n": 14
-     },
-     "Inequalities": {
-      "L1": 0,
-      "L2": 1,
-      "L3": 5,
-      "n": 6
-     },
-     "Introduction to Definite Integration": {
+     "Area Involving Tangents, Unknown Parameters or Ratios": {
       "L1": 0,
       "L2": 3,
-      "L3": 6,
-      "n": 9
+      "L3": 1,
+      "n": 4
      },
-     "Leibnitz’s Rule": {
+     "Area of Regions With Modulus, Max-Min or Inequalities": {
       "L1": 0,
-      "L2": 6,
-      "L3": 7,
-      "n": 13
+      "L2": 8,
+      "L3": 0,
+      "n": 8
      },
-     "Limit as a Sum": {
+     "Definite Integral as the Limit of a Sum": {
       "L1": 0,
       "L2": 1,
       "L3": 4,
       "n": 5
      },
-     "Properties of Definite Integration": {
+     "Differentiation Under the Integral Sign (Leibnitz Rule)": {
       "L1": 0,
       "L2": 5,
-      "L3": 8,
-      "n": 13
+      "L3": 6,
+      "n": 11
+     },
+     "Evaluation by Parts and Partial Fractions": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 1,
+      "n": 3
+     },
+     "Evaluation by the Fundamental Theorem and Substitution": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 4,
+      "n": 5
+     },
+     "Even and Odd Functions": {
+      "L1": 0,
+      "L2": 0,
+      "L3": 1,
+      "n": 1
+     },
+     "Inequalities and Estimation of Integrals": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 5,
+      "n": 6
+     },
+     "Integral Equations: Finding f(x)": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 1,
+      "n": 2
+     },
+     "Integrals With Greatest Integer or Fractional Part": {
+      "L1": 0,
+      "L2": 0,
+      "L3": 2,
+      "n": 2
+     },
+     "Periodic Functions": {
+      "L1": 0,
+      "L2": 0,
+      "L3": 1,
+      "n": 1
+     },
+     "Reduction Formulae, Beta Type and Relations Between Integrals": {
+      "L1": 0,
+      "L2": 0,
+      "L3": 3,
+      "n": 3
+     },
+     "The Property x → a + b − x": {
+      "L1": 0,
+      "L2": 5,
+      "L3": 4,
+      "n": 9
      }
     }
    },
@@ -31319,17 +31991,23 @@
      "L3": 42
     },
     "by_topic": {
-     "Adjoint and Inverse of a Square Matrix": 73,
-     "Algebra of Matrices": 72,
-     "Determinant of a Square Matrix": 21,
-     "Differentiation of a Determinant": 5,
-     "Equivalent Matrices": 1,
-     "Product of Two Determinants": 1,
-     "Properties of Determinants": 46,
-     "Some Important Determinants": 8,
-     "Special Matrices": 30,
-     "System of Linear Equations": 126,
-     "System of Simultaneous Linear Equations": 5
+     "Addition, Multiplication and Polynomial Matrix Equations": 13,
+     "Adjoint and Its Properties": 57,
+     "Area of a Triangle by Determinants": 1,
+     "Cayley-Hamilton Type Relations (A² + aA + bI = O)": 18,
+     "Counting Matrices With Given Entries": 16,
+     "Determinant of a Product, Power or Multiple of a Matrix": 15,
+     "Determinants as Functions: Equations, Maximum, Derivative": 31,
+     "Homogeneous Systems and Non-Trivial Solutions": 31,
+     "Inverse of a Matrix": 9,
+     "Matrix Equations AX = B": 4,
+     "Orthogonal, Idempotent, Involutory and Nilpotent Matrices": 14,
+     "Powers of a Matrix": 39,
+     "Properties of Determinants": 26,
+     "Row and Column Operations": 1,
+     "System of Equations: Unique, No or Infinitely Many Solutions": 101,
+     "Transpose, Symmetric and Skew-Symmetric Matrices": 10,
+     "Value of a Determinant, Minors and Cofactors": 2
     },
     "by_year": {
      "2013": 10,
@@ -31435,71 +32113,107 @@
     },
     "questions": 388,
     "topics_lv": {
-     "Adjoint and Inverse of a Square Matrix": {
-      "L1": 4,
-      "L2": 62,
-      "L3": 7,
-      "n": 73
-     },
-     "Algebra of Matrices": {
-      "L1": 8,
-      "L2": 49,
-      "L3": 15,
-      "n": 72
-     },
-     "Determinant of a Square Matrix": {
+     "Addition, Multiplication and Polynomial Matrix Equations": {
       "L1": 5,
-      "L2": 14,
-      "L3": 2,
-      "n": 21
-     },
-     "Differentiation of a Determinant": {
-      "L1": 0,
-      "L2": 5,
+      "L2": 8,
       "L3": 0,
-      "n": 5
+      "n": 13
      },
-     "Equivalent Matrices": {
+     "Adjoint and Its Properties": {
+      "L1": 2,
+      "L2": 48,
+      "L3": 7,
+      "n": 57
+     },
+     "Area of a Triangle by Determinants": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Cayley-Hamilton Type Relations (A² + aA + bI = O)": {
+      "L1": 3,
+      "L2": 13,
+      "L3": 2,
+      "n": 18
+     },
+     "Counting Matrices With Given Entries": {
+      "L1": 0,
+      "L2": 12,
+      "L3": 4,
+      "n": 16
+     },
+     "Determinant of a Product, Power or Multiple of a Matrix": {
+      "L1": 3,
+      "L2": 10,
+      "L3": 2,
+      "n": 15
+     },
+     "Determinants as Functions: Equations, Maximum, Derivative": {
+      "L1": 0,
+      "L2": 29,
+      "L3": 2,
+      "n": 31
+     },
+     "Homogeneous Systems and Non-Trivial Solutions": {
+      "L1": 3,
+      "L2": 25,
+      "L3": 3,
+      "n": 31
+     },
+     "Inverse of a Matrix": {
+      "L1": 1,
+      "L2": 8,
+      "L3": 0,
+      "n": 9
+     },
+     "Matrix Equations AX = B": {
+      "L1": 0,
+      "L2": 4,
+      "L3": 0,
+      "n": 4
+     },
+     "Orthogonal, Idempotent, Involutory and Nilpotent Matrices": {
+      "L1": 3,
+      "L2": 8,
+      "L3": 3,
+      "n": 14
+     },
+     "Powers of a Matrix": {
+      "L1": 3,
+      "L2": 25,
+      "L3": 11,
+      "n": 39
+     },
+     "Properties of Determinants": {
+      "L1": 4,
+      "L2": 21,
+      "L3": 1,
+      "n": 26
+     },
+     "Row and Column Operations": {
       "L1": 1,
       "L2": 0,
       "L3": 0,
       "n": 1
      },
-     "Product of Two Determinants": {
-      "L1": 0,
-      "L2": 0,
-      "L3": 1,
-      "n": 1
-     },
-     "Properties of Determinants": {
+     "System of Equations: Unique, No or Infinitely Many Solutions": {
       "L1": 3,
-      "L2": 40,
-      "L3": 3,
-      "n": 46
+      "L2": 93,
+      "L3": 5,
+      "n": 101
      },
-     "Some Important Determinants": {
-      "L1": 0,
+     "Transpose, Symmetric and Skew-Symmetric Matrices": {
+      "L1": 2,
       "L2": 6,
       "L3": 2,
-      "n": 8
+      "n": 10
      },
-     "Special Matrices": {
-      "L1": 6,
-      "L2": 19,
-      "L3": 5,
-      "n": 30
-     },
-     "System of Linear Equations": {
-      "L1": 6,
-      "L2": 114,
-      "L3": 6,
-      "n": 126
-     },
-     "System of Simultaneous Linear Equations": {
+     "Value of a Determinant, Minors and Cofactors": {
       "L1": 0,
-      "L2": 4,
-      "L3": 1,
-      "n": 5
+      "L2": 2,
+      "L3": 0,
+      "n": 2
      }
     }
    },
@@ -31701,20 +32415,20 @@
      "L3": 20
     },
     "by_topic": {
-     "Continuity": 54,
-     "Continuity of Some Functions": 7,
-     "Derivative of Some Standard Functions": 4,
-     "Differentiability": 57,
-     "Differentiation Using Logarithm": 4,
-     "Differentiation Using Some Standard Substitutions": 10,
-     "Differentiation of Composite Functions (Chain Rule)": 9,
-     "Differentiation of Functions in Parametric Form": 5,
-     "Differentiation of Implicit Functions": 9,
-     "Differentiation of one function w.r.t. Other function": 2,
-     "Higher Order Derivatives": 21,
-     "Theorems on Continuity": 5,
-     "Theorems on Derivatives": 11,
-     "Types of Discontinuity": 10
+     "Continuity at a Point": 3,
+     "Derivative of Inverse Trigonometric Functions by Substitution": 8,
+     "Derivative of an Inverse Function": 7,
+     "Differentiability at a Point": 10,
+     "Differentiable Functions Satisfying a Functional Equation": 10,
+     "Finding Constants for Continuity": 47,
+     "Finding Constants for Differentiability": 11,
+     "Implicit Differentiation": 4,
+     "Logarithmic Differentiation": 4,
+     "Number of Points of Non-Differentiability (Modulus, [x], max-min)": 35,
+     "Parametric Differentiation; One Function With Respect to Another": 4,
+     "Points and Types of Discontinuity": 21,
+     "Product, Quotient and Chain Rule": 11,
+     "Second Order Derivatives and Proving a Differential Relation": 33
     },
     "by_year": {
      "2013": 7,
@@ -31820,89 +32534,89 @@
     },
     "questions": 208,
     "topics_lv": {
-     "Continuity": {
-      "L1": 1,
-      "L2": 51,
-      "L3": 2,
-      "n": 54
-     },
-     "Continuity of Some Functions": {
-      "L1": 1,
-      "L2": 4,
-      "L3": 2,
-      "n": 7
-     },
-     "Derivative of Some Standard Functions": {
-      "L1": 0,
-      "L2": 4,
-      "L3": 0,
-      "n": 4
-     },
-     "Differentiability": {
-      "L1": 2,
-      "L2": 47,
-      "L3": 8,
-      "n": 57
-     },
-     "Differentiation Using Logarithm": {
-      "L1": 0,
-      "L2": 4,
-      "L3": 0,
-      "n": 4
-     },
-     "Differentiation Using Some Standard Substitutions": {
-      "L1": 0,
-      "L2": 9,
-      "L3": 1,
-      "n": 10
-     },
-     "Differentiation of Composite Functions (Chain Rule)": {
-      "L1": 3,
-      "L2": 6,
-      "L3": 0,
-      "n": 9
-     },
-     "Differentiation of Functions in Parametric Form": {
-      "L1": 0,
-      "L2": 5,
-      "L3": 0,
-      "n": 5
-     },
-     "Differentiation of Implicit Functions": {
-      "L1": 0,
-      "L2": 9,
-      "L3": 0,
-      "n": 9
-     },
-     "Differentiation of one function w.r.t. Other function": {
+     "Continuity at a Point": {
       "L1": 0,
       "L2": 2,
-      "L3": 0,
-      "n": 2
-     },
-     "Higher Order Derivatives": {
-      "L1": 0,
-      "L2": 19,
-      "L3": 2,
-      "n": 21
-     },
-     "Theorems on Continuity": {
-      "L1": 0,
-      "L2": 4,
       "L3": 1,
-      "n": 5
+      "n": 3
      },
-     "Theorems on Derivatives": {
-      "L1": 1,
+     "Derivative of Inverse Trigonometric Functions by Substitution": {
+      "L1": 0,
+      "L2": 8,
+      "L3": 0,
+      "n": 8
+     },
+     "Derivative of an Inverse Function": {
+      "L1": 2,
+      "L2": 5,
+      "L3": 0,
+      "n": 7
+     },
+     "Differentiability at a Point": {
+      "L1": 0,
       "L2": 10,
+      "L3": 0,
+      "n": 10
+     },
+     "Differentiable Functions Satisfying a Functional Equation": {
+      "L1": 1,
+      "L2": 9,
+      "L3": 0,
+      "n": 10
+     },
+     "Finding Constants for Continuity": {
+      "L1": 1,
+      "L2": 45,
+      "L3": 1,
+      "n": 47
+     },
+     "Finding Constants for Differentiability": {
+      "L1": 0,
+      "L2": 11,
       "L3": 0,
       "n": 11
      },
-     "Types of Discontinuity": {
+     "Implicit Differentiation": {
       "L1": 0,
-      "L2": 6,
-      "L3": 4,
-      "n": 10
+      "L2": 4,
+      "L3": 0,
+      "n": 4
+     },
+     "Logarithmic Differentiation": {
+      "L1": 0,
+      "L2": 4,
+      "L3": 0,
+      "n": 4
+     },
+     "Number of Points of Non-Differentiability (Modulus, [x], max-min)": {
+      "L1": 1,
+      "L2": 25,
+      "L3": 9,
+      "n": 35
+     },
+     "Parametric Differentiation; One Function With Respect to Another": {
+      "L1": 0,
+      "L2": 4,
+      "L3": 0,
+      "n": 4
+     },
+     "Points and Types of Discontinuity": {
+      "L1": 1,
+      "L2": 14,
+      "L3": 6,
+      "n": 21
+     },
+     "Product, Quotient and Chain Rule": {
+      "L1": 2,
+      "L2": 9,
+      "L3": 0,
+      "n": 11
+     },
+     "Second Order Derivatives and Proving a Differential Relation": {
+      "L1": 0,
+      "L2": 30,
+      "L3": 3,
+      "n": 33
      }
     }
    },
@@ -31913,16 +32627,19 @@
      "L3": 25
     },
     "by_topic": {
-     "Applications of Maxima and Minima": 32,
-     "Concept of Global (Absolute) Maximum and Minimum": 27,
-     "Extremum": 17,
-     "Interpretation of dy/dx as a Rate Measure": 13,
-     "Mean Value Theorem (Rolle's and Lagrange's)": 17,
-     "Mixed Application Problems": 2,
-     "Monotonicity": 42,
-     "Roots of Equations and Polynomials": 15,
-     "Tangents, Normals and Angle Between Curves": 44,
-     "Tests for Local Maximum and Minimum": 30
+     "Absolute Maximum and Minimum on an Interval": 27,
+     "Angle Between Curves and Orthogonal Curves": 4,
+     "Finding Parameters for a Monotonic Function": 6,
+     "Finding a Polynomial or Constants From Its Extrema": 24,
+     "Intervals of Increase and Decrease": 34,
+     "Local Maxima and Minima": 21,
+     "Number of Real Roots by Calculus": 16,
+     "Proving Inequalities by Monotonicity": 2,
+     "Rate of Change": 13,
+     "Rolle's Theorem and Lagrange's Mean Value Theorem": 19,
+     "Tangents and Normals": 40,
+     "Word Problems: Cost, Profit and Numbers": 3,
+     "Word Problems: Geometry (Area, Volume, Distance)": 30
     },
     "by_year": {
      "2013": 11,
@@ -32028,63 +32745,81 @@
     },
     "questions": 239,
     "topics_lv": {
-     "Applications of Maxima and Minima": {
-      "L1": 0,
-      "L2": 30,
-      "L3": 2,
-      "n": 32
-     },
-     "Concept of Global (Absolute) Maximum and Minimum": {
+     "Absolute Maximum and Minimum on an Interval": {
       "L1": 3,
       "L2": 22,
       "L3": 2,
       "n": 27
      },
-     "Extremum": {
-      "L1": 2,
-      "L2": 12,
-      "L3": 3,
-      "n": 17
+     "Angle Between Curves and Orthogonal Curves": {
+      "L1": 0,
+      "L2": 4,
+      "L3": 0,
+      "n": 4
      },
-     "Interpretation of dy/dx as a Rate Measure": {
+     "Finding Parameters for a Monotonic Function": {
+      "L1": 0,
+      "L2": 6,
+      "L3": 0,
+      "n": 6
+     },
+     "Finding a Polynomial or Constants From Its Extrema": {
+      "L1": 4,
+      "L2": 20,
+      "L3": 0,
+      "n": 24
+     },
+     "Intervals of Increase and Decrease": {
+      "L1": 5,
+      "L2": 26,
+      "L3": 3,
+      "n": 34
+     },
+     "Local Maxima and Minima": {
+      "L1": 6,
+      "L2": 11,
+      "L3": 4,
+      "n": 21
+     },
+     "Number of Real Roots by Calculus": {
+      "L1": 3,
+      "L2": 10,
+      "L3": 3,
+      "n": 16
+     },
+     "Proving Inequalities by Monotonicity": {
+      "L1": 0,
+      "L2": 0,
+      "L3": 2,
+      "n": 2
+     },
+     "Rate of Change": {
       "L1": 6,
       "L2": 7,
       "L3": 0,
       "n": 13
      },
-     "Mean Value Theorem (Rolle's and Lagrange's)": {
+     "Rolle's Theorem and Lagrange's Mean Value Theorem": {
       "L1": 6,
-      "L2": 7,
+      "L2": 9,
       "L3": 4,
-      "n": 17
+      "n": 19
      },
-     "Mixed Application Problems": {
-      "L1": 1,
-      "L2": 1,
-      "L3": 0,
-      "n": 2
-     },
-     "Monotonicity": {
-      "L1": 5,
-      "L2": 32,
-      "L3": 5,
-      "n": 42
-     },
-     "Roots of Equations and Polynomials": {
-      "L1": 3,
-      "L2": 10,
-      "L3": 2,
-      "n": 15
-     },
-     "Tangents, Normals and Angle Between Curves": {
+     "Tangents and Normals": {
       "L1": 9,
-      "L2": 30,
+      "L2": 26,
       "L3": 5,
-      "n": 44
+      "n": 40
      },
-     "Tests for Local Maximum and Minimum": {
-      "L1": 7,
-      "L2": 21,
+     "Word Problems: Cost, Profit and Numbers": {
+      "L1": 0,
+      "L2": 3,
+      "L3": 0,
+      "n": 3
+     },
+     "Word Problems: Geometry (Area, Volume, Distance)": {
+      "L1": 0,
+      "L2": 28,
       "L3": 2,
       "n": 30
      }
@@ -32295,14 +33030,23 @@
      "L3": 73
     },
     "by_topic": {
-     "Definite Integration of Odd and Even Functions": 23,
-     "Definite Integration of Periodic Functions": 19,
-     "Different Cases of Bounded Area": 168,
-     "Inequalities": 5,
-     "Introduction to Definite Integration": 75,
-     "Leibnitz’s Rule": 53,
-     "Limit as a Sum": 22,
-     "Properties of Definite Integration": 121
+     "Area Between Two Curves": 27,
+     "Area Between a Curve and the Axes": 8,
+     "Area Between a Line and a Curve": 20,
+     "Area Involving Tangents, Unknown Parameters or Ratios": 32,
+     "Area of Regions With Modulus, Max-Min or Inequalities": 82,
+     "Definite Integral as the Limit of a Sum": 22,
+     "Differentiation Under the Integral Sign (Leibnitz Rule)": 36,
+     "Evaluation by Parts and Partial Fractions": 11,
+     "Evaluation by the Fundamental Theorem and Substitution": 55,
+     "Even and Odd Functions": 20,
+     "Inequalities and Estimation of Integrals": 5,
+     "Integral Equations: Finding f(x)": 21,
+     "Integrals With Greatest Integer or Fractional Part": 35,
+     "Integrals With Modulus, Max-Min and Piecewise Functions": 20,
+     "Periodic Functions": 18,
+     "Reduction Formulae, Beta Type and Relations Between Integrals": 19,
+     "The Property x → a + b − x": 55
     },
     "by_year": {
      "2013": 10,
@@ -32408,53 +33152,107 @@
     },
     "questions": 486,
     "topics_lv": {
-     "Definite Integration of Odd and Even Functions": {
-      "L1": 2,
-      "L2": 17,
-      "L3": 4,
-      "n": 23
-     },
-     "Definite Integration of Periodic Functions": {
-      "L1": 4,
-      "L2": 11,
-      "L3": 4,
-      "n": 19
-     },
-     "Different Cases of Bounded Area": {
-      "L1": 22,
-      "L2": 129,
-      "L3": 17,
-      "n": 168
-     },
-     "Inequalities": {
-      "L1": 0,
-      "L2": 5,
-      "L3": 0,
-      "n": 5
-     },
-     "Introduction to Definite Integration": {
+     "Area Between Two Curves": {
       "L1": 3,
-      "L2": 59,
-      "L3": 13,
-      "n": 75
+      "L2": 22,
+      "L3": 2,
+      "n": 27
      },
-     "Leibnitz’s Rule": {
+     "Area Between a Curve and the Axes": {
       "L1": 2,
-      "L2": 40,
-      "L3": 11,
-      "n": 53
+      "L2": 6,
+      "L3": 0,
+      "n": 8
      },
-     "Limit as a Sum": {
+     "Area Between a Line and a Curve": {
+      "L1": 7,
+      "L2": 11,
+      "L3": 2,
+      "n": 20
+     },
+     "Area Involving Tangents, Unknown Parameters or Ratios": {
+      "L1": 1,
+      "L2": 24,
+      "L3": 7,
+      "n": 32
+     },
+     "Area of Regions With Modulus, Max-Min or Inequalities": {
+      "L1": 9,
+      "L2": 66,
+      "L3": 7,
+      "n": 82
+     },
+     "Definite Integral as the Limit of a Sum": {
       "L1": 3,
       "L2": 18,
       "L3": 1,
       "n": 22
      },
-     "Properties of Definite Integration": {
+     "Differentiation Under the Integral Sign (Leibnitz Rule)": {
       "L1": 2,
-      "L2": 96,
-      "L3": 23,
-      "n": 121
+      "L2": 30,
+      "L3": 4,
+      "n": 36
+     },
+     "Evaluation by Parts and Partial Fractions": {
+      "L1": 0,
+      "L2": 11,
+      "L3": 0,
+      "n": 11
+     },
+     "Evaluation by the Fundamental Theorem and Substitution": {
+      "L1": 3,
+      "L2": 43,
+      "L3": 9,
+      "n": 55
+     },
+     "Even and Odd Functions": {
+      "L1": 2,
+      "L2": 15,
+      "L3": 3,
+      "n": 20
+     },
+     "Inequalities and Estimation of Integrals": {
+      "L1": 0,
+      "L2": 5,
+      "L3": 0,
+      "n": 5
+     },
+     "Integral Equations: Finding f(x)": {
+      "L1": 0,
+      "L2": 14,
+      "L3": 7,
+      "n": 21
+     },
+     "Integrals With Greatest Integer or Fractional Part": {
+      "L1": 1,
+      "L2": 26,
+      "L3": 8,
+      "n": 35
+     },
+     "Integrals With Modulus, Max-Min and Piecewise Functions": {
+      "L1": 1,
+      "L2": 18,
+      "L3": 1,
+      "n": 20
+     },
+     "Periodic Functions": {
+      "L1": 3,
+      "L2": 10,
+      "L3": 5,
+      "n": 18
+     },
+     "Reduction Formulae, Beta Type and Relations Between Integrals": {
+      "L1": 0,
+      "L2": 13,
+      "L3": 6,
+      "n": 19
+     },
+     "The Property x → a + b − x": {
+      "L1": 1,
+      "L2": 43,
+      "L3": 11,
+      "n": 55
      }
     }
    },
@@ -43887,17 +44685,21 @@
      "L3": 0
     },
     "by_topic": {
-     "Adjoint and Inverse of a Square Matrix": 18,
-     "Algebra of Matrices": 10,
-     "Classification of Matrices": 5,
-     "Determinant of a Square Matrix": 3,
-     "Differentiation of a Determinant": 1,
-     "Introduction to Determinants": 1,
-     "Properties of Determinants": 17,
-     "Some Important Determinants": 2,
-     "Special Matrices": 8,
-     "System of Linear Equations": 2,
-     "System of Simultaneous Linear Equations": 1
+     "Addition, Multiplication and Polynomial Matrix Equations": 5,
+     "Adjoint and Its Properties": 5,
+     "Area of a Triangle by Determinants": 2,
+     "Cayley-Hamilton Type Relations (A² + aA + bI = O)": 1,
+     "Determinant of a Product, Power or Multiple of a Matrix": 6,
+     "Determinants as Functions: Equations, Maximum, Derivative": 9,
+     "Inverse of a Matrix": 9,
+     "Matrix Equations AX = B": 2,
+     "Order, Types, Equality and Trace of Matrices": 3,
+     "Orthogonal, Idempotent, Involutory and Nilpotent Matrices": 4,
+     "Powers of a Matrix": 5,
+     "Properties of Determinants": 6,
+     "System of Equations: Unique, No or Infinitely Many Solutions": 2,
+     "Transpose, Symmetric and Skew-Symmetric Matrices": 6,
+     "Value of a Determinant, Minors and Cofactors": 3
     },
     "by_year": {
      "2017": 7,
@@ -43975,71 +44777,95 @@
     },
     "questions": 68,
     "topics_lv": {
-     "Adjoint and Inverse of a Square Matrix": {
-      "L1": 15,
-      "L2": 3,
+     "Addition, Multiplication and Polynomial Matrix Equations": {
+      "L1": 4,
+      "L2": 1,
       "L3": 0,
-      "n": 18
+      "n": 5
      },
-     "Algebra of Matrices": {
-      "L1": 7,
-      "L2": 3,
-      "L3": 0,
-      "n": 10
-     },
-     "Classification of Matrices": {
+     "Adjoint and Its Properties": {
       "L1": 5,
       "L2": 0,
       "L3": 0,
       "n": 5
      },
-     "Determinant of a Square Matrix": {
-      "L1": 2,
-      "L2": 1,
-      "L3": 0,
-      "n": 3
-     },
-     "Differentiation of a Determinant": {
-      "L1": 0,
-      "L2": 1,
-      "L3": 0,
-      "n": 1
-     },
-     "Introduction to Determinants": {
-      "L1": 1,
-      "L2": 0,
-      "L3": 0,
-      "n": 1
-     },
-     "Properties of Determinants": {
-      "L1": 7,
-      "L2": 10,
-      "L3": 0,
-      "n": 17
-     },
-     "Some Important Determinants": {
+     "Area of a Triangle by Determinants": {
       "L1": 0,
       "L2": 2,
       "L3": 0,
       "n": 2
      },
-     "Special Matrices": {
-      "L1": 7,
-      "L2": 1,
+     "Cayley-Hamilton Type Relations (A² + aA + bI = O)": {
+      "L1": 1,
+      "L2": 0,
       "L3": 0,
-      "n": 8
+      "n": 1
      },
-     "System of Linear Equations": {
+     "Determinant of a Product, Power or Multiple of a Matrix": {
+      "L1": 6,
+      "L2": 0,
+      "L3": 0,
+      "n": 6
+     },
+     "Determinants as Functions: Equations, Maximum, Derivative": {
+      "L1": 4,
+      "L2": 5,
+      "L3": 0,
+      "n": 9
+     },
+     "Inverse of a Matrix": {
+      "L1": 6,
+      "L2": 3,
+      "L3": 0,
+      "n": 9
+     },
+     "Matrix Equations AX = B": {
       "L1": 2,
       "L2": 0,
       "L3": 0,
       "n": 2
      },
-     "System of Simultaneous Linear Equations": {
-      "L1": 1,
+     "Order, Types, Equality and Trace of Matrices": {
+      "L1": 3,
       "L2": 0,
       "L3": 0,
-      "n": 1
+      "n": 3
+     },
+     "Orthogonal, Idempotent, Involutory and Nilpotent Matrices": {
+      "L1": 3,
+      "L2": 1,
+      "L3": 0,
+      "n": 4
+     },
+     "Powers of a Matrix": {
+      "L1": 3,
+      "L2": 2,
+      "L3": 0,
+      "n": 5
+     },
+     "Properties of Determinants": {
+      "L1": 0,
+      "L2": 6,
+      "L3": 0,
+      "n": 6
+     },
+     "System of Equations: Unique, No or Infinitely Many Solutions": {
+      "L1": 2,
+      "L2": 0,
+      "L3": 0,
+      "n": 2
+     },
+     "Transpose, Symmetric and Skew-Symmetric Matrices": {
+      "L1": 6,
+      "L2": 0,
+      "L3": 0,
+      "n": 6
+     },
+     "Value of a Determinant, Minors and Cofactors": {
+      "L1": 2,
+      "L2": 1,
+      "L3": 0,
+      "n": 3
      }
     }
    },
@@ -44178,20 +45004,20 @@
      "L3": 0
     },
     "by_topic": {
-     "Continuity": 8,
-     "Continuity of Some Functions": 1,
-     "Derivative of Some Standard Functions": 5,
-     "Differentiability": 7,
-     "Differentiation Using Logarithm": 7,
-     "Differentiation Using Some Standard Substitutions": 6,
-     "Differentiation of Composite Functions (Chain Rule)": 3,
-     "Differentiation of Determinants": 1,
-     "Differentiation of Functions in Parametric Form": 4,
-     "Differentiation of Implicit Functions": 5,
-     "Differentiation of one function w.r.t. Other function": 4,
-     "Higher Order Derivatives": 4,
-     "Theorems on Continuity": 1,
-     "Theorems on Derivatives": 1
+     "Continuity at a Point": 2,
+     "Derivative of Inverse Trigonometric Functions by Substitution": 6,
+     "Derivative of a Determinant": 1,
+     "Differentiability at a Point": 2,
+     "Differentiable Functions Satisfying a Functional Equation": 1,
+     "Finding Constants for Continuity": 6,
+     "Finding Constants for Differentiability": 1,
+     "Implicit Differentiation": 4,
+     "Logarithmic Differentiation": 7,
+     "Number of Points of Non-Differentiability (Modulus, [x], max-min)": 1,
+     "Parametric Differentiation; One Function With Respect to Another": 6,
+     "Points and Types of Discontinuity": 2,
+     "Product, Quotient and Chain Rule": 11,
+     "Second Order Derivatives and Proving a Differential Relation": 7
     },
     "by_year": {
      "2017": 6,
@@ -44269,89 +45095,89 @@
     },
     "questions": 57,
     "topics_lv": {
-     "Continuity": {
-      "L1": 4,
-      "L2": 4,
-      "L3": 0,
-      "n": 8
-     },
-     "Continuity of Some Functions": {
-      "L1": 1,
-      "L2": 0,
-      "L3": 0,
-      "n": 1
-     },
-     "Derivative of Some Standard Functions": {
-      "L1": 4,
-      "L2": 1,
-      "L3": 0,
-      "n": 5
-     },
-     "Differentiability": {
-      "L1": 2,
-      "L2": 5,
-      "L3": 0,
-      "n": 7
-     },
-     "Differentiation Using Logarithm": {
-      "L1": 5,
+     "Continuity at a Point": {
+      "L1": 0,
       "L2": 2,
       "L3": 0,
-      "n": 7
+      "n": 2
      },
-     "Differentiation Using Some Standard Substitutions": {
+     "Derivative of Inverse Trigonometric Functions by Substitution": {
       "L1": 1,
       "L2": 5,
       "L3": 0,
       "n": 6
      },
-     "Differentiation of Composite Functions (Chain Rule)": {
-      "L1": 2,
-      "L2": 1,
-      "L3": 0,
-      "n": 3
-     },
-     "Differentiation of Determinants": {
+     "Derivative of a Determinant": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Differentiation of Functions in Parametric Form": {
+     "Differentiability at a Point": {
       "L1": 1,
-      "L2": 3,
+      "L2": 1,
       "L3": 0,
-      "n": 4
+      "n": 2
      },
-     "Differentiation of Implicit Functions": {
-      "L1": 2,
-      "L2": 3,
-      "L3": 0,
-      "n": 5
-     },
-     "Differentiation of one function w.r.t. Other function": {
-      "L1": 2,
-      "L2": 2,
-      "L3": 0,
-      "n": 4
-     },
-     "Higher Order Derivatives": {
-      "L1": 2,
-      "L2": 2,
-      "L3": 0,
-      "n": 4
-     },
-     "Theorems on Continuity": {
+     "Differentiable Functions Satisfying a Functional Equation": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Theorems on Derivatives": {
+     "Finding Constants for Continuity": {
+      "L1": 4,
+      "L2": 2,
+      "L3": 0,
+      "n": 6
+     },
+     "Finding Constants for Differentiability": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Implicit Differentiation": {
+      "L1": 2,
+      "L2": 2,
+      "L3": 0,
+      "n": 4
+     },
+     "Logarithmic Differentiation": {
+      "L1": 5,
+      "L2": 2,
+      "L3": 0,
+      "n": 7
+     },
+     "Number of Points of Non-Differentiability (Modulus, [x], max-min)": {
       "L1": 1,
       "L2": 0,
       "L3": 0,
       "n": 1
+     },
+     "Parametric Differentiation; One Function With Respect to Another": {
+      "L1": 3,
+      "L2": 3,
+      "L3": 0,
+      "n": 6
+     },
+     "Points and Types of Discontinuity": {
+      "L1": 1,
+      "L2": 1,
+      "L3": 0,
+      "n": 2
+     },
+     "Product, Quotient and Chain Rule": {
+      "L1": 7,
+      "L2": 4,
+      "L3": 0,
+      "n": 11
+     },
+     "Second Order Derivatives and Proving a Differential Relation": {
+      "L1": 2,
+      "L2": 5,
+      "L3": 0,
+      "n": 7
      }
     }
    },
@@ -44362,14 +45188,17 @@
      "L3": 0
     },
     "by_topic": {
-     "Applications of Maxima and Minima": 5,
-     "Approximations": 3,
-     "Concept of Global (Absolute) Maximum and Minimum": 1,
-     "Extremum": 6,
-     "Interpretation of dy/dx as a Rate Measure": 7,
-     "Mean Value Theorem (Rolle's and Lagrange's)": 3,
-     "Monotonicity": 8,
-     "Tangents, Normals and Angle Between Curves": 3
+     "Absolute Maximum and Minimum on an Interval": 5,
+     "Angle Between Curves and Orthogonal Curves": 1,
+     "Approximations and Errors": 3,
+     "Concavity and Points of Inflection": 1,
+     "Intervals of Increase and Decrease": 8,
+     "Local Maxima and Minima": 1,
+     "Rate of Change": 7,
+     "Rolle's Theorem and Lagrange's Mean Value Theorem": 3,
+     "Tangents and Normals": 2,
+     "Word Problems: Cost, Profit and Numbers": 1,
+     "Word Problems: Geometry (Area, Volume, Distance)": 4
     },
     "by_year": {
      "2017": 4,
@@ -44447,53 +45276,71 @@
     },
     "questions": 36,
     "topics_lv": {
-     "Applications of Maxima and Minima": {
-      "L1": 1,
-      "L2": 4,
+     "Absolute Maximum and Minimum on an Interval": {
+      "L1": 4,
+      "L2": 1,
       "L3": 0,
       "n": 5
      },
-     "Approximations": {
+     "Angle Between Curves and Orthogonal Curves": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Approximations and Errors": {
       "L1": 2,
       "L2": 1,
       "L3": 0,
       "n": 3
      },
-     "Concept of Global (Absolute) Maximum and Minimum": {
-      "L1": 1,
-      "L2": 0,
+     "Concavity and Points of Inflection": {
+      "L1": 0,
+      "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Extremum": {
-      "L1": 4,
-      "L2": 2,
-      "L3": 0,
-      "n": 6
-     },
-     "Interpretation of dy/dx as a Rate Measure": {
-      "L1": 1,
-      "L2": 6,
-      "L3": 0,
-      "n": 7
-     },
-     "Mean Value Theorem (Rolle's and Lagrange's)": {
-      "L1": 1,
-      "L2": 2,
-      "L3": 0,
-      "n": 3
-     },
-     "Monotonicity": {
+     "Intervals of Increase and Decrease": {
       "L1": 5,
       "L2": 3,
       "L3": 0,
       "n": 8
      },
-     "Tangents, Normals and Angle Between Curves": {
+     "Local Maxima and Minima": {
+      "L1": 1,
+      "L2": 0,
+      "L3": 0,
+      "n": 1
+     },
+     "Rate of Change": {
+      "L1": 1,
+      "L2": 6,
+      "L3": 0,
+      "n": 7
+     },
+     "Rolle's Theorem and Lagrange's Mean Value Theorem": {
       "L1": 1,
       "L2": 2,
       "L3": 0,
       "n": 3
+     },
+     "Tangents and Normals": {
+      "L1": 1,
+      "L2": 1,
+      "L3": 0,
+      "n": 2
+     },
+     "Word Problems: Cost, Profit and Numbers": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Word Problems: Geometry (Area, Volume, Distance)": {
+      "L1": 1,
+      "L2": 3,
+      "L3": 0,
+      "n": 4
      }
     }
    },
@@ -44667,11 +45514,17 @@
      "L3": 0
     },
     "by_topic": {
-     "Definite Integration of Odd and Even Functions": 7,
-     "Different Cases of Bounded Area": 19,
-     "Introduction to Definite Integration": 8,
-     "Limit as a Sum": 2,
-     "Properties of Definite Integration": 15
+     "Area Between Two Curves": 3,
+     "Area Between a Curve and the Axes": 11,
+     "Area Between a Line and a Curve": 5,
+     "Definite Integral as the Limit of a Sum": 2,
+     "Evaluation by Parts and Partial Fractions": 1,
+     "Evaluation by the Fundamental Theorem and Substitution": 8,
+     "Even and Odd Functions": 7,
+     "Integrals With Greatest Integer or Fractional Part": 3,
+     "Integrals With Modulus, Max-Min and Piecewise Functions": 2,
+     "Reduction Formulae, Beta Type and Relations Between Integrals": 1,
+     "The Property x → a + b − x": 8
     },
     "by_year": {
      "2017": 7,
@@ -44749,35 +45602,71 @@
     },
     "questions": 51,
     "topics_lv": {
-     "Definite Integration of Odd and Even Functions": {
-      "L1": 3,
-      "L2": 4,
-      "L3": 0,
-      "n": 7
-     },
-     "Different Cases of Bounded Area": {
-      "L1": 17,
+     "Area Between Two Curves": {
+      "L1": 1,
       "L2": 2,
       "L3": 0,
-      "n": 19
+      "n": 3
      },
-     "Introduction to Definite Integration": {
-      "L1": 1,
-      "L2": 7,
+     "Area Between a Curve and the Axes": {
+      "L1": 11,
+      "L2": 0,
       "L3": 0,
-      "n": 8
+      "n": 11
      },
-     "Limit as a Sum": {
+     "Area Between a Line and a Curve": {
+      "L1": 5,
+      "L2": 0,
+      "L3": 0,
+      "n": 5
+     },
+     "Definite Integral as the Limit of a Sum": {
       "L1": 1,
       "L2": 1,
       "L3": 0,
       "n": 2
      },
-     "Properties of Definite Integration": {
-      "L1": 9,
+     "Evaluation by Parts and Partial Fractions": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Evaluation by the Fundamental Theorem and Substitution": {
+      "L1": 2,
       "L2": 6,
       "L3": 0,
-      "n": 15
+      "n": 8
+     },
+     "Even and Odd Functions": {
+      "L1": 3,
+      "L2": 4,
+      "L3": 0,
+      "n": 7
+     },
+     "Integrals With Greatest Integer or Fractional Part": {
+      "L1": 2,
+      "L2": 1,
+      "L3": 0,
+      "n": 3
+     },
+     "Integrals With Modulus, Max-Min and Piecewise Functions": {
+      "L1": 2,
+      "L2": 0,
+      "L3": 0,
+      "n": 2
+     },
+     "Reduction Formulae, Beta Type and Relations Between Integrals": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "The Property x → a + b − x": {
+      "L1": 4,
+      "L2": 4,
+      "L3": 0,
+      "n": 8
      }
     }
    },
@@ -50585,18 +51474,19 @@
      "L3": 0
     },
     "by_topic": {
-     "Adjoint and Inverse of a Square Matrix": 24,
-     "Algebra of Matrices": 21,
-     "Classification of Matrices": 1,
-     "Conjugate of a Matrix": 1,
-     "Determinant of a Square Matrix": 21,
-     "Differentiation of a Determinant": 1,
-     "Product of Two Determinants": 1,
-     "Properties of Determinants": 35,
-     "Some Important Determinants": 6,
-     "Special Matrices": 11,
-     "System of Linear Equations": 5,
-     "System of Simultaneous Linear Equations": 1
+     "Addition, Multiplication and Polynomial Matrix Equations": 16,
+     "Adjoint and Its Properties": 16,
+     "Counting Matrices With Given Entries": 2,
+     "Determinant of a Product, Power or Multiple of a Matrix": 12,
+     "Determinants as Functions: Equations, Maximum, Derivative": 10,
+     "Inverse of a Matrix": 6,
+     "Order, Types, Equality and Trace of Matrices": 1,
+     "Orthogonal, Idempotent, Involutory and Nilpotent Matrices": 3,
+     "Powers of a Matrix": 2,
+     "Properties of Determinants": 26,
+     "System of Equations: Unique, No or Infinitely Many Solutions": 6,
+     "Transpose, Symmetric and Skew-Symmetric Matrices": 10,
+     "Value of a Determinant, Minors and Cofactors": 18
     },
     "by_year": {
      "2020": 8,
@@ -50653,77 +51543,83 @@
     },
     "questions": 128,
     "topics_lv": {
-     "Adjoint and Inverse of a Square Matrix": {
-      "L1": 12,
-      "L2": 12,
-      "L3": 0,
-      "n": 24
-     },
-     "Algebra of Matrices": {
-      "L1": 10,
-      "L2": 11,
-      "L3": 0,
-      "n": 21
-     },
-     "Classification of Matrices": {
-      "L1": 1,
-      "L2": 0,
-      "L3": 0,
-      "n": 1
-     },
-     "Conjugate of a Matrix": {
-      "L1": 1,
-      "L2": 0,
-      "L3": 0,
-      "n": 1
-     },
-     "Determinant of a Square Matrix": {
+     "Addition, Multiplication and Polynomial Matrix Equations": {
       "L1": 9,
-      "L2": 12,
+      "L2": 7,
       "L3": 0,
-      "n": 21
+      "n": 16
      },
-     "Differentiation of a Determinant": {
-      "L1": 0,
+     "Adjoint and Its Properties": {
+      "L1": 8,
+      "L2": 8,
+      "L3": 0,
+      "n": 16
+     },
+     "Counting Matrices With Given Entries": {
+      "L1": 1,
       "L2": 1,
       "L3": 0,
-      "n": 1
+      "n": 2
      },
-     "Product of Two Determinants": {
-      "L1": 0,
+     "Determinant of a Product, Power or Multiple of a Matrix": {
+      "L1": 11,
       "L2": 1,
       "L3": 0,
-      "n": 1
+      "n": 12
      },
-     "Properties of Determinants": {
-      "L1": 14,
-      "L2": 21,
+     "Determinants as Functions: Equations, Maximum, Derivative": {
+      "L1": 3,
+      "L2": 7,
       "L3": 0,
-      "n": 35
+      "n": 10
      },
-     "Some Important Determinants": {
-      "L1": 0,
-      "L2": 6,
+     "Inverse of a Matrix": {
+      "L1": 3,
+      "L2": 3,
       "L3": 0,
       "n": 6
      },
-     "Special Matrices": {
-      "L1": 4,
-      "L2": 7,
-      "L3": 0,
-      "n": 11
-     },
-     "System of Linear Equations": {
-      "L1": 3,
-      "L2": 2,
-      "L3": 0,
-      "n": 5
-     },
-     "System of Simultaneous Linear Equations": {
-      "L1": 0,
-      "L2": 1,
+     "Order, Types, Equality and Trace of Matrices": {
+      "L1": 1,
+      "L2": 0,
       "L3": 0,
       "n": 1
+     },
+     "Orthogonal, Idempotent, Involutory and Nilpotent Matrices": {
+      "L1": 0,
+      "L2": 3,
+      "L3": 0,
+      "n": 3
+     },
+     "Powers of a Matrix": {
+      "L1": 1,
+      "L2": 1,
+      "L3": 0,
+      "n": 2
+     },
+     "Properties of Determinants": {
+      "L1": 5,
+      "L2": 21,
+      "L3": 0,
+      "n": 26
+     },
+     "System of Equations: Unique, No or Infinitely Many Solutions": {
+      "L1": 3,
+      "L2": 3,
+      "L3": 0,
+      "n": 6
+     },
+     "Transpose, Symmetric and Skew-Symmetric Matrices": {
+      "L1": 3,
+      "L2": 7,
+      "L3": 0,
+      "n": 10
+     },
+     "Value of a Determinant, Minors and Cofactors": {
+      "L1": 6,
+      "L2": 12,
+      "L3": 0,
+      "n": 18
      }
     }
    },
@@ -50869,18 +51765,18 @@
      "L3": 1
     },
     "by_topic": {
-     "Continuity": 14,
-     "Continuity of Some Functions": 1,
-     "Derivative of Some Standard Functions": 13,
-     "Differentiability": 18,
-     "Differentiation Using Logarithm": 9,
-     "Differentiation Using Some Standard Substitutions": 2,
-     "Differentiation of Composite Functions (Chain Rule)": 10,
-     "Differentiation of Functions in Parametric Form": 2,
-     "Differentiation of Implicit Functions": 1,
-     "Differentiation of one function w.r.t. Other function": 4,
-     "Higher Order Derivatives": 4,
-     "Theorems on Derivatives": 2
+     "Continuity at a Point": 5,
+     "Derivative of Inverse Trigonometric Functions by Substitution": 1,
+     "Differentiability at a Point": 14,
+     "Differentiable Functions Satisfying a Functional Equation": 2,
+     "Finding Constants for Continuity": 8,
+     "Finding Constants for Differentiability": 4,
+     "Implicit Differentiation": 3,
+     "Logarithmic Differentiation": 7,
+     "Parametric Differentiation; One Function With Respect to Another": 6,
+     "Points and Types of Discontinuity": 1,
+     "Product, Quotient and Chain Rule": 24,
+     "Second Order Derivatives and Proving a Differential Relation": 5
     },
     "by_year": {
      "2020": 5,
@@ -50937,77 +51833,77 @@
     },
     "questions": 80,
     "topics_lv": {
-     "Continuity": {
-      "L1": 10,
+     "Continuity at a Point": {
+      "L1": 1,
       "L2": 4,
+      "L3": 0,
+      "n": 5
+     },
+     "Derivative of Inverse Trigonometric Functions by Substitution": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Differentiability at a Point": {
+      "L1": 8,
+      "L2": 6,
       "L3": 0,
       "n": 14
      },
-     "Continuity of Some Functions": {
-      "L1": 0,
-      "L2": 1,
-      "L3": 0,
-      "n": 1
-     },
-     "Derivative of Some Standard Functions": {
-      "L1": 9,
-      "L2": 4,
-      "L3": 0,
-      "n": 13
-     },
-     "Differentiability": {
-      "L1": 11,
-      "L2": 7,
-      "L3": 0,
-      "n": 18
-     },
-     "Differentiation Using Logarithm": {
-      "L1": 0,
-      "L2": 9,
-      "L3": 0,
-      "n": 9
-     },
-     "Differentiation Using Some Standard Substitutions": {
+     "Differentiable Functions Satisfying a Functional Equation": {
       "L1": 0,
       "L2": 2,
       "L3": 0,
       "n": 2
      },
-     "Differentiation of Composite Functions (Chain Rule)": {
-      "L1": 2,
-      "L2": 8,
+     "Finding Constants for Continuity": {
+      "L1": 8,
+      "L2": 0,
       "L3": 0,
-      "n": 10
+      "n": 8
      },
-     "Differentiation of Functions in Parametric Form": {
-      "L1": 0,
-      "L2": 2,
-      "L3": 0,
-      "n": 2
-     },
-     "Differentiation of Implicit Functions": {
-      "L1": 0,
+     "Finding Constants for Differentiability": {
+      "L1": 3,
       "L2": 1,
-      "L3": 0,
-      "n": 1
-     },
-     "Differentiation of one function w.r.t. Other function": {
-      "L1": 2,
-      "L2": 2,
       "L3": 0,
       "n": 4
      },
-     "Higher Order Derivatives": {
+     "Implicit Differentiation": {
       "L1": 0,
       "L2": 3,
-      "L3": 1,
-      "n": 4
-     },
-     "Theorems on Derivatives": {
-      "L1": 0,
-      "L2": 2,
       "L3": 0,
-      "n": 2
+      "n": 3
+     },
+     "Logarithmic Differentiation": {
+      "L1": 0,
+      "L2": 7,
+      "L3": 0,
+      "n": 7
+     },
+     "Parametric Differentiation; One Function With Respect to Another": {
+      "L1": 2,
+      "L2": 4,
+      "L3": 0,
+      "n": 6
+     },
+     "Points and Types of Discontinuity": {
+      "L1": 1,
+      "L2": 0,
+      "L3": 0,
+      "n": 1
+     },
+     "Product, Quotient and Chain Rule": {
+      "L1": 11,
+      "L2": 13,
+      "L3": 0,
+      "n": 24
+     },
+     "Second Order Derivatives and Proving a Differential Relation": {
+      "L1": 0,
+      "L2": 4,
+      "L3": 1,
+      "n": 5
      }
     }
    },
@@ -51018,14 +51914,15 @@
      "L3": 1
     },
     "by_topic": {
-     "Applications of Maxima and Minima": 9,
-     "Approximations": 1,
-     "Concept of Global (Absolute) Maximum and Minimum": 12,
-     "Extremum": 8,
-     "Interpretation of dy/dx as a Rate Measure": 1,
-     "Monotonicity": 14,
-     "Tangents, Normals and Angle Between Curves": 2,
-     "Tests for Local Maximum and Minimum": 5
+     "Absolute Maximum and Minimum on an Interval": 15,
+     "Approximations and Errors": 1,
+     "Finding Parameters for a Monotonic Function": 2,
+     "Intervals of Increase and Decrease": 12,
+     "Local Maxima and Minima": 10,
+     "Rate of Change": 1,
+     "Tangents and Normals": 2,
+     "Word Problems: Cost, Profit and Numbers": 2,
+     "Word Problems: Geometry (Area, Volume, Distance)": 7
     },
     "by_year": {
      "2020": 4,
@@ -51082,53 +51979,59 @@
     },
     "questions": 52,
     "topics_lv": {
-     "Applications of Maxima and Minima": {
-      "L1": 2,
-      "L2": 7,
-      "L3": 0,
-      "n": 9
+     "Absolute Maximum and Minimum on an Interval": {
+      "L1": 8,
+      "L2": 6,
+      "L3": 1,
+      "n": 15
      },
-     "Approximations": {
+     "Approximations and Errors": {
       "L1": 1,
       "L2": 0,
       "L3": 0,
       "n": 1
      },
-     "Concept of Global (Absolute) Maximum and Minimum": {
-      "L1": 7,
-      "L2": 5,
+     "Finding Parameters for a Monotonic Function": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
+     },
+     "Intervals of Increase and Decrease": {
+      "L1": 6,
+      "L2": 6,
       "L3": 0,
       "n": 12
      },
-     "Extremum": {
+     "Local Maxima and Minima": {
       "L1": 1,
-      "L2": 6,
-      "L3": 1,
-      "n": 8
+      "L2": 9,
+      "L3": 0,
+      "n": 10
      },
-     "Interpretation of dy/dx as a Rate Measure": {
+     "Rate of Change": {
       "L1": 1,
       "L2": 0,
       "L3": 0,
       "n": 1
      },
-     "Monotonicity": {
-      "L1": 6,
-      "L2": 8,
-      "L3": 0,
-      "n": 14
-     },
-     "Tangents, Normals and Angle Between Curves": {
+     "Tangents and Normals": {
       "L1": 1,
       "L2": 1,
       "L3": 0,
       "n": 2
      },
-     "Tests for Local Maximum and Minimum": {
+     "Word Problems: Cost, Profit and Numbers": {
       "L1": 1,
-      "L2": 4,
+      "L2": 1,
       "L3": 0,
-      "n": 5
+      "n": 2
+     },
+     "Word Problems: Geometry (Area, Volume, Distance)": {
+      "L1": 1,
+      "L2": 6,
+      "L3": 0,
+      "n": 7
      }
     }
    },
@@ -51267,13 +52170,18 @@
      "L3": 0
     },
     "by_topic": {
-     "Curve Tracing": 1,
-     "Definite Integration of Odd and Even Functions": 5,
-     "Definite Integration of Periodic Functions": 3,
-     "Different Cases of Bounded Area": 23,
-     "Introduction to Definite Integration": 10,
-     "Leibnitz’s Rule": 1,
-     "Properties of Definite Integration": 29
+     "Area Between Two Curves": 1,
+     "Area Between a Curve and the Axes": 8,
+     "Area Between a Line and a Curve": 5,
+     "Area Involving Tangents, Unknown Parameters or Ratios": 3,
+     "Area of Regions With Modulus, Max-Min or Inequalities": 7,
+     "Evaluation by the Fundamental Theorem and Substitution": 12,
+     "Even and Odd Functions": 5,
+     "Inequalities and Estimation of Integrals": 1,
+     "Integrals With Greatest Integer or Fractional Part": 5,
+     "Integrals With Modulus, Max-Min and Piecewise Functions": 6,
+     "Periodic Functions": 5,
+     "The Property x → a + b − x": 14
     },
     "by_year": {
      "2020": 2,
@@ -51330,47 +52238,77 @@
     },
     "questions": 72,
     "topics_lv": {
-     "Curve Tracing": {
-      "L1": 1,
-      "L2": 0,
-      "L3": 0,
-      "n": 1
-     },
-     "Definite Integration of Odd and Even Functions": {
-      "L1": 3,
-      "L2": 2,
-      "L3": 0,
-      "n": 5
-     },
-     "Definite Integration of Periodic Functions": {
-      "L1": 1,
-      "L2": 2,
-      "L3": 0,
-      "n": 3
-     },
-     "Different Cases of Bounded Area": {
-      "L1": 12,
-      "L2": 11,
-      "L3": 0,
-      "n": 23
-     },
-     "Introduction to Definite Integration": {
-      "L1": 3,
-      "L2": 7,
-      "L3": 0,
-      "n": 10
-     },
-     "Leibnitz’s Rule": {
+     "Area Between Two Curves": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Properties of Definite Integration": {
-      "L1": 10,
-      "L2": 19,
+     "Area Between a Curve and the Axes": {
+      "L1": 3,
+      "L2": 5,
       "L3": 0,
-      "n": 29
+      "n": 8
+     },
+     "Area Between a Line and a Curve": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 0,
+      "n": 5
+     },
+     "Area Involving Tangents, Unknown Parameters or Ratios": {
+      "L1": 2,
+      "L2": 1,
+      "L3": 0,
+      "n": 3
+     },
+     "Area of Regions With Modulus, Max-Min or Inequalities": {
+      "L1": 6,
+      "L2": 1,
+      "L3": 0,
+      "n": 7
+     },
+     "Evaluation by the Fundamental Theorem and Substitution": {
+      "L1": 4,
+      "L2": 8,
+      "L3": 0,
+      "n": 12
+     },
+     "Even and Odd Functions": {
+      "L1": 3,
+      "L2": 2,
+      "L3": 0,
+      "n": 5
+     },
+     "Inequalities and Estimation of Integrals": {
+      "L1": 1,
+      "L2": 0,
+      "L3": 0,
+      "n": 1
+     },
+     "Integrals With Greatest Integer or Fractional Part": {
+      "L1": 1,
+      "L2": 4,
+      "L3": 0,
+      "n": 5
+     },
+     "Integrals With Modulus, Max-Min and Piecewise Functions": {
+      "L1": 5,
+      "L2": 1,
+      "L3": 0,
+      "n": 6
+     },
+     "Periodic Functions": {
+      "L1": 1,
+      "L2": 4,
+      "L3": 0,
+      "n": 5
+     },
+     "The Property x → a + b − x": {
+      "L1": 2,
+      "L2": 12,
+      "L3": 0,
+      "n": 14
      }
     }
    },
@@ -54158,6 +55096,91 @@
     "L2": 5,
     "L3": 0
    },
+   "JEE-12M15.10": {
+    "L1": 0,
+    "L2": 31,
+    "L3": 3
+   },
+   "JEE-12M15.11": {
+    "L1": 0,
+    "L2": 1,
+    "L3": 0
+   },
+   "JEE-12M15.12": {
+    "L1": 2,
+    "L2": 49,
+    "L3": 8
+   },
+   "JEE-12M15.13": {
+    "L1": 1,
+    "L2": 9,
+    "L3": 3
+   },
+   "JEE-12M15.14": {
+    "L1": 3,
+    "L2": 14,
+    "L3": 3
+   },
+   "JEE-12M15.15": {
+    "L1": 2,
+    "L2": 0,
+    "L3": 0
+   },
+   "JEE-12M15.16": {
+    "L1": 0,
+    "L2": 4,
+    "L3": 0
+   },
+   "JEE-12M15.17": {
+    "L1": 3,
+    "L2": 96,
+    "L3": 10
+   },
+   "JEE-12M15.18": {
+    "L1": 3,
+    "L2": 25,
+    "L3": 3
+   },
+   "JEE-12M15.2": {
+    "L1": 5,
+    "L2": 10,
+    "L3": 1
+   },
+   "JEE-12M15.3": {
+    "L1": 3,
+    "L2": 28,
+    "L3": 12
+   },
+   "JEE-12M15.4": {
+    "L1": 0,
+    "L2": 16,
+    "L3": 5
+   },
+   "JEE-12M15.5": {
+    "L1": 2,
+    "L2": 8,
+    "L3": 3
+   },
+   "JEE-12M15.6": {
+    "L1": 3,
+    "L2": 8,
+    "L3": 4
+   },
+   "JEE-12M15.7": {
+    "L1": 0,
+    "L2": 2,
+    "L3": 1
+   },
+   "JEE-12M15.8": {
+    "L1": 4,
+    "L2": 21,
+    "L3": 1
+   },
+   "JEE-12M15.9": {
+    "L1": 3,
+    "L2": 11,
+    "L3": 6
+   },
    "JEE-12M16.10": {
     "L1": 2,
     "L2": 25,
@@ -54212,6 +55235,146 @@
     "L1": 1,
     "L2": 4,
     "L3": 1
+   },
+   "JEE-12M17.1": {
+    "L1": 0,
+    "L2": 2,
+    "L3": 1
+   },
+   "JEE-12M17.10": {
+    "L1": 0,
+    "L2": 8,
+    "L3": 0
+   },
+   "JEE-12M17.11": {
+    "L1": 0,
+    "L2": 4,
+    "L3": 0
+   },
+   "JEE-12M17.12": {
+    "L1": 0,
+    "L2": 4,
+    "L3": 0
+   },
+   "JEE-12M17.13": {
+    "L1": 0,
+    "L2": 4,
+    "L3": 0
+   },
+   "JEE-12M17.14": {
+    "L1": 2,
+    "L2": 7,
+    "L3": 0
+   },
+   "JEE-12M17.16": {
+    "L1": 0,
+    "L2": 30,
+    "L3": 3
+   },
+   "JEE-12M17.2": {
+    "L1": 1,
+    "L2": 45,
+    "L3": 1
+   },
+   "JEE-12M17.3": {
+    "L1": 1,
+    "L2": 15,
+    "L3": 6
+   },
+   "JEE-12M17.4": {
+    "L1": 0,
+    "L2": 0,
+    "L3": 3
+   },
+   "JEE-12M17.5": {
+    "L1": 0,
+    "L2": 12,
+    "L3": 6
+   },
+   "JEE-12M17.6": {
+    "L1": 0,
+    "L2": 11,
+    "L3": 0
+   },
+   "JEE-12M17.7": {
+    "L1": 1,
+    "L2": 28,
+    "L3": 12
+   },
+   "JEE-12M17.8": {
+    "L1": 1,
+    "L2": 9,
+    "L3": 3
+   },
+   "JEE-12M17.9": {
+    "L1": 2,
+    "L2": 10,
+    "L3": 0
+   },
+   "JEE-12M18.1": {
+    "L1": 6,
+    "L2": 7,
+    "L3": 0
+   },
+   "JEE-12M18.10": {
+    "L1": 0,
+    "L2": 30,
+    "L3": 4
+   },
+   "JEE-12M18.11": {
+    "L1": 0,
+    "L2": 3,
+    "L3": 0
+   },
+   "JEE-12M18.13": {
+    "L1": 6,
+    "L2": 11,
+    "L3": 8
+   },
+   "JEE-12M18.14": {
+    "L1": 3,
+    "L2": 13,
+    "L3": 3
+   },
+   "JEE-12M18.15": {
+    "L1": 0,
+    "L2": 2,
+    "L3": 4
+   },
+   "JEE-12M18.3": {
+    "L1": 9,
+    "L2": 27,
+    "L3": 5
+   },
+   "JEE-12M18.4": {
+    "L1": 0,
+    "L2": 4,
+    "L3": 0
+   },
+   "JEE-12M18.5": {
+    "L1": 5,
+    "L2": 29,
+    "L3": 4
+   },
+   "JEE-12M18.6": {
+    "L1": 0,
+    "L2": 6,
+    "L3": 0
+   },
+   "JEE-12M18.7": {
+    "L1": 6,
+    "L2": 16,
+    "L3": 9
+   },
+   "JEE-12M18.8": {
+    "L1": 4,
+    "L2": 20,
+    "L3": 0
+   },
+   "JEE-12M18.9": {
+    "L1": 3,
+    "L2": 23,
+    "L3": 2
    },
    "JEE-12M19.1": {
     "L1": 0,
@@ -54272,6 +55435,91 @@
     "L1": 0,
     "L2": 6,
     "L3": 2
+   },
+   "JEE-12M20.1": {
+    "L1": 3,
+    "L2": 44,
+    "L3": 13
+   },
+   "JEE-12M20.10": {
+    "L1": 0,
+    "L2": 15,
+    "L3": 8
+   },
+   "JEE-12M20.11": {
+    "L1": 3,
+    "L2": 19,
+    "L3": 5
+   },
+   "JEE-12M20.12": {
+    "L1": 0,
+    "L2": 6,
+    "L3": 5
+   },
+   "JEE-12M20.13": {
+    "L1": 2,
+    "L2": 6,
+    "L3": 0
+   },
+   "JEE-12M20.14": {
+    "L1": 7,
+    "L2": 11,
+    "L3": 2
+   },
+   "JEE-12M20.15": {
+    "L1": 3,
+    "L2": 22,
+    "L3": 4
+   },
+   "JEE-12M20.16": {
+    "L1": 9,
+    "L2": 74,
+    "L3": 7
+   },
+   "JEE-12M20.17": {
+    "L1": 1,
+    "L2": 27,
+    "L3": 8
+   },
+   "JEE-12M20.2": {
+    "L1": 0,
+    "L2": 13,
+    "L3": 1
+   },
+   "JEE-12M20.3": {
+    "L1": 1,
+    "L2": 18,
+    "L3": 1
+   },
+   "JEE-12M20.4": {
+    "L1": 1,
+    "L2": 26,
+    "L3": 10
+   },
+   "JEE-12M20.5": {
+    "L1": 1,
+    "L2": 48,
+    "L3": 15
+   },
+   "JEE-12M20.6": {
+    "L1": 2,
+    "L2": 15,
+    "L3": 4
+   },
+   "JEE-12M20.7": {
+    "L1": 3,
+    "L2": 10,
+    "L3": 6
+   },
+   "JEE-12M20.8": {
+    "L1": 0,
+    "L2": 13,
+    "L3": 9
+   },
+   "JEE-12M20.9": {
+    "L1": 2,
+    "L2": 35,
+    "L3": 10
    },
    "JEE-12M21.1": {
     "L1": 0,
@@ -54647,226 +55895,6 @@
     "L1": 0,
     "L2": 2,
     "L3": 0
-   },
-   "JM-12M15.11": {
-    "L1": 3,
-    "L2": 42,
-    "L3": 6
-   },
-   "JM-12M15.12": {
-    "L1": 0,
-    "L2": 6,
-    "L3": 2
-   },
-   "JM-12M15.13": {
-    "L1": 0,
-    "L2": 0,
-    "L3": 1
-   },
-   "JM-12M15.14": {
-    "L1": 0,
-    "L2": 5,
-    "L3": 0
-   },
-   "JM-12M15.15": {
-    "L1": 6,
-    "L2": 117,
-    "L3": 10
-   },
-   "JM-12M15.3": {
-    "L1": 5,
-    "L2": 18,
-    "L3": 3
-   },
-   "JM-12M15.4": {
-    "L1": 8,
-    "L2": 56,
-    "L3": 19
-   },
-   "JM-12M15.6": {
-    "L1": 6,
-    "L2": 21,
-    "L3": 8
-   },
-   "JM-12M15.7": {
-    "L1": 4,
-    "L2": 64,
-    "L3": 12
-   },
-   "JM-12M15.8": {
-    "L1": 2,
-    "L2": 0,
-    "L3": 0
-   },
-   "JM-12M15.9": {
-    "L1": 0,
-    "L2": 4,
-    "L3": 2
-   },
-   "JM-12M17.10": {
-    "L1": 1,
-    "L2": 13,
-    "L3": 1
-   },
-   "JM-12M17.11": {
-    "L1": 3,
-    "L2": 6,
-    "L3": 0
-   },
-   "JM-12M17.12": {
-    "L1": 0,
-    "L2": 9,
-    "L3": 1
-   },
-   "JM-12M17.14": {
-    "L1": 0,
-    "L2": 9,
-    "L3": 0
-   },
-   "JM-12M17.15": {
-    "L1": 0,
-    "L2": 5,
-    "L3": 0
-   },
-   "JM-12M17.16": {
-    "L1": 0,
-    "L2": 2,
-    "L3": 0
-   },
-   "JM-12M17.17": {
-    "L1": 0,
-    "L2": 4,
-    "L3": 0
-   },
-   "JM-12M17.18": {
-    "L1": 0,
-    "L2": 19,
-    "L3": 2
-   },
-   "JM-12M17.2": {
-    "L1": 1,
-    "L2": 51,
-    "L3": 3
-   },
-   "JM-12M17.3": {
-    "L1": 0,
-    "L2": 7,
-    "L3": 4
-   },
-   "JM-12M17.4": {
-    "L1": 0,
-    "L2": 4,
-    "L3": 3
-   },
-   "JM-12M17.5": {
-    "L1": 1,
-    "L2": 5,
-    "L3": 2
-   },
-   "JM-12M17.6": {
-    "L1": 2,
-    "L2": 50,
-    "L3": 18
-   },
-   "JM-12M17.7": {
-    "L1": 0,
-    "L2": 1,
-    "L3": 1
-   },
-   "JM-12M17.9": {
-    "L1": 0,
-    "L2": 4,
-    "L3": 0
-   },
-   "JM-12M18.2": {
-    "L1": 6,
-    "L2": 7,
-    "L3": 0
-   },
-   "JM-12M18.4": {
-    "L1": 5,
-    "L2": 36,
-    "L3": 5
-   },
-   "JM-12M18.5": {
-    "L1": 2,
-    "L2": 13,
-    "L3": 5
-   },
-   "JM-12M18.6": {
-    "L1": 7,
-    "L2": 26,
-    "L3": 7
-   },
-   "JM-12M18.7": {
-    "L1": 3,
-    "L2": 24,
-    "L3": 3
-   },
-   "JM-12M18.8": {
-    "L1": 0,
-    "L2": 32,
-    "L3": 4
-   },
-   "JM-12M18.A": {
-    "L1": 9,
-    "L2": 31,
-    "L3": 5
-   },
-   "JM-12M18.B": {
-    "L1": 6,
-    "L2": 9,
-    "L3": 8
-   },
-   "JM-12M18.C": {
-    "L1": 3,
-    "L2": 12,
-    "L3": 2
-   },
-   "JM-12M18.E": {
-    "L1": 1,
-    "L2": 1,
-    "L3": 0
-   },
-   "JM-12M20.1": {
-    "L1": 3,
-    "L2": 62,
-    "L3": 19
-   },
-   "JM-12M20.2": {
-    "L1": 2,
-    "L2": 101,
-    "L3": 31
-   },
-   "JM-12M20.3": {
-    "L1": 2,
-    "L2": 17,
-    "L3": 5
-   },
-   "JM-12M20.4": {
-    "L1": 4,
-    "L2": 11,
-    "L3": 5
-   },
-   "JM-12M20.5": {
-    "L1": 2,
-    "L2": 46,
-    "L3": 18
-   },
-   "JM-12M20.6": {
-    "L1": 0,
-    "L2": 6,
-    "L3": 5
-   },
-   "JM-12M20.7": {
-    "L1": 22,
-    "L2": 140,
-    "L3": 20
-   },
-   "JM-12M20.A": {
-    "L1": 3,
-    "L2": 19,
-    "L3": 5
    }
   },
   "wchart": {

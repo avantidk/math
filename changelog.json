@@ -1,5 +1,13 @@
 [
   {
+    "v": "1273",
+    "date": "28 Dec 2026",
+    "items": [
+      "The last four chapters now have our own list of subtopics: Matrices and Determinants, Continuity and Differentiability, Application of Derivatives, and Definite Integration and Area. All 6,561 questions of these chapters were read again and put under the subtopic they really belong to.",
+      "With this, all 28 chapters use our own subtopics. Examples: Cayley-Hamilton Type Relations (Matrices), Finding Constants for Continuity (Continuity), Number of Real Roots by Calculus (Application of Derivatives), Integral Equations: Finding f(x) (Definite Integration)."
+    ]
+  },
+  {
     "v": "1272",
     "date": "28 Dec 2026",
     "items": [
