@@ -34,6 +34,26 @@
    "chapter_code": "11M1",
    "topic_code": "JEE-11M1.7",
    "topic": "Divisibility, HCF, LCM and Number Systems"
+  },
+  {
+   "chapter_code": "11M1",
+   "topic_code": "JEE-11M1.8",
+   "topic": "Indices, Surds and Algebraic Identities"
+  },
+  {
+   "chapter_code": "11M1",
+   "topic_code": "JEE-11M1.9",
+   "topic": "Polynomials: Factorisation, Remainder Theorem and Higher Degree Equations"
+  },
+  {
+   "chapter_code": "11M1",
+   "topic_code": "JEE-11M1.10",
+   "topic": "Simultaneous Equations, Ratio and Proportion"
+  },
+  {
+   "chapter_code": "11M1",
+   "topic_code": "JEE-11M1.11",
+   "topic": "Characteristic, Mantissa and Number of Digits"
   }
  ],
  "11M2": [
@@ -204,31 +224,26 @@
   {
    "chapter_code": "11M4",
    "topic_code": "JEE-11M4.10",
-   "topic": "Sign, Graph, Maximum and Minimum of a Quadratic Expression"
+   "topic": "Graph and Range of Rational Expression"
   },
   {
    "chapter_code": "11M4",
    "topic_code": "JEE-11M4.11",
-   "topic": "Range of a Rational Expression"
-  },
-  {
-   "chapter_code": "11M4",
-   "topic_code": "JEE-11M4.12",
    "topic": "Location of Roots"
   },
   {
    "chapter_code": "11M4",
-   "topic_code": "JEE-11M4.13",
+   "topic_code": "JEE-11M4.12",
    "topic": "Quadratic Expression in Two Variables"
   },
   {
    "chapter_code": "11M4",
-   "topic_code": "JEE-11M4.14",
+   "topic_code": "JEE-11M4.13",
    "topic": "Quadratic, Rational, Irrational and Modulus Inequalities"
   },
   {
    "chapter_code": "11M4",
-   "topic_code": "JEE-11M4.15",
+   "topic_code": "JEE-11M4.14",
    "topic": "Remainder and Factor Theorem, Finding a Polynomial"
   }
  ],
@@ -825,7 +840,7 @@
   {
    "chapter_code": "11M12",
    "topic_code": "JEE-11M12.6",
-   "topic": "Variance and Standard Deviation of Raw Data"
+   "topic": "Variance, Standard Deviation and Coefficient of Variation"
   },
   {
    "chapter_code": "11M12",
@@ -835,7 +850,7 @@
   {
    "chapter_code": "11M12",
    "topic_code": "JEE-11M12.8",
-   "topic": "Correcting a Wrong Observation"
+   "topic": "Correcting, Adding or Removing an Observation"
   },
   {
    "chapter_code": "11M12",
@@ -865,7 +880,7 @@
   {
    "chapter_code": "11M12",
    "topic_code": "JEE-11M12.14",
-   "topic": "Pie Charts and Other Data Graphs"
+   "topic": "Pie Charts, Histograms and Other Graphs"
   }
  ],
  "12M13": [

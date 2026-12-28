@@ -1,5 +1,15 @@
 [
   {
+    "v": "1267",
+    "date": "28 Dec 2026",
+    "items": [
+      "New subtopics in six chapters: Fundamental of Mathematics, Sets, Relations and Functions, Statistics, Inverse Trigonometric Functions, Limits, and Quadratic Equations (improved). The empty ones are gone and the crowded ones are split by question type; all questions of these chapters were sorted again. The other chapters follow.",
+      "Quadratic Equations: \"Graph and Range of Rational Expression\" is now one subtopic.",
+      "27 questions on functions (domain, range, greatest integer ...) moved from \"Sets, Relations and Functions\" to \"Functions\".",
+      "JEE Advanced 2015 papers: a multiple correct question is marked +4 / -2 without partial marks, as in the printed paper."
+    ]
+  },
+  {
     "v": "1266",
     "date": "28 Dec 2026",
     "items": [

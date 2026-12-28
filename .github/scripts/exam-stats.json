@@ -427,13 +427,16 @@
      "L3": 0
     },
     "by_topic": {
-     "Combined Mean": 2,
-     "Combined Standard Deviation": 1,
-     "Introduction": 1,
-     "Mean Deviation": 3,
+     "Combined Mean and Corrected Mean": 2,
+     "Combined Variance of Two Groups": 1,
+     "Correcting, Adding or Removing an Observation": 1,
+     "Effect of Change of Origin and Scale": 2,
+     "Finding Missing Observations From Mean and Variance": 1,
      "Median": 2,
-     "Mode": 2,
-     "Standard Deviation": 8
+     "Mode and the Relation Between Mean, Median and Mode": 2,
+     "Range and Mean Deviation": 3,
+     "Variance of Special Series (First n Numbers, A.P.)": 3,
+     "Variance, Standard Deviation and Coefficient of Variation": 2
     },
     "by_year": {
      "2002": 1,
@@ -518,29 +521,35 @@
     },
     "questions": 19,
     "topics_lv": {
-     "Combined Mean": {
+     "Combined Mean and Corrected Mean": {
       "L1": 2,
       "L2": 0,
       "L3": 0,
       "n": 2
      },
-     "Combined Standard Deviation": {
+     "Combined Variance of Two Groups": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Introduction": {
-      "L1": 1,
-      "L2": 0,
+     "Correcting, Adding or Removing an Observation": {
+      "L1": 0,
+      "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Mean Deviation": {
-      "L1": 0,
-      "L2": 3,
+     "Effect of Change of Origin and Scale": {
+      "L1": 2,
+      "L2": 0,
       "L3": 0,
-      "n": 3
+      "n": 2
+     },
+     "Finding Missing Observations From Mean and Variance": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
      },
      "Median": {
       "L1": 2,
@@ -548,17 +557,29 @@
       "L3": 0,
       "n": 2
      },
-     "Mode": {
+     "Mode and the Relation Between Mean, Median and Mode": {
       "L1": 2,
       "L2": 0,
       "L3": 0,
       "n": 2
      },
-     "Standard Deviation": {
-      "L1": 2,
-      "L2": 6,
+     "Range and Mean Deviation": {
+      "L1": 0,
+      "L2": 3,
       "L3": 0,
-      "n": 8
+      "n": 3
+     },
+     "Variance of Special Series (First n Numbers, A.P.)": {
+      "L1": 0,
+      "L2": 3,
+      "L3": 0,
+      "n": 3
+     },
+     "Variance, Standard Deviation and Coefficient of Variation": {
+      "L1": 1,
+      "L2": 1,
+      "L3": 0,
+      "n": 2
      }
     }
    },
@@ -569,9 +590,11 @@
      "L3": 0
     },
     "by_topic": {
-     "Operation on Sets": 1,
-     "Subsets": 1,
-     "Types of Relation": 7
+     "Counting Relations of a Given Type and Smallest Relation Containing R": 1,
+     "Equivalence Relations and Equivalence Classes": 3,
+     "Operations on Sets and Venn Diagrams": 1,
+     "Reflexive, Symmetric and Transitive Relations": 3,
+     "Subsets and Power Set": 1
     },
     "by_year": {
      "2004": 1,
@@ -635,23 +658,35 @@
     },
     "questions": 9,
     "topics_lv": {
-     "Operation on Sets": {
+     "Counting Relations of a Given Type and Smallest Relation Containing R": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Subsets": {
+     "Equivalence Relations and Equivalence Classes": {
+      "L1": 0,
+      "L2": 3,
+      "L3": 0,
+      "n": 3
+     },
+     "Operations on Sets and Venn Diagrams": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Types of Relation": {
+     "Reflexive, Symmetric and Transitive Relations": {
       "L1": 3,
-      "L2": 4,
+      "L2": 0,
       "L3": 0,
-      "n": 7
+      "n": 3
+     },
+     "Subsets and Power Set": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
      }
     }
    },
@@ -786,12 +821,11 @@
      "Common Roots": 1,
      "Equations With Modulus, Greatest Integer or Exponentials": 2,
      "Forming a Quadratic From Given Roots or Conditions": 1,
+     "Graph and Range of Rational Expression": 2,
      "Location of Roots": 3,
      "Nature of Roots and Discriminant": 1,
      "Newton's Relation: Sums of Powers αⁿ + βⁿ": 1,
-     "Range of a Rational Expression": 1,
      "Rational, Integral and Equal Roots": 1,
-     "Sign, Graph, Maximum and Minimum of a Quadratic Expression": 1,
      "Solving Equations Reducible to Quadratic Form": 1,
      "Symmetric Functions of the Roots": 8
     },
@@ -889,6 +923,12 @@
       "L3": 0,
       "n": 1
      },
+     "Graph and Range of Rational Expression": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
+     },
      "Location of Roots": {
       "L1": 0,
       "L2": 3,
@@ -907,21 +947,9 @@
       "L3": 0,
       "n": 1
      },
-     "Range of a Rational Expression": {
-      "L1": 0,
-      "L2": 1,
-      "L3": 0,
-      "n": 1
-     },
      "Rational, Integral and Equal Roots": {
       "L1": 1,
       "L2": 0,
-      "L3": 0,
-      "n": 1
-     },
-     "Sign, Graph, Maximum and Minimum of a Quadratic Expression": {
-      "L1": 0,
-      "L2": 1,
       "L3": 0,
       "n": 1
      },
@@ -1819,10 +1847,11 @@
      "L3": 0
     },
     "by_topic": {
-     "Conversion of One Inverse Function to Another Inverse Function": 1,
-     "Domain, Range, and Graphs of Inverse Trigonometric Functions": 3,
-     "Formulas for Sum and Difference of Inverse Trigonometric Functions": 3,
-     "Sum of Complementary Angles": 2
+     "Changing One Inverse Function Into Another": 1,
+     "Complementary Pairs (sin⁻¹x + cos⁻¹x = π/2)": 2,
+     "Domain and Range": 2,
+     "Equations and Number of Solutions": 1,
+     "Sum and Difference Formulae": 3
     },
     "by_year": {
      "2002": 2,
@@ -1879,29 +1908,35 @@
     },
     "questions": 9,
     "topics_lv": {
-     "Conversion of One Inverse Function to Another Inverse Function": {
+     "Changing One Inverse Function Into Another": {
       "L1": 1,
       "L2": 0,
       "L3": 0,
       "n": 1
      },
-     "Domain, Range, and Graphs of Inverse Trigonometric Functions": {
-      "L1": 1,
-      "L2": 2,
-      "L3": 0,
-      "n": 3
-     },
-     "Formulas for Sum and Difference of Inverse Trigonometric Functions": {
-      "L1": 0,
-      "L2": 3,
-      "L3": 0,
-      "n": 3
-     },
-     "Sum of Complementary Angles": {
+     "Complementary Pairs (sin⁻¹x + cos⁻¹x = π/2)": {
       "L1": 1,
       "L2": 1,
       "L3": 0,
       "n": 2
+     },
+     "Domain and Range": {
+      "L1": 1,
+      "L2": 1,
+      "L3": 0,
+      "n": 2
+     },
+     "Equations and Number of Solutions": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Sum and Difference Formulae": {
+      "L1": 0,
+      "L2": 3,
+      "L3": 0,
+      "n": 3
      }
     }
    },
@@ -2047,11 +2082,13 @@
      "L3": 0
     },
     "by_topic": {
-     "Algebra of Limits": 1,
-     "Evaluation of Exponential and Logarithmic Limits": 1,
-     "Evaluation of Trigonometric Limits": 6,
-     "Limit of the form 'lim x→a (f(x))^g(x)'": 3,
-     "L’Hospital’s Rule for Evaluating Limits": 3
+     "Exponential and Logarithmic Limits": 1,
+     "Finding Unknown Constants From a Given Limit": 1,
+     "L'Hospital's Rule": 1,
+     "Limits Given Through f(x) or f'(x)": 2,
+     "Limits of the Form 1^∞, 0⁰ and ∞⁰": 2,
+     "Sandwich Theorem and Limits of Sums": 2,
+     "Trigonometric Limits": 5
     },
     "by_year": {
      "2002": 4,
@@ -2108,35 +2145,47 @@
     },
     "questions": 14,
     "topics_lv": {
-     "Algebra of Limits": {
-      "L1": 0,
-      "L2": 1,
-      "L3": 0,
-      "n": 1
-     },
-     "Evaluation of Exponential and Logarithmic Limits": {
+     "Exponential and Logarithmic Limits": {
       "L1": 1,
       "L2": 0,
       "L3": 0,
       "n": 1
      },
-     "Evaluation of Trigonometric Limits": {
+     "Finding Unknown Constants From a Given Limit": {
       "L1": 1,
-      "L2": 5,
+      "L2": 0,
       "L3": 0,
-      "n": 6
+      "n": 1
      },
-     "Limit of the form 'lim x→a (f(x))^g(x)'": {
-      "L1": 2,
+     "L'Hospital's Rule": {
+      "L1": 0,
       "L2": 1,
       "L3": 0,
-      "n": 3
+      "n": 1
      },
-     "L’Hospital’s Rule for Evaluating Limits": {
+     "Limits Given Through f(x) or f'(x)": {
       "L1": 1,
+      "L2": 1,
+      "L3": 0,
+      "n": 2
+     },
+     "Limits of the Form 1^∞, 0⁰ and ∞⁰": {
+      "L1": 1,
+      "L2": 1,
+      "L3": 0,
+      "n": 2
+     },
+     "Sandwich Theorem and Limits of Sums": {
+      "L1": 0,
       "L2": 2,
       "L3": 0,
-      "n": 3
+      "n": 2
+     },
+     "Trigonometric Limits": {
+      "L1": 1,
+      "L2": 4,
+      "L3": 0,
+      "n": 5
      }
     }
    },
@@ -4977,7 +5026,9 @@
      "L3": 0
     },
     "by_topic": {
-     "Types of Relation": 57
+     "Domain, Range, Number and Inverse of a Relation": 9,
+     "Equivalence Relations and Equivalence Classes": 16,
+     "Reflexive, Symmetric and Transitive Relations": 32
     },
     "by_year": {
      "2024": 17,
@@ -5006,11 +5057,23 @@
     },
     "questions": 57,
     "topics_lv": {
-     "Types of Relation": {
-      "L1": 19,
-      "L2": 38,
+     "Domain, Range, Number and Inverse of a Relation": {
+      "L1": 6,
+      "L2": 3,
       "L3": 0,
-      "n": 57
+      "n": 9
+     },
+     "Equivalence Relations and Equivalence Classes": {
+      "L1": 4,
+      "L2": 12,
+      "L3": 0,
+      "n": 16
+     },
+     "Reflexive, Symmetric and Transitive Relations": {
+      "L1": 9,
+      "L2": 23,
+      "L3": 0,
+      "n": 32
      }
     }
    },
@@ -5072,10 +5135,13 @@
      "L3": 0
     },
     "by_topic": {
-     "Domain, Range, and Graphs of Inverse Trigonometric Functions": 61,
-     "Inverse Trigonometric (Circular) Functions": 28,
-     "Problems Based on Substitution": 21,
-     "Properties of Inverse Trigonometric Functions": 7
+     "Changing One Inverse Function Into Another": 7,
+     "Domain and Range": 36,
+     "Double and Triple Angle Forms (2tan⁻¹x, 3sin⁻¹x)": 7,
+     "Graphs and Maximum-Minimum of Inverse Functions": 12,
+     "Principal Values": 35,
+     "Simplification by Substitution": 14,
+     "sin⁻¹(sin x) and Similar Forms Outside the Principal Range": 6
     },
     "by_year": {
      "2024": 27,
@@ -5104,29 +5170,47 @@
     },
     "questions": 117,
     "topics_lv": {
-     "Domain, Range, and Graphs of Inverse Trigonometric Functions": {
-      "L1": 52,
+     "Changing One Inverse Function Into Another": {
+      "L1": 7,
+      "L2": 0,
+      "L3": 0,
+      "n": 7
+     },
+     "Domain and Range": {
+      "L1": 27,
       "L2": 9,
       "L3": 0,
-      "n": 61
+      "n": 36
      },
-     "Inverse Trigonometric (Circular) Functions": {
-      "L1": 25,
-      "L2": 3,
-      "L3": 0,
-      "n": 28
-     },
-     "Problems Based on Substitution": {
-      "L1": 10,
-      "L2": 11,
-      "L3": 0,
-      "n": 21
-     },
-     "Properties of Inverse Trigonometric Functions": {
+     "Double and Triple Angle Forms (2tan⁻¹x, 3sin⁻¹x)": {
       "L1": 6,
       "L2": 1,
       "L3": 0,
       "n": 7
+     },
+     "Graphs and Maximum-Minimum of Inverse Functions": {
+      "L1": 12,
+      "L2": 0,
+      "L3": 0,
+      "n": 12
+     },
+     "Principal Values": {
+      "L1": 32,
+      "L2": 3,
+      "L3": 0,
+      "n": 35
+     },
+     "Simplification by Substitution": {
+      "L1": 4,
+      "L2": 10,
+      "L3": 0,
+      "n": 14
+     },
+     "sin⁻¹(sin x) and Similar Forms Outside the Principal Range": {
+      "L1": 5,
+      "L2": 1,
+      "L3": 0,
+      "n": 6
      }
     }
    },
@@ -7611,7 +7695,7 @@
       }
      },
      "questions": 2,
-     "src": "11M2",
+     "src": "12M13",
      "topics_lv": {
       "Domain and Range of Real Functions": {
        "L1": 1,
@@ -9033,10 +9117,10 @@
   },
   "by_chapter": {
    "11M1": 2,
-   "11M2": 19,
+   "11M2": 17,
    "11M7": 1,
    "11M9": 3,
-   "12M13": 22,
+   "12M13": 24,
    "12M14": 25,
    "12M15": 235,
    "12M17": 106,
@@ -9091,8 +9175,7 @@
      "L3": 0
     },
     "by_topic": {
-     "Generalised Method of Interval for Solving Inequalities": 1,
-     "Inequalities": 1
+     "Linear, Polynomial and Rational Inequalities (Wavy Curve Method)": 2
     },
     "by_year": {
      "2023": 1,
@@ -9114,42 +9197,36 @@
     },
     "questions": 2,
     "topics_lv": {
-     "Generalised Method of Interval for Solving Inequalities": {
-      "L1": 0,
+     "Linear, Polynomial and Rational Inequalities (Wavy Curve Method)": {
+      "L1": 1,
       "L2": 1,
       "L3": 0,
-      "n": 1
-     },
-     "Inequalities": {
-      "L1": 1,
-      "L2": 0,
-      "L3": 0,
-      "n": 1
+      "n": 2
      }
     }
    },
    "11M2": {
     "by_level": {
-     "L1": 9,
+     "L1": 7,
      "L2": 10,
      "L3": 0
     },
     "by_topic": {
-     "Basics of Function": 1,
-     "Finding Domain of a Function": 1,
-     "Types of Relation": 17
+     "Counting Relations of a Given Type and Smallest Relation Containing R": 2,
+     "Equivalence Relations and Equivalence Classes": 4,
+     "Reflexive, Symmetric and Transitive Relations": 11
     },
     "by_year": {
-     "2023": 10,
+     "2023": 8,
      "2024": 1,
      "2026": 8
     },
     "by_year_lv": {
      "2023": {
-      "L1": 6,
+      "L1": 4,
       "L2": 4,
       "L3": 0,
-      "n": 10
+      "n": 8
      },
      "2024": {
       "L1": 1,
@@ -9164,25 +9241,25 @@
       "n": 8
      }
     },
-    "questions": 19,
+    "questions": 17,
     "topics_lv": {
-     "Basics of Function": {
+     "Counting Relations of a Given Type and Smallest Relation Containing R": {
       "L1": 1,
-      "L2": 0,
+      "L2": 1,
       "L3": 0,
-      "n": 1
+      "n": 2
      },
-     "Finding Domain of a Function": {
-      "L1": 1,
-      "L2": 0,
+     "Equivalence Relations and Equivalence Classes": {
+      "L1": 2,
+      "L2": 2,
       "L3": 0,
-      "n": 1
+      "n": 4
      },
-     "Types of Relation": {
-      "L1": 7,
-      "L2": 10,
+     "Reflexive, Symmetric and Transitive Relations": {
+      "L1": 4,
+      "L2": 7,
       "L3": 0,
-      "n": 17
+      "n": 11
      }
     }
    },
@@ -9255,28 +9332,29 @@
    },
    "12M13": {
     "by_level": {
-     "L1": 14,
+     "L1": 16,
      "L2": 8,
      "L3": 0
     },
     "by_topic": {
      "Composite Function": 3,
      "Different Types of Mappings": 15,
-     "Domain, Co-domain and Range": 1,
+     "Domain, Co-domain and Range": 2,
+     "Function": 1,
      "Inequalities, Modulus and Logarithmic Equations": 1,
      "Inverse Functions": 2
     },
     "by_year": {
-     "2023": 14,
+     "2023": 16,
      "2024": 1,
      "2026": 7
     },
     "by_year_lv": {
      "2023": {
-      "L1": 13,
+      "L1": 15,
       "L2": 1,
       "L3": 0,
-      "n": 14
+      "n": 16
      },
      "2024": {
       "L1": 0,
@@ -9291,7 +9369,7 @@
       "n": 7
      }
     },
-    "questions": 22,
+    "questions": 24,
     "topics_lv": {
      "Composite Function": {
       "L1": 3,
@@ -9306,6 +9384,12 @@
       "n": 15
      },
      "Domain, Co-domain and Range": {
+      "L1": 2,
+      "L2": 0,
+      "L3": 0,
+      "n": 2
+     },
+     "Function": {
       "L1": 1,
       "L2": 0,
       "L3": 0,
@@ -9332,14 +9416,14 @@
      "L3": 1
     },
     "by_topic": {
-     "Conversion of One Inverse Function to Another Inverse Function": 2,
-     "Domain, Range, and Graphs of Inverse Trigonometric Functions": 6,
-     "Formulas for Sum and Difference of Inverse Trigonometric Functions": 3,
-     "Inverse Trigonometric (Circular) Functions": 5,
-     "Problems Based on Substitution": 3,
-     "Properties of Inverse Trigonometric Functions": 2,
-     "Sum of Complementary Angles": 3,
-     "Sum of Multiple Angles": 1
+     "Changing One Inverse Function Into Another": 4,
+     "Complementary Pairs (sin⁻¹x + cos⁻¹x = π/2)": 2,
+     "Domain and Range": 3,
+     "Double and Triple Angle Forms (2tan⁻¹x, 3sin⁻¹x)": 2,
+     "Graphs and Maximum-Minimum of Inverse Functions": 1,
+     "Principal Values": 8,
+     "Simplification by Substitution": 2,
+     "Sum and Difference Formulae": 3
     },
     "by_year": {
      "2023": 17,
@@ -9368,53 +9452,53 @@
     },
     "questions": 25,
     "topics_lv": {
-     "Conversion of One Inverse Function to Another Inverse Function": {
-      "L1": 1,
-      "L2": 0,
-      "L3": 1,
-      "n": 2
-     },
-     "Domain, Range, and Graphs of Inverse Trigonometric Functions": {
-      "L1": 6,
-      "L2": 0,
-      "L3": 0,
-      "n": 6
-     },
-     "Formulas for Sum and Difference of Inverse Trigonometric Functions": {
-      "L1": 1,
-      "L2": 2,
-      "L3": 0,
-      "n": 3
-     },
-     "Inverse Trigonometric (Circular) Functions": {
-      "L1": 3,
-      "L2": 2,
-      "L3": 0,
-      "n": 5
-     },
-     "Problems Based on Substitution": {
-      "L1": 1,
-      "L2": 2,
-      "L3": 0,
-      "n": 3
-     },
-     "Properties of Inverse Trigonometric Functions": {
+     "Changing One Inverse Function Into Another": {
       "L1": 2,
-      "L2": 0,
+      "L2": 1,
+      "L3": 1,
+      "n": 4
+     },
+     "Complementary Pairs (sin⁻¹x + cos⁻¹x = π/2)": {
+      "L1": 1,
+      "L2": 1,
       "L3": 0,
       "n": 2
      },
-     "Sum of Complementary Angles": {
-      "L1": 1,
-      "L2": 2,
+     "Domain and Range": {
+      "L1": 3,
+      "L2": 0,
       "L3": 0,
       "n": 3
      },
-     "Sum of Multiple Angles": {
+     "Double and Triple Angle Forms (2tan⁻¹x, 3sin⁻¹x)": {
       "L1": 1,
-      "L2": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 2
+     },
+     "Graphs and Maximum-Minimum of Inverse Functions": {
+      "L1": 0,
+      "L2": 1,
       "L3": 0,
       "n": 1
+     },
+     "Principal Values": {
+      "L1": 7,
+      "L2": 1,
+      "L3": 0,
+      "n": 8
+     },
+     "Simplification by Substitution": {
+      "L1": 1,
+      "L2": 1,
+      "L3": 0,
+      "n": 2
+     },
+     "Sum and Difference Formulae": {
+      "L1": 1,
+      "L2": 2,
+      "L3": 0,
+      "n": 3
      }
     }
    },
@@ -11225,7 +11309,7 @@
       "L3": 1
      },
      "by_topic": {
-      "Number Systems and Integer Counting": 2
+      "Divisibility, HCF, LCM and Number Systems": 2
      },
      "by_year": {
       "2018": 1,
@@ -11248,7 +11332,7 @@
      "questions": 2,
      "src": "11M1",
      "topics_lv": {
-      "Number Systems and Integer Counting": {
+      "Divisibility, HCF, LCM and Number Systems": {
        "L1": 0,
        "L2": 1,
        "L3": 1,
@@ -13135,7 +13219,7 @@
    "11M10": 3,
    "11M11": 5,
    "11M12": 4,
-   "11M2": 5,
+   "11M2": 4,
    "11M3": 5,
    "11M4": 5,
    "11M5": 7,
@@ -13143,7 +13227,7 @@
    "11M7": 6,
    "11M8": 5,
    "11M9": 5,
-   "12M13": 8,
+   "12M13": 9,
    "12M14": 1,
    "12M15": 12,
    "12M16": 3,
@@ -13243,7 +13327,7 @@
      "L3": 1
     },
     "by_topic": {
-     "Number Systems and Integer Counting": 2
+     "Divisibility, HCF, LCM and Number Systems": 2
     },
     "by_year": {
      "2018": 1,
@@ -13265,7 +13349,7 @@
     },
     "questions": 2,
     "topics_lv": {
-     "Number Systems and Integer Counting": {
+     "Divisibility, HCF, LCM and Number Systems": {
       "L1": 0,
       "L2": 1,
       "L3": 1,
@@ -13410,9 +13494,9 @@
      "L3": 0
     },
     "by_topic": {
-     "Dispersion": 2,
-     "Mean Deviation": 1,
-     "Standard Deviation": 1
+     "Correcting, Adding or Removing an Observation": 1,
+     "Effect of Change of Origin and Scale": 2,
+     "Range and Mean Deviation": 1
     },
     "by_year": {
      "2019": 1,
@@ -13448,21 +13532,21 @@
     },
     "questions": 4,
     "topics_lv": {
-     "Dispersion": {
+     "Correcting, Adding or Removing an Observation": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Effect of Change of Origin and Scale": {
       "L1": 2,
       "L2": 0,
       "L3": 0,
       "n": 2
      },
-     "Mean Deviation": {
+     "Range and Mean Deviation": {
       "L1": 1,
       "L2": 0,
-      "L3": 0,
-      "n": 1
-     },
-     "Standard Deviation": {
-      "L1": 0,
-      "L2": 1,
       "L3": 0,
       "n": 1
      }
@@ -13470,30 +13554,22 @@
    },
    "11M2": {
     "by_level": {
-     "L1": 2,
+     "L1": 1,
      "L2": 3,
      "L3": 0
     },
     "by_topic": {
-     "Binary Operations": 1,
-     "Subsets": 1,
-     "Types of Relation": 3
+     "Reflexive, Symmetric and Transitive Relations": 3,
+     "Subsets and Power Set": 1
     },
     "by_year": {
      "2019": 1,
-     "2020": 1,
      "2022": 1,
      "2024": 1,
      "2026": 1
     },
     "by_year_lv": {
      "2019": {
-      "L1": 1,
-      "L2": 0,
-      "L3": 0,
-      "n": 1
-     },
-     "2020": {
       "L1": 1,
       "L2": 0,
       "L3": 0,
@@ -13518,25 +13594,19 @@
       "n": 1
      }
     },
-    "questions": 5,
+    "questions": 4,
     "topics_lv": {
-     "Binary Operations": {
-      "L1": 1,
-      "L2": 0,
-      "L3": 0,
-      "n": 1
-     },
-     "Subsets": {
-      "L1": 1,
-      "L2": 0,
-      "L3": 0,
-      "n": 1
-     },
-     "Types of Relation": {
+     "Reflexive, Symmetric and Transitive Relations": {
       "L1": 0,
       "L2": 3,
       "L3": 0,
       "n": 3
+     },
+     "Subsets and Power Set": {
+      "L1": 1,
+      "L2": 0,
+      "L3": 0,
+      "n": 1
      }
     }
    },
@@ -14109,11 +14179,12 @@
    },
    "12M13": {
     "by_level": {
-     "L1": 2,
+     "L1": 3,
      "L2": 6,
      "L3": 0
     },
     "by_topic": {
+     "Binary Operations": 1,
      "Composite Function": 2,
      "Different Types of Mappings": 3,
      "Functional Equations": 2,
@@ -14122,7 +14193,7 @@
     "by_year": {
      "2017": 2,
      "2018": 2,
-     "2020": 1,
+     "2020": 2,
      "2024": 1,
      "2025": 1,
      "2026": 1
@@ -14141,10 +14212,10 @@
       "n": 2
      },
      "2020": {
-      "L1": 0,
+      "L1": 1,
       "L2": 1,
       "L3": 0,
-      "n": 1
+      "n": 2
      },
      "2024": {
       "L1": 0,
@@ -14165,8 +14236,14 @@
       "n": 1
      }
     },
-    "questions": 8,
+    "questions": 9,
     "topics_lv": {
+     "Binary Operations": {
+      "L1": 1,
+      "L2": 0,
+      "L3": 0,
+      "n": 1
+     },
      "Composite Function": {
       "L1": 1,
       "L2": 1,
@@ -14200,7 +14277,7 @@
      "L3": 0
     },
     "by_topic": {
-     "Conversion of One Inverse Function to Another Inverse Function": 1
+     "Changing One Inverse Function Into Another": 1
     },
     "by_year": {
      "2025": 1
@@ -14215,7 +14292,7 @@
     },
     "questions": 1,
     "topics_lv": {
-     "Conversion of One Inverse Function to Another Inverse Function": {
+     "Changing One Inverse Function Into Another": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
@@ -14351,8 +14428,9 @@
      "L3": 0
     },
     "by_topic": {
-     "Concept of Limit": 2,
-     "Limit of the form 'lim x→a (f(x))^g(x)'": 1
+     "Limits Given Through f(x) or f'(x)": 1,
+     "Limits at Infinity": 1,
+     "Limits of the Form 1^∞, 0⁰ and ∞⁰": 1
     },
     "by_year": {
      "2018": 1,
@@ -14381,13 +14459,19 @@
     },
     "questions": 3,
     "topics_lv": {
-     "Concept of Limit": {
+     "Limits Given Through f(x) or f'(x)": {
       "L1": 0,
-      "L2": 2,
+      "L2": 1,
       "L3": 0,
-      "n": 2
+      "n": 1
      },
-     "Limit of the form 'lim x→a (f(x))^g(x)'": {
+     "Limits at Infinity": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Limits of the Form 1^∞, 0⁰ and ∞⁰": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
@@ -15415,7 +15499,6 @@
    "11M1": 5,
    "11M10": 31,
    "11M11": 54,
-   "11M2": 1,
    "11M3": 16,
    "11M4": 21,
    "11M5": 28,
@@ -15423,7 +15506,7 @@
    "11M7": 13,
    "11M8": 9,
    "11M9": 19,
-   "12M13": 18,
+   "12M13": 19,
    "12M14": 6,
    "12M15": 36,
    "12M16": 14,
@@ -15546,9 +15629,10 @@
      "L3": 1
     },
     "by_topic": {
-     "Generalised Method of Interval for Solving Inequalities": 1,
-     "Inequalities": 1,
-     "Logarithmic Equation": 3
+     "Exponential and Logarithmic Equations": 2,
+     "Irrational Equations and Inequalities": 1,
+     "Laws of Logarithms and Change of Base": 1,
+     "Linear, Polynomial and Rational Inequalities (Wavy Curve Method)": 1
     },
     "by_year": {
      "2000": 1,
@@ -15591,23 +15675,29 @@
     },
     "questions": 5,
     "topics_lv": {
-     "Generalised Method of Interval for Solving Inequalities": {
+     "Exponential and Logarithmic Equations": {
       "L1": 0,
-      "L2": 1,
+      "L2": 2,
       "L3": 0,
-      "n": 1
+      "n": 2
      },
-     "Inequalities": {
+     "Irrational Equations and Inequalities": {
       "L1": 0,
       "L2": 0,
       "L3": 1,
       "n": 1
      },
-     "Logarithmic Equation": {
+     "Laws of Logarithms and Change of Base": {
       "L1": 0,
-      "L2": 3,
+      "L2": 1,
       "L3": 0,
-      "n": 3
+      "n": 1
+     },
+     "Linear, Polynomial and Rational Inequalities (Wavy Curve Method)": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
      }
     }
    },
@@ -15951,36 +16041,6 @@
      }
     }
    },
-   "11M2": {
-    "by_level": {
-     "L1": 0,
-     "L2": 1,
-     "L3": 0
-    },
-    "by_topic": {
-     "Basics of Function": 1
-    },
-    "by_year": {
-     "2005": 1
-    },
-    "by_year_lv": {
-     "2005": {
-      "L1": 0,
-      "L2": 1,
-      "L3": 0,
-      "n": 1
-     }
-    },
-    "questions": 1,
-    "topics_lv": {
-     "Basics of Function": {
-      "L1": 0,
-      "L2": 1,
-      "L3": 0,
-      "n": 1
-     }
-    }
-   },
    "11M3": {
     "by_level": {
      "L1": 2,
@@ -16132,12 +16192,11 @@
     "by_topic": {
      "Common Roots": 2,
      "Forming a Quadratic From Given Roots or Conditions": 2,
+     "Graph and Range of Rational Expression": 4,
      "Location of Roots": 2,
      "Nature of Roots and Discriminant": 2,
      "Newton's Relation: Sums of Powers αⁿ + βⁿ": 1,
      "Quadratic, Rational, Irrational and Modulus Inequalities": 1,
-     "Range of a Rational Expression": 2,
-     "Sign, Graph, Maximum and Minimum of a Quadratic Expression": 2,
      "Symmetric Functions of the Roots": 7
     },
     "by_year": {
@@ -16235,6 +16294,12 @@
       "L3": 0,
       "n": 2
      },
+     "Graph and Range of Rational Expression": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 2,
+      "n": 4
+     },
      "Location of Roots": {
       "L1": 0,
       "L2": 2,
@@ -16258,18 +16323,6 @@
       "L2": 1,
       "L3": 0,
       "n": 1
-     },
-     "Range of a Rational Expression": {
-      "L1": 0,
-      "L2": 1,
-      "L3": 1,
-      "n": 2
-     },
-     "Sign, Graph, Maximum and Minimum of a Quadratic Expression": {
-      "L1": 0,
-      "L2": 1,
-      "L3": 1,
-      "n": 2
      },
      "Symmetric Functions of the Roots": {
       "L1": 0,
@@ -16978,7 +17031,7 @@
    "12M13": {
     "by_level": {
      "L1": 6,
-     "L2": 10,
+     "L2": 11,
      "L3": 2
     },
     "by_topic": {
@@ -16987,6 +17040,7 @@
      "Domain, Co-domain and Range": 3,
      "Even and Odd Functions": 1,
      "Exponential and Logarithmic Functions": 1,
+     "Function": 1,
      "Functional Equations": 1,
      "Functions of the Form f(x) = max.{g1(x), g2(x), …, gn(x)} or f(x) = min.{g1(x), g2(x), …, gn(x)}": 1,
      "Inverse Functions": 3
@@ -16996,7 +17050,7 @@
      "2001": 5,
      "2002": 2,
      "2003": 1,
-     "2005": 1,
+     "2005": 2,
      "2006": 2,
      "2008": 1,
      "2011": 3,
@@ -17029,9 +17083,9 @@
      },
      "2005": {
       "L1": 0,
-      "L2": 1,
+      "L2": 2,
       "L3": 0,
-      "n": 1
+      "n": 2
      },
      "2006": {
       "L1": 0,
@@ -17058,7 +17112,7 @@
       "n": 2
      }
     },
-    "questions": 18,
+    "questions": 19,
     "topics_lv": {
      "Composite Function": {
       "L1": 2,
@@ -17085,6 +17139,12 @@
       "n": 1
      },
      "Exponential and Logarithmic Functions": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Function": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
@@ -17117,10 +17177,11 @@
      "L3": 2
     },
     "by_topic": {
-     "Conversion of One Inverse Function to Another Inverse Function": 2,
-     "Domain, Range, and Graphs of Inverse Trigonometric Functions": 1,
-     "Sum of Complementary Angles": 2,
-     "Sum of Multiple Angles": 1
+     "Changing One Inverse Function Into Another": 2,
+     "Complementary Pairs (sin⁻¹x + cos⁻¹x = π/2)": 1,
+     "Domain and Range": 1,
+     "Sum and Difference Formulae": 1,
+     "Sum of a Series of Inverse Functions (Telescoping)": 1
     },
     "by_year": {
      "2001": 1,
@@ -17170,25 +17231,31 @@
     },
     "questions": 6,
     "topics_lv": {
-     "Conversion of One Inverse Function to Another Inverse Function": {
+     "Changing One Inverse Function Into Another": {
       "L1": 0,
       "L2": 2,
       "L3": 0,
       "n": 2
      },
-     "Domain, Range, and Graphs of Inverse Trigonometric Functions": {
+     "Complementary Pairs (sin⁻¹x + cos⁻¹x = π/2)": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Sum of Complementary Angles": {
+     "Domain and Range": {
       "L1": 0,
       "L2": 1,
-      "L3": 1,
-      "n": 2
+      "L3": 0,
+      "n": 1
      },
-     "Sum of Multiple Angles": {
+     "Sum and Difference Formulae": {
+      "L1": 0,
+      "L2": 0,
+      "L3": 1,
+      "n": 1
+     },
+     "Sum of a Series of Inverse Functions (Telescoping)": {
       "L1": 0,
       "L2": 0,
       "L3": 1,
@@ -17366,11 +17433,12 @@
      "L3": 0
     },
     "by_topic": {
-     "Evaluation of Algebraic Limits": 3,
-     "Evaluation of Trigonometric Limits": 2,
-     "Finding Limit Using Expansion Formula": 2,
-     "Limit of the form 'lim x→a (f(x))^g(x)'": 4,
-     "L’Hospital’s Rule for Evaluating Limits": 3
+     "Algebraic Limits: Factorising and Rationalising": 1,
+     "Finding Unknown Constants From a Given Limit": 5,
+     "L'Hospital's Rule": 1,
+     "Limits Given Through f(x) or f'(x)": 3,
+     "Limits of the Form 1^∞, 0⁰ and ∞⁰": 3,
+     "Trigonometric Limits": 1
     },
     "by_year": {
      "2000": 1,
@@ -17455,35 +17523,41 @@
     },
     "questions": 14,
     "topics_lv": {
-     "Evaluation of Algebraic Limits": {
+     "Algebraic Limits: Factorising and Rationalising": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Finding Unknown Constants From a Given Limit": {
+      "L1": 0,
+      "L2": 5,
+      "L3": 0,
+      "n": 5
+     },
+     "L'Hospital's Rule": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Limits Given Through f(x) or f'(x)": {
       "L1": 0,
       "L2": 3,
       "L3": 0,
       "n": 3
      },
-     "Evaluation of Trigonometric Limits": {
-      "L1": 0,
-      "L2": 2,
-      "L3": 0,
-      "n": 2
-     },
-     "Finding Limit Using Expansion Formula": {
-      "L1": 0,
-      "L2": 2,
-      "L3": 0,
-      "n": 2
-     },
-     "Limit of the form 'lim x→a (f(x))^g(x)'": {
+     "Limits of the Form 1^∞, 0⁰ and ∞⁰": {
       "L1": 1,
-      "L2": 3,
-      "L3": 0,
-      "n": 4
-     },
-     "L’Hospital’s Rule for Evaluating Limits": {
-      "L1": 0,
-      "L2": 3,
+      "L2": 2,
       "L3": 0,
       "n": 3
+     },
+     "Trigonometric Limits": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
      }
     }
    },
@@ -19219,7 +19293,7 @@
     "L1": 1,
     "L2": 24,
     "L3": 3,
-    "chapters": 18,
+    "chapters": 17,
     "date": "2005-04-10-1",
     "n": 28,
     "paper": "10 Apr 2005 Screening",
@@ -19529,8 +19603,9 @@
       "L3": 0
      },
      "by_topic": {
-      "Inverse Relation": 1,
-      "Types of Relation": 6
+      "Counting Relations of a Given Type and Smallest Relation Containing R": 1,
+      "Domain, Range, Number and Inverse of a Relation": 1,
+      "Reflexive, Symmetric and Transitive Relations": 5
      },
      "by_year": {
       "2023": 1,
@@ -19567,17 +19642,23 @@
      "questions": 7,
      "src": "11M2",
      "topics_lv": {
-      "Inverse Relation": {
+      "Counting Relations of a Given Type and Smallest Relation Containing R": {
        "L1": 1,
        "L2": 0,
        "L3": 0,
        "n": 1
       },
-      "Types of Relation": {
-       "L1": 6,
+      "Domain, Range, Number and Inverse of a Relation": {
+       "L1": 1,
        "L2": 0,
        "L3": 0,
-       "n": 6
+       "n": 1
+      },
+      "Reflexive, Symmetric and Transitive Relations": {
+       "L1": 5,
+       "L2": 0,
+       "L3": 0,
+       "n": 5
       }
      }
     },
@@ -21058,12 +21139,15 @@
       "L3": 1
      },
      "by_topic": {
-      "Domain, Range, and Graphs of Inverse Trigonometric Functions": 2,
-      "Formulas for Sum and Difference of Inverse Trigonometric Functions": 8,
-      "Problems Based on Substitution": 1,
-      "Properties of Inverse Trigonometric Functions": 3,
-      "Sum of Complementary Angles": 5,
-      "Sum of Multiple Angles": 1
+      "Changing One Inverse Function Into Another": 2,
+      "Complementary Pairs (sin⁻¹x + cos⁻¹x = π/2)": 5,
+      "Double and Triple Angle Forms (2tan⁻¹x, 3sin⁻¹x)": 1,
+      "Equations and Number of Solutions": 1,
+      "Graphs and Maximum-Minimum of Inverse Functions": 1,
+      "Principal Values": 1,
+      "Simplification by Substitution": 1,
+      "Sum and Difference Formulae": 7,
+      "sin⁻¹(sin x) and Similar Forms Outside the Principal Range": 1
      },
      "by_year": {
       "2020": 3,
@@ -21107,39 +21191,57 @@
      "questions": 20,
      "src": "12M14",
      "topics_lv": {
-      "Domain, Range, and Graphs of Inverse Trigonometric Functions": {
-       "L1": 1,
-       "L2": 1,
+      "Changing One Inverse Function Into Another": {
+       "L1": 2,
+       "L2": 0,
        "L3": 0,
        "n": 2
       },
-      "Formulas for Sum and Difference of Inverse Trigonometric Functions": {
-       "L1": 2,
-       "L2": 5,
-       "L3": 1,
-       "n": 8
-      },
-      "Problems Based on Substitution": {
-       "L1": 0,
-       "L2": 1,
-       "L3": 0,
-       "n": 1
-      },
-      "Properties of Inverse Trigonometric Functions": {
-       "L1": 3,
-       "L2": 0,
-       "L3": 0,
-       "n": 3
-      },
-      "Sum of Complementary Angles": {
+      "Complementary Pairs (sin⁻¹x + cos⁻¹x = π/2)": {
        "L1": 4,
        "L2": 1,
        "L3": 0,
        "n": 5
       },
-      "Sum of Multiple Angles": {
+      "Double and Triple Angle Forms (2tan⁻¹x, 3sin⁻¹x)": {
        "L1": 0,
        "L2": 1,
+       "L3": 0,
+       "n": 1
+      },
+      "Equations and Number of Solutions": {
+       "L1": 0,
+       "L2": 1,
+       "L3": 0,
+       "n": 1
+      },
+      "Graphs and Maximum-Minimum of Inverse Functions": {
+       "L1": 0,
+       "L2": 1,
+       "L3": 0,
+       "n": 1
+      },
+      "Principal Values": {
+       "L1": 1,
+       "L2": 0,
+       "L3": 0,
+       "n": 1
+      },
+      "Simplification by Substitution": {
+       "L1": 0,
+       "L2": 1,
+       "L3": 0,
+       "n": 1
+      },
+      "Sum and Difference Formulae": {
+       "L1": 2,
+       "L2": 4,
+       "L3": 1,
+       "n": 7
+      },
+      "sin⁻¹(sin x) and Similar Forms Outside the Principal Range": {
+       "L1": 1,
+       "L2": 0,
        "L3": 0,
        "n": 1
       }
@@ -21500,7 +21602,7 @@
       "L3": 0
      },
      "by_topic": {
-      "L’Hospital’s Rule for Evaluating Limits": 1
+      "L'Hospital's Rule": 1
      },
      "by_year": {
       "2020": 1
@@ -21516,7 +21618,7 @@
      "questions": 1,
      "src": "12M16",
      "topics_lv": {
-      "L’Hospital’s Rule for Evaluating Limits": {
+      "L'Hospital's Rule": {
        "L1": 0,
        "L2": 1,
        "L3": 0,
@@ -21670,8 +21772,9 @@
      "L3": 0
     },
     "by_topic": {
-     "Inverse Relation": 1,
-     "Types of Relation": 6
+     "Counting Relations of a Given Type and Smallest Relation Containing R": 1,
+     "Domain, Range, Number and Inverse of a Relation": 1,
+     "Reflexive, Symmetric and Transitive Relations": 5
     },
     "by_year": {
      "2023": 1,
@@ -21707,17 +21810,23 @@
     },
     "questions": 7,
     "topics_lv": {
-     "Inverse Relation": {
+     "Counting Relations of a Given Type and Smallest Relation Containing R": {
       "L1": 1,
       "L2": 0,
       "L3": 0,
       "n": 1
      },
-     "Types of Relation": {
-      "L1": 6,
+     "Domain, Range, Number and Inverse of a Relation": {
+      "L1": 1,
       "L2": 0,
       "L3": 0,
-      "n": 6
+      "n": 1
+     },
+     "Reflexive, Symmetric and Transitive Relations": {
+      "L1": 5,
+      "L2": 0,
+      "L3": 0,
+      "n": 5
      }
     }
    },
@@ -21821,12 +21930,15 @@
      "L3": 1
     },
     "by_topic": {
-     "Domain, Range, and Graphs of Inverse Trigonometric Functions": 2,
-     "Formulas for Sum and Difference of Inverse Trigonometric Functions": 8,
-     "Problems Based on Substitution": 1,
-     "Properties of Inverse Trigonometric Functions": 3,
-     "Sum of Complementary Angles": 5,
-     "Sum of Multiple Angles": 1
+     "Changing One Inverse Function Into Another": 2,
+     "Complementary Pairs (sin⁻¹x + cos⁻¹x = π/2)": 5,
+     "Double and Triple Angle Forms (2tan⁻¹x, 3sin⁻¹x)": 1,
+     "Equations and Number of Solutions": 1,
+     "Graphs and Maximum-Minimum of Inverse Functions": 1,
+     "Principal Values": 1,
+     "Simplification by Substitution": 1,
+     "Sum and Difference Formulae": 7,
+     "sin⁻¹(sin x) and Similar Forms Outside the Principal Range": 1
     },
     "by_year": {
      "2020": 3,
@@ -21869,39 +21981,57 @@
     },
     "questions": 20,
     "topics_lv": {
-     "Domain, Range, and Graphs of Inverse Trigonometric Functions": {
-      "L1": 1,
-      "L2": 1,
+     "Changing One Inverse Function Into Another": {
+      "L1": 2,
+      "L2": 0,
       "L3": 0,
       "n": 2
      },
-     "Formulas for Sum and Difference of Inverse Trigonometric Functions": {
-      "L1": 2,
-      "L2": 5,
-      "L3": 1,
-      "n": 8
-     },
-     "Problems Based on Substitution": {
-      "L1": 0,
-      "L2": 1,
-      "L3": 0,
-      "n": 1
-     },
-     "Properties of Inverse Trigonometric Functions": {
-      "L1": 3,
-      "L2": 0,
-      "L3": 0,
-      "n": 3
-     },
-     "Sum of Complementary Angles": {
+     "Complementary Pairs (sin⁻¹x + cos⁻¹x = π/2)": {
       "L1": 4,
       "L2": 1,
       "L3": 0,
       "n": 5
      },
-     "Sum of Multiple Angles": {
+     "Double and Triple Angle Forms (2tan⁻¹x, 3sin⁻¹x)": {
       "L1": 0,
       "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Equations and Number of Solutions": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Graphs and Maximum-Minimum of Inverse Functions": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Principal Values": {
+      "L1": 1,
+      "L2": 0,
+      "L3": 0,
+      "n": 1
+     },
+     "Simplification by Substitution": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Sum and Difference Formulae": {
+      "L1": 2,
+      "L2": 4,
+      "L3": 1,
+      "n": 7
+     },
+     "sin⁻¹(sin x) and Similar Forms Outside the Principal Range": {
+      "L1": 1,
+      "L2": 0,
       "L3": 0,
       "n": 1
      }
@@ -22035,7 +22165,7 @@
      "L3": 0
     },
     "by_topic": {
-     "L’Hospital’s Rule for Evaluating Limits": 1
+     "L'Hospital's Rule": 1
     },
     "by_year": {
      "2020": 1
@@ -22050,7 +22180,7 @@
     },
     "questions": 1,
     "topics_lv": {
-     "L’Hospital’s Rule for Evaluating Limits": {
+     "L'Hospital's Rule": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
@@ -23282,9 +23412,9 @@
      "L3": 0
     },
     "by_topic": {
-     "Absolute Values (Modulus) of Real Number": 1,
-     "Fundamental Laws of Logarithm": 2,
-     "Logarithmic Equation": 2
+     "Exponential and Logarithmic Equations": 2,
+     "Laws of Logarithms and Change of Base": 2,
+     "Modulus Equations and Inequalities": 1
     },
     "by_year": {
      "2013": 1,
@@ -23327,23 +23457,23 @@
     },
     "questions": 5,
     "topics_lv": {
-     "Absolute Values (Modulus) of Real Number": {
+     "Exponential and Logarithmic Equations": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
+     },
+     "Laws of Logarithms and Change of Base": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
+     },
+     "Modulus Equations and Inequalities": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
-     },
-     "Fundamental Laws of Logarithm": {
-      "L1": 0,
-      "L2": 2,
-      "L3": 0,
-      "n": 2
-     },
-     "Logarithmic Equation": {
-      "L1": 0,
-      "L2": 2,
-      "L3": 0,
-      "n": 2
      }
     }
    },
@@ -23673,8 +23803,8 @@
      "L3": 0
     },
     "by_topic": {
-     "Mean Deviation": 2,
-     "Standard Deviation": 1
+     "Finding Missing Observations From Mean and Variance": 1,
+     "Range and Mean Deviation": 2
     },
     "by_year": {
      "2023": 1,
@@ -23703,17 +23833,17 @@
     },
     "questions": 3,
     "topics_lv": {
-     "Mean Deviation": {
-      "L1": 0,
-      "L2": 2,
-      "L3": 0,
-      "n": 2
-     },
-     "Standard Deviation": {
+     "Finding Missing Observations From Mean and Variance": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
+     },
+     "Range and Mean Deviation": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
      }
     }
    },
@@ -23724,9 +23854,8 @@
      "L3": 5
     },
     "by_topic": {
-     "Relations": 2,
-     "Subsets": 1,
-     "Types of Relation": 2
+     "Counting Relations of a Given Type and Smallest Relation Containing R": 4,
+     "Subsets and Power Set": 1
     },
     "by_year": {
      "2024": 3,
@@ -23755,23 +23884,17 @@
     },
     "questions": 5,
     "topics_lv": {
-     "Relations": {
+     "Counting Relations of a Given Type and Smallest Relation Containing R": {
       "L1": 0,
       "L2": 0,
-      "L3": 2,
-      "n": 2
+      "L3": 4,
+      "n": 4
      },
-     "Subsets": {
+     "Subsets and Power Set": {
       "L1": 0,
       "L2": 0,
       "L3": 1,
       "n": 1
-     },
-     "Types of Relation": {
-      "L1": 0,
-      "L2": 0,
-      "L3": 2,
-      "n": 2
      }
     }
    },
@@ -24722,13 +24845,13 @@
      "L3": 10
     },
     "by_topic": {
-     "Conversion of One Inverse Function to Another Inverse Function": 2,
-     "Domain, Range, and Graphs of Inverse Trigonometric Functions": 2,
-     "Formulas for Sum and Difference of Inverse Trigonometric Functions": 1,
-     "Problems Based on Substitution": 2,
-     "Properties of Inverse Trigonometric Functions": 4,
-     "Sum of Complementary Angles": 1,
-     "Sum of Multiple Angles": 3
+     "Changing One Inverse Function Into Another": 2,
+     "Complementary Pairs (sin⁻¹x + cos⁻¹x = π/2)": 1,
+     "Equations and Number of Solutions": 5,
+     "Principal Values": 2,
+     "Sum and Difference Formulae": 1,
+     "Sum of a Series of Inverse Functions (Telescoping)": 3,
+     "sin⁻¹(sin x) and Similar Forms Outside the Principal Range": 1
     },
     "by_year": {
      "2013": 2,
@@ -24813,47 +24936,47 @@
     },
     "questions": 15,
     "topics_lv": {
-     "Conversion of One Inverse Function to Another Inverse Function": {
+     "Changing One Inverse Function Into Another": {
       "L1": 0,
       "L2": 0,
       "L3": 2,
       "n": 2
      },
-     "Domain, Range, and Graphs of Inverse Trigonometric Functions": {
+     "Complementary Pairs (sin⁻¹x + cos⁻¹x = π/2)": {
+      "L1": 0,
+      "L2": 0,
+      "L3": 1,
+      "n": 1
+     },
+     "Equations and Number of Solutions": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 4,
+      "n": 5
+     },
+     "Principal Values": {
       "L1": 0,
       "L2": 1,
       "L3": 1,
       "n": 2
      },
-     "Formulas for Sum and Difference of Inverse Trigonometric Functions": {
+     "Sum and Difference Formulae": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Problems Based on Substitution": {
-      "L1": 0,
-      "L2": 0,
-      "L3": 2,
-      "n": 2
-     },
-     "Properties of Inverse Trigonometric Functions": {
-      "L1": 0,
-      "L2": 2,
-      "L3": 2,
-      "n": 4
-     },
-     "Sum of Complementary Angles": {
-      "L1": 0,
-      "L2": 0,
-      "L3": 1,
-      "n": 1
-     },
-     "Sum of Multiple Angles": {
+     "Sum of a Series of Inverse Functions (Telescoping)": {
       "L1": 0,
       "L2": 1,
       "L3": 2,
       "n": 3
+     },
+     "sin⁻¹(sin x) and Similar Forms Outside the Principal Range": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
      }
     }
    },
@@ -25034,14 +25157,15 @@
      "L3": 5
     },
     "by_topic": {
-     "Algebra of Limits": 1,
-     "Concept of Limit": 1,
-     "Evaluation of Algebraic Limits": 2,
-     "Evaluation of Exponential and Logarithmic Limits": 1,
-     "Evaluation of Trigonometric Limits": 1,
-     "Finding Limit Using Expansion Formula": 4,
-     "Limit of the form 'lim x→a (f(x))^g(x)'": 3,
-     "L’Hospital’s Rule for Evaluating Limits": 1
+     "Exponential and Logarithmic Limits": 1,
+     "Finding Unknown Constants From a Given Limit": 4,
+     "L'Hospital's Rule": 2,
+     "Limits Given Through f(x) or f'(x)": 1,
+     "Limits With Greatest Integer, Modulus or Fractional Part": 1,
+     "Limits at Infinity": 1,
+     "Limits by Series Expansion": 2,
+     "Limits of the Form 1^∞, 0⁰ and ∞⁰": 1,
+     "Trigonometric Limits": 1
     },
     "by_year": {
      "2014": 1,
@@ -25112,49 +25236,55 @@
     },
     "questions": 14,
     "topics_lv": {
-     "Algebra of Limits": {
-      "L1": 0,
-      "L2": 0,
-      "L3": 1,
-      "n": 1
-     },
-     "Concept of Limit": {
+     "Exponential and Logarithmic Limits": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Evaluation of Algebraic Limits": {
-      "L1": 0,
-      "L2": 2,
-      "L3": 0,
-      "n": 2
-     },
-     "Evaluation of Exponential and Logarithmic Limits": {
-      "L1": 0,
-      "L2": 1,
-      "L3": 0,
-      "n": 1
-     },
-     "Evaluation of Trigonometric Limits": {
-      "L1": 0,
-      "L2": 0,
-      "L3": 1,
-      "n": 1
-     },
-     "Finding Limit Using Expansion Formula": {
+     "Finding Unknown Constants From a Given Limit": {
       "L1": 0,
       "L2": 4,
       "L3": 0,
       "n": 4
      },
-     "Limit of the form 'lim x→a (f(x))^g(x)'": {
+     "L'Hospital's Rule": {
       "L1": 0,
       "L2": 1,
-      "L3": 2,
-      "n": 3
+      "L3": 1,
+      "n": 2
      },
-     "L’Hospital’s Rule for Evaluating Limits": {
+     "Limits Given Through f(x) or f'(x)": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Limits With Greatest Integer, Modulus or Fractional Part": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Limits at Infinity": {
+      "L1": 0,
+      "L2": 0,
+      "L3": 1,
+      "n": 1
+     },
+     "Limits by Series Expansion": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 1,
+      "n": 2
+     },
+     "Limits of the Form 1^∞, 0⁰ and ∞⁰": {
+      "L1": 0,
+      "L2": 0,
+      "L3": 1,
+      "n": 1
+     },
+     "Trigonometric Limits": {
       "L1": 0,
       "L2": 0,
       "L3": 1,
@@ -27388,14 +27518,12 @@
      "L3": 7
     },
     "by_topic": {
-     "Absolute Values (Modulus) of Real Number": 22,
-     "Exponential Function": 11,
-     "Generalised Method of Interval for Solving Inequalities": 2,
-     "Inequalities": 1,
-     "Logarithmic Equation": 10,
-     "Logarithmic Inequalities": 1,
-     "Number Systems and Integer Counting": 2,
-     "Solving Irrational Inequalities": 1
+     "Divisibility, HCF, LCM and Number Systems": 2,
+     "Exponential and Logarithmic Equations": 21,
+     "Exponential and Logarithmic Inequalities": 2,
+     "Irrational Equations and Inequalities": 1,
+     "Linear, Polynomial and Rational Inequalities (Wavy Curve Method)": 2,
+     "Modulus Equations and Inequalities": 22
     },
     "by_year": {
      "2013": 1,
@@ -27466,53 +27594,41 @@
     },
     "questions": 50,
     "topics_lv": {
-     "Absolute Values (Modulus) of Real Number": {
-      "L1": 2,
-      "L2": 19,
-      "L3": 1,
-      "n": 22
-     },
-     "Exponential Function": {
-      "L1": 0,
-      "L2": 10,
-      "L3": 1,
-      "n": 11
-     },
-     "Generalised Method of Interval for Solving Inequalities": {
-      "L1": 0,
-      "L2": 1,
-      "L3": 1,
-      "n": 2
-     },
-     "Inequalities": {
-      "L1": 0,
-      "L2": 1,
-      "L3": 0,
-      "n": 1
-     },
-     "Logarithmic Equation": {
-      "L1": 1,
-      "L2": 7,
-      "L3": 2,
-      "n": 10
-     },
-     "Logarithmic Inequalities": {
-      "L1": 0,
-      "L2": 0,
-      "L3": 1,
-      "n": 1
-     },
-     "Number Systems and Integer Counting": {
+     "Divisibility, HCF, LCM and Number Systems": {
       "L1": 0,
       "L2": 2,
       "L3": 0,
       "n": 2
      },
-     "Solving Irrational Inequalities": {
+     "Exponential and Logarithmic Equations": {
+      "L1": 1,
+      "L2": 17,
+      "L3": 3,
+      "n": 21
+     },
+     "Exponential and Logarithmic Inequalities": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 1,
+      "n": 2
+     },
+     "Irrational Equations and Inequalities": {
       "L1": 0,
       "L2": 0,
       "L3": 1,
       "n": 1
+     },
+     "Linear, Polynomial and Rational Inequalities (Wavy Curve Method)": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 1,
+      "n": 2
+     },
+     "Modulus Equations and Inequalities": {
+      "L1": 2,
+      "L2": 19,
+      "L3": 1,
+      "n": 22
      }
     }
    },
@@ -27933,13 +28049,17 @@
      "L3": 11
     },
     "by_topic": {
-     "Arithmetic Mean": 12,
-     "Combined Mean": 1,
-     "Combined Standard Deviation": 9,
-     "Dispersion": 2,
-     "Mean Deviation": 18,
+     "Combined Mean and Corrected Mean": 6,
+     "Combined Variance of Two Groups": 9,
+     "Correcting, Adding or Removing an Observation": 24,
+     "Effect of Change of Origin and Scale": 21,
+     "Finding Missing Observations From Mean and Variance": 28,
+     "Mean": 6,
+     "Mean and Variance of a Frequency Distribution": 11,
      "Median": 8,
-     "Standard Deviation": 95
+     "Range and Mean Deviation": 18,
+     "Variance of Special Series (First n Numbers, A.P.)": 7,
+     "Variance, Standard Deviation and Coefficient of Variation": 7
     },
     "by_year": {
      "2013": 5,
@@ -28045,35 +28165,47 @@
     },
     "questions": 145,
     "topics_lv": {
-     "Arithmetic Mean": {
-      "L1": 7,
-      "L2": 4,
-      "L3": 1,
-      "n": 12
-     },
-     "Combined Mean": {
-      "L1": 1,
-      "L2": 0,
+     "Combined Mean and Corrected Mean": {
+      "L1": 5,
+      "L2": 1,
       "L3": 0,
-      "n": 1
+      "n": 6
      },
-     "Combined Standard Deviation": {
+     "Combined Variance of Two Groups": {
       "L1": 0,
       "L2": 6,
       "L3": 3,
       "n": 9
      },
-     "Dispersion": {
-      "L1": 1,
-      "L2": 1,
+     "Correcting, Adding or Removing an Observation": {
+      "L1": 2,
+      "L2": 22,
       "L3": 0,
-      "n": 2
+      "n": 24
      },
-     "Mean Deviation": {
-      "L1": 1,
+     "Effect of Change of Origin and Scale": {
+      "L1": 6,
       "L2": 15,
-      "L3": 2,
-      "n": 18
+      "L3": 0,
+      "n": 21
+     },
+     "Finding Missing Observations From Mean and Variance": {
+      "L1": 5,
+      "L2": 22,
+      "L3": 1,
+      "n": 28
+     },
+     "Mean": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 1,
+      "n": 6
+     },
+     "Mean and Variance of a Frequency Distribution": {
+      "L1": 0,
+      "L2": 11,
+      "L3": 0,
+      "n": 11
      },
      "Median": {
       "L1": 2,
@@ -28081,11 +28213,23 @@
       "L3": 2,
       "n": 8
      },
-     "Standard Deviation": {
-      "L1": 13,
-      "L2": 79,
-      "L3": 3,
-      "n": 95
+     "Range and Mean Deviation": {
+      "L1": 1,
+      "L2": 15,
+      "L3": 2,
+      "n": 18
+     },
+     "Variance of Special Series (First n Numbers, A.P.)": {
+      "L1": 1,
+      "L2": 6,
+      "L3": 0,
+      "n": 7
+     },
+     "Variance, Standard Deviation and Coefficient of Variation": {
+      "L1": 1,
+      "L2": 4,
+      "L3": 2,
+      "n": 7
      }
     }
    },
@@ -28097,16 +28241,14 @@
     },
     "by_topic": {
      "Cartesian Product of Sets": 2,
-     "Important Results Related to Cardinal Number of Sets": 9,
-     "Intervals as a Subsets of R": 1,
-     "Inverse Relation": 1,
-     "Methods of Representing Sets": 3,
-     "Operation on Sets": 9,
-     "Power Sets": 3,
-     "Relations": 14,
-     "Subsets": 7,
-     "Types of Relation": 58,
-     "Venn Diagram": 2
+     "Counting Relations of a Given Type and Smallest Relation Containing R": 23,
+     "Domain, Range, Number and Inverse of a Relation": 16,
+     "Equivalence Relations and Equivalence Classes": 13,
+     "Number of Elements in a Union: Word Problems on 2 and 3 Sets": 10,
+     "Operations on Sets and Venn Diagrams": 11,
+     "Reflexive, Symmetric and Transitive Relations": 21,
+     "Representation of Sets and Types of Sets": 3,
+     "Subsets and Power Set": 10
     },
     "by_year": {
      "2013": 2,
@@ -28204,65 +28346,53 @@
       "L3": 0,
       "n": 2
      },
-     "Important Results Related to Cardinal Number of Sets": {
+     "Counting Relations of a Given Type and Smallest Relation Containing R": {
+      "L1": 1,
+      "L2": 20,
+      "L3": 2,
+      "n": 23
+     },
+     "Domain, Range, Number and Inverse of a Relation": {
+      "L1": 2,
+      "L2": 14,
+      "L3": 0,
+      "n": 16
+     },
+     "Equivalence Relations and Equivalence Classes": {
+      "L1": 5,
+      "L2": 8,
+      "L3": 0,
+      "n": 13
+     },
+     "Number of Elements in a Union: Word Problems on 2 and 3 Sets": {
       "L1": 4,
-      "L2": 4,
-      "L3": 1,
-      "n": 9
-     },
-     "Intervals as a Subsets of R": {
-      "L1": 0,
-      "L2": 1,
-      "L3": 0,
-      "n": 1
-     },
-     "Inverse Relation": {
-      "L1": 1,
-      "L2": 0,
-      "L3": 0,
-      "n": 1
-     },
-     "Methods of Representing Sets": {
-      "L1": 0,
-      "L2": 3,
-      "L3": 0,
-      "n": 3
-     },
-     "Operation on Sets": {
-      "L1": 1,
-      "L2": 7,
-      "L3": 1,
-      "n": 9
-     },
-     "Power Sets": {
-      "L1": 0,
-      "L2": 3,
-      "L3": 0,
-      "n": 3
-     },
-     "Relations": {
-      "L1": 1,
-      "L2": 13,
-      "L3": 0,
-      "n": 14
-     },
-     "Subsets": {
-      "L1": 0,
       "L2": 5,
-      "L3": 2,
-      "n": 7
+      "L3": 1,
+      "n": 10
      },
-     "Types of Relation": {
-      "L1": 8,
-      "L2": 48,
-      "L3": 2,
-      "n": 58
+     "Operations on Sets and Venn Diagrams": {
+      "L1": 2,
+      "L2": 8,
+      "L3": 1,
+      "n": 11
      },
-     "Venn Diagram": {
-      "L1": 1,
-      "L2": 1,
+     "Reflexive, Symmetric and Transitive Relations": {
+      "L1": 2,
+      "L2": 19,
       "L3": 0,
-      "n": 2
+      "n": 21
+     },
+     "Representation of Sets and Types of Sets": {
+      "L1": 0,
+      "L2": 3,
+      "L3": 0,
+      "n": 3
+     },
+     "Subsets and Power Set": {
+      "L1": 0,
+      "L2": 8,
+      "L3": 2,
+      "n": 10
      }
     }
    },
@@ -28468,12 +28598,12 @@
      "Cubic and Higher Degree Equations: Roots and Coefficients": 8,
      "Equations With Modulus, Greatest Integer or Exponentials": 16,
      "Forming a Quadratic From Given Roots or Conditions": 13,
+     "Graph and Range of Rational Expression": 5,
      "Location of Roots": 10,
      "Nature of Roots and Discriminant": 8,
      "Newton's Relation: Sums of Powers αⁿ + βⁿ": 20,
      "Rational, Integral and Equal Roots": 8,
      "Remainder and Factor Theorem, Finding a Polynomial": 3,
-     "Sign, Graph, Maximum and Minimum of a Quadratic Expression": 5,
      "Solving Equations Reducible to Quadratic Form": 14,
      "Symmetric Functions of the Roots": 32
     },
@@ -28605,6 +28735,12 @@
       "L3": 4,
       "n": 13
      },
+     "Graph and Range of Rational Expression": {
+      "L1": 0,
+      "L2": 5,
+      "L3": 0,
+      "n": 5
+     },
      "Location of Roots": {
       "L1": 1,
       "L2": 8,
@@ -28634,12 +28770,6 @@
       "L2": 3,
       "L3": 0,
       "n": 3
-     },
-     "Sign, Graph, Maximum and Minimum of a Quadratic Expression": {
-      "L1": 0,
-      "L2": 5,
-      "L3": 0,
-      "n": 5
      },
      "Solving Equations Reducible to Quadratic Form": {
       "L1": 1,
@@ -29801,14 +29931,18 @@
      "L3": 27
     },
     "by_topic": {
-     "Conversion of One Inverse Function to Another Inverse Function": 6,
-     "Domain, Range, and Graphs of Inverse Trigonometric Functions": 18,
-     "Formulas for Sum and Difference of Inverse Trigonometric Functions": 25,
-     "Inverse Trigonometric (Circular) Functions": 1,
-     "Problems Based on Substitution": 17,
-     "Properties of Inverse Trigonometric Functions": 11,
-     "Sum of Complementary Angles": 11,
-     "Sum of Multiple Angles": 9
+     "Changing One Inverse Function Into Another": 6,
+     "Complementary Pairs (sin⁻¹x + cos⁻¹x = π/2)": 8,
+     "Domain and Range": 13,
+     "Double and Triple Angle Forms (2tan⁻¹x, 3sin⁻¹x)": 3,
+     "Equations and Number of Solutions": 17,
+     "Graphs and Maximum-Minimum of Inverse Functions": 5,
+     "Inequalities": 2,
+     "Principal Values": 3,
+     "Simplification by Substitution": 5,
+     "Sum and Difference Formulae": 21,
+     "Sum of a Series of Inverse Functions (Telescoping)": 9,
+     "sin⁻¹(sin x) and Similar Forms Outside the Principal Range": 6
     },
     "by_year": {
      "2013": 5,
@@ -29900,53 +30034,77 @@
     },
     "questions": 98,
     "topics_lv": {
-     "Conversion of One Inverse Function to Another Inverse Function": {
+     "Changing One Inverse Function Into Another": {
       "L1": 2,
       "L2": 4,
       "L3": 0,
       "n": 6
      },
-     "Domain, Range, and Graphs of Inverse Trigonometric Functions": {
-      "L1": 1,
+     "Complementary Pairs (sin⁻¹x + cos⁻¹x = π/2)": {
+      "L1": 0,
+      "L2": 5,
+      "L3": 3,
+      "n": 8
+     },
+     "Domain and Range": {
+      "L1": 0,
+      "L2": 6,
+      "L3": 7,
+      "n": 13
+     },
+     "Double and Triple Angle Forms (2tan⁻¹x, 3sin⁻¹x)": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 2,
+      "n": 3
+     },
+     "Equations and Number of Solutions": {
+      "L1": 0,
       "L2": 9,
       "L3": 8,
-      "n": 18
-     },
-     "Formulas for Sum and Difference of Inverse Trigonometric Functions": {
-      "L1": 0,
-      "L2": 20,
-      "L3": 5,
-      "n": 25
-     },
-     "Inverse Trigonometric (Circular) Functions": {
-      "L1": 1,
-      "L2": 0,
-      "L3": 0,
-      "n": 1
-     },
-     "Problems Based on Substitution": {
-      "L1": 0,
-      "L2": 10,
-      "L3": 7,
       "n": 17
      },
-     "Properties of Inverse Trigonometric Functions": {
-      "L1": 1,
-      "L2": 7,
-      "L3": 3,
-      "n": 11
-     },
-     "Sum of Complementary Angles": {
+     "Graphs and Maximum-Minimum of Inverse Functions": {
       "L1": 0,
-      "L2": 8,
-      "L3": 3,
-      "n": 11
+      "L2": 5,
+      "L3": 0,
+      "n": 5
      },
-     "Sum of Multiple Angles": {
+     "Inequalities": {
+      "L1": 1,
+      "L2": 1,
+      "L3": 0,
+      "n": 2
+     },
+     "Principal Values": {
+      "L1": 0,
+      "L2": 3,
+      "L3": 0,
+      "n": 3
+     },
+     "Simplification by Substitution": {
+      "L1": 0,
+      "L2": 5,
+      "L3": 0,
+      "n": 5
+     },
+     "Sum and Difference Formulae": {
+      "L1": 0,
+      "L2": 16,
+      "L3": 5,
+      "n": 21
+     },
+     "Sum of a Series of Inverse Functions (Telescoping)": {
       "L1": 0,
       "L2": 8,
       "L3": 1,
       "n": 9
+     },
+     "sin⁻¹(sin x) and Similar Forms Outside the Principal Range": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 1,
+      "n": 6
      }
     }
    },
@@ -30148,15 +30306,17 @@
      "L3": 15
     },
     "by_topic": {
-     "Algebra of Limits": 1,
-     "Concept of Limit": 12,
-     "Evaluation of Algebraic Limits": 14,
-     "Evaluation of Exponential and Logarithmic Limits": 4,
-     "Evaluation of Trigonometric Limits": 31,
-     "Finding Limit Using Expansion Formula": 23,
-     "Limit of the form 'lim x→a (f(x))^g(x)'": 22,
-     "Limits of Sequences and Series": 10,
-     "L’Hospital’s Rule for Evaluating Limits": 10
+     "Algebraic Limits: Factorising and Rationalising": 9,
+     "Exponential and Logarithmic Limits": 5,
+     "Finding Unknown Constants From a Given Limit": 23,
+     "L'Hospital's Rule": 4,
+     "Limits Given Through f(x) or f'(x)": 8,
+     "Limits With Greatest Integer, Modulus or Fractional Part": 13,
+     "Limits at Infinity": 1,
+     "Limits by Series Expansion": 11,
+     "Limits of the Form 1^∞, 0⁰ and ∞⁰": 18,
+     "Sandwich Theorem and Limits of Sums": 11,
+     "Trigonometric Limits": 24
     },
     "by_year": {
      "2013": 2,
@@ -30262,59 +30422,71 @@
     },
     "questions": 127,
     "topics_lv": {
-     "Algebra of Limits": {
+     "Algebraic Limits: Factorising and Rationalising": {
+      "L1": 3,
+      "L2": 6,
+      "L3": 0,
+      "n": 9
+     },
+     "Exponential and Logarithmic Limits": {
+      "L1": 0,
+      "L2": 5,
+      "L3": 0,
+      "n": 5
+     },
+     "Finding Unknown Constants From a Given Limit": {
+      "L1": 2,
+      "L2": 21,
+      "L3": 0,
+      "n": 23
+     },
+     "L'Hospital's Rule": {
+      "L1": 1,
+      "L2": 3,
+      "L3": 0,
+      "n": 4
+     },
+     "Limits Given Through f(x) or f'(x)": {
+      "L1": 3,
+      "L2": 5,
+      "L3": 0,
+      "n": 8
+     },
+     "Limits With Greatest Integer, Modulus or Fractional Part": {
+      "L1": 0,
+      "L2": 10,
+      "L3": 3,
+      "n": 13
+     },
+     "Limits at Infinity": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Concept of Limit": {
+     "Limits by Series Expansion": {
       "L1": 0,
       "L2": 10,
-      "L3": 2,
-      "n": 12
-     },
-     "Evaluation of Algebraic Limits": {
-      "L1": 4,
-      "L2": 10,
-      "L3": 0,
-      "n": 14
-     },
-     "Evaluation of Exponential and Logarithmic Limits": {
-      "L1": 0,
-      "L2": 4,
-      "L3": 0,
-      "n": 4
-     },
-     "Evaluation of Trigonometric Limits": {
-      "L1": 2,
-      "L2": 24,
-      "L3": 5,
-      "n": 31
-     },
-     "Finding Limit Using Expansion Formula": {
-      "L1": 0,
-      "L2": 22,
       "L3": 1,
-      "n": 23
+      "n": 11
      },
-     "Limit of the form 'lim x→a (f(x))^g(x)'": {
-      "L1": 3,
-      "L2": 16,
+     "Limits of the Form 1^∞, 0⁰ and ∞⁰": {
+      "L1": 2,
+      "L2": 13,
       "L3": 3,
-      "n": 22
+      "n": 18
      },
-     "Limits of Sequences and Series": {
+     "Sandwich Theorem and Limits of Sums": {
       "L1": 0,
-      "L2": 6,
+      "L2": 7,
       "L3": 4,
-      "n": 10
+      "n": 11
      },
-     "L’Hospital’s Rule for Evaluating Limits": {
-      "L1": 4,
-      "L2": 6,
-      "L3": 0,
-      "n": 10
+     "Trigonometric Limits": {
+      "L1": 2,
+      "L2": 18,
+      "L3": 4,
+      "n": 24
      }
     }
    },
@@ -40716,7 +40888,7 @@
    "11M1": 8,
    "11M11": 9,
    "11M12": 9,
-   "11M2": 22,
+   "11M2": 21,
    "11M3": 17,
    "11M4": 2,
    "11M5": 9,
@@ -40724,7 +40896,7 @@
    "11M7": 13,
    "11M8": 10,
    "11M9": 13,
-   "12M13": 33,
+   "12M13": 34,
    "12M14": 20,
    "12M15": 68,
    "12M16": 12,
@@ -40826,10 +40998,10 @@
      "L3": 0
     },
     "by_topic": {
-     "Absolute Values (Modulus) of Real Number": 3,
-     "Inequalities": 3,
-     "Introduction": 1,
-     "Logarithmic Function": 1
+     "Indices, Surds and Algebraic Identities": 1,
+     "Laws of Logarithms and Change of Base": 1,
+     "Linear, Polynomial and Rational Inequalities (Wavy Curve Method)": 3,
+     "Modulus Equations and Inequalities": 3
     },
     "by_year": {
      "2017": 1,
@@ -40886,29 +41058,29 @@
     },
     "questions": 8,
     "topics_lv": {
-     "Absolute Values (Modulus) of Real Number": {
-      "L1": 3,
-      "L2": 0,
-      "L3": 0,
-      "n": 3
-     },
-     "Inequalities": {
-      "L1": 3,
-      "L2": 0,
-      "L3": 0,
-      "n": 3
-     },
-     "Introduction": {
+     "Indices, Surds and Algebraic Identities": {
       "L1": 1,
       "L2": 0,
       "L3": 0,
       "n": 1
      },
-     "Logarithmic Function": {
+     "Laws of Logarithms and Change of Base": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
+     },
+     "Linear, Polynomial and Rational Inequalities (Wavy Curve Method)": {
+      "L1": 3,
+      "L2": 0,
+      "L3": 0,
+      "n": 3
+     },
+     "Modulus Equations and Inequalities": {
+      "L1": 3,
+      "L2": 0,
+      "L3": 0,
+      "n": 3
      }
     }
    },
@@ -41033,8 +41205,11 @@
      "L3": 0
     },
     "by_topic": {
-     "Mean Deviation": 1,
-     "Standard Deviation": 8
+     "Effect of Change of Origin and Scale": 1,
+     "Finding Missing Observations From Mean and Variance": 1,
+     "Range and Mean Deviation": 1,
+     "Variance of Special Series (First n Numbers, A.P.)": 1,
+     "Variance, Standard Deviation and Coefficient of Variation": 5
     },
     "by_year": {
      "2017": 1,
@@ -41105,38 +41280,57 @@
     },
     "questions": 9,
     "topics_lv": {
-     "Mean Deviation": {
+     "Effect of Change of Origin and Scale": {
+      "L1": 1,
+      "L2": 0,
+      "L3": 0,
+      "n": 1
+     },
+     "Finding Missing Observations From Mean and Variance": {
+      "L1": 1,
+      "L2": 0,
+      "L3": 0,
+      "n": 1
+     },
+     "Range and Mean Deviation": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Standard Deviation": {
-      "L1": 8,
+     "Variance of Special Series (First n Numbers, A.P.)": {
+      "L1": 1,
       "L2": 0,
       "L3": 0,
-      "n": 8
+      "n": 1
+     },
+     "Variance, Standard Deviation and Coefficient of Variation": {
+      "L1": 5,
+      "L2": 0,
+      "L3": 0,
+      "n": 5
      }
     }
    },
    "11M2": {
     "by_level": {
-     "L1": 10,
+     "L1": 9,
      "L2": 12,
      "L3": 0
     },
     "by_topic": {
      "Cartesian Product of Sets": 2,
-     "Different Types of Sets": 1,
-     "Finding Range of a Function": 1,
-     "Important Results Related to Cardinal Number of Sets": 2,
-     "Operation on Sets": 2,
-     "Relations": 3,
-     "Subsets": 6,
-     "Types of Relation": 5
+     "Counting Relations of a Given Type and Smallest Relation Containing R": 1,
+     "Domain, Range, Number and Inverse of a Relation": 5,
+     "Equivalence Relations and Equivalence Classes": 1,
+     "Number of Elements in a Union: Word Problems on 2 and 3 Sets": 3,
+     "Operations on Sets and Venn Diagrams": 1,
+     "Reflexive, Symmetric and Transitive Relations": 1,
+     "Representation of Sets and Types of Sets": 1,
+     "Subsets and Power Set": 6
     },
     "by_year": {
-     "2017": 2,
+     "2017": 1,
      "2019": 1,
      "2020": 3,
      "2021": 2,
@@ -41148,10 +41342,10 @@
     },
     "by_year_lv": {
      "2017": {
-      "L1": 2,
+      "L1": 1,
       "L2": 0,
       "L3": 0,
-      "n": 2
+      "n": 1
      },
      "2019": {
       "L1": 0,
@@ -41202,7 +41396,7 @@
       "n": 4
      }
     },
-    "questions": 22,
+    "questions": 21,
     "topics_lv": {
      "Cartesian Product of Sets": {
       "L1": 0,
@@ -41210,47 +41404,53 @@
       "L3": 0,
       "n": 2
      },
-     "Different Types of Sets": {
-      "L1": 1,
-      "L2": 0,
-      "L3": 0,
-      "n": 1
-     },
-     "Finding Range of a Function": {
-      "L1": 1,
-      "L2": 0,
-      "L3": 0,
-      "n": 1
-     },
-     "Important Results Related to Cardinal Number of Sets": {
+     "Counting Relations of a Given Type and Smallest Relation Containing R": {
       "L1": 0,
-      "L2": 2,
-      "L3": 0,
-      "n": 2
-     },
-     "Operation on Sets": {
-      "L1": 1,
       "L2": 1,
       "L3": 0,
-      "n": 2
+      "n": 1
      },
-     "Relations": {
+     "Domain, Range, Number and Inverse of a Relation": {
       "L1": 3,
-      "L2": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 5
+     },
+     "Equivalence Relations and Equivalence Classes": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Number of Elements in a Union: Word Problems on 2 and 3 Sets": {
+      "L1": 1,
+      "L2": 2,
       "L3": 0,
       "n": 3
      },
-     "Subsets": {
+     "Operations on Sets and Venn Diagrams": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Reflexive, Symmetric and Transitive Relations": {
+      "L1": 1,
+      "L2": 0,
+      "L3": 0,
+      "n": 1
+     },
+     "Representation of Sets and Types of Sets": {
+      "L1": 1,
+      "L2": 0,
+      "L3": 0,
+      "n": 1
+     },
+     "Subsets and Power Set": {
       "L1": 3,
       "L2": 3,
       "L3": 0,
       "n": 6
-     },
-     "Types of Relation": {
-      "L1": 1,
-      "L2": 4,
-      "L3": 0,
-      "n": 5
      }
     }
    },
@@ -41977,7 +42177,7 @@
    },
    "12M13": {
     "by_level": {
-     "L1": 23,
+     "L1": 24,
      "L2": 10,
      "L3": 0
     },
@@ -41985,13 +42185,13 @@
      "Binary Operations": 3,
      "Composite Function": 6,
      "Different Types of Mappings": 7,
-     "Domain, Co-domain and Range": 7,
+     "Domain, Co-domain and Range": 8,
      "Function": 5,
      "Greatest Integer and Fractional Part Function": 3,
      "Inverse Functions": 2
     },
     "by_year": {
-     "2017": 3,
+     "2017": 4,
      "2018": 3,
      "2019": 4,
      "2020": 2,
@@ -42004,10 +42204,10 @@
     },
     "by_year_lv": {
      "2017": {
-      "L1": 2,
+      "L1": 3,
       "L2": 1,
       "L3": 0,
-      "n": 3
+      "n": 4
      },
      "2018": {
       "L1": 3,
@@ -42064,7 +42264,7 @@
       "n": 2
      }
     },
-    "questions": 33,
+    "questions": 34,
     "topics_lv": {
      "Binary Operations": {
       "L1": 1,
@@ -42085,10 +42285,10 @@
       "n": 7
      },
      "Domain, Co-domain and Range": {
-      "L1": 7,
+      "L1": 8,
       "L2": 0,
       "L3": 0,
-      "n": 7
+      "n": 8
      },
      "Function": {
       "L1": 5,
@@ -42117,13 +42317,14 @@
      "L3": 0
     },
     "by_topic": {
-     "Conversion of One Inverse Function to Another Inverse Function": 3,
-     "Domain, Range, and Graphs of Inverse Trigonometric Functions": 5,
-     "Inverse Trigonometric (Circular) Functions": 1,
-     "Problems Based on Substitution": 3,
-     "Properties of Inverse Trigonometric Functions": 2,
-     "Sum of Complementary Angles": 5,
-     "Sum of Multiple Angles": 1
+     "Changing One Inverse Function Into Another": 3,
+     "Complementary Pairs (sin⁻¹x + cos⁻¹x = π/2)": 5,
+     "Domain and Range": 4,
+     "Double and Triple Angle Forms (2tan⁻¹x, 3sin⁻¹x)": 2,
+     "Graphs and Maximum-Minimum of Inverse Functions": 1,
+     "Principal Values": 3,
+     "Simplification by Substitution": 1,
+     "Sum of a Series of Inverse Functions (Telescoping)": 1
     },
     "by_year": {
      "2017": 2,
@@ -42201,43 +42402,49 @@
     },
     "questions": 20,
     "topics_lv": {
-     "Conversion of One Inverse Function to Another Inverse Function": {
+     "Changing One Inverse Function Into Another": {
       "L1": 2,
       "L2": 1,
       "L3": 0,
       "n": 3
      },
-     "Domain, Range, and Graphs of Inverse Trigonometric Functions": {
+     "Complementary Pairs (sin⁻¹x + cos⁻¹x = π/2)": {
       "L1": 5,
       "L2": 0,
       "L3": 0,
       "n": 5
      },
-     "Inverse Trigonometric (Circular) Functions": {
+     "Domain and Range": {
+      "L1": 4,
+      "L2": 0,
+      "L3": 0,
+      "n": 4
+     },
+     "Double and Triple Angle Forms (2tan⁻¹x, 3sin⁻¹x)": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
+     },
+     "Graphs and Maximum-Minimum of Inverse Functions": {
       "L1": 1,
       "L2": 0,
       "L3": 0,
       "n": 1
      },
-     "Problems Based on Substitution": {
-      "L1": 0,
-      "L2": 3,
+     "Principal Values": {
+      "L1": 3,
+      "L2": 0,
       "L3": 0,
       "n": 3
      },
-     "Properties of Inverse Trigonometric Functions": {
-      "L1": 2,
-      "L2": 0,
+     "Simplification by Substitution": {
+      "L1": 0,
+      "L2": 1,
       "L3": 0,
-      "n": 2
+      "n": 1
      },
-     "Sum of Complementary Angles": {
-      "L1": 5,
-      "L2": 0,
-      "L3": 0,
-      "n": 5
-     },
-     "Sum of Multiple Angles": {
+     "Sum of a Series of Inverse Functions (Telescoping)": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
@@ -42415,10 +42622,12 @@
      "L3": 0
     },
     "by_topic": {
-     "Concept of Limit": 3,
-     "Evaluation of Algebraic Limits": 4,
-     "Evaluation of Trigonometric Limits": 4,
-     "Limits of Sequences and Series": 1
+     "Algebraic Limits: Factorising and Rationalising": 3,
+     "Existence of a Limit, Left and Right Hand Limits": 2,
+     "Finding Unknown Constants From a Given Limit": 1,
+     "Limits With Greatest Integer, Modulus or Fractional Part": 1,
+     "Sandwich Theorem and Limits of Sums": 1,
+     "Trigonometric Limits": 4
     },
     "by_year": {
      "2017": 1,
@@ -42496,29 +42705,41 @@
     },
     "questions": 12,
     "topics_lv": {
-     "Concept of Limit": {
+     "Algebraic Limits: Factorising and Rationalising": {
       "L1": 2,
       "L2": 1,
       "L3": 0,
       "n": 3
      },
-     "Evaluation of Algebraic Limits": {
-      "L1": 3,
+     "Existence of a Limit, Left and Right Hand Limits": {
+      "L1": 1,
       "L2": 1,
       "L3": 0,
-      "n": 4
+      "n": 2
      },
-     "Evaluation of Trigonometric Limits": {
-      "L1": 3,
-      "L2": 1,
-      "L3": 0,
-      "n": 4
-     },
-     "Limits of Sequences and Series": {
+     "Finding Unknown Constants From a Given Limit": {
       "L1": 1,
       "L2": 0,
       "L3": 0,
       "n": 1
+     },
+     "Limits With Greatest Integer, Modulus or Fractional Part": {
+      "L1": 1,
+      "L2": 0,
+      "L3": 0,
+      "n": 1
+     },
+     "Sandwich Theorem and Limits of Sums": {
+      "L1": 1,
+      "L2": 0,
+      "L3": 0,
+      "n": 1
+     },
+     "Trigonometric Limits": {
+      "L1": 3,
+      "L2": 1,
+      "L3": 0,
+      "n": 4
      }
     }
    },
@@ -44183,7 +44404,7 @@
       "L3": 0
      },
      "by_topic": {
-      "Number Systems and Integer Counting": 7
+      "Divisibility, HCF, LCM and Number Systems": 7
      },
      "by_year": {
       "2020": 1,
@@ -44227,7 +44448,7 @@
      "questions": 7,
      "src": "11M1",
      "topics_lv": {
-      "Number Systems and Integer Counting": {
+      "Divisibility, HCF, LCM and Number Systems": {
        "L1": 4,
        "L2": 3,
        "L3": 0,
@@ -46900,7 +47121,7 @@
    "11M10": 20,
    "11M11": 29,
    "11M12": 101,
-   "11M2": 61,
+   "11M2": 46,
    "11M3": 128,
    "11M4": 49,
    "11M5": 52,
@@ -46908,7 +47129,7 @@
    "11M7": 63,
    "11M8": 44,
    "11M9": 71,
-   "12M13": 49,
+   "12M13": 64,
    "12M14": 25,
    "12M15": 128,
    "12M16": 39,
@@ -46990,11 +47211,11 @@
      "L3": 0
     },
     "by_topic": {
-     "Absolute Values (Modulus) of Real Number": 2,
-     "Fundamental Laws of Logarithm": 10,
-     "Inequalities": 1,
-     "Logarithmic Equation": 5,
-     "Number Systems and Integer Counting": 7
+     "Divisibility, HCF, LCM and Number Systems": 7,
+     "Exponential and Logarithmic Equations": 5,
+     "Laws of Logarithms and Change of Base": 10,
+     "Linear, Polynomial and Rational Inequalities (Wavy Curve Method)": 1,
+     "Modulus Equations and Inequalities": 2
     },
     "by_year": {
      "2020": 5,
@@ -47051,35 +47272,35 @@
     },
     "questions": 25,
     "topics_lv": {
-     "Absolute Values (Modulus) of Real Number": {
-      "L1": 2,
-      "L2": 0,
+     "Divisibility, HCF, LCM and Number Systems": {
+      "L1": 4,
+      "L2": 3,
       "L3": 0,
-      "n": 2
+      "n": 7
      },
-     "Fundamental Laws of Logarithm": {
-      "L1": 3,
-      "L2": 7,
-      "L3": 0,
-      "n": 10
-     },
-     "Inequalities": {
-      "L1": 1,
-      "L2": 0,
-      "L3": 0,
-      "n": 1
-     },
-     "Logarithmic Equation": {
+     "Exponential and Logarithmic Equations": {
       "L1": 1,
       "L2": 4,
       "L3": 0,
       "n": 5
      },
-     "Number Systems and Integer Counting": {
-      "L1": 4,
-      "L2": 3,
+     "Laws of Logarithms and Change of Base": {
+      "L1": 3,
+      "L2": 7,
       "L3": 0,
-      "n": 7
+      "n": 10
+     },
+     "Linear, Polynomial and Rational Inequalities (Wavy Curve Method)": {
+      "L1": 1,
+      "L2": 0,
+      "L3": 0,
+      "n": 1
+     },
+     "Modulus Equations and Inequalities": {
+      "L1": 2,
+      "L2": 0,
+      "L3": 0,
+      "n": 2
      }
     }
    },
@@ -47297,16 +47518,17 @@
      "L3": 0
     },
     "by_topic": {
-     "Arithmetic Mean": 32,
-     "Combined Mean": 2,
+     "Combined Mean and Corrected Mean": 5,
      "Correlation and Regression": 14,
-     "Data Representation (Pie Charts)": 3,
-     "Dispersion": 2,
-     "Introduction": 3,
-     "Mean Deviation": 7,
+     "Effect of Change of Origin and Scale": 11,
+     "Finding Missing Observations From Mean and Variance": 2,
+     "Mean": 24,
+     "Mean and Variance of a Frequency Distribution": 1,
      "Median": 9,
-     "Mode": 8,
-     "Standard Deviation": 21
+     "Mode and the Relation Between Mean, Median and Mode": 8,
+     "Pie Charts, Histograms and Other Graphs": 6,
+     "Range and Mean Deviation": 7,
+     "Variance, Standard Deviation and Coefficient of Variation": 14
     },
     "by_year": {
      "2020": 10,
@@ -47363,17 +47585,11 @@
     },
     "questions": 101,
     "topics_lv": {
-     "Arithmetic Mean": {
-      "L1": 20,
-      "L2": 12,
+     "Combined Mean and Corrected Mean": {
+      "L1": 3,
+      "L2": 2,
       "L3": 0,
-      "n": 32
-     },
-     "Combined Mean": {
-      "L1": 1,
-      "L2": 1,
-      "L3": 0,
-      "n": 2
+      "n": 5
      },
      "Correlation and Regression": {
       "L1": 5,
@@ -47381,29 +47597,29 @@
       "L3": 0,
       "n": 14
      },
-     "Data Representation (Pie Charts)": {
-      "L1": 3,
+     "Effect of Change of Origin and Scale": {
+      "L1": 11,
       "L2": 0,
       "L3": 0,
-      "n": 3
+      "n": 11
      },
-     "Dispersion": {
-      "L1": 2,
-      "L2": 0,
+     "Finding Missing Observations From Mean and Variance": {
+      "L1": 0,
+      "L2": 2,
       "L3": 0,
       "n": 2
      },
-     "Introduction": {
-      "L1": 3,
-      "L2": 0,
+     "Mean": {
+      "L1": 13,
+      "L2": 11,
       "L3": 0,
-      "n": 3
+      "n": 24
      },
-     "Mean Deviation": {
-      "L1": 2,
-      "L2": 5,
+     "Mean and Variance of a Frequency Distribution": {
+      "L1": 0,
+      "L2": 1,
       "L3": 0,
-      "n": 7
+      "n": 1
      },
      "Median": {
       "L1": 3,
@@ -47411,48 +47627,55 @@
       "L3": 0,
       "n": 9
      },
-     "Mode": {
+     "Mode and the Relation Between Mean, Median and Mode": {
       "L1": 4,
       "L2": 4,
       "L3": 0,
       "n": 8
      },
-     "Standard Deviation": {
-      "L1": 12,
-      "L2": 9,
+     "Pie Charts, Histograms and Other Graphs": {
+      "L1": 6,
+      "L2": 0,
       "L3": 0,
-      "n": 21
+      "n": 6
+     },
+     "Range and Mean Deviation": {
+      "L1": 2,
+      "L2": 5,
+      "L3": 0,
+      "n": 7
+     },
+     "Variance, Standard Deviation and Coefficient of Variation": {
+      "L1": 8,
+      "L2": 6,
+      "L3": 0,
+      "n": 14
      }
     }
    },
    "11M2": {
     "by_level": {
-     "L1": 35,
-     "L2": 26,
+     "L1": 24,
+     "L2": 22,
      "L3": 0
     },
     "by_topic": {
-     "Basics of Function": 8,
      "Cartesian Product of Sets": 4,
-     "Different Types of Sets": 3,
-     "Finding Domain of a Function": 4,
-     "Finding Range of a Function": 3,
-     "Important Results Related to Cardinal Number of Sets": 11,
-     "Inverse Relation": 1,
-     "Operation on Sets": 9,
-     "Power Sets": 1,
-     "Relations": 6,
-     "Subsets": 5,
-     "Types of Relation": 6
+     "Domain, Range, Number and Inverse of a Relation": 6,
+     "Number of Elements in a Union: Word Problems on 2 and 3 Sets": 10,
+     "Operations on Sets and Venn Diagrams": 9,
+     "Reflexive, Symmetric and Transitive Relations": 7,
+     "Representation of Sets and Types of Sets": 3,
+     "Subsets and Power Set": 7
     },
     "by_year": {
      "2020": 5,
      "2021": 7,
-     "2022": 13,
-     "2023": 9,
-     "2024": 7,
-     "2025": 8,
-     "2026": 12
+     "2022": 12,
+     "2023": 3,
+     "2024": 6,
+     "2025": 4,
+     "2026": 9
     },
     "by_year_lv": {
      "2020": {
@@ -47469,108 +47692,78 @@
      },
      "2022": {
       "L1": 6,
-      "L2": 7,
+      "L2": 6,
       "L3": 0,
-      "n": 13
+      "n": 12
      },
      "2023": {
-      "L1": 7,
-      "L2": 2,
+      "L1": 2,
+      "L2": 1,
       "L3": 0,
-      "n": 9
+      "n": 3
      },
      "2024": {
       "L1": 3,
-      "L2": 4,
+      "L2": 3,
       "L3": 0,
-      "n": 7
+      "n": 6
      },
      "2025": {
-      "L1": 6,
-      "L2": 2,
-      "L3": 0,
-      "n": 8
-     },
-     "2026": {
-      "L1": 7,
-      "L2": 5,
-      "L3": 0,
-      "n": 12
-     }
-    },
-    "questions": 61,
-    "topics_lv": {
-     "Basics of Function": {
-      "L1": 7,
+      "L1": 3,
       "L2": 1,
       "L3": 0,
-      "n": 8
+      "n": 4
      },
+     "2026": {
+      "L1": 4,
+      "L2": 5,
+      "L3": 0,
+      "n": 9
+     }
+    },
+    "questions": 46,
+    "topics_lv": {
      "Cartesian Product of Sets": {
       "L1": 2,
       "L2": 2,
       "L3": 0,
       "n": 4
      },
-     "Different Types of Sets": {
-      "L1": 3,
-      "L2": 0,
-      "L3": 0,
-      "n": 3
-     },
-     "Finding Domain of a Function": {
-      "L1": 3,
-      "L2": 1,
-      "L3": 0,
-      "n": 4
-     },
-     "Finding Range of a Function": {
-      "L1": 1,
-      "L2": 2,
-      "L3": 0,
-      "n": 3
-     },
-     "Important Results Related to Cardinal Number of Sets": {
-      "L1": 3,
-      "L2": 8,
-      "L3": 0,
-      "n": 11
-     },
-     "Inverse Relation": {
-      "L1": 0,
-      "L2": 1,
-      "L3": 0,
-      "n": 1
-     },
-     "Operation on Sets": {
-      "L1": 7,
-      "L2": 2,
-      "L3": 0,
-      "n": 9
-     },
-     "Power Sets": {
-      "L1": 1,
-      "L2": 0,
-      "L3": 0,
-      "n": 1
-     },
-     "Relations": {
+     "Domain, Range, Number and Inverse of a Relation": {
       "L1": 2,
       "L2": 4,
       "L3": 0,
       "n": 6
      },
-     "Subsets": {
+     "Number of Elements in a Union: Word Problems on 2 and 3 Sets": {
       "L1": 3,
+      "L2": 7,
+      "L3": 0,
+      "n": 10
+     },
+     "Operations on Sets and Venn Diagrams": {
+      "L1": 7,
       "L2": 2,
       "L3": 0,
-      "n": 5
+      "n": 9
      },
-     "Types of Relation": {
+     "Reflexive, Symmetric and Transitive Relations": {
       "L1": 3,
+      "L2": 4,
+      "L3": 0,
+      "n": 7
+     },
+     "Representation of Sets and Types of Sets": {
+      "L1": 3,
+      "L2": 0,
+      "L3": 0,
+      "n": 3
+     },
+     "Subsets and Power Set": {
+      "L1": 4,
       "L2": 3,
       "L3": 0,
-      "n": 6
+      "n": 7
      }
     }
    },
@@ -47733,11 +47926,11 @@
      "Common Roots": 1,
      "Cubic and Higher Degree Equations: Roots and Coefficients": 2,
      "Forming a Quadratic From Given Roots or Conditions": 7,
+     "Graph and Range of Rational Expression": 2,
      "Location of Roots": 2,
      "Nature of Roots and Discriminant": 5,
      "Newton's Relation: Sums of Powers αⁿ + βⁿ": 1,
      "Rational, Integral and Equal Roots": 4,
-     "Sign, Graph, Maximum and Minimum of a Quadratic Expression": 2,
      "Solving Equations Reducible to Quadratic Form": 6,
      "Symmetric Functions of the Roots": 19
     },
@@ -47814,6 +48007,12 @@
       "L3": 1,
       "n": 7
      },
+     "Graph and Range of Rational Expression": {
+      "L1": 1,
+      "L2": 1,
+      "L3": 0,
+      "n": 2
+     },
      "Location of Roots": {
       "L1": 0,
       "L2": 2,
@@ -47837,12 +48036,6 @@
       "L2": 4,
       "L3": 0,
       "n": 4
-     },
-     "Sign, Graph, Maximum and Minimum of a Quadratic Expression": {
-      "L1": 1,
-      "L2": 1,
-      "L3": 0,
-      "n": 2
      },
      "Solving Equations Reducible to Quadratic Form": {
       "L1": 1,
@@ -48472,16 +48665,16 @@
    },
    "12M13": {
     "by_level": {
-     "L1": 22,
-     "L2": 27,
+     "L1": 33,
+     "L2": 31,
      "L3": 0
     },
     "by_topic": {
      "Composite Function": 10,
      "Different Types of Mappings": 3,
-     "Domain, Co-domain and Range": 6,
+     "Domain, Co-domain and Range": 13,
      "Even and Odd Functions": 2,
-     "Function": 5,
+     "Function": 13,
      "Functional Equations": 11,
      "Greatest Integer and Fractional Part Function": 7,
      "Inverse Functions": 2,
@@ -48491,11 +48684,11 @@
     "by_year": {
      "2020": 2,
      "2021": 5,
-     "2022": 8,
-     "2023": 8,
-     "2024": 13,
-     "2025": 9,
-     "2026": 4
+     "2022": 9,
+     "2023": 14,
+     "2024": 14,
+     "2025": 13,
+     "2026": 7
     },
     "by_year_lv": {
      "2020": {
@@ -48512,36 +48705,36 @@
      },
      "2022": {
       "L1": 5,
-      "L2": 3,
-      "L3": 0,
-      "n": 8
-     },
-     "2023": {
-      "L1": 5,
-      "L2": 3,
-      "L3": 0,
-      "n": 8
-     },
-     "2024": {
-      "L1": 2,
-      "L2": 11,
-      "L3": 0,
-      "n": 13
-     },
-     "2025": {
-      "L1": 5,
       "L2": 4,
       "L3": 0,
       "n": 9
      },
-     "2026": {
-      "L1": 0,
+     "2023": {
+      "L1": 10,
       "L2": 4,
       "L3": 0,
-      "n": 4
+      "n": 14
+     },
+     "2024": {
+      "L1": 2,
+      "L2": 12,
+      "L3": 0,
+      "n": 14
+     },
+     "2025": {
+      "L1": 8,
+      "L2": 5,
+      "L3": 0,
+      "n": 13
+     },
+     "2026": {
+      "L1": 3,
+      "L2": 4,
+      "L3": 0,
+      "n": 7
      }
     },
-    "questions": 49,
+    "questions": 64,
     "topics_lv": {
      "Composite Function": {
       "L1": 6,
@@ -48556,10 +48749,10 @@
       "n": 3
      },
      "Domain, Co-domain and Range": {
-      "L1": 5,
-      "L2": 1,
+      "L1": 9,
+      "L2": 4,
       "L3": 0,
-      "n": 6
+      "n": 13
      },
      "Even and Odd Functions": {
       "L1": 1,
@@ -48568,10 +48761,10 @@
       "n": 2
      },
      "Function": {
-      "L1": 3,
-      "L2": 2,
+      "L1": 10,
+      "L2": 3,
       "L3": 0,
-      "n": 5
+      "n": 13
      },
      "Functional Equations": {
       "L1": 2,
@@ -48612,12 +48805,13 @@
      "L3": 0
     },
     "by_topic": {
-     "Conversion of One Inverse Function to Another Inverse Function": 7,
-     "Domain, Range, and Graphs of Inverse Trigonometric Functions": 2,
-     "Formulas for Sum and Difference of Inverse Trigonometric Functions": 7,
-     "Problems Based on Substitution": 1,
-     "Properties of Inverse Trigonometric Functions": 3,
-     "Sum of Complementary Angles": 5
+     "Changing One Inverse Function Into Another": 7,
+     "Complementary Pairs (sin⁻¹x + cos⁻¹x = π/2)": 7,
+     "Domain and Range": 1,
+     "Double and Triple Angle Forms (2tan⁻¹x, 3sin⁻¹x)": 1,
+     "Graphs and Maximum-Minimum of Inverse Functions": 1,
+     "Principal Values": 1,
+     "Sum and Difference Formulae": 7
     },
     "by_year": {
      "2020": 1,
@@ -48674,41 +48868,47 @@
     },
     "questions": 25,
     "topics_lv": {
-     "Conversion of One Inverse Function to Another Inverse Function": {
+     "Changing One Inverse Function Into Another": {
       "L1": 4,
       "L2": 3,
       "L3": 0,
       "n": 7
      },
-     "Domain, Range, and Graphs of Inverse Trigonometric Functions": {
-      "L1": 2,
-      "L2": 0,
-      "L3": 0,
-      "n": 2
-     },
-     "Formulas for Sum and Difference of Inverse Trigonometric Functions": {
-      "L1": 2,
-      "L2": 5,
+     "Complementary Pairs (sin⁻¹x + cos⁻¹x = π/2)": {
+      "L1": 6,
+      "L2": 1,
       "L3": 0,
       "n": 7
      },
-     "Problems Based on Substitution": {
+     "Domain and Range": {
+      "L1": 1,
+      "L2": 0,
+      "L3": 0,
+      "n": 1
+     },
+     "Double and Triple Angle Forms (2tan⁻¹x, 3sin⁻¹x)": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Properties of Inverse Trigonometric Functions": {
-      "L1": 3,
+     "Graphs and Maximum-Minimum of Inverse Functions": {
+      "L1": 1,
       "L2": 0,
       "L3": 0,
-      "n": 3
+      "n": 1
      },
-     "Sum of Complementary Angles": {
-      "L1": 4,
-      "L2": 1,
+     "Principal Values": {
+      "L1": 1,
+      "L2": 0,
       "L3": 0,
-      "n": 5
+      "n": 1
+     },
+     "Sum and Difference Formulae": {
+      "L1": 2,
+      "L2": 5,
+      "L3": 0,
+      "n": 7
      }
     }
    },
@@ -48868,13 +49068,16 @@
      "L3": 0
     },
     "by_topic": {
-     "Concept of Limit": 11,
-     "Evaluation of Algebraic Limits": 11,
-     "Evaluation of Exponential and Logarithmic Limits": 5,
-     "Evaluation of Trigonometric Limits": 9,
-     "Limit of the form 'lim x→a (f(x))^g(x)'": 1,
-     "Limits of Sequences and Series": 1,
-     "L’Hospital’s Rule for Evaluating Limits": 1
+     "Algebraic Limits: Factorising and Rationalising": 9,
+     "Existence of a Limit, Left and Right Hand Limits": 2,
+     "Exponential and Logarithmic Limits": 5,
+     "L'Hospital's Rule": 1,
+     "Limits Given Through f(x) or f'(x)": 1,
+     "Limits With Greatest Integer, Modulus or Fractional Part": 9,
+     "Limits at Infinity": 1,
+     "Limits of the Form 1^∞, 0⁰ and ∞⁰": 1,
+     "Sandwich Theorem and Limits of Sums": 1,
+     "Trigonometric Limits": 9
     },
     "by_year": {
      "2020": 4,
@@ -48931,47 +49134,65 @@
     },
     "questions": 39,
     "topics_lv": {
-     "Concept of Limit": {
-      "L1": 5,
-      "L2": 6,
-      "L3": 0,
-      "n": 11
-     },
-     "Evaluation of Algebraic Limits": {
+     "Algebraic Limits: Factorising and Rationalising": {
       "L1": 7,
-      "L2": 4,
+      "L2": 2,
       "L3": 0,
-      "n": 11
+      "n": 9
      },
-     "Evaluation of Exponential and Logarithmic Limits": {
+     "Existence of a Limit, Left and Right Hand Limits": {
+      "L1": 2,
+      "L2": 0,
+      "L3": 0,
+      "n": 2
+     },
+     "Exponential and Logarithmic Limits": {
       "L1": 2,
       "L2": 3,
       "L3": 0,
       "n": 5
      },
-     "Evaluation of Trigonometric Limits": {
+     "L'Hospital's Rule": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Limits Given Through f(x) or f'(x)": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Limits With Greatest Integer, Modulus or Fractional Part": {
       "L1": 3,
       "L2": 6,
       "L3": 0,
       "n": 9
      },
-     "Limit of the form 'lim x→a (f(x))^g(x)'": {
+     "Limits at Infinity": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Limits of Sequences and Series": {
+     "Limits of the Form 1^∞, 0⁰ and ∞⁰": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Sandwich Theorem and Limits of Sums": {
       "L1": 1,
       "L2": 0,
       "L3": 0,
       "n": 1
      },
-     "L’Hospital’s Rule for Evaluating Limits": {
-      "L1": 0,
-      "L2": 1,
+     "Trigonometric Limits": {
+      "L1": 3,
+      "L2": 6,
       "L3": 0,
-      "n": 1
+      "n": 9
      }
     }
    },
@@ -50606,8 +50827,8 @@
     "L3": 11
    },
    "11M2": {
-    "L1": 101,
-    "L2": 183,
+    "L1": 86,
+    "L2": 178,
     "L3": 11
    },
    "11M3": {
@@ -50646,8 +50867,8 @@
     "L3": 30
    },
    "12M13": {
-    "L1": 152,
-    "L2": 232,
+    "L1": 167,
+    "L2": 237,
     "L3": 42
    },
    "12M14": {
@@ -50817,20 +51038,19 @@
     "exams": {
      "AIEEE": 9,
      "CBSE": 57,
-     "CUET-UG": 19,
-     "IAT": 5,
-     "IIT": 1,
+     "CUET-UG": 17,
+     "IAT": 4,
      "ISC": 7,
      "JEE Advanced": 5,
      "JEE Main": 109,
-     "KCET": 22,
-     "NDA": 61
+     "KCET": 21,
+     "NDA": 46
     },
     "oos": 0,
     "src": {
      "BB Ex": 2,
-     "Ln DY": 66,
-     "Ln Ex": 121
+     "Ln DY": 60,
+     "Ln Ex": 120
     }
    },
    "11M3": {
@@ -50970,20 +51190,20 @@
     "exams": {
      "AIEEE": 21,
      "CBSE": 74,
-     "CUET-UG": 22,
-     "IAT": 8,
-     "IIT": 18,
+     "CUET-UG": 24,
+     "IAT": 9,
+     "IIT": 19,
      "ISC": 16,
      "JEE Advanced": 12,
      "JEE Main": 173,
-     "KCET": 33,
-     "NDA": 49
+     "KCET": 34,
+     "NDA": 64
     },
     "oos": 1,
     "src": {
      "BB Ex": 179,
-     "Ln DY": 131,
-     "Ln Ex": 68
+     "Ln DY": 137,
+     "Ln Ex": 69
     }
    },
    "12M14": {
@@ -51296,6 +51516,141 @@
   },
   "pyq_questions": 13600,
   "topic_levels": {
+   "JEE-11M1.1": {
+    "L1": 0,
+    "L2": 1,
+    "L3": 1
+   },
+   "JEE-11M1.2": {
+    "L1": 0,
+    "L2": 0,
+    "L3": 1
+   },
+   "JEE-11M1.3": {
+    "L1": 2,
+    "L2": 20,
+    "L3": 1
+   },
+   "JEE-11M1.4": {
+    "L1": 0,
+    "L2": 2,
+    "L3": 0
+   },
+   "JEE-11M1.5": {
+    "L1": 1,
+    "L2": 19,
+    "L3": 3
+   },
+   "JEE-11M1.6": {
+    "L1": 0,
+    "L2": 1,
+    "L3": 1
+   },
+   "JEE-11M1.7": {
+    "L1": 0,
+    "L2": 2,
+    "L3": 0
+   },
+   "JEE-11M12.1": {
+    "L1": 2,
+    "L2": 3,
+    "L3": 1
+   },
+   "JEE-11M12.10": {
+    "L1": 0,
+    "L2": 11,
+    "L3": 0
+   },
+   "JEE-11M12.11": {
+    "L1": 0,
+    "L2": 6,
+    "L3": 3
+   },
+   "JEE-11M12.12": {
+    "L1": 1,
+    "L2": 6,
+    "L3": 0
+   },
+   "JEE-11M12.2": {
+    "L1": 5,
+    "L2": 1,
+    "L3": 0
+   },
+   "JEE-11M12.3": {
+    "L1": 2,
+    "L2": 4,
+    "L3": 2
+   },
+   "JEE-11M12.5": {
+    "L1": 1,
+    "L2": 17,
+    "L3": 2
+   },
+   "JEE-11M12.6": {
+    "L1": 1,
+    "L2": 4,
+    "L3": 2
+   },
+   "JEE-11M12.7": {
+    "L1": 5,
+    "L2": 23,
+    "L3": 1
+   },
+   "JEE-11M12.8": {
+    "L1": 2,
+    "L2": 22,
+    "L3": 0
+   },
+   "JEE-11M12.9": {
+    "L1": 6,
+    "L2": 15,
+    "L3": 0
+   },
+   "JEE-11M2.1": {
+    "L1": 0,
+    "L2": 3,
+    "L3": 0
+   },
+   "JEE-11M2.2": {
+    "L1": 0,
+    "L2": 8,
+    "L3": 3
+   },
+   "JEE-11M2.3": {
+    "L1": 2,
+    "L2": 8,
+    "L3": 1
+   },
+   "JEE-11M2.4": {
+    "L1": 4,
+    "L2": 5,
+    "L3": 1
+   },
+   "JEE-11M2.5": {
+    "L1": 0,
+    "L2": 2,
+    "L3": 0
+   },
+   "JEE-11M2.6": {
+    "L1": 2,
+    "L2": 14,
+    "L3": 0
+   },
+   "JEE-11M2.7": {
+    "L1": 2,
+    "L2": 19,
+    "L3": 0
+   },
+   "JEE-11M2.8": {
+    "L1": 5,
+    "L2": 8,
+    "L3": 0
+   },
+   "JEE-11M2.9": {
+    "L1": 1,
+    "L2": 20,
+    "L3": 6
+   },
    "JEE-11M4.1": {
     "L1": 1,
     "L2": 10,
@@ -51306,12 +51661,12 @@
     "L2": 5,
     "L3": 0
    },
-   "JEE-11M4.12": {
+   "JEE-11M4.11": {
     "L1": 1,
     "L2": 8,
     "L3": 1
    },
-   "JEE-11M4.15": {
+   "JEE-11M4.14": {
     "L1": 0,
     "L2": 3,
     "L3": 0
@@ -51356,50 +51711,120 @@
     "L2": 8,
     "L3": 1
    },
-   "JM-11M1.10": {
-    "L1": 1,
+   "JEE-12M14.1": {
+    "L1": 0,
+    "L2": 4,
+    "L3": 1
+   },
+   "JEE-12M14.10": {
+    "L1": 0,
     "L2": 9,
-    "L3": 2
+    "L3": 3
    },
-   "JM-11M1.11": {
-    "L1": 0,
-    "L2": 0,
-    "L3": 1
-   },
-   "JM-11M1.3": {
-    "L1": 0,
-    "L2": 1,
-    "L3": 0
-   },
-   "JM-11M1.4": {
-    "L1": 0,
-    "L2": 1,
-    "L3": 1
-   },
-   "JM-11M1.5": {
-    "L1": 0,
-    "L2": 0,
-    "L3": 1
-   },
-   "JM-11M1.6": {
-    "L1": 2,
-    "L2": 20,
-    "L3": 1
-   },
-   "JM-11M1.7": {
+   "JEE-12M14.11": {
     "L1": 0,
     "L2": 10,
+    "L3": 12
+   },
+   "JEE-12M14.12": {
+    "L1": 1,
+    "L2": 1,
+    "L3": 0
+   },
+   "JEE-12M14.2": {
+    "L1": 0,
+    "L2": 6,
+    "L3": 7
+   },
+   "JEE-12M14.3": {
+    "L1": 0,
+    "L2": 5,
+    "L3": 0
+   },
+   "JEE-12M14.4": {
+    "L1": 2,
+    "L2": 4,
     "L3": 1
    },
-   "JM-11M1.9": {
+   "JEE-12M14.5": {
     "L1": 0,
-    "L2": 2,
+    "L2": 5,
+    "L3": 4
+   },
+   "JEE-12M14.6": {
+    "L1": 2,
+    "L2": 4,
+    "L3": 2
+   },
+   "JEE-12M14.7": {
+    "L1": 0,
+    "L2": 17,
+    "L3": 5
+   },
+   "JEE-12M14.8": {
+    "L1": 0,
+    "L2": 1,
+    "L3": 2
+   },
+   "JEE-12M14.9": {
+    "L1": 0,
+    "L2": 5,
     "L3": 0
    },
-   "JM-11M1.A": {
-    "L1": 0,
-    "L2": 2,
+   "JEE-12M16.10": {
+    "L1": 2,
+    "L2": 25,
     "L3": 0
+   },
+   "JEE-12M16.11": {
+    "L1": 0,
+    "L2": 7,
+    "L3": 4
+   },
+   "JEE-12M16.12": {
+    "L1": 3,
+    "L2": 6,
+    "L3": 0
+   },
+   "JEE-12M16.2": {
+    "L1": 0,
+    "L2": 11,
+    "L3": 3
+   },
+   "JEE-12M16.3": {
+    "L1": 3,
+    "L2": 6,
+    "L3": 0
+   },
+   "JEE-12M16.4": {
+    "L1": 0,
+    "L2": 1,
+    "L3": 1
+   },
+   "JEE-12M16.5": {
+    "L1": 2,
+    "L2": 18,
+    "L3": 5
+   },
+   "JEE-12M16.6": {
+    "L1": 0,
+    "L2": 6,
+    "L3": 0
+   },
+   "JEE-12M16.7": {
+    "L1": 2,
+    "L2": 13,
+    "L3": 4
+   },
+   "JEE-12M16.8": {
+    "L1": 0,
+    "L2": 11,
+    "L3": 2
+   },
+   "JEE-12M16.9": {
+    "L1": 1,
+    "L2": 4,
+    "L3": 1
    },
    "JM-11M10.11": {
     "L1": 0,
@@ -51535,96 +51960,6 @@
     "L1": 16,
     "L2": 30,
     "L3": 8
-   },
-   "JM-11M12.10": {
-    "L1": 0,
-    "L2": 6,
-    "L3": 3
-   },
-   "JM-11M12.2": {
-    "L1": 7,
-    "L2": 4,
-    "L3": 1
-   },
-   "JM-11M12.3": {
-    "L1": 1,
-    "L2": 0,
-    "L3": 0
-   },
-   "JM-11M12.4": {
-    "L1": 2,
-    "L2": 4,
-    "L3": 2
-   },
-   "JM-11M12.6": {
-    "L1": 1,
-    "L2": 1,
-    "L3": 0
-   },
-   "JM-11M12.8": {
-    "L1": 1,
-    "L2": 17,
-    "L3": 2
-   },
-   "JM-11M12.9": {
-    "L1": 13,
-    "L2": 80,
-    "L3": 3
-   },
-   "JM-11M2.11": {
-    "L1": 0,
-    "L2": 1,
-    "L3": 0
-   },
-   "JM-11M2.12": {
-    "L1": 4,
-    "L2": 4,
-    "L3": 1
-   },
-   "JM-11M2.13": {
-    "L1": 0,
-    "L2": 2,
-    "L3": 0
-   },
-   "JM-11M2.14": {
-    "L1": 1,
-    "L2": 13,
-    "L3": 2
-   },
-   "JM-11M2.15": {
-    "L1": 1,
-    "L2": 0,
-    "L3": 0
-   },
-   "JM-11M2.16": {
-    "L1": 8,
-    "L2": 48,
-    "L3": 4
-   },
-   "JM-11M2.3": {
-    "L1": 0,
-    "L2": 3,
-    "L3": 0
-   },
-   "JM-11M2.5": {
-    "L1": 0,
-    "L2": 5,
-    "L3": 3
-   },
-   "JM-11M2.6": {
-    "L1": 0,
-    "L2": 3,
-    "L3": 0
-   },
-   "JM-11M2.8": {
-    "L1": 1,
-    "L2": 1,
-    "L3": 0
-   },
-   "JM-11M2.9": {
-    "L1": 1,
-    "L2": 7,
-    "L3": 1
    },
    "JM-11M3.10": {
     "L1": 0,
@@ -52011,46 +52346,6 @@
     "L2": 0,
     "L3": 0
    },
-   "JM-12M14.10": {
-    "L1": 0,
-    "L2": 9,
-    "L3": 3
-   },
-   "JM-12M14.3": {
-    "L1": 1,
-    "L2": 0,
-    "L3": 0
-   },
-   "JM-12M14.4": {
-    "L1": 1,
-    "L2": 10,
-    "L3": 9
-   },
-   "JM-12M14.5": {
-    "L1": 1,
-    "L2": 9,
-    "L3": 5
-   },
-   "JM-12M14.6": {
-    "L1": 0,
-    "L2": 8,
-    "L3": 4
-   },
-   "JM-12M14.7": {
-    "L1": 2,
-    "L2": 4,
-    "L3": 2
-   },
-   "JM-12M14.8": {
-    "L1": 0,
-    "L2": 10,
-    "L3": 9
-   },
-   "JM-12M14.9": {
-    "L1": 0,
-    "L2": 21,
-    "L3": 5
-   },
    "JM-12M15.11": {
     "L1": 3,
     "L2": 42,
@@ -52105,51 +52400,6 @@
     "L1": 0,
     "L2": 4,
     "L3": 2
-   },
-   "JM-12M16.2": {
-    "L1": 0,
-    "L2": 11,
-    "L3": 2
-   },
-   "JM-12M16.3": {
-    "L1": 0,
-    "L2": 1,
-    "L3": 1
-   },
-   "JM-12M16.4": {
-    "L1": 4,
-    "L2": 12,
-    "L3": 0
-   },
-   "JM-12M16.5": {
-    "L1": 2,
-    "L2": 24,
-    "L3": 6
-   },
-   "JM-12M16.6": {
-    "L1": 0,
-    "L2": 5,
-    "L3": 0
-   },
-   "JM-12M16.7": {
-    "L1": 3,
-    "L2": 17,
-    "L3": 5
-   },
-   "JM-12M16.8": {
-    "L1": 0,
-    "L2": 26,
-    "L3": 1
-   },
-   "JM-12M16.9": {
-    "L1": 4,
-    "L2": 6,
-    "L3": 1
-   },
-   "JM-12M16.A": {
-    "L1": 0,
-    "L2": 6,
-    "L3": 4
    },
    "JM-12M17.10": {
     "L1": 1,
@@ -52823,7 +53073,6 @@
    },
    "11M2": {
     "adv": {
-     "2005": 1,
      "2024": 3,
      "2025": 1,
      "2026": 1
@@ -53209,7 +53458,7 @@
      "2001": 5,
      "2002": 2,
      "2003": 1,
-     "2005": 1,
+     "2005": 2,
      "2006": 2,
      "2008": 1,
      "2011": 3,
