@@ -725,14 +725,13 @@
      "L3": 2
     },
     "by_topic": {
-     "General Solution of Some Standard Equations": 2,
-     "Problems Based on Extreme Values of Functions": 4,
-     "Solution or Root of a Trigonometric Equation": 1,
-     "Some Important Results and Their Applications": 2,
-     "Transformation Formulae": 2,
-     "Trigonometric Functions of Any Angle": 1,
-     "Trigonometric Ratios for Compound Angles": 4,
-     "Trigonometric Ratios of Multiple and Sub-multiple Angles": 2
+     "Double, Triple and Half Angles": 4,
+     "Equations Solved by Boundedness or by Graphs": 3,
+     "Greatest and Least Values of Trigonometric Expressions": 3,
+     "Identities Between sin, cos, tan and Finding One Ratio From Another": 1,
+     "Number and Sum of Solutions in a Given Interval": 1,
+     "Sum and Difference of Angles": 3,
+     "Sum to Product and Product to Sum Formulae": 3
     },
     "by_year": {
      "2002": 7,
@@ -789,53 +788,47 @@
     },
     "questions": 18,
     "topics_lv": {
-     "General Solution of Some Standard Equations": {
-      "L1": 2,
-      "L2": 0,
-      "L3": 0,
-      "n": 2
-     },
-     "Problems Based on Extreme Values of Functions": {
+     "Double, Triple and Half Angles": {
       "L1": 1,
       "L2": 2,
       "L3": 1,
       "n": 4
      },
-     "Solution or Root of a Trigonometric Equation": {
-      "L1": 0,
+     "Equations Solved by Boundedness or by Graphs": {
+      "L1": 1,
+      "L2": 2,
+      "L3": 0,
+      "n": 3
+     },
+     "Greatest and Least Values of Trigonometric Expressions": {
+      "L1": 1,
       "L2": 1,
-      "L3": 0,
-      "n": 1
+      "L3": 1,
+      "n": 3
      },
-     "Some Important Results and Their Applications": {
-      "L1": 0,
-      "L2": 2,
-      "L3": 0,
-      "n": 2
-     },
-     "Transformation Formulae": {
-      "L1": 0,
-      "L2": 2,
-      "L3": 0,
-      "n": 2
-     },
-     "Trigonometric Functions of Any Angle": {
+     "Identities Between sin, cos, tan and Finding One Ratio From Another": {
       "L1": 1,
       "L2": 0,
       "L3": 0,
       "n": 1
      },
-     "Trigonometric Ratios for Compound Angles": {
+     "Number and Sum of Solutions in a Given Interval": {
+      "L1": 1,
+      "L2": 0,
+      "L3": 0,
+      "n": 1
+     },
+     "Sum and Difference of Angles": {
       "L1": 0,
       "L2": 3,
-      "L3": 1,
-      "n": 4
-     },
-     "Trigonometric Ratios of Multiple and Sub-multiple Angles": {
-      "L1": 1,
-      "L2": 1,
       "L3": 0,
-      "n": 2
+      "n": 3
+     },
+     "Sum to Product and Product to Sum Formulae": {
+      "L1": 0,
+      "L2": 3,
+      "L3": 0,
+      "n": 3
      }
     }
    },
@@ -1172,13 +1165,16 @@
      "L3": 1
     },
     "by_topic": {
-     "Arithmetic Progression (A.P.)": 8,
-     "Geometric Progression (G.P.)": 8,
-     "Harmonic Progression (H.P.)": 1,
-     "Properties of A.M. ,G.M. and H.M. of Two Positive Real Numbers": 1,
-     "Sum of Series by Method of Difference": 2,
-     "Sum of Some Special Series": 7,
-     "Summation by Sigma Operator": 4
+     "Arithmetico-Geometric Series": 2,
+     "Exponential and Logarithmic Series": 6,
+     "Harmonic Progression": 1,
+     "Infinite G.P.": 1,
+     "Inserting Arithmetic, Geometric and Harmonic Means": 1,
+     "Properties of an A.P. and Choosing Terms": 2,
+     "Sums Using Σn, Σn² and Σn³": 4,
+     "Telescoping Series (Method of Differences, Partial Fractions)": 1,
+     "nth Term and Finite Sum of a G.P.": 7,
+     "nth Term and Sum of an A.P.": 6
     },
     "by_year": {
      "2002": 6,
@@ -1263,47 +1259,65 @@
     },
     "questions": 31,
     "topics_lv": {
-     "Arithmetic Progression (A.P.)": {
+     "Arithmetico-Geometric Series": {
       "L1": 0,
-      "L2": 8,
+      "L2": 2,
       "L3": 0,
-      "n": 8
+      "n": 2
      },
-     "Geometric Progression (G.P.)": {
-      "L1": 3,
-      "L2": 4,
-      "L3": 1,
-      "n": 8
+     "Exponential and Logarithmic Series": {
+      "L1": 1,
+      "L2": 5,
+      "L3": 0,
+      "n": 6
      },
-     "Harmonic Progression (H.P.)": {
+     "Harmonic Progression": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Properties of A.M. ,G.M. and H.M. of Two Positive Real Numbers": {
+     "Infinite G.P.": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Inserting Arithmetic, Geometric and Harmonic Means": {
       "L1": 1,
       "L2": 0,
       "L3": 0,
       "n": 1
      },
-     "Sum of Series by Method of Difference": {
-      "L1": 1,
-      "L2": 1,
+     "Properties of an A.P. and Choosing Terms": {
+      "L1": 0,
+      "L2": 2,
       "L3": 0,
       "n": 2
      },
-     "Sum of Some Special Series": {
-      "L1": 1,
-      "L2": 6,
-      "L3": 0,
-      "n": 7
-     },
-     "Summation by Sigma Operator": {
+     "Sums Using Σn, Σn² and Σn³": {
       "L1": 0,
       "L2": 4,
       "L3": 0,
       "n": 4
+     },
+     "Telescoping Series (Method of Differences, Partial Fractions)": {
+      "L1": 1,
+      "L2": 0,
+      "L3": 0,
+      "n": 1
+     },
+     "nth Term and Finite Sum of a G.P.": {
+      "L1": 3,
+      "L2": 3,
+      "L3": 1,
+      "n": 7
+     },
+     "nth Term and Sum of an A.P.": {
+      "L1": 0,
+      "L2": 6,
+      "L3": 0,
+      "n": 6
      }
     }
    },
@@ -2529,10 +2543,13 @@
      "L3": 1
     },
     "by_topic": {
-     "Elementary Integration": 2,
-     "Integration by Partial Fractions": 1,
-     "Integration by Parts": 1,
-     "Integration by Substitution": 7
+     "Integrals by Standard Formulae and Algebraic Simplification": 1,
+     "Integrals of 1/(a + b sin x + c cos x) Type": 3,
+     "Irrational Functions and Taking a Power of x Common": 1,
+     "Partial Fractions": 1,
+     "Powers and Products of Trigonometric Functions": 2,
+     "Substitution: Trigonometric, Exponential and Logarithmic Functions": 2,
+     "The Form ∫eˣ[f(x) + f'(x)]dx": 1
     },
     "by_year": {
      "2002": 1,
@@ -2582,29 +2599,47 @@
     },
     "questions": 11,
     "topics_lv": {
-     "Elementary Integration": {
-      "L1": 0,
-      "L2": 2,
-      "L3": 0,
-      "n": 2
-     },
-     "Integration by Partial Fractions": {
+     "Integrals by Standard Formulae and Algebraic Simplification": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Integration by Parts": {
+     "Integrals of 1/(a + b sin x + c cos x) Type": {
+      "L1": 0,
+      "L2": 3,
+      "L3": 0,
+      "n": 3
+     },
+     "Irrational Functions and Taking a Power of x Common": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Partial Fractions": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Powers and Products of Trigonometric Functions": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
+     },
+     "Substitution: Trigonometric, Exponential and Logarithmic Functions": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
+     },
+     "The Form ∫eˣ[f(x) + f'(x)]dx": {
       "L1": 0,
       "L2": 0,
       "L3": 1,
       "n": 1
-     },
-     "Integration by Substitution": {
-      "L1": 0,
-      "L2": 7,
-      "L3": 0,
-      "n": 7
      }
     }
    },
@@ -2764,12 +2799,16 @@
      "L3": 0
     },
     "by_topic": {
-     "Applications of Differential Equations": 2,
-     "Growth and Decay Models": 1,
-     "Introduction to Differential Equations": 10,
-     "Solution of Differential Equations Using Variable Separation Method": 3,
-     "Solution of Homogeneous Differential Equations": 2,
-     "Solution of Linear Differential Equations": 5
+     "Bernoulli's Equation and Reducible to Linear Form": 1,
+     "Exact Differentials (Solving by Inspection)": 1,
+     "Finding a Curve From Its Slope or Tangent": 1,
+     "Forming a Differential Equation": 5,
+     "Growth, Decay, Cooling and Mixing Problems": 2,
+     "Homogeneous Equations": 2,
+     "Linear Equations in x (dx/dy + Px = Q)": 1,
+     "Linear Equations in y": 2,
+     "Order and Degree": 5,
+     "Variables Separable": 3
     },
     "by_year": {
      "2002": 3,
@@ -2854,41 +2893,65 @@
     },
     "questions": 23,
     "topics_lv": {
-     "Applications of Differential Equations": {
-      "L1": 1,
-      "L2": 1,
-      "L3": 0,
-      "n": 2
-     },
-     "Growth and Decay Models": {
+     "Bernoulli's Equation and Reducible to Linear Form": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Introduction to Differential Equations": {
-      "L1": 5,
-      "L2": 5,
-      "L3": 0,
-      "n": 10
-     },
-     "Solution of Differential Equations Using Variable Separation Method": {
-      "L1": 2,
+     "Exact Differentials (Solving by Inspection)": {
+      "L1": 0,
       "L2": 1,
       "L3": 0,
-      "n": 3
+      "n": 1
      },
-     "Solution of Homogeneous Differential Equations": {
+     "Finding a Curve From Its Slope or Tangent": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Forming a Differential Equation": {
+      "L1": 1,
+      "L2": 4,
+      "L3": 0,
+      "n": 5
+     },
+     "Growth, Decay, Cooling and Mixing Problems": {
       "L1": 1,
       "L2": 1,
       "L3": 0,
       "n": 2
      },
-     "Solution of Linear Differential Equations": {
+     "Homogeneous Equations": {
+      "L1": 1,
+      "L2": 1,
+      "L3": 0,
+      "n": 2
+     },
+     "Linear Equations in x (dx/dy + Px = Q)": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Linear Equations in y": {
       "L1": 2,
-      "L2": 3,
+      "L2": 0,
+      "L3": 0,
+      "n": 2
+     },
+     "Order and Degree": {
+      "L1": 4,
+      "L2": 1,
       "L3": 0,
       "n": 5
+     },
+     "Variables Separable": {
+      "L1": 2,
+      "L2": 1,
+      "L3": 0,
+      "n": 3
      }
     }
    },
@@ -5605,12 +5668,17 @@
      "L3": 3
     },
     "by_topic": {
-     "Elementary Integration": 20,
-     "Integration by Partial Fractions": 40,
-     "Integration by Parts": 27,
-     "Integration by Substitution": 31,
-     "Integration of Functions Which Involve Quadratic Function": 17,
-     "Integration of Typical Irrational Functions": 11
+     "Finding f(x) or Constants From a Given Integral": 3,
+     "Integrals by Standard Formulae and Algebraic Simplification": 17,
+     "Integrals of 1/(a + b sin x + c cos x) Type": 1,
+     "Integration by Parts": 14,
+     "Irrational Functions and Taking a Power of x Common": 8,
+     "Partial Fractions": 40,
+     "Powers and Products of Trigonometric Functions": 1,
+     "Quadratic in the Denominator or Under a Root": 19,
+     "Substitution: Algebraic Functions": 8,
+     "Substitution: Trigonometric, Exponential and Logarithmic Functions": 22,
+     "The Form ∫eˣ[f(x) + f'(x)]dx": 13
     },
     "by_year": {
      "2024": 48,
@@ -5639,41 +5707,71 @@
     },
     "questions": 146,
     "topics_lv": {
-     "Elementary Integration": {
-      "L1": 18,
+     "Finding f(x) or Constants From a Given Integral": {
+      "L1": 3,
+      "L2": 0,
+      "L3": 0,
+      "n": 3
+     },
+     "Integrals by Standard Formulae and Algebraic Simplification": {
+      "L1": 15,
       "L2": 2,
       "L3": 0,
-      "n": 20
+      "n": 17
      },
-     "Integration by Partial Fractions": {
+     "Integrals of 1/(a + b sin x + c cos x) Type": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Integration by Parts": {
+      "L1": 1,
+      "L2": 10,
+      "L3": 3,
+      "n": 14
+     },
+     "Irrational Functions and Taking a Power of x Common": {
+      "L1": 0,
+      "L2": 8,
+      "L3": 0,
+      "n": 8
+     },
+     "Partial Fractions": {
       "L1": 3,
       "L2": 37,
       "L3": 0,
       "n": 40
      },
-     "Integration by Parts": {
-      "L1": 6,
-      "L2": 18,
-      "L3": 3,
-      "n": 27
-     },
-     "Integration by Substitution": {
-      "L1": 18,
-      "L2": 13,
+     "Powers and Products of Trigonometric Functions": {
+      "L1": 1,
+      "L2": 0,
       "L3": 0,
-      "n": 31
+      "n": 1
      },
-     "Integration of Functions Which Involve Quadratic Function": {
+     "Quadratic in the Denominator or Under a Root": {
       "L1": 5,
-      "L2": 12,
+      "L2": 14,
       "L3": 0,
-      "n": 17
+      "n": 19
      },
-     "Integration of Typical Irrational Functions": {
-      "L1": 0,
-      "L2": 11,
+     "Substitution: Algebraic Functions": {
+      "L1": 4,
+      "L2": 4,
       "L3": 0,
-      "n": 11
+      "n": 8
+     },
+     "Substitution: Trigonometric, Exponential and Logarithmic Functions": {
+      "L1": 13,
+      "L2": 9,
+      "L3": 0,
+      "n": 22
+     },
+     "The Form ∫eˣ[f(x) + f'(x)]dx": {
+      "L1": 5,
+      "L2": 8,
+      "L3": 0,
+      "n": 13
      }
     }
    },
@@ -5749,11 +5847,12 @@
      "L3": 3
     },
     "by_topic": {
-     "Growth and Decay Models": 9,
-     "Introduction to Differential Equations": 29,
-     "Solution of Differential Equations Using Variable Separation Method": 31,
-     "Solution of Homogeneous Differential Equations": 42,
-     "Solution of Linear Differential Equations": 55
+     "Growth, Decay, Cooling and Mixing Problems": 9,
+     "Homogeneous Equations": 42,
+     "Linear Equations in x (dx/dy + Px = Q)": 22,
+     "Linear Equations in y": 33,
+     "Order and Degree": 29,
+     "Variables Separable": 31
     },
     "by_year": {
      "2024": 53,
@@ -5782,35 +5881,41 @@
     },
     "questions": 166,
     "topics_lv": {
-     "Growth and Decay Models": {
+     "Growth, Decay, Cooling and Mixing Problems": {
       "L1": 0,
       "L2": 9,
       "L3": 0,
       "n": 9
      },
-     "Introduction to Differential Equations": {
-      "L1": 29,
-      "L2": 0,
-      "L3": 0,
-      "n": 29
-     },
-     "Solution of Differential Equations Using Variable Separation Method": {
-      "L1": 17,
-      "L2": 14,
-      "L3": 0,
-      "n": 31
-     },
-     "Solution of Homogeneous Differential Equations": {
+     "Homogeneous Equations": {
       "L1": 10,
       "L2": 29,
       "L3": 3,
       "n": 42
      },
-     "Solution of Linear Differential Equations": {
-      "L1": 29,
-      "L2": 26,
+     "Linear Equations in x (dx/dy + Px = Q)": {
+      "L1": 7,
+      "L2": 15,
       "L3": 0,
-      "n": 55
+      "n": 22
+     },
+     "Linear Equations in y": {
+      "L1": 22,
+      "L2": 11,
+      "L3": 0,
+      "n": 33
+     },
+     "Order and Degree": {
+      "L1": 29,
+      "L2": 0,
+      "L3": 0,
+      "n": 29
+     },
+     "Variables Separable": {
+      "L1": 17,
+      "L2": 14,
+      "L3": 0,
+      "n": 31
      }
     }
    },
@@ -10012,12 +10117,14 @@
      "L3": 0
     },
     "by_topic": {
-     "Elementary Integration": 11,
-     "Integration by Partial Fractions": 2,
-     "Integration by Parts": 10,
-     "Integration by Substitution": 15,
-     "Integration of Functions Which Involve Quadratic Function": 5,
-     "Integration of Typical Irrational Functions": 3
+     "Integrals by Standard Formulae and Algebraic Simplification": 11,
+     "Irrational Functions and Taking a Power of x Common": 5,
+     "Partial Fractions": 2,
+     "Powers and Products of Trigonometric Functions": 1,
+     "Quadratic in the Denominator or Under a Root": 6,
+     "Substitution: Algebraic Functions": 7,
+     "Substitution: Trigonometric, Exponential and Logarithmic Functions": 4,
+     "The Form ∫eˣ[f(x) + f'(x)]dx": 10
     },
     "by_year": {
      "2023": 15,
@@ -10046,41 +10153,53 @@
     },
     "questions": 46,
     "topics_lv": {
-     "Elementary Integration": {
+     "Integrals by Standard Formulae and Algebraic Simplification": {
       "L1": 7,
       "L2": 4,
       "L3": 0,
       "n": 11
      },
-     "Integration by Partial Fractions": {
+     "Irrational Functions and Taking a Power of x Common": {
+      "L1": 0,
+      "L2": 5,
+      "L3": 0,
+      "n": 5
+     },
+     "Partial Fractions": {
       "L1": 1,
       "L2": 1,
       "L3": 0,
       "n": 2
      },
-     "Integration by Parts": {
+     "Powers and Products of Trigonometric Functions": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Quadratic in the Denominator or Under a Root": {
+      "L1": 5,
+      "L2": 1,
+      "L3": 0,
+      "n": 6
+     },
+     "Substitution: Algebraic Functions": {
+      "L1": 1,
+      "L2": 6,
+      "L3": 0,
+      "n": 7
+     },
+     "Substitution: Trigonometric, Exponential and Logarithmic Functions": {
+      "L1": 3,
+      "L2": 1,
+      "L3": 0,
+      "n": 4
+     },
+     "The Form ∫eˣ[f(x) + f'(x)]dx": {
       "L1": 5,
       "L2": 5,
       "L3": 0,
       "n": 10
-     },
-     "Integration by Substitution": {
-      "L1": 4,
-      "L2": 11,
-      "L3": 0,
-      "n": 15
-     },
-     "Integration of Functions Which Involve Quadratic Function": {
-      "L1": 5,
-      "L2": 0,
-      "L3": 0,
-      "n": 5
-     },
-     "Integration of Typical Irrational Functions": {
-      "L1": 0,
-      "L2": 3,
-      "L3": 0,
-      "n": 3
      }
     }
    },
@@ -10163,12 +10282,13 @@
      "L3": 1
     },
     "by_topic": {
-     "Applications of Differential Equations": 1,
-     "General Form of Variable Separation": 1,
-     "Introduction to Differential Equations": 35,
-     "Solution of Differential Equations Using Variable Separation Method": 25,
-     "Solution of Homogeneous Differential Equations": 2,
-     "Solution of Linear Differential Equations": 18
+     "Finding a Curve From Its Slope or Tangent": 3,
+     "Forming a Differential Equation": 5,
+     "Homogeneous Equations": 2,
+     "Linear Equations in x (dx/dy + Px = Q)": 6,
+     "Linear Equations in y": 13,
+     "Order and Degree": 30,
+     "Variables Separable": 23
     },
     "by_year": {
      "2023": 32,
@@ -10197,41 +10317,47 @@
     },
     "questions": 82,
     "topics_lv": {
-     "Applications of Differential Equations": {
-      "L1": 1,
+     "Finding a Curve From Its Slope or Tangent": {
+      "L1": 3,
       "L2": 0,
       "L3": 0,
-      "n": 1
+      "n": 3
      },
-     "General Form of Variable Separation": {
-      "L1": 0,
+     "Forming a Differential Equation": {
+      "L1": 4,
       "L2": 1,
       "L3": 0,
-      "n": 1
+      "n": 5
      },
-     "Introduction to Differential Equations": {
-      "L1": 21,
-      "L2": 14,
-      "L3": 0,
-      "n": 35
-     },
-     "Solution of Differential Equations Using Variable Separation Method": {
-      "L1": 21,
-      "L2": 4,
-      "L3": 0,
-      "n": 25
-     },
-     "Solution of Homogeneous Differential Equations": {
+     "Homogeneous Equations": {
       "L1": 0,
       "L2": 2,
       "L3": 0,
       "n": 2
      },
-     "Solution of Linear Differential Equations": {
-      "L1": 7,
-      "L2": 10,
+     "Linear Equations in x (dx/dy + Px = Q)": {
+      "L1": 1,
+      "L2": 5,
+      "L3": 0,
+      "n": 6
+     },
+     "Linear Equations in y": {
+      "L1": 6,
+      "L2": 6,
       "L3": 1,
-      "n": 18
+      "n": 13
+     },
+     "Order and Degree": {
+      "L1": 17,
+      "L2": 13,
+      "L3": 0,
+      "n": 30
+     },
+     "Variables Separable": {
+      "L1": 19,
+      "L2": 4,
+      "L3": 0,
+      "n": 23
      }
     }
    },
@@ -13764,10 +13890,10 @@
      "L3": 0
     },
     "by_topic": {
-     "General Solution of Some Standard Equations": 1,
-     "Problems Based on Extreme Values of Functions": 1,
-     "Solution or Root of a Trigonometric Equation": 2,
-     "Trigonometric Functions of Acute Angles": 1
+     "General Solution of Trigonometric Equations": 1,
+     "Greatest and Least Values of Trigonometric Expressions": 1,
+     "Identities Between sin, cos, tan and Finding One Ratio From Another": 1,
+     "Number and Sum of Solutions in a Given Interval": 2
     },
     "by_year": {
      "2017": 1,
@@ -13810,29 +13936,29 @@
     },
     "questions": 5,
     "topics_lv": {
-     "General Solution of Some Standard Equations": {
+     "General Solution of Trigonometric Equations": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Problems Based on Extreme Values of Functions": {
+     "Greatest and Least Values of Trigonometric Expressions": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Solution or Root of a Trigonometric Equation": {
+     "Identities Between sin, cos, tan and Finding One Ratio From Another": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Number and Sum of Solutions in a Given Interval": {
       "L1": 2,
       "L2": 0,
       "L3": 0,
       "n": 2
-     },
-     "Trigonometric Functions of Acute Angles": {
-      "L1": 0,
-      "L2": 1,
-      "L3": 0,
-      "n": 1
      }
     }
    },
@@ -14001,10 +14127,11 @@
      "L3": 0
     },
     "by_topic": {
-     "Arithmetic Progression (A.P.)": 3,
-     "Defining Series and Progression": 1,
-     "Geometric Progression (G.P.)": 2,
-     "Properties of A.M. ,G.M. and H.M. of Two Positive Real Numbers": 1
+     "Inserting Arithmetic, Geometric and Harmonic Means": 1,
+     "Properties of an A.P. and Choosing Terms": 1,
+     "Recurrence Relations": 1,
+     "nth Term and Finite Sum of a G.P.": 2,
+     "nth Term and Sum of an A.P.": 2
     },
     "by_year": {
      "2017": 1,
@@ -14061,29 +14188,35 @@
     },
     "questions": 7,
     "topics_lv": {
-     "Arithmetic Progression (A.P.)": {
-      "L1": 0,
-      "L2": 3,
-      "L3": 0,
-      "n": 3
-     },
-     "Defining Series and Progression": {
+     "Inserting Arithmetic, Geometric and Harmonic Means": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Geometric Progression (G.P.)": {
+     "Properties of an A.P. and Choosing Terms": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Recurrence Relations": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "nth Term and Finite Sum of a G.P.": {
       "L1": 2,
       "L2": 0,
       "L3": 0,
       "n": 2
      },
-     "Properties of A.M. ,G.M. and H.M. of Two Positive Real Numbers": {
+     "nth Term and Sum of an A.P.": {
       "L1": 0,
-      "L2": 1,
+      "L2": 2,
       "L3": 0,
-      "n": 1
+      "n": 2
      }
     }
    },
@@ -14982,9 +15115,11 @@
      "L3": 2
     },
     "by_topic": {
-     "Introduction to Differential Equations": 4,
-     "Solution of Differential Equations Using Variable Separation Method": 1,
-     "Solution of Linear Differential Equations": 3
+     "Bernoulli's Equation and Reducible to Linear Form": 1,
+     "Finding a Curve From Its Slope or Tangent": 1,
+     "Forming a Differential Equation": 4,
+     "Integral Equations and Differential Inequalities": 1,
+     "Linear Equations in y": 1
     },
     "by_year": {
      "2017": 1,
@@ -15048,23 +15183,35 @@
     },
     "questions": 8,
     "topics_lv": {
-     "Introduction to Differential Equations": {
-      "L1": 3,
-      "L2": 0,
-      "L3": 1,
-      "n": 4
+     "Bernoulli's Equation and Reducible to Linear Form": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
      },
-     "Solution of Differential Equations Using Variable Separation Method": {
+     "Finding a Curve From Its Slope or Tangent": {
       "L1": 1,
       "L2": 0,
       "L3": 0,
       "n": 1
      },
-     "Solution of Linear Differential Equations": {
-      "L1": 1,
-      "L2": 1,
+     "Forming a Differential Equation": {
+      "L1": 3,
+      "L2": 0,
       "L3": 1,
-      "n": 3
+      "n": 4
+     },
+     "Integral Equations and Differential Inequalities": {
+      "L1": 0,
+      "L2": 0,
+      "L3": 1,
+      "n": 1
+     },
+     "Linear Equations in y": {
+      "L1": 1,
+      "L2": 0,
+      "L3": 0,
+      "n": 1
      }
     }
    },
@@ -16258,14 +16405,14 @@
      "L3": 6
     },
     "by_topic": {
-     "Conditional Identities": 1,
-     "General Solution of Some Standard Equations": 2,
-     "Problems Based on Extreme Values of Functions": 3,
-     "Solution or Root of a Trigonometric Equation": 5,
-     "Solving Inequalities and Use of Graphs": 1,
-     "Some Important Results and Their Applications": 1,
-     "Transformation Formulae": 2,
-     "Trigonometric Ratios for Compound Angles": 1
+     "Conditional Identities (A + B + C = π)": 1,
+     "General Solution of Trigonometric Equations": 1,
+     "Greatest and Least Values of Trigonometric Expressions": 3,
+     "Identities Between sin, cos, tan and Finding One Ratio From Another": 1,
+     "Number and Sum of Solutions in a Given Interval": 6,
+     "Sum and Difference of Angles": 1,
+     "Sum to Product and Product to Sum Formulae": 2,
+     "Trigonometric Inequalities": 1
     },
     "by_year": {
      "2000": 2,
@@ -16343,51 +16490,51 @@
     },
     "questions": 16,
     "topics_lv": {
-     "Conditional Identities": {
+     "Conditional Identities (A + B + C = π)": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "General Solution of Some Standard Equations": {
+     "General Solution of Trigonometric Equations": {
       "L1": 0,
       "L2": 1,
-      "L3": 1,
-      "n": 2
+      "L3": 0,
+      "n": 1
      },
-     "Problems Based on Extreme Values of Functions": {
+     "Greatest and Least Values of Trigonometric Expressions": {
       "L1": 1,
       "L2": 1,
       "L3": 1,
       "n": 3
      },
-     "Solution or Root of a Trigonometric Equation": {
-      "L1": 0,
-      "L2": 2,
-      "L3": 3,
-      "n": 5
-     },
-     "Solving Inequalities and Use of Graphs": {
-      "L1": 1,
-      "L2": 0,
-      "L3": 0,
-      "n": 1
-     },
-     "Some Important Results and Their Applications": {
+     "Identities Between sin, cos, tan and Finding One Ratio From Another": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Transformation Formulae": {
+     "Number and Sum of Solutions in a Given Interval": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 4,
+      "n": 6
+     },
+     "Sum and Difference of Angles": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Sum to Product and Product to Sum Formulae": {
       "L1": 0,
       "L2": 1,
       "L3": 1,
       "n": 2
      },
-     "Trigonometric Ratios for Compound Angles": {
-      "L1": 0,
-      "L2": 1,
+     "Trigonometric Inequalities": {
+      "L1": 1,
+      "L2": 0,
       "L3": 0,
       "n": 1
      }
@@ -16733,13 +16880,18 @@
      "L3": 6
     },
     "by_topic": {
-     "Arithmetic Progression (A.P.)": 8,
-     "Defining Series and Progression": 1,
-     "Geometric Progression (G.P.)": 4,
-     "Harmonic Progression (H.P.)": 3,
-     "Properties of A.M. ,G.M. and H.M. of Two Positive Real Numbers": 11,
-     "Sum of Series by Method of Difference": 2,
-     "Summation by Sigma Operator": 1
+     "A.M. ≥ G.M. Inequality and Its Use for Maximum and Minimum": 6,
+     "Arithmetico-Geometric Series": 1,
+     "Harmonic Progression": 3,
+     "Infinite G.P.": 2,
+     "Inserting Arithmetic, Geometric and Harmonic Means": 5,
+     "Problems Joining A.P. and G.P.": 2,
+     "Properties of an A.P. and Choosing Terms": 1,
+     "Recurrence Relations": 1,
+     "Sums Using Σn, Σn² and Σn³": 1,
+     "Telescoping Series (Method of Differences, Partial Fractions)": 1,
+     "nth Term and Finite Sum of a G.P.": 1,
+     "nth Term and Sum of an A.P.": 6
     },
     "by_year": {
      "2000": 3,
@@ -16838,47 +16990,77 @@
     },
     "questions": 30,
     "topics_lv": {
-     "Arithmetic Progression (A.P.)": {
-      "L1": 1,
-      "L2": 7,
-      "L3": 0,
-      "n": 8
-     },
-     "Defining Series and Progression": {
-      "L1": 0,
-      "L2": 0,
-      "L3": 1,
-      "n": 1
-     },
-     "Geometric Progression (G.P.)": {
+     "A.M. ≥ G.M. Inequality and Its Use for Maximum and Minimum": {
       "L1": 1,
       "L2": 2,
-      "L3": 1,
-      "n": 4
+      "L3": 3,
+      "n": 6
      },
-     "Harmonic Progression (H.P.)": {
+     "Arithmetico-Geometric Series": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Harmonic Progression": {
       "L1": 0,
       "L2": 3,
       "L3": 0,
       "n": 3
      },
-     "Properties of A.M. ,G.M. and H.M. of Two Positive Real Numbers": {
+     "Infinite G.P.": {
       "L1": 1,
-      "L2": 7,
-      "L3": 3,
-      "n": 11
-     },
-     "Sum of Series by Method of Difference": {
-      "L1": 0,
-      "L2": 1,
+      "L2": 0,
       "L3": 1,
       "n": 2
      },
-     "Summation by Sigma Operator": {
+     "Inserting Arithmetic, Geometric and Harmonic Means": {
+      "L1": 0,
+      "L2": 5,
+      "L3": 0,
+      "n": 5
+     },
+     "Problems Joining A.P. and G.P.": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
+     },
+     "Properties of an A.P. and Choosing Terms": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
+     },
+     "Recurrence Relations": {
+      "L1": 0,
+      "L2": 0,
+      "L3": 1,
+      "n": 1
+     },
+     "Sums Using Σn, Σn² and Σn³": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Telescoping Series (Method of Differences, Partial Fractions)": {
+      "L1": 0,
+      "L2": 0,
+      "L3": 1,
+      "n": 1
+     },
+     "nth Term and Finite Sum of a G.P.": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "nth Term and Sum of an A.P.": {
+      "L1": 1,
+      "L2": 5,
+      "L3": 0,
+      "n": 6
      }
     }
    },
@@ -18132,10 +18314,10 @@
      "L3": 5
     },
     "by_topic": {
-     "Elementary Integration": 1,
      "Integration by Parts": 1,
-     "Integration by Substitution": 4,
-     "Integration of Typical Irrational Functions": 1
+     "Irrational Functions and Taking a Power of x Common": 3,
+     "Powers and Products of Trigonometric Functions": 1,
+     "Substitution: Trigonometric, Exponential and Logarithmic Functions": 2
     },
     "by_year": {
      "2001": 1,
@@ -18185,29 +18367,29 @@
     },
     "questions": 7,
     "topics_lv": {
-     "Elementary Integration": {
-      "L1": 0,
-      "L2": 1,
-      "L3": 0,
-      "n": 1
-     },
      "Integration by Parts": {
       "L1": 0,
       "L2": 0,
       "L3": 1,
       "n": 1
      },
-     "Integration by Substitution": {
-      "L1": 0,
-      "L2": 1,
-      "L3": 3,
-      "n": 4
-     },
-     "Integration of Typical Irrational Functions": {
+     "Irrational Functions and Taking a Power of x Common": {
       "L1": 0,
       "L2": 0,
-      "L3": 1,
+      "L3": 3,
+      "n": 3
+     },
+     "Powers and Products of Trigonometric Functions": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
       "n": 1
+     },
+     "Substitution: Trigonometric, Exponential and Logarithmic Functions": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 1,
+      "n": 2
      }
     }
    },
@@ -18374,12 +18556,13 @@
      "L3": 3
     },
     "by_topic": {
-     "Applications of Differential Equations": 4,
-     "Growth and Decay Models": 1,
-     "Mixed Differential Equation Problems": 1,
-     "Solution of Differential Equations Using Variable Separation Method": 3,
-     "Solution of Homogeneous Differential Equations": 2,
-     "Solution of Linear Differential Equations": 8
+     "Exact Differentials (Solving by Inspection)": 1,
+     "Finding a Curve From Its Slope or Tangent": 4,
+     "Growth, Decay, Cooling and Mixing Problems": 3,
+     "Homogeneous Equations": 1,
+     "Integral Equations and Differential Inequalities": 4,
+     "Linear Equations in y": 3,
+     "Variables Separable": 3
     },
     "by_year": {
      "2000": 1,
@@ -18471,41 +18654,47 @@
     },
     "questions": 19,
     "topics_lv": {
-     "Applications of Differential Equations": {
+     "Exact Differentials (Solving by Inspection)": {
       "L1": 0,
-      "L2": 3,
-      "L3": 1,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Finding a Curve From Its Slope or Tangent": {
+      "L1": 0,
+      "L2": 4,
+      "L3": 0,
       "n": 4
      },
-     "Growth and Decay Models": {
+     "Growth, Decay, Cooling and Mixing Problems": {
       "L1": 0,
-      "L2": 0,
-      "L3": 1,
+      "L2": 1,
+      "L3": 2,
+      "n": 3
+     },
+     "Homogeneous Equations": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
       "n": 1
      },
-     "Mixed Differential Equation Problems": {
-      "L1": 0,
-      "L2": 0,
-      "L3": 1,
-      "n": 1
-     },
-     "Solution of Differential Equations Using Variable Separation Method": {
+     "Integral Equations and Differential Inequalities": {
       "L1": 1,
-      "L2": 2,
+      "L2": 3,
+      "L3": 0,
+      "n": 4
+     },
+     "Linear Equations in y": {
+      "L1": 0,
+      "L2": 3,
       "L3": 0,
       "n": 3
      },
-     "Solution of Homogeneous Differential Equations": {
+     "Variables Separable": {
       "L1": 0,
       "L2": 2,
-      "L3": 0,
-      "n": 2
-     },
-     "Solution of Linear Differential Equations": {
-      "L1": 0,
-      "L2": 8,
-      "L3": 0,
-      "n": 8
+      "L3": 1,
+      "n": 3
      }
     }
    },
@@ -20133,10 +20322,12 @@
       "L3": 0
      },
      "by_topic": {
-      "Elementary Integration": 2,
-      "Integration by Parts": 1,
-      "Integration by Substitution": 4,
-      "Integration of Functions Which Involve Quadratic Function": 1
+      "Integrals by Standard Formulae and Algebraic Simplification": 2,
+      "Powers and Products of Trigonometric Functions": 1,
+      "Quadratic in the Denominator or Under a Root": 1,
+      "Substitution: Algebraic Functions": 2,
+      "Substitution: Trigonometric, Exponential and Logarithmic Functions": 1,
+      "The Form ∫eˣ[f(x) + f'(x)]dx": 1
      },
      "by_year": {
       "2020": 2,
@@ -20173,27 +20364,39 @@
      "questions": 8,
      "src": "12M19",
      "topics_lv": {
-      "Elementary Integration": {
+      "Integrals by Standard Formulae and Algebraic Simplification": {
        "L1": 1,
        "L2": 1,
        "L3": 0,
        "n": 2
       },
-      "Integration by Parts": {
+      "Powers and Products of Trigonometric Functions": {
+       "L1": 0,
+       "L2": 1,
+       "L3": 0,
+       "n": 1
+      },
+      "Quadratic in the Denominator or Under a Root": {
+       "L1": 0,
+       "L2": 1,
+       "L3": 0,
+       "n": 1
+      },
+      "Substitution: Algebraic Functions": {
+       "L1": 2,
+       "L2": 0,
+       "L3": 0,
+       "n": 2
+      },
+      "Substitution: Trigonometric, Exponential and Logarithmic Functions": {
        "L1": 1,
        "L2": 0,
        "L3": 0,
        "n": 1
       },
-      "Integration by Substitution": {
-       "L1": 3,
-       "L2": 1,
-       "L3": 0,
-       "n": 4
-      },
-      "Integration of Functions Which Involve Quadratic Function": {
-       "L1": 0,
-       "L2": 1,
+      "The Form ∫eˣ[f(x) + f'(x)]dx": {
+       "L1": 1,
+       "L2": 0,
        "L3": 0,
        "n": 1
       }
@@ -20206,10 +20409,10 @@
       "L3": 0
      },
      "by_topic": {
-      "Elementary Integration": 1,
-      "Integration by Parts": 3,
-      "Integration by Substitution": 5,
-      "Integration of Functions Which Involve Quadratic Function": 1
+      "Integrals by Standard Formulae and Algebraic Simplification": 1,
+      "Integration by Parts": 4,
+      "Quadratic in the Denominator or Under a Root": 1,
+      "Substitution: Trigonometric, Exponential and Logarithmic Functions": 4
      },
      "by_year": {
       "2020": 1,
@@ -20246,7 +20449,7 @@
      "questions": 10,
      "src": "12M19",
      "topics_lv": {
-      "Elementary Integration": {
+      "Integrals by Standard Formulae and Algebraic Simplification": {
        "L1": 1,
        "L2": 0,
        "L3": 0,
@@ -20254,21 +20457,21 @@
       },
       "Integration by Parts": {
        "L1": 3,
-       "L2": 0,
-       "L3": 0,
-       "n": 3
-      },
-      "Integration by Substitution": {
-       "L1": 4,
        "L2": 1,
        "L3": 0,
-       "n": 5
+       "n": 4
       },
-      "Integration of Functions Which Involve Quadratic Function": {
+      "Quadratic in the Denominator or Under a Root": {
        "L1": 0,
        "L2": 1,
        "L3": 0,
        "n": 1
+      },
+      "Substitution: Trigonometric, Exponential and Logarithmic Functions": {
+       "L1": 4,
+       "L2": 0,
+       "L3": 0,
+       "n": 4
       }
      }
     },
@@ -20279,9 +20482,9 @@
       "L3": 0
      },
      "by_topic": {
-      "Integration by Partial Fractions": 7,
-      "Integration by Substitution": 1,
-      "Integration of Functions Which Involve Quadratic Function": 1
+      "Integrals of 1/(a + b sin x + c cos x) Type": 1,
+      "Partial Fractions": 7,
+      "Quadratic in the Denominator or Under a Root": 1
      },
      "by_year": {
       "2020": 1,
@@ -20318,19 +20521,19 @@
      "questions": 9,
      "src": "12M19",
      "topics_lv": {
-      "Integration by Partial Fractions": {
-       "L1": 0,
-       "L2": 7,
-       "L3": 0,
-       "n": 7
-      },
-      "Integration by Substitution": {
+      "Integrals of 1/(a + b sin x + c cos x) Type": {
        "L1": 0,
        "L2": 1,
        "L3": 0,
        "n": 1
       },
-      "Integration of Functions Which Involve Quadratic Function": {
+      "Partial Fractions": {
+       "L1": 0,
+       "L2": 7,
+       "L3": 0,
+       "n": 7
+      },
+      "Quadratic in the Denominator or Under a Root": {
        "L1": 1,
        "L2": 0,
        "L3": 0,
@@ -20418,10 +20621,12 @@
       "L3": 0
      },
      "by_topic": {
-      "Introduction to Differential Equations": 2,
-      "Solution of Differential Equations Using Variable Separation Method": 5,
-      "Solution of Homogeneous Differential Equations": 7,
-      "Solution of Linear Differential Equations": 7
+      "Forming a Differential Equation": 1,
+      "Homogeneous Equations": 7,
+      "Linear Equations in x (dx/dy + Px = Q)": 3,
+      "Linear Equations in y": 4,
+      "Order and Degree": 1,
+      "Variables Separable": 5
      },
      "by_year": {
       "2020": 2,
@@ -20465,29 +20670,41 @@
      "questions": 21,
      "src": "12M21",
      "topics_lv": {
-      "Introduction to Differential Equations": {
-       "L1": 2,
+      "Forming a Differential Equation": {
+       "L1": 1,
        "L2": 0,
        "L3": 0,
-       "n": 2
+       "n": 1
       },
-      "Solution of Differential Equations Using Variable Separation Method": {
+      "Homogeneous Equations": {
+       "L1": 1,
+       "L2": 6,
+       "L3": 0,
+       "n": 7
+      },
+      "Linear Equations in x (dx/dy + Px = Q)": {
+       "L1": 0,
+       "L2": 3,
+       "L3": 0,
+       "n": 3
+      },
+      "Linear Equations in y": {
+       "L1": 1,
+       "L2": 3,
+       "L3": 0,
+       "n": 4
+      },
+      "Order and Degree": {
+       "L1": 1,
+       "L2": 0,
+       "L3": 0,
+       "n": 1
+      },
+      "Variables Separable": {
        "L1": 4,
        "L2": 1,
        "L3": 0,
        "n": 5
-      },
-      "Solution of Homogeneous Differential Equations": {
-       "L1": 1,
-       "L2": 6,
-       "L3": 0,
-       "n": 7
-      },
-      "Solution of Linear Differential Equations": {
-       "L1": 1,
-       "L2": 6,
-       "L3": 0,
-       "n": 7
       }
      }
     },
@@ -22752,11 +22969,15 @@
      "L3": 0
     },
     "by_topic": {
-     "Elementary Integration": 3,
-     "Integration by Partial Fractions": 7,
+     "Integrals by Standard Formulae and Algebraic Simplification": 3,
+     "Integrals of 1/(a + b sin x + c cos x) Type": 1,
      "Integration by Parts": 4,
-     "Integration by Substitution": 10,
-     "Integration of Functions Which Involve Quadratic Function": 3
+     "Partial Fractions": 7,
+     "Powers and Products of Trigonometric Functions": 1,
+     "Quadratic in the Denominator or Under a Root": 3,
+     "Substitution: Algebraic Functions": 2,
+     "Substitution: Trigonometric, Exponential and Logarithmic Functions": 5,
+     "The Form ∫eˣ[f(x) + f'(x)]dx": 1
     },
     "by_year": {
      "2020": 4,
@@ -22799,35 +23020,59 @@
     },
     "questions": 27,
     "topics_lv": {
-     "Elementary Integration": {
+     "Integrals by Standard Formulae and Algebraic Simplification": {
       "L1": 2,
       "L2": 1,
       "L3": 0,
       "n": 3
      },
-     "Integration by Partial Fractions": {
+     "Integrals of 1/(a + b sin x + c cos x) Type": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Integration by Parts": {
+      "L1": 3,
+      "L2": 1,
+      "L3": 0,
+      "n": 4
+     },
+     "Partial Fractions": {
       "L1": 0,
       "L2": 7,
       "L3": 0,
       "n": 7
      },
-     "Integration by Parts": {
-      "L1": 4,
-      "L2": 0,
+     "Powers and Products of Trigonometric Functions": {
+      "L1": 0,
+      "L2": 1,
       "L3": 0,
-      "n": 4
+      "n": 1
      },
-     "Integration by Substitution": {
-      "L1": 7,
-      "L2": 3,
-      "L3": 0,
-      "n": 10
-     },
-     "Integration of Functions Which Involve Quadratic Function": {
+     "Quadratic in the Denominator or Under a Root": {
       "L1": 1,
       "L2": 2,
       "L3": 0,
       "n": 3
+     },
+     "Substitution: Algebraic Functions": {
+      "L1": 2,
+      "L2": 0,
+      "L3": 0,
+      "n": 2
+     },
+     "Substitution: Trigonometric, Exponential and Logarithmic Functions": {
+      "L1": 5,
+      "L2": 0,
+      "L3": 0,
+      "n": 5
+     },
+     "The Form ∫eˣ[f(x) + f'(x)]dx": {
+      "L1": 1,
+      "L2": 0,
+      "L3": 0,
+      "n": 1
      }
     }
    },
@@ -22917,10 +23162,12 @@
      "L3": 0
     },
     "by_topic": {
-     "Introduction to Differential Equations": 2,
-     "Solution of Differential Equations Using Variable Separation Method": 5,
-     "Solution of Homogeneous Differential Equations": 7,
-     "Solution of Linear Differential Equations": 7
+     "Forming a Differential Equation": 1,
+     "Homogeneous Equations": 7,
+     "Linear Equations in x (dx/dy + Px = Q)": 3,
+     "Linear Equations in y": 4,
+     "Order and Degree": 1,
+     "Variables Separable": 5
     },
     "by_year": {
      "2020": 2,
@@ -22963,29 +23210,41 @@
     },
     "questions": 21,
     "topics_lv": {
-     "Introduction to Differential Equations": {
-      "L1": 2,
+     "Forming a Differential Equation": {
+      "L1": 1,
       "L2": 0,
       "L3": 0,
-      "n": 2
+      "n": 1
      },
-     "Solution of Differential Equations Using Variable Separation Method": {
+     "Homogeneous Equations": {
+      "L1": 1,
+      "L2": 6,
+      "L3": 0,
+      "n": 7
+     },
+     "Linear Equations in x (dx/dy + Px = Q)": {
+      "L1": 0,
+      "L2": 3,
+      "L3": 0,
+      "n": 3
+     },
+     "Linear Equations in y": {
+      "L1": 1,
+      "L2": 3,
+      "L3": 0,
+      "n": 4
+     },
+     "Order and Degree": {
+      "L1": 1,
+      "L2": 0,
+      "L3": 0,
+      "n": 1
+     },
+     "Variables Separable": {
       "L1": 4,
       "L2": 1,
       "L3": 0,
       "n": 5
-     },
-     "Solution of Homogeneous Differential Equations": {
-      "L1": 1,
-      "L2": 6,
-      "L3": 0,
-      "n": 7
-     },
-     "Solution of Linear Differential Equations": {
-      "L1": 1,
-      "L2": 6,
-      "L3": 0,
-      "n": 7
      }
     }
    },
@@ -24304,9 +24563,12 @@
      "L3": 4
     },
     "by_topic": {
-     "General Solution of Some Standard Equations": 3,
-     "Solution or Root of a Trigonometric Equation": 6,
-     "Trigonometric Ratios for Compound Angles": 6
+     "Double, Triple and Half Angles": 1,
+     "Equations Solved by Boundedness or by Graphs": 1,
+     "General Solution of Trigonometric Equations": 1,
+     "Number and Sum of Solutions in a Given Interval": 7,
+     "Product and Sum Series of Sines and Cosines (Angles in A.P. or G.P.)": 3,
+     "Sum and Difference of Angles": 2
     },
     "by_year": {
      "2014": 1,
@@ -24384,23 +24646,41 @@
     },
     "questions": 15,
     "topics_lv": {
-     "General Solution of Some Standard Equations": {
+     "Double, Triple and Half Angles": {
       "L1": 0,
-      "L2": 3,
+      "L2": 0,
+      "L3": 1,
+      "n": 1
+     },
+     "Equations Solved by Boundedness or by Graphs": {
+      "L1": 0,
+      "L2": 1,
       "L3": 0,
+      "n": 1
+     },
+     "General Solution of Trigonometric Equations": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Number and Sum of Solutions in a Given Interval": {
+      "L1": 0,
+      "L2": 5,
+      "L3": 2,
+      "n": 7
+     },
+     "Product and Sum Series of Sines and Cosines (Angles in A.P. or G.P.)": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 1,
       "n": 3
      },
-     "Solution or Root of a Trigonometric Equation": {
+     "Sum and Difference of Angles": {
       "L1": 0,
-      "L2": 4,
-      "L3": 2,
-      "n": 6
-     },
-     "Trigonometric Ratios for Compound Angles": {
-      "L1": 0,
-      "L2": 4,
-      "L3": 2,
-      "n": 6
+      "L2": 2,
+      "L3": 0,
+      "n": 2
      }
     }
    },
@@ -24716,12 +24996,14 @@
      "L3": 5
     },
     "by_topic": {
-     "Arithmetic Progression (A.P.)": 7,
-     "Geometric Progression (G.P.)": 5,
-     "Properties of A.M. ,G.M. and H.M. of Two Positive Real Numbers": 1,
-     "Sum of Series by Method of Difference": 1,
-     "Sum of Some Special Series": 1,
-     "Summation by Sigma Operator": 1
+     "A.M. ≥ G.M. Inequality and Its Use for Maximum and Minimum": 1,
+     "Common Terms of Two A.P.s and Sums of Selected Integers": 2,
+     "Problems Joining A.P. and G.P.": 3,
+     "Properties of an A.P. and Choosing Terms": 1,
+     "Sums Using Σn, Σn² and Σn³": 1,
+     "Telescoping Series (Method of Differences, Partial Fractions)": 1,
+     "nth Term and Finite Sum of a G.P.": 4,
+     "nth Term and Sum of an A.P.": 3
     },
     "by_year": {
      "2013": 2,
@@ -24813,41 +25095,53 @@
     },
     "questions": 16,
     "topics_lv": {
-     "Arithmetic Progression (A.P.)": {
-      "L1": 1,
-      "L2": 4,
+     "A.M. ≥ G.M. Inequality and Its Use for Maximum and Minimum": {
+      "L1": 0,
+      "L2": 0,
+      "L3": 1,
+      "n": 1
+     },
+     "Common Terms of Two A.P.s and Sums of Selected Integers": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 1,
+      "n": 2
+     },
+     "Problems Joining A.P. and G.P.": {
+      "L1": 0,
+      "L2": 1,
       "L3": 2,
-      "n": 7
+      "n": 3
      },
-     "Geometric Progression (G.P.)": {
-      "L1": 0,
-      "L2": 4,
-      "L3": 1,
-      "n": 5
-     },
-     "Properties of A.M. ,G.M. and H.M. of Two Positive Real Numbers": {
-      "L1": 0,
+     "Properties of an A.P. and Choosing Terms": {
+      "L1": 1,
       "L2": 0,
-      "L3": 1,
+      "L3": 0,
       "n": 1
      },
-     "Sum of Series by Method of Difference": {
+     "Sums Using Σn, Σn² and Σn³": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Sum of Some Special Series": {
-      "L1": 0,
-      "L2": 0,
-      "L3": 1,
-      "n": 1
-     },
-     "Summation by Sigma Operator": {
+     "Telescoping Series (Method of Differences, Partial Fractions)": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
+     },
+     "nth Term and Finite Sum of a G.P.": {
+      "L1": 0,
+      "L2": 3,
+      "L3": 1,
+      "n": 4
+     },
+     "nth Term and Sum of an A.P.": {
+      "L1": 0,
+      "L2": 3,
+      "L3": 0,
+      "n": 3
      }
     }
    },
@@ -26187,11 +26481,13 @@
      "L3": 5
     },
     "by_topic": {
-     "Applications of Differential Equations": 1,
-     "Introduction to Differential Equations": 1,
-     "Solution of Differential Equations Using Variable Separation Method": 6,
-     "Solution of Homogeneous Differential Equations": 3,
-     "Solution of Linear Differential Equations": 9
+     "Equations Reducible to Homogeneous Form": 1,
+     "Finding a Curve From Its Slope or Tangent": 1,
+     "Forming a Differential Equation": 1,
+     "Homogeneous Equations": 2,
+     "Integral Equations and Differential Inequalities": 2,
+     "Linear Equations in y": 7,
+     "Variables Separable": 6
     },
     "by_year": {
      "2013": 1,
@@ -26297,35 +26593,47 @@
     },
     "questions": 20,
     "topics_lv": {
-     "Applications of Differential Equations": {
+     "Equations Reducible to Homogeneous Form": {
+      "L1": 0,
+      "L2": 0,
+      "L3": 1,
+      "n": 1
+     },
+     "Finding a Curve From Its Slope or Tangent": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Introduction to Differential Equations": {
+     "Forming a Differential Equation": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Solution of Differential Equations Using Variable Separation Method": {
+     "Homogeneous Equations": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
+     },
+     "Integral Equations and Differential Inequalities": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
+     },
+     "Linear Equations in y": {
+      "L1": 0,
+      "L2": 4,
+      "L3": 3,
+      "n": 7
+     },
+     "Variables Separable": {
       "L1": 0,
       "L2": 5,
       "L3": 1,
       "n": 6
-     },
-     "Solution of Homogeneous Differential Equations": {
-      "L1": 0,
-      "L2": 2,
-      "L3": 1,
-      "n": 3
-     },
-     "Solution of Linear Differential Equations": {
-      "L1": 0,
-      "L2": 6,
-      "L3": 3,
-      "n": 9
      }
     }
    },
@@ -28900,17 +29208,17 @@
      "L3": 29
     },
     "by_topic": {
-     "General Solution of Some Standard Equations": 44,
-     "Problems Based on Extreme Values of Functions": 17,
-     "Solution or Root of a Trigonometric Equation": 14,
-     "Solving Inequalities and Use of Graphs": 5,
-     "Some Important Results and Their Applications": 20,
-     "Transformation Formulae": 6,
-     "Trigonometric Functions of Any Angle": 1,
-     "Trigonometric Ratios for Compound Angles": 16,
-     "Trigonometric Ratios of Allied Angles": 3,
-     "Trigonometric Ratios of Multiple and Sub-multiple Angles": 10,
-     "Values of Trigonometric Ratios of Standard Angles": 4
+     "Allied Angles": 1,
+     "Double, Triple and Half Angles": 13,
+     "Equations Solved by Boundedness or by Graphs": 10,
+     "General Solution of Trigonometric Equations": 4,
+     "Greatest and Least Values of Trigonometric Expressions": 16,
+     "Identities Between sin, cos, tan and Finding One Ratio From Another": 12,
+     "Number and Sum of Solutions in a Given Interval": 49,
+     "Product and Sum Series of Sines and Cosines (Angles in A.P. or G.P.)": 15,
+     "Sum and Difference of Angles": 13,
+     "Sum to Product and Product to Sum Formulae": 6,
+     "Trigonometric Inequalities": 1
     },
     "by_year": {
      "2013": 4,
@@ -29016,71 +29324,71 @@
     },
     "questions": 140,
     "topics_lv": {
-     "General Solution of Some Standard Equations": {
+     "Allied Angles": {
       "L1": 0,
-      "L2": 33,
-      "L3": 11,
-      "n": 44
-     },
-     "Problems Based on Extreme Values of Functions": {
-      "L1": 3,
-      "L2": 10,
-      "L3": 4,
-      "n": 17
-     },
-     "Solution or Root of a Trigonometric Equation": {
-      "L1": 0,
-      "L2": 10,
-      "L3": 4,
-      "n": 14
-     },
-     "Solving Inequalities and Use of Graphs": {
-      "L1": 0,
-      "L2": 4,
-      "L3": 1,
-      "n": 5
-     },
-     "Some Important Results and Their Applications": {
-      "L1": 1,
-      "L2": 16,
-      "L3": 3,
-      "n": 20
-     },
-     "Transformation Formulae": {
-      "L1": 0,
-      "L2": 4,
-      "L3": 2,
-      "n": 6
-     },
-     "Trigonometric Functions of Any Angle": {
-      "L1": 1,
-      "L2": 0,
+      "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Trigonometric Ratios for Compound Angles": {
+     "Double, Triple and Half Angles": {
       "L1": 0,
-      "L2": 14,
-      "L3": 2,
-      "n": 16
-     },
-     "Trigonometric Ratios of Allied Angles": {
-      "L1": 0,
-      "L2": 2,
+      "L2": 12,
       "L3": 1,
-      "n": 3
+      "n": 13
      },
-     "Trigonometric Ratios of Multiple and Sub-multiple Angles": {
+     "Equations Solved by Boundedness or by Graphs": {
       "L1": 0,
-      "L2": 9,
-      "L3": 1,
+      "L2": 7,
+      "L3": 3,
       "n": 10
      },
-     "Values of Trigonometric Ratios of Standard Angles": {
+     "General Solution of Trigonometric Equations": {
       "L1": 0,
       "L2": 4,
       "L3": 0,
       "n": 4
+     },
+     "Greatest and Least Values of Trigonometric Expressions": {
+      "L1": 3,
+      "L2": 9,
+      "L3": 4,
+      "n": 16
+     },
+     "Identities Between sin, cos, tan and Finding One Ratio From Another": {
+      "L1": 2,
+      "L2": 10,
+      "L3": 0,
+      "n": 12
+     },
+     "Number and Sum of Solutions in a Given Interval": {
+      "L1": 0,
+      "L2": 35,
+      "L3": 14,
+      "n": 49
+     },
+     "Product and Sum Series of Sines and Cosines (Angles in A.P. or G.P.)": {
+      "L1": 0,
+      "L2": 10,
+      "L3": 5,
+      "n": 15
+     },
+     "Sum and Difference of Angles": {
+      "L1": 0,
+      "L2": 12,
+      "L3": 1,
+      "n": 13
+     },
+     "Sum to Product and Product to Sum Formulae": {
+      "L1": 0,
+      "L2": 5,
+      "L3": 1,
+      "n": 6
+     },
+     "Trigonometric Inequalities": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
      }
     }
    },
@@ -29508,14 +29816,20 @@
      "L3": 62
     },
     "by_topic": {
-     "Arithmetic Progression (A.P.)": 105,
-     "Defining Series and Progression": 4,
-     "Geometric Progression (G.P.)": 77,
-     "Harmonic Progression (H.P.)": 4,
-     "Properties of A.M. ,G.M. and H.M. of Two Positive Real Numbers": 19,
-     "Sum of Series by Method of Difference": 39,
-     "Sum of Some Special Series": 34,
-     "Summation by Sigma Operator": 35
+     "A.M. ≥ G.M. Inequality and Its Use for Maximum and Minimum": 11,
+     "Arithmetico-Geometric Series": 20,
+     "Common Terms of Two A.P.s and Sums of Selected Integers": 15,
+     "Exponential and Logarithmic Series": 10,
+     "Harmonic Progression": 5,
+     "Infinite G.P.": 17,
+     "Inserting Arithmetic, Geometric and Harmonic Means": 9,
+     "Problems Joining A.P. and G.P.": 25,
+     "Properties of an A.P. and Choosing Terms": 11,
+     "Recurrence Relations": 7,
+     "Sums Using Σn, Σn² and Σn³": 37,
+     "Telescoping Series (Method of Differences, Partial Fractions)": 39,
+     "nth Term and Finite Sum of a G.P.": 46,
+     "nth Term and Sum of an A.P.": 65
     },
     "by_year": {
      "2013": 9,
@@ -29621,53 +29935,89 @@
     },
     "questions": 317,
     "topics_lv": {
-     "Arithmetic Progression (A.P.)": {
-      "L1": 23,
-      "L2": 73,
-      "L3": 9,
-      "n": 105
-     },
-     "Defining Series and Progression": {
+     "A.M. ≥ G.M. Inequality and Its Use for Maximum and Minimum": {
       "L1": 0,
-      "L2": 1,
-      "L3": 3,
-      "n": 4
-     },
-     "Geometric Progression (G.P.)": {
-      "L1": 10,
-      "L2": 58,
-      "L3": 9,
-      "n": 77
-     },
-     "Harmonic Progression (H.P.)": {
-      "L1": 0,
-      "L2": 2,
+      "L2": 9,
       "L3": 2,
-      "n": 4
+      "n": 11
      },
-     "Properties of A.M. ,G.M. and H.M. of Two Positive Real Numbers": {
+     "Arithmetico-Geometric Series": {
+      "L1": 0,
+      "L2": 10,
+      "L3": 10,
+      "n": 20
+     },
+     "Common Terms of Two A.P.s and Sums of Selected Integers": {
       "L1": 1,
       "L2": 13,
-      "L3": 5,
-      "n": 19
+      "L3": 1,
+      "n": 15
      },
-     "Sum of Series by Method of Difference": {
+     "Exponential and Logarithmic Series": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 8,
+      "n": 10
+     },
+     "Harmonic Progression": {
+      "L1": 0,
+      "L2": 3,
+      "L3": 2,
+      "n": 5
+     },
+     "Infinite G.P.": {
+      "L1": 2,
+      "L2": 13,
+      "L3": 2,
+      "n": 17
+     },
+     "Inserting Arithmetic, Geometric and Harmonic Means": {
+      "L1": 2,
+      "L2": 5,
+      "L3": 2,
+      "n": 9
+     },
+     "Problems Joining A.P. and G.P.": {
+      "L1": 2,
+      "L2": 20,
+      "L3": 3,
+      "n": 25
+     },
+     "Properties of an A.P. and Choosing Terms": {
+      "L1": 3,
+      "L2": 7,
+      "L3": 1,
+      "n": 11
+     },
+     "Recurrence Relations": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 5,
+      "n": 7
+     },
+     "Sums Using Σn, Σn² and Σn³": {
+      "L1": 7,
+      "L2": 23,
+      "L3": 7,
+      "n": 37
+     },
+     "Telescoping Series (Method of Differences, Partial Fractions)": {
       "L1": 1,
-      "L2": 29,
-      "L3": 9,
+      "L2": 30,
+      "L3": 8,
       "n": 39
      },
-     "Sum of Some Special Series": {
-      "L1": 0,
-      "L2": 15,
-      "L3": 19,
-      "n": 34
-     },
-     "Summation by Sigma Operator": {
-      "L1": 7,
-      "L2": 22,
+     "nth Term and Finite Sum of a G.P.": {
+      "L1": 6,
+      "L2": 34,
       "L3": 6,
-      "n": 35
+      "n": 46
+     },
+     "nth Term and Sum of an A.P.": {
+      "L1": 18,
+      "L2": 42,
+      "L3": 5,
+      "n": 65
      }
     }
    },
@@ -31418,12 +31768,18 @@
      "L3": 38
     },
     "by_topic": {
-     "Elementary Integration": 5,
-     "Integration by Partial Fractions": 7,
-     "Integration by Parts": 18,
-     "Integration by Substitution": 52,
-     "Integration of Functions Which Involve Quadratic Function": 5,
-     "Integration of Typical Irrational Functions": 12
+     "Finding f(x) or Constants From a Given Integral": 3,
+     "Integrals by Standard Formulae and Algebraic Simplification": 4,
+     "Integrals of 1/(a + b sin x + c cos x) Type": 3,
+     "Integration by Parts": 13,
+     "Irrational Functions and Taking a Power of x Common": 25,
+     "Partial Fractions": 5,
+     "Powers and Products of Trigonometric Functions": 3,
+     "Quadratic in the Denominator or Under a Root": 6,
+     "Reduction Formulae": 2,
+     "Substitution: Algebraic Functions": 6,
+     "Substitution: Trigonometric, Exponential and Logarithmic Functions": 21,
+     "The Form ∫eˣ[f(x) + f'(x)]dx": 8
     },
     "by_year": {
      "2013": 5,
@@ -31529,41 +31885,77 @@
     },
     "questions": 99,
     "topics_lv": {
-     "Elementary Integration": {
+     "Finding f(x) or Constants From a Given Integral": {
       "L1": 0,
-      "L2": 5,
+      "L2": 3,
       "L3": 0,
-      "n": 5
+      "n": 3
      },
-     "Integration by Partial Fractions": {
+     "Integrals by Standard Formulae and Algebraic Simplification": {
       "L1": 0,
-      "L2": 6,
-      "L3": 1,
-      "n": 7
+      "L2": 4,
+      "L3": 0,
+      "n": 4
+     },
+     "Integrals of 1/(a + b sin x + c cos x) Type": {
+      "L1": 0,
+      "L2": 3,
+      "L3": 0,
+      "n": 3
      },
      "Integration by Parts": {
       "L1": 0,
-      "L2": 12,
+      "L2": 7,
       "L3": 6,
-      "n": 18
+      "n": 13
      },
-     "Integration by Substitution": {
-      "L1": 0,
-      "L2": 25,
-      "L3": 27,
-      "n": 52
+     "Irrational Functions and Taking a Power of x Common": {
+      "L1": 1,
+      "L2": 14,
+      "L3": 10,
+      "n": 25
      },
-     "Integration of Functions Which Involve Quadratic Function": {
+     "Partial Fractions": {
       "L1": 0,
-      "L2": 3,
-      "L3": 2,
+      "L2": 4,
+      "L3": 1,
       "n": 5
      },
-     "Integration of Typical Irrational Functions": {
-      "L1": 1,
-      "L2": 9,
+     "Powers and Products of Trigonometric Functions": {
+      "L1": 0,
+      "L2": 1,
       "L3": 2,
-      "n": 12
+      "n": 3
+     },
+     "Quadratic in the Denominator or Under a Root": {
+      "L1": 0,
+      "L2": 3,
+      "L3": 3,
+      "n": 6
+     },
+     "Reduction Formulae": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 1,
+      "n": 2
+     },
+     "Substitution: Algebraic Functions": {
+      "L1": 0,
+      "L2": 5,
+      "L3": 1,
+      "n": 6
+     },
+     "Substitution: Trigonometric, Exponential and Logarithmic Functions": {
+      "L1": 0,
+      "L2": 9,
+      "L3": 12,
+      "n": 21
+     },
+     "The Form ∫eˣ[f(x) + f'(x)]dx": {
+      "L1": 0,
+      "L2": 6,
+      "L3": 2,
+      "n": 8
      }
     }
    },
@@ -31744,13 +32136,19 @@
      "L3": 67
     },
     "by_topic": {
-     "Applications of Differential Equations": 12,
-     "General Form of Variable Separation": 19,
-     "Growth and Decay Models": 5,
-     "Introduction to Differential Equations": 11,
-     "Solution of Differential Equations Using Variable Separation Method": 52,
-     "Solution of Homogeneous Differential Equations": 33,
-     "Solution of Linear Differential Equations": 126
+     "Bernoulli's Equation and Reducible to Linear Form": 11,
+     "Equations Reducible to Homogeneous Form": 6,
+     "Equations Reducible to Variables Separable (dy/dx = f(ax + by + c))": 7,
+     "Exact Differentials (Solving by Inspection)": 7,
+     "Finding a Curve From Its Slope or Tangent": 18,
+     "Forming a Differential Equation": 10,
+     "Growth, Decay, Cooling and Mixing Problems": 6,
+     "Homogeneous Equations": 27,
+     "Integral Equations and Differential Inequalities": 16,
+     "Linear Equations in x (dx/dy + Px = Q)": 15,
+     "Linear Equations in y": 94,
+     "Order and Degree": 1,
+     "Variables Separable": 40
     },
     "by_year": {
      "2013": 5,
@@ -31856,47 +32254,83 @@
     },
     "questions": 258,
     "topics_lv": {
-     "Applications of Differential Equations": {
-      "L1": 2,
-      "L2": 4,
-      "L3": 6,
-      "n": 12
-     },
-     "General Form of Variable Separation": {
+     "Bernoulli's Equation and Reducible to Linear Form": {
       "L1": 0,
-      "L2": 5,
-      "L3": 14,
-      "n": 19
-     },
-     "Growth and Decay Models": {
-      "L1": 1,
-      "L2": 4,
-      "L3": 0,
-      "n": 5
-     },
-     "Introduction to Differential Equations": {
-      "L1": 0,
-      "L2": 11,
-      "L3": 0,
+      "L2": 7,
+      "L3": 4,
       "n": 11
      },
-     "Solution of Differential Equations Using Variable Separation Method": {
-      "L1": 4,
-      "L2": 42,
+     "Equations Reducible to Homogeneous Form": {
+      "L1": 0,
+      "L2": 0,
       "L3": 6,
-      "n": 52
+      "n": 6
      },
-     "Solution of Homogeneous Differential Equations": {
+     "Equations Reducible to Variables Separable (dy/dx = f(ax + by + c))": {
+      "L1": 0,
+      "L2": 3,
+      "L3": 4,
+      "n": 7
+     },
+     "Exact Differentials (Solving by Inspection)": {
+      "L1": 1,
+      "L2": 0,
+      "L3": 6,
+      "n": 7
+     },
+     "Finding a Curve From Its Slope or Tangent": {
+      "L1": 2,
+      "L2": 10,
+      "L3": 6,
+      "n": 18
+     },
+     "Forming a Differential Equation": {
+      "L1": 0,
+      "L2": 10,
+      "L3": 0,
+      "n": 10
+     },
+     "Growth, Decay, Cooling and Mixing Problems": {
+      "L1": 2,
+      "L2": 4,
+      "L3": 0,
+      "n": 6
+     },
+     "Homogeneous Equations": {
       "L1": 0,
       "L2": 20,
-      "L3": 13,
-      "n": 33
+      "L3": 7,
+      "n": 27
      },
-     "Solution of Linear Differential Equations": {
+     "Integral Equations and Differential Inequalities": {
+      "L1": 0,
+      "L2": 14,
+      "L3": 2,
+      "n": 16
+     },
+     "Linear Equations in x (dx/dy + Px = Q)": {
+      "L1": 0,
+      "L2": 13,
+      "L3": 2,
+      "n": 15
+     },
+     "Linear Equations in y": {
       "L1": 4,
-      "L2": 94,
-      "L3": 28,
-      "n": 126
+      "L2": 66,
+      "L3": 24,
+      "n": 94
+     },
+     "Order and Degree": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Variables Separable": {
+      "L1": 2,
+      "L2": 32,
+      "L3": 6,
+      "n": 40
      }
     }
    },
@@ -42042,16 +42476,14 @@
      "L3": 0
     },
     "by_topic": {
-     "General Solution of Some Standard Equations": 2,
-     "Measurement of an Angle": 2,
-     "Some Important Results and Their Applications": 4,
-     "Transformation Formulae": 1,
-     "Trigonometric Functions of Acute Angles": 1,
-     "Trigonometric Functions of Any Angle": 1,
-     "Trigonometric Ratios for Compound Angles": 2,
-     "Trigonometric Ratios of Allied Angles": 2,
-     "Trigonometric Ratios of Multiple and Sub-multiple Angles": 1,
-     "Values of Trigonometric Ratios of Standard Angles": 1
+     "Allied Angles": 5,
+     "Degree and Radian Measure, Arc Length and Sector": 2,
+     "Double, Triple and Half Angles": 1,
+     "General Solution of Trigonometric Equations": 2,
+     "Identities Between sin, cos, tan and Finding One Ratio From Another": 3,
+     "Signs, Values and Graphs of Trigonometric Functions": 1,
+     "Sum and Difference of Angles": 2,
+     "Sum to Product and Product to Sum Formulae": 1
     },
     "by_year": {
      "2017": 1,
@@ -42122,61 +42554,49 @@
     },
     "questions": 17,
     "topics_lv": {
-     "General Solution of Some Standard Equations": {
-      "L1": 1,
-      "L2": 1,
+     "Allied Angles": {
+      "L1": 5,
+      "L2": 0,
       "L3": 0,
-      "n": 2
+      "n": 5
      },
-     "Measurement of an Angle": {
+     "Degree and Radian Measure, Arc Length and Sector": {
       "L1": 2,
       "L2": 0,
       "L3": 0,
       "n": 2
      },
-     "Some Important Results and Their Applications": {
-      "L1": 4,
-      "L2": 0,
-      "L3": 0,
-      "n": 4
-     },
-     "Transformation Formulae": {
-      "L1": 1,
-      "L2": 0,
-      "L3": 0,
-      "n": 1
-     },
-     "Trigonometric Functions of Acute Angles": {
-      "L1": 1,
-      "L2": 0,
-      "L3": 0,
-      "n": 1
-     },
-     "Trigonometric Functions of Any Angle": {
+     "Double, Triple and Half Angles": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Trigonometric Ratios for Compound Angles": {
+     "General Solution of Trigonometric Equations": {
+      "L1": 1,
+      "L2": 1,
+      "L3": 0,
+      "n": 2
+     },
+     "Identities Between sin, cos, tan and Finding One Ratio From Another": {
+      "L1": 3,
+      "L2": 0,
+      "L3": 0,
+      "n": 3
+     },
+     "Signs, Values and Graphs of Trigonometric Functions": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Sum and Difference of Angles": {
       "L1": 0,
       "L2": 2,
       "L3": 0,
       "n": 2
      },
-     "Trigonometric Ratios of Allied Angles": {
-      "L1": 2,
-      "L2": 0,
-      "L3": 0,
-      "n": 2
-     },
-     "Trigonometric Ratios of Multiple and Sub-multiple Angles": {
-      "L1": 0,
-      "L2": 1,
-      "L3": 0,
-      "n": 1
-     },
-     "Values of Trigonometric Ratios of Standard Angles": {
+     "Sum to Product and Product to Sum Formulae": {
       "L1": 1,
       "L2": 0,
       "L3": 0,
@@ -42342,9 +42762,12 @@
      "L3": 0
     },
     "by_topic": {
-     "Arithmetic Progression (A.P.)": 5,
-     "Geometric Progression (G.P.)": 6,
-     "Sum of Some Special Series": 1
+     "Arithmetico-Geometric Series": 1,
+     "Inserting Arithmetic, Geometric and Harmonic Means": 1,
+     "Problems Joining A.P. and G.P.": 1,
+     "Properties of an A.P. and Choosing Terms": 2,
+     "nth Term and Finite Sum of a G.P.": 4,
+     "nth Term and Sum of an A.P.": 3
     },
     "by_year": {
      "2017": 1,
@@ -42422,23 +42845,41 @@
     },
     "questions": 12,
     "topics_lv": {
-     "Arithmetic Progression (A.P.)": {
-      "L1": 2,
-      "L2": 3,
-      "L3": 0,
-      "n": 5
-     },
-     "Geometric Progression (G.P.)": {
-      "L1": 1,
-      "L2": 5,
-      "L3": 0,
-      "n": 6
-     },
-     "Sum of Some Special Series": {
+     "Arithmetico-Geometric Series": {
       "L1": 1,
       "L2": 0,
       "L3": 0,
       "n": 1
+     },
+     "Inserting Arithmetic, Geometric and Harmonic Means": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Problems Joining A.P. and G.P.": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Properties of an A.P. and Choosing Terms": {
+      "L1": 1,
+      "L2": 1,
+      "L3": 0,
+      "n": 2
+     },
+     "nth Term and Finite Sum of a G.P.": {
+      "L1": 1,
+      "L2": 3,
+      "L3": 0,
+      "n": 4
+     },
+     "nth Term and Sum of an A.P.": {
+      "L1": 1,
+      "L2": 2,
+      "L3": 0,
+      "n": 3
      }
     }
    },
@@ -43671,12 +44112,17 @@
      "L3": 0
     },
     "by_topic": {
-     "Elementary Integration": 4,
-     "Integration by Partial Fractions": 4,
-     "Integration by Parts": 7,
-     "Integration by Substitution": 10,
-     "Integration of Functions Which Involve Quadratic Function": 3,
-     "Integration of Typical Irrational Functions": 1
+     "Finding f(x) or Constants From a Given Integral": 1,
+     "Integrals by Standard Formulae and Algebraic Simplification": 4,
+     "Integrals of 1/(a + b sin x + c cos x) Type": 1,
+     "Integration by Parts": 2,
+     "Irrational Functions and Taking a Power of x Common": 2,
+     "Partial Fractions": 4,
+     "Powers and Products of Trigonometric Functions": 1,
+     "Quadratic in the Denominator or Under a Root": 4,
+     "Substitution: Algebraic Functions": 1,
+     "Substitution: Trigonometric, Exponential and Logarithmic Functions": 5,
+     "The Form ∫eˣ[f(x) + f'(x)]dx": 4
     },
     "by_year": {
      "2017": 3,
@@ -43754,41 +44200,71 @@
     },
     "questions": 29,
     "topics_lv": {
-     "Elementary Integration": {
+     "Finding f(x) or Constants From a Given Integral": {
+      "L1": 1,
+      "L2": 0,
+      "L3": 0,
+      "n": 1
+     },
+     "Integrals by Standard Formulae and Algebraic Simplification": {
       "L1": 1,
       "L2": 3,
       "L3": 0,
       "n": 4
      },
-     "Integration by Partial Fractions": {
+     "Integrals of 1/(a + b sin x + c cos x) Type": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Integration by Parts": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
+     },
+     "Irrational Functions and Taking a Power of x Common": {
+      "L1": 1,
+      "L2": 1,
+      "L3": 0,
+      "n": 2
+     },
+     "Partial Fractions": {
       "L1": 2,
       "L2": 2,
       "L3": 0,
       "n": 4
      },
-     "Integration by Parts": {
-      "L1": 3,
-      "L2": 4,
-      "L3": 0,
-      "n": 7
-     },
-     "Integration by Substitution": {
-      "L1": 5,
-      "L2": 5,
-      "L3": 0,
-      "n": 10
-     },
-     "Integration of Functions Which Involve Quadratic Function": {
-      "L1": 0,
-      "L2": 3,
-      "L3": 0,
-      "n": 3
-     },
-     "Integration of Typical Irrational Functions": {
+     "Powers and Products of Trigonometric Functions": {
       "L1": 1,
       "L2": 0,
       "L3": 0,
       "n": 1
+     },
+     "Quadratic in the Denominator or Under a Root": {
+      "L1": 0,
+      "L2": 4,
+      "L3": 0,
+      "n": 4
+     },
+     "Substitution: Algebraic Functions": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Substitution: Trigonometric, Exponential and Logarithmic Functions": {
+      "L1": 4,
+      "L2": 1,
+      "L3": 0,
+      "n": 5
+     },
+     "The Form ∫eˣ[f(x) + f'(x)]dx": {
+      "L1": 2,
+      "L2": 2,
+      "L3": 0,
+      "n": 4
      }
     }
    },
@@ -43920,11 +44396,12 @@
      "L3": 0
     },
     "by_topic": {
-     "Applications of Differential Equations": 4,
-     "General Form of Variable Separation": 1,
-     "Introduction to Differential Equations": 8,
-     "Solution of Differential Equations Using Variable Separation Method": 5,
-     "Solution of Linear Differential Equations": 8
+     "Equations Reducible to Variables Separable (dy/dx = f(ax + by + c))": 1,
+     "Finding a Curve From Its Slope or Tangent": 4,
+     "Linear Equations in x (dx/dy + Px = Q)": 1,
+     "Linear Equations in y": 7,
+     "Order and Degree": 8,
+     "Variables Separable": 5
     },
     "by_year": {
      "2017": 3,
@@ -44002,35 +44479,41 @@
     },
     "questions": 26,
     "topics_lv": {
-     "Applications of Differential Equations": {
-      "L1": 0,
-      "L2": 4,
-      "L3": 0,
-      "n": 4
-     },
-     "General Form of Variable Separation": {
+     "Equations Reducible to Variables Separable (dy/dx = f(ax + by + c))": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Introduction to Differential Equations": {
+     "Finding a Curve From Its Slope or Tangent": {
+      "L1": 0,
+      "L2": 4,
+      "L3": 0,
+      "n": 4
+     },
+     "Linear Equations in x (dx/dy + Px = Q)": {
+      "L1": 1,
+      "L2": 0,
+      "L3": 0,
+      "n": 1
+     },
+     "Linear Equations in y": {
+      "L1": 6,
+      "L2": 1,
+      "L3": 0,
+      "n": 7
+     },
+     "Order and Degree": {
       "L1": 8,
       "L2": 0,
       "L3": 0,
       "n": 8
      },
-     "Solution of Differential Equations Using Variable Separation Method": {
+     "Variables Separable": {
       "L1": 5,
       "L2": 0,
       "L3": 0,
       "n": 5
-     },
-     "Solution of Linear Differential Equations": {
-      "L1": 7,
-      "L2": 1,
-      "L3": 0,
-      "n": 8
      }
     }
    },
@@ -48411,18 +48894,18 @@
      "L3": 6
     },
     "by_topic": {
-     "Conditional Identities": 4,
-     "General Solution of Some Standard Equations": 13,
-     "Graph and Other Useful Data of Trigonometric Functions": 1,
-     "Problems Based on Extreme Values of Functions": 15,
-     "Some Important Results and Their Applications": 20,
-     "Transformation Formulae": 11,
-     "Trigonometric Equations: Introduction": 3,
-     "Trigonometric Functions of Any Angle": 2,
-     "Trigonometric Ratios for Compound Angles": 25,
-     "Trigonometric Ratios of Allied Angles": 9,
-     "Trigonometric Ratios of Multiple and Sub-multiple Angles": 17,
-     "Values of Trigonometric Ratios of Standard Angles": 8
+     "Allied Angles": 9,
+     "Conditional Identities (A + B + C = π)": 4,
+     "Degree and Radian Measure, Arc Length and Sector": 2,
+     "Double, Triple and Half Angles": 26,
+     "General Solution of Trigonometric Equations": 3,
+     "Greatest and Least Values of Trigonometric Expressions": 16,
+     "Identities Between sin, cos, tan and Finding One Ratio From Another": 14,
+     "Number and Sum of Solutions in a Given Interval": 9,
+     "Product and Sum Series of Sines and Cosines (Angles in A.P. or G.P.)": 3,
+     "Signs, Values and Graphs of Trigonometric Functions": 1,
+     "Sum and Difference of Angles": 25,
+     "Sum to Product and Product to Sum Formulae": 16
     },
     "by_year": {
      "2020": 20,
@@ -48479,77 +48962,77 @@
     },
     "questions": 128,
     "topics_lv": {
-     "Conditional Identities": {
+     "Allied Angles": {
+      "L1": 6,
+      "L2": 3,
+      "L3": 0,
+      "n": 9
+     },
+     "Conditional Identities (A + B + C = π)": {
       "L1": 1,
       "L2": 3,
       "L3": 0,
       "n": 4
      },
-     "General Solution of Some Standard Equations": {
-      "L1": 2,
+     "Degree and Radian Measure, Arc Length and Sector": {
+      "L1": 1,
+      "L2": 1,
+      "L3": 0,
+      "n": 2
+     },
+     "Double, Triple and Half Angles": {
+      "L1": 5,
+      "L2": 18,
+      "L3": 3,
+      "n": 26
+     },
+     "General Solution of Trigonometric Equations": {
+      "L1": 0,
+      "L2": 3,
+      "L3": 0,
+      "n": 3
+     },
+     "Greatest and Least Values of Trigonometric Expressions": {
+      "L1": 7,
+      "L2": 8,
+      "L3": 1,
+      "n": 16
+     },
+     "Identities Between sin, cos, tan and Finding One Ratio From Another": {
+      "L1": 3,
       "L2": 11,
       "L3": 0,
-      "n": 13
+      "n": 14
      },
-     "Graph and Other Useful Data of Trigonometric Functions": {
+     "Number and Sum of Solutions in a Given Interval": {
+      "L1": 1,
+      "L2": 8,
+      "L3": 0,
+      "n": 9
+     },
+     "Product and Sum Series of Sines and Cosines (Angles in A.P. or G.P.)": {
+      "L1": 0,
+      "L2": 3,
+      "L3": 0,
+      "n": 3
+     },
+     "Signs, Values and Graphs of Trigonometric Functions": {
       "L1": 1,
       "L2": 0,
       "L3": 0,
       "n": 1
      },
-     "Problems Based on Extreme Values of Functions": {
+     "Sum and Difference of Angles": {
       "L1": 6,
-      "L2": 8,
-      "L3": 1,
-      "n": 15
-     },
-     "Some Important Results and Their Applications": {
-      "L1": 1,
       "L2": 19,
       "L3": 0,
-      "n": 20
-     },
-     "Transformation Formulae": {
-      "L1": 3,
-      "L2": 8,
-      "L3": 0,
-      "n": 11
-     },
-     "Trigonometric Equations: Introduction": {
-      "L1": 0,
-      "L2": 1,
-      "L3": 2,
-      "n": 3
-     },
-     "Trigonometric Functions of Any Angle": {
-      "L1": 2,
-      "L2": 0,
-      "L3": 0,
-      "n": 2
-     },
-     "Trigonometric Ratios for Compound Angles": {
-      "L1": 6,
-      "L2": 18,
-      "L3": 1,
       "n": 25
      },
-     "Trigonometric Ratios of Allied Angles": {
-      "L1": 7,
-      "L2": 2,
-      "L3": 0,
-      "n": 9
-     },
-     "Trigonometric Ratios of Multiple and Sub-multiple Angles": {
+     "Sum to Product and Product to Sum Formulae": {
       "L1": 3,
-      "L2": 13,
-      "L3": 1,
-      "n": 17
-     },
-     "Values of Trigonometric Ratios of Standard Angles": {
-      "L1": 2,
-      "L2": 5,
-      "L3": 1,
-      "n": 8
+      "L2": 11,
+      "L3": 2,
+      "n": 16
      }
     }
    },
@@ -48837,13 +49320,16 @@
      "L3": 0
     },
     "by_topic": {
-     "Arithmetic Progression (A.P.)": 31,
-     "Geometric Progression (G.P.)": 16,
-     "Harmonic Progression (H.P.)": 11,
-     "Mixed Algebra and Number Problems": 1,
-     "Properties of A.M. ,G.M. and H.M. of Two Positive Real Numbers": 6,
-     "Sum of Series by Method of Difference": 2,
-     "Sum of Some Special Series": 1
+     "A.M. ≥ G.M. Inequality and Its Use for Maximum and Minimum": 1,
+     "Arithmetico-Geometric Series": 1,
+     "Common Terms of Two A.P.s and Sums of Selected Integers": 1,
+     "Harmonic Progression": 12,
+     "Inserting Arithmetic, Geometric and Harmonic Means": 5,
+     "Problems Joining A.P. and G.P.": 7,
+     "Properties of an A.P. and Choosing Terms": 6,
+     "Telescoping Series (Method of Differences, Partial Fractions)": 2,
+     "nth Term and Finite Sum of a G.P.": 13,
+     "nth Term and Sum of an A.P.": 20
     },
     "by_year": {
      "2020": 1,
@@ -48900,47 +49386,65 @@
     },
     "questions": 68,
     "topics_lv": {
-     "Arithmetic Progression (A.P.)": {
-      "L1": 5,
-      "L2": 26,
-      "L3": 0,
-      "n": 31
-     },
-     "Geometric Progression (G.P.)": {
-      "L1": 3,
-      "L2": 13,
-      "L3": 0,
-      "n": 16
-     },
-     "Harmonic Progression (H.P.)": {
+     "A.M. ≥ G.M. Inequality and Its Use for Maximum and Minimum": {
       "L1": 1,
-      "L2": 10,
+      "L2": 0,
       "L3": 0,
-      "n": 11
+      "n": 1
      },
-     "Mixed Algebra and Number Problems": {
+     "Arithmetico-Geometric Series": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Properties of A.M. ,G.M. and H.M. of Two Positive Real Numbers": {
+     "Common Terms of Two A.P.s and Sums of Selected Integers": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Harmonic Progression": {
+      "L1": 1,
+      "L2": 11,
+      "L3": 0,
+      "n": 12
+     },
+     "Inserting Arithmetic, Geometric and Harmonic Means": {
+      "L1": 0,
+      "L2": 5,
+      "L3": 0,
+      "n": 5
+     },
+     "Problems Joining A.P. and G.P.": {
+      "L1": 1,
+      "L2": 6,
+      "L3": 0,
+      "n": 7
+     },
+     "Properties of an A.P. and Choosing Terms": {
       "L1": 1,
       "L2": 5,
       "L3": 0,
       "n": 6
      },
-     "Sum of Series by Method of Difference": {
+     "Telescoping Series (Method of Differences, Partial Fractions)": {
       "L1": 0,
       "L2": 2,
       "L3": 0,
       "n": 2
      },
-     "Sum of Some Special Series": {
-      "L1": 0,
-      "L2": 1,
+     "nth Term and Finite Sum of a G.P.": {
+      "L1": 3,
+      "L2": 10,
       "L3": 0,
-      "n": 1
+      "n": 13
+     },
+     "nth Term and Sum of an A.P.": {
+      "L1": 3,
+      "L2": 17,
+      "L3": 0,
+      "n": 20
      }
     }
    },
@@ -50131,12 +50635,16 @@
      "L3": 0
     },
     "by_topic": {
-     "Elementary Integration": 6,
-     "Integration by Partial Fractions": 2,
-     "Integration by Parts": 4,
-     "Integration by Substitution": 13,
-     "Integration of Functions Which Involve Quadratic Function": 2,
-     "Integration of Typical Irrational Functions": 2
+     "Integrals by Standard Formulae and Algebraic Simplification": 8,
+     "Integrals of 1/(a + b sin x + c cos x) Type": 2,
+     "Integration by Parts": 3,
+     "Irrational Functions and Taking a Power of x Common": 3,
+     "Partial Fractions": 3,
+     "Powers and Products of Trigonometric Functions": 1,
+     "Quadratic in the Denominator or Under a Root": 2,
+     "Substitution: Algebraic Functions": 1,
+     "Substitution: Trigonometric, Exponential and Logarithmic Functions": 5,
+     "The Form ∫eˣ[f(x) + f'(x)]dx": 1
     },
     "by_year": {
      "2020": 4,
@@ -50186,13 +50694,13 @@
     },
     "questions": 29,
     "topics_lv": {
-     "Elementary Integration": {
-      "L1": 3,
-      "L2": 3,
+     "Integrals by Standard Formulae and Algebraic Simplification": {
+      "L1": 4,
+      "L2": 4,
       "L3": 0,
-      "n": 6
+      "n": 8
      },
-     "Integration by Partial Fractions": {
+     "Integrals of 1/(a + b sin x + c cos x) Type": {
       "L1": 0,
       "L2": 2,
       "L3": 0,
@@ -50200,27 +50708,51 @@
      },
      "Integration by Parts": {
       "L1": 0,
-      "L2": 4,
+      "L2": 3,
       "L3": 0,
-      "n": 4
+      "n": 3
      },
-     "Integration by Substitution": {
-      "L1": 2,
-      "L2": 11,
+     "Irrational Functions and Taking a Power of x Common": {
+      "L1": 0,
+      "L2": 3,
       "L3": 0,
-      "n": 13
+      "n": 3
      },
-     "Integration of Functions Which Involve Quadratic Function": {
+     "Partial Fractions": {
+      "L1": 1,
+      "L2": 2,
+      "L3": 0,
+      "n": 3
+     },
+     "Powers and Products of Trigonometric Functions": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Quadratic in the Denominator or Under a Root": {
       "L1": 0,
       "L2": 2,
       "L3": 0,
       "n": 2
      },
-     "Integration of Typical Irrational Functions": {
+     "Substitution: Algebraic Functions": {
       "L1": 0,
-      "L2": 2,
+      "L2": 1,
       "L3": 0,
-      "n": 2
+      "n": 1
+     },
+     "Substitution: Trigonometric, Exponential and Logarithmic Functions": {
+      "L1": 0,
+      "L2": 5,
+      "L3": 0,
+      "n": 5
+     },
+     "The Form ∫eˣ[f(x) + f'(x)]dx": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
      }
     }
    },
@@ -50345,12 +50877,14 @@
      "L3": 0
     },
     "by_topic": {
-     "Applications of Differential Equations": 1,
-     "General Form of Variable Separation": 3,
-     "Growth and Decay Models": 1,
-     "Introduction to Differential Equations": 22,
-     "Solution of Differential Equations Using Variable Separation Method": 13,
-     "Solution of Linear Differential Equations": 1
+     "Equations Reducible to Variables Separable (dy/dx = f(ax + by + c))": 2,
+     "Exact Differentials (Solving by Inspection)": 1,
+     "Finding a Curve From Its Slope or Tangent": 1,
+     "Forming a Differential Equation": 8,
+     "Growth, Decay, Cooling and Mixing Problems": 2,
+     "Linear Equations in x (dx/dy + Px = Q)": 1,
+     "Order and Degree": 14,
+     "Variables Separable": 12
     },
     "by_year": {
      "2020": 4,
@@ -50407,41 +50941,53 @@
     },
     "questions": 41,
     "topics_lv": {
-     "Applications of Differential Equations": {
+     "Equations Reducible to Variables Separable (dy/dx = f(ax + by + c))": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
+     },
+     "Exact Differentials (Solving by Inspection)": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Finding a Curve From Its Slope or Tangent": {
       "L1": 1,
       "L2": 0,
       "L3": 0,
       "n": 1
      },
-     "General Form of Variable Separation": {
-      "L1": 0,
+     "Forming a Differential Equation": {
+      "L1": 5,
       "L2": 3,
       "L3": 0,
-      "n": 3
+      "n": 8
      },
-     "Growth and Decay Models": {
+     "Growth, Decay, Cooling and Mixing Problems": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
+     },
+     "Linear Equations in x (dx/dy + Px = Q)": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Introduction to Differential Equations": {
-      "L1": 13,
-      "L2": 9,
-      "L3": 0,
-      "n": 22
-     },
-     "Solution of Differential Equations Using Variable Separation Method": {
-      "L1": 7,
+     "Order and Degree": {
+      "L1": 8,
       "L2": 6,
       "L3": 0,
-      "n": 13
+      "n": 14
      },
-     "Solution of Linear Differential Equations": {
-      "L1": 0,
-      "L2": 1,
+     "Variables Separable": {
+      "L1": 7,
+      "L2": 5,
       "L3": 0,
-      "n": 1
+      "n": 12
      }
     }
    },
@@ -52478,6 +53024,61 @@
     "L2": 20,
     "L3": 6
    },
+   "JEE-11M3.10": {
+    "L1": 3,
+    "L2": 9,
+    "L3": 4
+   },
+   "JEE-11M3.11": {
+    "L1": 0,
+    "L2": 5,
+    "L3": 0
+   },
+   "JEE-11M3.12": {
+    "L1": 0,
+    "L2": 40,
+    "L3": 16
+   },
+   "JEE-11M3.13": {
+    "L1": 0,
+    "L2": 8,
+    "L3": 3
+   },
+   "JEE-11M3.14": {
+    "L1": 0,
+    "L2": 1,
+    "L3": 0
+   },
+   "JEE-11M3.3": {
+    "L1": 0,
+    "L2": 1,
+    "L3": 0
+   },
+   "JEE-11M3.4": {
+    "L1": 2,
+    "L2": 10,
+    "L3": 0
+   },
+   "JEE-11M3.5": {
+    "L1": 0,
+    "L2": 14,
+    "L3": 1
+   },
+   "JEE-11M3.6": {
+    "L1": 0,
+    "L2": 5,
+    "L3": 1
+   },
+   "JEE-11M3.7": {
+    "L1": 0,
+    "L2": 12,
+    "L3": 2
+   },
+   "JEE-11M3.8": {
+    "L1": 0,
+    "L2": 12,
+    "L3": 6
+   },
    "JEE-11M4.1": {
     "L1": 1,
     "L2": 10,
@@ -52537,6 +53138,76 @@
     "L1": 0,
     "L2": 8,
     "L3": 1
+   },
+   "JEE-11M6.1": {
+    "L1": 18,
+    "L2": 45,
+    "L3": 5
+   },
+   "JEE-11M6.10": {
+    "L1": 0,
+    "L2": 10,
+    "L3": 10
+   },
+   "JEE-11M6.11": {
+    "L1": 7,
+    "L2": 24,
+    "L3": 7
+   },
+   "JEE-11M6.12": {
+    "L1": 1,
+    "L2": 31,
+    "L3": 8
+   },
+   "JEE-11M6.13": {
+    "L1": 0,
+    "L2": 2,
+    "L3": 5
+   },
+   "JEE-11M6.14": {
+    "L1": 0,
+    "L2": 2,
+    "L3": 8
+   },
+   "JEE-11M6.2": {
+    "L1": 4,
+    "L2": 7,
+    "L3": 1
+   },
+   "JEE-11M6.3": {
+    "L1": 1,
+    "L2": 14,
+    "L3": 2
+   },
+   "JEE-11M6.4": {
+    "L1": 6,
+    "L2": 37,
+    "L3": 7
+   },
+   "JEE-11M6.5": {
+    "L1": 2,
+    "L2": 13,
+    "L3": 2
+   },
+   "JEE-11M6.6": {
+    "L1": 2,
+    "L2": 21,
+    "L3": 5
+   },
+   "JEE-11M6.7": {
+    "L1": 0,
+    "L2": 3,
+    "L3": 2
+   },
+   "JEE-11M6.8": {
+    "L1": 2,
+    "L2": 5,
+    "L3": 2
+   },
+   "JEE-11M6.9": {
+    "L1": 0,
+    "L2": 9,
+    "L3": 3
    },
    "JEE-11M9.1": {
     "L1": 0,
@@ -52803,6 +53474,131 @@
     "L2": 4,
     "L3": 1
    },
+   "JEE-12M19.1": {
+    "L1": 0,
+    "L2": 4,
+    "L3": 0
+   },
+   "JEE-12M19.10": {
+    "L1": 1,
+    "L2": 14,
+    "L3": 10
+   },
+   "JEE-12M19.11": {
+    "L1": 0,
+    "L2": 1,
+    "L3": 1
+   },
+   "JEE-12M19.12": {
+    "L1": 0,
+    "L2": 3,
+    "L3": 0
+   },
+   "JEE-12M19.2": {
+    "L1": 0,
+    "L2": 5,
+    "L3": 1
+   },
+   "JEE-12M19.3": {
+    "L1": 0,
+    "L2": 9,
+    "L3": 12
+   },
+   "JEE-12M19.4": {
+    "L1": 0,
+    "L2": 1,
+    "L3": 2
+   },
+   "JEE-12M19.5": {
+    "L1": 0,
+    "L2": 3,
+    "L3": 0
+   },
+   "JEE-12M19.6": {
+    "L1": 0,
+    "L2": 3,
+    "L3": 3
+   },
+   "JEE-12M19.7": {
+    "L1": 0,
+    "L2": 4,
+    "L3": 1
+   },
+   "JEE-12M19.8": {
+    "L1": 0,
+    "L2": 7,
+    "L3": 6
+   },
+   "JEE-12M19.9": {
+    "L1": 0,
+    "L2": 6,
+    "L3": 2
+   },
+   "JEE-12M21.1": {
+    "L1": 0,
+    "L2": 1,
+    "L3": 0
+   },
+   "JEE-12M21.10": {
+    "L1": 1,
+    "L2": 0,
+    "L3": 6
+   },
+   "JEE-12M21.11": {
+    "L1": 2,
+    "L2": 11,
+    "L3": 6
+   },
+   "JEE-12M21.12": {
+    "L1": 2,
+    "L2": 4,
+    "L3": 0
+   },
+   "JEE-12M21.13": {
+    "L1": 0,
+    "L2": 16,
+    "L3": 2
+   },
+   "JEE-12M21.2": {
+    "L1": 0,
+    "L2": 11,
+    "L3": 0
+   },
+   "JEE-12M21.3": {
+    "L1": 2,
+    "L2": 37,
+    "L3": 7
+   },
+   "JEE-12M21.4": {
+    "L1": 0,
+    "L2": 3,
+    "L3": 4
+   },
+   "JEE-12M21.5": {
+    "L1": 0,
+    "L2": 22,
+    "L3": 7
+   },
+   "JEE-12M21.6": {
+    "L1": 0,
+    "L2": 0,
+    "L3": 7
+   },
+   "JEE-12M21.7": {
+    "L1": 4,
+    "L2": 70,
+    "L3": 27
+   },
+   "JEE-12M21.8": {
+    "L1": 0,
+    "L2": 13,
+    "L3": 2
+   },
+   "JEE-12M21.9": {
+    "L1": 0,
+    "L2": 7,
+    "L3": 4
+   },
    "JEE-12M22.1": {
     "L1": 1,
     "L2": 3,
@@ -53048,61 +53844,6 @@
     "L2": 2,
     "L3": 0
    },
-   "JM-11M3.10": {
-    "L1": 0,
-    "L2": 4,
-    "L3": 2
-   },
-   "JM-11M3.11": {
-    "L1": 0,
-    "L2": 9,
-    "L3": 1
-   },
-   "JM-11M3.12": {
-    "L1": 0,
-    "L2": 4,
-    "L3": 0
-   },
-   "JM-11M3.14": {
-    "L1": 1,
-    "L2": 16,
-    "L3": 3
-   },
-   "JM-11M3.16": {
-    "L1": 0,
-    "L2": 14,
-    "L3": 6
-   },
-   "JM-11M3.17": {
-    "L1": 0,
-    "L2": 36,
-    "L3": 11
-   },
-   "JM-11M3.18": {
-    "L1": 3,
-    "L2": 10,
-    "L3": 4
-   },
-   "JM-11M3.19": {
-    "L1": 0,
-    "L2": 4,
-    "L3": 1
-   },
-   "JM-11M3.5": {
-    "L1": 1,
-    "L2": 0,
-    "L3": 0
-   },
-   "JM-11M3.8": {
-    "L1": 0,
-    "L2": 2,
-    "L3": 1
-   },
-   "JM-11M3.9": {
-    "L1": 0,
-    "L2": 18,
-    "L3": 4
-   },
    "JM-11M5.10": {
     "L1": 1,
     "L2": 4,
@@ -53182,46 +53923,6 @@
     "L1": 2,
     "L2": 12,
     "L3": 5
-   },
-   "JM-11M6.2": {
-    "L1": 0,
-    "L2": 1,
-    "L3": 3
-   },
-   "JM-11M6.3": {
-    "L1": 24,
-    "L2": 77,
-    "L3": 11
-   },
-   "JM-11M6.4": {
-    "L1": 10,
-    "L2": 62,
-    "L3": 10
-   },
-   "JM-11M6.5": {
-    "L1": 0,
-    "L2": 2,
-    "L3": 2
-   },
-   "JM-11M6.6": {
-    "L1": 1,
-    "L2": 13,
-    "L3": 6
-   },
-   "JM-11M6.7": {
-    "L1": 7,
-    "L2": 23,
-    "L3": 6
-   },
-   "JM-11M6.8": {
-    "L1": 1,
-    "L2": 30,
-    "L3": 9
-   },
-   "JM-11M6.9": {
-    "L1": 0,
-    "L2": 15,
-    "L3": 20
    },
    "JM-11M7.2": {
     "L1": 2,
@@ -53483,36 +54184,6 @@
     "L2": 1,
     "L3": 0
    },
-   "JM-12M19.2": {
-    "L1": 0,
-    "L2": 5,
-    "L3": 0
-   },
-   "JM-12M19.3": {
-    "L1": 0,
-    "L2": 25,
-    "L3": 27
-   },
-   "JM-12M19.4": {
-    "L1": 0,
-    "L2": 3,
-    "L3": 2
-   },
-   "JM-12M19.5": {
-    "L1": 0,
-    "L2": 12,
-    "L3": 6
-   },
-   "JM-12M19.6": {
-    "L1": 1,
-    "L2": 9,
-    "L3": 2
-   },
-   "JM-12M19.7": {
-    "L1": 0,
-    "L2": 6,
-    "L3": 1
-   },
    "JM-12M20.1": {
     "L1": 3,
     "L2": 62,
@@ -53552,41 +54223,6 @@
     "L1": 3,
     "L2": 19,
     "L3": 5
-   },
-   "JM-12M21.1": {
-    "L1": 0,
-    "L2": 12,
-    "L3": 0
-   },
-   "JM-12M21.2": {
-    "L1": 4,
-    "L2": 47,
-    "L3": 7
-   },
-   "JM-12M21.3": {
-    "L1": 0,
-    "L2": 22,
-    "L3": 14
-   },
-   "JM-12M21.4": {
-    "L1": 4,
-    "L2": 100,
-    "L3": 31
-   },
-   "JM-12M21.5": {
-    "L1": 0,
-    "L2": 5,
-    "L3": 14
-   },
-   "JM-12M21.6": {
-    "L1": 2,
-    "L2": 5,
-    "L3": 6
-   },
-   "JM-12M21.B": {
-    "L1": 1,
-    "L2": 4,
-    "L3": 0
    },
    "JM-12M24.10": {
     "L1": 14,
