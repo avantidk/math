@@ -266,7 +266,28 @@
      Works on the stored text (formulas as \( \) / \[ \]), so the lists, the reports, the public pages and the PDF all share it. */
   function lines(raw) {
     const s = String(raw == null ? '' : raw); if (!s) return s;
-    const F = [], K = '\ue000', t = s.replace(/\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]|\{\{[a-z]+(?::[a-z0-9-]+)?\}\}|<\/?[a-z][^<>\n]*>/g, m => { F.push(m); return K; });
+    const F = [], K = '\ue000', t0 = s.replace(/\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]|\{\{[a-z]+(?::[a-z0-9-]+)?\}\}|<\/?[a-z][^<>\n]*>/g, m => { F.push(m); return m[0] === '\\' ? K : '\ue010'; }), t = t0;
+    /* the fixed phrases of a solution as signs (owner: "more mathematical language, less English"); the formulas and their order are never touched */
+    let at = 0;
+    function signs(l) {
+      const ks = []; for (const c of l) if (c === K || c === '\ue010') ks.push(at++);
+      if (/^\s*(\**|\ue010)(Note|Remark)\b/i.test(l)) return l;
+      const rel = n => /=|<|>|\\(le|ge|lt|gt|ne|neq|leq|geq|leqslant|geqslant|in|notin|equiv|parallel|perp|subset|subseteq|to|approx|mid|nmid)(?![A-Za-z])/.test(F[ks[n]] || ''), nth = (o, x) => (x.slice(0, o).match(/[\ue000\ue010]/g) || []).length;
+      const open = x => (x.match(/\(/g) || []).length > (x.match(/\)/g) || []).length || (x.match(/\*\*/g) || []).length % 2;
+      l = l.replace(/\b(Hence|Thus|So|Therefore|Then|Now|Also|Here|Similarly),? we (?:have|get|obtain|find)(?: that)?:? (?=\ue000)/g, '$1 ').replace(/^(\s*)We (?:have|get|obtain|know that|find that) (?=\ue000)/, '$1');
+      const m = /^(?:Since|Because|As) ([^,]+), (?:then |so |it follows that |we (?:have|get|obtain|see|find|conclude)(?: that)? )?(.+)$/.exec(l);
+      if (m && !open(m[1]) && m[1][0] === K) {
+        const n = nth(m[1].length, m[1]), words = /\b(is|are|has|have|lies|lie|passes|pass|divides|touches|meets|must|does|do|can|cannot|satisfies|increases|decreases|contains)\b/.test(m[1]), list = m[2][0] === K && (!rel(n) || /^\ue000(,| and \ue000[ ,]+(is|are|has|have)\b)/.test(m[2]) && !words);
+        if ((words || rel(n - 1) && /^\ue000( and \ue000| for \ue000)?$/.test(m[1])) && !list && !/^(and|or|where|which|while|but|with|for|not)\b/.test(m[2])) l = '\ue003' + m[1] + '\n\ue002' + m[2];
+      }
+      l = l.replace(/^(\s*)(?:By |On )?[Ss]ubstituting (?=\ue000)/, '$1Put ').replace(/^(\s*Put \ue000) into (?=\ue000)/, '$1 in ');
+      l = l.replace(/,? (?:which|this) (?:gives|yields|implies|means)(?: that)?:? (?=\ue000)|, (?:giving|yielding) (?=\ue000)|(?<=\ue000)(?: \([^()]*\))? (?:gives|yields|implies)(?: that)?:? (?=\ue000)|,? (?:that is|i\.e\.),? (?=\ue000)/g, (x, o, all) => { const pre = all.slice(0, o); if (open(pre) || !rel(nth(o + x.length, all)) || !pre.trim() || /\b(and|or|if|when|only|both|where|what|that)\s*$/i.test(pre)) return x; const br = /^ \([^()]*\)/.exec(x); return (br ? br[0] : '') + '\n\ue001'; });
+      l = l.replace(/^(\s*)(?:This|It|That) (?:gives|yields|implies|means)(?: that)?:? (?=\ue000)/, '$1\ue001');
+      l = l.replace(/^((?:Solving|Adding|Subtracting|Comparing|Equating|Simplifying|Squaring|Integrating|Differentiating|Expanding|Multiplying|Dividing|Eliminating|Rationalising|Cancelling|Factorising)\b[^,;:]*?),? (?:gives|yields|we (?:get|have|obtain|find)):? (?=\ue000)/, (x, a) => (open(a) ? x : a + ': '));
+      l = l.replace(/^((?:From|By|Using|For|When|At|If|Put|Let|On|In|With|Hence|Then|Now|Again)\b[^,;:]*), we (?:have|get|obtain|find)(?: that)?:? (?=\ue000)/, (x, a) => (open(a) ? x : a + ': '));
+      l = l.replace(/(?<=\ue000),? for (?:all|every|each|any) (?=\ue000)/g, (x, o, all) => (/^\\\(/.test(F[ks[nth(o + x.length, all)]] || '') && rel(nth(o, all) - 1) ? ' \ue004' : x));
+      return l.replace(/(?<=\ue000) is perpendicular to (?=\ue000)/g, ' \\(\\perp\\) ').replace(/(?<=\ue000) is parallel to (?=\ue000)/g, ' \\(\\parallel\\) ').replace(/(?<=\ue000),? if and only if (?=\ue000)/g, ' \\(\\Leftrightarrow\\) ');
+    }
     const out = t.split('\n').map(l => {
       if (/^\s*(\**|<b>)(Note|Remark)\b/i.test(l)) return l;
       let d = 0, b = 0, r = '';
@@ -276,19 +297,19 @@
         if (c === '(') d++; else if (c === ')') d = Math.max(0, d - 1);
         if (!d && !b) {
           let m;
-          if (/[.;]/.test(c) && (m = /^\s+(?=(\*\*)?[A-Z(\[\ue000∴⇒])/.exec(aft)) && !(c === ';' && !/^\s+(Hence|So|Thus|Therefore)\b/.test(aft))
+          if (/[.;]/.test(c) && (m = /^\s+(?=(\*\*)?[A-Z(\[\ue000\ue010∴⇒])/.exec(aft)) && !(c === ';' && !/^\s+(Hence|So|Thus|Therefore)\b/.test(aft))
             && !(/(^|[\s(])(i\.e|e\.g|w\.r\.t|[A-Z](\.[A-Z])+|vs|viz|etc|Fig|No|Eq|Q|resp|Ex)$/.test(bef) || /^\s*([A-Za-z]|\(?[ivx]+|\d+)$/.test(bef))) { r += c + '\n'; i += m[0].length; continue; }
           if (c === ',' && (m = /^\s+(?:and )?so,? (?!that\b|on\b|far\b|many\b|much\b|long\b|also\b|called\b|as\b|is\b|are\b|does\b|do\b|it does\b)/.exec(aft))) { r += '\n\ue001'; i += m[0].length; continue; }
         }
         r += c;
       }
       return r;
-    }).join('\n').replace(/(^|\n)(?:So|Thus|Therefore|Consequently),? (?=[A-Za-z\ue000])(?!that\b|far\b|on\b|many\b|much\b)/g, '$1\ue002');
+    }).join('\n').split('\n').map(signs).join('\n').replace(/(^|\n)(?:So|Thus|Therefore|Consequently),? (?=[A-Za-z\ue000\ue010])(?!that\b|far\b|on\b|many\b|much\b)/g, '$1\ue002');
     let k = 0;
-    return out.replace(/([\ue001\ue002]?)\ue000|[\ue001\ue002]/g, (m, a) => {
-      const sg = x => x === '\ue001' ? '\\Rightarrow ' : x === '\ue002' ? '\\therefore ' : '';
-      if (m.indexOf(K) < 0) return '\\(' + sg(m) + '\\) ';
-      const f = F[k++]; if (a && !/^\\[([]/.test(f)) return '\\(' + sg(a) + '\\) ' + f; return a ? (/^\\[([]/.test(f) && !/^\\[([]\s*\\(Rightarrow|therefore|implies)/.test(f) ? f.slice(0, 2) + sg(a) + f.slice(2) : f) : f;
+    return out.replace(/([\ue001-\ue004]?)[\ue000\ue010]|[\ue001-\ue004]/g, (m, a) => {
+      const sg = x => x === '\ue001' ? '\\Rightarrow ' : x === '\ue002' ? '\\therefore ' : x === '\ue003' ? '\\because ' : x === '\ue004' ? '\\forall ' : '';
+      if (!/[\ue000\ue010]/.test(m)) return '\\(' + sg(m) + '\\) ';
+      const f = F[k++]; if (a && !/^\\[([]/.test(f)) return '\\(' + sg(a) + '\\) ' + f; return a ? (/^\\[([]/.test(f) && !/^\\[([]\s*\\(Rightarrow|therefore|because|forall|implies)/.test(f) ? f.slice(0, 2) + sg(a) + f.slice(2) : f) : f;
     });
   }
 
@@ -317,6 +338,12 @@
     /* a line without a label belongs to the part above it; what follows the last part belongs to it only in a solution (not the closing "Hence, option (B) is correct.") */
     let cur = null, end = false;
     return out.map((x, i) => { if (x) { if (!x.or) cur = x; return x; } if (!cur || (i > last && (!sol || end || (end = /^\s*(\**\s*(Note|Remark|Hints?)\b|Every student|(Hence|Therefore|So|Thus|∴),? .{0,40}(option|answer|correct|matching)|Ans)/i.test(txt[i]))))) return null; return { more: 1 }; });
+  }
+  /* the same plan for the Word and PowerPoint writer (admin/office.js in the bucket): text -> one row per line { s, labs, d, or, more }, or null when there is nothing to lay out */
+  function rows(raw, sol) {
+    const F = [], ls = String(raw == null ? '' : raw).replace(/\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]/g, m => { F.push(m); return '\ue000'; }).split('\n'), pl = plan(ls, sol); if (!pl) return null;
+    let k = 0; const back = s => s.replace(/\ue000/g, () => F[k++]);
+    return ls.map((l, i) => { const p = pl[i]; return p && p.or ? { or: 1, s: '' } : p && p.labs ? { labs: p.labs, d: p.d, orb: p.orb, s: back(l.slice(p.cut)) } : { more: !!(p && p.more), s: back(l) }; });
   }
   const QBOX = '.qp-q,.qp-s,.dl-fullq,.dl-sol,.ex-q,.pt-qt,.pt-rv-sol,.fp-q', isBr = n => n.nodeType === 1 && (n.tagName === 'BR' || n.classList.contains('pq-or') || n.classList.contains('av-or'));
   function parts(root, force) {
@@ -402,5 +429,5 @@
   window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { if (window.innerWidth === lastW) return; lastW = window.innerWidth; redo(); }, 250); });
   /* document.fonts says "loaded" also BEFORE the first formula has asked for its font: a formula measured then was too wide once the real font came in. Measure again after every font that arrives. */
   try { let f = null; document.fonts.addEventListener('loadingdone', () => { clearTimeout(f); f = setTimeout(redo, 60); }); } catch (e) { /* only a polish */ }
-  window.AvantiMathFit = Object.freeze({ fit, prose, lines, parts });
+  window.AvantiMathFit = Object.freeze({ fit, prose, lines, parts, rows });
 })();
