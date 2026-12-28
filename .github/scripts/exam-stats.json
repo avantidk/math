@@ -995,17 +995,17 @@
      "L3": 0
     },
     "by_topic": {
-     "Algebraic Operations With Complex Numbers": 2,
-     "Conjugate of a Complex Number": 1,
+     "Algebra of Complex Numbers: Real and Imaginary Parts": 2,
+     "Argument and Its Properties": 4,
+     "Conjugate and Its Properties": 1,
      "Cube Roots of Unity": 5,
-     "Geometrical Representation of Addition and Subtraction of Complex Numbers": 1,
-     "Geometry With Complex Numbers": 2,
-     "Integral Power of Iota (i)": 1,
-     "Properties of Arguments": 4,
-     "Properties of Modulus": 4,
-     "Solving Complex Equations": 2,
-     "Standard Loci in the Argand Plane": 3,
-     "The nth Root of Unity": 1
+     "Greatest and Least Value of |z| (Triangle Inequality)": 2,
+     "Locus: Straight Line and Circle": 4,
+     "Modulus and Its Properties": 2,
+     "Powers of i": 1,
+     "Quadratic Equations With Complex Coefficients or Roots": 2,
+     "Rotation and Triangles, Squares in the Argand Plane": 2,
+     "nth Roots of Unity": 1
     },
     "by_year": {
      "2002": 3,
@@ -1090,13 +1090,19 @@
     },
     "questions": 26,
     "topics_lv": {
-     "Algebraic Operations With Complex Numbers": {
+     "Algebra of Complex Numbers: Real and Imaginary Parts": {
       "L1": 0,
       "L2": 2,
       "L3": 0,
       "n": 2
      },
-     "Conjugate of a Complex Number": {
+     "Argument and Its Properties": {
+      "L1": 2,
+      "L2": 2,
+      "L3": 0,
+      "n": 4
+     },
+     "Conjugate and Its Properties": {
       "L1": 1,
       "L2": 0,
       "L3": 0,
@@ -1108,49 +1114,43 @@
       "L3": 0,
       "n": 5
      },
-     "Geometrical Representation of Addition and Subtraction of Complex Numbers": {
-      "L1": 1,
-      "L2": 0,
-      "L3": 0,
-      "n": 1
-     },
-     "Geometry With Complex Numbers": {
+     "Greatest and Least Value of |z| (Triangle Inequality)": {
       "L1": 1,
       "L2": 1,
       "L3": 0,
       "n": 2
      },
-     "Integral Power of Iota (i)": {
+     "Locus: Straight Line and Circle": {
+      "L1": 0,
+      "L2": 4,
+      "L3": 0,
+      "n": 4
+     },
+     "Modulus and Its Properties": {
+      "L1": 2,
+      "L2": 0,
+      "L3": 0,
+      "n": 2
+     },
+     "Powers of i": {
       "L1": 1,
       "L2": 0,
       "L3": 0,
       "n": 1
      },
-     "Properties of Arguments": {
-      "L1": 2,
-      "L2": 2,
-      "L3": 0,
-      "n": 4
-     },
-     "Properties of Modulus": {
-      "L1": 2,
-      "L2": 2,
-      "L3": 0,
-      "n": 4
-     },
-     "Solving Complex Equations": {
+     "Quadratic Equations With Complex Coefficients or Roots": {
       "L1": 0,
       "L2": 2,
       "L3": 0,
       "n": 2
      },
-     "Standard Loci in the Argand Plane": {
-      "L1": 0,
-      "L2": 3,
+     "Rotation and Triangles, Squares in the Argand Plane": {
+      "L1": 1,
+      "L2": 1,
       "L3": 0,
-      "n": 3
+      "n": 2
      },
-     "The nth Root of Unity": {
+     "nth Roots of Unity": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
@@ -1328,9 +1328,16 @@
      "L3": 0
     },
     "by_topic": {
-     "Combination": 8,
-     "Division and Distribution": 4,
-     "Permutation": 7
+     "Arranging Letters of a Word": 3,
+     "Circular Permutations": 2,
+     "Counting Functions, Subsets, Matrices and Grid Paths": 1,
+     "Counting Points, Lines, Triangles and Diagonals": 1,
+     "Distribution of Identical Objects and Integral Solutions": 3,
+     "Division Into Groups and Distribution of Distinct Objects": 1,
+     "Equations in nPr and nCr": 2,
+     "Rank of a Word in Dictionary Order": 1,
+     "Selecting With Repeated or Identical Objects; Number of Divisors": 1,
+     "Selections and Committees": 4
     },
     "by_year": {
      "2002": 1,
@@ -1415,23 +1422,65 @@
     },
     "questions": 19,
     "topics_lv": {
-     "Combination": {
-      "L1": 3,
-      "L2": 5,
+     "Arranging Letters of a Word": {
+      "L1": 0,
+      "L2": 3,
       "L3": 0,
-      "n": 8
+      "n": 3
      },
-     "Division and Distribution": {
-      "L1": 2,
+     "Circular Permutations": {
+      "L1": 0,
       "L2": 2,
       "L3": 0,
-      "n": 4
+      "n": 2
      },
-     "Permutation": {
-      "L1": 0,
-      "L2": 7,
+     "Counting Functions, Subsets, Matrices and Grid Paths": {
+      "L1": 1,
+      "L2": 0,
       "L3": 0,
-      "n": 7
+      "n": 1
+     },
+     "Counting Points, Lines, Triangles and Diagonals": {
+      "L1": 1,
+      "L2": 0,
+      "L3": 0,
+      "n": 1
+     },
+     "Distribution of Identical Objects and Integral Solutions": {
+      "L1": 1,
+      "L2": 2,
+      "L3": 0,
+      "n": 3
+     },
+     "Division Into Groups and Distribution of Distinct Objects": {
+      "L1": 1,
+      "L2": 0,
+      "L3": 0,
+      "n": 1
+     },
+     "Equations in nPr and nCr": {
+      "L1": 1,
+      "L2": 1,
+      "L3": 0,
+      "n": 2
+     },
+     "Rank of a Word in Dictionary Order": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Selecting With Repeated or Identical Objects; Number of Divisors": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Selections and Committees": {
+      "L1": 0,
+      "L2": 4,
+      "L3": 0,
+      "n": 4
      }
     }
    },
@@ -1442,13 +1491,16 @@
      "L3": 2
     },
     "by_topic": {
-     "Analysis of Binomial Expansion": 5,
-     "Applications of Binomial Expansion": 2,
-     "Binomial Theorem for Any Index": 5,
+     "Binomial Theorem for Any Index and Approximation": 5,
+     "Coefficient in a Product or Sum of Expansions": 4,
+     "Consecutive Terms or Coefficients in a Given Ratio, A.P. or G.P.": 2,
+     "General Term (Also From the End) and Coefficient of a Given Power": 1,
+     "Integral and Fractional Part of (a + √b)ⁿ": 1,
      "Mathematical Induction": 2,
-     "Properties of Binomial Coefficients": 2,
-     "Sum of Series": 6,
-     "Tips For Finding Coefficients of Required Terms": 4
+     "Middle Term": 2,
+     "Rational, Irrational and Integral Terms": 2,
+     "Remainder, Divisibility and Last Digits": 1,
+     "Sums of Series of Binomial Coefficients (Including Differentiation and Integration)": 6
     },
     "by_year": {
      "2002": 2,
@@ -1533,23 +1585,35 @@
     },
     "questions": 26,
     "topics_lv": {
-     "Analysis of Binomial Expansion": {
-      "L1": 3,
-      "L2": 1,
-      "L3": 1,
-      "n": 5
-     },
-     "Applications of Binomial Expansion": {
-      "L1": 0,
-      "L2": 2,
-      "L3": 0,
-      "n": 2
-     },
-     "Binomial Theorem for Any Index": {
+     "Binomial Theorem for Any Index and Approximation": {
       "L1": 1,
       "L2": 4,
       "L3": 0,
       "n": 5
+     },
+     "Coefficient in a Product or Sum of Expansions": {
+      "L1": 1,
+      "L2": 3,
+      "L3": 0,
+      "n": 4
+     },
+     "Consecutive Terms or Coefficients in a Given Ratio, A.P. or G.P.": {
+      "L1": 1,
+      "L2": 1,
+      "L3": 0,
+      "n": 2
+     },
+     "General Term (Also From the End) and Coefficient of a Given Power": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Integral and Fractional Part of (a + √b)ⁿ": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
      },
      "Mathematical Induction": {
       "L1": 1,
@@ -1557,23 +1621,29 @@
       "L3": 0,
       "n": 2
      },
-     "Properties of Binomial Coefficients": {
-      "L1": 0,
-      "L2": 1,
+     "Middle Term": {
+      "L1": 1,
+      "L2": 0,
       "L3": 1,
       "n": 2
      },
-     "Sum of Series": {
-      "L1": 0,
-      "L2": 6,
-      "L3": 0,
-      "n": 6
-     },
-     "Tips For Finding Coefficients of Required Terms": {
+     "Rational, Irrational and Integral Terms": {
       "L1": 1,
-      "L2": 3,
+      "L2": 1,
       "L3": 0,
-      "n": 4
+      "n": 2
+     },
+     "Remainder, Divisibility and Last Digits": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Sums of Series of Binomial Coefficients (Including Differentiation and Integration)": {
+      "L1": 0,
+      "L2": 5,
+      "L3": 1,
+      "n": 6
      }
     }
    },
@@ -3351,16 +3421,15 @@
      "L3": 1
     },
     "by_topic": {
-     "Addition Theorem of Probability": 2,
-     "Axiomatic Approach to Probability": 1,
-     "Binomial and Poisson Distributions": 9,
+     "Binomial Distribution": 5,
+     "Classical Probability by Counting: Numbers, Words, Selections": 7,
      "Conditional Probability": 4,
-     "Different Types of Events": 1,
+     "Events and Laws of Probability (Union, Intersection, Complement)": 4,
      "Independent Events": 4,
-     "Mathematical or Classical Definition of Probability": 7,
-     "Multiplication Theorem of Probability": 1,
-     "Random Variables and Probability Distributions": 1,
-     "Total Probability Theorem": 1
+     "Poisson and Normal Distribution": 2,
+     "Probability Distribution of a Random Variable": 1,
+     "Repeated Trials Until a Success; Games Between Players": 3,
+     "Total Probability": 1
     },
     "by_year": {
      "2002": 6,
@@ -3445,23 +3514,17 @@
     },
     "questions": 31,
     "topics_lv": {
-     "Addition Theorem of Probability": {
-      "L1": 2,
-      "L2": 0,
-      "L3": 0,
-      "n": 2
-     },
-     "Axiomatic Approach to Probability": {
-      "L1": 0,
+     "Binomial Distribution": {
+      "L1": 4,
       "L2": 1,
       "L3": 0,
-      "n": 1
+      "n": 5
      },
-     "Binomial and Poisson Distributions": {
-      "L1": 6,
-      "L2": 3,
-      "L3": 0,
-      "n": 9
+     "Classical Probability by Counting: Numbers, Words, Selections": {
+      "L1": 4,
+      "L2": 2,
+      "L3": 1,
+      "n": 7
      },
      "Conditional Probability": {
       "L1": 3,
@@ -3469,37 +3532,37 @@
       "L3": 0,
       "n": 4
      },
-     "Different Types of Events": {
-      "L1": 1,
-      "L2": 0,
-      "L3": 0,
-      "n": 1
-     },
-     "Independent Events": {
+     "Events and Laws of Probability (Union, Intersection, Complement)": {
       "L1": 3,
       "L2": 1,
       "L3": 0,
       "n": 4
      },
-     "Mathematical or Classical Definition of Probability": {
+     "Independent Events": {
       "L1": 4,
-      "L2": 2,
-      "L3": 1,
-      "n": 7
+      "L2": 0,
+      "L3": 0,
+      "n": 4
      },
-     "Multiplication Theorem of Probability": {
+     "Poisson and Normal Distribution": {
+      "L1": 2,
+      "L2": 0,
+      "L3": 0,
+      "n": 2
+     },
+     "Probability Distribution of a Random Variable": {
       "L1": 1,
       "L2": 0,
       "L3": 0,
       "n": 1
      },
-     "Random Variables and Probability Distributions": {
-      "L1": 1,
-      "L2": 0,
+     "Repeated Trials Until a Success; Games Between Players": {
+      "L1": 0,
+      "L2": 3,
       "L3": 0,
-      "n": 1
+      "n": 3
      },
-     "Total Probability Theorem": {
+     "Total Probability": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
@@ -6147,14 +6210,13 @@
      "L3": 0
     },
     "by_topic": {
-     "Addition Theorem of Probability": 9,
-     "Bayes’ Theorem": 46,
-     "Binomial and Poisson Distributions": 1,
+     "Bayes' Theorem": 46,
      "Conditional Probability": 41,
-     "Independent Events": 43,
-     "Mathematical or Classical Definition of Probability": 3,
-     "Random Variables and Probability Distributions": 36,
-     "Total Probability Theorem": 12
+     "Events and Laws of Probability (Union, Intersection, Complement)": 9,
+     "Independent Events": 46,
+     "Mean and Variance of a Random Variable": 26,
+     "Probability Distribution of a Random Variable": 11,
+     "Total Probability": 12
     },
     "by_year": {
      "2024": 52,
@@ -6183,23 +6245,11 @@
     },
     "questions": 191,
     "topics_lv": {
-     "Addition Theorem of Probability": {
-      "L1": 6,
-      "L2": 3,
-      "L3": 0,
-      "n": 9
-     },
-     "Bayes’ Theorem": {
+     "Bayes' Theorem": {
       "L1": 3,
       "L2": 43,
       "L3": 0,
       "n": 46
-     },
-     "Binomial and Poisson Distributions": {
-      "L1": 0,
-      "L2": 1,
-      "L3": 0,
-      "n": 1
      },
      "Conditional Probability": {
       "L1": 37,
@@ -6207,25 +6257,31 @@
       "L3": 0,
       "n": 41
      },
-     "Independent Events": {
-      "L1": 24,
-      "L2": 19,
-      "L3": 0,
-      "n": 43
-     },
-     "Mathematical or Classical Definition of Probability": {
-      "L1": 0,
+     "Events and Laws of Probability (Union, Intersection, Complement)": {
+      "L1": 6,
       "L2": 3,
       "L3": 0,
-      "n": 3
+      "n": 9
      },
-     "Random Variables and Probability Distributions": {
-      "L1": 22,
-      "L2": 14,
+     "Independent Events": {
+      "L1": 24,
+      "L2": 22,
       "L3": 0,
-      "n": 36
+      "n": 46
      },
-     "Total Probability Theorem": {
+     "Mean and Variance of a Random Variable": {
+      "L1": 15,
+      "L2": 11,
+      "L3": 0,
+      "n": 26
+     },
+     "Probability Distribution of a Random Variable": {
+      "L1": 7,
+      "L2": 4,
+      "L3": 0,
+      "n": 11
+     },
+     "Total Probability": {
       "L1": 7,
       "L2": 5,
       "L3": 0,
@@ -9487,7 +9543,7 @@
      "L3": 0
     },
     "by_topic": {
-     "Permutation": 1
+     "Counting Functions, Subsets, Matrices and Grid Paths": 1
     },
     "by_year": {
      "2023": 1
@@ -9502,7 +9558,7 @@
     },
     "questions": 1,
     "topics_lv": {
-     "Permutation": {
+     "Counting Functions, Subsets, Matrices and Grid Paths": {
       "L1": 1,
       "L2": 0,
       "L3": 0,
@@ -10610,17 +10666,19 @@
      "L3": 0
     },
     "by_topic": {
-     "Addition Theorem of Probability": 6,
-     "Algebra of Events": 2,
-     "Bayes’ Theorem": 8,
-     "Binomial and Poisson Distributions": 48,
+     "Bayes' Theorem": 8,
+     "Binomial Distribution": 35,
+     "Classical Probability by Counting: Numbers, Words, Selections": 4,
+     "Classical Probability: Coins, Dice and Cards": 5,
      "Conditional Probability": 10,
+     "Events and Laws of Probability (Union, Intersection, Complement)": 8,
      "Independent Events": 13,
-     "Mathematical or Classical Definition of Probability": 11,
-     "Multiplication Theorem of Probability": 1,
-     "Normal Distribution": 4,
-     "Random Variables and Probability Distributions": 40,
-     "Total Probability Theorem": 4
+     "Mean and Variance of a Random Variable": 18,
+     "Multiplication Theorem and Drawing Without Replacement": 1,
+     "Poisson and Normal Distribution": 14,
+     "Probability Distribution of a Random Variable": 22,
+     "Repeated Trials Until a Success; Games Between Players": 3,
+     "Total Probability": 6
     },
     "by_year": {
      "2023": 63,
@@ -10649,29 +10707,29 @@
     },
     "questions": 147,
     "topics_lv": {
-     "Addition Theorem of Probability": {
-      "L1": 5,
-      "L2": 1,
-      "L3": 0,
-      "n": 6
-     },
-     "Algebra of Events": {
-      "L1": 2,
-      "L2": 0,
-      "L3": 0,
-      "n": 2
-     },
-     "Bayes’ Theorem": {
+     "Bayes' Theorem": {
       "L1": 1,
       "L2": 7,
       "L3": 0,
       "n": 8
      },
-     "Binomial and Poisson Distributions": {
-      "L1": 32,
-      "L2": 16,
+     "Binomial Distribution": {
+      "L1": 24,
+      "L2": 11,
       "L3": 0,
-      "n": 48
+      "n": 35
+     },
+     "Classical Probability by Counting: Numbers, Words, Selections": {
+      "L1": 2,
+      "L2": 2,
+      "L3": 0,
+      "n": 4
+     },
+     "Classical Probability: Coins, Dice and Cards": {
+      "L1": 4,
+      "L2": 1,
+      "L3": 0,
+      "n": 5
      },
      "Conditional Probability": {
       "L1": 8,
@@ -10679,41 +10737,53 @@
       "L3": 0,
       "n": 10
      },
+     "Events and Laws of Probability (Union, Intersection, Complement)": {
+      "L1": 7,
+      "L2": 1,
+      "L3": 0,
+      "n": 8
+     },
      "Independent Events": {
       "L1": 8,
       "L2": 5,
       "L3": 0,
       "n": 13
      },
-     "Mathematical or Classical Definition of Probability": {
-      "L1": 8,
-      "L2": 3,
+     "Mean and Variance of a Random Variable": {
+      "L1": 9,
+      "L2": 9,
       "L3": 0,
-      "n": 11
+      "n": 18
      },
-     "Multiplication Theorem of Probability": {
+     "Multiplication Theorem and Drawing Without Replacement": {
       "L1": 1,
       "L2": 0,
       "L3": 0,
       "n": 1
      },
-     "Normal Distribution": {
-      "L1": 4,
-      "L2": 0,
+     "Poisson and Normal Distribution": {
+      "L1": 12,
+      "L2": 2,
       "L3": 0,
-      "n": 4
+      "n": 14
      },
-     "Random Variables and Probability Distributions": {
-      "L1": 26,
-      "L2": 14,
+     "Probability Distribution of a Random Variable": {
+      "L1": 17,
+      "L2": 5,
       "L3": 0,
-      "n": 40
+      "n": 22
      },
-     "Total Probability Theorem": {
-      "L1": 1,
+     "Repeated Trials Until a Success; Games Between Players": {
+      "L1": 0,
       "L2": 3,
       "L3": 0,
-      "n": 4
+      "n": 3
+     },
+     "Total Probability": {
+      "L1": 3,
+      "L2": 3,
+      "L3": 0,
+      "n": 6
      }
     }
    },
@@ -14035,9 +14105,9 @@
     },
     "by_topic": {
      "Cube Roots of Unity": 1,
-     "Geometrical Representation of a Complex Number": 1,
-     "Properties of Modulus": 3,
-     "The nth Root of Unity": 2
+     "Locus: Straight Line and Circle": 1,
+     "Modulus and Its Properties": 3,
+     "nth Roots of Unity": 2
     },
     "by_year": {
      "2017": 1,
@@ -14100,19 +14170,19 @@
       "L3": 0,
       "n": 1
      },
-     "Geometrical Representation of a Complex Number": {
-      "L1": 0,
-      "L2": 0,
-      "L3": 1,
-      "n": 1
-     },
-     "Properties of Modulus": {
+     "Locus: Straight Line and Circle": {
       "L1": 0,
       "L2": 1,
-      "L3": 2,
+      "L3": 0,
+      "n": 1
+     },
+     "Modulus and Its Properties": {
+      "L1": 0,
+      "L2": 0,
+      "L3": 3,
       "n": 3
      },
-     "The nth Root of Unity": {
+     "nth Roots of Unity": {
       "L1": 0,
       "L2": 1,
       "L3": 1,
@@ -14227,9 +14297,10 @@
      "L3": 0
     },
     "by_topic": {
-     "Combination": 1,
-     "Fundamental Principle of Counting": 2,
-     "Permutation": 3
+     "Counting Functions, Subsets, Matrices and Grid Paths": 3,
+     "Counting Points, Lines, Triangles and Diagonals": 1,
+     "Selecting With Repeated or Identical Objects; Number of Divisors": 1,
+     "Sum and Divisibility of the Numbers Formed": 1
     },
     "by_year": {
      "2018": 1,
@@ -14279,23 +14350,29 @@
     },
     "questions": 6,
     "topics_lv": {
-     "Combination": {
+     "Counting Functions, Subsets, Matrices and Grid Paths": {
       "L1": 0,
-      "L2": 1,
+      "L2": 3,
+      "L3": 0,
+      "n": 3
+     },
+     "Counting Points, Lines, Triangles and Diagonals": {
+      "L1": 1,
+      "L2": 0,
       "L3": 0,
       "n": 1
      },
-     "Fundamental Principle of Counting": {
-      "L1": 2,
+     "Selecting With Repeated or Identical Objects; Number of Divisors": {
+      "L1": 1,
       "L2": 0,
       "L3": 0,
-      "n": 2
+      "n": 1
      },
-     "Permutation": {
+     "Sum and Divisibility of the Numbers Formed": {
       "L1": 1,
-      "L2": 2,
+      "L2": 0,
       "L3": 0,
-      "n": 3
+      "n": 1
      }
     }
    },
@@ -14306,10 +14383,10 @@
      "L3": 0
     },
     "by_topic": {
-     "Applications of Binomial Expansion": 2,
+     "General Term (Also From the End) and Coefficient of a Given Power": 1,
      "Mathematical Induction": 1,
-     "Properties of Binomial Coefficients": 1,
-     "Tips For Finding Coefficients of Required Terms": 1
+     "Remainder, Divisibility and Last Digits": 2,
+     "Sums of Series of Binomial Coefficients (Including Differentiation and Integration)": 1
     },
     "by_year": {
      "2017": 1,
@@ -14352,11 +14429,11 @@
     },
     "questions": 5,
     "topics_lv": {
-     "Applications of Binomial Expansion": {
-      "L1": 0,
-      "L2": 2,
+     "General Term (Also From the End) and Coefficient of a Given Power": {
+      "L1": 1,
+      "L2": 0,
       "L3": 0,
-      "n": 2
+      "n": 1
      },
      "Mathematical Induction": {
       "L1": 0,
@@ -14364,13 +14441,13 @@
       "L3": 0,
       "n": 1
      },
-     "Properties of Binomial Coefficients": {
-      "L1": 1,
-      "L2": 0,
+     "Remainder, Divisibility and Last Digits": {
+      "L1": 0,
+      "L2": 2,
       "L3": 0,
-      "n": 1
+      "n": 2
      },
-     "Tips For Finding Coefficients of Required Terms": {
+     "Sums of Series of Binomial Coefficients (Including Differentiation and Integration)": {
       "L1": 1,
       "L2": 0,
       "L3": 0,
@@ -15387,10 +15464,12 @@
      "L3": 0
     },
     "by_topic": {
-     "Bayes’ Theorem": 1,
+     "Bayes' Theorem": 1,
+     "Classical Probability by Counting: Numbers, Words, Selections": 3,
+     "Classical Probability: Coins, Dice and Cards": 1,
      "Conditional Probability": 3,
      "Independent Events": 1,
-     "Mathematical or Classical Definition of Probability": 5
+     "Probability in Geometry, Matrices, Equations and Sets": 1
     },
     "by_year": {
      "2017": 1,
@@ -15468,9 +15547,21 @@
     },
     "questions": 10,
     "topics_lv": {
-     "Bayes’ Theorem": {
+     "Bayes' Theorem": {
       "L1": 0,
       "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Classical Probability by Counting: Numbers, Words, Selections": {
+      "L1": 2,
+      "L2": 1,
+      "L3": 0,
+      "n": 3
+     },
+     "Classical Probability: Coins, Dice and Cards": {
+      "L1": 1,
+      "L2": 0,
       "L3": 0,
       "n": 1
      },
@@ -15486,11 +15577,11 @@
       "L3": 0,
       "n": 1
      },
-     "Mathematical or Classical Definition of Probability": {
-      "L1": 3,
-      "L2": 2,
+     "Probability in Geometry, Matrices, Equations and Sets": {
+      "L1": 0,
+      "L2": 1,
       "L3": 0,
-      "n": 5
+      "n": 1
      }
     }
    },
@@ -16696,17 +16787,17 @@
      "L3": 6
     },
     "by_topic": {
-     "Concept of Rotation": 3,
-     "Conjugate of a Complex Number": 2,
+     "Argument and Its Properties": 1,
      "Cube Roots of Unity": 3,
-     "De Moivre’s Theorem": 1,
-     "Geometrical Representation of Addition and Subtraction of Complex Numbers": 1,
-     "Geometry With Complex Numbers": 2,
-     "Properties of Arguments": 1,
-     "Properties of Modulus": 8,
-     "Solving Complex Equations": 1,
-     "Standard Loci in the Argand Plane": 4,
-     "The nth Root of Unity": 2
+     "De Moivre's Theorem": 1,
+     "Equations in z": 1,
+     "Greatest and Least Value of |z| (Triangle Inequality)": 4,
+     "Locus: Ellipse, Hyperbola, Arcs and Regions": 3,
+     "Locus: Straight Line and Circle": 2,
+     "Modulus and Its Properties": 3,
+     "Purely Real and Purely Imaginary Conditions": 3,
+     "Rotation and Triangles, Squares in the Argand Plane": 5,
+     "nth Roots of Unity": 2
     },
     "by_year": {
      "2000": 2,
@@ -16805,17 +16896,11 @@
     },
     "questions": 28,
     "topics_lv": {
-     "Concept of Rotation": {
-      "L1": 0,
-      "L2": 3,
+     "Argument and Its Properties": {
+      "L1": 1,
+      "L2": 0,
       "L3": 0,
-      "n": 3
-     },
-     "Conjugate of a Complex Number": {
-      "L1": 0,
-      "L2": 1,
-      "L3": 1,
-      "n": 2
+      "n": 1
      },
      "Cube Roots of Unity": {
       "L1": 0,
@@ -16823,49 +16908,55 @@
       "L3": 1,
       "n": 3
      },
-     "De Moivre’s Theorem": {
+     "De Moivre's Theorem": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Geometrical Representation of Addition and Subtraction of Complex Numbers": {
+     "Equations in z": {
       "L1": 0,
-      "L2": 1,
-      "L3": 0,
+      "L2": 0,
+      "L3": 1,
       "n": 1
      },
-     "Geometry With Complex Numbers": {
-      "L1": 1,
-      "L2": 1,
+     "Greatest and Least Value of |z| (Triangle Inequality)": {
+      "L1": 0,
+      "L2": 4,
+      "L3": 0,
+      "n": 4
+     },
+     "Locus: Ellipse, Hyperbola, Arcs and Regions": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 1,
+      "n": 3
+     },
+     "Locus: Straight Line and Circle": {
+      "L1": 0,
+      "L2": 2,
       "L3": 0,
       "n": 2
      },
-     "Properties of Arguments": {
-      "L1": 1,
-      "L2": 0,
-      "L3": 0,
-      "n": 1
-     },
-     "Properties of Modulus": {
-      "L1": 0,
-      "L2": 6,
-      "L3": 2,
-      "n": 8
-     },
-     "Solving Complex Equations": {
+     "Modulus and Its Properties": {
       "L1": 0,
       "L2": 1,
-      "L3": 0,
-      "n": 1
+      "L3": 2,
+      "n": 3
      },
-     "Standard Loci in the Argand Plane": {
+     "Purely Real and Purely Imaginary Conditions": {
       "L1": 0,
       "L2": 3,
-      "L3": 1,
-      "n": 4
+      "L3": 0,
+      "n": 3
      },
-     "The nth Root of Unity": {
+     "Rotation and Triangles, Squares in the Argand Plane": {
+      "L1": 1,
+      "L2": 4,
+      "L3": 0,
+      "n": 5
+     },
+     "nth Roots of Unity": {
       "L1": 0,
       "L2": 1,
       "L3": 1,
@@ -17071,10 +17162,14 @@
      "L3": 2
     },
     "by_topic": {
-     "Combination": 2,
-     "Division and Distribution": 2,
-     "Fundamental Principle of Counting": 4,
-     "Permutation": 5
+     "Arranging Letters of a Word": 2,
+     "Counting Functions, Subsets, Matrices and Grid Paths": 1,
+     "Counting Points, Lines, Triangles and Diagonals": 2,
+     "Division Into Groups and Distribution of Distinct Objects": 1,
+     "Factorials and Highest Power of a Prime in n!": 1,
+     "Forming Numbers With Given Digits": 4,
+     "Rank of a Word in Dictionary Order": 1,
+     "Selecting With Repeated or Identical Objects; Number of Divisors": 1
     },
     "by_year": {
      "2000": 1,
@@ -17159,29 +17254,53 @@
     },
     "questions": 13,
     "topics_lv": {
-     "Combination": {
-      "L1": 1,
-      "L2": 0,
-      "L3": 1,
-      "n": 2
-     },
-     "Division and Distribution": {
+     "Arranging Letters of a Word": {
       "L1": 1,
       "L2": 1,
       "L3": 0,
       "n": 2
      },
-     "Fundamental Principle of Counting": {
+     "Counting Functions, Subsets, Matrices and Grid Paths": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Counting Points, Lines, Triangles and Diagonals": {
+      "L1": 1,
+      "L2": 0,
+      "L3": 1,
+      "n": 2
+     },
+     "Division Into Groups and Distribution of Distinct Objects": {
+      "L1": 1,
+      "L2": 0,
+      "L3": 0,
+      "n": 1
+     },
+     "Factorials and Highest Power of a Prime in n!": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Forming Numbers With Given Digits": {
       "L1": 0,
       "L2": 3,
       "L3": 1,
       "n": 4
      },
-     "Permutation": {
-      "L1": 1,
-      "L2": 4,
+     "Rank of a Word in Dictionary Order": {
+      "L1": 0,
+      "L2": 1,
       "L3": 0,
-      "n": 5
+      "n": 1
+     },
+     "Selecting With Repeated or Identical Objects; Number of Divisors": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
      }
     }
    },
@@ -17192,12 +17311,11 @@
      "L3": 3
     },
     "by_topic": {
-     "Analysis of Binomial Expansion": 1,
+     "Coefficient in a Product or Sum of Expansions": 1,
+     "Consecutive Terms or Coefficients in a Given Ratio, A.P. or G.P.": 1,
      "Mathematical Induction": 1,
-     "Properties of Binomial Coefficients": 3,
-     "Series From Multiplication of Two Series": 2,
-     "Sum of Series": 1,
-     "Tips For Finding Coefficients of Required Terms": 1
+     "Sums of Products of Binomial Coefficients (Vandermonde)": 3,
+     "Sums of Series of Binomial Coefficients (Including Differentiation and Integration)": 3
     },
     "by_year": {
      "2000": 2,
@@ -17247,7 +17365,13 @@
     },
     "questions": 9,
     "topics_lv": {
-     "Analysis of Binomial Expansion": {
+     "Coefficient in a Product or Sum of Expansions": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Consecutive Terms or Coefficients in a Given Ratio, A.P. or G.P.": {
       "L1": 1,
       "L2": 0,
       "L3": 0,
@@ -17259,29 +17383,17 @@
       "L3": 0,
       "n": 1
      },
-     "Properties of Binomial Coefficients": {
+     "Sums of Products of Binomial Coefficients (Vandermonde)": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 2,
+      "n": 3
+     },
+     "Sums of Series of Binomial Coefficients (Including Differentiation and Integration)": {
       "L1": 1,
       "L2": 1,
       "L3": 1,
       "n": 3
-     },
-     "Series From Multiplication of Two Series": {
-      "L1": 0,
-      "L2": 0,
-      "L3": 2,
-      "n": 2
-     },
-     "Sum of Series": {
-      "L1": 0,
-      "L2": 1,
-      "L3": 0,
-      "n": 1
-     },
-     "Tips For Finding Coefficients of Required Terms": {
-      "L1": 0,
-      "L2": 1,
-      "L3": 0,
-      "n": 1
      }
     }
    },
@@ -19024,13 +19136,16 @@
      "L3": 3
     },
     "by_topic": {
-     "Algebra of Events": 1,
-     "Bayes’ Theorem": 6,
+     "Bayes' Theorem": 6,
+     "Classical Probability by Counting: Numbers, Words, Selections": 1,
+     "Classical Probability: Coins, Dice and Cards": 4,
      "Conditional Probability": 6,
-     "Independent Events": 9,
-     "Mathematical or Classical Definition of Probability": 6,
-     "Multiplication Theorem of Probability": 1,
-     "Total Probability Theorem": 3
+     "Events and Laws of Probability (Union, Intersection, Complement)": 1,
+     "Independent Events": 5,
+     "Multiplication Theorem and Drawing Without Replacement": 1,
+     "Probability in Geometry, Matrices, Equations and Sets": 2,
+     "Repeated Trials Until a Success; Games Between Players": 3,
+     "Total Probability": 3
     },
     "by_year": {
      "2000": 2,
@@ -19129,43 +19244,61 @@
     },
     "questions": 32,
     "topics_lv": {
-     "Algebra of Events": {
-      "L1": 0,
-      "L2": 1,
-      "L3": 0,
-      "n": 1
-     },
-     "Bayes’ Theorem": {
+     "Bayes' Theorem": {
       "L1": 0,
       "L2": 6,
       "L3": 0,
       "n": 6
      },
+     "Classical Probability by Counting: Numbers, Words, Selections": {
+      "L1": 1,
+      "L2": 0,
+      "L3": 0,
+      "n": 1
+     },
+     "Classical Probability: Coins, Dice and Cards": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 2,
+      "n": 4
+     },
      "Conditional Probability": {
       "L1": 0,
-      "L2": 4,
-      "L3": 2,
-      "n": 6
-     },
-     "Independent Events": {
-      "L1": 2,
-      "L2": 7,
-      "L3": 0,
-      "n": 9
-     },
-     "Mathematical or Classical Definition of Probability": {
-      "L1": 1,
-      "L2": 4,
+      "L2": 5,
       "L3": 1,
       "n": 6
      },
-     "Multiplication Theorem of Probability": {
+     "Events and Laws of Probability (Union, Intersection, Complement)": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Total Probability Theorem": {
+     "Independent Events": {
+      "L1": 0,
+      "L2": 5,
+      "L3": 0,
+      "n": 5
+     },
+     "Multiplication Theorem and Drawing Without Replacement": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Probability in Geometry, Matrices, Equations and Sets": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
+     },
+     "Repeated Trials Until a Success; Games Between Players": {
+      "L1": 2,
+      "L2": 1,
+      "L3": 0,
+      "n": 3
+     },
+     "Total Probability": {
       "L1": 0,
       "L2": 3,
       "L3": 0,
@@ -20715,11 +20848,11 @@
       "L3": 0
      },
      "by_topic": {
-      "Addition Theorem of Probability": 3,
+      "Classical Probability by Counting: Numbers, Words, Selections": 1,
       "Conditional Probability": 4,
+      "Events and Laws of Probability (Union, Intersection, Complement)": 3,
       "Independent Events": 10,
-      "Mathematical or Classical Definition of Probability": 1,
-      "Total Probability Theorem": 1
+      "Total Probability": 1
      },
      "by_year": {
       "2020": 3,
@@ -20763,11 +20896,11 @@
      "questions": 19,
      "src": "12M24",
      "topics_lv": {
-      "Addition Theorem of Probability": {
-       "L1": 3,
-       "L2": 0,
+      "Classical Probability by Counting: Numbers, Words, Selections": {
+       "L1": 0,
+       "L2": 1,
        "L3": 0,
-       "n": 3
+       "n": 1
       },
       "Conditional Probability": {
        "L1": 4,
@@ -20775,19 +20908,19 @@
        "L3": 0,
        "n": 4
       },
+      "Events and Laws of Probability (Union, Intersection, Complement)": {
+       "L1": 3,
+       "L2": 0,
+       "L3": 0,
+       "n": 3
+      },
       "Independent Events": {
        "L1": 8,
        "L2": 2,
        "L3": 0,
        "n": 10
       },
-      "Mathematical or Classical Definition of Probability": {
-       "L1": 0,
-       "L2": 1,
-       "L3": 0,
-       "n": 1
-      },
-      "Total Probability Theorem": {
+      "Total Probability": {
        "L1": 0,
        "L2": 1,
        "L3": 0,
@@ -20802,7 +20935,8 @@
       "L3": 0
      },
      "by_topic": {
-      "Bayes’ Theorem": 6
+      "Bayes' Theorem": 5,
+      "Total Probability": 1
      },
      "by_year": {
       "2023": 1,
@@ -20839,11 +20973,17 @@
      "questions": 6,
      "src": "12M24",
      "topics_lv": {
-      "Bayes’ Theorem": {
+      "Bayes' Theorem": {
        "L1": 0,
-       "L2": 6,
+       "L2": 5,
        "L3": 0,
-       "n": 6
+       "n": 5
+      },
+      "Total Probability": {
+       "L1": 0,
+       "L2": 1,
+       "L3": 0,
+       "n": 1
       }
      }
     },
@@ -20948,8 +21088,8 @@
       "L3": 0
      },
      "by_topic": {
-      "Binomial and Poisson Distributions": 1,
-      "Random Variables and Probability Distributions": 6
+      "Binomial Distribution": 1,
+      "Mean and Variance of a Random Variable": 6
      },
      "by_year": {
       "2020": 1,
@@ -20993,13 +21133,13 @@
      "questions": 7,
      "src": "12M24",
      "topics_lv": {
-      "Binomial and Poisson Distributions": {
+      "Binomial Distribution": {
        "L1": 0,
        "L2": 1,
        "L3": 0,
        "n": 1
       },
-      "Random Variables and Probability Distributions": {
+      "Mean and Variance of a Random Variable": {
        "L1": 3,
        "L2": 3,
        "L3": 0,
@@ -23504,14 +23644,14 @@
      "L3": 0
     },
     "by_topic": {
-     "Addition Theorem of Probability": 3,
-     "Bayes’ Theorem": 6,
-     "Binomial and Poisson Distributions": 1,
+     "Bayes' Theorem": 5,
+     "Binomial Distribution": 1,
+     "Classical Probability by Counting: Numbers, Words, Selections": 1,
      "Conditional Probability": 4,
+     "Events and Laws of Probability (Union, Intersection, Complement)": 3,
      "Independent Events": 10,
-     "Mathematical or Classical Definition of Probability": 1,
-     "Random Variables and Probability Distributions": 6,
-     "Total Probability Theorem": 1
+     "Mean and Variance of a Random Variable": 6,
+     "Total Probability": 2
     },
     "by_year": {
      "2020": 4,
@@ -23554,19 +23694,19 @@
     },
     "questions": 32,
     "topics_lv": {
-     "Addition Theorem of Probability": {
-      "L1": 3,
-      "L2": 0,
-      "L3": 0,
-      "n": 3
-     },
-     "Bayes’ Theorem": {
+     "Bayes' Theorem": {
       "L1": 0,
-      "L2": 6,
+      "L2": 5,
       "L3": 0,
-      "n": 6
+      "n": 5
      },
-     "Binomial and Poisson Distributions": {
+     "Binomial Distribution": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Classical Probability by Counting: Numbers, Words, Selections": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
@@ -23578,29 +23718,29 @@
       "L3": 0,
       "n": 4
      },
+     "Events and Laws of Probability (Union, Intersection, Complement)": {
+      "L1": 3,
+      "L2": 0,
+      "L3": 0,
+      "n": 3
+     },
      "Independent Events": {
       "L1": 8,
       "L2": 2,
       "L3": 0,
       "n": 10
      },
-     "Mathematical or Classical Definition of Probability": {
-      "L1": 0,
-      "L2": 1,
-      "L3": 0,
-      "n": 1
-     },
-     "Random Variables and Probability Distributions": {
+     "Mean and Variance of a Random Variable": {
       "L1": 3,
       "L2": 3,
       "L3": 0,
       "n": 6
      },
-     "Total Probability Theorem": {
+     "Total Probability": {
       "L1": 0,
-      "L2": 1,
+      "L2": 2,
       "L3": 0,
-      "n": 1
+      "n": 2
      }
     }
    },
@@ -24805,17 +24945,19 @@
      "L3": 9
     },
     "by_topic": {
-     "Algebraic Operations With Complex Numbers": 1,
-     "Conjugate of a Complex Number": 1,
+     "Algebra of Complex Numbers: Real and Imaginary Parts": 1,
+     "Argument and Its Properties": 2,
      "Cube Roots of Unity": 2,
-     "De Moivre’s Theorem": 1,
-     "Euler’s Form of a Complex Number": 1,
-     "Geometry With Complex Numbers": 1,
-     "Properties of Arguments": 1,
-     "Properties of Modulus": 2,
-     "Solving Complex Equations": 6,
-     "Standard Loci in the Argand Plane": 6,
-     "The nth Root of Unity": 4
+     "De Moivre's Theorem": 1,
+     "Equations in z": 6,
+     "Greatest and Least Value of |z| (Triangle Inequality)": 1,
+     "Locus: Ellipse, Hyperbola, Arcs and Regions": 2,
+     "Locus: Straight Line and Circle": 2,
+     "Modulus and Its Properties": 2,
+     "Polar and Euler Form": 1,
+     "Purely Real and Purely Imaginary Conditions": 1,
+     "Quadratic Equations With Complex Coefficients or Roots": 1,
+     "nth Roots of Unity": 4
     },
     "by_year": {
      "2013": 4,
@@ -24921,17 +25063,17 @@
     },
     "questions": 26,
     "topics_lv": {
-     "Algebraic Operations With Complex Numbers": {
+     "Algebra of Complex Numbers: Real and Imaginary Parts": {
       "L1": 0,
       "L2": 0,
       "L3": 1,
       "n": 1
      },
-     "Conjugate of a Complex Number": {
+     "Argument and Its Properties": {
       "L1": 0,
       "L2": 1,
-      "L3": 0,
-      "n": 1
+      "L3": 1,
+      "n": 2
      },
      "Cube Roots of Unity": {
       "L1": 0,
@@ -24939,49 +25081,61 @@
       "L3": 0,
       "n": 2
      },
-     "De Moivre’s Theorem": {
+     "De Moivre's Theorem": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Euler’s Form of a Complex Number": {
+     "Equations in z": {
       "L1": 0,
-      "L2": 0,
-      "L3": 1,
-      "n": 1
-     },
-     "Geometry With Complex Numbers": {
-      "L1": 0,
-      "L2": 1,
-      "L3": 0,
-      "n": 1
-     },
-     "Properties of Arguments": {
-      "L1": 0,
-      "L2": 1,
-      "L3": 0,
-      "n": 1
-     },
-     "Properties of Modulus": {
-      "L1": 0,
-      "L2": 0,
+      "L2": 4,
       "L3": 2,
+      "n": 6
+     },
+     "Greatest and Least Value of |z| (Triangle Inequality)": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Locus: Ellipse, Hyperbola, Arcs and Regions": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
       "n": 2
      },
-     "Solving Complex Equations": {
+     "Locus: Straight Line and Circle": {
       "L1": 0,
-      "L2": 5,
-      "L3": 1,
-      "n": 6
+      "L2": 2,
+      "L3": 0,
+      "n": 2
      },
-     "Standard Loci in the Argand Plane": {
+     "Modulus and Its Properties": {
       "L1": 0,
-      "L2": 5,
+      "L2": 1,
       "L3": 1,
-      "n": 6
+      "n": 2
      },
-     "The nth Root of Unity": {
+     "Polar and Euler Form": {
+      "L1": 0,
+      "L2": 0,
+      "L3": 1,
+      "n": 1
+     },
+     "Purely Real and Purely Imaginary Conditions": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Quadratic Equations With Complex Coefficients or Roots": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "nth Roots of Unity": {
       "L1": 0,
       "L2": 1,
       "L3": 3,
@@ -25152,11 +25306,17 @@
      "L3": 2
     },
     "by_topic": {
-     "Combination": 7,
-     "Derangement": 1,
-     "Division and Distribution": 4,
-     "Fundamental Principle of Counting": 1,
-     "Permutation": 6
+     "Arrangements With Conditions: Together, Separate, Alternate": 1,
+     "Arranging Letters of a Word": 1,
+     "Circular Permutations": 1,
+     "Counting Functions, Subsets, Matrices and Grid Paths": 2,
+     "Counting Points, Lines, Triangles and Diagonals": 1,
+     "Derangements and Inclusion-Exclusion": 1,
+     "Distribution of Identical Objects and Integral Solutions": 2,
+     "Division Into Groups and Distribution of Distinct Objects": 2,
+     "Forming Numbers With Given Digits": 2,
+     "Selections and Committees": 5,
+     "Sum and Divisibility of the Numbers Formed": 1
     },
     "by_year": {
      "2014": 3,
@@ -25248,35 +25408,71 @@
     },
     "questions": 19,
     "topics_lv": {
-     "Combination": {
-      "L1": 3,
-      "L2": 4,
-      "L3": 0,
-      "n": 7
-     },
-     "Derangement": {
+     "Arrangements With Conditions: Together, Separate, Alternate": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Division and Distribution": {
+     "Arranging Letters of a Word": {
       "L1": 0,
-      "L2": 4,
+      "L2": 1,
       "L3": 0,
-      "n": 4
-     },
-     "Fundamental Principle of Counting": {
-      "L1": 0,
-      "L2": 0,
-      "L3": 1,
       "n": 1
      },
-     "Permutation": {
+     "Circular Permutations": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Counting Functions, Subsets, Matrices and Grid Paths": {
+      "L1": 1,
+      "L2": 0,
+      "L3": 1,
+      "n": 2
+     },
+     "Counting Points, Lines, Triangles and Diagonals": {
+      "L1": 1,
+      "L2": 0,
+      "L3": 0,
+      "n": 1
+     },
+     "Derangements and Inclusion-Exclusion": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Distribution of Identical Objects and Integral Solutions": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
+     },
+     "Division Into Groups and Distribution of Distinct Objects": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
+     },
+     "Forming Numbers With Given Digits": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 1,
+      "n": 2
+     },
+     "Selections and Committees": {
       "L1": 1,
       "L2": 4,
-      "L3": 1,
-      "n": 6
+      "L3": 0,
+      "n": 5
+     },
+     "Sum and Divisibility of the Numbers Formed": {
+      "L1": 1,
+      "L2": 0,
+      "L3": 0,
+      "n": 1
      }
     }
    },
@@ -25287,10 +25483,11 @@
      "L3": 3
     },
     "by_topic": {
-     "Analysis of Binomial Expansion": 1,
-     "Properties of Binomial Coefficients": 2,
-     "Series From Multiplication of Two Series": 1,
-     "Tips For Finding Coefficients of Required Terms": 5
+     "Coefficient in a Product or Sum of Expansions": 3,
+     "Consecutive Terms or Coefficients in a Given Ratio, A.P. or G.P.": 1,
+     "General Term (Also From the End) and Coefficient of a Given Power": 2,
+     "Numerically Greatest Term and Greatest Coefficient": 1,
+     "Sums of Products of Binomial Coefficients (Vandermonde)": 2
     },
     "by_year": {
      "2013": 1,
@@ -25361,29 +25558,35 @@
     },
     "questions": 9,
     "topics_lv": {
-     "Analysis of Binomial Expansion": {
+     "Coefficient in a Product or Sum of Expansions": {
       "L1": 0,
-      "L2": 1,
+      "L2": 2,
+      "L3": 1,
+      "n": 3
+     },
+     "Consecutive Terms or Coefficients in a Given Ratio, A.P. or G.P.": {
+      "L1": 1,
+      "L2": 0,
       "L3": 0,
       "n": 1
      },
-     "Properties of Binomial Coefficients": {
-      "L1": 1,
-      "L2": 0,
+     "General Term (Also From the End) and Coefficient of a Given Power": {
+      "L1": 0,
+      "L2": 1,
       "L3": 1,
       "n": 2
      },
-     "Series From Multiplication of Two Series": {
+     "Numerically Greatest Term and Greatest Coefficient": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Tips For Finding Coefficients of Required Terms": {
+     "Sums of Products of Binomial Coefficients (Vandermonde)": {
       "L1": 0,
-      "L2": 3,
-      "L3": 2,
-      "n": 5
+      "L2": 1,
+      "L3": 1,
+      "n": 2
      }
     }
    },
@@ -27026,15 +27229,18 @@
      "L3": 6
     },
     "by_topic": {
-     "Addition Theorem of Probability": 3,
-     "Bayes’ Theorem": 7,
-     "Binomial and Poisson Distributions": 2,
+     "Bayes' Theorem": 7,
+     "Binomial Distribution": 2,
+     "Classical Probability by Counting: Numbers, Words, Selections": 8,
+     "Classical Probability: Coins, Dice and Cards": 1,
      "Conditional Probability": 5,
-     "Independent Events": 9,
-     "Mathematical or Classical Definition of Probability": 11,
-     "Multiplication Theorem of Probability": 1,
-     "Random Variables and Probability Distributions": 3,
-     "Total Probability Theorem": 2
+     "Events and Laws of Probability (Union, Intersection, Complement)": 3,
+     "Independent Events": 8,
+     "Mean and Variance of a Random Variable": 3,
+     "Multiplication Theorem and Drawing Without Replacement": 1,
+     "Probability in Geometry, Matrices, Equations and Sets": 2,
+     "Repeated Trials Until a Success; Games Between Players": 1,
+     "Total Probability": 2
     },
     "by_year": {
      "2013": 4,
@@ -27140,23 +27346,29 @@
     },
     "questions": 43,
     "topics_lv": {
-     "Addition Theorem of Probability": {
-      "L1": 1,
-      "L2": 2,
-      "L3": 0,
-      "n": 3
-     },
-     "Bayes’ Theorem": {
+     "Bayes' Theorem": {
       "L1": 0,
       "L2": 6,
       "L3": 1,
       "n": 7
      },
-     "Binomial and Poisson Distributions": {
+     "Binomial Distribution": {
       "L1": 0,
       "L2": 2,
       "L3": 0,
       "n": 2
+     },
+     "Classical Probability by Counting: Numbers, Words, Selections": {
+      "L1": 0,
+      "L2": 7,
+      "L3": 1,
+      "n": 8
+     },
+     "Classical Probability: Coins, Dice and Cards": {
+      "L1": 0,
+      "L2": 0,
+      "L3": 1,
+      "n": 1
      },
      "Conditional Probability": {
       "L1": 1,
@@ -27164,31 +27376,43 @@
       "L3": 0,
       "n": 5
      },
+     "Events and Laws of Probability (Union, Intersection, Complement)": {
+      "L1": 1,
+      "L2": 2,
+      "L3": 0,
+      "n": 3
+     },
      "Independent Events": {
       "L1": 1,
-      "L2": 6,
+      "L2": 5,
       "L3": 2,
-      "n": 9
+      "n": 8
      },
-     "Mathematical or Classical Definition of Probability": {
-      "L1": 0,
-      "L2": 8,
-      "L3": 3,
-      "n": 11
-     },
-     "Multiplication Theorem of Probability": {
-      "L1": 0,
-      "L2": 1,
-      "L3": 0,
-      "n": 1
-     },
-     "Random Variables and Probability Distributions": {
+     "Mean and Variance of a Random Variable": {
       "L1": 0,
       "L2": 3,
       "L3": 0,
       "n": 3
      },
-     "Total Probability Theorem": {
+     "Multiplication Theorem and Drawing Without Replacement": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Probability in Geometry, Matrices, Equations and Sets": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 1,
+      "n": 2
+     },
+     "Repeated Trials Until a Success; Games Between Players": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Total Probability": {
       "L1": 0,
       "L2": 2,
       "L3": 0,
@@ -29597,21 +29821,21 @@
      "L3": 33
     },
     "by_topic": {
-     "Algebraic Operations With Complex Numbers": 22,
-     "Concept of Rotation": 3,
-     "Conjugate of a Complex Number": 6,
+     "Algebra of Complex Numbers: Real and Imaginary Parts": 11,
+     "Argument and Its Properties": 10,
      "Cube Roots of Unity": 15,
-     "De Moivre’s Theorem": 16,
-     "Euler’s Form of a Complex Number": 2,
-     "Geometrical Representation of Addition and Subtraction of Complex Numbers": 5,
-     "Geometrical Representation of a Complex Number": 4,
-     "Geometry With Complex Numbers": 9,
-     "Integral Power of Iota (i)": 2,
-     "Polar Form of a Complex Number": 6,
-     "Properties of Arguments": 6,
-     "Properties of Modulus": 17,
-     "Solving Complex Equations": 31,
-     "Standard Loci in the Argand Plane": 56
+     "De Moivre's Theorem": 17,
+     "Equations in z": 19,
+     "Greatest and Least Value of |z| (Triangle Inequality)": 24,
+     "Locus: Ellipse, Hyperbola, Arcs and Regions": 19,
+     "Locus: Straight Line and Circle": 31,
+     "Modulus and Its Properties": 12,
+     "Polar and Euler Form": 6,
+     "Powers of i": 3,
+     "Purely Real and Purely Imaginary Conditions": 14,
+     "Quadratic Equations With Complex Coefficients or Roots": 8,
+     "Rotation and Triangles, Squares in the Argand Plane": 10,
+     "Square Root of a Complex Number": 1
     },
     "by_year": {
      "2013": 5,
@@ -29717,23 +29941,17 @@
     },
     "questions": 200,
     "topics_lv": {
-     "Algebraic Operations With Complex Numbers": {
+     "Algebra of Complex Numbers: Real and Imaginary Parts": {
       "L1": 4,
-      "L2": 15,
-      "L3": 3,
-      "n": 22
+      "L2": 6,
+      "L3": 1,
+      "n": 11
      },
-     "Concept of Rotation": {
+     "Argument and Its Properties": {
       "L1": 1,
-      "L2": 2,
-      "L3": 0,
-      "n": 3
-     },
-     "Conjugate of a Complex Number": {
-      "L1": 1,
-      "L2": 5,
-      "L3": 0,
-      "n": 6
+      "L2": 8,
+      "L3": 1,
+      "n": 10
      },
      "Cube Roots of Unity": {
       "L1": 1,
@@ -29741,71 +29959,77 @@
       "L3": 1,
       "n": 15
      },
-     "De Moivre’s Theorem": {
+     "De Moivre's Theorem": {
       "L1": 2,
-      "L2": 13,
+      "L2": 14,
       "L3": 1,
-      "n": 16
-     },
-     "Euler’s Form of a Complex Number": {
-      "L1": 0,
-      "L2": 2,
-      "L3": 0,
-      "n": 2
-     },
-     "Geometrical Representation of Addition and Subtraction of Complex Numbers": {
-      "L1": 1,
-      "L2": 4,
-      "L3": 0,
-      "n": 5
-     },
-     "Geometrical Representation of a Complex Number": {
-      "L1": 1,
-      "L2": 3,
-      "L3": 0,
-      "n": 4
-     },
-     "Geometry With Complex Numbers": {
-      "L1": 2,
-      "L2": 6,
-      "L3": 1,
-      "n": 9
-     },
-     "Integral Power of Iota (i)": {
-      "L1": 0,
-      "L2": 2,
-      "L3": 0,
-      "n": 2
-     },
-     "Polar Form of a Complex Number": {
-      "L1": 2,
-      "L2": 3,
-      "L3": 1,
-      "n": 6
-     },
-     "Properties of Arguments": {
-      "L1": 0,
-      "L2": 6,
-      "L3": 0,
-      "n": 6
-     },
-     "Properties of Modulus": {
-      "L1": 2,
-      "L2": 12,
-      "L3": 3,
       "n": 17
      },
-     "Solving Complex Equations": {
+     "Equations in z": {
+      "L1": 1,
+      "L2": 14,
+      "L3": 4,
+      "n": 19
+     },
+     "Greatest and Least Value of |z| (Triangle Inequality)": {
+      "L1": 2,
+      "L2": 16,
+      "L3": 6,
+      "n": 24
+     },
+     "Locus: Ellipse, Hyperbola, Arcs and Regions": {
+      "L1": 0,
+      "L2": 14,
+      "L3": 5,
+      "n": 19
+     },
+     "Locus: Straight Line and Circle": {
       "L1": 3,
-      "L2": 21,
-      "L3": 7,
+      "L2": 23,
+      "L3": 5,
       "n": 31
      },
-     "Standard Loci in the Argand Plane": {
+     "Modulus and Its Properties": {
+      "L1": 2,
+      "L2": 6,
+      "L3": 4,
+      "n": 12
+     },
+     "Polar and Euler Form": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 1,
+      "n": 6
+     },
+     "Powers of i": {
+      "L1": 0,
+      "L2": 3,
+      "L3": 0,
+      "n": 3
+     },
+     "Purely Real and Purely Imaginary Conditions": {
+      "L1": 0,
+      "L2": 11,
+      "L3": 3,
+      "n": 14
+     },
+     "Quadratic Equations With Complex Coefficients or Roots": {
+      "L1": 2,
+      "L2": 6,
+      "L3": 0,
+      "n": 8
+     },
+     "Rotation and Triangles, Squares in the Argand Plane": {
       "L1": 3,
-      "L2": 37,
-      "L3": 16,
-      "n": 56
+      "L2": 6,
+      "L3": 1,
+      "n": 10
+     },
+     "Square Root of a Complex Number": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
      }
     }
    },
@@ -30028,12 +30252,22 @@
      "L3": 51
     },
     "by_topic": {
-     "Combination": 63,
-     "Derangement": 1,
-     "Division and Distribution": 26,
-     "Factorial Notation": 10,
-     "Fundamental Principle of Counting": 25,
-     "Permutation": 90
+     "Arrangements With Conditions: Together, Separate, Alternate": 4,
+     "Arranging Letters of a Word": 17,
+     "Circular Permutations": 2,
+     "Counting Functions, Subsets, Matrices and Grid Paths": 10,
+     "Counting Points, Lines, Triangles and Diagonals": 16,
+     "Derangements and Inclusion-Exclusion": 5,
+     "Distribution of Identical Objects and Integral Solutions": 17,
+     "Division Into Groups and Distribution of Distinct Objects": 8,
+     "Equations in nPr and nCr": 9,
+     "Factorials and Highest Power of a Prime in n!": 10,
+     "Forming Numbers With Given Digits": 25,
+     "Fundamental Principle of Counting": 9,
+     "Rank of a Word in Dictionary Order": 16,
+     "Selecting With Repeated or Identical Objects; Number of Divisors": 7,
+     "Selections and Committees": 31,
+     "Sum and Divisibility of the Numbers Formed": 29
     },
     "by_year": {
      "2013": 6,
@@ -30139,41 +30373,101 @@
     },
     "questions": 215,
     "topics_lv": {
-     "Combination": {
-      "L1": 11,
-      "L2": 39,
-      "L3": 13,
-      "n": 63
-     },
-     "Derangement": {
-      "L1": 1,
-      "L2": 0,
-      "L3": 0,
-      "n": 1
-     },
-     "Division and Distribution": {
+     "Arrangements With Conditions: Together, Separate, Alternate": {
       "L1": 3,
-      "L2": 16,
-      "L3": 7,
-      "n": 26
+      "L2": 1,
+      "L3": 0,
+      "n": 4
      },
-     "Factorial Notation": {
+     "Arranging Letters of a Word": {
+      "L1": 1,
+      "L2": 12,
+      "L3": 4,
+      "n": 17
+     },
+     "Circular Permutations": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
+     },
+     "Counting Functions, Subsets, Matrices and Grid Paths": {
+      "L1": 0,
+      "L2": 8,
+      "L3": 2,
+      "n": 10
+     },
+     "Counting Points, Lines, Triangles and Diagonals": {
+      "L1": 7,
+      "L2": 6,
+      "L3": 3,
+      "n": 16
+     },
+     "Derangements and Inclusion-Exclusion": {
+      "L1": 1,
+      "L2": 1,
+      "L3": 3,
+      "n": 5
+     },
+     "Distribution of Identical Objects and Integral Solutions": {
+      "L1": 2,
+      "L2": 9,
+      "L3": 6,
+      "n": 17
+     },
+     "Division Into Groups and Distribution of Distinct Objects": {
+      "L1": 1,
+      "L2": 6,
+      "L3": 1,
+      "n": 8
+     },
+     "Equations in nPr and nCr": {
+      "L1": 3,
+      "L2": 6,
+      "L3": 0,
+      "n": 9
+     },
+     "Factorials and Highest Power of a Prime in n!": {
       "L1": 4,
       "L2": 3,
       "L3": 3,
       "n": 10
      },
-     "Fundamental Principle of Counting": {
-      "L1": 2,
-      "L2": 14,
-      "L3": 9,
+     "Forming Numbers With Given Digits": {
+      "L1": 4,
+      "L2": 16,
+      "L3": 5,
       "n": 25
      },
-     "Permutation": {
-      "L1": 14,
-      "L2": 57,
-      "L3": 19,
-      "n": 90
+     "Fundamental Principle of Counting": {
+      "L1": 1,
+      "L2": 4,
+      "L3": 4,
+      "n": 9
+     },
+     "Rank of a Word in Dictionary Order": {
+      "L1": 4,
+      "L2": 11,
+      "L3": 1,
+      "n": 16
+     },
+     "Selecting With Repeated or Identical Objects; Number of Divisors": {
+      "L1": 1,
+      "L2": 2,
+      "L3": 4,
+      "n": 7
+     },
+     "Selections and Committees": {
+      "L1": 3,
+      "L2": 21,
+      "L3": 7,
+      "n": 31
+     },
+     "Sum and Divisibility of the Numbers Formed": {
+      "L1": 0,
+      "L2": 21,
+      "L3": 8,
+      "n": 29
      }
     }
    },
@@ -30184,16 +30478,21 @@
      "L3": 57
     },
     "by_topic": {
-     "Analysis of Binomial Expansion": 36,
-     "Applications of Binomial Expansion": 35,
-     "Binomial Theorem for Any Index": 1,
+     "Binomial Theorem for Any Index and Approximation": 1,
+     "Coefficient in a Product or Sum of Expansions": 29,
+     "Consecutive Terms or Coefficients in a Given Ratio, A.P. or G.P.": 14,
+     "General Term (Also From the End) and Coefficient of a Given Power": 41,
+     "Integral and Fractional Part of (a + √b)ⁿ": 2,
      "Mathematical Induction": 1,
-     "Multinomial Expansions": 11,
-     "Properties of Binomial Coefficients": 39,
-     "Series From Multiplication of Two Series": 3,
-     "Some Standard Expansions": 6,
-     "Sum of Series": 36,
-     "Tips For Finding Coefficients of Required Terms": 80
+     "Middle Term": 5,
+     "Multinomial Expansion and Number of Terms": 11,
+     "Numerically Greatest Term and Greatest Coefficient": 2,
+     "Rational, Irrational and Integral Terms": 14,
+     "Remainder, Divisibility and Last Digits": 32,
+     "Sum of Coefficients": 15,
+     "Sums of Products of Binomial Coefficients (Vandermonde)": 11,
+     "Sums of Series of Binomial Coefficients (Including Differentiation and Integration)": 42,
+     "Term Independent of x": 28
     },
     "by_year": {
      "2013": 5,
@@ -30299,23 +30598,35 @@
     },
     "questions": 248,
     "topics_lv": {
-     "Analysis of Binomial Expansion": {
-      "L1": 2,
-      "L2": 27,
-      "L3": 7,
-      "n": 36
-     },
-     "Applications of Binomial Expansion": {
-      "L1": 7,
-      "L2": 26,
-      "L3": 2,
-      "n": 35
-     },
-     "Binomial Theorem for Any Index": {
+     "Binomial Theorem for Any Index and Approximation": {
       "L1": 0,
       "L2": 0,
       "L3": 1,
       "n": 1
+     },
+     "Coefficient in a Product or Sum of Expansions": {
+      "L1": 1,
+      "L2": 17,
+      "L3": 11,
+      "n": 29
+     },
+     "Consecutive Terms or Coefficients in a Given Ratio, A.P. or G.P.": {
+      "L1": 0,
+      "L2": 13,
+      "L3": 1,
+      "n": 14
+     },
+     "General Term (Also From the End) and Coefficient of a Given Power": {
+      "L1": 7,
+      "L2": 26,
+      "L3": 8,
+      "n": 41
+     },
+     "Integral and Fractional Part of (a + √b)ⁿ": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 1,
+      "n": 2
      },
      "Mathematical Induction": {
       "L1": 1,
@@ -30323,41 +30634,59 @@
       "L3": 0,
       "n": 1
      },
-     "Multinomial Expansions": {
+     "Middle Term": {
+      "L1": 1,
+      "L2": 3,
+      "L3": 1,
+      "n": 5
+     },
+     "Multinomial Expansion and Number of Terms": {
       "L1": 0,
       "L2": 8,
       "L3": 3,
       "n": 11
      },
-     "Properties of Binomial Coefficients": {
-      "L1": 9,
-      "L2": 22,
-      "L3": 8,
-      "n": 39
-     },
-     "Series From Multiplication of Two Series": {
-      "L1": 0,
+     "Numerically Greatest Term and Greatest Coefficient": {
+      "L1": 1,
       "L2": 0,
-      "L3": 3,
-      "n": 3
-     },
-     "Some Standard Expansions": {
-      "L1": 0,
-      "L2": 5,
       "L3": 1,
-      "n": 6
+      "n": 2
      },
-     "Sum of Series": {
-      "L1": 0,
-      "L2": 26,
-      "L3": 10,
-      "n": 36
+     "Rational, Irrational and Integral Terms": {
+      "L1": 1,
+      "L2": 12,
+      "L3": 1,
+      "n": 14
      },
-     "Tips For Finding Coefficients of Required Terms": {
-      "L1": 11,
-      "L2": 47,
-      "L3": 22,
-      "n": 80
+     "Remainder, Divisibility and Last Digits": {
+      "L1": 7,
+      "L2": 25,
+      "L3": 0,
+      "n": 32
+     },
+     "Sum of Coefficients": {
+      "L1": 2,
+      "L2": 8,
+      "L3": 5,
+      "n": 15
+     },
+     "Sums of Products of Binomial Coefficients (Vandermonde)": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 6,
+      "n": 11
+     },
+     "Sums of Series of Binomial Coefficients (Including Differentiation and Integration)": {
+      "L1": 3,
+      "L2": 28,
+      "L3": 11,
+      "n": 42
+     },
+     "Term Independent of x": {
+      "L1": 4,
+      "L2": 17,
+      "L3": 7,
+      "n": 28
      }
     }
    },
@@ -32786,17 +33115,19 @@
      "L3": 11
     },
     "by_topic": {
-     "Addition Theorem of Probability": 9,
-     "Axiomatic Approach to Probability": 2,
-     "Bayes’ Theorem": 25,
-     "Binomial and Poisson Distributions": 37,
-     "Conditional Probability": 17,
-     "Different Types of Events": 4,
-     "Independent Events": 31,
-     "Mathematical or Classical Definition of Probability": 74,
-     "Multiplication Theorem of Probability": 2,
-     "Random Variables and Probability Distributions": 28,
-     "Total Probability Theorem": 8
+     "Bayes' Theorem": 25,
+     "Binomial Distribution": 34,
+     "Classical Probability by Counting: Numbers, Words, Selections": 34,
+     "Classical Probability: Coins, Dice and Cards": 12,
+     "Conditional Probability": 15,
+     "Events and Laws of Probability (Union, Intersection, Complement)": 14,
+     "Independent Events": 25,
+     "Mean and Variance of a Random Variable": 25,
+     "Multiplication Theorem and Drawing Without Replacement": 1,
+     "Probability Distribution of a Random Variable": 7,
+     "Probability in Geometry, Matrices, Equations and Sets": 28,
+     "Repeated Trials Until a Success; Games Between Players": 9,
+     "Total Probability": 8
     },
     "by_year": {
      "2013": 5,
@@ -32902,67 +33233,79 @@
     },
     "questions": 237,
     "topics_lv": {
-     "Addition Theorem of Probability": {
-      "L1": 3,
-      "L2": 5,
-      "L3": 1,
-      "n": 9
-     },
-     "Axiomatic Approach to Probability": {
-      "L1": 1,
-      "L2": 1,
-      "L3": 0,
-      "n": 2
-     },
-     "Bayes’ Theorem": {
+     "Bayes' Theorem": {
       "L1": 9,
       "L2": 16,
       "L3": 0,
       "n": 25
      },
-     "Binomial and Poisson Distributions": {
-      "L1": 14,
-      "L2": 23,
+     "Binomial Distribution": {
+      "L1": 13,
+      "L2": 21,
       "L3": 0,
-      "n": 37
+      "n": 34
+     },
+     "Classical Probability by Counting: Numbers, Words, Selections": {
+      "L1": 2,
+      "L2": 29,
+      "L3": 3,
+      "n": 34
+     },
+     "Classical Probability: Coins, Dice and Cards": {
+      "L1": 4,
+      "L2": 7,
+      "L3": 1,
+      "n": 12
      },
      "Conditional Probability": {
-      "L1": 5,
+      "L1": 3,
       "L2": 11,
       "L3": 1,
-      "n": 17
+      "n": 15
      },
-     "Different Types of Events": {
-      "L1": 2,
-      "L2": 2,
-      "L3": 0,
-      "n": 4
+     "Events and Laws of Probability (Union, Intersection, Complement)": {
+      "L1": 6,
+      "L2": 7,
+      "L3": 1,
+      "n": 14
      },
      "Independent Events": {
       "L1": 13,
-      "L2": 16,
+      "L2": 10,
       "L3": 2,
-      "n": 31
+      "n": 25
      },
-     "Mathematical or Classical Definition of Probability": {
-      "L1": 7,
-      "L2": 60,
-      "L3": 7,
-      "n": 74
+     "Mean and Variance of a Random Variable": {
+      "L1": 3,
+      "L2": 22,
+      "L3": 0,
+      "n": 25
      },
-     "Multiplication Theorem of Probability": {
+     "Multiplication Theorem and Drawing Without Replacement": {
       "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Probability Distribution of a Random Variable": {
+      "L1": 5,
       "L2": 2,
       "L3": 0,
-      "n": 2
+      "n": 7
      },
-     "Random Variables and Probability Distributions": {
-      "L1": 5,
-      "L2": 23,
-      "L3": 0,
+     "Probability in Geometry, Matrices, Equations and Sets": {
+      "L1": 1,
+      "L2": 24,
+      "L3": 3,
       "n": 28
      },
-     "Total Probability Theorem": {
+     "Repeated Trials Until a Success; Games Between Players": {
+      "L1": 0,
+      "L2": 9,
+      "L3": 0,
+      "n": 9
+     },
+     "Total Probability": {
       "L1": 4,
       "L2": 4,
       "L3": 0,
@@ -42655,10 +42998,11 @@
      "L3": 0
     },
     "by_topic": {
-     "Algebraic Operations With Complex Numbers": 3,
-     "Integral Power of Iota (i)": 4,
-     "Properties of Modulus": 1,
-     "Standard Loci in the Argand Plane": 1
+     "Algebra of Complex Numbers: Real and Imaginary Parts": 2,
+     "Locus: Straight Line and Circle": 1,
+     "Modulus and Its Properties": 1,
+     "Powers of i": 4,
+     "Purely Real and Purely Imaginary Conditions": 1
     },
     "by_year": {
      "2017": 1,
@@ -42729,27 +43073,33 @@
     },
     "questions": 9,
     "topics_lv": {
-     "Algebraic Operations With Complex Numbers": {
+     "Algebra of Complex Numbers: Real and Imaginary Parts": {
       "L1": 0,
-      "L2": 3,
+      "L2": 2,
       "L3": 0,
-      "n": 3
+      "n": 2
      },
-     "Integral Power of Iota (i)": {
-      "L1": 4,
-      "L2": 0,
-      "L3": 0,
-      "n": 4
-     },
-     "Properties of Modulus": {
+     "Locus: Straight Line and Circle": {
       "L1": 1,
       "L2": 0,
       "L3": 0,
       "n": 1
      },
-     "Standard Loci in the Argand Plane": {
+     "Modulus and Its Properties": {
       "L1": 1,
       "L2": 0,
+      "L3": 0,
+      "n": 1
+     },
+     "Powers of i": {
+      "L1": 4,
+      "L2": 0,
+      "L3": 0,
+      "n": 4
+     },
+     "Purely Real and Purely Imaginary Conditions": {
+      "L1": 0,
+      "L2": 1,
       "L3": 0,
       "n": 1
      }
@@ -42890,8 +43240,14 @@
      "L3": 0
     },
     "by_topic": {
-     "Combination": 7,
-     "Permutation": 6
+     "Arrangements With Conditions: Together, Separate, Alternate": 1,
+     "Arranging Letters of a Word": 1,
+     "Counting Points, Lines, Triangles and Diagonals": 2,
+     "Equations in nPr and nCr": 3,
+     "Forming Numbers With Given Digits": 2,
+     "Fundamental Principle of Counting": 1,
+     "Rank of a Word in Dictionary Order": 1,
+     "Selections and Committees": 2
     },
     "by_year": {
      "2017": 1,
@@ -42969,17 +43325,53 @@
     },
     "questions": 13,
     "topics_lv": {
-     "Combination": {
-      "L1": 6,
+     "Arrangements With Conditions: Together, Separate, Alternate": {
+      "L1": 0,
       "L2": 1,
       "L3": 0,
-      "n": 7
+      "n": 1
      },
-     "Permutation": {
+     "Arranging Letters of a Word": {
       "L1": 0,
-      "L2": 6,
+      "L2": 1,
       "L3": 0,
-      "n": 6
+      "n": 1
+     },
+     "Counting Points, Lines, Triangles and Diagonals": {
+      "L1": 2,
+      "L2": 0,
+      "L3": 0,
+      "n": 2
+     },
+     "Equations in nPr and nCr": {
+      "L1": 3,
+      "L2": 0,
+      "L3": 0,
+      "n": 3
+     },
+     "Forming Numbers With Given Digits": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
+     },
+     "Fundamental Principle of Counting": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Rank of a Word in Dictionary Order": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Selections and Committees": {
+      "L1": 1,
+      "L2": 1,
+      "L3": 0,
+      "n": 2
      }
     }
    },
@@ -42990,11 +43382,11 @@
      "L3": 0
     },
     "by_topic": {
-     "Analysis of Binomial Expansion": 3,
      "Mathematical Induction": 3,
-     "Multinomial Expansions": 1,
-     "Properties of Binomial Coefficients": 1,
-     "Tips For Finding Coefficients of Required Terms": 2
+     "Middle Term": 1,
+     "Multinomial Expansion and Number of Terms": 4,
+     "Sums of Series of Binomial Coefficients (Including Differentiation and Integration)": 1,
+     "Term Independent of x": 1
     },
     "by_year": {
      "2017": 1,
@@ -43051,35 +43443,35 @@
     },
     "questions": 10,
     "topics_lv": {
-     "Analysis of Binomial Expansion": {
-      "L1": 0,
-      "L2": 3,
-      "L3": 0,
-      "n": 3
-     },
      "Mathematical Induction": {
       "L1": 2,
       "L2": 1,
       "L3": 0,
       "n": 3
      },
-     "Multinomial Expansions": {
-      "L1": 1,
-      "L2": 0,
-      "L3": 0,
-      "n": 1
-     },
-     "Properties of Binomial Coefficients": {
+     "Middle Term": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Tips For Finding Coefficients of Required Terms": {
+     "Multinomial Expansion and Number of Terms": {
       "L1": 1,
+      "L2": 3,
+      "L3": 0,
+      "n": 4
+     },
+     "Sums of Series of Binomial Coefficients (Including Differentiation and Integration)": {
+      "L1": 0,
       "L2": 1,
       "L3": 0,
-      "n": 2
+      "n": 1
+     },
+     "Term Independent of x": {
+      "L1": 1,
+      "L2": 0,
+      "L3": 0,
+      "n": 1
      }
     }
    },
@@ -44843,16 +45235,18 @@
      "L3": 0
     },
     "by_topic": {
-     "Addition Theorem of Probability": 5,
-     "Axiomatic Approach to Probability": 2,
-     "Bayes’ Theorem": 5,
-     "Binomial and Poisson Distributions": 3,
+     "Bayes' Theorem": 5,
+     "Binomial Distribution": 3,
+     "Classical Probability by Counting: Numbers, Words, Selections": 2,
+     "Classical Probability: Coins, Dice and Cards": 3,
      "Conditional Probability": 8,
+     "Events and Laws of Probability (Union, Intersection, Complement)": 7,
      "Independent Events": 8,
-     "Mathematical or Classical Definition of Probability": 6,
-     "Multiplication Theorem of Probability": 1,
-     "Random Variables and Probability Distributions": 5,
-     "Total Probability Theorem": 2
+     "Mean and Variance of a Random Variable": 3,
+     "Multiplication Theorem and Drawing Without Replacement": 1,
+     "Probability Distribution of a Random Variable": 2,
+     "Probability in Geometry, Matrices, Equations and Sets": 1,
+     "Total Probability": 2
     },
     "by_year": {
      "2017": 3,
@@ -44930,25 +45324,25 @@
     },
     "questions": 45,
     "topics_lv": {
-     "Addition Theorem of Probability": {
-      "L1": 5,
-      "L2": 0,
-      "L3": 0,
-      "n": 5
-     },
-     "Axiomatic Approach to Probability": {
-      "L1": 2,
-      "L2": 0,
-      "L3": 0,
-      "n": 2
-     },
-     "Bayes’ Theorem": {
+     "Bayes' Theorem": {
       "L1": 4,
       "L2": 1,
       "L3": 0,
       "n": 5
      },
-     "Binomial and Poisson Distributions": {
+     "Binomial Distribution": {
+      "L1": 3,
+      "L2": 0,
+      "L3": 0,
+      "n": 3
+     },
+     "Classical Probability by Counting: Numbers, Words, Selections": {
+      "L1": 2,
+      "L2": 0,
+      "L3": 0,
+      "n": 2
+     },
+     "Classical Probability: Coins, Dice and Cards": {
       "L1": 3,
       "L2": 0,
       "L3": 0,
@@ -44960,31 +45354,43 @@
       "L3": 0,
       "n": 8
      },
+     "Events and Laws of Probability (Union, Intersection, Complement)": {
+      "L1": 7,
+      "L2": 0,
+      "L3": 0,
+      "n": 7
+     },
      "Independent Events": {
       "L1": 5,
       "L2": 3,
       "L3": 0,
       "n": 8
      },
-     "Mathematical or Classical Definition of Probability": {
-      "L1": 5,
-      "L2": 1,
+     "Mean and Variance of a Random Variable": {
+      "L1": 1,
+      "L2": 2,
       "L3": 0,
-      "n": 6
+      "n": 3
      },
-     "Multiplication Theorem of Probability": {
+     "Multiplication Theorem and Drawing Without Replacement": {
       "L1": 1,
       "L2": 0,
       "L3": 0,
       "n": 1
      },
-     "Random Variables and Probability Distributions": {
-      "L1": 3,
-      "L2": 2,
+     "Probability Distribution of a Random Variable": {
+      "L1": 2,
+      "L2": 0,
       "L3": 0,
-      "n": 5
+      "n": 2
      },
-     "Total Probability Theorem": {
+     "Probability in Geometry, Matrices, Equations and Sets": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Total Probability": {
       "L1": 1,
       "L2": 1,
       "L3": 0,
@@ -49178,17 +49584,18 @@
      "L3": 1
     },
     "by_topic": {
-     "Algebraic Operations With Complex Numbers": 6,
-     "Conjugate of a Complex Number": 2,
-     "Cube Roots of Unity": 14,
-     "De Moivre’s Theorem": 2,
-     "Integral Power of Iota (i)": 7,
-     "Polar Form of a Complex Number": 3,
-     "Properties of Arguments": 3,
-     "Properties of Modulus": 8,
-     "Solving Complex Equations": 3,
-     "Standard Loci in the Argand Plane": 3,
-     "The nth Root of Unity": 1
+     "Algebra of Complex Numbers: Real and Imaginary Parts": 4,
+     "Argument and Its Properties": 4,
+     "Conjugate and Its Properties": 2,
+     "Cube Roots of Unity": 15,
+     "De Moivre's Theorem": 1,
+     "Locus: Straight Line and Circle": 3,
+     "Modulus and Its Properties": 7,
+     "Powers of i": 7,
+     "Purely Real and Purely Imaginary Conditions": 4,
+     "Quadratic Equations With Complex Coefficients or Roots": 1,
+     "Square Root of a Complex Number": 3,
+     "nth Roots of Unity": 1
     },
     "by_year": {
      "2020": 2,
@@ -49245,13 +49652,19 @@
     },
     "questions": 52,
     "topics_lv": {
-     "Algebraic Operations With Complex Numbers": {
+     "Algebra of Complex Numbers: Real and Imaginary Parts": {
       "L1": 3,
-      "L2": 3,
+      "L2": 1,
       "L3": 0,
-      "n": 6
+      "n": 4
      },
-     "Conjugate of a Complex Number": {
+     "Argument and Its Properties": {
+      "L1": 3,
+      "L2": 1,
+      "L3": 0,
+      "n": 4
+     },
+     "Conjugate and Its Properties": {
       "L1": 2,
       "L2": 0,
       "L3": 0,
@@ -49259,53 +49672,53 @@
      },
      "Cube Roots of Unity": {
       "L1": 2,
-      "L2": 12,
+      "L2": 13,
       "L3": 0,
-      "n": 14
+      "n": 15
      },
-     "De Moivre’s Theorem": {
+     "De Moivre's Theorem": {
       "L1": 1,
-      "L2": 1,
+      "L2": 0,
       "L3": 0,
-      "n": 2
+      "n": 1
      },
-     "Integral Power of Iota (i)": {
+     "Locus: Straight Line and Circle": {
+      "L1": 1,
+      "L2": 2,
+      "L3": 0,
+      "n": 3
+     },
+     "Modulus and Its Properties": {
+      "L1": 3,
+      "L2": 3,
+      "L3": 1,
+      "n": 7
+     },
+     "Powers of i": {
       "L1": 2,
       "L2": 5,
       "L3": 0,
       "n": 7
      },
-     "Polar Form of a Complex Number": {
+     "Purely Real and Purely Imaginary Conditions": {
+      "L1": 0,
+      "L2": 4,
+      "L3": 0,
+      "n": 4
+     },
+     "Quadratic Equations With Complex Coefficients or Roots": {
       "L1": 1,
-      "L2": 2,
+      "L2": 0,
+      "L3": 0,
+      "n": 1
+     },
+     "Square Root of a Complex Number": {
+      "L1": 0,
+      "L2": 3,
       "L3": 0,
       "n": 3
      },
-     "Properties of Arguments": {
-      "L1": 2,
-      "L2": 1,
-      "L3": 0,
-      "n": 3
-     },
-     "Properties of Modulus": {
-      "L1": 3,
-      "L2": 5,
-      "L3": 0,
-      "n": 8
-     },
-     "Solving Complex Equations": {
-      "L1": 1,
-      "L2": 1,
-      "L3": 1,
-      "n": 3
-     },
-     "Standard Loci in the Argand Plane": {
-      "L1": 1,
-      "L2": 2,
-      "L3": 0,
-      "n": 3
-     },
-     "The nth Root of Unity": {
+     "nth Roots of Unity": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
@@ -49455,11 +49868,17 @@
      "L3": 0
     },
     "by_topic": {
-     "Combination": 24,
-     "Division and Distribution": 1,
-     "Factorial Notation": 9,
-     "Fundamental Principle of Counting": 7,
-     "Permutation": 22
+     "Arranging Letters of a Word": 11,
+     "Counting Functions, Subsets, Matrices and Grid Paths": 2,
+     "Counting Points, Lines, Triangles and Diagonals": 11,
+     "Distribution of Identical Objects and Integral Solutions": 1,
+     "Equations in nPr and nCr": 7,
+     "Factorials and Highest Power of a Prime in n!": 9,
+     "Forming Numbers With Given Digits": 9,
+     "Rank of a Word in Dictionary Order": 1,
+     "Selecting With Repeated or Identical Objects; Number of Divisors": 1,
+     "Selections and Committees": 6,
+     "Sum and Divisibility of the Numbers Formed": 5
     },
     "by_year": {
      "2020": 3,
@@ -49516,35 +49935,71 @@
     },
     "questions": 63,
     "topics_lv": {
-     "Combination": {
-      "L1": 11,
-      "L2": 13,
+     "Arranging Letters of a Word": {
+      "L1": 2,
+      "L2": 9,
       "L3": 0,
-      "n": 24
+      "n": 11
      },
-     "Division and Distribution": {
+     "Counting Functions, Subsets, Matrices and Grid Paths": {
+      "L1": 1,
+      "L2": 1,
+      "L3": 0,
+      "n": 2
+     },
+     "Counting Points, Lines, Triangles and Diagonals": {
+      "L1": 5,
+      "L2": 6,
+      "L3": 0,
+      "n": 11
+     },
+     "Distribution of Identical Objects and Integral Solutions": {
       "L1": 1,
       "L2": 0,
       "L3": 0,
       "n": 1
      },
-     "Factorial Notation": {
+     "Equations in nPr and nCr": {
+      "L1": 2,
+      "L2": 5,
+      "L3": 0,
+      "n": 7
+     },
+     "Factorials and Highest Power of a Prime in n!": {
       "L1": 0,
       "L2": 9,
       "L3": 0,
       "n": 9
      },
-     "Fundamental Principle of Counting": {
+     "Forming Numbers With Given Digits": {
       "L1": 4,
-      "L2": 3,
+      "L2": 5,
       "L3": 0,
-      "n": 7
+      "n": 9
      },
-     "Permutation": {
-      "L1": 4,
-      "L2": 18,
+     "Rank of a Word in Dictionary Order": {
+      "L1": 0,
+      "L2": 1,
       "L3": 0,
-      "n": 22
+      "n": 1
+     },
+     "Selecting With Repeated or Identical Objects; Number of Divisors": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Selections and Committees": {
+      "L1": 4,
+      "L2": 2,
+      "L3": 0,
+      "n": 6
+     },
+     "Sum and Divisibility of the Numbers Formed": {
+      "L1": 1,
+      "L2": 4,
+      "L3": 0,
+      "n": 5
      }
     }
    },
@@ -49555,11 +50010,18 @@
      "L3": 0
     },
     "by_topic": {
-     "Analysis of Binomial Expansion": 9,
-     "Applications of Binomial Expansion": 11,
+     "Coefficient in a Product or Sum of Expansions": 3,
+     "General Term (Also From the End) and Coefficient of a Given Power": 6,
+     "Integral and Fractional Part of (a + √b)ⁿ": 8,
      "Mathematical Induction": 1,
-     "Properties of Binomial Coefficients": 15,
-     "Tips For Finding Coefficients of Required Terms": 8
+     "Middle Term": 4,
+     "Multinomial Expansion and Number of Terms": 4,
+     "Numerically Greatest Term and Greatest Coefficient": 3,
+     "Rational, Irrational and Integral Terms": 1,
+     "Remainder, Divisibility and Last Digits": 3,
+     "Sum of Coefficients": 1,
+     "Sums of Series of Binomial Coefficients (Including Differentiation and Integration)": 9,
+     "Term Independent of x": 1
     },
     "by_year": {
      "2020": 3,
@@ -49616,17 +50078,23 @@
     },
     "questions": 44,
     "topics_lv": {
-     "Analysis of Binomial Expansion": {
+     "Coefficient in a Product or Sum of Expansions": {
       "L1": 1,
+      "L2": 2,
+      "L3": 0,
+      "n": 3
+     },
+     "General Term (Also From the End) and Coefficient of a Given Power": {
+      "L1": 1,
+      "L2": 5,
+      "L3": 0,
+      "n": 6
+     },
+     "Integral and Fractional Part of (a + √b)ⁿ": {
+      "L1": 0,
       "L2": 8,
       "L3": 0,
-      "n": 9
-     },
-     "Applications of Binomial Expansion": {
-      "L1": 1,
-      "L2": 10,
-      "L3": 0,
-      "n": 11
+      "n": 8
      },
      "Mathematical Induction": {
       "L1": 0,
@@ -49634,17 +50102,53 @@
       "L3": 0,
       "n": 1
      },
-     "Properties of Binomial Coefficients": {
-      "L1": 9,
-      "L2": 6,
+     "Middle Term": {
+      "L1": 0,
+      "L2": 4,
       "L3": 0,
-      "n": 15
+      "n": 4
      },
-     "Tips For Finding Coefficients of Required Terms": {
+     "Multinomial Expansion and Number of Terms": {
       "L1": 1,
-      "L2": 7,
+      "L2": 3,
       "L3": 0,
-      "n": 8
+      "n": 4
+     },
+     "Numerically Greatest Term and Greatest Coefficient": {
+      "L1": 3,
+      "L2": 0,
+      "L3": 0,
+      "n": 3
+     },
+     "Rational, Irrational and Integral Terms": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Remainder, Divisibility and Last Digits": {
+      "L1": 1,
+      "L2": 2,
+      "L3": 0,
+      "n": 3
+     },
+     "Sum of Coefficients": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Sums of Series of Binomial Coefficients (Including Differentiation and Integration)": {
+      "L1": 5,
+      "L2": 4,
+      "L3": 0,
+      "n": 9
+     },
+     "Term Independent of x": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
      }
     }
    },
@@ -51310,16 +51814,16 @@
      "L3": 2
     },
     "by_topic": {
-     "Addition Theorem of Probability": 19,
-     "Algebra of Events": 1,
-     "Axiomatic Approach to Probability": 7,
-     "Bayes’ Theorem": 4,
-     "Binomial and Poisson Distributions": 26,
-     "Conditional Probability": 12,
-     "Independent Events": 11,
-     "Mathematical or Classical Definition of Probability": 60,
-     "Multiplication Theorem of Probability": 3,
-     "Total Probability Theorem": 4
+     "Bayes' Theorem": 4,
+     "Binomial Distribution": 26,
+     "Classical Probability by Counting: Numbers, Words, Selections": 41,
+     "Classical Probability: Coins, Dice and Cards": 17,
+     "Conditional Probability": 11,
+     "Events and Laws of Probability (Union, Intersection, Complement)": 29,
+     "Independent Events": 13,
+     "Probability in Geometry, Matrices, Equations and Sets": 1,
+     "Repeated Trials Until a Success; Games Between Players": 1,
+     "Total Probability": 4
     },
     "by_year": {
      "2020": 10,
@@ -51376,61 +51880,61 @@
     },
     "questions": 147,
     "topics_lv": {
-     "Addition Theorem of Probability": {
-      "L1": 6,
-      "L2": 11,
-      "L3": 2,
-      "n": 19
-     },
-     "Algebra of Events": {
-      "L1": 1,
-      "L2": 0,
-      "L3": 0,
-      "n": 1
-     },
-     "Axiomatic Approach to Probability": {
-      "L1": 6,
-      "L2": 1,
-      "L3": 0,
-      "n": 7
-     },
-     "Bayes’ Theorem": {
+     "Bayes' Theorem": {
       "L1": 1,
       "L2": 3,
       "L3": 0,
       "n": 4
      },
-     "Binomial and Poisson Distributions": {
+     "Binomial Distribution": {
       "L1": 20,
       "L2": 6,
       "L3": 0,
       "n": 26
      },
-     "Conditional Probability": {
-      "L1": 6,
-      "L2": 6,
+     "Classical Probability by Counting: Numbers, Words, Selections": {
+      "L1": 14,
+      "L2": 27,
       "L3": 0,
-      "n": 12
+      "n": 41
      },
-     "Independent Events": {
+     "Classical Probability: Coins, Dice and Cards": {
+      "L1": 6,
+      "L2": 11,
+      "L3": 0,
+      "n": 17
+     },
+     "Conditional Probability": {
       "L1": 6,
       "L2": 5,
       "L3": 0,
       "n": 11
      },
-     "Mathematical or Classical Definition of Probability": {
-      "L1": 21,
-      "L2": 39,
-      "L3": 0,
-      "n": 60
+     "Events and Laws of Probability (Union, Intersection, Complement)": {
+      "L1": 14,
+      "L2": 13,
+      "L3": 2,
+      "n": 29
      },
-     "Multiplication Theorem of Probability": {
-      "L1": 1,
-      "L2": 2,
+     "Independent Events": {
+      "L1": 7,
+      "L2": 6,
       "L3": 0,
-      "n": 3
+      "n": 13
      },
-     "Total Probability Theorem": {
+     "Probability in Geometry, Matrices, Equations and Sets": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Repeated Trials Until a Success; Games Between Players": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Total Probability": {
       "L1": 3,
       "L2": 1,
       "L3": 0,
@@ -53139,6 +53643,86 @@
     "L2": 8,
     "L3": 1
    },
+   "JEE-11M5.1": {
+    "L1": 0,
+    "L2": 3,
+    "L3": 0
+   },
+   "JEE-11M5.10": {
+    "L1": 1,
+    "L2": 18,
+    "L3": 6
+   },
+   "JEE-11M5.11": {
+    "L1": 2,
+    "L2": 7,
+    "L3": 0
+   },
+   "JEE-11M5.12": {
+    "L1": 2,
+    "L2": 15,
+    "L3": 1
+   },
+   "JEE-11M5.13": {
+    "L1": 1,
+    "L2": 15,
+    "L3": 1
+   },
+   "JEE-11M5.14": {
+    "L1": 0,
+    "L2": 1,
+    "L3": 3
+   },
+   "JEE-11M5.15": {
+    "L1": 3,
+    "L2": 6,
+    "L3": 1
+   },
+   "JEE-11M5.16": {
+    "L1": 3,
+    "L2": 25,
+    "L3": 5
+   },
+   "JEE-11M5.17": {
+    "L1": 0,
+    "L2": 16,
+    "L3": 5
+   },
+   "JEE-11M5.2": {
+    "L1": 4,
+    "L2": 6,
+    "L3": 2
+   },
+   "JEE-11M5.3": {
+    "L1": 0,
+    "L2": 12,
+    "L3": 3
+   },
+   "JEE-11M5.4": {
+    "L1": 0,
+    "L2": 1,
+    "L3": 0
+   },
+   "JEE-11M5.6": {
+    "L1": 2,
+    "L2": 7,
+    "L3": 5
+   },
+   "JEE-11M5.7": {
+    "L1": 2,
+    "L2": 17,
+    "L3": 6
+   },
+   "JEE-11M5.8": {
+    "L1": 1,
+    "L2": 9,
+    "L3": 2
+   },
+   "JEE-11M5.9": {
+    "L1": 2,
+    "L2": 3,
+    "L3": 2
+   },
    "JEE-11M6.1": {
     "L1": 18,
     "L2": 45,
@@ -53208,6 +53792,161 @@
     "L1": 0,
     "L2": 9,
     "L3": 3
+   },
+   "JEE-11M7.1": {
+    "L1": 1,
+    "L2": 4,
+    "L3": 4
+   },
+   "JEE-11M7.10": {
+    "L1": 4,
+    "L2": 25,
+    "L3": 7
+   },
+   "JEE-11M7.11": {
+    "L1": 1,
+    "L2": 2,
+    "L3": 4
+   },
+   "JEE-11M7.12": {
+    "L1": 8,
+    "L2": 6,
+    "L3": 3
+   },
+   "JEE-11M7.13": {
+    "L1": 1,
+    "L2": 8,
+    "L3": 1
+   },
+   "JEE-11M7.14": {
+    "L1": 2,
+    "L2": 11,
+    "L3": 6
+   },
+   "JEE-11M7.15": {
+    "L1": 1,
+    "L2": 2,
+    "L3": 3
+   },
+   "JEE-11M7.16": {
+    "L1": 1,
+    "L2": 8,
+    "L3": 3
+   },
+   "JEE-11M7.2": {
+    "L1": 4,
+    "L2": 3,
+    "L3": 3
+   },
+   "JEE-11M7.3": {
+    "L1": 3,
+    "L2": 6,
+    "L3": 0
+   },
+   "JEE-11M7.4": {
+    "L1": 4,
+    "L2": 17,
+    "L3": 6
+   },
+   "JEE-11M7.5": {
+    "L1": 1,
+    "L2": 21,
+    "L3": 8
+   },
+   "JEE-11M7.6": {
+    "L1": 1,
+    "L2": 13,
+    "L3": 4
+   },
+   "JEE-11M7.7": {
+    "L1": 4,
+    "L2": 11,
+    "L3": 1
+   },
+   "JEE-11M7.8": {
+    "L1": 3,
+    "L2": 2,
+    "L3": 0
+   },
+   "JEE-11M7.9": {
+    "L1": 0,
+    "L2": 3,
+    "L3": 0
+   },
+   "JEE-11M8.1": {
+    "L1": 7,
+    "L2": 27,
+    "L3": 9
+   },
+   "JEE-11M8.10": {
+    "L1": 3,
+    "L2": 28,
+    "L3": 11
+   },
+   "JEE-11M8.11": {
+    "L1": 2,
+    "L2": 4,
+    "L3": 7
+   },
+   "JEE-11M8.12": {
+    "L1": 7,
+    "L2": 25,
+    "L3": 0
+   },
+   "JEE-11M8.13": {
+    "L1": 0,
+    "L2": 1,
+    "L3": 1
+   },
+   "JEE-11M8.14": {
+    "L1": 0,
+    "L2": 0,
+    "L3": 1
+   },
+   "JEE-11M8.15": {
+    "L1": 1,
+    "L2": 0,
+    "L3": 0
+   },
+   "JEE-11M8.2": {
+    "L1": 4,
+    "L2": 17,
+    "L3": 7
+   },
+   "JEE-11M8.3": {
+    "L1": 1,
+    "L2": 3,
+    "L3": 1
+   },
+   "JEE-11M8.4": {
+    "L1": 1,
+    "L2": 1,
+    "L3": 1
+   },
+   "JEE-11M8.5": {
+    "L1": 1,
+    "L2": 12,
+    "L3": 1
+   },
+   "JEE-11M8.6": {
+    "L1": 1,
+    "L2": 13,
+    "L3": 1
+   },
+   "JEE-11M8.7": {
+    "L1": 1,
+    "L2": 19,
+    "L3": 12
+   },
+   "JEE-11M8.8": {
+    "L1": 0,
+    "L2": 8,
+    "L3": 3
+   },
+   "JEE-11M8.9": {
+    "L1": 2,
+    "L2": 8,
+    "L3": 5
    },
    "JEE-11M9.1": {
     "L1": 0,
@@ -53754,6 +54493,71 @@
     "L2": 48,
     "L3": 0
    },
+   "JEE-12M24.1": {
+    "L1": 7,
+    "L2": 9,
+    "L3": 1
+   },
+   "JEE-12M24.10": {
+    "L1": 9,
+    "L2": 22,
+    "L3": 1
+   },
+   "JEE-12M24.11": {
+    "L1": 5,
+    "L2": 2,
+    "L3": 0
+   },
+   "JEE-12M24.12": {
+    "L1": 3,
+    "L2": 25,
+    "L3": 0
+   },
+   "JEE-12M24.13": {
+    "L1": 13,
+    "L2": 23,
+    "L3": 0
+   },
+   "JEE-12M24.2": {
+    "L1": 4,
+    "L2": 7,
+    "L3": 2
+   },
+   "JEE-12M24.3": {
+    "L1": 2,
+    "L2": 36,
+    "L3": 4
+   },
+   "JEE-12M24.4": {
+    "L1": 1,
+    "L2": 25,
+    "L3": 4
+   },
+   "JEE-12M24.5": {
+    "L1": 4,
+    "L2": 15,
+    "L3": 1
+   },
+   "JEE-12M24.6": {
+    "L1": 0,
+    "L2": 2,
+    "L3": 0
+   },
+   "JEE-12M24.7": {
+    "L1": 14,
+    "L2": 15,
+    "L3": 4
+   },
+   "JEE-12M24.8": {
+    "L1": 0,
+    "L2": 10,
+    "L3": 0
+   },
+   "JEE-12M24.9": {
+    "L1": 4,
+    "L2": 6,
+    "L3": 0
+   },
    "JEE-12M25.3": {
     "L1": 0,
     "L2": 1,
@@ -53842,166 +54646,6 @@
    "JEE-12M28.5": {
     "L1": 0,
     "L2": 2,
-    "L3": 0
-   },
-   "JM-11M5.10": {
-    "L1": 1,
-    "L2": 4,
-    "L3": 0
-   },
-   "JM-11M5.11": {
-    "L1": 0,
-    "L2": 7,
-    "L3": 0
-   },
-   "JM-11M5.12": {
-    "L1": 2,
-    "L2": 14,
-    "L3": 1
-   },
-   "JM-11M5.13": {
-    "L1": 1,
-    "L2": 15,
-    "L3": 1
-   },
-   "JM-11M5.14": {
-    "L1": 0,
-    "L2": 1,
-    "L3": 3
-   },
-   "JM-11M5.15": {
-    "L1": 2,
-    "L2": 7,
-    "L3": 1
-   },
-   "JM-11M5.16": {
-    "L1": 1,
-    "L2": 2,
-    "L3": 0
-   },
-   "JM-11M5.17": {
-    "L1": 3,
-    "L2": 42,
-    "L3": 17
-   },
-   "JM-11M5.2": {
-    "L1": 0,
-    "L2": 2,
-    "L3": 0
-   },
-   "JM-11M5.3": {
-    "L1": 4,
-    "L2": 15,
-    "L3": 4
-   },
-   "JM-11M5.4": {
-    "L1": 1,
-    "L2": 3,
-    "L3": 0
-   },
-   "JM-11M5.5": {
-    "L1": 2,
-    "L2": 3,
-    "L3": 1
-   },
-   "JM-11M5.6": {
-    "L1": 0,
-    "L2": 2,
-    "L3": 1
-   },
-   "JM-11M5.7": {
-    "L1": 1,
-    "L2": 6,
-    "L3": 0
-   },
-   "JM-11M5.8": {
-    "L1": 3,
-    "L2": 26,
-    "L3": 8
-   },
-   "JM-11M5.9": {
-    "L1": 2,
-    "L2": 12,
-    "L3": 5
-   },
-   "JM-11M7.2": {
-    "L1": 2,
-    "L2": 14,
-    "L3": 10
-   },
-   "JM-11M7.3": {
-    "L1": 4,
-    "L2": 3,
-    "L3": 3
-   },
-   "JM-11M7.4": {
-    "L1": 15,
-    "L2": 61,
-    "L3": 20
-   },
-   "JM-11M7.5": {
-    "L1": 14,
-    "L2": 43,
-    "L3": 13
-   },
-   "JM-11M7.6": {
-    "L1": 3,
-    "L2": 20,
-    "L3": 7
-   },
-   "JM-11M7.7": {
-    "L1": 1,
-    "L2": 1,
-    "L3": 0
-   },
-   "JM-11M8.10": {
-    "L1": 0,
-    "L2": 0,
-    "L3": 1
-   },
-   "JM-11M8.2": {
-    "L1": 0,
-    "L2": 5,
-    "L3": 1
-   },
-   "JM-11M8.3": {
-    "L1": 10,
-    "L2": 22,
-    "L3": 9
-   },
-   "JM-11M8.4": {
-    "L1": 11,
-    "L2": 50,
-    "L3": 24
-   },
-   "JM-11M8.5": {
-    "L1": 0,
-    "L2": 8,
-    "L3": 3
-   },
-   "JM-11M8.6": {
-    "L1": 2,
-    "L2": 28,
-    "L3": 7
-   },
-   "JM-11M8.7": {
-    "L1": 7,
-    "L2": 26,
-    "L3": 2
-   },
-   "JM-11M8.8": {
-    "L1": 0,
-    "L2": 26,
-    "L3": 10
-   },
-   "JM-11M8.9": {
-    "L1": 0,
-    "L2": 1,
-    "L3": 3
-   },
-   "JM-11M8.A": {
-    "L1": 1,
-    "L2": 0,
     "L3": 0
    },
    "JM-12M15.11": {
@@ -54223,61 +54867,6 @@
     "L1": 3,
     "L2": 19,
     "L3": 5
-   },
-   "JM-12M24.10": {
-    "L1": 14,
-    "L2": 22,
-    "L3": 4
-   },
-   "JM-12M24.11": {
-    "L1": 4,
-    "L2": 6,
-    "L3": 0
-   },
-   "JM-12M24.12": {
-    "L1": 9,
-    "L2": 22,
-    "L3": 1
-   },
-   "JM-12M24.4": {
-    "L1": 2,
-    "L2": 2,
-    "L3": 0
-   },
-   "JM-12M24.5": {
-    "L1": 1,
-    "L2": 1,
-    "L3": 0
-   },
-   "JM-12M24.6": {
-    "L1": 7,
-    "L2": 68,
-    "L3": 10
-   },
-   "JM-12M24.7": {
-    "L1": 4,
-    "L2": 7,
-    "L3": 1
-   },
-   "JM-12M24.8": {
-    "L1": 6,
-    "L2": 15,
-    "L3": 1
-   },
-   "JM-12M24.9": {
-    "L1": 0,
-    "L2": 3,
-    "L3": 0
-   },
-   "JM-12M24.A": {
-    "L1": 14,
-    "L2": 25,
-    "L3": 0
-   },
-   "JM-12M24.B": {
-    "L1": 5,
-    "L2": 26,
-    "L3": 0
    }
   },
   "wchart": {
