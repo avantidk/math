@@ -114,10 +114,26 @@ function math(node) {
 }
 const b64 = s => btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const unb64 = s => decodeURIComponent(escape(atob(s.replace(/-/g, '+').replace(/_/g, '/'))));
+/* options that do not fit on one line of their place go down a step: 4 in a row -> 2 x 2 -> one per row (owner's rule, never a broken 2 x 2). buildQ() only guesses from the
+   text; here the drawn width counts, at the letter size being tried */
+function fitOpts(nd) {
+  nd.querySelectorAll('.opts').forEach(box => {
+    const want = box.dataset.c || (box.dataset.c = (/\bc[124]\b/.exec(box.className) || ['c1'])[0]), kids = [...box.children];
+    if (want === 'c1' || !kids.length) return;
+    box.classList.remove('c1', 'c2', 'c4'); box.classList.add(want);
+    const W = box.clientWidth, gap = parseFloat(getComputedStyle(box).columnGap) || 0; if (!W) return;
+    kids.forEach(k => { k.style.width = 'max-content'; });
+    const max = Math.max(...kids.map(k => k.getBoundingClientRect().width));
+    kids.forEach(k => { k.style.width = ''; });
+    const fits = n => max <= (W - gap * (n - 1)) / n + .5, c = want === 'c4' && fits(4) ? 'c4' : fits(2) ? 'c2' : 'c1';
+    if (c !== want) { box.classList.remove(want); box.classList.add(c); }
+  });
+}
 /* wide maths: shrink to the available width instead of spilling into the next column */
 function fitMath(nd) {
   const qb = nd.querySelector('.qb'); if (!qb || !qb.clientWidth) return;
   nd.querySelectorAll('.mfit').forEach(w => { const c = w.firstElementChild; c.style.transform = c.style.position = c.style.margin = ''; w.replaceWith(c); });
+  fitOpts(nd);
   nd.querySelectorAll('.katex-display').forEach(d => {
     const html = d.querySelector('.katex-html'); if (!html) return;
     html.style.transform = ''; d.style.height = '';

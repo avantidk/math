@@ -909,7 +909,15 @@ html body .tb-logo { height: 68px; top: 4px; }
 .hv-div::before { content: ""; position: absolute; top: 50%; left: 1px; width: 8px; height: 48px; margin-top: -24px; border-radius: 4px; background: var(--navy-2, #14295c); box-shadow: 0 0 0 1px rgba(255,255,255,.5); }
 .hv-div:hover::after, .hv-div:focus-visible::after, html.hv-drag .hv-div::after { background: var(--gold, #f2b134); width: 3px; }
 .hv-div:focus-visible { outline: none; }
-html.hv-split-on body { margin-left: var(--hv-w, 50vw); width: calc(100% - var(--hv-w, 50vw)); transform: translateZ(0); }
+html.hv-split-on body { margin-left: var(--hv-w, 50vw); width: calc(100% - var(--hv-w, 50vw)); }
+/* Never a transform on the body here: it ties every fixed layer to the long page instead of the screen (a question pop-up then stood far down the page and only its
+   blurred background was seen). Each full-screen layer is kept to the right part of the screen instead: add a new one to this list. */
+html.hv-split-on :is(.dl-sim-back, .dpop, .pt-modal-back, .ex, .modal, .stage.maxed, .gd-back) { left: var(--hv-w, 50vw) !important; }
+html.hv-split-on :is(.d-toast, .toast) { left: calc(50% + var(--hv-w, 50vw) / 2) !important; max-width: calc(100vw - var(--hv-w, 50vw) - 32px) !important; }
+html.hv-split-on .pwa-bar { left: calc(var(--hv-w, 50vw) + 12px); }
+@media (max-width: 560px) { html.hv-split-on .pf-drop { left: calc(var(--hv-w, 50vw) + 12px); } }   /* mqEmulate() measures this against the right part */
+@media (min-width: 961px) { html.hv-split-on .pt-wizard .pt-foot { left: calc(var(--hv-w, 50vw) + 12px); width: calc(100% - var(--hv-w, 50vw) - 24px); } }
+html.hv-split-on .ch-panel { max-width: calc(100vw - var(--hv-w, 50vw) - 24px); }
 html.hv-drag, html.hv-drag * { cursor: col-resize !important; user-select: none !important; }
 html.hv-drag .hv-pages { pointer-events: none; }
 
@@ -1165,11 +1173,11 @@ html body .tb-menu a.tb.tb-dash { text-decoration: none; display: inline-flex; a
 @media (prefers-reduced-motion: reduce) { .tx-card { transition: none; } }
 
 .mt-wrap { margin: 10px 0 4px; overflow-x: auto; }
-.mt { width: 100%; border-collapse: collapse; font-size: .95em; background: var(--card, #fff); }
-.mt th, .mt td { border: 1px solid var(--rule, #d9e0ee); padding: 8px 10px; text-align: left; vertical-align: top; }
-.mt th { background: var(--bg, #f3f6fc); font-weight: 700; }
-.mt { table-layout: fixed; }
-.mt .mt-k { margin-right: 4px; }
+table.mt { width: 100%; border-collapse: collapse; font-size: .95em; background: var(--card, #fff); }
+table.mt th, table.mt td { border: 1px solid var(--rule, #d9e0ee); padding: 8px 10px; text-align: left; vertical-align: top; }
+table.mt th { background: var(--bg, #f3f6fc); font-weight: 700; }
+table.mt { table-layout: fixed; }
+table.mt .mt-k { margin-right: 4px; }
 
 .pt-opts.c4, .ex-opts.c4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .pt-opts.c2, .ex-opts.c2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1177,7 +1185,7 @@ html body .tb-menu a.tb.tb-dash { text-decoration: none; display: inline-flex; a
 .ex-opts.c1 { display: flex; flex-direction: column; }
 @media (max-width: 760px) { .pt-opts.c4, .ex-opts.c4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pt-opts.c2, .ex-opts.c2 { grid-template-columns: minmax(0, 1fr); } }
 
-.mt .katex-display { margin: 4px 0; text-align: left; }
+table.mt .katex-display { margin: 4px 0; text-align: left; }
 
 /* v1046: formulas wrap onto the next line (never a scroll bar): KaTeX may break after + - = ; parts that cannot break are handled by mathfit.js */
 html body .katex { white-space: normal; }
