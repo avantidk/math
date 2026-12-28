@@ -190,7 +190,7 @@
       box.append(el('p', 'fp-ka', [h.a === 'BONUS' ? 'Bonus question: full marks for everyone.' : el('span', '', ['Correct answer: ', el('b', '', key(h))]), mine ? el('span', '', ['Your answer: ', el('b', '', [].concat(a.r).join(', '))]) : null]));
       var so = el('div', 'fp-sol', el('h4', '', 'Solution')), hold = el('div', '', 'Loading the solution\u2026'); so.append(hold); box.append(so);
       (function get() {
-        sols().then(function (all) { var x = all[q.i]; hold.replaceWith(hold = stem({ q: (half === 'B' ? x.alt : x).s, f: (half === 'B' ? x.alt : x).f }, 'fp-q fp-solt')); maths(hold); })
+        sols().then(function (all) { var x = all[q.i]; hold.replaceWith(hold = stem({ q: (window.AvantiMathFit && window.AvantiMathFit.lines || String)((half === 'B' ? x.alt : x).s), f: (half === 'B' ? x.alt : x).f }, 'fp-q fp-solt')); maths(hold); })
           .catch(function () { hold.textContent = 'The solution could not be loaded. Check your internet connection. '; hold.append(btn('sb sb-line', 'Try again', get)); });
       })();
       return box;

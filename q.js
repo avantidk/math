@@ -37,7 +37,13 @@
   /* "Similar question · similar to <paper Qn>" (owner's order, 4 Dec 2026): each label is a button; it opens THAT question in a pop-up on this page
      (read from its own public /q/ page: question, figure, options, then answer and solution behind a button), so nobody has to search for it. */
   var MATH = { delimiters: [{ left: '\\[', right: '\\]', display: true }, { left: '\\(', right: '\\)', display: false }], throwOnError: false, strict: 'ignore', trust: false };
+  /* a solution never runs on like a paragraph: a new line after every full stop (lines() in mathfit.js), before the formulas are drawn */
+  function brk(root) {
+    if (!window.AvantiMathFit || !window.AvantiMathFit.lines) return;
+    root.querySelectorAll('.qp-s').forEach(function (e) { if (e.getAttribute('data-ln')) return; e.setAttribute('data-ln', '1'); e.innerHTML = window.AvantiMathFit.lines(e.innerHTML.replace(/<br\s*\/?>/g, '\n')).replace(/\n/g, '<br>'); });
+  }
   function drawMath(root) {
+    brk(root);
     if (window.renderMathInElement) root.querySelectorAll('.qp-q,.qp-s,.qp-opt,.qp-ans').forEach(function (e) { try { window.renderMathInElement(e, MATH); } catch (x) { /* the TeX text stays readable */ } });
     if (window.AvantiOpts) window.AvantiOpts.layoutAll(root);
     if (window.AvantiMathFit) try { window.AvantiMathFit.fit(root); } catch (x) { /* only a polish */ }
@@ -118,7 +124,7 @@
   }
   function go() {
     if (document.querySelector('.pq-sheet')) { if (!PQ) { PQ = 1; paper(); } return; }
-    widget();
+    widget(); brk(document);
     if (window.renderMathInElement) document.querySelectorAll('.qp-q,.qp-s,.qp-opt,.qp-ans,.qp-wl li,.qp-simg li,.ch-top li').forEach(function (e) {
       try { window.renderMathInElement(e, { delimiters: [{ left: '\\[', right: '\\]', display: true }, { left: '\\(', right: '\\)', display: false }], throwOnError: false, strict: 'ignore', trust: false }); } catch (x) { /* the TeX text stays readable */ }
     });

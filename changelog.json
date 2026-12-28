@@ -1,9 +1,42 @@
 [
   {
-    "v": "1260",
+    "v": "1264",
     "date": "28 Dec 2026",
     "items": [
       "Games: the answer options are no longer cut off; every question and its four options fit on the screen."
+    ]
+  },
+  {
+    "v": "1263",
+    "date": "28 Dec 2026",
+    "items": [
+      "Figures are in colour: different curves and lines have different colours, axes and labels stay black, regions are light blue. They still print clearly in black and white.",
+      "Solutions of every exam use more mathematical signs (because, therefore, implies, for all) and less English. 125 long CBSE and ISC solutions are rewritten in short steps.",
+      "Word and PowerPoint files: parts (i), (ii), (a), (b) are bold and indented, and OR stands in the middle."
+    ]
+  },
+  {
+    "v": "1262",
+    "date": "28 Dec 2026",
+    "items": [
+      "Questions with parts are easier to read: (i), (ii), (iii) and (a), (b) are bold and a little indented, and OR stands in the middle.",
+      "Solutions: every sentence starts on a new line, with steps in mathematical signs (therefore, implies). The CBSE 2024 and ISC 2024, 2023 and 2020 solutions are shorter and use tables for corner points.",
+      "Graphs are added to the solutions of the linear programming and area questions of CBSE 2024 and ISC 2024, 2023 and 2020.",
+      "CBSE 2024 and ISC 2024, 2023 and 2020: spacing, letters in formulas and labels in the figures are tidied up."
+    ]
+  },
+  {
+    "v": "1261",
+    "date": "28 Dec 2026",
+    "items": [
+      "CBSE Class 12 Mathematics 2024: all 16 sets (65/1/1 to 65/5/3 and 65(B)) are added, with answers and step-by-step solutions. Each set has an online test of its 20 MCQs."
+    ]
+  },
+  {
+    "v": "1260",
+    "date": "28 Dec 2026",
+    "items": [
+      "ISC Class 12 Mathematics: the 2024, 2023 and 2020 question papers are added, with answers and step-by-step solutions. The 2024 and 2023 papers have an online test of their MCQs."
     ]
   },
   {

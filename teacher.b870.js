@@ -293,6 +293,7 @@ function buildQ(q, n, p) {
   if (after) { const ab = after.split(/\s*\{\{OR\}\}\s*/), st2 = h('div', { class: 'stem' }, ...tags); st2.insertAdjacentHTML('afterbegin', boldHtml(tallToDisplay(ab[0]))); kids.push(st2); ab.slice(1).forEach(bt => orPart(kids, bt)); }
   if (q.o.length) kids.push(h('div', { class: 'opts ' + cls, style: q.o.some(o => /\\d?frac/.test(o)) ? 'row-gap:.8em' : '' }, q.o.map((o, i) => h('div', { class: 'opt' }, h('b', { text: '(' + 'ABCDEFGH'[i] + ')' }), h('span', { text: scriptFrac(o) })))));
   const node = h('div', { class: 'sq' }, q.pnote ? h('div', { class: 'qpnote', text: q.pnote }) : null, q.head ? h('div', { class: 'qhead', text: q.head }) : null, q.note ? h('div', { class: 'qnote', text: q.note }) : null, q._para ? paraBox(q, p) : null, q._or ? h('div', { class: 'qor', text: 'OR', style: 'flex:0 0 100%;text-align:center;font-weight:800;letter-spacing:.08em;margin:-.15em 0 -.1em' }) : null, h('div', { class: 'qn', text: (q._lab || q._no || n) + '.' }), h('div', { class: 'qb' }, kids));
+  if (window.AvantiMathFit && window.AvantiMathFit.parts) { let alone = false; kids.forEach(k => { if (k.classList.contains('stem')) window.AvantiMathFit.parts(k, alone ? 'q1' : 'q'); if (k.classList.contains('stem') || k.classList.contains('qor') || k.classList.contains('fig')) alone = true; }); }   /* (i) (ii) (iii): indented, bold */
   math(node);
   return node;
 }
@@ -434,6 +435,7 @@ function explSheets(items, base, host) {
       if (k) { if (it.f && it.f.svg) { const fg = h('div', { style: 'margin:4px 0' }); fg.innerHTML = String(it.f.svg).replace(/<svg /, '<svg style="width:' + Math.min(it.f.w || 240, 240) + 'px;height:auto" '); el.append(fg); } }
       if (t.trim()) el.append(h('span', { html: boldHtml(t.replace(/^\n+|\n+$/g, '').replace(/[ \t]*\n[ \t]*(\\\[)/g, '$1').replace(/(\\\])[ \t]*\n[ \t]*/g, '$1')), style: 'white-space:pre-wrap' }));
     });
+    if (window.AvantiMathFit && window.AvantiMathFit.parts) el.querySelectorAll(':scope > span').forEach(s => window.AvantiMathFit.parts(s, 'sol'));
     if (parts.length === 1 && it.f && it.f.svg) { const fg = h('div', { style: 'margin:4px 0' }); fg.innerHTML = String(it.f.svg).replace(/<svg /, '<svg style="width:' + Math.min(it.f.w || 240, 240) + 'px;height:auto" '); el.append(fg); }
     return el;
   };
@@ -1823,6 +1825,7 @@ function solPart(q, sv, F) {
   let t = String((typeof sv === 'string' ? sv : sv.t) || ''), f = typeof sv === 'string' ? null : (sv.f || null);
   if (/\{\{solfig\}\}/.test(t)) { const v = F[id + '#sol'], ok = hasFig(v); let n = 0; if (ok) f = v; t = t.replace(/\s*\{\{solfig\}\}\s*/g, () => (ok && !n++ ? '\n{{figure}}\n' : '\n')); }
   if (q.e === 'CBSE' && !(q.o || []).length) t = t.replace(/\s*Hence, (?:statements? [^\n]* (?:is|are) correct|option \([A-D]\) is correct)\.\s*$/, '');   /* written-answer sections are printed without the statements (A) to (D) of the online test */
+  if (window.AvantiMathFit && window.AvantiMathFit.lines) t = window.AvantiMathFit.lines(t);   /* a new line after every full stop, also in the files */
   return { t: t.trim(), f };
 }
 async function explItems(pages) {
