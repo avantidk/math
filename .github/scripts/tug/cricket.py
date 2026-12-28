@@ -166,7 +166,7 @@ if __name__=='__main__':
     X=1.35; Z0,Z1=-.22,2.98 if role=='bat' else 2.52
     c=cam(2*X,Z1-Z0,(0,0,(Z1+Z0)/2/math.cos(PITCH)),int((Z1-Z0)*PXM)); sc.render.resolution_x=int(2*X*PXM); c.data.ortho_scale=max(2*X,Z1-Z0); sc.render.threads_mode='FIXED'; sc.render.threads=int(os.environ.get('TH','1')); g=lights()
     cs=dict(CAST[who])
-    cs['pants']='#141519' if role=='ump' else cs['pants'] if cs.get('bot') else '#1d2947'
+    if role=='ump': cs['pants']='#141519'   # players wear white trousers, the umpire black ones
     if role in('bat','keep') and cs['style'] in('pony','braid','bun'): cs['style']='bob'
     cs['band']=0 if role in('bat','keep','ump') else cs.get('band',0)
     p=Person(cs); extra=[]

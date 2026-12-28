@@ -11,7 +11,7 @@ MakeHuman data (CC0, free for every use) inside the Python package `anny`; poses
     v/bin/python pack.py <repository>                       # writes games/tug/*.webp and games/tug-art.js
 
 `stage.py` holds the poses and the list of frames (0-39 pulling: 5 leans x 8 steps, 40-47 joy, 48-53 fall, 54 standing).
-Shirts are rendered pale grey; `<name>m.webp` is the shape of the shirt, which `games/tug-scene.js` dyes in the team colour.
+Trousers are rendered white for every team (only the umpire has black ones). Shirts are rendered pale grey; `<name>m.webp` is the shape of the shirt, which `games/tug-scene.js` dyes in the team colour.
 
 ## Cricket Run Chase (games/cricket/)
 

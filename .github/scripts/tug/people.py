@@ -160,7 +160,7 @@ class Person:
         cut=np.maximum(cut,np.where((~arm)&(v[:,2]>collar-.045),v[:,2]-(collar+.012-.22*np.maximum(0,.02-(v[:,1]-H['neck_01'][1])-.03)),-1))
         jo=s.add('jersey',v[u]+nt_[u]*(loose[u][:,None]),f,W[u],[cm],None,None,None,{'cut':cut[u],'arm':(arm*1.)[u],'t':t[u]*arm[u]},sub=2); s.wr(jo,.011,7); jo.pass_index=1; s.jersey=jo
         pants=tv&(v[:,2]<H['spine_01'][2]+.03)&~arm; u,f,_u=s.part(['helper-tights'],pants); leg=np.clip((waist-v[:,2])/.3,0,1)
-        pm=s.cloth('pants',srgb(c.get('pants','#1c2233')),None,None,.75,side=c.get('pstripe')); po=s.add('pants',v[u]+nt_[u]*((.006+.016*leg)[u][:,None]),f,W[u],[pm],None,None,None,{'cut':(ank-.005-v[u][:,2]),'arm':np.zeros(len(u)),'t':np.zeros(len(u))},sub=2); s.wr(po,.012,6); po.pass_index=2
+        pm=s.cloth('pants',srgb(c.get('pants','#e8eaee')),None,None,.75,side=c.get('pstripe')); po=s.add('pants',v[u]+nt_[u]*((.006+.016*leg)[u][:,None]),f,W[u],[pm],None,None,None,{'cut':(ank-.005-v[u][:,2]),'arm':np.zeros(len(u)),'t':np.zeros(len(u))},sub=2); s.wr(po,.012,6); po.pass_index=2
         # shoes: convex hull of each foot, rounded, with a sole
         import bmesh
         up,_,_=mat('shoe',srgb(c.get('shoe','#e8e8ea')),.5); so,_,_=mat('sole',srgb('#f4f4f2'),.6)

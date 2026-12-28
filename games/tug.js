@@ -53,7 +53,7 @@ function setup() {
 function play() {
   const T = window.AvantiKit.sides(S), solo = S.mode === 'solo', all = deal(pool(), S.n + GOLD), N = Math.min(S.n, all.length), lim = S.sec, log = [], st = { a: { ok: 0, run: 0, out: false, best: 0 }, b: { ok: 0, run: 0, out: false, best: 0 } };
   let i = -1, pos = 0, pts = 0, live = false, paused = false, over = false, left = lim, used = 0, next = 0, bot = null, raf = 0, last = 0, tickAt = 6, lock = null, wasFull = !!d.fullscreenElement, count = 0; ac();
-  const root = h('div', { class: 'tgw' + (solo ? ' solo' : ''), id: 'tug', role: 'application', 'aria-label': 'Tug of War', style: '--ca:' + T.a.col + ';--cb:' + T.b.col });
+  const root = h('div', { class: 'tgw' + (solo ? ' solo' : ''), id: 'tug', role: 'application', 'aria-label': 'Tug of War', style: window.AvantiKit.skin(T) });
   const ib = (n, label, fn) => h('button', { type: 'button', class: 'tg-ib', 'aria-label': label, title: label, html: svg(n), onclick: fn });
   const need = { a: h('small'), b: h('small') }, sc = { a: h('b', { text: '0' }), b: h('b', { text: '0' }) }, qn = h('span', { class: 'tg-qn' }), clock = h('span', { class: 'tg-clock', role: 'timer' }), ptsEl = h('span', { class: 'tg-pts' });
   const side = s => h('div', { class: 'tg-side ' + s }, h('div', { class: 'tg-nm' }, h('strong', { text: T[s].name }), need[s]), sc[s]);
