@@ -285,14 +285,17 @@
      "L3": 0
     },
     "by_topic": {
-     "Conic Section as Locus of a Point": 1,
-     "Equation of Parabola in Different Cases": 5,
-     "Intersection of a Line and a Hyperbola": 1,
-     "Intersection of a Line and a Parabola": 6,
-     "Intersection of a Line and an Ellipse": 3,
-     "Rectangular Hyperbola": 1,
-     "Standard Equation of Ellipse": 9,
-     "Standard Equation of Hyperbola": 4
+     "Area and Maximum-Minimum Problems on Conics": 1,
+     "Common Tangents of Two Curves": 2,
+     "Ellipse: Equation, Eccentricity, Foci and Latus Rectum": 9,
+     "Ellipse: Tangents and Normals": 1,
+     "Hyperbola: Equation, Eccentricity, Foci and Latus Rectum": 2,
+     "Locus Problems on Conics": 3,
+     "Parabola: Normals": 3,
+     "Parabola: Tangents": 3,
+     "Parabola: Vertex, Focus, Directrix and Latus Rectum": 2,
+     "Problems Joining Two Conics (Confocal, Intersecting, Shared Foci)": 3,
+     "Rectangular Hyperbola": 1
     },
     "by_year": {
      "2002": 4,
@@ -377,31 +380,61 @@
     },
     "questions": 30,
     "topics_lv": {
-     "Conic Section as Locus of a Point": {
+     "Area and Maximum-Minimum Problems on Conics": {
       "L1": 1,
       "L2": 0,
       "L3": 0,
       "n": 1
      },
-     "Equation of Parabola in Different Cases": {
-      "L1": 3,
+     "Common Tangents of Two Curves": {
+      "L1": 0,
       "L2": 2,
       "L3": 0,
-      "n": 5
+      "n": 2
      },
-     "Intersection of a Line and a Hyperbola": {
+     "Ellipse: Equation, Eccentricity, Foci and Latus Rectum": {
+      "L1": 5,
+      "L2": 4,
+      "L3": 0,
+      "n": 9
+     },
+     "Ellipse: Tangents and Normals": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Intersection of a Line and a Parabola": {
-      "L1": 4,
+     "Hyperbola: Equation, Eccentricity, Foci and Latus Rectum": {
+      "L1": 1,
+      "L2": 1,
+      "L3": 0,
+      "n": 2
+     },
+     "Locus Problems on Conics": {
+      "L1": 1,
       "L2": 2,
       "L3": 0,
-      "n": 6
+      "n": 3
      },
-     "Intersection of a Line and an Ellipse": {
+     "Parabola: Normals": {
+      "L1": 3,
+      "L2": 0,
+      "L3": 0,
+      "n": 3
+     },
+     "Parabola: Tangents": {
+      "L1": 1,
+      "L2": 2,
+      "L3": 0,
+      "n": 3
+     },
+     "Parabola: Vertex, Focus, Directrix and Latus Rectum": {
+      "L1": 2,
+      "L2": 0,
+      "L3": 0,
+      "n": 2
+     },
+     "Problems Joining Two Conics (Confocal, Intersecting, Shared Foci)": {
       "L1": 0,
       "L2": 3,
       "L3": 0,
@@ -412,18 +445,6 @@
       "L2": 1,
       "L3": 0,
       "n": 1
-     },
-     "Standard Equation of Ellipse": {
-      "L1": 5,
-      "L2": 4,
-      "L3": 0,
-      "n": 9
-     },
-     "Standard Equation of Hyperbola": {
-      "L1": 1,
-      "L2": 3,
-      "L3": 0,
-      "n": 4
      }
     }
    },
@@ -2878,18 +2899,20 @@
      "L3": 4
     },
     "by_topic": {
-     "Addition of Vectors": 1,
-     "Applications of Dot (Scalar) Product": 8,
-     "Dot (Scalar) Product": 2,
-     "Linear Combination, Linear Independence and Linear Dependence": 6,
-     "Mechanics: Forces, Velocity and Projectiles": 25,
-     "Scalar Triple Product": 6,
-     "Section Formula": 1,
-     "Types of Vectors": 1,
-     "Vector (or Cross) Product of Two Vectors": 9,
-     "Vector Along the Bisector of Given Two Vectors": 1,
-     "Vector Joining Two Points": 1,
-     "Vector Triple Product": 3
+     "Addition of Vectors; Polygon Law": 1,
+     "Cross Product and Unit Vector Perpendicular to Two Vectors": 5,
+     "Dot Product and Angle Between Two Vectors": 3,
+     "Finding an Unknown Vector From Dot and Cross Conditions": 4,
+     "Forces, Velocity and Projectiles (AIEEE Mechanics)": 25,
+     "Linear Combination and Coplanar Vectors": 6,
+     "Lines and Geometry by Vectors": 3,
+     "Magnitude of Sums: |a + b|, |a + b + c|": 3,
+     "Magnitude, Unit Vector and Position Vector": 2,
+     "Projection and Components of a Vector": 1,
+     "Scalar Triple Product and Volume": 6,
+     "Section Formula, Centroid and Collinear Points": 1,
+     "Vector Along the Angle Bisector": 1,
+     "Vector Triple Product and Products of Four Vectors": 3
     },
     "by_year": {
      "2002": 4,
@@ -2974,73 +2997,85 @@
     },
     "questions": 64,
     "topics_lv": {
-     "Addition of Vectors": {
+     "Addition of Vectors; Polygon Law": {
       "L1": 1,
       "L2": 0,
       "L3": 0,
       "n": 1
      },
-     "Applications of Dot (Scalar) Product": {
-      "L1": 2,
-      "L2": 6,
-      "L3": 0,
-      "n": 8
-     },
-     "Dot (Scalar) Product": {
-      "L1": 2,
-      "L2": 0,
-      "L3": 0,
-      "n": 2
-     },
-     "Linear Combination, Linear Independence and Linear Dependence": {
-      "L1": 2,
+     "Cross Product and Unit Vector Perpendicular to Two Vectors": {
+      "L1": 1,
       "L2": 4,
       "L3": 0,
-      "n": 6
+      "n": 5
      },
-     "Mechanics: Forces, Velocity and Projectiles": {
+     "Dot Product and Angle Between Two Vectors": {
+      "L1": 2,
+      "L2": 1,
+      "L3": 0,
+      "n": 3
+     },
+     "Finding an Unknown Vector From Dot and Cross Conditions": {
+      "L1": 0,
+      "L2": 4,
+      "L3": 0,
+      "n": 4
+     },
+     "Forces, Velocity and Projectiles (AIEEE Mechanics)": {
       "L1": 3,
       "L2": 18,
       "L3": 4,
       "n": 25
      },
-     "Scalar Triple Product": {
+     "Linear Combination and Coplanar Vectors": {
+      "L1": 2,
+      "L2": 4,
+      "L3": 0,
+      "n": 6
+     },
+     "Lines and Geometry by Vectors": {
+      "L1": 0,
+      "L2": 3,
+      "L3": 0,
+      "n": 3
+     },
+     "Magnitude of Sums: |a + b|, |a + b + c|": {
+      "L1": 2,
+      "L2": 1,
+      "L3": 0,
+      "n": 3
+     },
+     "Magnitude, Unit Vector and Position Vector": {
+      "L1": 1,
+      "L2": 1,
+      "L3": 0,
+      "n": 2
+     },
+     "Projection and Components of a Vector": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Scalar Triple Product and Volume": {
       "L1": 1,
       "L2": 5,
       "L3": 0,
       "n": 6
      },
-     "Section Formula": {
+     "Section Formula, Centroid and Collinear Points": {
       "L1": 1,
       "L2": 0,
       "L3": 0,
       "n": 1
      },
-     "Types of Vectors": {
-      "L1": 1,
-      "L2": 0,
-      "L3": 0,
-      "n": 1
-     },
-     "Vector (or Cross) Product of Two Vectors": {
-      "L1": 1,
-      "L2": 8,
-      "L3": 0,
-      "n": 9
-     },
-     "Vector Along the Bisector of Given Two Vectors": {
+     "Vector Along the Angle Bisector": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Vector Joining Two Points": {
-      "L1": 0,
-      "L2": 1,
-      "L3": 0,
-      "n": 1
-     },
-     "Vector Triple Product": {
+     "Vector Triple Product and Products of Four Vectors": {
       "L1": 0,
       "L2": 3,
       "L3": 0,
@@ -5786,16 +5821,18 @@
      "L3": 0
     },
     "by_topic": {
-     "Addition of Vectors": 8,
-     "Applications of Dot (Scalar) Product": 41,
-     "Direction Cosines": 12,
-     "Dot (Scalar) Product": 53,
-     "Linear Combination, Linear Independence and Linear Dependence": 8,
-     "Multiplication of a Vector by a Scalar": 13,
-     "Position Vector": 6,
-     "Section Formula": 19,
-     "Vector (or Cross) Product of Two Vectors": 58,
-     "Vector Joining Two Points": 15
+     "Addition of Vectors; Polygon Law": 4,
+     "Area of a Triangle and Parallelogram": 18,
+     "Cross Product and Unit Vector Perpendicular to Two Vectors": 40,
+     "Direction Cosines and Angles With the Axes": 15,
+     "Dot Product and Angle Between Two Vectors": 43,
+     "Finding an Unknown Vector From Dot and Cross Conditions": 1,
+     "Linear Combination and Coplanar Vectors": 6,
+     "Lines and Geometry by Vectors": 1,
+     "Magnitude of Sums: |a + b|, |a + b + c|": 40,
+     "Magnitude, Unit Vector and Position Vector": 22,
+     "Projection and Components of a Vector": 10,
+     "Section Formula, Centroid and Collinear Points": 33
     },
     "by_year": {
      "2024": 64,
@@ -5824,65 +5861,77 @@
     },
     "questions": 233,
     "topics_lv": {
-     "Addition of Vectors": {
-      "L1": 4,
+     "Addition of Vectors; Polygon Law": {
+      "L1": 0,
       "L2": 4,
       "L3": 0,
-      "n": 8
+      "n": 4
      },
-     "Applications of Dot (Scalar) Product": {
-      "L1": 23,
-      "L2": 18,
-      "L3": 0,
-      "n": 41
-     },
-     "Direction Cosines": {
-      "L1": 12,
-      "L2": 0,
-      "L3": 0,
-      "n": 12
-     },
-     "Dot (Scalar) Product": {
-      "L1": 41,
-      "L2": 12,
-      "L3": 0,
-      "n": 53
-     },
-     "Linear Combination, Linear Independence and Linear Dependence": {
+     "Area of a Triangle and Parallelogram": {
       "L1": 8,
+      "L2": 10,
+      "L3": 0,
+      "n": 18
+     },
+     "Cross Product and Unit Vector Perpendicular to Two Vectors": {
+      "L1": 24,
+      "L2": 16,
+      "L3": 0,
+      "n": 40
+     },
+     "Direction Cosines and Angles With the Axes": {
+      "L1": 15,
       "L2": 0,
       "L3": 0,
-      "n": 8
+      "n": 15
      },
-     "Multiplication of a Vector by a Scalar": {
-      "L1": 13,
-      "L2": 0,
+     "Dot Product and Angle Between Two Vectors": {
+      "L1": 29,
+      "L2": 14,
       "L3": 0,
-      "n": 13
+      "n": 43
      },
-     "Position Vector": {
+     "Finding an Unknown Vector From Dot and Cross Conditions": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Linear Combination and Coplanar Vectors": {
       "L1": 6,
       "L2": 0,
       "L3": 0,
       "n": 6
      },
-     "Section Formula": {
-      "L1": 16,
-      "L2": 3,
+     "Lines and Geometry by Vectors": {
+      "L1": 1,
+      "L2": 0,
       "L3": 0,
-      "n": 19
+      "n": 1
      },
-     "Vector (or Cross) Product of Two Vectors": {
-      "L1": 32,
-      "L2": 26,
+     "Magnitude of Sums: |a + b|, |a + b + c|": {
+      "L1": 29,
+      "L2": 11,
       "L3": 0,
-      "n": 58
+      "n": 40
      },
-     "Vector Joining Two Points": {
-      "L1": 12,
-      "L2": 3,
+     "Magnitude, Unit Vector and Position Vector": {
+      "L1": 22,
+      "L2": 0,
       "L3": 0,
-      "n": 15
+      "n": 22
+     },
+     "Projection and Components of a Vector": {
+      "L1": 6,
+      "L2": 4,
+      "L3": 0,
+      "n": 10
+     },
+     "Section Formula, Centroid and Collinear Points": {
+      "L1": 27,
+      "L2": 6,
+      "L3": 0,
+      "n": 33
      }
     }
    },
@@ -10193,15 +10242,17 @@
      "L3": 0
     },
     "by_topic": {
-     "Addition of Vectors": 2,
-     "Applications of Dot (Scalar) Product": 12,
-     "Direction Cosines": 2,
-     "Dot (Scalar) Product": 9,
-     "Multiplication of a Vector by a Scalar": 2,
-     "Scalar Triple Product": 1,
-     "Section Formula": 3,
-     "Types of Vectors": 2,
-     "Vector (or Cross) Product of Two Vectors": 23
+     "Addition of Vectors; Polygon Law": 2,
+     "Area of a Triangle and Parallelogram": 5,
+     "Cross Product and Unit Vector Perpendicular to Two Vectors": 15,
+     "Direction Cosines and Angles With the Axes": 2,
+     "Dot Product and Angle Between Two Vectors": 8,
+     "Finding an Unknown Vector From Dot and Cross Conditions": 3,
+     "Magnitude of Sums: |a + b|, |a + b + c|": 11,
+     "Magnitude, Unit Vector and Position Vector": 4,
+     "Projection and Components of a Vector": 2,
+     "Scalar Triple Product and Volume": 1,
+     "Section Formula, Centroid and Collinear Points": 3
     },
     "by_year": {
      "2023": 21,
@@ -10230,59 +10281,71 @@
     },
     "questions": 56,
     "topics_lv": {
-     "Addition of Vectors": {
+     "Addition of Vectors; Polygon Law": {
       "L1": 2,
       "L2": 0,
       "L3": 0,
       "n": 2
      },
-     "Applications of Dot (Scalar) Product": {
-      "L1": 5,
-      "L2": 7,
+     "Area of a Triangle and Parallelogram": {
+      "L1": 4,
+      "L2": 1,
       "L3": 0,
-      "n": 12
+      "n": 5
      },
-     "Direction Cosines": {
+     "Cross Product and Unit Vector Perpendicular to Two Vectors": {
+      "L1": 7,
+      "L2": 8,
+      "L3": 0,
+      "n": 15
+     },
+     "Direction Cosines and Angles With the Axes": {
       "L1": 1,
       "L2": 1,
       "L3": 0,
       "n": 2
      },
-     "Dot (Scalar) Product": {
-      "L1": 5,
+     "Dot Product and Angle Between Two Vectors": {
+      "L1": 4,
       "L2": 4,
       "L3": 0,
-      "n": 9
+      "n": 8
      },
-     "Multiplication of a Vector by a Scalar": {
-      "L1": 2,
+     "Finding an Unknown Vector From Dot and Cross Conditions": {
+      "L1": 0,
+      "L2": 3,
+      "L3": 0,
+      "n": 3
+     },
+     "Magnitude of Sums: |a + b|, |a + b + c|": {
+      "L1": 5,
+      "L2": 6,
+      "L3": 0,
+      "n": 11
+     },
+     "Magnitude, Unit Vector and Position Vector": {
+      "L1": 4,
       "L2": 0,
+      "L3": 0,
+      "n": 4
+     },
+     "Projection and Components of a Vector": {
+      "L1": 1,
+      "L2": 1,
       "L3": 0,
       "n": 2
      },
-     "Scalar Triple Product": {
+     "Scalar Triple Product and Volume": {
       "L1": 1,
       "L2": 0,
       "L3": 0,
       "n": 1
      },
-     "Section Formula": {
+     "Section Formula, Centroid and Collinear Points": {
       "L1": 3,
       "L2": 0,
       "L3": 0,
       "n": 3
-     },
-     "Types of Vectors": {
-      "L1": 2,
-      "L2": 0,
-      "L3": 0,
-      "n": 2
-     },
-     "Vector (or Cross) Product of Two Vectors": {
-      "L1": 11,
-      "L2": 12,
-      "L3": 0,
-      "n": 23
      }
     }
    },
@@ -13499,10 +13562,10 @@
      "L3": 0
     },
     "by_topic": {
-     "Equation of Parabola in Different Cases": 1,
-     "Intersection of a Line and a Parabola": 2,
-     "Intersection of a Line and an Ellipse": 1,
-     "Standard Equation of Ellipse": 1
+     "Ellipse: Tangents and Normals": 1,
+     "Parabola: Tangents": 1,
+     "Parabola: Vertex, Focus, Directrix and Latus Rectum": 1,
+     "Problems Joining Two Conics (Confocal, Intersecting, Shared Foci)": 2
     },
     "by_year": {
      "2017": 1,
@@ -13545,29 +13608,29 @@
     },
     "questions": 5,
     "topics_lv": {
-     "Equation of Parabola in Different Cases": {
+     "Ellipse: Tangents and Normals": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Intersection of a Line and a Parabola": {
+     "Parabola: Tangents": {
       "L1": 0,
-      "L2": 2,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Parabola: Vertex, Focus, Directrix and Latus Rectum": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Problems Joining Two Conics (Confocal, Intersecting, Shared Foci)": {
+      "L1": 1,
+      "L2": 1,
       "L3": 0,
       "n": 2
-     },
-     "Intersection of a Line and an Ellipse": {
-      "L1": 0,
-      "L2": 1,
-      "L3": 0,
-      "n": 1
-     },
-     "Standard Equation of Ellipse": {
-      "L1": 1,
-      "L2": 0,
-      "L3": 0,
-      "n": 1
      }
     }
    },
@@ -15012,11 +15075,11 @@
      "L3": 0
     },
     "by_topic": {
-     "Applications of Dot (Scalar) Product": 1,
-     "Scalar Triple Product": 1,
-     "Types of Vectors": 1,
-     "Vector (or Cross) Product of Two Vectors": 1,
-     "Vector Joining Two Points": 1
+     "Dot Product and Angle Between Two Vectors": 1,
+     "Finding an Unknown Vector From Dot and Cross Conditions": 1,
+     "Lines and Geometry by Vectors": 1,
+     "Magnitude, Unit Vector and Position Vector": 1,
+     "Scalar Triple Product and Volume": 1
     },
     "by_year": {
      "2019": 1,
@@ -15052,31 +15115,31 @@
     },
     "questions": 5,
     "topics_lv": {
-     "Applications of Dot (Scalar) Product": {
+     "Dot Product and Angle Between Two Vectors": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Scalar Triple Product": {
+     "Finding an Unknown Vector From Dot and Cross Conditions": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Types of Vectors": {
+     "Lines and Geometry by Vectors": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Magnitude, Unit Vector and Position Vector": {
       "L1": 1,
       "L2": 0,
       "L3": 0,
       "n": 1
      },
-     "Vector (or Cross) Product of Two Vectors": {
-      "L1": 0,
-      "L2": 1,
-      "L3": 0,
-      "n": 1
-     },
-     "Vector Joining Two Points": {
+     "Scalar Triple Product and Volume": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
@@ -15990,15 +16053,20 @@
      "L3": 14
     },
     "by_topic": {
-     "Conic Section as Locus of a Point": 7,
-     "Equation of Parabola in Different Cases": 8,
-     "Intersection of a Line and a Hyperbola": 4,
-     "Intersection of a Line and a Parabola": 15,
-     "Intersection of a Line and an Ellipse": 10,
-     "Properties of Focal Chord": 1,
-     "Some Important Properties of Ellipse": 2,
-     "Standard Equation of Ellipse": 1,
-     "Standard Equation of Hyperbola": 6
+     "Area and Maximum-Minimum Problems on Conics": 8,
+     "Common Tangents of Two Curves": 5,
+     "Conic From Focus, Directrix and Eccentricity": 1,
+     "Ellipse: Equation, Eccentricity, Foci and Latus Rectum": 1,
+     "Ellipse: Focal Distances, Auxiliary Circle and Eccentric Angle": 1,
+     "Ellipse: Tangents and Normals": 5,
+     "Hyperbola: Equation, Eccentricity, Foci and Latus Rectum": 1,
+     "Hyperbola: Tangents, Normals and Asymptotes": 3,
+     "Locus Problems on Conics": 9,
+     "Parabola: Chords, Chord of Contact and Midpoint Chord": 1,
+     "Parabola: Normals": 4,
+     "Parabola: Parametric Points and Focal Chord": 1,
+     "Parabola: Vertex, Focus, Directrix and Latus Rectum": 5,
+     "Problems Joining Two Conics (Confocal, Intersecting, Shared Foci)": 9
     },
     "by_year": {
      "2000": 4,
@@ -16097,59 +16165,89 @@
     },
     "questions": 54,
     "topics_lv": {
-     "Conic Section as Locus of a Point": {
-      "L1": 1,
-      "L2": 2,
-      "L3": 4,
-      "n": 7
-     },
-     "Equation of Parabola in Different Cases": {
-      "L1": 3,
-      "L2": 4,
+     "Area and Maximum-Minimum Problems on Conics": {
+      "L1": 0,
+      "L2": 7,
       "L3": 1,
       "n": 8
      },
-     "Intersection of a Line and a Hyperbola": {
+     "Common Tangents of Two Curves": {
       "L1": 0,
       "L2": 4,
+      "L3": 1,
+      "n": 5
+     },
+     "Conic From Focus, Directrix and Eccentricity": {
+      "L1": 0,
+      "L2": 0,
+      "L3": 1,
+      "n": 1
+     },
+     "Ellipse: Equation, Eccentricity, Foci and Latus Rectum": {
+      "L1": 0,
+      "L2": 1,
       "L3": 0,
+      "n": 1
+     },
+     "Ellipse: Focal Distances, Auxiliary Circle and Eccentric Angle": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Ellipse: Tangents and Normals": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 4,
+      "n": 5
+     },
+     "Hyperbola: Equation, Eccentricity, Foci and Latus Rectum": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Hyperbola: Tangents, Normals and Asymptotes": {
+      "L1": 0,
+      "L2": 3,
+      "L3": 0,
+      "n": 3
+     },
+     "Locus Problems on Conics": {
+      "L1": 1,
+      "L2": 3,
+      "L3": 5,
+      "n": 9
+     },
+     "Parabola: Chords, Chord of Contact and Midpoint Chord": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Parabola: Normals": {
+      "L1": 1,
+      "L2": 1,
+      "L3": 2,
       "n": 4
      },
-     "Intersection of a Line and a Parabola": {
-      "L1": 1,
-      "L2": 11,
-      "L3": 3,
-      "n": 15
-     },
-     "Intersection of a Line and an Ellipse": {
-      "L1": 0,
-      "L2": 5,
-      "L3": 5,
-      "n": 10
-     },
-     "Properties of Focal Chord": {
+     "Parabola: Parametric Points and Focal Chord": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Some Important Properties of Ellipse": {
-      "L1": 0,
-      "L2": 1,
-      "L3": 1,
-      "n": 2
-     },
-     "Standard Equation of Ellipse": {
-      "L1": 0,
-      "L2": 1,
+     "Parabola: Vertex, Focus, Directrix and Latus Rectum": {
+      "L1": 3,
+      "L2": 2,
       "L3": 0,
-      "n": 1
+      "n": 5
      },
-     "Standard Equation of Hyperbola": {
+     "Problems Joining Two Conics (Confocal, Intersecting, Shared Foci)": {
       "L1": 0,
-      "L2": 6,
+      "L2": 9,
       "L3": 0,
-      "n": 6
+      "n": 9
      }
     }
    },
@@ -18418,14 +18516,16 @@
      "L3": 5
     },
     "by_topic": {
-     "Applications of Dot (Scalar) Product": 5,
-     "Dot (Scalar) Product": 6,
-     "Linear Combination, Linear Independence and Linear Dependence": 2,
-     "Scalar Triple Product": 8,
-     "Vector (or Cross) Product of Two Vectors": 10,
-     "Vector Along the Bisector of Given Two Vectors": 1,
-     "Vector Joining Two Points": 1,
-     "Vector Triple Product": 2
+     "Cross Product and Unit Vector Perpendicular to Two Vectors": 6,
+     "Dot Product and Angle Between Two Vectors": 3,
+     "Finding an Unknown Vector From Dot and Cross Conditions": 3,
+     "Linear Combination and Coplanar Vectors": 1,
+     "Lines and Geometry by Vectors": 4,
+     "Magnitude of Sums: |a + b|, |a + b + c|": 3,
+     "Projection and Components of a Vector": 3,
+     "Scalar Triple Product and Volume": 8,
+     "Vector Along the Angle Bisector": 1,
+     "Vector Triple Product and Products of Four Vectors": 3
     },
     "by_year": {
      "2000": 4,
@@ -18524,53 +18624,65 @@
     },
     "questions": 35,
     "topics_lv": {
-     "Applications of Dot (Scalar) Product": {
+     "Cross Product and Unit Vector Perpendicular to Two Vectors": {
       "L1": 1,
-      "L2": 4,
-      "L3": 0,
-      "n": 5
-     },
-     "Dot (Scalar) Product": {
-      "L1": 0,
       "L2": 5,
-      "L3": 1,
+      "L3": 0,
       "n": 6
      },
-     "Linear Combination, Linear Independence and Linear Dependence": {
+     "Dot Product and Angle Between Two Vectors": {
+      "L1": 1,
+      "L2": 2,
+      "L3": 0,
+      "n": 3
+     },
+     "Finding an Unknown Vector From Dot and Cross Conditions": {
+      "L1": 0,
+      "L2": 3,
+      "L3": 0,
+      "n": 3
+     },
+     "Linear Combination and Coplanar Vectors": {
       "L1": 0,
       "L2": 1,
-      "L3": 1,
-      "n": 2
+      "L3": 0,
+      "n": 1
      },
-     "Scalar Triple Product": {
+     "Lines and Geometry by Vectors": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 2,
+      "n": 4
+     },
+     "Magnitude of Sums: |a + b|, |a + b + c|": {
+      "L1": 0,
+      "L2": 3,
+      "L3": 0,
+      "n": 3
+     },
+     "Projection and Components of a Vector": {
+      "L1": 0,
+      "L2": 3,
+      "L3": 0,
+      "n": 3
+     },
+     "Scalar Triple Product and Volume": {
       "L1": 0,
       "L2": 5,
       "L3": 3,
       "n": 8
      },
-     "Vector (or Cross) Product of Two Vectors": {
-      "L1": 1,
-      "L2": 9,
-      "L3": 0,
-      "n": 10
-     },
-     "Vector Along the Bisector of Given Two Vectors": {
+     "Vector Along the Angle Bisector": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Vector Joining Two Points": {
+     "Vector Triple Product and Products of Four Vectors": {
       "L1": 0,
-      "L2": 1,
+      "L2": 3,
       "L3": 0,
-      "n": 1
-     },
-     "Vector Triple Product": {
-      "L1": 0,
-      "L2": 2,
-      "L3": 0,
-      "n": 2
+      "n": 3
      }
     }
    },
@@ -20685,13 +20797,11 @@
       "L3": 0
      },
      "by_topic": {
-      "Addition of Vectors": 1,
-      "Applications of Dot (Scalar) Product": 2,
-      "Components of a Vector": 1,
-      "Dot (Scalar) Product": 1,
-      "Multiplication of a Vector by a Scalar": 3,
-      "Section Formula": 1,
-      "Vector Joining Two Points": 2
+      "Dot Product and Angle Between Two Vectors": 1,
+      "Magnitude of Sums: |a + b|, |a + b + c|": 1,
+      "Magnitude, Unit Vector and Position Vector": 6,
+      "Projection and Components of a Vector": 1,
+      "Section Formula, Centroid and Collinear Points": 2
      },
      "by_year": {
       "2020": 1,
@@ -20735,43 +20845,31 @@
      "questions": 11,
      "src": "12M22",
      "topics_lv": {
-      "Addition of Vectors": {
+      "Dot Product and Angle Between Two Vectors": {
        "L1": 1,
        "L2": 0,
        "L3": 0,
        "n": 1
       },
-      "Applications of Dot (Scalar) Product": {
-       "L1": 2,
-       "L2": 0,
-       "L3": 0,
-       "n": 2
-      },
-      "Components of a Vector": {
+      "Magnitude of Sums: |a + b|, |a + b + c|": {
        "L1": 1,
        "L2": 0,
        "L3": 0,
        "n": 1
       },
-      "Dot (Scalar) Product": {
+      "Magnitude, Unit Vector and Position Vector": {
+       "L1": 6,
+       "L2": 0,
+       "L3": 0,
+       "n": 6
+      },
+      "Projection and Components of a Vector": {
        "L1": 1,
        "L2": 0,
        "L3": 0,
        "n": 1
       },
-      "Multiplication of a Vector by a Scalar": {
-       "L1": 3,
-       "L2": 0,
-       "L3": 0,
-       "n": 3
-      },
-      "Section Formula": {
-       "L1": 1,
-       "L2": 0,
-       "L3": 0,
-       "n": 1
-      },
-      "Vector Joining Two Points": {
+      "Section Formula, Centroid and Collinear Points": {
        "L1": 2,
        "L2": 0,
        "L3": 0,
@@ -20786,10 +20884,13 @@
       "L3": 0
      },
      "by_topic": {
-      "Applications of Dot (Scalar) Product": 2,
-      "Dot (Scalar) Product": 3,
-      "Scalar Triple Product": 2,
-      "Vector (or Cross) Product of Two Vectors": 9
+      "Area of a Triangle and Parallelogram": 5,
+      "Cross Product and Unit Vector Perpendicular to Two Vectors": 3,
+      "Direction Cosines and Angles With the Axes": 1,
+      "Dot Product and Angle Between Two Vectors": 1,
+      "Magnitude of Sums: |a + b|, |a + b + c|": 3,
+      "Projection and Components of a Vector": 1,
+      "Scalar Triple Product and Volume": 2
      },
      "by_year": {
       "2020": 2,
@@ -20833,29 +20934,47 @@
      "questions": 16,
      "src": "12M22",
      "topics_lv": {
-      "Applications of Dot (Scalar) Product": {
+      "Area of a Triangle and Parallelogram": {
+       "L1": 4,
+       "L2": 1,
+       "L3": 0,
+       "n": 5
+      },
+      "Cross Product and Unit Vector Perpendicular to Two Vectors": {
        "L1": 2,
+       "L2": 1,
+       "L3": 0,
+       "n": 3
+      },
+      "Direction Cosines and Angles With the Axes": {
+       "L1": 1,
        "L2": 0,
        "L3": 0,
-       "n": 2
+       "n": 1
       },
-      "Dot (Scalar) Product": {
+      "Dot Product and Angle Between Two Vectors": {
+       "L1": 1,
+       "L2": 0,
+       "L3": 0,
+       "n": 1
+      },
+      "Magnitude of Sums: |a + b|, |a + b + c|": {
        "L1": 3,
        "L2": 0,
        "L3": 0,
        "n": 3
       },
-      "Scalar Triple Product": {
+      "Projection and Components of a Vector": {
+       "L1": 1,
+       "L2": 0,
+       "L3": 0,
+       "n": 1
+      },
+      "Scalar Triple Product and Volume": {
        "L1": 1,
        "L2": 1,
        "L3": 0,
        "n": 2
-      },
-      "Vector (or Cross) Product of Two Vectors": {
-       "L1": 7,
-       "L2": 2,
-       "L3": 0,
-       "n": 9
       }
      }
     },
@@ -22877,15 +22996,15 @@
      "L3": 0
     },
     "by_topic": {
-     "Addition of Vectors": 1,
-     "Applications of Dot (Scalar) Product": 4,
-     "Components of a Vector": 1,
-     "Dot (Scalar) Product": 4,
-     "Multiplication of a Vector by a Scalar": 3,
-     "Scalar Triple Product": 2,
-     "Section Formula": 1,
-     "Vector (or Cross) Product of Two Vectors": 9,
-     "Vector Joining Two Points": 2
+     "Area of a Triangle and Parallelogram": 5,
+     "Cross Product and Unit Vector Perpendicular to Two Vectors": 3,
+     "Direction Cosines and Angles With the Axes": 1,
+     "Dot Product and Angle Between Two Vectors": 2,
+     "Magnitude of Sums: |a + b|, |a + b + c|": 4,
+     "Magnitude, Unit Vector and Position Vector": 6,
+     "Projection and Components of a Vector": 2,
+     "Scalar Triple Product and Volume": 2,
+     "Section Formula, Centroid and Collinear Points": 2
     },
     "by_year": {
      "2020": 3,
@@ -22928,55 +23047,55 @@
     },
     "questions": 27,
     "topics_lv": {
-     "Addition of Vectors": {
-      "L1": 1,
-      "L2": 0,
-      "L3": 0,
-      "n": 1
-     },
-     "Applications of Dot (Scalar) Product": {
+     "Area of a Triangle and Parallelogram": {
       "L1": 4,
-      "L2": 0,
+      "L2": 1,
       "L3": 0,
-      "n": 4
+      "n": 5
      },
-     "Components of a Vector": {
-      "L1": 1,
-      "L2": 0,
-      "L3": 0,
-      "n": 1
-     },
-     "Dot (Scalar) Product": {
-      "L1": 4,
-      "L2": 0,
-      "L3": 0,
-      "n": 4
-     },
-     "Multiplication of a Vector by a Scalar": {
-      "L1": 3,
-      "L2": 0,
+     "Cross Product and Unit Vector Perpendicular to Two Vectors": {
+      "L1": 2,
+      "L2": 1,
       "L3": 0,
       "n": 3
      },
-     "Scalar Triple Product": {
+     "Direction Cosines and Angles With the Axes": {
+      "L1": 1,
+      "L2": 0,
+      "L3": 0,
+      "n": 1
+     },
+     "Dot Product and Angle Between Two Vectors": {
+      "L1": 2,
+      "L2": 0,
+      "L3": 0,
+      "n": 2
+     },
+     "Magnitude of Sums: |a + b|, |a + b + c|": {
+      "L1": 4,
+      "L2": 0,
+      "L3": 0,
+      "n": 4
+     },
+     "Magnitude, Unit Vector and Position Vector": {
+      "L1": 6,
+      "L2": 0,
+      "L3": 0,
+      "n": 6
+     },
+     "Projection and Components of a Vector": {
+      "L1": 2,
+      "L2": 0,
+      "L3": 0,
+      "n": 2
+     },
+     "Scalar Triple Product and Volume": {
       "L1": 1,
       "L2": 1,
       "L3": 0,
       "n": 2
      },
-     "Section Formula": {
-      "L1": 1,
-      "L2": 0,
-      "L3": 0,
-      "n": 1
-     },
-     "Vector (or Cross) Product of Two Vectors": {
-      "L1": 7,
-      "L2": 2,
-      "L3": 0,
-      "n": 9
-     },
-     "Vector Joining Two Points": {
+     "Section Formula, Centroid and Collinear Points": {
       "L1": 2,
       "L2": 0,
       "L3": 0,
@@ -23864,16 +23983,21 @@
      "L3": 17
     },
     "by_topic": {
-     "Equation of Chord Whose Mid Point is (x₁, y₁)": 2,
-     "Equation of Chord of Contact": 3,
-     "Equation of Parabola in Different Cases": 3,
-     "Intersection of a Line and a Hyperbola": 5,
-     "Intersection of a Line and a Parabola": 16,
-     "Intersection of a Line and an Ellipse": 4,
-     "Properties of Focal Chord": 3,
-     "Some Important Properties of Ellipse": 4,
-     "Standard Equation of Ellipse": 1,
-     "Standard Equation of Hyperbola": 4
+     "Area and Maximum-Minimum Problems on Conics": 3,
+     "Common Tangents of Two Curves": 6,
+     "Ellipse: Chords and Midpoint Chord": 1,
+     "Ellipse: Focal Distances, Auxiliary Circle and Eccentric Angle": 2,
+     "Ellipse: Tangents and Normals": 2,
+     "Hyperbola: Chords, Focal Distances and Midpoint Chord": 4,
+     "Hyperbola: Equation, Eccentricity, Foci and Latus Rectum": 1,
+     "Hyperbola: Tangents, Normals and Asymptotes": 4,
+     "Locus Problems on Conics": 1,
+     "Parabola: Chords, Chord of Contact and Midpoint Chord": 4,
+     "Parabola: Normals": 4,
+     "Parabola: Parametric Points and Focal Chord": 4,
+     "Parabola: Tangents": 3,
+     "Parabola: Vertex, Focus, Directrix and Latus Rectum": 1,
+     "Problems Joining Two Conics (Confocal, Intersecting, Shared Foci)": 5
     },
     "by_year": {
      "2013": 3,
@@ -23979,65 +24103,95 @@
     },
     "questions": 45,
     "topics_lv": {
-     "Equation of Chord Whose Mid Point is (x₁, y₁)": {
+     "Area and Maximum-Minimum Problems on Conics": {
+      "L1": 0,
+      "L2": 0,
+      "L3": 3,
+      "n": 3
+     },
+     "Common Tangents of Two Curves": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 4,
+      "n": 6
+     },
+     "Ellipse: Chords and Midpoint Chord": {
+      "L1": 0,
+      "L2": 0,
+      "L3": 1,
+      "n": 1
+     },
+     "Ellipse: Focal Distances, Auxiliary Circle and Eccentric Angle": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
+     },
+     "Ellipse: Tangents and Normals": {
       "L1": 0,
       "L2": 1,
       "L3": 1,
       "n": 2
      },
-     "Equation of Chord of Contact": {
-      "L1": 0,
-      "L2": 2,
-      "L3": 1,
-      "n": 3
-     },
-     "Equation of Parabola in Different Cases": {
-      "L1": 0,
-      "L2": 3,
-      "L3": 0,
-      "n": 3
-     },
-     "Intersection of a Line and a Hyperbola": {
-      "L1": 0,
-      "L2": 2,
-      "L3": 3,
-      "n": 5
-     },
-     "Intersection of a Line and a Parabola": {
-      "L1": 1,
-      "L2": 10,
-      "L3": 5,
-      "n": 16
-     },
-     "Intersection of a Line and an Ellipse": {
-      "L1": 0,
-      "L2": 2,
-      "L3": 2,
-      "n": 4
-     },
-     "Properties of Focal Chord": {
-      "L1": 0,
-      "L2": 3,
-      "L3": 0,
-      "n": 3
-     },
-     "Some Important Properties of Ellipse": {
+     "Hyperbola: Chords, Focal Distances and Midpoint Chord": {
       "L1": 0,
       "L2": 1,
       "L3": 3,
       "n": 4
      },
-     "Standard Equation of Ellipse": {
+     "Hyperbola: Equation, Eccentricity, Foci and Latus Rectum": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Standard Equation of Hyperbola": {
+     "Hyperbola: Tangents, Normals and Asymptotes": {
       "L1": 0,
       "L2": 2,
       "L3": 2,
       "n": 4
+     },
+     "Locus Problems on Conics": {
+      "L1": 0,
+      "L2": 0,
+      "L3": 1,
+      "n": 1
+     },
+     "Parabola: Chords, Chord of Contact and Midpoint Chord": {
+      "L1": 0,
+      "L2": 3,
+      "L3": 1,
+      "n": 4
+     },
+     "Parabola: Normals": {
+      "L1": 0,
+      "L2": 4,
+      "L3": 0,
+      "n": 4
+     },
+     "Parabola: Parametric Points and Focal Chord": {
+      "L1": 0,
+      "L2": 4,
+      "L3": 0,
+      "n": 4
+     },
+     "Parabola: Tangents": {
+      "L1": 1,
+      "L2": 2,
+      "L3": 0,
+      "n": 3
+     },
+     "Parabola: Vertex, Focus, Directrix and Latus Rectum": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Problems Joining Two Conics (Confocal, Intersecting, Shared Foci)": {
+      "L1": 0,
+      "L2": 4,
+      "L3": 1,
+      "n": 5
      }
     }
    },
@@ -26182,13 +26336,17 @@
      "L3": 12
     },
     "by_topic": {
-     "Applications of Dot (Scalar) Product": 4,
-     "Dot (Scalar) Product": 1,
-     "Linear Combination, Linear Independence and Linear Dependence": 3,
-     "Scalar Triple Product": 5,
-     "Section Formula": 1,
-     "Vector (or Cross) Product of Two Vectors": 13,
-     "Vector Triple Product": 1
+     "Area of a Triangle and Parallelogram": 2,
+     "Cross Product and Unit Vector Perpendicular to Two Vectors": 4,
+     "Dot Product and Angle Between Two Vectors": 1,
+     "Finding an Unknown Vector From Dot and Cross Conditions": 2,
+     "Linear Combination and Coplanar Vectors": 3,
+     "Lines and Geometry by Vectors": 3,
+     "Magnitude of Sums: |a + b|, |a + b + c|": 1,
+     "Projection and Components of a Vector": 2,
+     "Scalar Triple Product and Volume": 6,
+     "Section Formula, Centroid and Collinear Points": 2,
+     "Vector Triple Product and Products of Four Vectors": 2
     },
     "by_year": {
      "2013": 3,
@@ -26294,47 +26452,71 @@
     },
     "questions": 28,
     "topics_lv": {
-     "Applications of Dot (Scalar) Product": {
-      "L1": 0,
-      "L2": 3,
-      "L3": 1,
-      "n": 4
-     },
-     "Dot (Scalar) Product": {
+     "Area of a Triangle and Parallelogram": {
       "L1": 0,
       "L2": 1,
+      "L3": 1,
+      "n": 2
+     },
+     "Cross Product and Unit Vector Perpendicular to Two Vectors": {
+      "L1": 0,
+      "L2": 4,
       "L3": 0,
+      "n": 4
+     },
+     "Dot Product and Angle Between Two Vectors": {
+      "L1": 0,
+      "L2": 0,
+      "L3": 1,
       "n": 1
      },
-     "Linear Combination, Linear Independence and Linear Dependence": {
+     "Finding an Unknown Vector From Dot and Cross Conditions": {
+      "L1": 0,
+      "L2": 0,
+      "L3": 2,
+      "n": 2
+     },
+     "Linear Combination and Coplanar Vectors": {
       "L1": 0,
       "L2": 2,
       "L3": 1,
       "n": 3
      },
-     "Scalar Triple Product": {
+     "Lines and Geometry by Vectors": {
       "L1": 0,
-      "L2": 1,
-      "L3": 4,
-      "n": 5
+      "L2": 3,
+      "L3": 0,
+      "n": 3
      },
-     "Section Formula": {
+     "Magnitude of Sums: |a + b|, |a + b + c|": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Vector (or Cross) Product of Two Vectors": {
+     "Projection and Components of a Vector": {
       "L1": 0,
-      "L2": 7,
-      "L3": 6,
-      "n": 13
+      "L2": 2,
+      "L3": 0,
+      "n": 2
      },
-     "Vector Triple Product": {
+     "Scalar Triple Product and Volume": {
       "L1": 0,
       "L2": 1,
-      "L3": 0,
-      "n": 1
+      "L3": 5,
+      "n": 6
+     },
+     "Section Formula, Centroid and Collinear Points": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 1,
+      "n": 2
+     },
+     "Vector Triple Product and Products of Four Vectors": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 1,
+      "n": 2
      }
     }
    },
@@ -28131,20 +28313,23 @@
      "L3": 72
     },
     "by_topic": {
-     "Conic Section as Locus of a Point": 26,
-     "Equation of Chord": 6,
-     "Equation of Chord Whose Mid Point is (x₁, y₁)": 4,
-     "Equation of Chord of Contact": 6,
-     "Equation of Parabola in Different Cases": 24,
-     "Intersection of a Line and a Hyperbola": 35,
-     "Intersection of a Line and a Parabola": 81,
-     "Intersection of a Line and an Ellipse": 46,
-     "Position of a Point With Respect to a Parabola": 1,
-     "Properties of Focal Chord": 18,
-     "Rectangular Hyperbola": 1,
-     "Some Important Properties of Ellipse": 11,
-     "Standard Equation of Ellipse": 53,
-     "Standard Equation of Hyperbola": 61
+     "Area and Maximum-Minimum Problems on Conics": 29,
+     "Common Tangents of Two Curves": 33,
+     "Ellipse: Chords and Midpoint Chord": 12,
+     "Ellipse: Equation, Eccentricity, Foci and Latus Rectum": 38,
+     "Ellipse: Focal Distances, Auxiliary Circle and Eccentric Angle": 9,
+     "Ellipse: Tangents and Normals": 24,
+     "Hyperbola: Chords, Focal Distances and Midpoint Chord": 10,
+     "Hyperbola: Equation, Eccentricity, Foci and Latus Rectum": 35,
+     "Hyperbola: Tangents, Normals and Asymptotes": 23,
+     "Locus Problems on Conics": 38,
+     "Parabola: Chords, Chord of Contact and Midpoint Chord": 14,
+     "Parabola: Normals": 12,
+     "Parabola: Parametric Points and Focal Chord": 20,
+     "Parabola: Tangents": 24,
+     "Parabola: Vertex, Focus, Directrix and Latus Rectum": 15,
+     "Problems Joining Two Conics (Confocal, Intersecting, Shared Foci)": 36,
+     "Rectangular Hyperbola": 1
     },
     "by_year": {
      "2013": 10,
@@ -28250,89 +28435,107 @@
     },
     "questions": 373,
     "topics_lv": {
-     "Conic Section as Locus of a Point": {
-      "L1": 4,
-      "L2": 18,
-      "L3": 4,
-      "n": 26
-     },
-     "Equation of Chord": {
-      "L1": 2,
-      "L2": 3,
-      "L3": 1,
-      "n": 6
-     },
-     "Equation of Chord Whose Mid Point is (x₁, y₁)": {
+     "Area and Maximum-Minimum Problems on Conics": {
       "L1": 0,
-      "L2": 3,
-      "L3": 1,
-      "n": 4
+      "L2": 27,
+      "L3": 2,
+      "n": 29
      },
-     "Equation of Chord of Contact": {
+     "Common Tangents of Two Curves": {
       "L1": 0,
-      "L2": 6,
-      "L3": 0,
-      "n": 6
-     },
-     "Equation of Parabola in Different Cases": {
-      "L1": 3,
-      "L2": 14,
+      "L2": 26,
       "L3": 7,
+      "n": 33
+     },
+     "Ellipse: Chords and Midpoint Chord": {
+      "L1": 2,
+      "L2": 7,
+      "L3": 3,
+      "n": 12
+     },
+     "Ellipse: Equation, Eccentricity, Foci and Latus Rectum": {
+      "L1": 14,
+      "L2": 20,
+      "L3": 4,
+      "n": 38
+     },
+     "Ellipse: Focal Distances, Auxiliary Circle and Eccentric Angle": {
+      "L1": 2,
+      "L2": 7,
+      "L3": 0,
+      "n": 9
+     },
+     "Ellipse: Tangents and Normals": {
+      "L1": 0,
+      "L2": 20,
+      "L3": 4,
       "n": 24
      },
-     "Intersection of a Line and a Hyperbola": {
-      "L1": 1,
-      "L2": 20,
-      "L3": 14,
+     "Hyperbola: Chords, Focal Distances and Midpoint Chord": {
+      "L1": 0,
+      "L2": 7,
+      "L3": 3,
+      "n": 10
+     },
+     "Hyperbola: Equation, Eccentricity, Foci and Latus Rectum": {
+      "L1": 7,
+      "L2": 24,
+      "L3": 4,
       "n": 35
      },
-     "Intersection of a Line and a Parabola": {
+     "Hyperbola: Tangents, Normals and Asymptotes": {
+      "L1": 0,
+      "L2": 17,
+      "L3": 6,
+      "n": 23
+     },
+     "Locus Problems on Conics": {
       "L1": 4,
-      "L2": 64,
-      "L3": 13,
-      "n": 81
+      "L2": 22,
+      "L3": 12,
+      "n": 38
      },
-     "Intersection of a Line and an Ellipse": {
-      "L1": 0,
-      "L2": 39,
-      "L3": 7,
-      "n": 46
+     "Parabola: Chords, Chord of Contact and Midpoint Chord": {
+      "L1": 1,
+      "L2": 11,
+      "L3": 2,
+      "n": 14
      },
-     "Position of a Point With Respect to a Parabola": {
-      "L1": 0,
-      "L2": 0,
-      "L3": 1,
-      "n": 1
+     "Parabola: Normals": {
+      "L1": 1,
+      "L2": 9,
+      "L3": 2,
+      "n": 12
      },
-     "Properties of Focal Chord": {
+     "Parabola: Parametric Points and Focal Chord": {
       "L1": 2,
       "L2": 10,
-      "L3": 6,
-      "n": 18
+      "L3": 8,
+      "n": 20
+     },
+     "Parabola: Tangents": {
+      "L1": 2,
+      "L2": 17,
+      "L3": 5,
+      "n": 24
+     },
+     "Parabola: Vertex, Focus, Directrix and Latus Rectum": {
+      "L1": 4,
+      "L2": 8,
+      "L3": 3,
+      "n": 15
+     },
+     "Problems Joining Two Conics (Confocal, Intersecting, Shared Foci)": {
+      "L1": 2,
+      "L2": 27,
+      "L3": 7,
+      "n": 36
      },
      "Rectangular Hyperbola": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
-     },
-     "Some Important Properties of Ellipse": {
-      "L1": 0,
-      "L2": 11,
-      "L3": 0,
-      "n": 11
-     },
-     "Standard Equation of Ellipse": {
-      "L1": 16,
-      "L2": 29,
-      "L3": 8,
-      "n": 53
-     },
-     "Standard Equation of Hyperbola": {
-      "L1": 9,
-      "L2": 42,
-      "L3": 10,
-      "n": 61
      }
     }
    },
@@ -31704,18 +31907,21 @@
      "L3": 17
     },
     "by_topic": {
-     "Addition of Vectors": 4,
-     "Applications of Dot (Scalar) Product": 39,
-     "Components of a Vector": 3,
-     "Direction Cosines": 3,
-     "Dot (Scalar) Product": 23,
-     "Linear Combination, Linear Independence and Linear Dependence": 32,
-     "Lines and Distances in Vector Form": 3,
-     "Scalar Triple Product": 17,
-     "Section Formula": 8,
-     "Vector (or Cross) Product of Two Vectors": 104,
-     "Vector Along the Bisector of Given Two Vectors": 6,
-     "Vector Triple Product": 16
+     "Addition of Vectors; Polygon Law": 4,
+     "Area of a Triangle and Parallelogram": 17,
+     "Cross Product and Unit Vector Perpendicular to Two Vectors": 44,
+     "Direction Cosines and Angles With the Axes": 3,
+     "Dot Product and Angle Between Two Vectors": 16,
+     "Finding an Unknown Vector From Dot and Cross Conditions": 57,
+     "Linear Combination and Coplanar Vectors": 22,
+     "Lines and Geometry by Vectors": 10,
+     "Magnitude of Sums: |a + b|, |a + b + c|": 14,
+     "Magnitude, Unit Vector and Position Vector": 4,
+     "Projection and Components of a Vector": 19,
+     "Scalar Triple Product and Volume": 16,
+     "Section Formula, Centroid and Collinear Points": 8,
+     "Vector Along the Angle Bisector": 7,
+     "Vector Triple Product and Products of Four Vectors": 17
     },
     "by_year": {
      "2013": 6,
@@ -31821,77 +32027,95 @@
     },
     "questions": 258,
     "topics_lv": {
-     "Addition of Vectors": {
+     "Addition of Vectors; Polygon Law": {
       "L1": 1,
       "L2": 3,
       "L3": 0,
       "n": 4
      },
-     "Applications of Dot (Scalar) Product": {
-      "L1": 4,
-      "L2": 34,
-      "L3": 1,
-      "n": 39
-     },
-     "Components of a Vector": {
-      "L1": 1,
-      "L2": 2,
-      "L3": 0,
-      "n": 3
-     },
-     "Direction Cosines": {
-      "L1": 0,
-      "L2": 3,
-      "L3": 0,
-      "n": 3
-     },
-     "Dot (Scalar) Product": {
-      "L1": 5,
-      "L2": 16,
-      "L3": 2,
-      "n": 23
-     },
-     "Linear Combination, Linear Independence and Linear Dependence": {
-      "L1": 2,
-      "L2": 30,
-      "L3": 0,
-      "n": 32
-     },
-     "Lines and Distances in Vector Form": {
-      "L1": 0,
-      "L2": 3,
-      "L3": 0,
-      "n": 3
-     },
-     "Scalar Triple Product": {
-      "L1": 1,
+     "Area of a Triangle and Parallelogram": {
+      "L1": 3,
       "L2": 14,
-      "L3": 2,
+      "L3": 0,
       "n": 17
      },
-     "Section Formula": {
+     "Cross Product and Unit Vector Perpendicular to Two Vectors": {
+      "L1": 5,
+      "L2": 33,
+      "L3": 6,
+      "n": 44
+     },
+     "Direction Cosines and Angles With the Axes": {
+      "L1": 0,
+      "L2": 3,
+      "L3": 0,
+      "n": 3
+     },
+     "Dot Product and Angle Between Two Vectors": {
+      "L1": 2,
+      "L2": 14,
+      "L3": 0,
+      "n": 16
+     },
+     "Finding an Unknown Vector From Dot and Cross Conditions": {
+      "L1": 1,
+      "L2": 53,
+      "L3": 3,
+      "n": 57
+     },
+     "Linear Combination and Coplanar Vectors": {
+      "L1": 2,
+      "L2": 20,
+      "L3": 0,
+      "n": 22
+     },
+     "Lines and Geometry by Vectors": {
+      "L1": 1,
+      "L2": 8,
+      "L3": 1,
+      "n": 10
+     },
+     "Magnitude of Sums: |a + b|, |a + b + c|": {
+      "L1": 3,
+      "L2": 10,
+      "L3": 1,
+      "n": 14
+     },
+     "Magnitude, Unit Vector and Position Vector": {
+      "L1": 1,
+      "L2": 3,
+      "L3": 0,
+      "n": 4
+     },
+     "Projection and Components of a Vector": {
+      "L1": 3,
+      "L2": 15,
+      "L3": 1,
+      "n": 19
+     },
+     "Scalar Triple Product and Volume": {
+      "L1": 1,
+      "L2": 13,
+      "L3": 2,
+      "n": 16
+     },
+     "Section Formula, Centroid and Collinear Points": {
       "L1": 1,
       "L2": 7,
       "L3": 0,
       "n": 8
      },
-     "Vector (or Cross) Product of Two Vectors": {
-      "L1": 9,
-      "L2": 85,
-      "L3": 10,
-      "n": 104
-     },
-     "Vector Along the Bisector of Given Two Vectors": {
+     "Vector Along the Angle Bisector": {
       "L1": 1,
-      "L2": 4,
+      "L2": 5,
       "L3": 1,
-      "n": 6
+      "n": 7
      },
-     "Vector Triple Product": {
+     "Vector Triple Product and Products of Four Vectors": {
       "L1": 0,
       "L2": 15,
-      "L3": 1,
-      "n": 16
+      "L3": 2,
+      "n": 17
      }
     }
    },
@@ -41448,11 +41672,11 @@
      "L3": 0
     },
     "by_topic": {
-     "Equation of Parabola in Different Cases": 2,
-     "Intersection of a Line and a Parabola": 1,
-     "Introduction": 1,
-     "Standard Equation of Ellipse": 3,
-     "Standard Equation of Hyperbola": 2
+     "Conic From Focus, Directrix and Eccentricity": 1,
+     "Ellipse: Equation, Eccentricity, Foci and Latus Rectum": 3,
+     "Hyperbola: Equation, Eccentricity, Foci and Latus Rectum": 2,
+     "Parabola: Tangents": 1,
+     "Parabola: Vertex, Focus, Directrix and Latus Rectum": 2
     },
     "by_year": {
      "2017": 1,
@@ -41523,31 +41747,31 @@
     },
     "questions": 9,
     "topics_lv": {
-     "Equation of Parabola in Different Cases": {
-      "L1": 2,
-      "L2": 0,
-      "L3": 0,
-      "n": 2
-     },
-     "Intersection of a Line and a Parabola": {
+     "Conic From Focus, Directrix and Eccentricity": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Introduction": {
-      "L1": 0,
-      "L2": 1,
-      "L3": 0,
-      "n": 1
-     },
-     "Standard Equation of Ellipse": {
+     "Ellipse: Equation, Eccentricity, Foci and Latus Rectum": {
       "L1": 3,
       "L2": 0,
       "L3": 0,
       "n": 3
      },
-     "Standard Equation of Hyperbola": {
+     "Hyperbola: Equation, Eccentricity, Foci and Latus Rectum": {
+      "L1": 2,
+      "L2": 0,
+      "L3": 0,
+      "n": 2
+     },
+     "Parabola: Tangents": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Parabola: Vertex, Focus, Directrix and Latus Rectum": {
       "L1": 2,
       "L2": 0,
       "L3": 0,
@@ -43817,13 +44041,16 @@
      "L3": 0
     },
     "by_topic": {
-     "Applications of Dot (Scalar) Product": 13,
-     "Direction Cosines": 1,
-     "Dot (Scalar) Product": 4,
-     "Linear Combination, Linear Independence and Linear Dependence": 2,
-     "Scalar Triple Product": 3,
-     "Section Formula": 2,
-     "Vector (or Cross) Product of Two Vectors": 13
+     "Area of a Triangle and Parallelogram": 3,
+     "Cross Product and Unit Vector Perpendicular to Two Vectors": 9,
+     "Direction Cosines and Angles With the Axes": 1,
+     "Dot Product and Angle Between Two Vectors": 6,
+     "Finding an Unknown Vector From Dot and Cross Conditions": 1,
+     "Linear Combination and Coplanar Vectors": 2,
+     "Magnitude of Sums: |a + b|, |a + b + c|": 8,
+     "Projection and Components of a Vector": 3,
+     "Scalar Triple Product and Volume": 3,
+     "Section Formula, Centroid and Collinear Points": 2
     },
     "by_year": {
      "2017": 3,
@@ -43901,47 +44128,65 @@
     },
     "questions": 38,
     "topics_lv": {
-     "Applications of Dot (Scalar) Product": {
-      "L1": 7,
-      "L2": 6,
+     "Area of a Triangle and Parallelogram": {
+      "L1": 1,
+      "L2": 2,
       "L3": 0,
-      "n": 13
+      "n": 3
      },
-     "Direction Cosines": {
+     "Cross Product and Unit Vector Perpendicular to Two Vectors": {
+      "L1": 9,
+      "L2": 0,
+      "L3": 0,
+      "n": 9
+     },
+     "Direction Cosines and Angles With the Axes": {
       "L1": 0,
       "L2": 1,
       "L3": 0,
       "n": 1
      },
-     "Dot (Scalar) Product": {
-      "L1": 4,
+     "Dot Product and Angle Between Two Vectors": {
+      "L1": 3,
+      "L2": 3,
+      "L3": 0,
+      "n": 6
+     },
+     "Finding an Unknown Vector From Dot and Cross Conditions": {
+      "L1": 1,
       "L2": 0,
       "L3": 0,
-      "n": 4
+      "n": 1
      },
-     "Linear Combination, Linear Independence and Linear Dependence": {
+     "Linear Combination and Coplanar Vectors": {
       "L1": 1,
       "L2": 1,
       "L3": 0,
       "n": 2
      },
-     "Scalar Triple Product": {
+     "Magnitude of Sums: |a + b|, |a + b + c|": {
+      "L1": 6,
+      "L2": 2,
+      "L3": 0,
+      "n": 8
+     },
+     "Projection and Components of a Vector": {
       "L1": 2,
       "L2": 1,
       "L3": 0,
       "n": 3
      },
-     "Section Formula": {
+     "Scalar Triple Product and Volume": {
+      "L1": 2,
+      "L2": 1,
+      "L3": 0,
+      "n": 3
+     },
+     "Section Formula, Centroid and Collinear Points": {
       "L1": 2,
       "L2": 0,
       "L3": 0,
       "n": 2
-     },
-     "Vector (or Cross) Product of Two Vectors": {
-      "L1": 11,
-      "L2": 2,
-      "L3": 0,
-      "n": 13
      }
     }
    },
@@ -47782,12 +48027,15 @@
      "L3": 0
     },
     "by_topic": {
-     "Conic Section as Locus of a Point": 1,
-     "Equation of Parabola in Different Cases": 11,
-     "Intersection of a Line and a Parabola": 1,
-     "Some Important Properties of Ellipse": 1,
-     "Standard Equation of Ellipse": 9,
-     "Standard Equation of Hyperbola": 6
+     "Conic From Focus, Directrix and Eccentricity": 1,
+     "Ellipse: Equation, Eccentricity, Foci and Latus Rectum": 6,
+     "Ellipse: Focal Distances, Auxiliary Circle and Eccentric Angle": 4,
+     "Hyperbola: Equation, Eccentricity, Foci and Latus Rectum": 4,
+     "Parabola: Chords, Chord of Contact and Midpoint Chord": 2,
+     "Parabola: Parametric Points and Focal Chord": 1,
+     "Parabola: Tangents": 1,
+     "Parabola: Vertex, Focus, Directrix and Latus Rectum": 8,
+     "Problems Joining Two Conics (Confocal, Intersecting, Shared Foci)": 2
     },
     "by_year": {
      "2020": 2,
@@ -47844,41 +48092,59 @@
     },
     "questions": 29,
     "topics_lv": {
-     "Conic Section as Locus of a Point": {
+     "Conic From Focus, Directrix and Eccentricity": {
       "L1": 1,
       "L2": 0,
       "L3": 0,
       "n": 1
      },
-     "Equation of Parabola in Different Cases": {
-      "L1": 3,
-      "L2": 8,
-      "L3": 0,
-      "n": 11
-     },
-     "Intersection of a Line and a Parabola": {
-      "L1": 0,
-      "L2": 1,
-      "L3": 0,
-      "n": 1
-     },
-     "Some Important Properties of Ellipse": {
-      "L1": 0,
-      "L2": 1,
-      "L3": 0,
-      "n": 1
-     },
-     "Standard Equation of Ellipse": {
-      "L1": 7,
-      "L2": 2,
-      "L3": 0,
-      "n": 9
-     },
-     "Standard Equation of Hyperbola": {
+     "Ellipse: Equation, Eccentricity, Foci and Latus Rectum": {
       "L1": 3,
       "L2": 3,
       "L3": 0,
       "n": 6
+     },
+     "Ellipse: Focal Distances, Auxiliary Circle and Eccentric Angle": {
+      "L1": 4,
+      "L2": 0,
+      "L3": 0,
+      "n": 4
+     },
+     "Hyperbola: Equation, Eccentricity, Foci and Latus Rectum": {
+      "L1": 3,
+      "L2": 1,
+      "L3": 0,
+      "n": 4
+     },
+     "Parabola: Chords, Chord of Contact and Midpoint Chord": {
+      "L1": 1,
+      "L2": 1,
+      "L3": 0,
+      "n": 2
+     },
+     "Parabola: Parametric Points and Focal Chord": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Parabola: Tangents": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Parabola: Vertex, Focus, Directrix and Latus Rectum": {
+      "L1": 2,
+      "L2": 6,
+      "L3": 0,
+      "n": 8
+     },
+     "Problems Joining Two Conics (Confocal, Intersecting, Shared Foci)": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
      }
     }
    },
@@ -50186,19 +50452,20 @@
      "L3": 0
     },
     "by_topic": {
-     "Addition of Vectors": 1,
-     "Applications of Dot (Scalar) Product": 14,
-     "Components of a Vector": 1,
-     "Direction Cosines": 5,
-     "Dot (Scalar) Product": 8,
-     "Linear Combination, Linear Independence and Linear Dependence": 4,
-     "Mechanics: Forces, Velocity and Projectiles": 2,
-     "Multiplication of a Vector by a Scalar": 1,
-     "Scalar Triple Product": 2,
-     "Section Formula": 2,
-     "Vector (or Cross) Product of Two Vectors": 20,
-     "Vector Joining Two Points": 3,
-     "Vector Triple Product": 3
+     "Addition of Vectors; Polygon Law": 2,
+     "Area of a Triangle and Parallelogram": 2,
+     "Cross Product and Unit Vector Perpendicular to Two Vectors": 17,
+     "Direction Cosines and Angles With the Axes": 5,
+     "Dot Product and Angle Between Two Vectors": 12,
+     "Finding an Unknown Vector From Dot and Cross Conditions": 2,
+     "Forces, Velocity and Projectiles (AIEEE Mechanics)": 2,
+     "Linear Combination and Coplanar Vectors": 2,
+     "Magnitude of Sums: |a + b|, |a + b + c|": 6,
+     "Magnitude, Unit Vector and Position Vector": 3,
+     "Projection and Components of a Vector": 2,
+     "Scalar Triple Product and Volume": 4,
+     "Section Formula, Centroid and Collinear Points": 4,
+     "Vector Triple Product and Products of Four Vectors": 3
     },
     "by_year": {
      "2020": 5,
@@ -50255,79 +50522,85 @@
     },
     "questions": 66,
     "topics_lv": {
-     "Addition of Vectors": {
+     "Addition of Vectors; Polygon Law": {
       "L1": 1,
-      "L2": 0,
+      "L2": 1,
       "L3": 0,
-      "n": 1
+      "n": 2
      },
-     "Applications of Dot (Scalar) Product": {
-      "L1": 3,
-      "L2": 11,
-      "L3": 0,
-      "n": 14
-     },
-     "Components of a Vector": {
+     "Area of a Triangle and Parallelogram": {
       "L1": 1,
-      "L2": 0,
+      "L2": 1,
       "L3": 0,
-      "n": 1
+      "n": 2
      },
-     "Direction Cosines": {
+     "Cross Product and Unit Vector Perpendicular to Two Vectors": {
+      "L1": 9,
+      "L2": 8,
+      "L3": 0,
+      "n": 17
+     },
+     "Direction Cosines and Angles With the Axes": {
       "L1": 2,
       "L2": 3,
       "L3": 0,
       "n": 5
      },
-     "Dot (Scalar) Product": {
-      "L1": 1,
-      "L2": 7,
+     "Dot Product and Angle Between Two Vectors": {
+      "L1": 2,
+      "L2": 10,
       "L3": 0,
-      "n": 8
+      "n": 12
      },
-     "Linear Combination, Linear Independence and Linear Dependence": {
-      "L1": 3,
-      "L2": 1,
-      "L3": 0,
-      "n": 4
-     },
-     "Mechanics: Forces, Velocity and Projectiles": {
-      "L1": 1,
-      "L2": 1,
-      "L3": 0,
-      "n": 2
-     },
-     "Multiplication of a Vector by a Scalar": {
+     "Finding an Unknown Vector From Dot and Cross Conditions": {
       "L1": 0,
-      "L2": 1,
+      "L2": 2,
       "L3": 0,
-      "n": 1
+      "n": 2
      },
-     "Scalar Triple Product": {
+     "Forces, Velocity and Projectiles (AIEEE Mechanics)": {
       "L1": 1,
       "L2": 1,
       "L3": 0,
       "n": 2
      },
-     "Section Formula": {
+     "Linear Combination and Coplanar Vectors": {
       "L1": 2,
       "L2": 0,
       "L3": 0,
       "n": 2
      },
-     "Vector (or Cross) Product of Two Vectors": {
-      "L1": 10,
-      "L2": 10,
+     "Magnitude of Sums: |a + b|, |a + b + c|": {
+      "L1": 0,
+      "L2": 6,
       "L3": 0,
-      "n": 20
+      "n": 6
      },
-     "Vector Joining Two Points": {
-      "L1": 2,
-      "L2": 1,
+     "Magnitude, Unit Vector and Position Vector": {
+      "L1": 3,
+      "L2": 0,
       "L3": 0,
       "n": 3
      },
-     "Vector Triple Product": {
+     "Projection and Components of a Vector": {
+      "L1": 2,
+      "L2": 0,
+      "L3": 0,
+      "n": 2
+     },
+     "Scalar Triple Product and Volume": {
+      "L1": 2,
+      "L2": 2,
+      "L3": 0,
+      "n": 4
+     },
+     "Section Formula, Centroid and Collinear Points": {
+      "L1": 2,
+      "L2": 2,
+      "L3": 0,
+      "n": 4
+     },
+     "Vector Triple Product and Products of Four Vectors": {
       "L1": 0,
       "L2": 3,
       "L3": 0,
@@ -52020,6 +52293,91 @@
     "L2": 11,
     "L3": 3
    },
+   "JEE-11M11.10": {
+    "L1": 0,
+    "L2": 21,
+    "L3": 5
+   },
+   "JEE-11M11.11": {
+    "L1": 7,
+    "L2": 25,
+    "L3": 4
+   },
+   "JEE-11M11.12": {
+    "L1": 0,
+    "L2": 8,
+    "L3": 6
+   },
+   "JEE-11M11.13": {
+    "L1": 0,
+    "L2": 19,
+    "L3": 8
+   },
+   "JEE-11M11.14": {
+    "L1": 0,
+    "L2": 1,
+    "L3": 0
+   },
+   "JEE-11M11.15": {
+    "L1": 0,
+    "L2": 28,
+    "L3": 11
+   },
+   "JEE-11M11.16": {
+    "L1": 2,
+    "L2": 31,
+    "L3": 8
+   },
+   "JEE-11M11.17": {
+    "L1": 0,
+    "L2": 27,
+    "L3": 5
+   },
+   "JEE-11M11.18": {
+    "L1": 4,
+    "L2": 22,
+    "L3": 13
+   },
+   "JEE-11M11.2": {
+    "L1": 4,
+    "L2": 9,
+    "L3": 3
+   },
+   "JEE-11M11.3": {
+    "L1": 2,
+    "L2": 14,
+    "L3": 8
+   },
+   "JEE-11M11.4": {
+    "L1": 1,
+    "L2": 14,
+    "L3": 3
+   },
+   "JEE-11M11.5": {
+    "L1": 3,
+    "L2": 19,
+    "L3": 5
+   },
+   "JEE-11M11.6": {
+    "L1": 1,
+    "L2": 13,
+    "L3": 2
+   },
+   "JEE-11M11.7": {
+    "L1": 14,
+    "L2": 20,
+    "L3": 4
+   },
+   "JEE-11M11.8": {
+    "L1": 2,
+    "L2": 9,
+    "L3": 0
+   },
+   "JEE-11M11.9": {
+    "L1": 2,
+    "L2": 7,
+    "L3": 4
+   },
    "JEE-11M12.1": {
     "L1": 2,
     "L2": 3,
@@ -52445,6 +52803,81 @@
     "L2": 4,
     "L3": 1
    },
+   "JEE-12M22.1": {
+    "L1": 1,
+    "L2": 3,
+    "L3": 0
+   },
+   "JEE-12M22.10": {
+    "L1": 5,
+    "L2": 37,
+    "L3": 6
+   },
+   "JEE-12M22.11": {
+    "L1": 3,
+    "L2": 15,
+    "L3": 1
+   },
+   "JEE-12M22.12": {
+    "L1": 1,
+    "L2": 53,
+    "L3": 5
+   },
+   "JEE-12M22.13": {
+    "L1": 1,
+    "L2": 14,
+    "L3": 7
+   },
+   "JEE-12M22.14": {
+    "L1": 0,
+    "L2": 16,
+    "L3": 3
+   },
+   "JEE-12M22.15": {
+    "L1": 1,
+    "L2": 11,
+    "L3": 1
+   },
+   "JEE-12M22.2": {
+    "L1": 1,
+    "L2": 3,
+    "L3": 0
+   },
+   "JEE-12M22.3": {
+    "L1": 0,
+    "L2": 3,
+    "L3": 0
+   },
+   "JEE-12M22.4": {
+    "L1": 1,
+    "L2": 8,
+    "L3": 1
+   },
+   "JEE-12M22.5": {
+    "L1": 1,
+    "L2": 5,
+    "L3": 1
+   },
+   "JEE-12M22.6": {
+    "L1": 2,
+    "L2": 22,
+    "L3": 1
+   },
+   "JEE-12M22.7": {
+    "L1": 2,
+    "L2": 14,
+    "L3": 1
+   },
+   "JEE-12M22.8": {
+    "L1": 3,
+    "L2": 17,
+    "L3": 1
+   },
+   "JEE-12M22.9": {
+    "L1": 3,
+    "L2": 11,
+    "L3": 1
+   },
    "JEE-12M23.1": {
     "L1": 1,
     "L2": 6,
@@ -52614,81 +53047,6 @@
     "L1": 0,
     "L2": 2,
     "L3": 0
-   },
-   "JM-11M11.10": {
-    "L1": 0,
-    "L2": 12,
-    "L3": 3
-   },
-   "JM-11M11.11": {
-    "L1": 0,
-    "L2": 41,
-    "L3": 9
-   },
-   "JM-11M11.12": {
-    "L1": 2,
-    "L2": 3,
-    "L3": 1
-   },
-   "JM-11M11.13": {
-    "L1": 9,
-    "L2": 44,
-    "L3": 12
-   },
-   "JM-11M11.14": {
-    "L1": 1,
-    "L2": 22,
-    "L3": 17
-   },
-   "JM-11M11.15": {
-    "L1": 0,
-    "L2": 1,
-    "L3": 0
-   },
-   "JM-11M11.16": {
-    "L1": 0,
-    "L2": 1,
-    "L3": 0
-   },
-   "JM-11M11.2": {
-    "L1": 4,
-    "L2": 18,
-    "L3": 4
-   },
-   "JM-11M11.3": {
-    "L1": 3,
-    "L2": 17,
-    "L3": 7
-   },
-   "JM-11M11.4": {
-    "L1": 0,
-    "L2": 0,
-    "L3": 1
-   },
-   "JM-11M11.5": {
-    "L1": 2,
-    "L2": 13,
-    "L3": 6
-   },
-   "JM-11M11.6": {
-    "L1": 5,
-    "L2": 74,
-    "L3": 18
-   },
-   "JM-11M11.7": {
-    "L1": 0,
-    "L2": 7,
-    "L3": 1
-   },
-   "JM-11M11.8": {
-    "L1": 0,
-    "L2": 4,
-    "L3": 2
-   },
-   "JM-11M11.9": {
-    "L1": 16,
-    "L2": 30,
-    "L3": 8
    },
    "JM-11M3.10": {
     "L1": 0,
@@ -53229,66 +53587,6 @@
     "L1": 1,
     "L2": 4,
     "L3": 0
-   },
-   "JM-12M22.10": {
-    "L1": 1,
-    "L2": 8,
-    "L3": 0
-   },
-   "JM-12M22.11": {
-    "L1": 1,
-    "L2": 4,
-    "L3": 1
-   },
-   "JM-12M22.12": {
-    "L1": 2,
-    "L2": 32,
-    "L3": 1
-   },
-   "JM-12M22.13": {
-    "L1": 5,
-    "L2": 17,
-    "L3": 2
-   },
-   "JM-12M22.14": {
-    "L1": 4,
-    "L2": 37,
-    "L3": 2
-   },
-   "JM-12M22.15": {
-    "L1": 9,
-    "L2": 92,
-    "L3": 16
-   },
-   "JM-12M22.4": {
-    "L1": 0,
-    "L2": 3,
-    "L3": 0
-   },
-   "JM-12M22.6": {
-    "L1": 1,
-    "L2": 3,
-    "L3": 0
-   },
-   "JM-12M22.7": {
-    "L1": 1,
-    "L2": 2,
-    "L3": 0
-   },
-   "JM-12M22.B": {
-    "L1": 1,
-    "L2": 15,
-    "L3": 6
-   },
-   "JM-12M22.C": {
-    "L1": 0,
-    "L2": 3,
-    "L3": 0
-   },
-   "JM-12M22.D": {
-    "L1": 0,
-    "L2": 16,
-    "L3": 1
    },
    "JM-12M24.10": {
     "L1": 14,

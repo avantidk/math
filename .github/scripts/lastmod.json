@@ -276,7 +276,7 @@
 "2026-12-28"
 ],
 "chapter-weightage": [
-"99e7b615a7d2",
+"b5aad4246c2a",
 "2026-12-28"
 ],
 "contact": [
@@ -640,7 +640,7 @@
 "2026-12-26"
 ],
 "index": [
-"db23be91ea1a",
+"2aeef5f86905",
 "2026-12-28"
 ],
 "isc/maths-2020": [
@@ -1604,7 +1604,7 @@
 "2026-12-27"
 ],
 "maths": [
-"53918dd9c699",
+"5837129abf8f",
 "2026-12-28"
 ],
 "maths/application-of-derivatives": [
@@ -1624,8 +1624,8 @@
 "2026-12-27"
 ],
 "maths/conic-sections": [
-"ee5f61616b28",
-"2026-12-27"
+"5bef6668e451",
+"2026-12-28"
 ],
 "maths/continuity-and-differentiability": [
 "f68a2c82a3f4",
@@ -1700,23 +1700,23 @@
 "2026-12-27"
 ],
 "maths/vectors": [
-"1e06e205f779",
+"9d140a0e0772",
 "2026-12-28"
 ],
 "most-important/aieee": [
-"aea013f4e980",
+"888dc79736e1",
 "2026-12-28"
 ],
 "most-important/iit-jee": [
-"dcc6ee5670e3",
+"73a892c3b7cd",
 "2026-12-28"
 ],
 "most-important/jee-advanced": [
-"47833980835a",
+"27a6392d7139",
 "2026-12-28"
 ],
 "most-important/jee-main": [
-"03d150818bc0",
+"b0276b9c7b19",
 "2026-12-28"
 ],
 "nda/maths-2020-nda-1-and-2": [
@@ -1848,12 +1848,12 @@
 "2026-12-26"
 ],
 "q/an-ellipse-has-its-centre-at-one-focus-at-of-its-latus-rectum-is-9622be": [
-"2942c57f68ef",
-"2026-12-26"
+"fd2f604c3cb5",
+"2026-12-28"
 ],
 "q/an-equilateral-triangle-is-inscribed-in-the-parabola-diameter-from-the-origin-is-dfb933": [
-"a70b3dc60e3c",
-"2026-12-26"
+"b2ef0eefca98",
+"2026-12-28"
 ],
 "q/an-even-number-is-the-determinant-of-choose-the-from-the-options-given-below-a054f7": [
 "59ed7bb26286",
@@ -2188,7 +2188,7 @@
 "2026-12-27"
 ],
 "q/consider-the-ellipse-given-by-let-be-the-hyperbola-then-the-value-of-is-3f4e5c": [
-"2f5ed22a784e",
+"c1e4a2ba9a93",
 "2026-12-28"
 ],
 "q/consider-the-equation-where-is-natural-number-then-the-integral-roots-is-equal-to-7d819b": [
@@ -2340,12 +2340,12 @@
 "2026-12-27"
 ],
 "q/consider-the-parabola-and-the-ellipse-let-the-line-is-then-is-equal-to-1296f5": [
-"e2bc4243290e",
-"2026-12-26"
+"00ff5a491543",
+"2026-12-28"
 ],
 "q/consider-the-points-and-which-of-the-following-statements-is-true-02c1f1": [
-"4f2586d9073c",
-"2026-12-27"
+"e62439437033",
+"2026-12-28"
 ],
 "q/consider-the-quadratic-equation-let-be-the-minimum-value-the-common-ratio-is-is-2a7cf7": [
 "669a057ab0f8",
@@ -2620,8 +2620,8 @@
 "2026-12-28"
 ],
 "q/find-the-vector-of-magnitude-in-the-direction-of-are-the-points-and-respectively-771f05": [
-"bd6e5ea9c26b",
-"2026-12-27"
+"d88fd3e2693c",
+"2026-12-28"
 ],
 "q/firm-anticipates-an-expenditure-of-for-plant-modernization-at-at-per-annum-is-use-52ad6c": [
 "81f91949cdff",
@@ -2788,8 +2788,8 @@
 "2026-12-27"
 ],
 "q/for-real-numbers-and-consider-the-matrix-suppose-that-value-of-is-list-ii-2a4977": [
-"b5eac0b37576",
-"2026-12-26"
+"2e7cfc12ce13",
+"2026-12-28"
 ],
 "q/for-real-numbers-and-define-if-is-an-irrational-number-then-the-relation-is-721ff4": [
 "cf6513f3eb77",
@@ -2800,16 +2800,16 @@
 "2026-12-26"
 ],
 "q/for-some-if-the-eccentricity-of-the-hyperbola-is-rectum-of-the-ellipse-is-277e19": [
-"3901a7ef65c1",
-"2026-12-26"
+"f2f1bb5c5c00",
+"2026-12-28"
 ],
 "q/for-some-let-and-be-such-that-then-is-equal-to-5f2a38": [
 "94a3f2d3b226",
 "2026-12-26"
 ],
 "q/for-some-let-the-eccentricity-and-the-length-of-if-then-is-equal-to-068623": [
-"b10d2c3cb764",
-"2026-12-26"
+"b200c5b90431",
+"2026-12-28"
 ],
 "q/for-square-matrix-choose-the-correct-answer-from-the-options-given-below-365970": [
 "8e9eb4d48622",
@@ -3040,27 +3040,27 @@
 "2026-12-26"
 ],
 "q/for-the-vector-which-of-the-following-statements-is-from-the-options-given-below-599816": [
-"bcf7090970c6",
-"2026-12-27"
+"0a6115afb6f1",
+"2026-12-28"
 ],
 "q/for-three-unit-vectors-satisfying-and-the-positive-value-of-is-2a8ff8": [
-"d1e6c42b414d",
-"2026-12-26"
+"a61f0a5eb592",
+"2026-12-28"
 ],
 "q/for-trials-of-an-experiment-let-be-binomial-variate-the-probability-of-success-is-415921": [
 "4d27e333a9dc",
 "2026-12-27"
 ],
 "q/for-triangle-let-and-if-and-where-is-the-and-then-is-equal-to-dd82b7": [
-"eaeb55b821c8",
-"2026-12-26"
+"cd86df8c4f68",
+"2026-12-28"
 ],
 "q/for-two-real-valued-functions-and-are-such-that-and-then-is-equal-to-0faf3a": [
 "fea5f65a46b7",
 "2026-12-28"
 ],
 "q/for-vector-and-then-is-equal-to-033120": [
-"2449e4c991c5",
+"a6297495694e",
 "2026-12-28"
 ],
 "q/for-what-value-of-is-singular-matrix-23ff7f": [
@@ -3360,12 +3360,12 @@
 "2026-12-27"
 ],
 "q/if-a-b-a-b-27-and-a-2-b-then-b-is-4e74ed": [
-"8bba5e1e39bb",
-"2026-12-27"
+"1da0a2815c6c",
+"2026-12-28"
 ],
 "q/if-a-b-a-c-and-a-b-a-c-where-a-0-then-dc382d": [
-"8db4801c2d42",
-"2026-12-27"
+"3c16e352a514",
+"2026-12-28"
 ],
 "q/if-a-cos-2-theta-sin-2-theta-sin-a-2-is-equal-to-74f19b": [
 "5995b6537d20",
@@ -3376,8 +3376,8 @@
 "2026-12-26"
 ],
 "q/if-a-i-j-k-b-j-k-and-c-3-then-c-is-537d74": [
-"3ba1ce71ff1c",
-"2026-12-27"
+"fb2a7b2218c1",
+"2026-12-28"
 ],
 "q/if-a-sin-2-x-cos-4-x-then-for-all-real-x-15b0cc": [
 "3c65a4745ce9",
@@ -3412,8 +3412,8 @@
 "2026-12-27"
 ],
 "q/if-and-and-vector-is-perpendicular-to-both-and-the-unit-vector-along-is-778e88": [
-"bd12d27f255a",
-"2026-12-27"
+"f3f1f40f72b6",
+"2026-12-28"
 ],
 "q/if-and-are-acute-angles-such-that-and-satisfy-equation-then-and-are-respectively-916d96": [
 "9beea4073083",
@@ -3556,20 +3556,20 @@
 "2026-12-27"
 ],
 "q/if-and-are-three-vectors-such-that-where-and-between-the-vectors-and-is-d38c6d": [
-"dfaa94af4411",
-"2026-12-27"
+"34bdf5d0e10a",
+"2026-12-28"
 ],
 "q/if-and-are-three-vectors-then-the-area-of-parallelogram-having-diagonals-and-is-7621a6": [
-"bd84f87065f7",
-"2026-12-27"
+"1f5cea79242d",
+"2026-12-28"
 ],
 "q/if-and-are-two-collinear-vectors-then-which-of-from-the-options-given-below-50933f": [
-"e29e1ccf63e1",
-"2026-12-27"
+"7ddcc4049c6d",
+"2026-12-28"
 ],
 "q/if-and-are-two-collinear-vectors-then-which-of-the-following-is-incorrect-4f9798": [
-"3cd1e2a3cc6e",
-"2026-12-27"
+"55495f0f7d98",
+"2026-12-28"
 ],
 "q/if-and-are-two-events-such-that-and-then-the-value-of-is-2a40a2": [
 "ed574d2cbb3d",
@@ -3592,12 +3592,12 @@
 "2026-12-27"
 ],
 "q/if-and-are-two-non-zero-vectors-such-that-the-angle-between-and-is-6949de": [
-"4cb5fa01a24c",
-"2026-12-27"
+"7db9df318f56",
+"2026-12-28"
 ],
 "q/if-and-are-two-non-zero-vectors-such-that-then-the-value-of-is-f07687": [
-"4974eff5067e",
-"2026-12-27"
+"1f1c60c194c8",
+"2026-12-28"
 ],
 "q/if-and-are-two-perpendicular-vectors-whose-direction-following-is-true-statement-0a4bc4": [
 "c488c3118f49",
@@ -3608,24 +3608,24 @@
 "2026-12-27"
 ],
 "q/if-and-are-two-unit-vectors-such-that-and-the-angle-between-and-is-c33a84": [
-"5b92a11ff64e",
-"2026-12-26"
+"0735bef1d26e",
+"2026-12-28"
 ],
 "q/if-and-are-two-vectors-such-that-and-then-the-angle-between-and-is-b856ce": [
-"befec586b97e",
-"2026-12-27"
+"8d345c390abb",
+"2026-12-28"
 ],
 "q/if-and-are-two-vectors-such-that-and-then-the-maximum-value-of-is-e20d07": [
-"45228366861a",
-"2026-12-26"
+"967d3df17c65",
+"2026-12-28"
 ],
 "q/if-and-are-vectors-such-that-and-then-match-from-the-options-given-below-425121": [
-"539703c559c0",
-"2026-12-27"
+"457a26659e4d",
+"2026-12-28"
 ],
 "q/if-and-be-three-vectors-such-that-and-then-is-equal-to-fa2580": [
-"355e74d8d1fc",
-"2026-12-26"
+"75ea145e49b5",
+"2026-12-28"
 ],
 "q/if-and-is-the-identity-matrix-of-order-then-from-the-options-given-below-5de91d": [
 "3d729ffbb8d9",
@@ -3648,16 +3648,16 @@
 "2026-12-26"
 ],
 "q/if-and-then-is-equal-to-6a6b53": [
-"fc12d893cda0",
-"2026-12-27"
+"85647acf9088",
+"2026-12-28"
 ],
 "q/if-and-then-is-equal-to-6de6e2": [
-"bc43a203350c",
-"2026-12-27"
+"aef119f36516",
+"2026-12-28"
 ],
 "q/if-and-then-is-equal-to-6ed8e9": [
-"16faa914538d",
-"2026-12-27"
+"efffef557820",
+"2026-12-28"
 ],
 "q/if-and-then-is-equal-to-78675a": [
 "87c5b8362377",
@@ -3688,8 +3688,8 @@
 "2026-12-27"
 ],
 "q/if-and-then-is-equal-to-9a8508": [
-"d43597fcfd32",
-"2026-12-27"
+"18728861334e",
+"2026-12-28"
 ],
 "q/if-and-then-is-equal-to-9beffa": [
 "aab9a86df84d",
@@ -3728,24 +3728,24 @@
 "2026-12-27"
 ],
 "q/if-and-then-is-equal-to-e1b59c": [
-"8ce412c00fc1",
-"2026-12-27"
+"b6ce6ba94785",
+"2026-12-28"
 ],
 "q/if-and-then-its-graph-represents-305636": [
 "9fc3eaa6dcbf",
 "2026-12-28"
 ],
 "q/if-and-then-match-list-with-list-ii-list-from-the-options-given-below-19f126": [
-"93d45da8bb52",
-"2026-12-27"
+"a6dd127d9fff",
+"2026-12-28"
 ],
 "q/if-and-then-match-list-with-list-ii-list-from-the-options-given-below-2530dd": [
 "413d37577b7d",
 "2026-12-27"
 ],
 "q/if-and-then-the-angle-between-and-is-9a517c": [
-"9fd1f9482b64",
-"2026-12-27"
+"c4486614a48a",
+"2026-12-28"
 ],
 "q/if-and-then-the-area-in-sq-units-of-the-parallelogram-is-a07c20": [
 "16ff5ae95fa6",
@@ -3776,12 +3776,12 @@
 "2026-12-26"
 ],
 "q/if-and-then-the-unit-vector-in-the-direction-of-is-e82c3a": [
-"d2ca1e43e351",
+"4a2cde4aa678",
 "2026-12-28"
 ],
 "q/if-and-then-the-unit-vector-in-the-direction-of-is-equal-to-bdb33d": [
-"6339b51f538f",
-"2026-12-27"
+"9abf2a3f299d",
+"2026-12-28"
 ],
 "q/if-and-then-the-value-of-is-0c75ca": [
 "0709793647ac",
@@ -3792,8 +3792,8 @@
 "2026-12-27"
 ],
 "q/if-and-then-the-value-of-is-4718c6": [
-"c8f1b04d049c",
-"2026-12-27"
+"84f5bd8f7e18",
+"2026-12-28"
 ],
 "q/if-and-then-the-value-of-is-4dcec7": [
 "781ae3e2e1dc",
@@ -3804,8 +3804,8 @@
 "2026-12-28"
 ],
 "q/if-and-then-the-value-of-is-7b9511": [
-"6c80b33c62e3",
-"2026-12-27"
+"a5ddfc09027e",
+"2026-12-28"
 ],
 "q/if-and-then-the-value-of-is-8f560c": [
 "3b731f398f1c",
@@ -3820,12 +3820,12 @@
 "2026-12-27"
 ],
 "q/if-and-then-the-value-of-is-d86ad0": [
-"7a8dc33227cb",
-"2026-12-27"
+"b63abe639b3a",
+"2026-12-28"
 ],
 "q/if-and-then-the-value-of-is-d87d11": [
-"9dfbe2abd518",
-"2026-12-27"
+"1462cab92205",
+"2026-12-28"
 ],
 "q/if-and-then-the-value-of-is-d90a6d": [
 "9f6293b25e63",
@@ -3840,16 +3840,16 @@
 "2026-12-27"
 ],
 "q/if-and-then-value-of-for-which-and-are-perpendicular-is-b699a3": [
-"4339c8033d56",
-"2026-12-27"
+"22d8dbbb15c8",
+"2026-12-28"
 ],
 "q/if-and-then-value-of-is-633bc6": [
 "867cee8aa997",
 "2026-12-28"
 ],
 "q/if-and-then-what-is-equal-to-187548": [
-"f1cdaf0f5874",
-"2026-12-27"
+"f25672cd8c00",
+"2026-12-28"
 ],
 "q/if-and-then-what-is-equal-to-2887b0": [
 "578dbdd8e20e",
@@ -3860,8 +3860,8 @@
 "2026-12-27"
 ],
 "q/if-and-then-what-is-the-value-of-36f8cf": [
-"d09a515ecef8",
-"2026-12-27"
+"92f4bca0e825",
+"2026-12-28"
 ],
 "q/if-and-then-which-of-the-following-are-correct-from-the-options-given-below-786b47": [
 "3b84bc1c485e",
@@ -3884,8 +3884,8 @@
 "2026-12-27"
 ],
 "q/if-and-then-which-of-the-following-is-are-from-the-options-given-below-231ab5": [
-"69c09a49eccb",
-"2026-12-27"
+"eb7f72e224d4",
+"2026-12-28"
 ],
 "q/if-and-then-which-of-the-following-is-true-bcd90d": [
 "5822e61f9378",
@@ -3968,8 +3968,8 @@
 "2026-12-27"
 ],
 "q/if-are-mutually-perpendicular-vectors-of-equal-magnitude-the-angle-between-and-is-e6114e": [
-"737839077271",
-"2026-12-27"
+"b5ca87265600",
+"2026-12-28"
 ],
 "q/if-are-non-zero-real-numbers-such-that-then-the-value-of-is-ec7ce8": [
 "7bf2ceb0879e",
@@ -4352,8 +4352,8 @@
 "2026-12-27"
 ],
 "q/if-is-position-vector-of-point-with-scalar-components-then-the-value-of-is-d688fe": [
-"4fede105d752",
-"2026-12-27"
+"6aa81cd90fec",
+"2026-12-28"
 ],
 "q/if-is-real-then-the-minimum-value-of-is-4781df": [
 "c98db099f507",
@@ -4480,8 +4480,8 @@
 "2026-12-26"
 ],
 "q/if-is-the-angle-between-and-then-for-vectors-from-the-options-given-below-726901": [
-"eed23e74c237",
-"2026-12-27"
+"2276673d5ebb",
+"2026-12-28"
 ],
 "q/if-is-the-angle-between-the-lines-and-whose-from-the-options-given-below-1e19ed": [
 "efd16825f2f2",
@@ -4780,8 +4780,8 @@
 "2026-12-26"
 ],
 "q/if-the-chord-joining-the-points-and-on-the-parabola-then-is-equal-to-77246d": [
-"cb2e193c4183",
-"2026-12-26"
+"fc280484b508",
+"2026-12-28"
 ],
 "q/if-the-coefficient-of-in-the-expansion-of-is-zero-then-is-equal-to-114ff1": [
 "fd948ef4b0dc",
@@ -4892,8 +4892,8 @@
 "2026-12-28"
 ],
 "q/if-the-eccentricity-of-the-hyperbola-passing-through-rectum-of-the-hyperbola-is-1017c9": [
-"22cf174797a5",
-"2026-12-26"
+"c34bfd5af444",
+"2026-12-28"
 ],
 "q/if-the-equation-has-real-solutions-for-then-lies-in-the-interval-7983cb": [
 "257f09b85236",
@@ -4904,7 +4904,7 @@
 "2026-12-28"
 ],
 "q/if-the-foci-of-the-ellipse-coincide-with-the-hyperbola-then-is-equal-to-2103a5": [
-"63876a464b81",
+"f76674a2f4f5",
 "2026-12-28"
 ],
 "q/if-the-following-system-of-linear-equations-has-no-solution-then-3d6d57": [
@@ -5000,11 +5000,11 @@
 "2026-12-26"
 ],
 "q/if-the-line-where-does-not-meet-the-hyperbola-then-possible-value-of-is-c212a5": [
-"48a6e2edf7e6",
-"2026-12-26"
+"b2a0cb683be7",
+"2026-12-28"
 ],
 "q/if-the-line-where-touches-the-ellipse-at-the-the-focal-distances-of-is-c71139": [
-"c67d8454753b",
+"76e5a7854e99",
 "2026-12-28"
 ],
 "q/if-the-lines-and-are-intersecting-then-the-value-of-is-d01f7f": [
@@ -5228,8 +5228,8 @@
 "2026-12-28"
 ],
 "q/if-the-shortest-distance-of-the-parabola-from-the-is-then-is-equal-to-00ef37": [
-"0ddefe2d1957",
-"2026-12-26"
+"729ede361370",
+"2026-12-28"
 ],
 "q/if-the-solution-curve-of-the-differential-equation-local-maximum-value-of-is-d17c9f": [
 "c29494e962ba",
@@ -5436,8 +5436,8 @@
 "2026-12-26"
 ],
 "q/if-the-vectors-and-are-the-sides-of-triangle-of-the-median-through-is-bade9c": [
-"df251b05d994",
-"2026-12-26"
+"20233f103ce5",
+"2026-12-28"
 ],
 "q/if-then-all-the-possible-non-negative-values-of-are-459a94": [
 "95f857684021",
@@ -5512,8 +5512,8 @@
 "2026-12-28"
 ],
 "q/if-then-the-angle-between-and-is-equal-to-9c5379": [
-"4d6beb475dac",
-"2026-12-27"
+"e904febf844c",
+"2026-12-28"
 ],
 "q/if-then-the-determinant-of-the-matrix-is-a2abe9": [
 "cddf080ee66e",
@@ -5800,12 +5800,12 @@
 "2026-12-27"
 ],
 "q/if-two-vectors-and-are-such-that-and-then-is-30942f": [
-"17bd0eb2d413",
-"2026-12-27"
+"b700ca03ce53",
+"2026-12-28"
 ],
 "q/if-unit-vector-makes-equal-acute-angles-with-the-the-projection-of-on-is-277aef": [
-"4ecf58851e33",
-"2026-12-27"
+"6072e76fd53c",
+"2026-12-28"
 ],
 "q/if-variable-line-drawn-through-the-intersection-of-the-of-the-midpoint-of-is-a276f8": [
 "004f15c4530d",
@@ -6260,7 +6260,7 @@
 "2026-12-26"
 ],
 "q/in-the-figure-statement-when-the-section-is-hyperbola-of-the-following-is-correct-862d59": [
-"b46e65344354",
+"47eb14748584",
 "2026-12-28"
 ],
 "q/in-the-formula-for-the-test-statistic-which-statement-is-incorrect-c77dc4": [
@@ -6492,8 +6492,8 @@
 "2026-12-26"
 ],
 "q/let-an-ellipse-pass-through-the-point-and-have-of-its-latus-rectum-is-5f264e": [
-"66a9a301542a",
-"2026-12-26"
+"312125953d6b",
+"2026-12-28"
 ],
 "q/let-and-and-let-function-be-defined-by-then-the-function-is-39f0d8": [
 "72f76f40d391",
@@ -6588,8 +6588,8 @@
 "2026-12-28"
 ],
 "q/let-and-be-the-foci-of-the-ellipse-and-if-then-is-equal-to-d5a61e": [
-"734209765eaa",
-"2026-12-26"
+"9487fc0743d4",
+"2026-12-28"
 ],
 "q/let-and-be-the-identity-matrix-of-order-if-matrix-such-that-then-equals-c992c5": [
 "bea1f5545e1e",
@@ -6640,20 +6640,20 @@
 "2026-12-27"
 ],
 "q/let-and-be-the-two-points-of-intersection-of-then-the-value-of-is-3d6f26": [
-"dfa97aac549c",
-"2026-12-26"
+"d25711a98c5f",
+"2026-12-28"
 ],
 "q/let-and-be-the-vectors-consider-the-following-ii-above-are-not-well-defined-3eec5c": [
-"2236dbba80d5",
-"2026-12-27"
+"f6b510c7ef5d",
+"2026-12-28"
 ],
 "q/let-and-be-the-vertices-of-triangle-if-is-where-is-the-point-is-bfc2a0": [
 "5ded5037e654",
 "2026-12-26"
 ],
 "q/let-and-be-the-vertices-of-variable-right-angled-of-latus-rectum-of-is-d57db1": [
-"6566c896c5d6",
-"2026-12-26"
+"d189e1cd32ee",
+"2026-12-28"
 ],
 "q/let-and-be-three-complex-numbers-on-the-circle-then-the-value-of-is-771841": [
 "b501763038a9",
@@ -6672,8 +6672,8 @@
 "2026-12-27"
 ],
 "q/let-and-be-three-vectors-vector-in-the-plane-on-is-is-given-by-e5f08c": [
-"5907c6f45e27",
-"2026-12-26"
+"ca8071ec7df6",
+"2026-12-28"
 ],
 "q/let-and-be-twice-differentiable-functions-satisfying-for-all-and-then-is-equal-to-1feaed": [
 "6de5e8a3b76b",
@@ -6696,8 +6696,8 @@
 "2026-12-26"
 ],
 "q/let-and-be-two-distinct-roots-of-the-equation-and-then-is-equal-to-3af7b7": [
-"6672bacd1c6a",
-"2026-12-26"
+"e95cd835f2a5",
+"2026-12-28"
 ],
 "q/let-and-be-two-events-associated-with-random-from-the-options-given-below-62065a": [
 "02e6ed3881a5",
@@ -6760,52 +6760,52 @@
 "2026-12-27"
 ],
 "q/let-and-be-two-unit-vectors-if-the-vectors-the-angle-between-and-is-0ebf72": [
-"e23e31d38475",
-"2026-12-26"
+"92a18b2250b0",
+"2026-12-28"
 ],
 "q/let-and-be-two-unit-vectors-if-the-vectors-the-angle-between-and-is-a16d65": [
-"0e696cddd773",
-"2026-12-27"
+"a70e95ff55b1",
+"2026-12-28"
 ],
 "q/let-and-be-two-unit-vectors-such-that-and-is-the-angle-between-and-21ef49": [
-"3ef8ab593d21",
-"2026-12-27"
+"3075a92dab80",
+"2026-12-28"
 ],
 "q/let-and-be-two-unit-vectors-such-that-is-from-the-options-given-below-a18810": [
-"0ed79adf0a32",
-"2026-12-27"
+"da57bd2dc77b",
+"2026-12-28"
 ],
 "q/let-and-be-two-vectors-let-and-be-vector-value-of-is-equal-to-4f75d3": [
-"3558ec78c525",
-"2026-12-26"
+"fc8efa787345",
+"2026-12-28"
 ],
 "q/let-and-be-two-vectors-such-that-and-the-then-the-value-of-is-efb441": [
-"f930ecf272a3",
-"2026-12-27"
+"f73e428dc68d",
+"2026-12-28"
 ],
 "q/let-and-be-unit-vectors-inclined-at-an-acute-if-then-is-equal-to-7b97a8": [
-"147f14c14cf2",
-"2026-12-26"
+"d3a7007b4b00",
+"2026-12-28"
 ],
 "q/let-and-be-unit-vectors-inclined-at-what-is-represented-by-the-vectors-and-4f9439": [
-"ae8c422e9056",
-"2026-12-27"
+"ea9b456a88a3",
+"2026-12-28"
 ],
 "q/let-and-be-unit-vectors-such-that-if-the-then-what-is-equal-to-2fddd6": [
-"fb5267e71f1b",
-"2026-12-27"
+"491384e4597e",
+"2026-12-28"
 ],
 "q/let-and-be-vector-such-that-and-then-is-equal-to-a0f0d0": [
-"34525d3455ca",
-"2026-12-26"
+"ad590c85c7c9",
+"2026-12-28"
 ],
 "q/let-and-be-vector-such-that-if-then-is-equal-to-c45f89": [
-"8077acb11b39",
-"2026-12-26"
+"4627246b4c31",
+"2026-12-28"
 ],
 "q/let-and-be-vectors-such-that-and-if-are-represents-circle-for-equal-to-63c41f": [
-"544cf4bb073a",
-"2026-12-26"
+"a4ceee4c1bb7",
+"2026-12-28"
 ],
 "q/let-and-for-all-if-is-decreasing-in-and-increasing-in-then-is-fe579c": [
 "2aa6bae7334d",
@@ -6824,8 +6824,8 @@
 "2026-12-26"
 ],
 "q/let-and-if-and-the-length-of-the-projection-is-then-is-equal-to-c9afdf": [
-"efc9797ee623",
-"2026-12-26"
+"81660a79947b",
+"2026-12-28"
 ],
 "q/let-and-if-and-then-among-the-two-statements-and-0db592": [
 "62de6b4fe3e7",
@@ -6840,16 +6840,16 @@
 "2026-12-26"
 ],
 "q/let-and-if-is-vector-such-that-and-the-is-then-is-equal-to-42ac2e": [
-"c73350fa3e05",
-"2026-12-26"
+"875e49100ff3",
+"2026-12-28"
 ],
 "q/let-and-if-is-vector-such-that-and-then-is-equal-to-4ec85c": [
-"78bf37e63c42",
-"2026-12-26"
+"cb8385922d6f",
+"2026-12-28"
 ],
 "q/let-and-if-is-vector-such-that-and-then-is-equal-to-79039b": [
-"e9fc975eef81",
-"2026-12-26"
+"49ac2bed67ca",
+"2026-12-28"
 ],
 "q/let-and-if-the-number-of-points-where-is-respectively-then-is-equal-to-098f17": [
 "c2b5c2c6e46d",
@@ -6880,20 +6880,20 @@
 "2026-12-26"
 ],
 "q/let-and-let-be-the-vector-in-the-plane-is-then-is-equal-to-b678c1": [
-"1d5c8c3538ab",
-"2026-12-26"
+"cf2391fab1f7",
+"2026-12-28"
 ],
 "q/let-and-let-be-vector-such-that-and-the-is-then-is-equal-to-8ae2b0": [
-"6c15f1fe908b",
-"2026-12-26"
+"cb55803f0dc3",
+"2026-12-28"
 ],
 "q/let-and-let-the-minimum-value-of-the-function-be-then-is-equal-to-ec82e5": [
 "2d87b45f5c0c",
 "2026-12-26"
 ],
 "q/let-and-let-the-projection-of-the-vector-on-equation-then-is-equal-to-9958b6": [
-"422861f439b8",
-"2026-12-26"
+"9ec8865b1f88",
+"2026-12-28"
 ],
 "q/let-and-respectively-be-the-maximum-and-minimum-values-value-of-is-equal-to-dce741": [
 "9cb772f10afd",
@@ -6916,12 +6916,12 @@
 "2026-12-28"
 ],
 "q/let-and-then-is-equal-to-4e1709": [
-"7849392c05a9",
-"2026-12-26"
+"c43eaf565478",
+"2026-12-28"
 ],
 "q/let-and-then-is-unit-vector-and-are-parallel-from-the-options-given-below-5565aa": [
-"b2d1307dc58a",
-"2026-12-27"
+"e38b0d03530a",
+"2026-12-28"
 ],
 "q/let-and-then-the-and-is-a90891": [
 "e641cf8737b5",
@@ -6948,8 +6948,8 @@
 "2026-12-26"
 ],
 "q/let-and-then-the-square-of-the-area-of-by-the-vectors-and-is-8e33f3": [
-"ad28df67ca9c",
-"2026-12-26"
+"c975ab7c8484",
+"2026-12-28"
 ],
 "q/let-and-then-the-sum-of-all-the-elements-of-the-matrix-is-dc6015": [
 "b35e164ba2b0",
@@ -6964,20 +6964,20 @@
 "2026-12-26"
 ],
 "q/let-and-then-vector-which-is-perpendicular-to-both-and-and-satisfies-is-7c367c": [
-"1e80f4a00039",
-"2026-12-27"
+"ecf508629978",
+"2026-12-28"
 ],
 "q/let-and-vector-be-such-that-if-then-is-equal-to-f9cf02": [
-"d68836085305",
-"2026-12-26"
+"db14832763ad",
+"2026-12-28"
 ],
 "q/let-and-vector-in-the-plane-of-and-whose-projection-on-is-is-77e439": [
-"99eba9669f3e",
-"2026-12-26"
+"206612fd2284",
+"2026-12-28"
 ],
 "q/let-and-vector-which-is-perpendicular-to-both-and-such-that-is-92f779": [
-"26763401fb72",
-"2026-12-27"
+"41ce78f65fd2",
+"2026-12-28"
 ],
 "q/let-and-where-and-be-the-identity-matrix-of-value-of-is-equal-to-453406": [
 "76ef70e52c46",
@@ -6988,8 +6988,8 @@
 "2026-12-26"
 ],
 "q/let-and-where-for-some-then-the-value-of-is-equal-to-72b44a": [
-"d5c27c93c798",
-"2026-12-26"
+"b72c81337d9a",
+"2026-12-28"
 ],
 "q/let-and-where-if-then-the-inverse-of-the-matrix-is-09f32e": [
 "108e74736809",
@@ -7052,8 +7052,8 @@
 "2026-12-26"
 ],
 "q/let-be-chord-of-the-hyperbola-perpendicular-to-the-area-of-the-triangle-is-48aeb5": [
-"0124c8c94a63",
-"2026-12-26"
+"c940c91c6209",
+"2026-12-28"
 ],
 "q/let-be-circle-having-centre-in-the-first-quadrant-circle-on-the-line-is-b8b447": [
 "943577a85164",
@@ -7180,8 +7180,8 @@
 "2026-12-26"
 ],
 "q/let-be-directrix-of-an-ellipse-whose-centre-is-the-mid-point-of-is-ac80bd": [
-"52463a2fbdb5",
-"2026-12-26"
+"d4db451d3d99",
+"2026-12-28"
 ],
 "q/let-be-discrete-random-variable-whose-probability-distribution-then-is-equal-to-181e8c": [
 "d96f98973e17",
@@ -7276,8 +7276,8 @@
 "2026-12-26"
 ],
 "q/let-be-hyperbola-such-that-the-distance-between-its-is-the-origin-then-equals-4d065c": [
-"9f29a1f325c1",
-"2026-12-26"
+"ef4b80862dbe",
+"2026-12-28"
 ],
 "q/let-be-in-and-be-the-minimum-value-of-value-of-the-integral-is-70e903": [
 "657a2b983f76",
@@ -7392,12 +7392,12 @@
 "2026-12-26"
 ],
 "q/let-be-point-on-the-ellipse-be-point-on-of-all-possible-points-is-0a9a1b": [
-"da3fbdaceece",
-"2026-12-26"
+"de08635e93da",
+"2026-12-28"
 ],
 "q/let-be-point-on-the-hyperbola-whose-foci-are-area-of-is-equal-to-aa7a07": [
-"72c831c20008",
-"2026-12-26"
+"5beabbb1e3df",
+"2026-12-28"
 ],
 "q/let-be-points-on-the-two-half-lines-at-of-then-is-equal-to-b103a2": [
 "46181487588a",
@@ -7596,8 +7596,8 @@
 "2026-12-26"
 ],
 "q/let-be-the-circle-and-be-two-ellipses-whose-value-of-is-equal-to-5d2e45": [
-"f3fa73bffadc",
-"2026-12-26"
+"d05d32c29adf",
+"2026-12-28"
 ],
 "q/let-be-the-co-ordinates-of-the-foot-of-vector-on-the-vector-is-b49db9": [
 "f5e66b31e192",
@@ -7620,8 +7620,8 @@
 "2026-12-28"
 ],
 "q/let-be-the-focus-of-the-parabola-let-the-is-then-is-equal-to-c4bdc5": [
-"45b8423ecddd",
-"2026-12-26"
+"0b3142c9989f",
+"2026-12-28"
 ],
 "q/let-be-the-function-given-by-what-is-the-points-where-is-not-differentiable-287348": [
 "9c6dee2c4a5b",
@@ -7672,11 +7672,11 @@
 "2026-12-26"
 ],
 "q/let-be-the-origin-and-if-is-the-point-that-then-is-equal-to-f88821": [
-"7732dd74ddfb",
-"2026-12-26"
+"89b885897b71",
+"2026-12-28"
 ],
 "q/let-be-the-parabola-with-its-vertex-at-let-centroid-of-such-triangles-is-10fe67": [
-"6d25aa0d8111",
+"5b6449326965",
 "2026-12-28"
 ],
 "q/let-be-the-plane-such-that-it-contains-the-following-statements-is-are-true-6046eb": [
@@ -7684,8 +7684,8 @@
 "2026-12-28"
 ],
 "q/let-be-the-point-and-circles-with-variable-diameter-is-then-is-equal-to-90b89d": [
-"cae94f75872a",
-"2026-12-26"
+"01fce33b36d7",
+"2026-12-28"
 ],
 "q/let-be-the-point-on-the-line-at-distance-lines-and-is-equal-to-dcc963": [
 "292906264696",
@@ -7852,7 +7852,7 @@
 "2026-12-28"
 ],
 "q/let-be-the-tangent-to-the-parabola-at-the-focus-of-the-parabola-is-5731ad": [
-"f8faef004e6c",
+"700f87aa9c69",
 "2026-12-28"
 ],
 "q/let-be-the-three-with-the-same-common-difference-difference-is-is-equal-to-646ccd": [
@@ -7860,16 +7860,16 @@
 "2026-12-26"
 ],
 "q/let-be-the-vertex-of-the-parabola-and-be-bisected-at-the-point-is-92041e": [
-"a26a8d134ada",
+"106fa342e9c2",
 "2026-12-28"
 ],
 "q/let-be-the-vertex-of-the-parabola-and-its-of-its-latus-rectum-is-a0c901": [
-"f9d707e63190",
-"2026-12-26"
+"f1cc02905ac1",
+"2026-12-28"
 ],
 "q/let-be-three-vectors-such-that-if-and-the-is-then-is-equal-to-2b6212": [
-"372aeea76e75",
-"2026-12-26"
+"bfa48729d175",
+"2026-12-28"
 ],
 "q/let-be-triangle-consider-four-points-on-the-side-vertices-from-the-points-is-279ca5": [
 "6da797601067",
@@ -7920,12 +7920,12 @@
 "2026-12-27"
 ],
 "q/let-be-two-vectors-and-let-and-be-the-area-of-the-triangle-is-395ccb": [
-"73d48c569989",
+"d8dd355eb812",
 "2026-12-28"
 ],
 "q/let-chord-of-length-of-the-parabola-be-such-parabola-then-is-equal-to-017455": [
-"9976c43f4448",
-"2026-12-26"
+"b294dd7434b9",
+"2026-12-28"
 ],
 "q/let-circle-have-its-centre-in-the-first-quadrant-of-the-radius-of-is-15f2ab": [
 "82376751b0a1",
@@ -8056,8 +8056,8 @@
 "2026-12-26"
 ],
 "q/let-each-of-the-two-ellipses-and-have-eccentricity-between-the-foci-of-is-e8fdb1": [
-"a029d048a0a2",
-"2026-12-26"
+"6e668d5fa757",
+"2026-12-28"
 ],
 "q/let-f-0-r-be-given-by-f-x-1-t-dt-t-then-b92472": [
 "ce0efdca33c5",
@@ -8076,8 +8076,8 @@
 "2026-12-26"
 ],
 "q/let-focus-of-the-ellipse-be-and-its-eccentricity-area-of-is-equal-to-1d6018": [
-"09436088c72f",
-"2026-12-26"
+"c2f90f1b248f",
+"2026-12-28"
 ],
 "q/let-for-all-and-be-continuous-function-for-if-bounded-by-and-then-is-0bb4e6": [
 "490c20fdef68",
@@ -8260,8 +8260,8 @@
 "2026-12-26"
 ],
 "q/let-lie-on-the-circle-and-the-point-lie-value-of-is-equal-to-1ddee9": [
-"2a869f55a725",
-"2026-12-26"
+"59d4dec53325",
+"2026-12-28"
 ],
 "q/let-line-be-perpendicular-to-both-the-lines-and-and-then-is-equal-to-09000d": [
 "abd3658ee36e",
@@ -8392,27 +8392,27 @@
 "2026-12-26"
 ],
 "q/let-the-domain-of-the-function-be-the-interval-rectum-then-is-equal-to-2f4667": [
-"eb501f9fe61c",
-"2026-12-26"
+"0bbd1bf94e5d",
+"2026-12-28"
 ],
 "q/let-the-domain-of-the-function-be-then-is-equal-to-9114a3": [
 "88990e6b0162",
 "2026-12-28"
 ],
 "q/let-the-eccentricity-of-hyperbola-satisfy-the-equation-if-of-its-latus-rectum-is-3a00d7": [
-"79776fe19fe5",
-"2026-12-26"
+"287ccffa3ee3",
+"2026-12-28"
 ],
 "q/let-the-elementary-operations-on-that-produce-the-from-the-options-given-below-3cfd52": [
 "84841e8a43b4",
 "2026-12-27"
 ],
 "q/let-the-ellipse-and-the-hyperbola-have-the-same-then-the-value-of-is-6d19e4": [
-"a5a93d628771",
-"2026-12-26"
+"0076000f26a1",
+"2026-12-28"
 ],
 "q/let-the-foci-of-hyperbola-coincide-with-the-foci-of-its-latus-rectum-is-40f265": [
-"cbb3dd29dce8",
+"e25e8989f555",
 "2026-12-28"
 ],
 "q/let-the-foot-of-perpendicular-from-the-point-on-lines-and-is-equal-to-73fc16": [
@@ -8432,8 +8432,8 @@
 "2026-12-28"
 ],
 "q/let-the-image-of-parabola-in-the-line-be-then-is-equal-to-76b3cb": [
-"b8dc44884c20",
-"2026-12-26"
+"1cbb35b70748",
+"2026-12-28"
 ],
 "q/let-the-image-of-the-point-in-the-line-area-of-the-parallelogram-is-127ec2": [
 "b4e60b59f253",
@@ -8444,12 +8444,12 @@
 "2026-12-26"
 ],
 "q/let-the-length-of-the-latus-rectum-of-an-function-then-is-equal-to-2d4a42": [
-"618306a93862",
-"2026-12-26"
+"7f63761dc731",
+"2026-12-28"
 ],
 "q/let-the-lengths-of-the-transverse-and-conjugate-axes-is-then-is-equal-to-39bedf": [
-"6d22660abcfc",
-"2026-12-26"
+"58f9f88a16ca",
+"2026-12-28"
 ],
 "q/let-the-line-be-parallel-to-the-vector-and-respectively-then-is-equal-to-ea1a9c": [
 "45d608351632",
@@ -8464,8 +8464,8 @@
 "2026-12-28"
 ],
 "q/let-the-line-intersect-the-ellipse-at-the-points-centre-of-the-ellipse-is-2986f0": [
-"b87ce1da5782",
-"2026-12-26"
+"10a943c4fca7",
+"2026-12-28"
 ],
 "q/let-the-line-intersect-the-lines-and-at-the-point-then-is-equal-to-7d9dad": [
 "87a7252eacb1",
@@ -8476,7 +8476,7 @@
 "2026-12-28"
 ],
 "q/let-the-line-pass-through-the-point-of-intersection-the-triangle-is-equal-to-a9beac": [
-"ca5f958ee6b0",
+"ce83d3090e29",
 "2026-12-28"
 ],
 "q/let-the-lines-and-intersect-at-the-point-let-octant-then-is-equal-to-c929ab": [
@@ -8484,8 +8484,8 @@
 "2026-12-28"
 ],
 "q/let-the-locus-of-the-mid-point-of-the-divides-in-the-ratio-is-a310eb": [
-"83ccf3e0414e",
-"2026-12-26"
+"713825560b16",
+"2026-12-28"
 ],
 "q/let-the-maximum-value-of-for-be-where-then-is-equal-to-897004": [
 "c59317a53b26",
@@ -8588,7 +8588,7 @@
 "2026-12-26"
 ],
 "q/let-the-sum-of-the-focal-distances-of-the-is-then-is-equal-to-fa739b": [
-"e55c13dd1900",
+"1ccc69d4f5e3",
 "2026-12-28"
 ],
 "q/let-the-system-of-equations-have-infinite-number-of-solutions-then-is-equal-to-4c3734": [
@@ -8604,8 +8604,8 @@
 "2026-12-26"
 ],
 "q/let-the-vectors-and-for-some-let-if-and-then-is-equal-to-0a8100": [
-"f753a99e0964",
-"2026-12-26"
+"34c78a634ed5",
+"2026-12-28"
 ],
 "q/let-the-vertex-of-triangle-be-and-the-mid-is-then-is-equal-to-ccafda": [
 "a936aa95cb5f",
@@ -8676,8 +8676,8 @@
 "2026-12-26"
 ],
 "q/let-vector-make-an-obtuse-angle-with-the-vector-is-then-is-equal-to-a5911a": [
-"28e62185a613",
-"2026-12-26"
+"260009f37df7",
+"2026-12-28"
 ],
 "q/let-what-is-the-least-value-of-for-which-the-identity-matrix-of-order-7ff05f": [
 "2d282416d864",
@@ -8888,8 +8888,8 @@
 "2026-12-26"
 ],
 "q/match-each-entry-in-list-to-the-correct-entry-point-the-point-the-point-bf2f2c": [
-"70c821e42abe",
-"2026-12-26"
+"a59473ef1066",
+"2026-12-28"
 ],
 "q/match-each-entry-in-list-to-the-correct-entry-value-of-is-list-ii-bfd1f7": [
 "b6c593dcef76",
@@ -8912,8 +8912,8 @@
 "2026-12-26"
 ],
 "q/match-list-with-list-ii-list-area-of-triangle-from-the-options-given-below-85672a": [
-"3a9526b121fc",
-"2026-12-27"
+"d5b9818acf85",
+"2026-12-28"
 ],
 "q/match-list-with-list-ii-list-at-the-break-from-the-options-given-below-ee9a03": [
 "06aee61be5f5",
@@ -9132,8 +9132,8 @@
 "2026-12-27"
 ],
 "q/match-list-with-list-ii-list-list-ii-ii-from-the-options-given-below-38aa9a": [
-"8da325e2e3fc",
-"2026-12-27"
+"a542b9886bd8",
+"2026-12-28"
 ],
 "q/match-list-with-list-ii-list-list-ii-ii-from-the-options-given-below-49ed01": [
 "366343d1dbcf",
@@ -9248,8 +9248,8 @@
 "2026-12-26"
 ],
 "q/match-list-with-list-ii-list-where-and-projection-from-the-options-given-below-74fd67": [
-"4153ebec5920",
-"2026-12-27"
+"63a60b2b3c1d",
+"2026-12-28"
 ],
 "q/match-list-with-list-ii-list-where-is-the-from-the-options-given-below-30acf0": [
 "654de548f0a3",
@@ -9444,7 +9444,7 @@
 "2026-12-28"
 ],
 "q/para-consider-the-ellipses-given-by-and-let-be-then-the-value-of-is-521a4d": [
-"536451e7078c",
+"de4a84b852be",
 "2026-12-28"
 ],
 "q/para-consider-the-function-defined-by-let-which-of-the-following-is-true-7ed2e4": [
@@ -9620,7 +9620,7 @@
 "2026-12-26"
 ],
 "q/para-the-foci-of-the-ellipse-and-the-foci-what-is-the-value-of-a610fe": [
-"12361c0e2d94",
+"1647a8325915",
 "2026-12-28"
 ],
 "q/para-there-are-urns-each-containing-balls-such-that-constant-then-is-equal-to-db1ad3": [
@@ -9848,7 +9848,7 @@
 "2026-12-28"
 ],
 "q/school-media-team-identifies-three-points-and-on-large-the-area-of-the-triangle-94b476": [
-"4a9820f59bc6",
+"0051f6adbe28",
 "2026-12-28"
 ],
 "q/school-runs-two-training-modules-for-sports-competition-average-training-hours-are-e20be3": [
@@ -10224,8 +10224,8 @@
 "2026-12-26"
 ],
 "q/the-area-in-sq-units-of-the-triangle-having-and-as-its-vertices-is-c2c1d3": [
-"eabe5e240182",
-"2026-12-27"
+"57b3773fa5ae",
+"2026-12-28"
 ],
 "q/the-area-lying-between-the-curves-and-is-fa3ce8": [
 "7ae321c26aa2",
@@ -10236,8 +10236,8 @@
 "2026-12-28"
 ],
 "q/the-area-of-the-parallelogram-determined-by-the-vectors-and-is-c33f30": [
-"1a4e0c35a518",
-"2026-12-27"
+"8d48a2feb3a1",
+"2026-12-28"
 ],
 "q/the-area-of-the-plane-region-bounded-by-the-curves-and-is-equal-to-096b4e": [
 "1b7587b7c605",
@@ -10400,8 +10400,8 @@
 "2026-12-26"
 ],
 "q/the-axis-of-parabola-is-the-line-and-its-then-possible-value-of-is-1f6adf": [
-"8fafe0fb1d0c",
-"2026-12-26"
+"7d8b892516c2",
+"2026-12-28"
 ],
 "q/the-cartesian-equation-of-the-plane-passing-through-line-with-direction-ratios-is-277555": [
 "60b7fcc63768",
@@ -10420,7 +10420,7 @@
 "2026-12-26"
 ],
 "q/the-centre-and-one-of-the-foci-of-an-then-what-is-equal-to-fa0709": [
-"80b94361e35a",
+"5e7f2fb2228b",
 "2026-12-28"
 ],
 "q/the-coefficient-of-in-is-equal-to-c72a79": [
@@ -10680,8 +10680,8 @@
 "2026-12-28"
 ],
 "q/the-eccentricity-of-an-ellipse-with-centre-at-the-between-the-foci-of-is-4d7c6f": [
-"10c481890e31",
-"2026-12-26"
+"338e808b3388",
+"2026-12-28"
 ],
 "q/the-effective-rate-corresponding-to-the-nominal-rate-compounded-continuously-is-8017a5": [
 "5f51fb2d6718",
@@ -10816,7 +10816,7 @@
 "2026-12-26"
 ],
 "q/the-foci-of-the-ellipse-and-the-hyperbola-coincide-then-the-value-of-is-d3b158": [
-"ec879bbeddce",
+"739b5082c209",
 "2026-12-28"
 ],
 "q/the-following-data-are-available-for-two-independent-value-of-the-statistic-is-362e65": [
@@ -11712,19 +11712,19 @@
 "2026-12-26"
 ],
 "q/the-position-vector-of-point-which-divides-the-line-in-the-ratio-externally-is-147643": [
-"4254fa92b895",
+"1aef63d82683",
 "2026-12-28"
 ],
 "q/the-position-vector-of-point-which-divides-the-line-internally-in-the-ratio-is-d93f5a": [
-"14259036e4a1",
-"2026-12-27"
+"2399c08c98da",
+"2026-12-28"
 ],
 "q/the-position-vector-of-the-point-which-divides-the-externally-in-the-ratio-is-d4821c": [
-"a96a50f7362d",
-"2026-12-27"
+"96e6a5960cd5",
+"2026-12-28"
 ],
 "q/the-position-vectors-of-the-points-and-are-and-the-area-of-triangle-is-e5ec6f": [
-"a92593034726",
+"e1854fc1445c",
 "2026-12-28"
 ],
 "q/the-positive-integer-for-which-the-solutions-of-two-consecutive-even-integers-is-ef3203": [
@@ -11996,8 +11996,8 @@
 "2026-12-26"
 ],
 "q/the-scalar-projection-of-on-is-what-is-the-value-of-e57a60": [
-"db20cecafa30",
-"2026-12-27"
+"f636debafb38",
+"2026-12-28"
 ],
 "q/the-second-order-derivative-of-the-function-with-respect-to-will-be-e62c42": [
 "f9bcd305c7fb",
@@ -12044,8 +12044,8 @@
 "2026-12-26"
 ],
 "q/the-set-of-values-of-for-which-the-angle-vectors-and-is-obtuse-is-2caa14": [
-"87b13d91fe0a",
-"2026-12-27"
+"9105b16c91d0",
+"2026-12-28"
 ],
 "q/the-set-of-values-of-for-which-the-system-equations-gives-unique-solution-is-5884d9": [
 "46a81083630a",
@@ -12424,8 +12424,8 @@
 "2026-12-26"
 ],
 "q/the-three-points-and-form-right-angled-triangle-with-then-the-value-of-is-4435fe": [
-"630b593ea1c9",
-"2026-12-27"
+"3e06a1a13b92",
+"2026-12-28"
 ],
 "q/the-three-year-moving-average-of-the-production-given-is-least-around-the-year-46caad": [
 "4659836f8fc4",
@@ -12484,8 +12484,8 @@
 "2026-12-27"
 ],
 "q/the-unit-vector-perpendicular-to-each-of-the-vectors-and-where-and-is-cd7623": [
-"d54c600280fb",
-"2026-12-27"
+"27d5c96326b3",
+"2026-12-28"
 ],
 "q/the-value-at-x-2-of-x-3-3-2-4-x-1-is-00fead": [
 "3ac4ea73936b",
@@ -12564,8 +12564,8 @@
 "2026-12-27"
 ],
 "q/the-value-of-for-which-the-vectors-and-are-orthogonal-is-68d5c6": [
-"67fd23e51991",
-"2026-12-27"
+"dd8f9f54b335",
+"2026-12-28"
 ],
 "q/the-value-of-in-rolle-theorem-for-the-function-is-e33e76": [
 "dcb69f30782c",
@@ -12932,7 +12932,7 @@
 "2026-12-28"
 ],
 "q/the-vectors-are-the-sides-of-triangle-the-length-of-the-median-through-is-15f1ea": [
-"42e46fbfc6a7",
+"f77ae582535f",
 "2026-12-28"
 ],
 "q/the-vertices-and-of-triangle-lie-on-the-line-in-sq-units-of-is-e16678": [
@@ -12976,8 +12976,8 @@
 "2026-12-27"
 ],
 "q/there-are-two-unit-vectors-and-such-that-and-from-the-options-given-below-0223a9": [
-"616c41c1e6f5",
-"2026-12-27"
+"eb1cb4d1241f",
+"2026-12-28"
 ],
 "q/three-balls-are-drawn-one-by-one-without-replacement-from-the-options-given-below-15b60e": [
 "59d8b6e02d24",
@@ -12992,7 +12992,7 @@
 "2026-12-26"
 ],
 "q/three-forces-act-simultaneously-on-space-satellite-in-angle-between-the-forces-and-9d16a9": [
-"c8b4da7874be",
+"d3198c72f332",
 "2026-12-28"
 ],
 "q/three-partners-ramesh-suresh-and-mahesh-shared-the-ratio-of-their-investments-is-e4ab2a": [
@@ -13036,8 +13036,8 @@
 "2026-12-28"
 ],
 "q/two-adjacent-sides-of-parallelogram-are-given-by-and-side-then-is-equal-to-fc63fe": [
-"78655a205616",
-"2026-12-26"
+"d03405f7bdb1",
+"2026-12-28"
 ],
 "q/two-balls-are-chosen-randomly-by-player-from-an-of-the-winning-amount-is-f8de5b": [
 "9eec814c4496",
@@ -13092,12 +13092,12 @@
 "2026-12-27"
 ],
 "q/two-vectors-and-are-inclined-at-an-angle-such-and-then-is-equal-to-940b18": [
-"67773275bbde",
-"2026-12-27"
+"0c811bdbd070",
+"2026-12-28"
 ],
 "q/unit-vector-in-the-direction-of-the-sum-of-the-vectors-and-is-cebb0a": [
-"807768402e6a",
-"2026-12-27"
+"d9ba20e4123c",
+"2026-12-28"
 ],
 "q/urn-contains-red-balls-and-black-balls-and-urn-it-is-red-ball-is-ef16b7": [
 "429033059304",
@@ -13136,8 +13136,8 @@
 "2026-12-27"
 ],
 "q/vectors-are-such-that-and-then-the-angle-between-any-two-of-them-is-661713": [
-"e1657ef9d8d2",
-"2026-12-27"
+"8a92200373f9",
+"2026-12-28"
 ],
 "q/vehicle-costing-has-final-scrap-value-of-if-the-life-of-the-vehicle-is-4e29af": [
 "bb6ec0bb4083",
@@ -13260,8 +13260,8 @@
 "2026-12-28"
 ],
 "q/what-is-the-eccentricity-of-the-parabola-73488d": [
-"c0af29eaaa84",
-"2026-12-27"
+"652c5cc601aa",
+"2026-12-28"
 ],
 "q/what-is-the-equation-of-the-line-which-is-equidistant-from-the-lines-and-543336": [
 "80eab369aab9",
@@ -13440,8 +13440,8 @@
 "2026-12-27"
 ],
 "q/which-of-the-following-statements-are-correct-if-and-from-the-options-given-below-f8bba0": [
-"ff9a1d6b96d4",
-"2026-12-27"
+"4abc64a48b53",
+"2026-12-28"
 ],
 "q/which-of-the-following-statements-are-correct-if-is-from-the-options-given-below-1967b5": [
 "fc3400ef28b7",
@@ -13476,8 +13476,8 @@
 "2026-12-27"
 ],
 "q/which-of-the-following-statements-are-true-any-vector-from-the-options-given-below-9d228a": [
-"5ce9addb52f6",
-"2026-12-27"
+"692f88a9507f",
+"2026-12-28"
 ],
 "q/which-of-the-following-statements-are-true-central-from-the-options-given-below-e87457": [
 "e8f136f9b473",
@@ -13488,8 +13488,8 @@
 "2026-12-28"
 ],
 "q/which-of-the-following-statements-are-true-the-angle-from-the-options-given-below-5cc7cd": [
-"a12d827fc898",
-"2026-12-27"
+"45055c8ec4ab",
+"2026-12-28"
 ],
 "q/which-of-the-following-statements-are-true-the-break-from-the-options-given-below-20cd29": [
 "b118f7a9db86",
@@ -13676,8 +13676,8 @@
 "2026-12-27"
 ],
 "resources/questions-analysis/jee-advanced/conic-sections": [
-"4a9716e7168c",
-"2026-12-27"
+"47ecf6c7eb47",
+"2026-12-28"
 ],
 "resources/questions-analysis/jee-advanced/continuity-and-differentiability": [
 "c7fafe77ea2b",
@@ -13736,7 +13736,7 @@
 "2026-12-27"
 ],
 "resources/questions-analysis/jee-advanced/vectors": [
-"fa028f755c63",
+"12436c008f91",
 "2026-12-28"
 ],
 "resources/questions-analysis/jee-main": [
@@ -13760,8 +13760,8 @@
 "2026-12-27"
 ],
 "resources/questions-analysis/jee-main/conic-sections": [
-"fba2c79ab11a",
-"2026-12-27"
+"82342b0c8bb1",
+"2026-12-28"
 ],
 "resources/questions-analysis/jee-main/continuity-and-differentiability": [
 "5969f484a57f",
@@ -13848,7 +13848,7 @@
 "2026-12-27"
 ],
 "resources/questions-analysis/jee-main/vectors": [
-"eb83e7b6f6e3",
+"ee24a8e3f517",
 "2026-12-28"
 ],
 "resources/questions-analysis/kcet": [
