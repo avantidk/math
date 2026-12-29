@@ -82,16 +82,17 @@ if bad: no.append(f'exams/list: {len(bad)} questions without a page, for example
 print('\n'.join(no)); sys.exit(1 if no else 0)
 PY
 
-# Question paper pages (/<exam>/maths-..., build_papers.py; owner's order, 26 Dec 2026): the third place where a public page may hold a list of questions, and
+# Question paper pages (/exams/<exam>/maths-pyps/..., build_papers.py; owner's order, 26 Dec 2026): the third place where a public page may hold a list of questions, and
 # only of PAST PAPERS: a paper must be listed in papers.json, holds no worked solution and nothing of the practice bank or the handouts.
 python3 - <<'PY' || bad "a question paper page breaks the rules (see above)."
 import json, re, os, sys, glob
 P = json.load(open('.github/scripts/papers.json')); known = {x['path'] + '.html' for x in P}; no = []
 for d in sorted({x['dir'] for x in P} | {'jee-main', 'jee-advanced', 'iit-jee', 'aieee', 'kcet', 'nda', 'iat', 'cuet-ug', 'cbse', 'isc', 'iit-jam'}):
-    for f in glob.glob(d + '/*.html'):
-        h = open(f, encoding='utf-8').read(); hub = f.endswith('/maths-question-papers.html')   # only a redirect since v1276
-        if f not in known and not hub: no.append(f + ' is not a known past paper')
-        if hub and 'class="pq-q"' in h: no.append(f + ' holds questions')
+    for f in glob.glob(d + '/*.html'):   # the old addresses (until v1285): only redirects
+        if 'http-equiv="refresh"' not in open(f, encoding='utf-8').read(): no.append(f + ' must only lead to the new address')
+    for f in glob.glob(f'exams/{d}/maths-pyps/*.html'):
+        h = open(f, encoding='utf-8').read()
+        if f not in known: no.append(f + ' is not a known past paper')
         if 'qp-sol' in h or '{{sol' in h: no.append(f + ' holds a worked solution')
         if re.search(r'\b(CG|BB|AL)-\d|nonpyq|sol-np|handouts/|"/np/', h): no.append(f + ' names practice content')
 for f in glob.glob('exams/*/maths-pyps.html'):   # the list of an exam's papers: titles only

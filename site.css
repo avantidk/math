@@ -1071,3 +1071,4 @@ button.sh-ddb { cursor: default; } .an-go { display: flex; flex-wrap: wrap; gap:
 @media (max-width: 640px) { .cq-f { grid-template-columns: minmax(0, 1fr) 114px; } .cq-v.cq-lg { font-size: 13px; } }
 @media (max-width: 370px) { .cq-f { gap: 10px 8px; grid-template-columns: minmax(0, 1fr) 102px; } .cq-x { padding: 6px 21px 6px 9px; } .cq-x::after { right: 9px; } .cq-v { font-size: 13.5px; } .cq-v.cq-lg { font-size: 12.5px; } }
 .pg-main .cq-l { overflow-x: clip; }   /* a long formula is wide for a moment, until mathfit.js has fitted it: the page never moves sideways */
+.heat-t .an-tot th, .heat-t tbody.an-tot td.tot { border-top: 2px solid var(--line); background: #eef2fb; text-align: center; padding-left: 2px; padding-right: 2px; } .heat-t .an-tot th { text-align: left; font-weight: 700; color: var(--navy); }

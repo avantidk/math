@@ -479,9 +479,8 @@ def build(work, qid, man=None):
     where_h = f'<a href="/{pp}">{E(paper_name(r))}</a>, Q{E(str(r["qno"]) + isc_part(qid))}' if pp else E(where)   # the paper's own page
     paper_btn = f'<a class="sb sb-pri sb-lg qp-alt" href="/{pp}">See the whole paper</a>' if pp else ''
     crumbs = f'<a href="../../">Home</a> &rsaquo; <a href="/maths">Maths chapters</a> &rsaquo; <a href="/{ch_path}">{E(c["name"])}</a>'
-    dash_label = 'Open this exact question in your dashboard'
-    dash_btns = (f'<a class="sb sb-gold sb-lg when-in" href="../../dashboard#d/q/{E(qid)}">{dash_label}</a>'
-                 f'<a class="sb sb-gold sb-lg when-out" data-login data-next="#d/q/{E(qid)}" href="../../?login=1" rel="nofollow">{dash_label}</a>')
+    ex_dir = B.SLUG_OF.get(LPP_EXAMS.get(r.get('exam'), 'jee-main'), LPP_EXAMS.get(r.get('exam'), 'jee-main'))
+    pyqs = f'exams/{ex_dir}/maths-pyqs?chapter={B.ANY_SLUG[c["code"]]}'   # the questions of this chapter in this exam (owner's order, 29 Dec 2026, v1286)
     man = man or {}
     rep = repeat_index(work).get(qid, []) if is_pyq else []
     rep_html = ''
@@ -507,14 +506,14 @@ def build(work, qid, man=None):
     widget = paper_dir(r.get('exam')) if is_pyq and os.environ.get('NOWIDGET') != '1' else ''
     side = (f'<aside class="qp-side" aria-label="Sidebar" data-self="{slug}"><div class="side-box side-share"><h2 class="side-title">Share this question</h2><div class="share" data-share></div></div></aside>') if widget else ''   # practice pages: no sidebar, the question takes the whole width (.qp-one)
     body = f'''<section class="pg-hero"><div class="swrap"><nav class="pg-crumbs" aria-label="Breadcrumb">{crumbs}</nav><h1>{h1_html}</h1>
-<p class="qp-meta">{E(exam_h)} &middot; {where_h} &middot; {E(topic or c["name"])} &middot; Level {E(r.get("difficulty", ""))}</p></div></section>
+<p class="qp-meta">{f'<a href="/exams/{ex_dir}">{E(exam_h)}</a>' if is_pyq else E(exam_h)} &middot; {where_h} &middot; {E(topic or c["name"])} &middot; Level {E(r.get("difficulty", ""))}</p></div></section>
 <div class="swrap qp-wrap{"" if side else " qp-one"}"><main id="main" class="qp-main">
 <article class="qp-card qp-qc"><h2 class="qp-h">Question</h2>{rep_html}<div class="qp-q">{qh}</div>
 {f'<div class="qp-opts {opt_mode(opts)}" data-opts style="--opts-n:{len(opts)}">{opt_html}</div>' if opts else ''}</article>
 <article class="qp-card qp-sol"><h2 class="qp-h">{"Answer and solution" if ans else "Solution"}</h2>{f'''<p class="qp-ans">{"Correct answer" if opts else "Answer"}: {f'<b>{ah}</b>' if len(ans) <= 60 and '\n' not in ans else f'<span class="qp-av">{ah}</span>'}</p>''' if ans else ''}<div class="qp-s">{sh}</div></article>
-{pn_html}{sim_html}
 <section class="qp-cta"><h2>Want more questions like this?</h2><p>Practise this chapter with full solutions, DPPs and online tests. Your progress is saved when you sign in.</p>
-<p class="qp-btns">{dash_btns}<a class="sb sb-pri sb-lg qp-alt" href="/{ch_path}">{E(c["name"])}: {"weightage" if ch_path.startswith("res") else "chapter guide"}</a>{paper_btn}</p></section>
+<p class="qp-btns"><a class="sb sb-gold sb-lg" href="/{pyqs}">{E(c["name"])} PYQs</a>{paper_btn}</p></section>
+{pn_html}{sim_html}
 </main>{side}</div>'''
     ld = [{'@context': 'https://schema.org', '@type': 'WebPage', 'name': title, 'url': cu, 'description': desc, 'inLanguage': B.LANG, 'isPartOf': {'@type': 'WebSite', 'name': 'अंक-IT Mathematics Dashboard', 'url': B.SITE + '/'}},
           {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u} for i, (n, u) in enumerate(

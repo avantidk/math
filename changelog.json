@@ -1,5 +1,15 @@
 [
   {
+    "v": "1286",
+    "date": "29 Dec 2026",
+    "items": [
+      "Every past paper now stands below its exam: /exams/<exam>/maths-pyps/<paper>. The old addresses lead straight to the new ones.",
+      "Question pages: the block \"Want more questions like this?\" stands right after the solution, with two buttons: the PYQs of the chapter in the same exam, and the whole paper.",
+      "Question pages: the name of the exam above the question is a link to the page of the exam.",
+      "Chapterwise Analysis: a total for each exam at the bottom of the table instead of a total for each chapter; the two buttons \"Exams\" and \"Chapters\" are gone."
+    ]
+  },
+  {
     "v": "1285",
     "date": "29 Dec 2026",
     "items": [

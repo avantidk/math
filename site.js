@@ -100,7 +100,7 @@
         if (base === '/' ) return;
         var rel = a.parentNode.classList.contains('rel');   /* .rel = Resources: its pages have several addresses; /exams/<exam> (Basic Info) belongs to Exams */
         var sub = /^\/exams\/[a-z-]+\/(chapterwise-analysis|maths-py|syllabus|marking-scheme)/.test(path);
-        if (path === base || (path.indexOf(base + '/') === 0 && !sub) || (rel && (sub || /^\/(resources|maths|maths-pyqs|maths-pyps|syllabus|marking-scheme)(\/|$)|^\/[a-z-]+\/maths-/.test(path)))) mark(a);
+        if (path === base || (path.indexOf(base + '/') === 0 && !sub) || (rel && (sub || /^\/(resources|maths|maths-pyqs|maths-pyps|syllabus|marking-scheme)(\/|$)/.test(path)))) mark(a);
       });
     })();
     /* the tabs of one exam: on a phone the open tab stands in the middle of the bar (owner's order, 29 Dec 2026); measured again when the fonts have arrived */

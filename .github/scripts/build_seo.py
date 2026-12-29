@@ -588,16 +588,16 @@ def analysis_hub():
     th = ''.join(f'<th scope="col">{exlogo(e, "/", 26)}<br>{E(e[1].replace(" Class 12", ""))}</th>' for e in CH_EXAMS)
     def row(c):
         return (f'<tr><th scope="row"><a href="/maths/{slug(c)}">{E(short(c))}</a></th>' + ''.join((lambda v: f'<td class="h{0 if not v else min(4, 1 + int(3.999 * v / mx[e[2]]))}">{v or "&middot;"}</td>')(n(e, c)) for e in CH_EXAMS)
-                + f'<td class="tot">{sum(n(e, c) for e in CH_EXAMS):,}</td></tr>')
-    chs = (f'<div class="pg-table yr"><table class="heat heat-t"><thead><tr><th scope="col">Chapter</th>{th}<th scope="col" class="tot">All</th></tr></thead>'
-           + ''.join(f'<tbody id="class-{k}"><tr class="an-gr"><th scope="rowgroup" colspan="{len(CH_EXAMS) + 2}">Class {k}</th></tr>{"".join(row(c) for c in CH if cls(c) == k)}</tbody>' for k in ('11', '12')) + '</table></div>')
+                + '</tr>')
+    total = '<tbody class="an-tot"><tr><th scope="row">Total</th>' + ''.join(f'<td class="tot">{sum(n(e, c) for c in CH):,}</td>' for e in CH_EXAMS) + '</tr></tbody>'   # one total for each exam, none for a chapter (owner's order, 29 Dec 2026, v1286)
+    chs = (f'<div class="pg-table yr"><table class="heat heat-t"><thead><tr><th scope="col">Chapter</th>{th}</tr></thead>'
+           + ''.join(f'<tbody id="class-{k}"><tr class="an-gr"><th scope="rowgroup" colspan="{len(CH_EXAMS) + 1}">Class {k}</th></tr>{"".join(row(c) for c in CH if cls(c) == k)}</tbody>' for k in ('11', '12')) + total + '</table></div>')
     def card(e):
         s = STATS[e[0]]; t, d = max(book(e[0])['chapters'].items(), key=lambda kv: kv[1]['questions'])
         return (f'<li class="an-e"><div class="an-eh">{exlogo(e, "/", 42)}{ARROW}</div><h3><a class="stretch" href="/{ana_url(e)}">{E(e[1])}</a></h3><p>{yr_span(s, "&ndash;")}</p>'
                 f'<dl><div><dt>Papers</dt><dd>{s["papers"]}</dd></div><div><dt>Questions</dt><dd>{s["questions"]:,}</dd></div><div class="w"><dt>Most asked chapter</dt><dd>{E(CH_SHORT.get(t, CH_NAME[t]))}</dd></div></dl>{an_lv(s["by_level"])}</li>')
     ex = ''.join(card(e) for e in CH_EXAMS)
-    main = f"""<nav class="qlinks" aria-label="On this page"><a href="#exams">Exams</a><a href="#chapters">Chapters</a></nav>
-{an_sec('exams', 'Analysis of each exam', 'Open an exam to see the weight, the topics and the year-wise trend of each of its chapters.', f'<ul class="an-es">{ex}</ul>', LV_KEY)}
+    main = f"""{an_sec('exams', 'Analysis of each exam', 'Open an exam to see the weight, the topics and the year-wise trend of each of its chapters.', f'<ul class="an-es">{ex}</ul>', LV_KEY)}
 {an_sec('chapters', 'Analysis of each chapter', 'Open a chapter for its subtopics, levels and year-wise trend. The numbers are its past-paper questions; a darker cell means that the exam asks the chapter more often.', chs, HEAT_KEY)}"""
     ld = [bc, {'@context': 'https://schema.org', '@type': 'ItemList', 'name': 'Maths chapters', 'itemListElement': [{'@type': 'ListItem', 'position': k + 1, 'name': short(c), 'url': url(c)} for k, c in enumerate(CH)]}]
     return page(title, desc, f'{SITE}/maths', band_an(crumbs, 'Maths Chapterwise Analysis', 'Which chapters every exam asks, how often and how hard: counted from real past papers, question by question.', ((len(CH), 'chapters'), (len(CH_EXAMS), 'exams'), (sum(STATS[e[0]]['papers'] for e in CH_EXAMS), 'past papers'), (f'{sum(STATS[e[0]]["questions"] for e in CH_EXAMS):,}', 'questions'))) + '\n' + grid(main, 1), 1, ld, wide=True)
@@ -1823,6 +1823,7 @@ def old_addresses():
     go('question-papers', 'maths-pyps', 'Maths PYPs'); go('resources/paper-wise-analysis', 'maths-pyps', 'Maths PYPs')
     for old in ('chapter-weightage', 'syllabus-priority', 'question-counts', 'chapter-wise-count'): go(old, 'maths', 'Maths Analysis')   # the weightage page was removed (owner's order, 29 Dec 2026, v1282)
     go('exams/important-exams', 'resources/important-exams', 'Important Exams After Class 12'); go('exams/safe-scores', 'exams', 'Exams We Cover')
+    for p in PAPERS: go(f'{p["dir"]}/maths-{p["path"].rsplit("/", 1)[1]}', p['path'], f'{p["head"]} Maths Paper', p['head'])   # a whole paper stood at /<exam>/maths-<...> until v1285
     for e in ALL_EXAMS + [JAM]:
         x, X, n = rslug(e), xdir(e), e[1]; home = X if e in ALL_EXAMS else papers_url(e)
         go(x, home, f'{n}: Basic Info' if e in ALL_EXAMS else f'{n}: Maths PYPs')   # /jee-main: the folder of its whole papers
