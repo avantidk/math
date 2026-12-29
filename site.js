@@ -103,6 +103,12 @@
         if (path === base || (path.indexOf(base + '/') === 0 && !sub) || (rel && (sub || /^\/(resources|maths|maths-pyqs|maths-pyps|syllabus|marking-scheme|chapter-weightage)(\/|$)|^\/[a-z-]+\/maths-/.test(path)))) mark(a);
       });
     })();
+    /* the tabs of one exam: on a phone the open tab stands in the middle of the bar (owner's order, 29 Dec 2026); measured again when the fonts have arrived */
+    (function () {
+      var bar = d.querySelector('.rtabs'), on = bar && bar.querySelector('[aria-current]'); if (!on) return;
+      var mid = function () { var b = bar.getBoundingClientRect(), o = on.getBoundingClientRect(); bar.scrollLeft += o.left + o.width / 2 - b.left - b.width / 2; };
+      mid(); if (d.fonts && d.fonts.ready) d.fonts.ready.then(mid);
+    })();
     /* phone menu: closes when you click anywhere else, press Escape, or choose a link */
     var menu = d.querySelector('.sh-menu');
     if (menu) {

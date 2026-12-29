@@ -352,7 +352,7 @@
 "2026-12-29"
 ],
 "exams/aieee/chapterwise-analysis": [
-"c35f32ccdd87",
+"c18bd64df4f8",
 "2026-12-29"
 ],
 "exams/aieee/marking-scheme": [
@@ -372,7 +372,7 @@
 "2026-12-29"
 ],
 "exams/cbse/chapterwise-analysis": [
-"419904fdacb9",
+"d31a0054c870",
 "2026-12-29"
 ],
 "exams/cbse/marking-scheme": [
@@ -396,7 +396,7 @@
 "2026-12-29"
 ],
 "exams/cuet-ug/chapterwise-analysis": [
-"b438a11be5d7",
+"484fb53dbc16",
 "2026-12-29"
 ],
 "exams/cuet-ug/marking-scheme": [
@@ -420,7 +420,7 @@
 "2026-12-29"
 ],
 "exams/iat/chapterwise-analysis": [
-"c512d2b27e6b",
+"9da67e18353f",
 "2026-12-29"
 ],
 "exams/iat/marking-scheme": [
@@ -456,7 +456,7 @@
 "2026-12-29"
 ],
 "exams/iit-jee/chapterwise-analysis": [
-"bf5efd1249de",
+"e0f29d4174af",
 "2026-12-29"
 ],
 "exams/iit-jee/marking-scheme": [
@@ -476,7 +476,7 @@
 "2026-12-29"
 ],
 "exams/isc/chapterwise-analysis": [
-"05c3af137ab2",
+"130fe74ce329",
 "2026-12-29"
 ],
 "exams/isc/marking-scheme": [
@@ -500,7 +500,7 @@
 "2026-12-29"
 ],
 "exams/jee-advanced/chapterwise-analysis": [
-"a6e830d7bc16",
+"edcd30339419",
 "2026-12-29"
 ],
 "exams/jee-advanced/marking-scheme": [
@@ -524,7 +524,7 @@
 "2026-12-29"
 ],
 "exams/jee-main/chapterwise-analysis": [
-"e6691aad5c75",
+"78f8890a8651",
 "2026-12-29"
 ],
 "exams/jee-main/marking-scheme": [
@@ -548,7 +548,7 @@
 "2026-12-29"
 ],
 "exams/kcet/chapterwise-analysis": [
-"356224377ae6",
+"0eb7747c31df",
 "2026-12-29"
 ],
 "exams/kcet/marking-scheme": [
@@ -572,7 +572,7 @@
 "2026-12-29"
 ],
 "exams/nda/chapterwise-analysis": [
-"a22c3ce3019d",
+"6b081313cef3",
 "2026-12-29"
 ],
 "exams/nda/marking-scheme": [
@@ -1772,7 +1772,7 @@
 "2026-12-29"
 ],
 "maths": [
-"ea2ed62b89aa",
+"c324024186f4",
 "2026-12-29"
 ],
 "maths-pyps": [
@@ -1784,99 +1784,99 @@
 "2026-12-29"
 ],
 "maths/application-of-derivatives": [
-"3dcf585ea4cf",
+"10adb094e1c7",
 "2026-12-29"
 ],
 "maths/binomial-theorem": [
-"017be33d197a",
+"09ff5fdae054",
 "2026-12-29"
 ],
 "maths/circle": [
-"5c64d031adb4",
+"25b25cdd1268",
 "2026-12-29"
 ],
 "maths/complex-numbers": [
-"a74ec0f357cf",
+"64415d4d070f",
 "2026-12-29"
 ],
 "maths/conic-sections": [
-"11bd382c0cce",
+"4b88c5f29968",
 "2026-12-29"
 ],
 "maths/continuity-and-differentiability": [
-"a35b7e9d5f87",
+"b5951e6206a4",
 "2026-12-29"
 ],
 "maths/definite-integration": [
-"700b96fedf0f",
+"644b67754c85",
 "2026-12-29"
 ],
 "maths/differential-equations": [
-"15008948aa6b",
+"b3e25c81ecd4",
 "2026-12-29"
 ],
 "maths/functions": [
-"c71240c17f90",
+"9b23e5e80a76",
 "2026-12-29"
 ],
 "maths/fundamentals-of-mathematics": [
-"62173719d256",
+"b71745255b4a",
 "2026-12-29"
 ],
 "maths/indefinite-integration": [
-"6dc536e7116f",
+"b98634b30137",
 "2026-12-29"
 ],
 "maths/inverse-trigonometric-functions": [
-"24024c351258",
+"8471edc763f5",
 "2026-12-29"
 ],
 "maths/limits": [
-"adffcba4d0a7",
+"4ae760b0c92a",
 "2026-12-29"
 ],
 "maths/matrices-and-determinants": [
-"9baec2e05287",
+"316190324ec8",
 "2026-12-29"
 ],
 "maths/permutations-and-combinations": [
-"7fad492500c0",
+"ee22768860df",
 "2026-12-29"
 ],
 "maths/probability": [
-"d34b49f8e578",
+"106a509544c8",
 "2026-12-29"
 ],
 "maths/quadratic-equations": [
-"9b5afa6cf343",
+"3b9916aa94fb",
 "2026-12-29"
 ],
 "maths/sequences-and-series": [
-"548daa9dbcdc",
+"82e9f2a4eae7",
 "2026-12-29"
 ],
 "maths/sets-relations-and-functions": [
-"d6460a1b9527",
+"931a6ffa5b20",
 "2026-12-29"
 ],
 "maths/statistics": [
-"cc915c184a47",
+"f385a402a061",
 "2026-12-29"
 ],
 "maths/straight-lines": [
-"6540886acddc",
+"6e0c8802f24d",
 "2026-12-29"
 ],
 "maths/three-dimensional-geometry": [
-"921c0b6ca344",
+"69d9ee6f5c55",
 "2026-12-29"
 ],
 "maths/trigonometry": [
-"48047896cc5f",
+"7175f36c3186",
 "2026-12-29"
 ],
 "maths/vectors": [
-"24c45cca5ff0",
+"a3abb17cc276",
 "2026-12-29"
 ],
 "most-important/aieee": [

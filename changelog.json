@@ -1,5 +1,15 @@
 [
   {
+    "v": "1281",
+    "date": "29 Dec 2026",
+    "items": [
+      "New look of the analysis pages (unkganit.com/maths, each chapter and each exam): the main figures at the top, the most asked chapters and topics at a glance, and bars for shares and levels.",
+      "On unkganit.com/maths the exams come first, then the chapters.",
+      "The Chapterwise Analysis of an exam has a card that leads to its questions.",
+      "On phones the open tab of an exam (Syllabus, Paperwise ...) stands in the middle of the tab bar."
+    ]
+  },
+  {
     "v": "1280",
     "date": "29 Dec 2026",
     "items": [
