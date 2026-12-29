@@ -677,8 +677,7 @@ def write_hubs(man):
         if len(desc) < B.DESC_MIN: B.ERRORS.append(f'hub description too short: {desc!r}')
         cu = f'{B.SITE}/most-important/{xs}/'
         crumbs, bc = B.exam_trail(xh, xs, ('Most important questions', f'most-important/{xs}'))
-        body = (f'<section class="pg-hero"><div class="swrap"><nav class="pg-crumbs" aria-label="Breadcrumb">{crumbs}</nav>'
-                f'<h1>Most Important {E(xh)} Maths Questions</h1><p class="qp-meta">Similar and sure-shot questions &middot; {xh} only &middot; {len(ids)} questions</p></div></section>\n'
+        body = (B.band(crumbs, f'Most Important {E(xh)} Maths Questions', 'Questions that came again and again, and hand-picked sure-shot ones, each with its answer and solution.', ((f'{len(ids):,}', 'questions'), (len(by), 'chapters'))) + '\n' +
                 f'<div class="swrap qp-hubwrap"><main id="main">{secs}</main></div>')
         ld = [{'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': title, 'url': cu, 'description': desc, 'inLanguage': B.LANG, 'isPartOf': {'@type': 'WebSite', 'name': 'अंक-IT Mathematics Dashboard', 'url': B.SITE + '/'}},
               bc]

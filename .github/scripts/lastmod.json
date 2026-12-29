@@ -1,6 +1,6 @@
 {
 "about": [
-"dfbc7a39ecb9",
+"7be47405885d",
 "2026-12-29"
 ],
 "aieee/maths-2002": [
@@ -268,7 +268,7 @@
 "2026-12-28"
 ],
 "contact": [
-"18d7f6f91c0a",
+"d65de2ff197b",
 "2026-12-29"
 ],
 "cuet-ug/maths-2023-15-june-shift-2": [
@@ -340,11 +340,11 @@
 "2026-12-28"
 ],
 "exams": [
-"67ed5a2a0f01",
+"3dc231840c37",
 "2026-12-29"
 ],
 "exams/aieee": [
-"9f3865317b8d",
+"7cfeb6b97ad5",
 "2026-12-29"
 ],
 "exams/aieee/chapterwise-analysis": [
@@ -352,11 +352,11 @@
 "2026-12-29"
 ],
 "exams/aieee/marking-scheme": [
-"8f0c14386567",
+"5336415eb503",
 "2026-12-29"
 ],
 "exams/aieee/maths-pyps": [
-"cebe062c02bc",
+"a73ff4c2465e",
 "2026-12-29"
 ],
 "exams/aieee/maths-pyqs": [
@@ -364,7 +364,7 @@
 "2026-12-29"
 ],
 "exams/cbse": [
-"610b14c3f830",
+"f59f456b868c",
 "2026-12-29"
 ],
 "exams/cbse/chapterwise-analysis": [
@@ -372,11 +372,11 @@
 "2026-12-29"
 ],
 "exams/cbse/marking-scheme": [
-"abb66041c379",
-"2026-12-28"
+"001f1671c8ad",
+"2026-12-29"
 ],
 "exams/cbse/maths-pyps": [
-"417880838930",
+"1ae8fc358115",
 "2026-12-29"
 ],
 "exams/cbse/maths-pyqs": [
@@ -384,11 +384,11 @@
 "2026-12-29"
 ],
 "exams/cbse/syllabus": [
-"4323c67887ca",
+"1d67ac85c370",
 "2026-12-29"
 ],
 "exams/cuet-ug": [
-"f553e9905573",
+"8c7437231963",
 "2026-12-29"
 ],
 "exams/cuet-ug/chapterwise-analysis": [
@@ -396,11 +396,11 @@
 "2026-12-29"
 ],
 "exams/cuet-ug/marking-scheme": [
-"ce79990c3ef4",
+"7f7baf15357a",
 "2026-12-29"
 ],
 "exams/cuet-ug/maths-pyps": [
-"30be8afb0fbd",
+"090cbd762e80",
 "2026-12-29"
 ],
 "exams/cuet-ug/maths-pyqs": [
@@ -408,11 +408,11 @@
 "2026-12-29"
 ],
 "exams/cuet-ug/syllabus": [
-"626435390244",
+"b36005b7c750",
 "2026-12-29"
 ],
 "exams/iat": [
-"4fcea9ba54db",
+"499e7353f3d6",
 "2026-12-29"
 ],
 "exams/iat/chapterwise-analysis": [
@@ -420,11 +420,11 @@
 "2026-12-29"
 ],
 "exams/iat/marking-scheme": [
-"695d77ce0d2b",
+"85fa040bfcd2",
 "2026-12-29"
 ],
 "exams/iat/maths-pyps": [
-"301c67c943ca",
+"3415961f5231",
 "2026-12-29"
 ],
 "exams/iat/maths-pyqs": [
@@ -432,23 +432,23 @@
 "2026-12-29"
 ],
 "exams/iat/syllabus": [
-"567511c62b7b",
+"ac9a21ab6097",
 "2026-12-29"
 ],
 "exams/iit-jam/marking-scheme": [
-"306c7153a0c1",
+"9ea7ab0900a1",
 "2026-12-29"
 ],
 "exams/iit-jam/maths-pyps": [
-"3e63aa8013e8",
+"e17f6b683263",
 "2026-12-29"
 ],
 "exams/iit-jam/syllabus": [
-"bc99eae8b7fa",
+"5a970a9f7b1b",
 "2026-12-29"
 ],
 "exams/iit-jee": [
-"806b2a5b5fd5",
+"4455bc76d3bd",
 "2026-12-29"
 ],
 "exams/iit-jee/chapterwise-analysis": [
@@ -456,11 +456,11 @@
 "2026-12-29"
 ],
 "exams/iit-jee/marking-scheme": [
-"1b22edfa216b",
+"e9bbcb082ebb",
 "2026-12-29"
 ],
 "exams/iit-jee/maths-pyps": [
-"0c2afd9f2cfe",
+"c43c08bb8f27",
 "2026-12-29"
 ],
 "exams/iit-jee/maths-pyqs": [
@@ -468,7 +468,7 @@
 "2026-12-29"
 ],
 "exams/isc": [
-"67150d3cc681",
+"54ea7ed89135",
 "2026-12-29"
 ],
 "exams/isc/chapterwise-analysis": [
@@ -476,11 +476,11 @@
 "2026-12-29"
 ],
 "exams/isc/marking-scheme": [
-"c99eef89de37",
+"4ee77656a6e0",
 "2026-12-29"
 ],
 "exams/isc/maths-pyps": [
-"fd94da14332d",
+"a63571e2f046",
 "2026-12-29"
 ],
 "exams/isc/maths-pyqs": [
@@ -488,11 +488,11 @@
 "2026-12-29"
 ],
 "exams/isc/syllabus": [
-"d32af38c1185",
+"43f7981530fa",
 "2026-12-29"
 ],
 "exams/jee-advanced": [
-"19d3b5d24e1c",
+"e897fd129013",
 "2026-12-29"
 ],
 "exams/jee-advanced/chapterwise-analysis": [
@@ -500,11 +500,11 @@
 "2026-12-29"
 ],
 "exams/jee-advanced/marking-scheme": [
-"e0d0d736a12e",
+"34140db1759b",
 "2026-12-29"
 ],
 "exams/jee-advanced/maths-pyps": [
-"64ada3821d77",
+"2c0541384b1b",
 "2026-12-29"
 ],
 "exams/jee-advanced/maths-pyqs": [
@@ -512,11 +512,11 @@
 "2026-12-29"
 ],
 "exams/jee-advanced/syllabus": [
-"d335c445a93b",
+"3df22ae92191",
 "2026-12-29"
 ],
 "exams/jee-main": [
-"16515a576f37",
+"e3f34500a41b",
 "2026-12-29"
 ],
 "exams/jee-main/chapterwise-analysis": [
@@ -524,11 +524,11 @@
 "2026-12-29"
 ],
 "exams/jee-main/marking-scheme": [
-"0d719fc0557e",
+"570e5a3e9c6a",
 "2026-12-29"
 ],
 "exams/jee-main/maths-pyps": [
-"8298a89e76f4",
+"f48366f56616",
 "2026-12-29"
 ],
 "exams/jee-main/maths-pyqs": [
@@ -536,11 +536,11 @@
 "2026-12-29"
 ],
 "exams/jee-main/syllabus": [
-"2321437de0e8",
+"fe2233fab606",
 "2026-12-29"
 ],
 "exams/kcet": [
-"a60b982eb9b4",
+"327fe9a41e62",
 "2026-12-29"
 ],
 "exams/kcet/chapterwise-analysis": [
@@ -548,11 +548,11 @@
 "2026-12-29"
 ],
 "exams/kcet/marking-scheme": [
-"8d5e69e263de",
+"20fc39a95296",
 "2026-12-29"
 ],
 "exams/kcet/maths-pyps": [
-"9164f701ac52",
+"5afb89b7889a",
 "2026-12-29"
 ],
 "exams/kcet/maths-pyqs": [
@@ -560,11 +560,11 @@
 "2026-12-29"
 ],
 "exams/kcet/syllabus": [
-"02286a61efbb",
+"01041d8d3d60",
 "2026-12-29"
 ],
 "exams/nda": [
-"9b26b8fe74e4",
+"d58852647249",
 "2026-12-29"
 ],
 "exams/nda/chapterwise-analysis": [
@@ -572,11 +572,11 @@
 "2026-12-29"
 ],
 "exams/nda/marking-scheme": [
-"b85efbbe80ce",
+"17e50d52e50b",
 "2026-12-29"
 ],
 "exams/nda/maths-pyps": [
-"37ae643e92a8",
+"4c125681bed9",
 "2026-12-29"
 ],
 "exams/nda/maths-pyqs": [
@@ -584,11 +584,11 @@
 "2026-12-29"
 ],
 "exams/nda/syllabus": [
-"898875edd31f",
+"7149633e5f66",
 "2026-12-29"
 ],
 "free-paper": [
-"03ef9fe519f5",
+"f3a0595e17c0",
 "2026-12-29"
 ],
 "free-paper/aieee": [
@@ -1764,7 +1764,7 @@
 "2026-12-29"
 ],
 "marking-scheme": [
-"2f1ed670fc66",
+"502379d78449",
 "2026-12-29"
 ],
 "maths": [
@@ -1772,11 +1772,11 @@
 "2026-12-29"
 ],
 "maths-pyps": [
-"8bff1ff6d5fc",
+"89b9921e5bf7",
 "2026-12-29"
 ],
 "maths-pyqs": [
-"31671051546a",
+"a9053411c987",
 "2026-12-29"
 ],
 "maths/application-of-derivatives": [
@@ -1944,7 +1944,7 @@
 "2026-12-29"
 ],
 "privacy": [
-"1ad57b353471",
+"fed547fbdfb3",
 "2026-12-29"
 ],
 "q/16-sin-20-sin-40-sin-80-is-equal-to-4ea19d": [
@@ -6397,7 +6397,7 @@
 ],
 "q/in-the-figure-statement-when-the-section-is-hyperbola-of-the-following-is-correct-862d59": [
 "47eb14748584",
-"2026-12-28"
+"2026-12-29"
 ],
 "q/in-the-formula-for-the-test-statistic-which-statement-is-incorrect-c77dc4": [
 "a168f26a9e8c",
@@ -9785,7 +9785,7 @@
 ],
 "q/para-the-foci-of-the-ellipse-and-the-foci-what-is-the-value-of-a610fe": [
 "1647a8325915",
-"2026-12-28"
+"2026-12-29"
 ],
 "q/para-there-are-urns-each-containing-balls-such-that-constant-then-is-equal-to-db1ad3": [
 "07e23229b3e7",
@@ -10585,7 +10585,7 @@
 ],
 "q/the-centre-and-one-of-the-foci-of-an-then-what-is-equal-to-fa0709": [
 "5e7f2fb2228b",
-"2026-12-28"
+"2026-12-29"
 ],
 "q/the-coefficient-of-in-is-equal-to-c72a79": [
 "4b07b32efa93",
@@ -13433,7 +13433,7 @@
 ],
 "q/what-is-the-eccentricity-of-the-parabola-73488d": [
 "652c5cc601aa",
-"2026-12-28"
+"2026-12-29"
 ],
 "q/what-is-the-equation-of-the-line-which-is-equidistant-from-the-lines-and-543336": [
 "80eab369aab9",
@@ -13728,19 +13728,19 @@
 "2026-12-28"
 ],
 "refund-policy": [
-"71424a349f3c",
+"94a984ec361a",
 "2026-12-29"
 ],
 "resources/important-exams": [
-"bdbebd13e8cf",
+"fcb16f6a7f60",
 "2026-12-29"
 ],
 "syllabus": [
-"bc4630bdacd9",
+"8e4ee235ca1a",
 "2026-12-29"
 ],
 "terms": [
-"c9b07107b6b9",
+"44430ff5af3e",
 "2026-12-29"
 ]
 }

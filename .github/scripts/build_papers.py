@@ -335,7 +335,7 @@ def exam_hub(ex, allp):
     if split: tables = f'<h2 id="papers">Papers of every year</h2><p class="pg-fine">Tap a year to open or close it.</p>' + ''.join(B.fold(f'y{y}', f'{name} {y}', B.tbl(head, rows([p for p in ps if p['y'] == y]), 'pq-t', (1, 2)), y == years[0], 'fold-t', f'{sum(p["y"] == y for p in ps)} papers') for y in years)
     else: tables = f'<h2 id="papers">{"All papers: " + str(len(ps)) + ", " + yr if len(ps) > 1 else "The " + yr + " paper"}</h2>' + pick + B.tbl(head, rows(ps), 'pq-t', (1, 2))
     L = [sum(p[k] for p in ps) for k in B.LV]; avg = sum(map(tough, ps)) / len(ps); pct = lambda a, n: f'{round(100 * a / n)}%'
-    tiles = (f'<div class="gd-tiles"><div><b>{len(ps)}</b><span>paper{"" if len(ps) == 1 else "s"} analysed</span></div><div><b>{tot:,}</b><span>questions</span></div><div><b class="lv3">{" · ".join(pct(a, tot) for a in L)}</b><span>L1 · L2 · L3</span></div><div><b>{avg:.2f}/3</b><span>average toughness</span></div></div>')
+    kp = ((len(ps), 'past papers' if len(ps) > 1 else 'past paper'), (f'{tot:,}', 'questions'), (yr.replace('–', '&ndash;'), 'years' if y0 != y1 else 'year'), (f'{avg:.2f}/3', 'average toughness'))
     yrows = ''
     for y in years:
         ys = [p for p in ps if p['y'] == y]; n = sum(len(p['rs']) for p in ys)
@@ -350,9 +350,7 @@ def exam_hub(ex, allp):
     old = {'AIEEE': ' AIEEE became JEE Main in 2013.', 'IIT': ' IIT-JEE became JEE Advanced in 2013.'}.get(ex, '')
     rel = [('maths-pyps', 'Papers of every exam')] + ([] if jam else [(f'exams/{d}/maths-pyqs', f'{name} chapterwise questions (PYQs)')]) + [(f'exams/{d}/marking-scheme', f'{name} marking scheme')] + ([] if jam else [(f'exams/{d}', f'{name}: Basic Info')])
     main = f'''{B.res_tabs(e, 'pp')}
-<p class="pg-lead">{f"{len(ps)} {E(name)} {M} question papers" if len(ps) > 1 else f"The {E(name)} {M} question paper"}{" of " + yr if y0 == y1 else f" from {y0} to {y1}"}, {"each " if len(ps) > 1 else ""}on one page with its marking scheme and answer key.{old} Open {"a" if len(ps) > 1 else "the"} paper to read it, share it or save it as a PDF: no login needed.</p>
 {f'''<div class="know"><div><b>Try the latest {E(name)} paper as a real test</b><span>With the clock, your score and full solutions at the end. No login needed.</span></div><a class="know-btn" href="/free-paper/{logo}">{B.BOOK}Start the free paper{B.ARROW}</a></div>'''}
-{tiles}
 {tables}
 <p class="pg-fine">L1 easy, L2 medium, L3 hard: our level of every question. Toughness is the average level of a paper's questions, from 1 (all easy) to 3 (all hard).{same}</p>
 {ana}
@@ -362,7 +360,7 @@ def exam_hub(ex, allp):
     ld = [bc,
           {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': title, 'url': f'{B.SITE}/{path}', 'description': desc, 'inLanguage': B.LANG,
            'mainEntity': {'@type': 'ItemList', 'numberOfItems': len(ps), 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': f'{p["head"]} {M}', 'url': f'{B.SITE}/{p["path"]}'} for i, p in enumerate(ps)]}}]
-    return path, B.page(title, desc, f'{B.SITE}/{path}', B.band(crumbs, f'{E(name)}: {M if jam else "Maths"} Previous Year Papers (PYPs) {yr}') + '\n' + B.grid(main, 2, sl or None), 2, ld, wide=True)
+    return path, B.page(title, desc, f'{B.SITE}/{path}', B.band(crumbs, f'{E(name)}: {M if jam else "Maths"} Previous Year Papers (PYPs)', f'Each paper on one page with its marking scheme and answer key: read it, share it or save it as a PDF. No login needed.{old}', kp) + '\n' + B.grid(main, 2, sl or None), 2, ld, wide=True)
 
 
 def main(work):

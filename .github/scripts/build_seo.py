@@ -223,7 +223,7 @@ def menu_meta(e):
     s = STATS.get(e[0])
     if not s: return '<span class="mc-tag">Date and pattern</span>'
     yrs = f"{s['first']}" if s['first'] == s['last'] else f"{s['first']}–{s['last']}"
-    return f'<span class="mc-meta">{s["questions"]:,} questions</span><span class="mc-tag">{yrs} · {s["papers"]} paper{"" if s["papers"] == 1 else "s"}</span>'
+    return f'<span class="mc-meta">{s["questions"]:,} questions</span><span class="mc-tag">{yrs}</span>'
 
 # ---------- shared pieces ----------
 def head(title, desc, canon, depth, jsonld=None, og_title=None, index=False):
@@ -400,14 +400,13 @@ def tbl(head, rows, cls_='', nums=()):
     th = ''.join(h if h.startswith('<th') else f'<th scope="col"{" class=\"num\"" if i in nums else ""}>{h}</th>' for i, h in enumerate(head))
     return f'<div class="pg-table {cls_}"><table><thead><tr>{th}</tr></thead><tbody>{rows}</tbody></table></div>'
 
-def band(crumbs, h1):
-    return f'<section class="pg-hero"><div class="swrap"><nav class="pg-crumbs" aria-label="Breadcrumb">{crumbs}</nav><h1>{h1}</h1></div></section>'
+def band(crumbs, h1, sub='', kpis=(), side=''):
+    """The dark heading of EVERY public page (one look since v1283): the trail, the name, one line that says what the page is for, and up to four figures. kpis: (figure, words); side: other html on the right."""
+    k = '<ul class="an-kpi">' + ''.join(f'<li><b>{a}</b><span>{b}</span></li>' for a, b in kpis) + '</ul>' if kpis else side
+    return (f'<section class="pg-hero an-hero"><div class="swrap"><nav class="pg-crumbs" aria-label="Breadcrumb">{crumbs}</nav><div class="an-hd"><div class="an-hl"><h1>{h1}</h1>{f"<p>{sub}</p>" if sub else ""}</div>{k}</div></div></section>')
 
 # ---------- the analysis pages /maths, /maths/<chapter> and /exams/<exam>/chapterwise-analysis share these pieces (owner's order, 29 Dec 2026, v1281: "make them professional") ----------
-def band_an(crumbs, h1, sub, kpis):
-    """Dark heading of an analysis page: what it is about in one line and its four main figures. kpis: (figure, words)."""
-    return (f'<section class="pg-hero an-hero"><div class="swrap"><nav class="pg-crumbs" aria-label="Breadcrumb">{crumbs}</nav><div class="an-hd"><div class="an-hl"><h1>{h1}</h1><p>{sub}</p></div>'
-            '<ul class="an-kpi">' + ''.join(f'<li><b>{a}</b><span>{b}</span></li>' for a, b in kpis) + '</ul></div></div></section>')
+band_an = band   # the name used by the analysis pages
 def an_bar(v, mx, cls_='b'):
     """A flat bar, drawn as SVG (the security policy of the site allows no style attributes)."""
     w = 0 if not v else max(1.5, 100 * v / (mx or 1))
@@ -426,9 +425,19 @@ LV_KEY = '<ul class="an-key" aria-label="Levels"><li class="l1">L1 Easy</li><li 
 HEAT_KEY = '<p class="an-key an-hk" aria-hidden="true">Fewer <i class="h1"></i><i class="h2"></i><i class="h3"></i><i class="h4"></i> More</p>'
 def an_sec(id_, title, text, body, key=''):
     return f'<section class="an-s"><div class="an-sh1"><div><h2 id="{id_}">{title}</h2><p>{text}</p></div>{key}</div>{body}</section>'
-def an_tbl(head, rows):
+def an_tbl(head, rows, cls_=''):
     """A table that becomes a list of small cards on phones (the names of the columns stand in data-l). head: (name, class)."""
-    return '<table class="an-t"><thead><tr>' + ''.join(f'<th scope="col" class="{c}">{h}</th>' for h, c in head) + f'</tr></thead><tbody>{rows}</tbody></table>'
+    return f'<table class="an-t {cls_}"><thead><tr>'.replace(' "', '"') + ''.join(f'<th scope="col" class="{c}">{h}</th>' for h, c in head) + f'</tr></thead><tbody>{rows}</tbody></table>'
+def ex_cell(e, href, small=''): return f'<th scope="row" class="exn">{exlogo(e, "/", 36)}<a href="/{href}">{E(e[1])}</a>{f"<small>{small}</small>" if small else ""}</th>'
+def go_cell(href, text, label): return f'<td class="an-do"><a class="sb sb-pri" href="/{href}" aria-label="{E(label)}">{text}</a></td>'
+def parts(h, toc=True):
+    """The text of a page as white parts, one for every <h2> (v1283), with the list "On this page" above them."""
+    p = re.split(r'(?=<h2[ >])', h); o = ''; nav = ''
+    for k, x in enumerate(p[1:], 1):
+        m = re.match(r'<h2(?: id="([^"]*)")?>(.*?)</h2>', x, re.S); id_ = m[1] or 'p-' + slugify(m[2]); nav += f'<a href="#{id_}">{m[2]}</a>'
+        o += f'<section class="an-s"><h2 id="{id_}">{m[2]}</h2>{x[m.end():].strip()}</section>'
+    return p[0] + (f'<nav class="qlinks" aria-label="On this page">{nav}</nav>' if toc and len(p) > 4 else '') + o
+def slugify(s): return re.sub(r'[^a-z0-9]+', '-', re.sub(r'<[^>]+>|&\w+;', '', s).lower()).strip('-')
 def an_card(title, body): return f'<section class="an-c"><h2>{title}</h2>{body}</section>'
 def an_rank(items):
     """The first entries of a list with bars. items: (html name, value, text)."""
@@ -594,14 +603,14 @@ def pyqs_hub():
     total = sum(STATS[e[0]]['questions'] for e in CH_EXAMS)
     desc = compose(f'{total:,} maths previous-year questions with solutions, chapter by chapter: JEE Main, JEE Advanced, CUET-UG, CBSE, ISC, NDA, KCET, IAT and more.', 'Free on अंक-IT.')
     crumbs, bc = trail(('Maths PYQs', 'maths-pyqs'))
-    ex = ''.join(f'<tr><td class="exn">{exlogo(e, "/", 38)}<a href="/{pyqs_url(e)}"><b>{E(e[1])}</b></a></td><td class="num">{STATS[e[0]]["questions"]:,}</td><td class="nw">{yr_span(STATS[e[0]])}</td><td class="num">{STATS[e[0]]["papers"]}</td>{lvcells(STATS[e[0]]["by_level"])}</tr>' for e in CH_EXAMS)
-    main = f"""<p class="pg-lead">{total:,} past-paper maths questions of {len(CH_EXAMS)} exams, each with its answer and solution. Choose an exam; its page lets you pick the chapter, the year, the topic and the level.</p>
-{tbl(['Exam', 'Questions', 'Years', 'Papers', LVH], ex, '', (1, 3))}
-<p class="pg-fine">L1 easy, L2 medium, L3 hard: the number of questions of each level.</p>
+    mx = max(STATS[e[0]]['questions'] for e in CH_EXAMS)
+    ex = ''.join(f'<tr>{ex_cell(e, pyqs_url(e))}{bar_cell("Questions", f"{STATS[e[0]]['questions']:,}", STATS[e[0]]["questions"], mx)}<td class="num" data-l="Papers">{STATS[e[0]]["papers"]}</td><td class="nw" data-l="Years">{yr_span(STATS[e[0]])}</td>{lv_cell(STATS[e[0]]["by_level"])}{go_cell(pyqs_url(e), "Practise", E(e[1]) + ": chapterwise questions")}</tr>' for e in CH_EXAMS)
+    main = f"""{an_sec('exams', 'Choose an exam', 'Its page lets you pick the chapter, the year, the topic and the level.', an_tbl((('Exam', ''), ('Questions', 'an-w'), ('Papers', 'num'), ('Years', 'nw'), ('Levels', 'an-w'), ('', '')), ex), LV_KEY)}
 {related('/', ('maths-pyps', 'Maths previous year papers (PYPs)'), ('maths', 'Chapterwise analysis of all exams'), ('syllabus', 'Maths syllabus of each exam'), ('exams', 'All exams we cover'))}"""
+    kp = ((f'{total:,}', 'questions'), (len(CH_EXAMS), 'exams'), (sum(STATS[e[0]]['papers'] for e in CH_EXAMS), 'past papers'), (len(CH), 'chapters'))
     ld = [bc, {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': title, 'url': f'{SITE}/maths-pyqs', 'description': desc, 'inLanguage': LANG}]
     body = re.sub(r'<div class="side-box"><p class="side-title">Popular chapters</p>.*?</div>', '', grid(main, 1), flags=re.S)   # no chapter names on this page, not even in the sidebar
-    return page(title, desc, f'{SITE}/maths-pyqs', band(crumbs, 'Maths Chapterwise Previous Year Questions (PYQs)') + '\n' + body, 1, ld, wide=True)
+    return page(title, desc, f'{SITE}/maths-pyqs', band(crumbs, 'Maths Chapterwise Previous Year Questions (PYQs)', 'Every past-paper question with its answer and full solution, free to read.', kp) + '\n' + body, 1, ld, wide=True)
 
 # ---------- exam pages ----------
 # ---------- exam guide pages: /exams/<exam>/about/ ----------
@@ -800,6 +809,10 @@ EXAM_LEAD = {'cbse': 'CBSE Class 12 Maths (041) 2027: exam on 9 March, countdown
 GUIDE_DROP = {'jee-main': ['Recent JEE Main Qualifying Cutoff Percentiles (Paper 1)'], 'iat': ['Safe Target Scores & Expected Rank Range (Out of 240 Marks)']}
 COMP_DROP_LEAD = {'jee-main'}   # the short opening paragraph of the safe-scores block repeats the pattern section
 
+def hkpi(e):
+    s = STATS.get(e[0])
+    return ((f'{s["questions"]:,}', 'past questions'), (s['papers'], 'past papers' if s['papers'] > 1 else 'past paper'), (yr_span(s, '&ndash;'), 'years')) if s else ()
+
 def exam_page(e):
     """/exams/<exam> ("Basic Info", the first of the five pages of an exam): everything about the exam in one place, in the order a student reads it:
     countdown, overview, paper pattern, important dates, step-by-step timeline, safe scores, numbers, fees, seats, colleges."""
@@ -852,7 +865,7 @@ def exam_page(e):
     others = ''.join(f'<li><a href="/{info_url(x)}">{exlogo(x, "/", 32)}<span>{E(x[1])}: Basic Info</span></a></li>' for x in ALL_EXAMS if x[2] != sl and (x[2] in GUIDES))
     official = ('<p class="gd-off"><b>Official websites (the exam\'s information bulletin is published there):</b> ' + ' &middot; '.join(f'<a href="{u}" target="_blank" rel="noopener">{E(t)}</a>' for t, u in OFFICIAL[sl]) + '</p>') if sl in OFFICIAL else ''
     cd_top = f'<div id="dates">{countdown(e)}</div>' if has_dates else ''
-    lead = f'<p class="pg-lead">{E(about)}</p>' if g else f'<p class="pg-lead">{E(tag)}</p><p>{E(about)}</p>'
+    lead = '' if g else f'<p class="pg-lead">{E(tag)}</p>'
     main = f"""{res_tabs(e, 'in')}
 {papers_box(e)}
 {cd_top}
@@ -864,7 +877,7 @@ def exam_page(e):
 {('<h2 class="gd-more-h">Other exams</h2><ul class="side-list gd-more">' + others + '</ul>') if others else ''}
 {cta(2, f"Practise {name} maths questions chapter-wise with full solutions, build DPPs and open whole papers. Everything is inside after you sign in.", cur=info_url(e), exam=e)}"""
     crumbs = f'<a href="/">Home</a> &rsaquo; <a href="/exams">Exams</a> &rsaquo; <span aria-current="page">{E(name)}</span>'
-    body = band(crumbs, f'{exlogo(e, "/", 44)} {E(name)}: Basic Info') + '\n' + grid(main, 2, sl)
+    body = band(crumbs, f'{exlogo(e, "/", 44)} {E(name)}: Basic Info', E(about), hkpi(e)) + '\n' + grid(main, 2, sl)
     ld = [{'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': SITE + '/'},
             {'@type': 'ListItem', 'position': 2, 'name': 'Exams', 'item': SITE + '/exams/'},
@@ -891,7 +904,7 @@ def analysis_page(e):
 {know}
 {related('/', (papers_url(e), f'{name} previous year papers (PYPs)'), ('maths', 'Chapterwise analysis of all exams'), (f'{info_url(e)}#dates', f'{name} dates and countdown') if sl not in ('aieee', 'iit-jee') else (info_url(e), f'{name}: Basic Info'), ('resources/important-exams/', 'Important exams after Class 12'))}
 {cta(3, f"Practise {name} questions chapter-wise with full solutions, build DPPs and open whole papers in exam format. Everything is inside after you sign in.", cur=pyqs_url(e), exam=e)}"""
-    body = band(crumbs, f'{exlogo(e, "/", 44)} {E(name)}: Maths Chapterwise Previous Year Questions (PYQs)') + '\n' + grid(main, 3, sl)
+    body = band(crumbs, f'{exlogo(e, "/", 44)} {E(name)}: Maths Chapterwise Previous Year Questions (PYQs)', f'Every past question of {E(name)} with its answer and solution. Choose a chapter, a year, a topic or a level.', ((f'{s["questions"]:,}', 'questions in all'), *hkpi(e)[1:])) + '\n' + grid(main, 3, sl)
     u = f'{SITE}/{pyqs_url(e)}'
     ld = [bc]
     return page(title, desc, u, body, 3, ld, wide=True)
@@ -1019,7 +1032,6 @@ def syllabus_page(e):
     title = pick_title(*([f'{name} Maths Syllabus {yr}: Chapters & Topics', f'{name} Maths Syllabus {yr}: All Topics', f'{name} Maths Syllabus {yr}'] if yr else [f'{name} Maths Syllabus: Chapters & Topics', f'{name} Maths Syllabus']))
     desc = compose(f'{name} maths syllabus{" " + yr if yr else ""}: all {n_ch} chapters with {n_top} topics{"" if jam else ", and how many questions each chapter had in recent papers"}.', 'Chapter by chapter, on one page.', 'Free on अंक-IT.', 'No login needed.')
     main = f"""{res_tabs(e, 'sy')}
-<p class="pg-lead">{n_ch} chapters and {n_top} topics of the {E(name)} mathematics syllabus{" " + yr if yr else ""}, on one page.</p>
 <div class="pg-table pg-facts"><table><tbody><tr><th scope="row">Source</th><td>{note}</td></tr>{f'<tr><th scope="row">Good to know</th><td>{extra.strip()}</td></tr>' if extra else ''}</tbody></table></div>
 {f'<nav class="qlinks" aria-label="On this page">{toc}</nav>' if toc else ''}
 {legend}
@@ -1028,26 +1040,21 @@ def syllabus_page(e):
 {cta(2, '', cur=f'{xdir(e)}/syllabus', exam=e if not jam else None)}"""
     u = f'/{xdir(e)}/syllabus'
     crumbs, bc = exam_trail(name, xdir(e).split('/')[-1], ('Syllabus', u))
-    return page(title, desc, SITE + u, band(crumbs, f'{exlogo(e, "/", 44)} {E(name)}: Maths Syllabus') + '\n' + grid(main, 2, sl), 2, wide=True, jsonld=[bc])
+    return page(title, desc, SITE + u, band(crumbs, f'{exlogo(e, "/", 44)} {E(name)}: Maths Syllabus', 'Every chapter with its topics, on one page.' if jam else 'Every chapter with its topics and the number of questions in recent papers.', ((n_ch, 'chapters'), (n_top, 'topics'), *(((yr, 'syllabus'),) if yr else ()))) + '\n' + grid(main, 2, sl), 2, wide=True, jsonld=[bc])
 
 def syllabus_hub():
     ex = [x for x in ALL_EXAMS + [JAM] if x[2] in SYL_OF]; rows = ''
     for e in ex:
         kind = SYL_OF[e[2]]; n = {'jee': 'Class 11 and 12, JEE chapters', 'ncert': 'Class 12 chapters' if e[2] == 'cbse' else 'Class 12 chapters and Applied Mathematics' if e[2] == 'cuet' else 'Class 11 and 12, NCERT chapters', 'isc': 'Class 12, ISC chapters', 'jam': 'College mathematics: analysis, algebra, differential equations'}[kind]
         y = SYL_SRC.get(e[2], ('Recent papers',))[0]
-        rows += f'<tr><td class="exn">{exlogo(e, "/", 38)}<a href="/{xdir(e)}/syllabus">{E(e[1])}</a></td><td>{n}</td><td>{y}</td></tr>'
+        rows += f'<tr>{ex_cell(e, f"{xdir(e)}/syllabus")}<td class="an-tx" data-l="What it covers">{n}</td><td class="nw" data-l="Syllabus read">{y}</td>{go_cell(f"{xdir(e)}/syllabus", "Open", E(e[1]) + ": maths syllabus")}</tr>'
     title = pick_title('Maths Syllabus of JEE, CUET, NDA, KCET, IAT & Boards', 'Maths Syllabus of Every Exam')
     desc = compose('Maths syllabus of JEE Main, JEE Advanced, CUET-UG, NDA, KCET, IAT, CBSE and ISC Class 12 and IIT JAM: every chapter with its topics.', 'Free on अंक-IT.')
-    main = f"""<p class="pg-lead">The mathematics syllabus of {len(ex)} exams. Choose an exam to see its chapters, the topics of each chapter and how many questions the recent papers asked from it.</p>
-{tbl(['Exam', 'What it covers', 'Syllabus read'], rows)}
-<p class="pg-fine">&ldquo;Recent papers&rdquo;: the list follows the NCERT chapters and the papers of the last four years, because the official syllabus of 2027 has not been compared yet.</p>
-<h2>Which exams share a syllabus?</h2>
-<ul><li><b>JEE Main and JEE Advanced</b> have nearly the same chapters. JEE Advanced also asks planes, tangents and normals and a few older topics that JEE Main has dropped.</li>
-<li><b>KCET, NDA, IAT and CUET-UG</b> follow the NCERT chapters of the boards, so preparing for CBSE covers most of them.</li>
-<li><b>IIT JAM</b> is for graduates and has a syllabus of its own.</li></ul>
+    main = f"""{an_sec('exams', 'Choose an exam', 'Its page shows every chapter, the topics of the chapter and how many questions the recent papers asked from it.', an_tbl((('Exam', ''), ('What it covers', ''), ('Syllabus read', 'nw'), ('', '')), rows) + '<p class="pg-fine">&ldquo;Recent papers&rdquo;: the list follows the NCERT chapters and the papers of the last four years, because the official syllabus of 2027 has not been compared yet.</p>')}
+{an_sec('share', 'Which exams share a syllabus?', 'Prepare once, write several exams.', '<ul class="fr-g"><li><b>JEE Main and JEE Advanced</b><p>Nearly the same chapters. JEE Advanced also asks planes, tangents and normals and a few older topics that JEE Main has dropped.</p></li><li><b>KCET, NDA, IAT and CUET-UG</b><p>They follow the NCERT chapters of the boards, so preparing for CBSE covers most of them.</p></li><li><b>IIT JAM</b><p>For graduates, with a syllabus of its own.</p></li></ul>')}
 {related('/', ('maths-pyqs', 'Maths chapterwise previous year questions (PYQs)'), ('marking-scheme', 'Marking scheme of each exam'), ('maths', 'Chapterwise analysis of all exams'), ('exams', 'All exams we cover'))}
 {cta(1, '', cur='syllabus/')}"""
-    return page(title, desc, f'{SITE}/syllabus', band('<a href="/">Home</a> &rsaquo; <span aria-current="page">Maths syllabus</span>', 'Maths Syllabus of Each Exam') + '\n' + grid(main, 1), 1, wide=True, jsonld=[crumb_ld(('Home', '/'), ('Maths syllabus', '/syllabus'))])
+    return page(title, desc, f'{SITE}/syllabus', band('<a href="/">Home</a> &rsaquo; <span aria-current="page">Maths syllabus</span>', 'Maths Syllabus of Each Exam', 'Every chapter with its topics, exam by exam, so that you study only what is asked.', ((len(ex), 'exams'), (len(CH), 'JEE chapters'), (D['tot_sub'], 'JEE topics'))) + '\n' + grid(main, 1), 1, wide=True, jsonld=[crumb_ld(('Home', '/'), ('Maths syllabus', '/syllabus'))])
 
 MK = REFS['marking']
 MK_ROW = {'jee-main': 'JEE Main', 'jee-advanced': 'JEE Advanced', 'cbse': 'CBSE Class 12 (041)', 'isc': 'ISC Class 12 (860)', 'cuet': 'CUET-UG', 'kcet': 'KCET', 'nda': 'NDA, Paper 1', 'iat': 'IAT (IISER)', 'iit-jam': 'IIT JAM (MA)'}
@@ -1084,6 +1091,11 @@ def with_para(name, r):
     if not r['table']: return r['table']
     p = para_sections(); return [r['table'][0], [[*x[:2], f'paragraph ({x[2]})', *x[3:]] if (name, r['h'], x[0]) in p else x for x in r['table'][1]]]
 
+def mk_kpi(now):
+    """Questions, marks, correct, wrong of the current pattern, only where each is one figure."""
+    v = [re.match(r'[+−]?\d[\d.]*', x) for x in (now[1], now[2], now[4], now[5])] if now else []
+    return [(a[0], w) for a, w in zip(v, ('maths questions', 'marks', 'correct answer', 'wrong answer')) if a] if v and v[0] else ()
+
 def marking_page(e):
     name, sl = e[1], e[2]; now = next((r for r in MK['current'][1] if r[0] == MK_ROW.get(sl)), None); ys = MK['years'].get(name, []); body = ''; toc = ''
     if now:
@@ -1118,33 +1130,28 @@ def marking_page(e):
     title = pick_title(*([f'{name} Maths Marking Scheme {span}'] if ended else [f'{name} Maths Marking Scheme 2027, Year by Year', f'{name} Maths Marking Scheme 2027']))
     desc = compose(f'{name} maths marking scheme: questions, marks, time and negative marking{f" of every paper from {span}" if span else ""}, section by section.', *([] if ended else ['Current pattern for 2027.']), 'Free on अंक-IT.', 'No login needed to read it.')
     main = f"""{res_tabs(e, 'ms')}
-<p class="pg-lead">Marks, negative marking, number of questions and time of the {E(name)} mathematics paper{", now and in earlier years" if now else f", {span}"}.</p>
 <nav class="qlinks" aria-label="On this page">{toc}</nav>
 {body}
 <p class="pg-fine">Taken from the papers themselves. Always read the instructions on your own question paper and the official bulletin of the year.</p>
 {cta(2, '', cur=f'{xdir(e)}/marking-scheme', exam=e if sl != 'iit-jam' else None)}"""
     u = f'/{xdir(e)}/marking-scheme'
     crumbs, bc = exam_trail(name, xdir(e).split('/')[-1], ('Marking scheme', u))
-    return page(title, desc, SITE + u, band(crumbs, f'{exlogo(e, "/", 44)} {E(name)}: Maths Marking Scheme') + '\n' + grid(main, 2, sl), 2, wide=True, jsonld=[bc])
+    return page(title, desc, SITE + u, band(crumbs, f'{exlogo(e, "/", 44)} {E(name)}: Maths Marking Scheme', 'Marks, negative marking, questions and time, now and in earlier years.', mk_kpi(now)) + '\n' + grid(main, 2, sl), 2, wide=True, jsonld=[bc])
 
 def marking_hub():
     by = {r[0]: r for r in MK['current'][1]}; rows = ''; order = ['jee-main', 'jee-advanced', 'cuet', 'cbse', 'isc', 'nda', 'kcet', 'iat', 'iit-jam']; ex = {x[2]: x for x in ALL_EXAMS + [JAM]}
     for sl in order:
         e = ex[sl]; r = [x.replace(', see below', '') for x in by[MK_ROW[sl]]]; cl = 'mk-n' if r[5][:1] == '−' else 'mk-0'
-        rows += f'<tr><td class="exn">{exlogo(e, "/", 38)}<a href="/{xdir(e)}/marking-scheme">{E(e[1])}</a></td><td>{E(r[1])}</td><td>{E(r[2])}</td><td>{E(r[3])}</td><td class="mk-p">{E(r[4])}</td><td class="{cl}">{E(r[5])}</td></tr>'
+        rows += f'<tr>{ex_cell(e, f"{xdir(e)}/marking-scheme")}<td class="an-tx" data-l="Maths questions">{E(r[1])}</td><td class="an-tx" data-l="Marks">{E(r[2])}</td><td class="an-tx" data-l="Time">{E(r[3])}</td><td class="mk-p an-tx" data-l="Correct">{E(r[4])}</td><td class="{cl} an-tx" data-l="Wrong">{E(r[5])}</td>{go_cell(f"{xdir(e)}/marking-scheme", "Open", E(e[1]) + ": marking scheme")}</tr>'
     title = pick_title('Maths Marking Scheme of JEE, CUET, NDA, KCET & Boards', 'Maths Marking Scheme of Every Exam')
     desc = compose('Maths marking scheme of JEE Main, JEE Advanced, CUET-UG, NDA, KCET, IAT, CBSE, ISC and IIT JAM: questions, marks, time and negative marking.', 'Year by year.')
-    old = ''.join(f'<li><a href="/exams/{sl}/marking-scheme">{ex[sl][1]}: marking scheme</a><span>{t}</span></li>' for sl, t in (('iit-jee', '2000 to 2012, paper by paper; now JEE Advanced'), ('aieee', '2002 to 2012, year by year; now JEE Main')))
-    main = f"""<p class="pg-lead">How the mathematics paper of each exam is marked: questions, marks, time and negative marking. Choose an exam for its sections and for every earlier year.</p>
-{tbl(['Exam', 'Maths questions', 'Marks', 'Time', 'Correct', 'Wrong'], rows, 'mk mk-hub')}
-<p class="pg-fine">CBSE and ISC: confirmed for 2027. The other exams have not announced a new pattern yet, so the table shows that of 2026.</p>
-<h2>Exams of earlier years</h2>
-<ul class="pg-chlist exam-list">{old}</ul>
-<h2>Which exams have no negative marking?</h2>
-<p>KCET, CBSE Class 12 and ISC Class 12: attempt every question. In JEE Main, CUET-UG, NDA and IAT a wrong answer costs marks; in JEE Advanced and IIT JAM it depends on the section.</p>
+    old = ''.join(f'<li><b><a href="/exams/{sl}/marking-scheme">{ex[sl][1]}</a></b><p>{t}</p></li>' for sl, t in (('iit-jee', '2000 to 2012, paper by paper. It is JEE Advanced now.'), ('aieee', '2002 to 2012, year by year. It is JEE Main now.')))
+    main = f"""{an_sec('exams', 'Choose an exam', 'Its page has the sections and the scheme of every earlier year.', an_tbl((('Exam', ''), ('Maths questions', ''), ('Marks', ''), ('Time', ''), ('Correct', ''), ('Wrong', ''), ('', '')), rows, 'mk') + '<p class="pg-fine">CBSE and ISC: confirmed for 2027. The other exams have not announced a new pattern yet, so the table shows that of 2026.</p>')}
+{an_sec('negative', 'Negative marking', 'Know before you guess.', '<ul class="fr-g"><li><b>None: attempt everything</b><p>KCET, CBSE Class 12 and ISC Class 12.</p></li><li><b>A wrong answer costs marks</b><p>JEE Main, CUET-UG, NDA and IAT.</p></li><li><b>It depends on the section</b><p>JEE Advanced and IIT JAM.</p></li></ul>')}
+{an_sec('old', 'Exams of earlier years', 'These two are held under a new name today.', f'<ul class="fr-g">{old}</ul>')}
 {related('/', ('syllabus', 'Maths syllabus of each exam'), ('maths-pyps', 'Maths previous year papers (PYPs)'), ('exams', 'All exams we cover'))}
 {cta(1, '', cur='marking-scheme/')}"""
-    return page(title, desc, f'{SITE}/marking-scheme', band('<a href="/">Home</a> &rsaquo; <span aria-current="page">Marking scheme</span>', 'Marking Scheme of Each Exam') + '\n' + grid(main, 1), 1, wide=True, jsonld=[crumb_ld(('Home', '/'), ('Marking scheme', '/marking-scheme'))])
+    return page(title, desc, f'{SITE}/marking-scheme', band('<a href="/">Home</a> &rsaquo; <span aria-current="page">Marking scheme</span>', 'Marking Scheme of Each Exam', 'Questions, marks, time and negative marking of every maths paper, now and in earlier years.', ((len(order) + 2, 'exams'), ('2000&ndash;2026', 'years covered'))) + '\n' + grid(main, 1), 1, wide=True, jsonld=[crumb_ld(('Home', '/'), ('Marking scheme', '/marking-scheme'))])
 
 def doc_sections(g):
     secs = ''
@@ -1153,24 +1160,38 @@ def doc_sections(g):
         secs += gd_fold(i, sec['h'], gd_blocks(sec['blocks']) + subs)
     return secs
 
+IMP_NAMES = [('Research and Pure Mathematics', 'Mathematics, statistics and science degrees'), ('National and Private Engineering', 'IITs, NITs, IIITs, BITS and private universities'), ('State Engineering Exams', 'State colleges, many with double marks for maths'), ('Management, Architecture, Maritime and Defence', 'IIMs, B.Arch, Merchant Navy and the armed forces')]
 def important_page():
-    g = IMPORTANT; secs = doc_sections(g)
-    for nm, sl in EXAM_LINKS:   # the name of each exam with a guide on this site opens that guide
-        row = f'<th scope="row">{nm}'
-        if row not in secs: raise SystemExit(f'important exams: no row for {nm}')
-        secs = re.sub(re.escape(row) + r'([^<]*)</th>', lambda m: f'<th scope="row"><a class="xl" href="/exams/{SLUG_OF.get(sl, sl)}">{nm}{m.group(1)}</a></th>', secs, count=1)
+    """/resources/important-exams: the calendar first, then the exams in four groups (v1283); on phones every exam is a card, never a table that must be swiped."""
+    g = IMPORTANT; linked = set(); num = 0; secs = ''; cards = ''; *groups, cal = g['sections']
+    if len(groups) != len(IMP_NAMES): raise SystemExit('important exams: the groups changed, see IMP_NAMES')
+    def cell(c): return '<ul>' + ''.join(f'<li>{E(x)}</li>' for x in c['list']) + '</ul>' if isinstance(c, dict) else f'<p>{E(c)}</p>'
+    def name(n):
+        for nm, sl in EXAM_LINKS:   # the name of each exam with a guide on this site opens that guide
+            if n.startswith(nm): linked.add(nm); e = next(x for x in ALL_EXAMS if x[2] == sl); return f'<th scope="row" class="an-lg">{exlogo(e, "/", 36)}<span><a href="/{info_url(e)}">{E(n)}</a><a class="an-gd" href="/{info_url(e)}">Full guide &rarr;</a></span></th>'
+        return f'<th scope="row">{E(n)}</th>'
+    for k, (sec, (h, small)) in enumerate(zip(groups, IMP_NAMES), 1):
+        ts = [b['table'] for b in sec['blocks'] if 'table' in b]; n = sum(len(t) - 1 for t in ts); num += n; head = ts[0][0]
+        rows = ''.join('<tr>' + name(r[0]) + ''.join(f'<td data-l="{E(head[i])}">{cell(c)}</td>' for i, c in enumerate(r) if i) + '</tr>' for t_ in ts for r in t_[1:])
+        secs += fold(f'sec{k}', f'<span class="gd-ico">{svg(GD_ICONS[(k - 1) % len(GD_ICONS)], 20)}</span><span class="gd-t">{h}</span>', ''.join(f'<p>{E(b["p"])}</p>' for b in sec['blocks'] if 'p' in b) + an_tbl([(E(x), '') for x in head], rows, 'an-d'), k == 1, 'gd-f', f'{n} exams')
+        cards += f'<li><a href="#sec{k}"><span class="gd-ico">{svg(GD_ICONS[(k - 1) % len(GD_ICONS)], 20)}</span><span><b>{h}</b><small>{small}</small></span><i>{n}</i></a></li>'
+    if len(linked) != len(EXAM_LINKS): raise SystemExit('important exams: an exam of EXAM_LINKS has no row')
+    ct = next(b['table'] for b in cal['blocks'] if 'table' in b); tip = next(b['p'] for b in cal['blocks'] if 'p' in b)
+    cals = ''.join(f'<li><b>{E(m)}</b><p>{"".join(f"<span>{E(x)}</span>" for x in re.split(r", (?![^(]*[)])", ex))}</p><small>{E(to)}</small></li>' for m, ex, to in ct[1:])
     title = pick_title('Maths Exams After Class 12: Complete Roadmap')
     desc = 'JEE Main, JEE Advanced, NDA, IAT, KCET, CUET-UG and every other maths exam after Class 12: colleges, maths pattern, seats, dates and calendar.'
     crumbs = '<a href="../../">Home</a> &rsaquo; <span>Resources</span> &rsaquo; <span aria-current="page">Important exams after Class 12</span>'
-    main = f"""<p class="gd-kick">{E(g["kicker"].title())}</p>
-<p class="pg-lead">{E(g["intro"])}</p>
+    t1, _, t2 = tip.partition(': ')
+    main = f"""<ul class="im-g">{cards}</ul>
+{an_sec('calendar', 'When the exams are held', 'The usual months, so that you can plan the year. The exact dates are announced by each exam.', f'<ol class="im-c">{cals}</ol><p class="im-t"><b>{E(t1)}</b>{E(t2)}</p>')}
+<h2 id="all">Every exam, group by group</h2>
 {secs}
 <p class="pg-fine">Dates, fees and patterns change every year. Always confirm them on the official website of each exam.</p>
 {cta(2, "Practise mathematics chapter by chapter for JEE, KCET, NDA, IAT and more, with full solutions. Starting is free.", cur='resources/important-exams/')}"""
-    body = band(crumbs, 'Important Mathematics Exams After Class 12') + '\n' + grid(main, 2)
+    body = band(crumbs, 'Important Mathematics Exams After Class 12', 'Every major entrance exam you can write with maths: which colleges it opens, how much maths it asks and when it is held.', ((num, 'exams'), (len(groups), 'groups'), (len(linked), 'full guides on this site'))) + '\n' + grid(main, 2)
     ld = [{'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': SITE + '/'}, {'@type': 'ListItem', 'position': 2, 'name': 'Important exams after Class 12', 'item': SITE + '/resources/important-exams/'}]}]
-    return page(title, desc, SITE + '/resources/important-exams/', body, 2, ld)
+    return page(title, desc, SITE + '/resources/important-exams/', body, 2, ld, wide=True)
 
 CSP = "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://usehxhvzhdbcmnmqaxoo.supabase.co https://accounts.google.com/gsi/; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'"
 
@@ -1203,35 +1224,29 @@ def exams_hub():
     title = pick_title('Exams: JEE Main, Advanced, KCET, NDA, IAT, CUET-UG, CBSE', 'Exams: JEE Main, Advanced, KCET, NDA, IAT, CUET-UG')
     desc = compose('Compare JEE Main, JEE Advanced, IIT-JEE, AIEEE, KCET, NDA, IAT, CUET-UG and CBSE: who conducts each exam, what it is for and the mode.',
                    f'{total:,} past maths questions.', 'Free on अंक-IT.')
-    rows = ''.join(f'<tr><td class="exn">{exlogo(e, "/", 38)}<a href="/{info_url(e)}">{E(e[1])}</a></td><td>{E(SHORT[e[0]][0])}</td><td>{E(SHORT[e[0]][1])}</td><td>{E(SHORT[e[0]][2])}</td>'
-                   f'<td class="num">{STATS[e[0]]["questions"]:,}</td><td>{STATS[e[0]]["first"]}–{STATS[e[0]]["last"]}</td></tr>' for e in EXAMS)
-    rows += f'<tr><td class="exn">{exlogo(CUET, "/", 38)}<a href="/exams/cuet-ug">{E(CUET[1])}</a></td><td>{E(SHORT["CUET"][0])}</td><td>{E(SHORT["CUET"][1])}</td><td>{E(SHORT["CUET"][2])}</td><td class="num">{STATS["CUET"]["questions"]:,}</td><td>{yr_span(STATS["CUET"])}</td></tr>' if CUET_IN else ''
-    cards = ''.join(f'<li><a href="/{info_url(e)}">{E(e[1])}</a><span>{E(e[3])}</span><span>{E(exam_meta(e))}</span></li>' for e in ALL_EXAMS)
-    for e in BOARDS:
-        c = STATS.get(e[0])
-        rows += f'<tr><td class="exn">{exlogo(e, "/", 38)}<a href="/{info_url(e)}">{E(e[1])}</a></td><td>{E(SHORT[e[0]][0])}</td><td>{E(SHORT[e[0]][1])}</td><td>{E(SHORT[e[0]][2])}</td><td class="num">{f"{c['questions']:,}" if c else "&ndash;"}</td><td>{yr_span(c) if c else "&ndash;"}</td></tr>'
-    cds = ''.join(f'<div class="cd-card"><h3><a href="/{info_url(e)}#dates">{exlogo(e, "/", 30)} {E(e[1])}</a></h3>{countdown(e)}</div>' for e in ALL_EXAMS if e[2] not in ('aieee', 'iit-jee'))
+    mx = max(STATS[e[0]]['questions'] for e in CH_EXAMS); old = ('aieee', 'iit-jee'); now = {'iit-jee': 'Now JEE Advanced', 'aieee': 'Now JEE Main'}
+    def row(e):
+        s = STATS.get(e[0]); who, to, mode = SHORT[e[0]]; d = NEXT_DATE.get(e[2])
+        nx = f'<b>{E(d[2].split(", ")[1])}</b>' if d else f'<span class="mut">{now.get(e[2], "Not announced")}</span>'
+        return (f'<tr>{ex_cell(e, info_url(e))}<td class="an-tx" data-l="For admission to">{E(to)}<small>{E(who)} · {E(mode)}</small></td>' + (bar_cell('Past questions', f'{s["questions"]:,}', s['questions'], mx) + f'<td class="nw" data-l="Years">{yr_span(s)}</td>' if s else '<td></td><td></td>')
+                + f'<td class="nw" data-l="Next exam">{nx}</td>{go_cell(info_url(e), "Open", E(e[1]) + ": Basic Info")}</tr>')
+    order = [e for e in ALL_EXAMS if e[2] not in old] + [e for e in ALL_EXAMS if e[2] in old]
+    rows = ''.join(map(row, order))
+    dated = sorted((e for e in ALL_EXAMS if e[2] in NEXT_DATE), key=lambda e: NEXT_DATE[e[2]][0]); wait = [e for e in ALL_EXAMS if e[2] not in NEXT_DATE and e[2] not in old]
+    cds = ''.join(f'<div class="cd-card"><h3><a href="/{info_url(e)}#dates">{exlogo(e, "/", 30)} {E(e[1])}</a></h3>{countdown(e)}</div>' for e in dated)
     crumbs = '<a href="/">Home</a> &rsaquo; <span aria-current="page">Exams</span>'
-    main = f"""<p class="pg-lead">{len(ALL_EXAMS)} exams · {total:,} previous-year maths questions</p>
-<p>Every previous-year maths question in the bank, grouped by exam. The table compares the exams at a glance. Open an exam for its date and countdown, safe scores, pattern, fees, seats and colleges. The pages of the two Class 12 boards, CBSE and ISC, have the maths exam date, the paper pattern and the unit-wise marks.</p>
-<h2>Exams compared</h2>
-<div class="pg-table"><table class="wide"><thead><tr><th scope="col">Exam</th><th scope="col">Conducted by</th><th scope="col">For admission to</th><th scope="col">Mode</th><th scope="col" class="num">Questions</th><th scope="col">Years</th></tr></thead><tbody>{rows}</tbody></table></div>
-<p class="pg-fine">Exam patterns change from year to year. Always check the official notification for the latest rules and dates.</p>
-<h2 id="dates">Exam dates and countdown</h2>
-<p>The next date of each exam; for CBSE and ISC Class 12 it is the day of the Mathematics paper. A live countdown appears for every exam whose date has been announced.</p>
-<div class="cd-grid">{cds}</div>
-<h2>Open an exam</h2>
-<ul class="pg-chlist exam-list">{cards}</ul>
+    main = f"""{an_sec('compare', 'Compare the exams', 'Open an exam for its dates, pattern, safe scores, fees, seats and colleges; its other tabs hold the past questions, the papers, the syllabus and the marking scheme.', an_tbl((('Exam', ''), ('For admission to', ''), ('Past questions', 'an-w'), ('Years', 'nw'), ('Next exam', 'nw'), ('', '')), rows, 'an-ex'))}
+{an_sec('dates', 'Next exam dates', 'The nearest exam stands first. For CBSE and ISC it is the day of the Mathematics paper.', f'<div class="cd-grid">{cds}</div>' + (f'<p class="pg-fine">{E(" and ".join(e[1] for e in wait))}: the date of 2027 is not announced yet. Dates can change, so confirm them on the official website of the exam.</p>' if wait else ''))}
 {cta(1, "Pick an exam, open its papers shift by shift and practise with full solutions. Starting is free.", cur='exams/')}"""
-    body = band(crumbs, "Exams we cover") + '\n' + grid(main, 1)
+    body = band(crumbs, 'Exams We Cover', 'Every exam with its date, pattern, colleges and all of its past maths questions.', ((len(ALL_EXAMS), 'exams'), (f'{total:,}', 'past questions'), (sum(STATS[e[0]]['papers'] for e in CH_EXAMS), 'past papers'), (f'{min(STATS[e[0]]["first"] for e in CH_EXAMS)}&ndash;{max(STATS[e[0]]["last"] for e in CH_EXAMS)}', 'years'))) + '\n' + grid(main, 1)
     ld = [{'@context': 'https://schema.org', '@type': 'ItemList', 'name': 'Exams', 'itemListElement': [
             {'@type': 'ListItem', 'position': k + 1, 'name': e[1], 'url': exam_url(e)} for k, e in enumerate(ALL_EXAMS)]}]
     return page(title, desc, f'{SITE}/exams/', body, 1, ld, wide=True)
 
 # ---------- About, Contact, Privacy, Terms ----------
-def info_page(slug_, title, h1, desc, inner, ptype='WebPage'):
+def info_page(slug_, title, h1, desc, inner, ptype='WebPage', sub='', kpis=(), side='', toc=True):
     crumbs = f'<a href="../">Home</a> &rsaquo; <span aria-current="page">{E(h1)}</span>'
-    body = band(crumbs, E(h1)) + '\n' + grid(inner + cta(1, '', cur=slug_ + '/'), 1, cls_='pg-text')
+    body = band(crumbs, E(h1), sub, kpis, side) + '\n' + grid((inner if 'class="an-s"' in inner else parts(inner, toc)) + cta(1, '', cur=slug_ + '/'), 1, cls_='pg-text')
     canon = f'{SITE}/{slug_}/'
     ld = [{'@context': 'https://schema.org', '@type': ptype, 'name': h1, 'url': canon, 'description': desc, 'inLanguage': LANG,
            'isPartOf': {'@type': 'WebSite', 'name': 'अंक-IT Mathematics Dashboard', 'url': SITE + '/'}}]
@@ -1245,8 +1260,8 @@ def about_page():
     I = lambda d, w=26: svg(d, w)
     offer = [
      ('i-green', '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>', 'Question bank', f'More than {BANK_N[:-1]} questions, filtered by chapter, topic, level, exam and year, each with its answer and a full solution.'),
-     ('i-purple', '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M8 7h8M8 11h6"/>', 'Past papers, 2000 to 2026', 'JEE Main, JEE Advanced, KCET, NDA, IAT and the older IIT-JEE and AIEEE, shift by shift and chapter by chapter.'),
-     ('i-rose', '<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>', 'DPPs and handouts', 'Ready-to-print practice sheets and handwritten revision notes for every chapter.'),
+     ('i-purple', '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M8 7h8M8 11h6"/>', 'Past papers, 2000 to 2026', 'JEE Main, JEE Advanced, CUET-UG, CBSE, ISC, KCET, NDA, IAT and more, paper by paper and chapter by chapter.'),
+     ('i-rose', '<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>', 'Daily practice problems', 'Ready-to-print sheets (DPPs) for every chapter, with an answer key.'),
      ('i-gold', '<path d="M12 3 3 8l9 5 9-5z"/><path d="M5 11v5c0 1.5 3 3 7 3s7-1.5 7-3v-5"/>', 'Handwritten handouts', 'Neat revision notes for every chapter of Class 11 and Class 12.'),
      ('i-blue', '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M7 9h4M7 12h7"/>', 'Online tests and reports', 'An exam-like screen with a timer and question palette, then your score, rank and weak topics.'),
      ('i-teal', '<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18 19a5 5 0 0 0-2.5-4.3"/>', 'Tools for teachers', 'Build a test, share one link, and follow every student of your school.')]
@@ -1255,7 +1270,7 @@ def about_page():
              ('Practise by chapter', 'Open the question bank, DPPs, past papers and handouts, and check every answer against its full solution.'),
              ('Test and improve', 'Take timed tests, read your report, and go back to the topics where marks were lost.')]
     steps_html = ''.join(f'<li class="ab-step"><b>{i + 1}</b><div><h3>{E(t)}</h3><p>{E(x)}</p></div></li>' for i, (t, x) in enumerate(steps))
-    who = [('Students', 'Class 11, Class 12 and droppers preparing for JEE Main and JEE Advanced, and also KCET, NDA and IAT.', '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/>'),
+    who = [('Students', 'Class 11, Class 12 and droppers preparing for JEE, the boards, CUET-UG, KCET, NDA and IAT.', '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/>'),
            ('Teachers', 'Teachers who want ready questions, printable sheets and online tests for their classes, with results in one place.', '<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/>'),
            ('Avanti Fellows learners', 'Students and teachers of Avanti Fellows get Premium free and sign in with their Student ID.', '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>')]
     who_html = ''.join(f'<article class="ab-who"><span class="ab-wi">{I(d, 22)}</span><div><h3>{E(t)}</h3><p>{E(x)}</p></div></article>' for t, x, d in who)
@@ -1263,9 +1278,7 @@ def about_page():
             ('Clear, not clever', 'Solutions are written to be followed step by step, in the order a student would think.'),
             ('Free to start', 'You can begin without paying. Premium adds practice questions, DPPs, all handouts and PDFs with worked solutions.')]
     vals_html = ''.join(f'<div class="ab-val"><h3>{E(t)}</h3><p>{E(x)}</p></div>' for t, x in vals)
-    inner = f"""<p class="ab-lead">अंक-IT Mathematics Dashboard exists to make serious JEE-level maths practice <b>free to start</b> and easy to follow, for every student and for the teachers who coach them.</p>
-<ul class="pg-stats ab-stats"><li><b>{BANK_N}</b><span>questions in the bank</span></li><li><b>{nprac:,}</b><span>Non-PYQ practice questions</span></li><li><b>{len(CH)} + {len(OOS)}</b><span>chapters in the syllabus, plus out-of-syllabus</span></li><li><b>{len(BANK_EXAMS)}</b><span>exams, with papers from 2000 to 2026</span></li></ul>
-<h2>What you get</h2>
+    inner = f"""<h2>What you get</h2>
 <div class="ab-grid">{offer_html}</div>
 <h2>How it works</h2>
 <ol class="ab-steps">{steps_html}</ol>
@@ -1276,7 +1289,7 @@ def about_page():
 <h2>The person behind it</h2>
 <div class="ab-person"><span class="ab-av" aria-hidden="true">AK</span><div><h3>Ankit Kamboj</h3><p>Ankit is a maths teacher and the creator of अंक-IT. He builds and maintains the dashboard so that students can practise the questions that matter for each chapter, and teachers can set tests and see results without extra tools.</p><p><a class="sb sb-pri" href="../contact/">Get in touch</a></p>{social_row('soc soc-about')}</div></div>
 """
-    return info_page('about', 'About Us: Free-to-Start JEE Maths Practice | अंक-IT', 'About us', 'About अंक-IT Mathematics Dashboard: a free-to-start JEE maths question bank with past papers, DPPs, handouts and online tests, built by Ankit Kamboj.', inner, 'AboutPage')
+    return info_page('about', 'About Us: Free-to-Start JEE Maths Practice | अंक-IT', 'About us', 'About अंक-IT Mathematics Dashboard: a free-to-start JEE maths question bank with past papers, DPPs, handouts and online tests, built by Ankit Kamboj.', inner, 'AboutPage', 'Serious maths practice that is free to start and easy to follow, for students and for the teachers who coach them.', ((BANK_N, 'questions'), (f'{nprac:,}', 'practice questions'), (len(CH), 'chapters'), (len(ALL_EXAMS), 'exams, 2000 to 2026')), toc=False)
 
 def contact_page():
     from urllib.parse import quote
@@ -1298,16 +1311,12 @@ def contact_page():
     faq_html = ''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in faqs)
     check = ['Your name', 'The email or Student ID you sign in with', 'What you were doing and what went wrong', 'A screenshot, if it helps', 'The question ID, for a mistake in a question']
     check_html = ''.join(f'<li>{CHECK}<span>{E(c)}</span></li>' for c in check)
-    inner = f"""<p class="ab-lead">We read every message about the dashboard. Pick the topic that fits best and we will open an email that is ready to fill in.</p>
-<div class="ct-main"><span class="ct-ic">{I('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>', 30)}</span><div><p class="ct-k">Write to us</p><p class="ct-mail">{MAIL}</p><p class="pg-fine">Replies come from this same address. Please check your spam folder if you are waiting for one.</p></div></div>
-<h2>Find us on</h2>
-{social_row('soc soc-list', labels=True)}
-<h2>How can we help?</h2>
-<div class="ct-grid">{cards}</div>
-<div class="ct-two"><div><h2>Before you write</h2><p>A few details help us answer you faster:</p><ul class="ticks">{check_html}</ul></div>
-<div><h2>Quick answers</h2><div class="faq faq-s">{faq_html}</div></div></div>
-<p class="pg-fine">You can also open <b>Help &amp; Support</b> in the Login window. Read how we handle your information in the <a href="../privacy/">privacy policy</a>.</p>"""
-    return info_page('contact', 'Contact Us: Help With Sign-in, Plans & Questions | अंक-IT', 'Contact us', 'Contact अंक-IT Mathematics Dashboard for help with sign-in, Premium and payments, a mistake in a question, teacher and school help, or your personal data.', inner, 'ContactPage')
+    inner = f"""{an_sec('help', 'How can we help?', 'Choose a topic: an email opens with the right questions already in it.', f'<div class="ct-grid">{cards}</div>')}
+<div class="ct-two">{an_sec('faq', 'Quick answers', 'The four questions we get most often.', f'<div class="faq faq-s">{faq_html}</div>')}
+{an_sec('write', 'Before you write', 'These details help us answer you faster.', f'<ul class="ticks">{check_html}</ul><p class="pg-fine">You can also open <b>Help &amp; Support</b> in the Login window. How we handle your information: <a href="../privacy/">privacy policy</a>.</p>')}</div>
+{an_sec('channels', 'Find us on', 'New papers, tests and handouts are announced here.', social_row('soc soc-list', labels=True))}"""
+    mail = f'<div class="ct-h"><span class="ct-ic">{I('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>', 28)}</span><div><small>Write to us</small><b>{MAIL}</b><span>We reply from this address. Please check your spam folder too.</span></div></div>'
+    return info_page('contact', 'Contact Us: Help With Sign-in, Plans & Questions | अंक-IT', 'Contact us', 'Contact अंक-IT Mathematics Dashboard for help with sign-in, Premium and payments, a mistake in a question, teacher and school help, or your personal data.', inner, 'ContactPage', 'We read every message about the dashboard: sign-in, plans, a mistake in a question, or an idea.', side=mail, toc=False)
 
 def not_found_page():
     I = '/'
@@ -1328,8 +1337,7 @@ def not_found_page():
     return re.sub(r'(<meta http-equiv="Content-Security-Policy"[^>]*>\n)', lambda m: m.group(1) + f'<script src="/fix-slash.js?v={VER}"></script>\n', html, count=1)
 
 def privacy_page():
-    inner = f'''<p class="pg-lead">Last updated: {UPDATED}</p>
-<p>This policy explains what information अंक-IT Mathematics Dashboard (“we”, “the website”) collects, why, and the choices you have. It applies to this website and the services behind it.</p>
+    inner = f'''<p>This policy explains what information अंक-IT Mathematics Dashboard (“we”, “the website”) collects, why, and the choices you have. It applies to this website and the services behind it.</p>
 <h2>Information we collect</h2>
 <ul>
 <li><b>Account details:</b> your name and email from Google sign-in, your mobile number if you give it on the profile form, or your Student ID if you are an Avanti student, and whether you are a teacher or a student.</li>
@@ -1353,7 +1361,7 @@ def privacy_page():
 <li><b>Other students and the public</b> cannot see your results. Ranks compare scores without showing other students’ names.</li>
 <li><b>Comments and own solutions</b> that you add to a question can be seen by other signed-in members with Premium, and by administrators.</li></ul>
 <h2>Services we rely on</h2>
-<p>We use <b>Google</b> for sign-in, <b>Supabase</b> to store accounts and results and to serve the question files, <b>Razorpay</b> to process payments <b>GitHub Pages</b> to host the website and <b>Cloudflare</b> to deliver it quickly and safely. These providers process data as needed to provide their service and under their own privacy policies.</p>
+<p>We use <b>Google</b> for sign-in, <b>Supabase</b> to store accounts and results and to serve the question files, <b>Razorpay</b> to process payments, <b>GitHub Pages</b> to host the website and <b>Cloudflare</b> to deliver it quickly and safely. These providers process data as needed to provide their service and under their own privacy policies.</p>
 <h2>Cookies and similar technologies</h2>
 <p>The website uses browser storage to keep you signed in and to remember your settings. It does not use advertising or tracking cookies at the moment. If that changes, this page will be updated first.</p>
 <h2>How long we keep data</h2>
@@ -1364,11 +1372,10 @@ def privacy_page():
 <p>You can ask us to correct or delete your account and data, or ask what we hold about you, by writing to {MAIL} from the email or Student ID you use. We will respond as soon as we reasonably can.</p>
 <h2>Changes</h2>
 <p>If we change this policy we will update the date above. Questions? See the <a href="../contact/">contact page</a>.</p>'''
-    return info_page('privacy', 'Privacy Policy | अंक-IT', 'Privacy policy', 'How अंक-IT Mathematics Dashboard collects, uses and protects your information, including sign-in, test results and payments.', inner)
+    return info_page('privacy', 'Privacy Policy | अंक-IT', 'Privacy policy', 'How अंक-IT Mathematics Dashboard collects, uses and protects your information, including sign-in, test results and payments.', inner, sub=f'What information we collect, why, who can see it and the choices you have.<small>Last updated: {UPDATED}</small>')
 
 def terms_page():
-    inner = f'''<p class="pg-lead">Last updated: {UPDATED}</p>
-<p>By signing in to or using अंक-IT Mathematics Dashboard (“the website”) you agree to these terms. If you do not agree, please do not use it.</p>
+    inner = f'''<p>By signing in to or using अंक-IT Mathematics Dashboard (“the website”) you agree to these terms. If you do not agree, please do not use it.</p>
 <h2>Using the website</h2>
 <ul><li>Sign in with your own account and keep it secure. Do not share your account.</li>
 <li>Give correct details. Teachers must use the school they actually teach at; the school is approved by an administrator.</li>
@@ -1392,11 +1399,10 @@ def terms_page():
 <p>These terms are governed by the laws of India.</p>
 <h2>Changes and contact</h2>
 <p>We may update these terms and will change the date above when we do. Questions? Write to {MAIL} or see the <a href="../contact/">contact page</a>. Our <a href="../privacy/">privacy policy</a> explains how we handle your information.</p>'''
-    return info_page('terms', 'Terms of Use | अंक-IT', 'Terms of use', 'Terms of use for अंक-IT Mathematics Dashboard: your account, the Free and Premium plans, payments, tests and results, content and acceptable use.', inner)
+    return info_page('terms', 'Terms of Use | अंक-IT', 'Terms of use', 'Terms of use for अंक-IT Mathematics Dashboard: your account, the Free and Premium plans, payments, tests and results, content and acceptable use.', inner, sub=f'The rules for using the website, its plans and its content.<small>Last updated: {UPDATED}</small>')
 
 def refund_page():
-    inner = f'''<p class="pg-lead">Last updated: {UPDATED}</p>
-<div class="know"><div><b>No refund once paid</b><span>When you buy a Premium membership and the payment goes through, the amount is not returned. Please decide before you pay.</span></div></div>
+    inner = f'''<div class="know"><div><b>No refund once paid</b><span>When you buy a Premium membership and the payment goes through, the amount is not returned. Please decide before you pay.</span></div></div>
 <h2>What this means</h2>
 <ul><li>Every payment for a plan on अंक-IT Mathematics Dashboard is final. We do not refund it, wholly or in part, whether you used the plan a lot, a little or not at all.</li>
 <li>We also do not refund if you change your mind, buy the wrong plan, forget to use it, or lose access because you broke the <a href="../terms/">terms of use</a>.</li>
@@ -1409,7 +1415,7 @@ def refund_page():
 <p>This is not a refund: it is fixing a mistake in the payment. If money left your account but your Premium did not start, write to us with the date, the amount and the payment reference you got from your bank or UPI app, and we will check it and set it right. Payments that fail are returned to your account by your bank or payment provider on their own schedule.</p>
 <h2>Contact</h2>
 <p>Questions about a payment? Write to {MAIL} or use the <a href="../contact/">contact page</a>. See also our <a href="../terms/">terms of use</a> and <a href="../privacy/">privacy policy</a>.</p>'''
-    return info_page('refund-policy', 'Refund Policy | अंक-IT', 'Refund Policy', 'Refund policy of अंक-IT Mathematics Dashboard: once a Premium payment goes through it is not refunded, so try the free plan first. Help if a payment fails.', inner)
+    return info_page('refund-policy', 'Refund Policy | अंक-IT', 'Refund Policy', 'Refund policy of अंक-IT Mathematics Dashboard: once a Premium payment goes through it is not refunded, so try the free plan first. Help if a payment fails.', inner, sub=f'A Premium payment is final. Please try the Free plan before you pay.<small>Last updated: {UPDATED}</small>')
 
 FAQ = [
  ('Is the Mathematics Dashboard free?', 'Yes, you can start free. Sign in with Google to practise every previous year question with its answer and solution, sit past papers and mock tests, and see your reports. PDFs of past papers with the answer key are free too. Premium adds the practice questions from books and sheets, DPPs and the Own DPP Maker, all handouts, PDFs with worked solutions, and your rank among all students.'),
@@ -1454,8 +1460,8 @@ def free_shell(html, *scripts):
 def free_page():
     """/free-paper: the list of the free papers. Each paper has its own address, /free-paper/<exam> (owner's order, 25 Dec 2026)."""
     crumbs = '<a href="./">Home</a> &rsaquo; <span aria-current="page">Free papers</span>'
-    body = (band(crumbs, 'Mathematics Exams - Without Login (NTA Style)')
-            + f'<main id="main" class="swrap fp-wrap"><p class="fp-lead">Choose an exam and take its latest maths paper as a real timed test. No login is needed, and you see your score and the full solutions as soon as you submit.</p>{free_tiles()}</main>')
+    body = (band(crumbs, 'Mathematics Exams - Without Login (NTA Style)', 'Take the latest maths paper of any exam as a real timed test. Your score and the full solutions follow as soon as you submit.')
+            + f'<main id="main" class="swrap fp-wrap">{free_tiles()}</main>')
     return free_shell(page('Free Maths Mock Test: Latest Papers | अंक-IT', 'Take the latest JEE Main, JEE Advanced, KCET, NDA, IAT, CBSE, ISC and CUET-UG maths paper as a free timed test. No login needed, and your score at once.', SITE + '/free-paper', body, 0))
 
 # ---------- Games (owner's order, 27 Dec 2026): free for everybody without a login, saving a score needs an account. /games = the games dashboard (every game and "Your scores");
@@ -1539,7 +1545,7 @@ GAMES = [{'slug': 'relay-race', 'name': 'Relay Race', 'text': 'A 4 × 100 m rela
          {'slug': 'tug-of-war', 'name': 'Tug of War', 'text': 'The first team with the correct answer pulls the rope. Pull the flag over your line to win.', 'tags': ('2 teams or 1 player', 'Smart board', 'Easy questions'), 'page': tug_page}]
 def games_page():
     cards = ''.join(f'<div class="gm-item"><a class="gm-game" href="/games/{g["slug"]}"><img src="/img/games/{g["slug"]}.webp?v={VER}" alt="" width="960" height="480"><span class="gm-gt"><b>{E(g["name"])}</b><span>{E(g["text"])}</span><small>{"".join(f"<i>{E(t)}</i>" for t in g["tags"])}</small><em>Play free &rarr;</em></span></a>{offline_btn(g)}</div>' for g in GAMES)
-    body = (band('<a href="/">Home</a> &rsaquo; <span aria-current="page">Games</span>', 'Maths Games')
+    body = (band('<a href="/">Home</a> &rsaquo; <span aria-current="page">Games</span>', 'Maths Games', 'Race, bat and pull with real exam questions, alone or with the whole class.')
             + f'<main id="main" class="swrap gm-wrap">{free_note()}<div class="gm-grid">{cards}<div class="gm-game gm-soon"><b>More games are coming</b><span>New games will appear here.</span></div></div>'
             + '<section class="gm-card"><h2>Your scores</h2><div data-scores=""></div></section></main>')
     return games_shell(page('Free Maths Games for Class 11 and 12 | अंक-IT', 'Free maths games for the classroom smart board and for home, with real CBSE, ISC, KCET and NDA questions. Play without a login; log in to save scores.', SITE + '/games', body, 0, [crumb_ld(('Home', '/'), ('Games', '/games'))]))
@@ -1712,16 +1718,12 @@ def papers_hub_page():
     desc = compose(f'{tot} maths question papers with answer keys and toughness: JEE Main, JEE Advanced, CUET-UG, CBSE Class 12, NDA, KCET, IAT and more.', 'Free to read and to save as a PDF.')
     def card(d):
         ps = [x for x in PAPERS if x['dir'] == d]; q = sum(x['q'] for x in ps); e = by[d]; av = sum(tough_score({**x, 'n': x['q']}) for x in ps) / len(ps)
-        return (f'<tr><td class="exn">{exlogo(e, "/", 38)}<a href="/exams/{d}/maths-pyps"><b>{E(e[1])}</b></a></td><td class="num">{len(ps)}</td><td class="nw">{papers_span(ps)}</td><td class="num">{q:,}</td>' + ''.join(f'<td class="num lc l{k[1]}">{round(100 * sum(x[k] for x in ps) / q)}%</td>' for k in LV) + f'<td class="num"><b>{av:.2f}</b>/3</td></tr>')
-    main = f"""<p class="pg-lead">{tot} past maths papers of {len(dirs)} exams. Choose an exam to see each of its papers with its levels and toughness; open a paper to read it with its answer key.</p>
-{tbl(['Exam', 'Papers', 'Years', 'Questions', LVH, 'Toughness'], ''.join(card(d) for d in dirs), '', (1, 3, 5))}
-<p class="pg-fine">L1 easy, L2 medium, L3 hard: the share of the questions of each level. Toughness is the average level of a paper's questions, from 1 (all easy) to 3 (all hard).</p>
-<h2>What is free and what needs an account</h2>
-<ul><li><b>Free, without a login:</b> reading a paper, sharing its link, saving it as a PDF with the answer key, and the solution of each single question.</li>
-<li><b>Free, with an account:</b> attempting any paper as a timed test with your score, rank and report. The newest paper of each exam can be <a href="/free-paper">attempted without an account</a>.</li>
-<li><b>Premium:</b> PDFs with full solutions, practice questions, DPPs and handouts.</li></ul>
+        return (f'<tr>{ex_cell(e, f"exams/{d}/maths-pyps")}{bar_cell("Papers", len(ps), len(ps), mxp)}<td class="nw" data-l="Years">{papers_span(ps)}</td><td class="num" data-l="Questions">{q:,}</td>{lv_cell({k: sum(x[k] for x in ps) for k in LV})}<td class="num nw" data-l="Toughness"><b>{av:.2f}/3</b></td>{go_cell(f"exams/{d}/maths-pyps", "Papers", E(e[1]) + ": previous year papers")}</tr>')
+    mxp = max(sum(x['dir'] == d for x in PAPERS) for d in dirs)
+    main = f"""{an_sec('exams', 'Choose an exam', 'Its page lists every paper with its levels and toughness; a paper opens on one page with its answer key.', an_tbl((('Exam', ''), ('Papers', 'an-w'), ('Years', 'nw'), ('Questions', 'num'), ('Levels', 'an-w'), ('Toughness', 'num'), ('', '')), ''.join(card(d) for d in dirs)) + '<p class="pg-fine">Toughness is the average level of the questions of a paper, from 1 (all easy) to 3 (all hard).</p>', LV_KEY)}
+{an_sec('free', 'What is free and what needs an account', 'Reading never needs a login.', '<ul class="fr-g"><li><b>No login</b><p>Read a paper, share its link, save it as a PDF with the answer key and see the solution of each question. The newest paper of each exam can be <a href="/free-paper">attempted as a test</a>.</p></li><li><b>Free account</b><p>Attempt any paper as a timed test, with your score, rank and report.</p></li><li><b>Premium</b><p>PDFs with full solutions, practice questions, DPPs and handouts.</p></li></ul>')}
 {related('/', ('free-paper', 'Take the latest paper of every exam, free'), ('maths-pyqs', 'Maths chapterwise previous year questions (PYQs)'), ('marking-scheme', 'Marking scheme of each exam'), ('exams', 'All exams we cover'))}"""
-    body = band('<a href="/">Home</a> &rsaquo; <span aria-current="page">Maths PYPs</span>', 'Maths Previous Year Papers (PYPs)') + '\n' + grid(main, 1, None)
+    body = band('<a href="/">Home</a> &rsaquo; <span aria-current="page">Maths PYPs</span>', 'Maths Previous Year Papers (PYPs)', 'Every past maths paper on one page: read it, share it, save it as a PDF or take it as a test.', ((tot, 'past papers'), (len(dirs), 'exams'), (f'{sum(x["q"] for x in PAPERS):,}', 'questions'), (papers_span(PAPERS), 'years'))) + '\n' + grid(main, 1, None)
     ld = [crumb_ld(('Home', '/'), ('Maths PYPs', '/maths-pyps')), {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': title, 'url': f'{SITE}/maths-pyps', 'description': desc, 'inLanguage': LANG}]
     return page(title, desc, f'{SITE}/maths-pyps', body, 1, ld, wide=True)
 
