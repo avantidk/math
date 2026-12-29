@@ -379,7 +379,7 @@ def header(depth, up=None):
     # Resources menu: five items (owner's order, 28 Dec 2026, v1274). One icon, one name, one short line each: never a second line of text.
     def ritem(href, title, sub, cls_, ico): return f'<a role="menuitem" class="rm rm-{cls_}" href="{up}{href}"><i aria-hidden="true">{svg(ico, 20)}</i><span><b>{E(title)}</b><small>{E(sub)}</small></span></a>'
     res_panel = ('<div class="sh-panel" role="menu"><div class="pn-in pn-res">'
-                 + ritem('maths', 'Math Chapterwise Previous Year Questions (PYQs)', 'Analysis of each chapter, exam by exam', 'ch', '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>')
+                 + ritem('maths-pyqs', 'Math Chapterwise Previous Year Questions (PYQs)', 'Choose an exam, then a chapter', 'ch', '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>')
                  + ritem('math-pyps', 'Math Previous Year Papers (PYPs)', 'Each paper: levels, toughness, answer key', 'pp', PDF_PATH)
                  + ritem('syllabus/', 'Math Syllabus', 'Chapters and topics of each exam', 'sy', '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5zM19 19v2H6M9 8h6M9 12h6"/>')
                  + ritem('marking-scheme/', 'Marking Scheme', 'Marks and negative marking of each exam', 'ms', '<path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8.5 12.5l2.5 2.5 4.5-5"/>')
@@ -406,7 +406,7 @@ def footer(depth, up=None, share=False):
     return f"""<footer class="sf"><div class="swrap">
 <div class="sf-grid">
 <div><img src="{up}img/ankit-logo-dark-sm.png?v={VER}" alt="अंक-IT Mathematics Dashboard logo" width="139" height="52"><p>Math practice for Class 11 and 12 and for JEE, KCET, NDA and IAT: a {BANK_N} question bank with full solutions, past papers from 2000, DPPs, handwritten handouts and NTA-style online tests.</p><p class="sf-h sf-fh">Follow us</p>{social_row('soc soc-foot')}{SHARE_FOOT if share else ''}</div>
-<div><p class="sf-h">Explore</p><ul><li><a href="{up}maths">Chapterwise previous year questions (PYQs)</a></li><li><a href="{up}math-pyps">Previous year papers (PYPs)</a></li><li><a href="{up}syllabus/">Math syllabus</a></li><li><a href="{up}marking-scheme/">Marking scheme</a></li><li><a href="{up}chapter-weightage/">Chapter weightage</a></li><li><a href="{up}exams/">All exams</a></li><li><a href="{up}games/">Maths games</a></li><li><a href="{up}resources/important-exams/">Important exams after Class 12</a></li><li><a href="{a("#features")}">Feature overview</a></li><li><a href="{a("#plans")}">Plans and pricing</a></li><li><a href="{a("#faq")}">Common questions</a></li></ul></div>
+<div><p class="sf-h">Explore</p><ul><li><a href="{up}maths-pyqs">Chapterwise previous year questions (PYQs)</a></li><li><a href="{up}math-pyps">Previous year papers (PYPs)</a></li><li><a href="{up}syllabus/">Math syllabus</a></li><li><a href="{up}marking-scheme/">Marking scheme</a></li><li><a href="{up}chapter-weightage/">Chapter weightage</a></li><li><a href="{up}exams/">All exams</a></li><li><a href="{up}games/">Maths games</a></li><li><a href="{up}resources/important-exams/">Important exams after Class 12</a></li><li><a href="{a("#features")}">Feature overview</a></li><li><a href="{a("#plans")}">Plans and pricing</a></li><li><a href="{a("#faq")}">Common questions</a></li></ul></div>
 <div><p class="sf-h">Company</p><ul><li><a href="{up}about/">About us</a></li><li><a href="{up}contact/">Contact us</a></li><li><a href="{up}privacy/">Privacy policy</a></li><li><a href="{up}terms/">Terms of use</a></li><li><a href="{up}refund-policy/">Refund policy</a></li></ul></div>
 </div>
 <div class="sf-base"><span>&copy; 2026 अंक-IT Mathematics Dashboard</span><span>JEE Main · JEE Advanced · KCET · NDA · IAT · CUET-UG</span></div>
@@ -445,7 +445,7 @@ def cta(depth, text, cur=None, exam=None):
         if papers_of(exam[0]): pool.append((papers_url(exam), f'{exam[1]}: previous year papers (PYPs)', 'Every paper with its levels, toughness and answer key.', 'list'))
         pool.append((f'{xdir(exam)}/marking-scheme', f'{exam[1]}: marking scheme', 'Marks, negative marking and sections, year by year.', 'cap'))
     pool += [('chapter-weightage/', 'Chapter weightage', 'Which chapters and topics are asked the most.', 'chart'),
-             ('maths', 'Math chapterwise previous year questions (PYQs)', f'{len(CH)} chapters and {D["tot_sub"]} subtopics, with question counts.', 'list'),
+             ('maths-pyqs', 'Math chapterwise previous year questions (PYQs)', 'Choose an exam, then a chapter, a year or a topic.', 'list'), ('maths', 'Math analysis: chapters and exams', f'{len(CH)} chapters and {D["tot_sub"]} subtopics, with question counts.', 'chart'),
              ('exams/', 'All exams we cover', 'JEE Main, JEE Advanced, KCET, NDA, IAT and more.', 'cap'),
              ('exams/jee-main/', 'JEE Main: Basic Info', 'Dates, safe scores, pattern, fees, seats and colleges.', 'book'),
              ('exams/kcet/', 'KCET: Basic Info', 'Dates, safe scores, pattern, seat matrix and colleges.', 'book'),
@@ -562,7 +562,7 @@ def chapter_page(i, c):
     legacy = [(f'{exlogo(e, "/", 24)}{E(e[1])}', STATS[e[0]]['chapters'].get(c['code'], {}).get('by_year', {})) for e in CH_EXAMS if (e in have or e in EXAMS) and STATS[e[0]]['last'] < 2013]
     trend = '<h2 id="years">Year-wise trend</h2><p>Questions per year from this chapter in every exam. Darker cells mean more questions that year.</p>' + (heat(modern, 2013, Y1) if modern else '')
     if legacy: trend += '<p class="pg-fine">Earlier exams, before 2013:</p>' + heat(legacy, 2000, 2012)
-    crumbs, bc = trail(('Math PYQs', 'maths'), (name, f'maths/{slug(c)}'))
+    crumbs, bc = trail(('Math analysis', 'maths'), (name, f'maths/{slug(c)}'))
     total = len(chapter_list(c)['r'])
     main = f"""<p class="pg-lead">Class {cl} · Chapter {n} of {len(CH)} · {len(c["subs"])} subtopics</p>
 <p>{E(INTRO[n])}</p>
@@ -575,7 +575,7 @@ def chapter_page(i, c):
 {by_exam}
 {topic_heat(c)}
 {trend}
-{related('/', ('maths', 'All chapters and exams (PYQs)'), ('math-pyps', 'Math previous year papers (PYPs)'), ('chapter-weightage/', 'Chapter weightage'), ('exams/jee-main', 'JEE Main: Basic Info'))}
+{related('/', ('maths', 'Analysis of all chapters and exams'), ('maths-pyqs', 'Math chapterwise previous year questions (PYQs)'), ('math-pyps', 'Math previous year papers (PYPs)'), ('chapter-weightage/', 'Chapter weightage'), ('exams/jee-main', 'JEE Main: Basic Info'))}
 {cta(2, f"Solve {name} questions chapter-wise with full solutions, take NTA-style online tests and see your rank. The question bank, previous-year papers, DPPs and handouts are inside after you sign in.")}
 <nav class="pg-pn" aria-label="Chapters">{links}</nav>"""
     body = band(crumbs, f'{E(name)}: Chapter Analysis') + '\n' + grid(main, 2)
@@ -584,35 +584,50 @@ def chapter_page(i, c):
            'inLanguage': LANG, 'isPartOf': {'@type': 'WebSite', 'name': 'अंक-IT Mathematics Dashboard', 'url': SITE + '/'}}]
     return page(title, desc, url(c), body, 2, ld, wide=True)
 
-def hub_page():
-    """/maths: "Math Chapterwise Previous Year Questions (PYQs)" (owner's order, 29 Dec 2026, v1278; /math-pyqs in v1276 and v1277, which now leads here): the chapter analysis of every exam and of every chapter in ONE page; the old page /resources/questions-analysis leads here."""
-    title = pick_title('JEE Maths Chapter Wise PYQs: Class 11 & 12')
-    desc = compose(f'Maths previous-year questions chapter by chapter: all {len(CH)} chapters of Class 11 and 12 with counts and levels, for JEE Main, Advanced and {len(CH_EXAMS) - 2} more exams.', 'Free on अंक-IT.')
-    crumbs = '<a href="/">Home</a> &rsaquo; <span aria-current="page">Math PYQs</span>'
-    total = sum(STATS[e[0]]['questions'] for e in CH_EXAMS)
-    ex = ''.join(f'<tr><td class="exn">{exlogo(e, "/", 38)}<a href="/{pyqs_url(e)}">{E(e[1])}</a></td><td class="num">{STATS[e[0]]["questions"]:,}</td>{lvcells(STATS[e[0]]["by_level"])}<td>{yr_span(STATS[e[0]])}</td><td class="num">{STATS[e[0]]["papers"]}</td></tr>' for e in CH_EXAMS)
+def analysis_hub():
+    """/maths, opened by "Resources" in the top bar (owner's order, 29 Dec 2026, v1279): ONLY the names of all chapters, the exams and the links to every analysis page. No question lists here: those start at /maths-pyqs."""
+    title = pick_title('Maths Chapter Analysis: All Chapters, All Exams')
+    desc = compose(f'Analysis of all {len(CH)} maths chapters of Class 11 and 12: how many questions {len(CH_EXAMS)} exams asked, with subtopics, levels and year-wise trends.', 'Free on अंक-IT.')
+    crumbs, bc = trail(('Math analysis', 'maths'))
+    n = lambda e, c: STATS[e[0]]['chapters'].get(c['code'], {}).get('questions', 0)
+    mx = {e[2]: max(n(e, c) for c in CH) for e in CH_EXAMS}
+    th = ''.join(f'<th scope="col">{exlogo(e, "/", 26)}<br>{E(e[1].replace(" Class 12", ""))}</th>' for e in CH_EXAMS)
     def row(c):
-        ds = [STATS[e[0]]['chapters'][c['code']] for e in CH_EXAMS if c['code'] in STATS[e[0]]['chapters']]; lv = {k: sum(d['by_level'][k] for d in ds) for k in LV}
-        one = lambda k: STATS[k]['chapters'].get(c['code'], {}).get('questions', 0)
-        return f'<tr><td><a href="/{pyqs_url(EXAMS[0], c["code"])}"><b>{E(short(c))}</b></a></td><td class="num"><b>{sum(d["questions"] for d in ds):,}</b></td><td class="num">{one("JEE Main")}</td><td class="num">{f'<a href="/{pyqs_url(EXAMS[1], c["code"])}">{one("JEE Advanced")}</a>' if one("JEE Advanced") else 0}</td>{lvcells(lv)}<td class="nw"><a href="/maths/{slug(c)}">Analysis &rsaquo;</a></td></tr>'
-    chs = ''.join(f'<h3 id="class-{k}">Class {k}</h3>' + tbl(['Chapter', 'Questions', 'JEE Main', 'JEE Adv.', LVH, 'Analysis'], ''.join(row(c) for c in CH if cls(c) == k), '', (1, 2, 3)) for k in ('11', '12'))
-    oos = ', '.join(E(n) for _, n in OOS)
-    main = f"""<p class="pg-lead">{total:,} previous-year math questions of {len(CH_EXAMS)} exams, sorted into chapters. Choose an exam or a chapter to read its questions, each with its answer and solution.</p>
-<nav class="qlinks" aria-label="On this page"><a href="#exams">By exam</a><a href="#chapters">By chapter</a><a href="#class-11">Class 11</a><a href="#class-12">Class 12</a><a href="/chapter-weightage/">Chapter weightage chart</a></nav>
-<h2 id="exams">Choose an exam</h2>
-<p>Each exam has its own page with all its questions. Choose a chapter, a year, a topic or a level there.</p>
-{tbl(['Exam', 'Questions', LVH, 'Years', 'Papers'], ex, '', (1, 4))}
-<h2 id="chapters">Choose a chapter</h2>
-<p>Click a chapter for its JEE Main questions, the number under “JEE Adv.” for its JEE Advanced questions, or “Analysis” for its subtopics, exams, levels and year-wise trend. The first number counts the questions of all {len(CH_EXAMS)} exams.</p>
+        return (f'<tr><th scope="row"><a href="/maths/{slug(c)}">{E(short(c))}</a></th>' + ''.join((lambda v: f'<td class="h{0 if not v else min(4, 1 + int(3.999 * v / mx[e[2]]))}">{v or "&middot;"}</td>')(n(e, c)) for e in CH_EXAMS)
+                + f'<td class="tot">{sum(n(e, c) for e in CH_EXAMS):,}</td></tr>')
+    chs = ''.join(f'<h3 id="class-{k}">Class {k}</h3><div class="pg-table yr"><table class="heat heat-t"><thead><tr><th scope="col">Chapter</th>{th}<th scope="col" class="tot">All</th></tr></thead><tbody>{"".join(row(c) for c in CH if cls(c) == k)}</tbody></table></div>' for k in ('11', '12'))
+    ex = ''.join(f'<tr><td class="exn">{exlogo(e, "/", 38)}<a href="/{papers_url(e).strip("/")}#years">{E(e[1])}</a></td><td class="num">{STATS[e[0]]["papers"]}</td><td>{yr_span(STATS[e[0]])}</td><td class="num">{STATS[e[0]]["questions"]:,}</td>{lvcells(STATS[e[0]]["by_level"])}</tr>' for e in CH_EXAMS)
+    more = ''.join(f'<li><a href="/chapter-weightage{a}">{t}</a><span>{x}</span></li>' for a, t, x in (
+        ('', 'Chapter weightage', 'The most asked chapters of JEE Main and JEE Advanced as a chart.'), ('#priority', 'Which chapters to study first', 'Every chapter with its priority.'),
+        ('#topics', 'Most asked topics', 'The subtopics that come again and again.'), ('#question-counts', 'Questions per exam and year', 'How many questions of each year we hold.')))
+    main = f"""<p class="pg-lead">Every analysis in one place: {len(CH)} chapters and {len(CH_EXAMS)} exams.</p>
+<nav class="qlinks" aria-label="On this page"><a href="#chapters">Chapters</a><a href="#exams">Exams</a><a href="#more">Weightage and topics</a></nav>
+<h2 id="chapters">Analysis of each chapter</h2>
+<p>Open a chapter for its subtopics, levels and year-wise trend. The numbers are its past-paper questions in each exam; a darker cell means that the exam asks the chapter more often.</p>
 {chs}
-<p class="pg-fine">L1 easy, L2 medium, L3 hard. {oos} are no longer in the JEE syllabus: their questions are on the pages of the exams that ask them.</p>
-<h2>More about the chapters</h2>
-<ul class="pg-chlist exam-list"><li><a href="/chapter-weightage/">Chapter weightage</a><span>The most asked chapters and topics of JEE Main and JEE Advanced, and what to study first.</span></li><li><a href="/most-important/jee-main/">Most important questions</a><span>The questions that came again in several papers.</span></li></ul>
-{cta(1, "Choose a chapter, practise previous-year questions with solutions, and take online tests. Starting is free.", cur='maths')}"""
-    body = band(crumbs, "Math Chapterwise Previous Year Questions (PYQs)") + '\n' + grid(main, 1)
-    ld = [{'@context': 'https://schema.org', '@type': 'ItemList', 'name': 'Math chapters', 'itemListElement': [
-            {'@type': 'ListItem', 'position': k + 1, 'name': short(c), 'url': url(c)} for k, c in enumerate(CH)]}]
-    return page(title, desc, f'{SITE}/maths', body, 1, ld, wide=True)
+<h2 id="exams">Analysis of each exam</h2>
+<p>Open an exam to see how its papers changed from year to year.</p>
+{tbl(['Exam', 'Papers', 'Years', 'Questions', LVH], ex, '', (1, 3))}
+<p class="pg-fine">L1 easy, L2 medium, L3 hard.</p>
+<h2 id="more">Weightage and topics</h2>
+<ul class="pg-chlist exam-list">{more}</ul>"""
+    ld = [bc, {'@context': 'https://schema.org', '@type': 'ItemList', 'name': 'Math chapters', 'itemListElement': [{'@type': 'ListItem', 'position': k + 1, 'name': short(c), 'url': url(c)} for k, c in enumerate(CH)]}]
+    return page(title, desc, f'{SITE}/maths', band(crumbs, 'Math Analysis: Chapters and Exams') + '\n' + grid(main, 1), 1, ld, wide=True)
+
+def pyqs_hub():
+    """/maths-pyqs: "Math Chapterwise Previous Year Questions (PYQs)" (owner's order, 29 Dec 2026, v1279): like /math-pyps the student ONLY chooses an exam here, never a chapter; the chapter is chosen on the exam's page."""
+    title = pick_title('Maths Chapterwise PYQs with Solutions, All Exams')
+    total = sum(STATS[e[0]]['questions'] for e in CH_EXAMS)
+    desc = compose(f'{total:,} maths previous-year questions with solutions, chapter by chapter: JEE Main, JEE Advanced, CUET-UG, CBSE, ISC, NDA, KCET, IAT and more.', 'Free on अंक-IT.')
+    crumbs, bc = trail(('Math PYQs', 'maths-pyqs'))
+    ex = ''.join(f'<tr><td class="exn">{exlogo(e, "/", 38)}<a href="/{pyqs_url(e)}"><b>{E(e[1])}</b></a></td><td class="num">{STATS[e[0]]["questions"]:,}</td><td class="nw">{yr_span(STATS[e[0]])}</td><td class="num">{STATS[e[0]]["papers"]}</td>{lvcells(STATS[e[0]]["by_level"])}</tr>' for e in CH_EXAMS)
+    main = f"""<p class="pg-lead">{total:,} past-paper maths questions of {len(CH_EXAMS)} exams, each with its answer and solution. Choose an exam; its page lets you pick the chapter, the year, the topic and the level.</p>
+{tbl(['Exam', 'Questions', 'Years', 'Papers', LVH], ex, '', (1, 3))}
+<p class="pg-fine">L1 easy, L2 medium, L3 hard: the number of questions of each level.</p>
+{related('/', ('math-pyps', 'Math previous year papers (PYPs)'), ('maths', 'Math analysis: chapters and exams'), ('syllabus', 'Math syllabus of each exam'), ('exams', 'All exams we cover'))}"""
+    ld = [bc, {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': title, 'url': f'{SITE}/maths-pyqs', 'description': desc, 'inLanguage': LANG}]
+    body = re.sub(r'<div class="side-box"><p class="side-title">Popular chapters</p>.*?</div>', '', grid(main, 1), flags=re.S)   # no chapter names on this page, not even in the sidebar
+    return page(title, desc, f'{SITE}/maths-pyqs', band(crumbs, 'Math Chapterwise Previous Year Questions (PYQs)') + '\n' + body, 1, ld, wide=True)
 
 # ---------- exam pages ----------
 # ---------- exam guide pages: /exams/<exam>/about/ ----------
@@ -1009,7 +1024,7 @@ def syllabus_hub():
 <ul><li><b>JEE Main and JEE Advanced</b> have nearly the same chapters. JEE Advanced also asks planes, tangents and normals and a few older topics that JEE Main has dropped.</li>
 <li><b>KCET, NDA, IAT and CUET-UG</b> follow the NCERT chapters of the boards, so preparing for CBSE covers most of them.</li>
 <li><b>IIT JAM</b> is for graduates and has a syllabus of its own.</li></ul>
-{related('/', ('maths', 'Math chapterwise previous year questions (PYQs)'), ('marking-scheme', 'Marking scheme of each exam'), ('chapter-weightage', 'Chapter weightage'), ('exams', 'All exams we cover'))}
+{related('/', ('maths-pyqs', 'Math chapterwise previous year questions (PYQs)'), ('marking-scheme', 'Marking scheme of each exam'), ('chapter-weightage', 'Chapter weightage'), ('exams', 'All exams we cover'))}
 {cta(1, '', cur='syllabus/')}"""
     return page(title, desc, f'{SITE}/syllabus', band('<a href="/">Home</a> &rsaquo; <span aria-current="page">Math syllabus</span>', 'Math Syllabus of Each Exam') + '\n' + grid(main, 1), 1, wide=True, jsonld=[crumb_ld(('Home', '/'), ('Math syllabus', '/syllabus'))])
 
@@ -1648,7 +1663,7 @@ def home_block():
 <h3 class="chc-h">Class 12 <small>{sum(1 for c in CH if cls(c) == "12")} chapters</small></h3><div class="chc-grid">{c12}</div>
 <h3 class="chc-h">Out of syllabus <small>no longer in the current JEE syllabus, but still in the question bank</small></h3><div class="chc-grid">{oos}</div>
 <p class="chp-note"><a class="sb sb-line" href="maths">See all chapters with question counts</a></p></div></section>
-<section class="sec" id="exams"><div class="swrap"><div class="sec-head"><span class="kick">Exams</span><h2>Built for the exams you are preparing for</h2><p>{sum(STATS[e[0]]["questions"] for e in CH_EXAMS):,} previous-year math questions, paper by paper. Open an exam to see its questions by chapter and year.</p></div><div class="exc-grid">{exam_cards}</div><p class="home-more"><a href="exams/#dates">All exam dates and countdowns</a> &middot; <a href="/math-pyps">Previous year papers with answer key (PDF)</a> &middot; <a href="/maths">Chapterwise previous year questions</a> &middot; <a href="resources/important-exams/">Important exams after Class 12</a> &middot; <a href="exams/cuet-ug">CUET-UG guide</a></p></div></section>
+<section class="sec" id="exams"><div class="swrap"><div class="sec-head"><span class="kick">Exams</span><h2>Built for the exams you are preparing for</h2><p>{sum(STATS[e[0]]["questions"] for e in CH_EXAMS):,} previous-year math questions, paper by paper. Open an exam to see its questions by chapter and year.</p></div><div class="exc-grid">{exam_cards}</div><p class="home-more"><a href="exams/#dates">All exam dates and countdowns</a> &middot; <a href="/math-pyps">Previous year papers with answer key (PDF)</a> &middot; <a href="/maths-pyqs">Chapterwise previous year questions</a> &middot; <a href="resources/important-exams/">Important exams after Class 12</a> &middot; <a href="exams/cuet-ug">CUET-UG guide</a></p></div></section>
 <section class="sec sec-alt" id="teachers"><div class="swrap split"><div><span class="kick">For teachers</span><h2>Set a test in minutes. See every result.</h2><p>Build an online test from the question bank, share one link with your class and get a ranked report the moment students finish.</p>
 <ul class="ticks">{tick(['Create tests from DPPs, PYQs or your own selection', 'One link for the whole class, with an exam window', 'Ranks, averages and question-wise analysis', 'Students register themselves and choose your school'])}</ul>
 <a class="sb sb-pri when-out" data-login href="#login" rel="nofollow">Login as a teacher</a><a class="sb sb-pri when-in" href="dashboard">Go to my dashboard</a></div>
@@ -1800,14 +1815,14 @@ def papers_hub_page():
 <ul><li><b>Free, without a login:</b> reading a paper, sharing its link, saving it as a PDF with the answer key, and the solution of each single question.</li>
 <li><b>Free, with an account:</b> attempting any paper as a timed test with your score, rank and report. The newest paper of each exam can be <a href="/free-paper">attempted without an account</a>.</li>
 <li><b>Premium:</b> PDFs with full solutions, practice questions, DPPs and handouts.</li></ul>
-{related('/', ('free-paper', 'Take the latest paper of every exam, free'), ('maths', 'Math chapterwise previous year questions (PYQs)'), ('marking-scheme', 'Marking scheme of each exam'), ('exams', 'All exams we cover'))}"""
+{related('/', ('free-paper', 'Take the latest paper of every exam, free'), ('maths-pyqs', 'Math chapterwise previous year questions (PYQs)'), ('marking-scheme', 'Marking scheme of each exam'), ('exams', 'All exams we cover'))}"""
     body = band('<a href="/">Home</a> &rsaquo; <span aria-current="page">Math PYPs</span>', 'Math Previous Year Papers (PYPs)') + '\n' + grid(main, 1, None)
     ld = [crumb_ld(('Home', '/'), ('Math PYPs', '/math-pyps')), {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': title, 'url': f'{SITE}/math-pyps', 'description': desc, 'inLanguage': LANG}]
     return page(title, desc, f'{SITE}/math-pyps', body, 1, ld, wide=True)
 
 def sitemap():
     one = lambda p, w: (f'{SITE}/{p}', w); EX = [e for e in ALL_EXAMS if e not in CH_EXAMS] + CH_EXAMS
-    urls = [(SITE + '/', '1.0'), one('exams', '0.9'), one('maths', '0.9'), one('math-pyps', '0.9'), one('syllabus', '0.8'), one('marking-scheme', '0.8'), one('chapter-weightage', '0.9'), one('free-paper', '0.8'), one('games', '0.8'), one('resources/important-exams', '0.8')]
+    urls = [(SITE + '/', '1.0'), one('exams', '0.9'), one('maths', '0.9'), one('maths-pyqs', '0.9'), one('math-pyps', '0.9'), one('syllabus', '0.8'), one('marking-scheme', '0.8'), one('chapter-weightage', '0.9'), one('free-paper', '0.8'), one('games', '0.8'), one('resources/important-exams', '0.8')]
     urls += [one(f'games/{g["slug"]}', '0.8') for g in GAMES] + [one(f'free-paper/{f["slug"]}', '0.8') for f in FREE] + [(url(c), '0.8') for c in CH]
     for e in EX + [JAM]:   # the five pages of each exam (its math-pyps page stands in the sitemap of its papers), then its chapters
         if e in ALL_EXAMS: urls.append((exam_url(e), '0.9'))
@@ -1889,7 +1904,7 @@ def write(path, text, keep=False):
 def old_addresses():
     """Every address the site ever had leads straight to its page of today (never through a second old one)."""
     def go(old, to, name, alt=None): write(old + '.html', redirect_page(to, 1, name, alt))
-    for old in ('math-pyqs', 'jee-maths', OLD_ANA): go(old, 'maths', 'Math PYQs')
+    go('math-pyqs', 'maths-pyqs', 'Math PYQs'); go('jee-maths', 'maths', 'Math Analysis'); go(OLD_ANA, 'maths', 'Math Analysis')
     for c in CH: go(f'math-pyqs/{slug(c)}', pyqs_url(EXAMS[0], c['code']), f'{short(c)} PYQs', f'{CH_SHORT.get(c["code"], short(c))} PYQs')   # one page per chapter for all exams, only in v1277
     go('question-papers', 'math-pyps', 'Math PYPs'); go('resources/paper-wise-analysis', 'math-pyps', 'Math PYPs')
     for old, sec, name in (('syllabus-priority', 'priority', 'Syllabus Priority'), ('question-counts', 'question-counts', 'Question Counts'), ('chapter-wise-count', 'chapter-count', 'Chapter-wise Count')): go(old, f'chapter-weightage#{sec}', name)   # sections of /chapter-weightage since v1223
@@ -1917,7 +1932,7 @@ def main():
     for i, c in enumerate(CH):
         write(f'maths/{slug(c)}/index.html', maths_shell(chapter_page(i, c)))
         write(f'jee-maths/{slug(c)}/index.html', redirect_page(f'maths/{slug(c)}/', 2, f'Math: {short(c)}'))   # the old address keeps working
-    write('maths.html', hub_page())
+    write('maths.html', analysis_hub()); write('maths-pyqs.html', pyqs_hub())
     if PAPERS: write('math-pyps.html', papers_hub_page())   # the papers themselves and the lists /exams/<exam>/math-pyps: build_papers.py
     write('chapter-weightage/index.html', weightage_page())
     write('404.html', not_found_page())
@@ -1936,7 +1951,7 @@ def main():
     for slug_, fn in (('about', about_page), ('contact', contact_page), ('privacy', privacy_page), ('terms', terms_page), ('refund-policy', refund_page)): write(f'{slug_}/index.html', fn())
     # folders that have no page of their own get one that sends the visitor on: without it GitHub answers /resources with a redirect to /resources/,
     # Cloudflare's slash rule serves /resources for that again, and the browser loops ("too many redirects")
-    for folder, to, name in (('resources', 'maths', 'Resources'), ('most-important', 'most-important/jee-main/', 'Most Important Questions'), ('q', 'maths', 'Math Questions'), ('qb', 'dashboard', 'Question Bank')):
+    for folder, to, name in (('resources', 'maths', 'Resources'), ('most-important', 'most-important/jee-main/', 'Most Important Questions'), ('q', 'maths-pyqs', 'Math Questions'), ('qb', 'dashboard', 'Question Bank')):
         write(f'{folder}/index.html', redirect_page(to, 1, name))
     write('free-paper.html', free_page())
     write('games.html', games_page())

@@ -478,7 +478,7 @@ def build(work, qid, man=None):
     pp = B.paper_path(r) if is_pyq else ''
     where_h = f'<a href="/{pp}">{E(paper_name(r))}</a>, Q{E(str(r["qno"]) + isc_part(qid))}' if pp else E(where)   # the paper's own page
     paper_btn = f'<a class="sb sb-pri sb-lg qp-alt" href="/{pp}">See the whole paper</a>' if pp else ''
-    crumbs = f'<a href="../../">Home</a> &rsaquo; <a href="/maths">Math PYQs</a> &rsaquo; <a href="/{ch_path}">{E(c["name"])}</a>'
+    crumbs = f'<a href="../../">Home</a> &rsaquo; <a href="/maths">Math chapters</a> &rsaquo; <a href="/{ch_path}">{E(c["name"])}</a>'
     dash_label = 'Open this exact question in your dashboard'
     dash_btns = (f'<a class="sb sb-gold sb-lg when-in" href="../../dashboard#d/q/{E(qid)}">{dash_label}</a>'
                  f'<a class="sb sb-gold sb-lg when-out" data-login data-next="#d/q/{E(qid)}" href="../../?login=1" rel="nofollow">{dash_label}</a>')
@@ -518,7 +518,7 @@ def build(work, qid, man=None):
 </main>{side}</div>'''
     ld = [{'@context': 'https://schema.org', '@type': 'WebPage', 'name': title, 'url': cu, 'description': desc, 'inLanguage': B.LANG, 'isPartOf': {'@type': 'WebSite', 'name': 'अंक-IT Mathematics Dashboard', 'url': B.SITE + '/'}},
           {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u} for i, (n, u) in enumerate(
-              [('Home', B.SITE + '/'), ('Math PYQs', B.SITE + '/maths'), (c['name'], f'{B.SITE}/{ch_path}'), (f'{exam_h} Q{r["qno"]}', cu)])]}]
+              [('Home', B.SITE + '/'), ('Math chapters', B.SITE + '/maths'), (c['name'], f'{B.SITE}/{ch_path}'), (f'{exam_h} Q{r["qno"]}', cu)])]}]
     out = lean_page(title, desc, canon_u, body, ld, not INDEX, widget=widget)
     B.write(f'q/{slug}/index.html', out, keep=True)
     print('wrote', f'q/{slug}/index.html', '|', title, '|', len(desc), 'char description', '| figures:', ', '.join(figs) or 'none')

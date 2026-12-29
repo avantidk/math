@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://unkganit.com/</loc><lastmod>2026-12-28</lastmod><priority>1.0</priority></url>
-<url><loc>https://unkganit.com/exams</loc><lastmod>2026-12-28</lastmod><priority>0.9</priority></url>
+<url><loc>https://unkganit.com/exams</loc><lastmod>2026-12-29</lastmod><priority>0.9</priority></url>
 <url><loc>https://unkganit.com/maths</loc><lastmod>2026-12-29</lastmod><priority>0.9</priority></url>
+<url><loc>https://unkganit.com/maths-pyqs</loc><lastmod>2026-12-29</lastmod><priority>0.9</priority></url>
 <url><loc>https://unkganit.com/math-pyps</loc><lastmod>2026-12-28</lastmod><priority>0.9</priority></url>
-<url><loc>https://unkganit.com/syllabus</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
-<url><loc>https://unkganit.com/marking-scheme</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
-<url><loc>https://unkganit.com/chapter-weightage</loc><lastmod>2026-12-28</lastmod><priority>0.9</priority></url>
+<url><loc>https://unkganit.com/syllabus</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+<url><loc>https://unkganit.com/marking-scheme</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+<url><loc>https://unkganit.com/chapter-weightage</loc><lastmod>2026-12-29</lastmod><priority>0.9</priority></url>
 <url><loc>https://unkganit.com/free-paper</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
 <url><loc>https://unkganit.com/games</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
 <url><loc>https://unkganit.com/resources/important-exams</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
@@ -86,11 +87,11 @@
 <url><loc>https://unkganit.com/exams/isc/math-pyqs</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
 <url><loc>https://unkganit.com/exams/isc/syllabus</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
 <url><loc>https://unkganit.com/exams/isc/marking-scheme</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
-<url><loc>https://unkganit.com/exams/iit-jam/syllabus</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
-<url><loc>https://unkganit.com/exams/iit-jam/marking-scheme</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
-<url><loc>https://unkganit.com/about</loc><lastmod>2026-12-28</lastmod><priority>0.3</priority></url>
-<url><loc>https://unkganit.com/contact</loc><lastmod>2026-12-28</lastmod><priority>0.3</priority></url>
-<url><loc>https://unkganit.com/privacy</loc><lastmod>2026-12-28</lastmod><priority>0.3</priority></url>
-<url><loc>https://unkganit.com/terms</loc><lastmod>2026-12-28</lastmod><priority>0.3</priority></url>
-<url><loc>https://unkganit.com/refund-policy</loc><lastmod>2026-12-28</lastmod><priority>0.3</priority></url>
+<url><loc>https://unkganit.com/exams/iit-jam/syllabus</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+<url><loc>https://unkganit.com/exams/iit-jam/marking-scheme</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+<url><loc>https://unkganit.com/about</loc><lastmod>2026-12-29</lastmod><priority>0.3</priority></url>
+<url><loc>https://unkganit.com/contact</loc><lastmod>2026-12-29</lastmod><priority>0.3</priority></url>
+<url><loc>https://unkganit.com/privacy</loc><lastmod>2026-12-29</lastmod><priority>0.3</priority></url>
+<url><loc>https://unkganit.com/terms</loc><lastmod>2026-12-29</lastmod><priority>0.3</priority></url>
+<url><loc>https://unkganit.com/refund-policy</loc><lastmod>2026-12-29</lastmod><priority>0.3</priority></url>
 </urlset>

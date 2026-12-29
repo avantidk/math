@@ -99,7 +99,7 @@
         if (base === '/' ) return;
         var rel = a.parentNode.classList.contains('rel');   /* .rel = Resources: its pages have several addresses; /exams/<exam> (Basic Info) belongs to Exams */
         var sub = /^\/exams\/[a-z-]+\/(math-py|syllabus|marking-scheme)/.test(path);
-        if (path === base || (path.indexOf(base + '/') === 0 && !sub) || (rel && (sub || /^\/(resources|maths|math-pyqs|math-pyps|syllabus|marking-scheme|chapter-weightage)(\/|$)|^\/[a-z-]+\/maths-/.test(path)))) mark(a);
+        if (path === base || (path.indexOf(base + '/') === 0 && !sub) || (rel && (sub || /^\/(resources|maths|maths-pyqs|math-pyps|syllabus|marking-scheme|chapter-weightage)(\/|$)|^\/[a-z-]+\/maths-/.test(path)))) mark(a);
       });
     })();
     /* phone menu: closes when you click anywhere else, press Escape, or choose a link */
