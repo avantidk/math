@@ -676,12 +676,12 @@ def write_hubs(man):
                          f'Open any question for the answer and a step-by-step solution, free on अंक-IT.')
         if len(desc) < B.DESC_MIN: B.ERRORS.append(f'hub description too short: {desc!r}')
         cu = f'{B.SITE}/most-important/{xs}/'
-        body = (f'<section class="pg-hero"><div class="swrap"><nav class="pg-crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> &rsaquo; <a href="../../exams/">Exams</a></nav>'
+        crumbs, bc = B.exam_trail(xh, xs, ('Most important questions', f'most-important/{xs}'))
+        body = (f'<section class="pg-hero"><div class="swrap"><nav class="pg-crumbs" aria-label="Breadcrumb">{crumbs}</nav>'
                 f'<h1>Most Important {E(xh)} Maths Questions</h1><p class="qp-meta">Similar and sure-shot questions &middot; {xh} only &middot; {len(ids)} questions</p></div></section>\n'
                 f'<div class="swrap qp-hubwrap"><main id="main">{secs}</main></div>')
         ld = [{'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': title, 'url': cu, 'description': desc, 'inLanguage': B.LANG, 'isPartOf': {'@type': 'WebSite', 'name': 'अंक-IT Mathematics Dashboard', 'url': B.SITE + '/'}},
-              {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u} for i, (n, u) in enumerate(
-                  [('Home', B.SITE + '/'), ('Exams', B.SITE + '/exams/'), (f'Most Important {xh} Questions', cu)])]}]
+              bc]
         B.write(f'most-important/{xs}/index.html', lean_page(title, desc, cu, body, ld, not INDEX))
         print('hub', xs, len(ids), 'questions')
 

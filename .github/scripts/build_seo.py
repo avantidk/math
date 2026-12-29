@@ -593,7 +593,7 @@ def chapter_page(i, c):
     legacy = [(f'{exlogo(e, "/", 24)}{E(e[1])}', STATS[e[0]]['chapters'].get(c['code'], {}).get('by_year', {})) for e in CH_EXAMS if (e in have or e in EXAMS) and STATS[e[0]]['last'] < 2013]
     trend = '<h2 id="years">Year-wise trend</h2><p>Questions per year from this chapter in every exam. Darker cells mean more questions that year.</p>' + (heat(modern, 2013, Y1) if modern else '')
     if legacy: trend += '<p class="pg-fine">Earlier exams, before 2013:</p>' + heat(legacy, 2000, 2012)
-    crumbs = f'<a href="/">Home</a> &rsaquo; <a href="/math-pyqs">Math PYQs</a> &rsaquo; <span aria-current="page">{E(name)}</span>'
+    crumbs, bc = trail(('Math PYQs', 'math-pyqs'), (name, f'math-pyqs/{slug(c)}'), ('Chapter analysis', f'maths/{slug(c)}'))
     total = len(chapter_list(c)['r'])
     box = know_box(f'Practise “{name}” previous year questions', f'All {total:,} chapterwise PYQs of {len(have)} exams, each with its answer and solution. No login needed.', f'/math-pyqs/{slug(c)}', 'Practise chapterwise PYQs')
     main = f"""{box}
@@ -613,10 +613,7 @@ def chapter_page(i, c):
 {cta(2, f"Solve {name} questions chapter-wise with full solutions, take NTA-style online tests and see your rank. The question bank, previous-year papers, DPPs and handouts are inside after you sign in.")}
 <nav class="pg-pn" aria-label="Chapters">{links}</nav>"""
     body = band(crumbs, f'{E(name)}: Chapter Analysis') + '\n' + grid(main, 2)
-    ld = [{'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
-            {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': SITE + '/'},
-            {'@type': 'ListItem', 'position': 2, 'name': 'Math PYQs', 'item': SITE + '/math-pyqs'},
-            {'@type': 'ListItem', 'position': 3, 'name': name, 'item': url(c)}]},
+    ld = [bc,
           {'@context': 'https://schema.org', '@type': 'WebPage', 'name': f'{name}: chapter analysis', 'description': desc, 'url': url(c),
            'inLanguage': LANG, 'isPartOf': {'@type': 'WebSite', 'name': 'अंक-IT Mathematics Dashboard', 'url': SITE + '/'}}]
     return page(title, desc, url(c), body, 2, ld, wide=True)
@@ -662,6 +659,15 @@ def fold_h2(h, first=True):
     p = re.split(r'<h2 id="([^"]+)">(.*?)</h2>', h, flags=re.S)
     return p[0] + ''.join(fold(p[i], p[i + 1], p[i + 2], first and i == 1) for i in range(1, len(p), 3))
 def gd_fold(i, head, body): return fold(f'sec{i}', f'<span class="gd-ico">{svg(GD_ICONS[(i - 1) % len(GD_ICONS)], 20)}</span><span class="gd-t">{E(head)}</span>', body, i == 1, 'gd-f')
+
+def trail(*items):
+    """The line "Home > Exams > JEE Main > Chapterwise (PYQs)" above a heading and the same trail for search engines. items: (name, address without the site); the last one is the open page.
+    A page below /exams/<exam> always names Exams and the exam first (owner's order, 29 Dec 2026)."""
+    items = [('Home', '/'), *((n, '/' + u.strip('/')) for n, u in items)]
+    return ' &rsaquo; '.join([f'<a href="{u}">{E(n)}</a>' for n, u in items[:-1]] + [f'<span aria-current="page">{E(items[-1][0])}</span>']), crumb_ld(*items)
+def exam_trail(name, xs, *items):
+    """xs = the folder of the exam ("jee-main"); IIT JAM has no Basic Info page, so its papers page stands for it."""
+    return trail(('Exams', 'exams'), (name, f'exams/{xs}/math-pyps' if xs == 'iit-jam' else f'exams/{xs}'), *items)
 
 def gd_cell(c):
     if isinstance(c, dict): return '<ul class="gd-ul">' + ''.join(f'<li>{E(x)}</li>' for x in c['list']) + '</ul>'
@@ -918,7 +924,7 @@ def analysis_page(e):
     desc = compose(f'All {s["questions"]:,} {name} maths previous-year questions with solutions, {s["first"] if s["first"] == s["last"] else str(s["first"]) + " to " + str(s["last"])}: choose a chapter, a year, a topic or a level.', 'Free on अंक-IT.')
     bk = book(key)
     know = know_box('Want to try the latest board paper?', 'Take it as a timed test, with your score and every solution at the end. No login needed.', '/free-paper/cbse', 'Free CBSE Class 12 maths paper') if sl == 'cbse' else ''
-    crumbs = f'<a href="/">Home</a> &rsaquo; <a href="/math-pyqs">Math PYQs</a> &rsaquo; <span aria-current="page">{E(name)}</span>'
+    crumbs, bc = exam_trail(name, xdir(e).split('/')[-1], ('Chapterwise (PYQs)', pyqs_url(e)))
     ch_ul = ''.join(f'<li><a href="{ANY_SLUG[c]}/">{E(SY_CH[c]["name"] if sl == "cbse" and c in SY_CH else CH_NAME[c])}</a><span>{d["questions"]:,} question{"" if d["questions"] == 1 else "s"}</span></li>' for c, d in sorted(bk['chapters'].items(), key=lambda kv: (-kv[1]['questions'], kv[0])))
     ask = 'Want to analyse a chapter first?'
     main = f"""{res_tabs(e, 'ch')}
@@ -932,10 +938,7 @@ def analysis_page(e):
 {cta(3, f"Practise {name} questions chapter-wise with full solutions, build DPPs and open whole papers in exam format. Everything is inside after you sign in.", cur=pyqs_url(e), exam=e)}"""
     body = band(crumbs, f'{exlogo(e, "/", 44)} {E(name)}: Math Chapterwise Previous Year Questions (PYQs)') + '\n' + grid(main, 3, sl)
     u = f'{SITE}/{pyqs_url(e)}'
-    ld = [{'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
-            {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': SITE + '/'},
-            {'@type': 'ListItem', 'position': 2, 'name': 'Math PYQs', 'item': f'{SITE}/math-pyqs'},
-            {'@type': 'ListItem', 'position': 3, 'name': name, 'item': u}]}]
+    ld = [bc]
     return page(title, desc, u, body, 3, ld, wide=True)
 
 def tough_score(p): return (p['L1'] + 2 * p['L2'] + 3 * p['L3']) / max(1, p['n'])
@@ -1021,9 +1024,9 @@ def syllabus_page(e):
 {body}
 <p class="pg-fine">The names of the topics are our own, so that every question of our bank has one place.{f" The number beside a chapter counts the questions of the {E(name)} papers in our bank." if span else ""}</p>
 {cta(2, '', cur=f'{xdir(e)}/syllabus', exam=e if not jam else None)}"""
-    crumbs = f'<a href="/">Home</a> &rsaquo; <a href="/syllabus">Math syllabus</a> &rsaquo; <span aria-current="page">{E(name)}</span>'
     u = f'/{xdir(e)}/syllabus'
-    return page(title, desc, SITE + u, band(crumbs, f'{exlogo(e, "/", 44)} {E(name)}: Math Syllabus') + '\n' + grid(main, 2, sl), 2, wide=True, jsonld=[crumb_ld(('Home', '/'), ('Math syllabus', '/syllabus'), (name, u))])
+    crumbs, bc = exam_trail(name, xdir(e).split('/')[-1], ('Syllabus', u))
+    return page(title, desc, SITE + u, band(crumbs, f'{exlogo(e, "/", 44)} {E(name)}: Math Syllabus') + '\n' + grid(main, 2, sl), 2, wide=True, jsonld=[bc])
 
 def syllabus_hub():
     ex = [x for x in ALL_EXAMS + [JAM] if x[2] in SYL_OF]; rows = ''
@@ -1118,9 +1121,9 @@ def marking_page(e):
 {body}
 <p class="pg-fine">Taken from the papers themselves. Always read the instructions on your own question paper and the official bulletin of the year.</p>
 {cta(2, '', cur=f'{xdir(e)}/marking-scheme', exam=e if sl != 'iit-jam' else None)}"""
-    crumbs = f'<a href="/">Home</a> &rsaquo; <a href="/marking-scheme">Marking scheme</a> &rsaquo; <span aria-current="page">{E(name)}</span>'
     u = f'/{xdir(e)}/marking-scheme'
-    return page(title, desc, SITE + u, band(crumbs, f'{exlogo(e, "/", 44)} {E(name)}: Math Marking Scheme') + '\n' + grid(main, 2, sl), 2, wide=True, jsonld=[crumb_ld(('Home', '/'), ('Marking scheme', '/marking-scheme'), (name, u))])
+    crumbs, bc = exam_trail(name, xdir(e).split('/')[-1], ('Marking scheme', u))
+    return page(title, desc, SITE + u, band(crumbs, f'{exlogo(e, "/", 44)} {E(name)}: Math Marking Scheme') + '\n' + grid(main, 2, sl), 2, wide=True, jsonld=[bc])
 
 def marking_hub():
     by = {r[0]: r for r in MK['current'][1]}; rows = ''; order = ['jee-main', 'jee-advanced', 'cuet', 'cbse', 'isc', 'nda', 'kcet', 'iat', 'iit-jam']; ex = {x[2]: x for x in ALL_EXAMS + [JAM]}
@@ -1192,7 +1195,7 @@ def exam_chapter_page(e, code):
             others += f'<tr><td class="exn">{exlogo(x, "/", 32)}<a href="/{pyqs_url(x, code)}">{E(x[1])}</a></td><td class="num">{dd["questions"]}</td>{lvcells(dd["by_level"])}</tr>'
     box = know_box(f'Want to analyse “{CH_NAME[base]}”?', 'Its subtopics, every exam that asks it, the year-wise trend and the levels, all on one page.', f'/maths/{ANY_SLUG[base]}', 'Chapter analysis') if base in CH_SLUG else ''
     qs = cq_shell(f'exams/list/{rslug(e)}.json', f'{name} {ch} PYQs', f'{nq} question{"" if nq == 1 else "s"} {yrs}, newest first, each with its answer and solution. A question that came again in another paper is shown once.', attr=f' data-ch="{cs}"')
-    crumbs = f'<a href="/">Home</a> &rsaquo; <a href="/math-pyqs">Math PYQs</a> &rsaquo; <a href="/{pyqs_url(e)}">{E(name)}</a> &rsaquo; <span aria-current="page">{E(ch)}</span>'
+    crumbs, bc = exam_trail(name, xdir(e).split('/')[-1], ('Chapterwise (PYQs)', pyqs_url(e)), (ch, pyqs_url(e, code)))
     main = f"""{res_tabs(e, 'ch')}
 {box}
 {qs}
@@ -1208,9 +1211,7 @@ def exam_chapter_page(e, code):
 {cta(4, f"Practise {name} {ch} questions with full solutions, build a DPP for this chapter and open whole papers. Everything is inside after you sign in.", exam=e)}"""
     body = band(crumbs, f'{exlogo(e, "/", 40)} {E(name)}: {E(ch)}') + '\n' + grid(main, 4, sl)
     url_ = f'{SITE}/{pyqs_url(e, code)}'
-    ld = [{'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
-            {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': SITE + '/'}, {'@type': 'ListItem', 'position': 2, 'name': 'Math PYQs', 'item': f'{SITE}/math-pyqs'},
-            {'@type': 'ListItem', 'position': 3, 'name': name, 'item': f'{SITE}/{pyqs_url(e)}'}, {'@type': 'ListItem', 'position': 4, 'name': ch, 'item': url_}]}]
+    ld = [bc]
     return page(title, desc, url_, body, 4, ld, wide=True, noindex=hidden(e, code))
 
 def priority_parts():

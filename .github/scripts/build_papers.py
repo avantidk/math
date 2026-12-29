@@ -292,7 +292,7 @@ def paper_page(p, allp, slug_of, free):
     prem = 'A PDF of the paper <b>with full solutions</b>, practice questions, DPPs and handouts are part of Premium.'
     links = [] if jam else [f'<a href="/exams/{d}/math-pyqs">{name} chapterwise questions (PYQs)</a>'] + ([f'<a href="/exams/{d}">{name}: Basic Info</a>'])
     links = [f'<a href="/{hub}">All {name} previous year papers (PYPs)</a>', '<a href="/math-pyps">Previous year papers of every exam</a>'] + links
-    crumbs = f'<a href="/">Home</a> &rsaquo; <a href="/math-pyps">Math PYPs</a> &rsaquo; <a href="/{hub}">{E(name)}</a> &rsaquo; <span aria-current="page">{E(p["when"])}</span>'
+    crumbs, bc = B.exam_trail(name, hub.split('/')[1], ('Paperwise (PYPs)', hub), (p['when'], p['path']))
     body = f'''<section class="pg-hero"><div class="swrap"><nav class="pg-crumbs" aria-label="Breadcrumb">{crumbs}</nav><h1>{E(p["headl"])} {M} Question Paper</h1>
 <p class="qp-meta">{nq} questions{" &middot; " + mk if mk else ""}{" &middot; " + time_text(p) if time_text(p) else ""} &middot; with answer key</p></div></section>
 <div class="swrap pq-wrap"><main id="main">
@@ -308,7 +308,7 @@ def paper_page(p, allp, slug_of, free):
 </div>'''
     cu = f'{B.SITE}/{p["path"]}'
     ld = [{'@context': 'https://schema.org', '@type': 'LearningResource', 'name': title, 'url': cu, 'description': desc, 'inLanguage': B.LANG, 'learningResourceType': 'Question paper', 'isAccessibleForFree': True, 'about': 'Mathematics', 'isPartOf': {'@type': 'WebSite', 'name': 'अंक-IT Mathematics Dashboard', 'url': B.SITE + '/'}},
-          B.crumb_ld(('Home', '/'), ('Math PYPs', '/math-pyps'), (name, '/' + hub), (p['when'], '/' + p['path']))]
+          bc]
     return Q.lean_page(title, desc, cu, body, ld, False)
 
 
@@ -358,9 +358,8 @@ def exam_hub(ex, allp):
 {ana}
 {B.related("/", *rel)}'''
     if not jam: main += '\n' + B.cta(2, f'Practise {name} questions chapter-wise and take whole papers in exam format. Starting is free.', exam=e)
-    crumbs = f'<a href="/">Home</a> &rsaquo; <a href="/math-pyps">Math PYPs</a> &rsaquo; <span aria-current="page">{E(name)}</span>'
-    path = f'exams/{d}/math-pyps'
-    ld = [B.crumb_ld(('Home', '/'), ('Math PYPs', '/math-pyps'), (name, '/' + path)),
+    path = f'exams/{d}/math-pyps'; crumbs, bc = B.exam_trail(name, d, ('Paperwise (PYPs)', path))
+    ld = [bc,
           {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': title, 'url': f'{B.SITE}/{path}', 'description': desc, 'inLanguage': B.LANG,
            'mainEntity': {'@type': 'ItemList', 'numberOfItems': len(ps), 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': f'{p["head"]} {M}', 'url': f'{B.SITE}/{p["path"]}'} for i, p in enumerate(ps)]}}]
     return path, B.page(title, desc, f'{B.SITE}/{path}', B.band(crumbs, f'{E(name)}: {M if jam else "Math"} Previous Year Papers (PYPs) {yr}') + '\n' + B.grid(main, 2, sl or None), 2, ld, wide=True)
