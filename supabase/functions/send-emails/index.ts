@@ -41,86 +41,63 @@ const rupees = (paise: number) => 'Rs. ' + (paise / 100).toLocaleString('en-IN',
 const dateIn = (d: string | null) => (d ? new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' }) : '');
 
 type Mail = { subject: string; text: string; html: string };
-// one simple, readable layout for every email
-function layout(title: string, paras: string[], footer = 'Reply to this email if you need help.'): Mail['html'] {
-  const body = paras.map((p) => `<p style="margin:0 0 14px;line-height:1.55">${p}</p>`).join('');
-  return `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;color:#1b2540;max-width:560px;word-break:break-word;overflow-wrap:anywhere;margin:0 auto;padding:20px">
-<div style="background:#0c1a3d;color:#fff;padding:14px 18px;border-radius:10px 10px 0 0;font-size:18px;font-weight:700">अंक-IT Mathematics</div>
-<div style="border:1px solid #e1e6ef;border-top:0;border-radius:0 0 10px 10px;padding:20px">
-<h2 style="margin:0 0 14px;font-size:19px">${esc(title)}</h2>${body}
-<p style="margin:18px 0 0;color:#66728b;font-size:13px">${esc(footer)}<br><a href="${SITE}" style="color:#2456c7;text-decoration:none">unkganit.com</a></p></div></div>`;
+// Plain letters (29 Dec 2026: Gmail blocked nine of the designed ones as suspicious): short factual sentences, no banner, no button, no praise or offer words, at most one link, written as its full address.
+// The paragraphs are plain text; the HTML part is the same text, so both parts always say the same.
+const SIGN = 'अंक-IT Mathematics\nunkganit.com\nReply to this email if you need help.';
+function mail(subject: string, paras: string[]): Mail {
+  const all = [...paras, SIGN];
+  const html = all.map((p) => `<p style="margin:0 0 14px">${esc(p).replace(/https:\/\/[^\s<]+/g, (u) => `<a href="${u}" style="text-decoration:none">${u}</a>`).replace(/\n/g, '<br>')}</p>`).join('\n');
+  return { subject, text: all.join('\n\n'), html: `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55">${html}</div>` };
 }
-// the same text without HTML: links keep their address, &amp; becomes & again
-const plain = (paras: string[]) => paras.map((p) => p.replace(/<a href="([^"]+)"[^>]*>([^<]*)<\/a>/g, '$2: $1').replace(/<[^>]+>/g, '')
-  .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&')).join('\n\n');
 
-const ID_ASK = (role: string) =>
-  role === 'teacher'
-    ? 'Please <b>reply directly to this email with a clear photo or PDF of your School / Teacher ID card</b> and wait for the admin to verify it.'
-    : 'Please <b>reply directly to this email with a clear photo or PDF of your School ID card</b> and wait for the admin to verify it.';
+const ID_ASK = (role: string) => `The school is not verified yet. To verify it, the admin needs to see your ${role === 'teacher' ? 'school or teacher' : 'school'} ID card: you can send a photo of it as a reply to this email.`;
 const WHAT_PENDING = (role: string) =>
   role === 'teacher'
-    ? 'You do not have to wait: everything else in your plan is open right away. Verification is needed only to make online tests for your school, to add your students and, with Premium, to see how they are doing.'
-    : 'You do not have to wait: everything else in your plan is open right away. Verification is needed only to join your school: your teachers can then see your results and, with Premium, you can take the tests they make.';
+    ? 'Everything else in your plan is open already. Verification is needed only to make online tests for your school, to add your students and, with Premium, to see how they are doing.'
+    : 'Everything else in your plan is open already. Verification is needed only to join your school: your teachers can then see your results and, with Premium, you can take the tests they make.';
 // the plan as it is now (an account can be Premium or Avanti from the first day)
 const planName = (role: string, u: Who) =>
   (u.is_staff || u.is_avanti ? 'Avanti' : u.premium_until && new Date(u.premium_until).getTime() > Date.now() ? 'Premium' : 'Free') + (role === 'teacher' ? ' Teacher' : ' Student');
-const OPEN = `<a href="${SITE}/dashboard" style="display:inline-block;background:#0c1a3d;color:#fff;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:8px">Open your dashboard</a>`;
+const OPEN = `Your dashboard: ${SITE}/dashboard`;
 const NO_SCHOOL = /^\s*not (in school|working)\s*$/i;
 
 type Who = { full_name: string | null; role: string | null; is_staff?: boolean; is_avanti?: boolean; premium_until?: string | null };
 export function build(kind: string, p: Record<string, any>, who: Who): Mail {
-  const name = esc(first(who.full_name));
+  const hi = `Hi ${first(who.full_name)},`;
   const role = String(p.role || who.role || 'student');
   if (kind === 'welcome') {
-    const paras = [`Hi ${name},`, `Thank you for registering on <b>unkganit.com</b>. Your account is ready. Your plan: <b>${planName(role, who)}</b>.`];
-    if (p.pending) {
-      paras.push(`The school you chose, <b>${esc(p.school)}</b>, is currently <b>Pending</b> verification.`, ID_ASK(role), WHAT_PENDING(role));
-    } else if (NO_SCHOOL.test(p.school)) {
-      paras.push(`You chose <b>${esc(p.school)}</b>. If you join a school later, choose it in Edit profile.`);
-    } else {
-      paras.push(`Your school is <b>${esc(p.school)}</b>, and it is verified.`);
-    }
-    paras.push(OPEN);
-    return { subject: 'Welcome to अंक-IT Mathematics', text: plain(paras), html: layout('Welcome!', paras) };
+    const paras = [hi, `Your account on unkganit.com is ready. Your plan is ${planName(role, who)}.`];
+    if (p.pending) paras.push(`You chose the school ${p.school}. ${ID_ASK(role)}`, WHAT_PENDING(role));
+    else if (NO_SCHOOL.test(p.school)) paras.push(`You chose "${p.school}". If you join a school later, choose it in Edit profile.`);
+    else paras.push(`Your school is ${p.school}, and it is verified.`);
+    return mail('Your unkganit.com account is ready', [...paras, OPEN]);
   }
   if (kind === 'school_changed') {
-    const paras = [`Hi ${name},`, `Your school on <b>unkganit.com</b> has been updated${p.old ? ' from <b>' + esc(p.old) + '</b>' : ''} to <b>${esc(p.new)}</b>.`];
-    if (p.pending) paras.push('This school is <b>Pending</b> verification.', ID_ASK(role), WHAT_PENDING(role));
-    else paras.push('You do not have to do anything more.');
-    paras.push('If you did not expect this change, reply to this email and we will look into it.');
-    return { subject: 'Your school was updated', text: plain(paras), html: layout('School updated', paras) };
+    const paras = [hi, `Your school on unkganit.com was changed${p.old ? ` from ${p.old}` : ''} to ${p.new}.`];
+    if (p.pending) paras.push(ID_ASK(role), WHAT_PENDING(role));
+    paras.push('If this is not right, reply to this email and we will correct it.');
+    return mail('Your school on unkganit.com', paras);
   }
-  if (kind === 'school_approved') {
-    const paras = [`Hi ${name},`, `Good news: your school, <b>${esc(p.school)}</b>, has been <b>verified</b>.`,
-      role === 'teacher' ? 'You can now make online tests for your school and add your students. With Premium you also see how each student is doing.'
-        : 'You have joined your school: your teachers can now see your results. With Premium you can also take the tests they make.',
-      OPEN];
-    return { subject: 'Your school is verified', text: plain(paras), html: layout('School verified', paras) };
-  }
+  if (kind === 'school_approved')
+    return mail('Your school on unkganit.com is verified', [hi, `Your school ${p.school} is now verified on unkganit.com.`,
+      role === 'teacher' ? 'You can make online tests for your school and add your students. With Premium you also see how each student is doing.'
+        : 'You have joined your school, so your teachers can see your results. With Premium you can also take the tests they make.', OPEN]);
   if (kind === 'membership') {
     const rows = [['Plan', role === 'teacher' ? 'Premium Teacher (1 year)' : 'Premium Student (1 year)'], ['Amount paid', rupees(Number(p.amount_paise || 0))],
       ['Valid until', dateIn(p.until)], ['Payment ID', String(p.payment_id || '')], ['Order ID', String(p.order_id || '')]];
-    const table = '<table style="border-collapse:collapse;width:100%;margin:6px 0 14px">' +
-      rows.map(([k, v]) => `<tr><td style="padding:7px 10px;border:1px solid #e1e6ef;background:#f6f8fc;width:38%">${esc(k)}</td><td style="padding:7px 10px;border:1px solid #e1e6ef">${esc(v)}</td></tr>`).join('') + '</table>';
-    const paras = [`Hi ${name},`, 'Thank you for upgrading to <b>Premium</b>. Your payment was received and your plan is active. This email is your receipt.', table, OPEN];
-    const txt = [`Hi ${first(who.full_name)},`, 'Thank you for upgrading to Premium. Your payment was received and your plan is active. This email is your receipt.', rows.map(([k, v]) => `${k}: ${v}`).join('\n'), `Open your dashboard: ${SITE}/dashboard`].join('\n\n');
-    return { subject: 'Thank you for going Premium: your receipt', text: txt, html: layout('Payment received', paras, 'Keep this email as your receipt. Reply if anything looks wrong.') };
+    return mail('Receipt for your unkganit.com payment', [hi, 'Thank you. Your payment was received and your Premium plan is active. This email is your receipt.', rows.map(([k, v]) => `${k}: ${v}`).join('\n'), OPEN]);
   }
   if (kind === 'premium_given') {
-    const paras = [`Hi ${name},`, `Good news: your account on <b>unkganit.com</b> is now <b>Premium ${role === 'teacher' ? 'Teacher' : 'Student'}</b>, until <b>${dateIn(who.premium_until ?? p.until)}</b>. You do not have to pay anything.`,
-      role === 'teacher' ? 'You now have all practice questions, DPPs, handouts and PDF downloads, unlimited test links and the results of your students.'
-        : 'You now have all practice questions, DPPs, handouts and PDF downloads, mocks the way you want them and your rank among all students.',
-      'If the page is open already, refresh it once.', OPEN];
-    return { subject: 'Your account is now Premium', text: plain(paras), html: layout('You are now Premium', paras) };
+    const until = dateIn(who.premium_until ?? p.until);
+    return mail(`Your unkganit.com plan until ${until}`, [hi, `The admin of unkganit.com has changed your plan to Premium ${role === 'teacher' ? 'Teacher' : 'Student'}. It is valid until ${until}.`,
+      role === 'teacher' ? 'The plan has all practice questions, DPPs, handouts and PDF downloads, unlimited test links and the results of your students.'
+        : 'The plan has all practice questions, DPPs, handouts and PDF downloads, your own mock tests and your rank among all students.',
+      'If the website is open already, refresh the page once.', OPEN]);
   }
-  if (kind === 'premium_ending') {
-    const paras = [`Hi ${name},`, `Your Premium on <b>unkganit.com</b> ends on <b>${dateIn(p.until)}</b>.`,
-      `You can renew for one more year for <b>${rupees(Number(p.price_paise || (role === 'teacher' ? 59900 : 29900)))}</b>. The year is added to the days you have left, so you lose nothing by renewing early.`,
-      'If you do not renew, your account becomes Free. Your tests, results and bookmarks stay. Nothing is charged by itself.',
-      OPEN.replace('/dashboard"', '/dashboard#/membership"').replace('Open your dashboard', 'Renew Premium')];
-    return { subject: `Your Premium ends on ${dateIn(p.until)}`, text: plain(paras), html: layout('Your Premium ends soon', paras) };
-  }
+  if (kind === 'premium_ending')
+    return mail(`Your unkganit.com plan ends on ${dateIn(p.until)}`, [hi, `Your Premium plan on unkganit.com ends on ${dateIn(p.until)}.`,
+      `You can renew it for one more year for ${rupees(Number(p.price_paise || (role === 'teacher' ? 59900 : 29900)))}. The year is added to the days you have left.`,
+      'If you do not renew, your account becomes Free. Your tests, results and bookmarks stay. Nothing is charged by itself.', `Renew here: ${SITE}/dashboard#/membership`]);
   throw new Error('Unknown email kind ' + kind);
 }
 
