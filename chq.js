@@ -35,12 +35,12 @@
       var o = el('option', null, all); o.value = ''; s.appendChild(o);
       vals.forEach(function (v) { var x = el('option', null, v[1] + ' (' + v[2] + ')'); x.value = v[0]; s.appendChild(x); });
       if (F[key] !== '' && !vals.some(function (v) { return String(v[0]) === F[key]; })) F[key] = '';
-      s.value = F[key];
+      s.value = F[key]; var tx = s.options[s.selectedIndex].textContent, sh = s.previousSibling; sh.textContent = tx; sh.className = 'cq-v' + (tx.length > 44 ? ' cq-lg' : '');   /* the text on screen: a select itself cannot break a long name into lines */
     }
     function count(key, col) { var n = {}; once(rows(key)).forEach(function (x) { n[x.r[col]] = (n[x.r[col]] || 0) + 1; }); return n; }
     function filters() {
       var c = count('c', 1); fill('c', 'All chapters', Object.keys(c).sort(function (a, b) { return a - b; }).map(function (k) { return [k, D.c[k][0], c[k]]; }));
-      pick.t.parentNode.hidden = F.c === ''; if (F.c === '') F.t = '';   /* the topics of all chapters together would be a list of hundreds */
+      pick.t.closest('label').hidden = F.c === ''; if (F.c === '') F.t = '';   /* the topics of all chapters together would be a list of hundreds */
       if (an) {   /* the box above: the analysis of the chosen chapter */
         var go = F.c === '' ? null : D.c[F.c], to = location.pathname.replace(/maths-pyqs$/, 'chapterwise-analysis');
         an.querySelector('b').textContent = go ? 'Want to analyse \u201c' + go[0] + '\u201d?' : an.getAttribute('data-an');
@@ -82,7 +82,7 @@
         D = d;
         D.c.forEach(function (c, i) { if (c[1] === wantCh) F.c = String(i); });
         [['c', 'Chapter'], ['y', 'Year'], ['t', 'Topic'], ['l', 'Level']].forEach(function (k) {
-          var lb = el('label', 'cq-f' + k[0], k[1]), s = el('select'); pick[k[0]] = s; lb.appendChild(s); bar.appendChild(lb);
+          var lb = el('label', 'cq-f' + k[0], k[1]), v = el('span', 'cq-x'), t = el('span', 'cq-v'), s = el('select'); pick[k[0]] = s; t.setAttribute('aria-hidden', 'true'); v.appendChild(t); v.appendChild(s); lb.appendChild(v); bar.appendChild(lb);
           s.addEventListener('change', function () { F[k[0]] = s.value; if (k[0] === 'c') { F.t = ''; address(); } draw(); });
         });
         bar.hidden = false; draw();
