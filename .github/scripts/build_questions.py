@@ -19,15 +19,15 @@ CHAPTERS = {c['code']: c for c in B.CH} if 'code' in B.CH[0] else None
 
 
 # Chapters that left the JEE syllabus have no /maths page. Their past-paper questions have /q/ pages too (v1277: the exam pages show EVERY question of the exam); such a page belongs to
-# the exam's own page of the chapter (/exams/<exam>/math-pyqs/<chapter>).
+# the exam's own page of the chapter (/exams/<exam>/math-pyqs?chapter=<chapter>).
 OOS = ('12M25', '12M26', '12M27', '12M28')
 
 
 # Linear Programming (12M25) has no /maths page (it left the JEE syllabus). In the board exams and CUET-UG, KCET, NDA, IAT it is a chapter of its own (owner, 26 Dec 2026):
-# such a question says "Linear Programming" and links to that exam's page of the chapter (/exams/<exam>/math-pyqs/linear-programming-problem).
+# such a question says "Linear Programming" and links to that exam's page of the chapter (/exams/<exam>/math-pyqs?chapter=linear-programming-problem).
 LPP_EXAMS = {'JEE Main': 'jee-main', 'JEE Advanced': 'jee-advanced', 'IIT': 'iit-jee', 'AIEEE': 'aieee', 'CUET-UG': 'cuet', 'CBSE': 'cbse', 'ISC': 'isc', 'KCET': 'kcet', 'IAT': 'iat', 'NDA': 'nda'}
 # CUET-UG also asks Linear Programming and the four Applied Mathematics chapters, which have no /maths page: their CUET-UG questions get pages too (owner's order for CUET-UG SEO,
-# 26 Dec 2026), shown under the CUET-UG page of that chapter (/exams/cuet-ug/math-pyqs/<chapter>)
+# 26 Dec 2026), shown under the CUET-UG page of that chapter (/exams/cuet-ug/math-pyqs?chapter=<chapter>)
 CUET_ONLY = ['12M25'] + [c for c, _, _ in B.APPLIED]
 
 
@@ -35,7 +35,7 @@ def own_book(r):
     """(chapter, address of its page, topic) as the question's own exam has it: CBSE, KCET, IAT, NDA, CUET-UG = the NCERT books, ISC = its own book (owner, 27 Dec 2026; board_syllabus.py).
     The address of the /q/ page and the "similar questions" still go by the stored chapter and topic."""
     cc, tp = B.SY.shown(r)
-    if cc in B.SY_CH: return {'code': cc, 'no': B.SY_CH[cc]['no'], 'name': B.SY_CH[cc]['name']}, f"exams/{B.SLUG_OF.get(LPP_EXAMS[r['exam']], LPP_EXAMS[r['exam']])}/math-pyqs/{B.ANY_SLUG[cc]}", tp
+    if cc in B.SY_CH: return {'code': cc, 'no': B.SY_CH[cc]['no'], 'name': B.SY_CH[cc]['name']}, f"exams/{B.SLUG_OF.get(LPP_EXAMS[r['exam']], LPP_EXAMS[r['exam']])}/math-pyqs?chapter={B.ANY_SLUG[cc]}", tp
     return None
 
 
@@ -416,7 +416,7 @@ def build(work, qid, man=None):
     if isinstance(sol, dict):   # a solution stored with its own picture: {"t": text, "f": {"svg": ...}}
         sol_svg = (sol.get('f') or {}).get('svg'); sol = sol.get('t') or ''
     c = chapter_of(r['chapter_code']); cuet = r.get('exam') == 'CUET-UG'
-    ch_path = f"exams/cuet-ug/math-pyqs/{B.ANY_SLUG[r['chapter_code']]}" if cuet and r['chapter_code'] in CUET_ONLY else f"exams/{B.SLUG_OF.get(LPP_EXAMS.get(r.get('exam'), 'jee-main'), LPP_EXAMS.get(r.get('exam'), 'jee-main'))}/math-pyqs/{B.ANY_SLUG[c['code']]}" if c['code'] in OOS else f'maths/{B.slug(c)}'
+    ch_path = f"exams/cuet-ug/math-pyqs?chapter={B.ANY_SLUG[r['chapter_code']]}" if cuet and r['chapter_code'] in CUET_ONLY else f"exams/{B.SLUG_OF.get(LPP_EXAMS.get(r.get('exam'), 'jee-main'), LPP_EXAMS.get(r.get('exam'), 'jee-main'))}/math-pyqs?chapter={B.ANY_SLUG[c['code']]}" if c['code'] in OOS else f'maths/{B.slug(c)}'
     own = own_book(r)
     if own: c, ch_path, _ = own
     is_pyq = bool(r.get('year'))
@@ -478,7 +478,7 @@ def build(work, qid, man=None):
     pp = B.paper_path(r) if is_pyq else ''
     where_h = f'<a href="/{pp}">{E(paper_name(r))}</a>, Q{E(str(r["qno"]) + isc_part(qid))}' if pp else E(where)   # the paper's own page
     paper_btn = f'<a class="sb sb-pri sb-lg qp-alt" href="/{pp}">See the whole paper</a>' if pp else ''
-    crumbs = f'<a href="../../">Home</a> &rsaquo; <a href="/math-pyqs">Math PYQs</a> &rsaquo; <a href="/{ch_path}">{E(c["name"])}</a>'
+    crumbs = f'<a href="../../">Home</a> &rsaquo; <a href="/maths">Math PYQs</a> &rsaquo; <a href="/{ch_path}">{E(c["name"])}</a>'
     dash_label = 'Open this exact question in your dashboard'
     dash_btns = (f'<a class="sb sb-gold sb-lg when-in" href="../../dashboard#d/q/{E(qid)}">{dash_label}</a>'
                  f'<a class="sb sb-gold sb-lg when-out" data-login data-next="#d/q/{E(qid)}" href="../../?login=1" rel="nofollow">{dash_label}</a>')
@@ -518,7 +518,7 @@ def build(work, qid, man=None):
 </main>{side}</div>'''
     ld = [{'@context': 'https://schema.org', '@type': 'WebPage', 'name': title, 'url': cu, 'description': desc, 'inLanguage': B.LANG, 'isPartOf': {'@type': 'WebSite', 'name': 'अंक-IT Mathematics Dashboard', 'url': B.SITE + '/'}},
           {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u} for i, (n, u) in enumerate(
-              [('Home', B.SITE + '/'), ('Math PYQs', B.SITE + '/math-pyqs'), (c['name'], f'{B.SITE}/{ch_path}/'), (f'{exam_h} Q{r["qno"]}', cu)])]}]
+              [('Home', B.SITE + '/'), ('Math PYQs', B.SITE + '/maths'), (c['name'], f'{B.SITE}/{ch_path}'), (f'{exam_h} Q{r["qno"]}', cu)])]}]
     out = lean_page(title, desc, canon_u, body, ld, not INDEX, widget=widget)
     B.write(f'q/{slug}/index.html', out, keep=True)
     print('wrote', f'q/{slug}/index.html', '|', title, '|', len(desc), 'char description', '| figures:', ', '.join(figs) or 'none')
@@ -555,7 +555,7 @@ def lean_page(title, desc, canon, body, ld, noindex, widget=''):
 <body class="pg">
 <header class="sh"><div class="swrap sh-in"><a class="sh-logo" href="../../" aria-label="अंक-IT Mathematics Dashboard, home"><img src="../../img/ankit-logo-light.png?v={v}" alt="अंक-IT" width="220" height="81"></a><nav class="sh-nav" aria-label="Main"><a class="sh-dash" href="../../dashboard"><span>Dashboard</span></a></nav></div></header>
 {body}
-<footer class="sf"><div class="swrap"><p>&copy; अंक-IT Mathematics Dashboard &middot; <a href="/math-pyqs">Maths chapters</a> &middot; <a href="../../exams/">Exams</a> &middot; <a href="../../privacy/">Privacy</a> &middot; <a href="../../terms/">Terms</a></p></div></footer>
+<footer class="sf"><div class="swrap"><p>&copy; अंक-IT Mathematics Dashboard &middot; <a href="/maths">Maths chapters</a> &middot; <a href="../../exams/">Exams</a> &middot; <a href="../../privacy/">Privacy</a> &middot; <a href="../../terms/">Terms</a></p></div></footer>
 </body>
 </html>
 '''

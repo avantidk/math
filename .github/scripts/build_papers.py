@@ -140,7 +140,7 @@ def analysis(rs):
 def ch_link(code, name, exam):
     if exam == 'IIT JAM': return E(name)
     stat = EXAMS[exam][2]; d = B.book(stat)['chapters'].get(code) if stat in B.STATS else None
-    return f'<a href="/exams/{EXAMS[exam][0]}/math-pyqs/{B.ANY_SLUG[code]}">{E(name)}</a>' if d and code in B.ANY_SLUG else E(name)
+    return f'<a href="/exams/{EXAMS[exam][0]}/math-pyqs?chapter={B.ANY_SLUG[code]}">{E(name)}</a>' if d and code in B.ANY_SLUG else E(name)
 
 
 def full_names():

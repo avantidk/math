@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The light lists behind the public question pages (owner's order, 28 Dec 2026, v1276, v1277):
-  maths/list/<chapter code>.json   one chapter, all exams     -> /math-pyqs/<chapter>
-  exams/list/<exam>.json           one exam, all its chapters -> /exams/<exam>/math-pyqs and /exams/<exam>/math-pyqs/<chapter> (chapters and topics as that exam has them: board_syllabus.py)
+  maths/list/<chapter code>.json   one chapter, all exams     -> counts of /maths/<chapter> (build_seo.py)
+  exams/list/<exam>.json           one exam, all its chapters -> /exams/<exam>/math-pyqs?chapter=<chapter> (chapters and topics as that exam has them: board_syllabus.py)
 
 PAST PAPERS ONLY, read from bank/ (never a practice question). The list holds no question text: only the address of each question's own /q/ page, its paper label, exam, year,
 level, topic and the number of its group of copies. chq.js reads the /q/ pages of the questions on screen.

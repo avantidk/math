@@ -360,7 +360,7 @@
 "2026-12-28"
 ],
 "exams/aieee/math-pyqs": [
-"d4207d67a10c",
+"13ddbf464506",
 "2026-12-29"
 ],
 "exams/cbse": [
@@ -376,11 +376,7 @@
 "2026-12-29"
 ],
 "exams/cbse/math-pyqs": [
-"3d655672b324",
-"2026-12-29"
-],
-"exams/cbse/math-pyqs/linear-programming-problem": [
-"08556fc48724",
+"1f93f40d7e1e",
 "2026-12-29"
 ],
 "exams/cbse/syllabus": [
@@ -400,27 +396,7 @@
 "2026-12-28"
 ],
 "exams/cuet-ug/math-pyqs": [
-"d83576aa8840",
-"2026-12-29"
-],
-"exams/cuet-ug/math-pyqs/financial-mathematics": [
-"5db2dbab765f",
-"2026-12-29"
-],
-"exams/cuet-ug/math-pyqs/index-numbers-and-time-based-data": [
-"c7cb34a620e6",
-"2026-12-29"
-],
-"exams/cuet-ug/math-pyqs/inferential-statistics": [
-"34da323186af",
-"2026-12-29"
-],
-"exams/cuet-ug/math-pyqs/linear-programming-problem": [
-"fc5377776a25",
-"2026-12-29"
-],
-"exams/cuet-ug/math-pyqs/numbers-quantification-and-numerical-applications": [
-"0b9f02cf0ff4",
+"cb58c550b5be",
 "2026-12-29"
 ],
 "exams/cuet-ug/syllabus": [
@@ -440,7 +416,7 @@
 "2026-12-28"
 ],
 "exams/iat/math-pyqs": [
-"1538b3ae476f",
+"88172887bf34",
 "2026-12-29"
 ],
 "exams/iat/syllabus": [
@@ -472,7 +448,7 @@
 "2026-12-28"
 ],
 "exams/iit-jee/math-pyqs": [
-"9de5985a578f",
+"dcd23abe3bb1",
 "2026-12-29"
 ],
 "exams/isc": [
@@ -488,7 +464,7 @@
 "2026-12-28"
 ],
 "exams/isc/math-pyqs": [
-"07c473314bf6",
+"41b770bc0034",
 "2026-12-29"
 ],
 "exams/isc/syllabus": [
@@ -508,83 +484,7 @@
 "2026-12-28"
 ],
 "exams/jee-advanced/math-pyqs": [
-"1e6be0def7ba",
-"2026-12-29"
-],
-"exams/jee-advanced/math-pyqs/application-of-derivatives": [
-"dc7c723b57cb",
-"2026-12-29"
-],
-"exams/jee-advanced/math-pyqs/circle": [
-"f0ba6a7eaa38",
-"2026-12-29"
-],
-"exams/jee-advanced/math-pyqs/complex-numbers": [
-"9ba32be8cb79",
-"2026-12-29"
-],
-"exams/jee-advanced/math-pyqs/conic-sections": [
-"82cfaf9fac06",
-"2026-12-29"
-],
-"exams/jee-advanced/math-pyqs/continuity-and-differentiability": [
-"f18115311a65",
-"2026-12-29"
-],
-"exams/jee-advanced/math-pyqs/definite-integration": [
-"a31738752066",
-"2026-12-29"
-],
-"exams/jee-advanced/math-pyqs/differential-equations": [
-"6dfd8f530953",
-"2026-12-29"
-],
-"exams/jee-advanced/math-pyqs/functions": [
-"f4ca0d12cc51",
-"2026-12-29"
-],
-"exams/jee-advanced/math-pyqs/inverse-trigonometric-functions": [
-"988d5fee7e66",
-"2026-12-29"
-],
-"exams/jee-advanced/math-pyqs/limits": [
-"b442e8af37c3",
-"2026-12-29"
-],
-"exams/jee-advanced/math-pyqs/matrices-and-determinants": [
-"5badac843b1a",
-"2026-12-29"
-],
-"exams/jee-advanced/math-pyqs/permutations-and-combinations": [
-"ee149c99d359",
-"2026-12-29"
-],
-"exams/jee-advanced/math-pyqs/probability": [
-"372c228a4993",
-"2026-12-29"
-],
-"exams/jee-advanced/math-pyqs/quadratic-equations": [
-"a64ec12bf152",
-"2026-12-29"
-],
-"exams/jee-advanced/math-pyqs/sequences-and-series": [
-"5491b77d81f8",
-"2026-12-29"
-],
-"exams/jee-advanced/math-pyqs/solution-of-triangle": [
-"2efc1a4d2e3f",
-"2026-12-29"
-],
-"exams/jee-advanced/math-pyqs/three-dimensional-geometry": [
-"ce62b784e38c",
-"2026-12-29"
-],
-"exams/jee-advanced/math-pyqs/trigonometry": [
-"3194dd5ef150",
-"2026-12-29"
-],
-"exams/jee-advanced/math-pyqs/vectors": [
-"585cb1516241",
+"417cd58b8e60",
 "2026-12-29"
 ],
 "exams/jee-advanced/syllabus": [
@@ -604,115 +504,7 @@
 "2026-12-29"
 ],
 "exams/jee-main/math-pyqs": [
-"d0aad811e44a",
-"2026-12-29"
-],
-"exams/jee-main/math-pyqs/application-of-derivatives": [
-"e22c289d5bdb",
-"2026-12-29"
-],
-"exams/jee-main/math-pyqs/binomial-theorem": [
-"d5e200cbf394",
-"2026-12-29"
-],
-"exams/jee-main/math-pyqs/circle": [
-"5ed8f61f3b68",
-"2026-12-29"
-],
-"exams/jee-main/math-pyqs/complex-numbers": [
-"31eaa0328031",
-"2026-12-29"
-],
-"exams/jee-main/math-pyqs/conic-sections": [
-"73b10052e363",
-"2026-12-29"
-],
-"exams/jee-main/math-pyqs/continuity-and-differentiability": [
-"ae65d9c31fd3",
-"2026-12-29"
-],
-"exams/jee-main/math-pyqs/definite-integration": [
-"17785cd40aa7",
-"2026-12-29"
-],
-"exams/jee-main/math-pyqs/differential-equations": [
-"dde692d199ed",
-"2026-12-29"
-],
-"exams/jee-main/math-pyqs/functions": [
-"ddc27c8adbe7",
-"2026-12-29"
-],
-"exams/jee-main/math-pyqs/fundamentals-of-mathematics": [
-"ce081c7acb4b",
-"2026-12-29"
-],
-"exams/jee-main/math-pyqs/height-and-distance": [
-"046a9f52fc1a",
-"2026-12-29"
-],
-"exams/jee-main/math-pyqs/indefinite-integration": [
-"851575fb9135",
-"2026-12-29"
-],
-"exams/jee-main/math-pyqs/inverse-trigonometric-functions": [
-"4c4096bec44e",
-"2026-12-29"
-],
-"exams/jee-main/math-pyqs/limits": [
-"017fe5a82c84",
-"2026-12-29"
-],
-"exams/jee-main/math-pyqs/mathematical-reasoning": [
-"20010cd2e777",
-"2026-12-29"
-],
-"exams/jee-main/math-pyqs/matrices-and-determinants": [
-"f9c3bd6dd87a",
-"2026-12-29"
-],
-"exams/jee-main/math-pyqs/permutations-and-combinations": [
-"562f77740809",
-"2026-12-29"
-],
-"exams/jee-main/math-pyqs/probability": [
-"d5530510f540",
-"2026-12-29"
-],
-"exams/jee-main/math-pyqs/quadratic-equations": [
-"76c584923d35",
-"2026-12-29"
-],
-"exams/jee-main/math-pyqs/sequences-and-series": [
-"73b6c1267b3b",
-"2026-12-29"
-],
-"exams/jee-main/math-pyqs/sets-relations-and-functions": [
-"4daf197c011c",
-"2026-12-29"
-],
-"exams/jee-main/math-pyqs/solution-of-triangle": [
-"8a595c96cc2e",
-"2026-12-29"
-],
-"exams/jee-main/math-pyqs/statistics": [
-"481c924c127e",
-"2026-12-29"
-],
-"exams/jee-main/math-pyqs/straight-lines": [
-"a14262d9dca7",
-"2026-12-29"
-],
-"exams/jee-main/math-pyqs/three-dimensional-geometry": [
-"12fc7c64f143",
-"2026-12-29"
-],
-"exams/jee-main/math-pyqs/trigonometry": [
-"d072f53e7f6e",
-"2026-12-29"
-],
-"exams/jee-main/math-pyqs/vectors": [
-"bc318f81cbd7",
+"7c02c77fabb1",
 "2026-12-29"
 ],
 "exams/jee-main/syllabus": [
@@ -732,7 +524,7 @@
 "2026-12-28"
 ],
 "exams/kcet/math-pyqs": [
-"cf8328c4a6f7",
+"371a12f47165",
 "2026-12-29"
 ],
 "exams/kcet/syllabus": [
@@ -752,7 +544,7 @@
 "2026-12-28"
 ],
 "exams/nda/math-pyqs": [
-"79f46cfc8c5c",
+"12eae36db051",
 "2026-12-29"
 ],
 "exams/nda/syllabus": [
@@ -1943,200 +1735,104 @@
 "41a674a4b2d7",
 "2026-12-28"
 ],
-"math-pyqs": [
-"6bb56c2a3e22",
-"2026-12-29"
-],
-"math-pyqs/application-of-derivatives": [
-"b26d5fdfe7ee",
-"2026-12-29"
-],
-"math-pyqs/binomial-theorem": [
-"ef4807c1308b",
-"2026-12-29"
-],
-"math-pyqs/circle": [
-"1b03fa356783",
-"2026-12-29"
-],
-"math-pyqs/complex-numbers": [
-"7f881d8dd0cf",
-"2026-12-29"
-],
-"math-pyqs/conic-sections": [
-"f418c92c0785",
-"2026-12-29"
-],
-"math-pyqs/continuity-and-differentiability": [
-"6c9ee09de1d6",
-"2026-12-29"
-],
-"math-pyqs/definite-integration": [
-"f539541d8f42",
-"2026-12-29"
-],
-"math-pyqs/differential-equations": [
-"467f48fca013",
-"2026-12-29"
-],
-"math-pyqs/functions": [
-"b89fa0c6c968",
-"2026-12-29"
-],
-"math-pyqs/fundamentals-of-mathematics": [
-"093a029f8b0d",
-"2026-12-29"
-],
-"math-pyqs/indefinite-integration": [
-"dea9b750c2f6",
-"2026-12-29"
-],
-"math-pyqs/inverse-trigonometric-functions": [
-"09b6b475a56d",
-"2026-12-29"
-],
-"math-pyqs/limits": [
-"260507fdba2e",
-"2026-12-29"
-],
-"math-pyqs/matrices-and-determinants": [
-"6454edb930ea",
-"2026-12-29"
-],
-"math-pyqs/permutations-and-combinations": [
-"6a0c34c91809",
-"2026-12-29"
-],
-"math-pyqs/probability": [
-"4844d982b82d",
-"2026-12-29"
-],
-"math-pyqs/quadratic-equations": [
-"ad4fa26245c2",
-"2026-12-29"
-],
-"math-pyqs/sequences-and-series": [
-"832b55294230",
-"2026-12-29"
-],
-"math-pyqs/sets-relations-and-functions": [
-"f492a20c7754",
-"2026-12-29"
-],
-"math-pyqs/statistics": [
-"7cee008943b1",
-"2026-12-29"
-],
-"math-pyqs/straight-lines": [
-"7f6f6059b43b",
-"2026-12-29"
-],
-"math-pyqs/three-dimensional-geometry": [
-"fc21fa907ca8",
-"2026-12-29"
-],
-"math-pyqs/trigonometry": [
-"8b012762f929",
-"2026-12-29"
-],
-"math-pyqs/vectors": [
-"8bd4221e82ad",
+"maths": [
+"53b422abb8e0",
 "2026-12-29"
 ],
 "maths/application-of-derivatives": [
-"45855fc0082e",
+"3b5760993037",
 "2026-12-29"
 ],
 "maths/binomial-theorem": [
-"8964b38c2bcd",
+"bc1d2d451a87",
 "2026-12-29"
 ],
 "maths/circle": [
-"fa7abe249654",
+"e8730cf07912",
 "2026-12-29"
 ],
 "maths/complex-numbers": [
-"ed956ec402d5",
+"f9963c25b35a",
 "2026-12-29"
 ],
 "maths/conic-sections": [
-"ef012e345713",
+"e2d4a5543138",
 "2026-12-29"
 ],
 "maths/continuity-and-differentiability": [
-"d6e678126da9",
+"5af4a71b2c35",
 "2026-12-29"
 ],
 "maths/definite-integration": [
-"63a3bc464d12",
+"ab83377bed04",
 "2026-12-29"
 ],
 "maths/differential-equations": [
-"8b627a2c5c63",
+"cda7afb2d6cc",
 "2026-12-29"
 ],
 "maths/functions": [
-"942201a12dc2",
+"700c4d5387b2",
 "2026-12-29"
 ],
 "maths/fundamentals-of-mathematics": [
-"b5773765d1ac",
+"c4b99f3ac042",
 "2026-12-29"
 ],
 "maths/indefinite-integration": [
-"82a1d1808a03",
+"d4209a4bec84",
 "2026-12-29"
 ],
 "maths/inverse-trigonometric-functions": [
-"d9108f802f82",
+"1ff0db9036da",
 "2026-12-29"
 ],
 "maths/limits": [
-"9b20daad1477",
+"ee6c3fbeaddf",
 "2026-12-29"
 ],
 "maths/matrices-and-determinants": [
-"594fddf71ca4",
+"2dcdf94b659f",
 "2026-12-29"
 ],
 "maths/permutations-and-combinations": [
-"0d4d75813d4d",
+"009ed620b3cd",
 "2026-12-29"
 ],
 "maths/probability": [
-"c823a3fabd49",
+"64fdff0bff30",
 "2026-12-29"
 ],
 "maths/quadratic-equations": [
-"0349305c451c",
+"d185964718da",
 "2026-12-29"
 ],
 "maths/sequences-and-series": [
-"2ca90c85092f",
+"d91f12bd8498",
 "2026-12-29"
 ],
 "maths/sets-relations-and-functions": [
-"b4cb37f8cdfc",
+"bd81e63e1050",
 "2026-12-29"
 ],
 "maths/statistics": [
-"8b5f35d7b30e",
+"93478ea52ef8",
 "2026-12-29"
 ],
 "maths/straight-lines": [
-"166a988fd912",
+"06c90f1e8917",
 "2026-12-29"
 ],
 "maths/three-dimensional-geometry": [
-"65b5584ba958",
+"1aee54be3a6b",
 "2026-12-29"
 ],
 "maths/trigonometry": [
-"b3731941a14b",
+"589443051afc",
 "2026-12-29"
 ],
 "maths/vectors": [
-"0613833b9695",
+"84acf26a74a0",
 "2026-12-29"
 ],
 "most-important/aieee": [

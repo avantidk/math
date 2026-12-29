@@ -60,8 +60,8 @@ if [ -n "$B" ]; then
   head -c 400 changelog.json | grep -q "$B" || bad "changelog.json has no entry for build $B at the top."
 fi
 
-# Chapter pages (/maths/<chapter> = analysis, /math-pyqs/<chapter> = questions): at most 10 links to question pages (owner's order, 25 Dec 2026), first line only, never options or answers.
-for f in maths/*.html math-pyqs/*.html exams/*/math-pyqs.html exams/*/math-pyqs/*.html; do
+# Chapter pages (/maths/<chapter>, the analysis) and the question lists of the exams: at most 10 links to question pages (owner's order, 25 Dec 2026), first line only, never options or answers.
+for f in maths/*.html exams/*/math-pyqs.html; do
   [ -f "$f" ] || continue
   [ "$(grep -o 'href="/q/[^"]*"' "$f" | sort -u | wc -l)" -le 10 ] || bad "$f links to more than 10 question pages."
 done
