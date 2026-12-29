@@ -1,5 +1,16 @@
 [
   {
+    "v": "1277",
+    "date": "29 Dec 2026",
+    "items": [
+      "Exam pages (Chapterwise PYQs) now show ALL questions of the exam, each with its answer and solution. Choose a chapter, a year, a topic or a level.",
+      "Chapter pages now show only the analysis: subtopics, questions by exam with share and average per paper, which exam asks which subtopic, and the year-wise trend.",
+      "Every chapter has its own page with its questions of all exams and its 10 most important questions. A green box leads from the questions to the analysis and back.",
+      "Click the paper name above a question to open that question on its own page.",
+      "298 more past-paper questions (Mathematical Reasoning, Height and Distance, Solution of Triangle, Linear Programming) have their own page with the solution."
+    ]
+  },
+  {
     "v": "1276",
     "date": "28 Dec 2026",
     "items": [

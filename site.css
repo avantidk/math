@@ -1002,3 +1002,9 @@ html.qp-pop-on{overflow:hidden}
 .cq-s { margin-top: 14px; padding: 14px 18px; border-radius: 12px; background: var(--bg); line-height: 1.7; overflow-wrap: anywhere; } .cq-more { cursor: pointer; border: 0; } .cq-more[hidden] { display: none; }
 @media (max-width: 640px) { .cq-ex button { padding: 7px 11px; font-size: 14px; } .cq-f label { flex: 1 1 130px; } .cq-f .cq-ft { flex: 1 1 100%; order: 3; } .pg-main .cq-i { padding: 14px 14px 16px; } .cq-s { padding: 12px 13px; } .cq-more { width: 100%; } }
 .cq-i span:has(> .katex-display) + br, .cq-i .katex-display + br, .cq-i .qp-fig + br, .cq-i br:has(+ .qp-fig) { display: none; }
+/* v1277: the label of a question opens its own page; subtopic by exam table */
+.cq-m a.cq-p { text-decoration: none; } .cq-m a.cq-p:hover { color: var(--navy); } .cq-f label[hidden] { display: none; } .cq-f .cq-fc { flex: 0 1 380px; }
+.heat-t thead th { vertical-align: bottom; min-width: 52px; line-height: 1.25; } .heat-t thead th:first-child { text-align: left; padding-left: 8px; } .heat-t thead .exlogo { width: 26px; height: 26px; margin: 0 auto 3px; border-radius: 6px; }
+.pg-table .heat-t th[scope=row] { white-space: normal; min-width: 170px; line-height: 1.35; } .pg-main > .cq { margin-top: 26px; }
+@media (max-width: 640px) { .cq-f .cq-fc { flex: 1 1 100%; order: -1; } }
+.heat-t tbody td.tot:not(:last-child) { text-align: center; padding-left: 1px; padding-right: 1px; }

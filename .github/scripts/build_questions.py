@@ -18,13 +18,14 @@ INDEX = os.environ.get('NOINDEX') != '1'
 CHAPTERS = {c['code']: c for c in B.CH} if 'code' in B.CH[0] else None
 
 
-# chapters without a public chapter page: a question that already had its /q/ page and is moved into one of them keeps the page, shown under this public chapter
-HOME = {'12M27': '11M3', '12M28': '11M3'}
+# Chapters that left the JEE syllabus have no /maths page. Their past-paper questions have /q/ pages too (v1277: the exam pages show EVERY question of the exam); such a page belongs to
+# the exam's own page of the chapter (/exams/<exam>/math-pyqs/<chapter>).
+OOS = ('12M25', '12M26', '12M27', '12M28')
 
 
 # Linear Programming (12M25) has no /maths page (it left the JEE syllabus). In the board exams and CUET-UG, KCET, NDA, IAT it is a chapter of its own (owner, 26 Dec 2026):
 # such a question says "Linear Programming" and links to that exam's page of the chapter (/exams/<exam>/math-pyqs/linear-programming-problem).
-LPP_EXAMS = {'CUET-UG': 'cuet', 'CBSE': 'cbse', 'ISC': 'isc', 'KCET': 'kcet', 'IAT': 'iat', 'NDA': 'nda'}
+LPP_EXAMS = {'JEE Main': 'jee-main', 'JEE Advanced': 'jee-advanced', 'IIT': 'iit-jee', 'AIEEE': 'aieee', 'CUET-UG': 'cuet', 'CBSE': 'cbse', 'ISC': 'isc', 'KCET': 'kcet', 'IAT': 'iat', 'NDA': 'nda'}
 # CUET-UG also asks Linear Programming and the four Applied Mathematics chapters, which have no /maths page: their CUET-UG questions get pages too (owner's order for CUET-UG SEO,
 # 26 Dec 2026), shown under the CUET-UG page of that chapter (/exams/cuet-ug/math-pyqs/<chapter>)
 CUET_ONLY = ['12M25'] + [c for c, _, _ in B.APPLIED]
@@ -40,8 +41,8 @@ def own_book(r):
 
 def chapter_of(code):
     if code in CUET_ONLY and code != '12M25': return {'code': code, 'no': re.sub(r'^\d+M', '', code), 'name': B.CH_NAME[code]}
-    if code == '12M25': return {'code': code, 'no': '25', 'name': B.CH_NAME[code]}
-    no = int(re.sub(r'^\d+M', '', HOME.get(code, code)))
+    if code in OOS: return {'code': code, 'no': code[3:], 'name': B.CH_NAME[code]}
+    no = int(re.sub(r'^\d+M', '', code))
     c = next((c for c in B.CH if int(c['no']) == no), None)
     if c is None: raise SystemExit(f'Chapter {code} is not in syllabus.json (out of the syllabus?): no /q/ page is made for it.')
     return c
@@ -415,7 +416,7 @@ def build(work, qid, man=None):
     if isinstance(sol, dict):   # a solution stored with its own picture: {"t": text, "f": {"svg": ...}}
         sol_svg = (sol.get('f') or {}).get('svg'); sol = sol.get('t') or ''
     c = chapter_of(r['chapter_code']); cuet = r.get('exam') == 'CUET-UG'
-    ch_path = f"exams/cuet-ug/math-pyqs/{B.ANY_SLUG[r['chapter_code']]}" if cuet and r['chapter_code'] in CUET_ONLY else f"exams/{B.SLUG_OF.get(LPP_EXAMS.get(r.get('exam'), 'jee-main'), LPP_EXAMS.get(r.get('exam'), 'jee-main'))}/math-pyqs/{B.ANY_SLUG['12M25']}" if c['code'] == '12M25' else f'maths/{B.slug(c)}'
+    ch_path = f"exams/cuet-ug/math-pyqs/{B.ANY_SLUG[r['chapter_code']]}" if cuet and r['chapter_code'] in CUET_ONLY else f"exams/{B.SLUG_OF.get(LPP_EXAMS.get(r.get('exam'), 'jee-main'), LPP_EXAMS.get(r.get('exam'), 'jee-main'))}/math-pyqs/{B.ANY_SLUG[c['code']]}" if c['code'] in OOS else f'maths/{B.slug(c)}'
     own = own_book(r)
     if own: c, ch_path, _ = own
     is_pyq = bool(r.get('year'))
@@ -666,7 +667,7 @@ def write_hubs(man):
         for s in ids: by.setdefault(man[s]['o'], []).append(s)
         secs = ''
         for no in sorted(by, key=int):
-            c = next(c for c in B.CH if int(c['no']) == int(no))
+            c = next((c for c in B.CH if int(c['no']) == int(no)), None) or chapter_of(f'12M{no}')
             secs += f'<section class="qp-card qp-hub"><h2 class="qp-h">{E(c["name"])}</h2><ul class="qp-hubl">' + ''.join(
                 f'<li><a href="../../q/{x}/">{E(man[x]["l"])}</a>' + (f' <span class="qp-times">asked {man[x]["n"]} times</span>' if man[x]['n'] > 1 else '') + '</li>' for x in by[no]) + '</ul></section>\n'
         if not secs: secs = '<section class="qp-card"><p>These questions are being added chapter by chapter. Please check again soon.</p></section>'
@@ -693,11 +694,8 @@ if __name__ == '__main__':
     if full: ids = [i for fn in sorted(os.listdir(os.path.join(work, 'pyq'))) if fn.endswith('.json') and re.match(r'^\d+M\d+$', fn[:-5]) and any(int(c['no']) == int(re.sub(r'^\d+M', '', fn[:-5])) for c in B.CH) for i in select_ids(work, fn[:-5])]
     elif ids and ids[0] == '--chapter': ids = select_ids(work, ids[1])
     man = load_manifest(); imp = importance(work)
-    if full:   # pages made earlier for questions that were moved to a chapter without a public page
-        got = set(ids); had = {v['id'] for v in man.values()}
-        ids += [i for c in HOME if os.path.exists(os.path.join(work, 'pyq', c + '.json')) for i in select_ids(work, c) if i in had and i not in got]
-    if full: ids += [i for c in CUET_ONLY if os.path.exists(os.path.join(work, 'pyq', c + '.json')) for i in select_ids(work, c) if i.startswith('CUET') and i not in set(ids)]
-    if full: ids += [i for i in select_ids(work, '12M25') if i not in set(ids) and (i.startswith(('CBSE', 'ISC')) or i in had)]   # CBSE linear programming: every question of a CBSE paper has its Solution page (owner, 26 Dec 2026)
+    if full: ids += [i for c in OOS for i in select_ids(work, c)]
+    if full: ids += [i for c in CUET_ONLY if c not in OOS and os.path.exists(os.path.join(work, 'pyq', c + '.json')) for i in select_ids(work, c) if i.startswith('CUET') and i not in set(ids)]
     old_man = dict(man)
     if full: man = {}
     for i in ids:   # first the facts of every page of this run (so "similar questions" can point to pages built later in the same run)

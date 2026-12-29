@@ -60,8 +60,8 @@ if [ -n "$B" ]; then
   head -c 400 changelog.json | grep -q "$B" || bad "changelog.json has no entry for build $B at the top."
 fi
 
-# Chapter pages (/maths/<chapter>): at most 10 links to question pages (owner's order, 25 Dec 2026), first line only, never options or answers.
-for f in maths/*.html; do
+# Chapter pages (/maths/<chapter> = analysis, /math-pyqs/<chapter> = questions): at most 10 links to question pages (owner's order, 25 Dec 2026), first line only, never options or answers.
+for f in maths/*.html math-pyqs/*.html exams/*/math-pyqs.html exams/*/math-pyqs/*.html; do
   [ -f "$f" ] || continue
   [ "$(grep -o 'href="/q/[^"]*"' "$f" | sort -u | wc -l)" -le 10 ] || bad "$f links to more than 10 question pages."
 done
@@ -75,6 +75,10 @@ for f in glob.glob('maths/list/*.json'):
     if x: no.append(f'{f}: {len(x)} questions without a page, for example {x[0]}')
     if n != len(d['r']): no.append(f'{f} has {len(d["r"])} questions, the bank {n}')
 if len(glob.glob('maths/list/*.json')) != 24: no.append('maths/list must hold the 24 chapters')
+ex = sorted(glob.glob('exams/list/*.json')); rows = [r[0] for f in ex for r in json.load(open(f))['r']]; bank = sum(len(json.load(open(f))) for f in glob.glob('bank/pyq/*.json') if 'JAM' not in f)
+if len(ex) != 10 or len(rows) != bank or len(set(rows)) != bank: no.append(f'exams/list: {len(rows)} questions in {len(ex)} exams, the bank has {bank}')
+bad = [k for k in rows if k not in man or not os.path.exists(f'q/{k}.html')]
+if bad: no.append(f'exams/list: {len(bad)} questions without a page, for example {bad[0]}')
 print('\n'.join(no)); sys.exit(1 if no else 0)
 PY
 

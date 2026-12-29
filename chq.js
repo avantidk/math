@@ -1,5 +1,5 @@
-/* "Questions from this chapter" on the public chapter pages (/maths/<chapter>; owner's order, 28 Dec 2026): past-paper questions of all exams with the exam, year, topic and level as
-   filters. The light list maths/list/<code>.json (chapter_lists.py) holds no text: each question on screen is read from its own public page /q/<address> (AvantiQ in q.js), 10 at a time. */
+/* The question lists of the public pages (owner's orders, 28 and 29 Dec 2026): /math-pyqs/<chapter> = one chapter, all exams (exam buttons); /exams/<exam>/math-pyqs = one exam, all chapters
+   (chapter list), /exams/<exam>/math-pyqs/<chapter> = one of them (data-ch). Year, topic and level are filters everywhere. The light lists (chapter_lists.py) hold no text: each question on screen is read from its own public page /q/<address> (AvantiQ in q.js), 10 at a time. */
 (function () {
   'use strict';
   var STEP = 10;
@@ -7,16 +7,16 @@
   function start() {
     var box = document.querySelector('.cq'); if (!box || !window.AvantiQ) return;
     var list = box.querySelector('.cq-l'), more = box.querySelector('.cq-more'), info = box.querySelector('.cq-n'), bar = box.querySelector('.cq-f'), exs = [].slice.call(box.querySelectorAll('[data-ex]'));
-    var D = null, sel = [], shown = 0, run = 0, F = { ex: '', y: '', t: '', l: '' }, pick = {};
-    var want = new URLSearchParams(location.search).get('exam');
+    var D = null, sel = [], shown = 0, run = 0, F = { ex: '', c: '', y: '', t: '', l: '' }, pick = {}, fixed = box.getAttribute('data-ch'), an = document.querySelector('[data-an]');
+    var par = new URLSearchParams(location.search), want = par.get('exam'), wantCh = fixed || par.get('chapter');
     if (want && exs.some(function (b) { return b.getAttribute('data-ex') === want; })) F.ex = want;
     function mark() { exs.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-ex') === F.ex)); }); }
     mark();
 
-    /* rows: [address, exam, year, label, level, topic, group of copies]. Of the copies of one question only the oldest one is shown (the list is newest first: the last wins) */
+    /* rows: [address, exam (in the list of one exam: chapter), year, label, level, topic, group of copies]. Of the copies of one question only the oldest one is shown (the list is newest first: the last wins) */
     function rows(skip) {
       return D.r.filter(function (r) {
-        return (skip === 'ex' || !F.ex || D.e[r[1]] === F.ex) && (skip === 'y' || !F.y || r[2] === +F.y) && (skip === 't' || F.t === '' || r[5] === +F.t) && (skip === 'l' || !F.l || r[4] === +F.l);
+        return (!F.ex || D.e[r[1]] === F.ex) && (skip === 'c' || F.c === '' || r[1] === +F.c) && (skip === 'y' || !F.y || r[2] === +F.y) && (skip === 't' || F.t === '' || r[5] === +F.t) && (skip === 'l' || !F.l || r[4] === +F.l);
       });
     }
     function once(rs) {
@@ -33,6 +33,15 @@
     }
     function count(key, col) { var n = {}; once(rows(key)).forEach(function (x) { n[x.r[col]] = (n[x.r[col]] || 0) + 1; }); return n; }
     function filters() {
+      if (pick.c) {
+        var c = count('c', 1); fill('c', 'All chapters', Object.keys(c).sort(function (a, b) { return a - b; }).map(function (k) { return [k, D.c[k][0], c[k]]; }));
+        pick.t.parentNode.hidden = F.c === ''; if (F.c === '') F.t = '';   /* the topics of all chapters together would be a list of hundreds */
+      }
+      if (an && D.c) {   /* the box above: the analysis of the chosen chapter */
+        var ch = F.c === '' ? null : D.c[F.c], go = ch && ch[2];
+        an.querySelector('b').textContent = go ? 'Want to analyse \u201c' + ch[0] + '\u201d?' : an.getAttribute('data-an');
+        an.querySelector('a').href = go ? '/maths/' + ch[2] : '/math-pyqs#chapters';
+      }
       var y = count('y', 2), t = count('t', 5), l = count('l', 4);
       fill('y', 'All years', Object.keys(y).sort().reverse().map(function (k) { return [k, k, y[k]]; }));
       fill('t', 'All topics', Object.keys(t).sort(function (a, b) { return t[b] - t[a]; }).map(function (k) { return [k, D.t[k], t[k]]; }));
@@ -40,20 +49,19 @@
     }
     function card(x, no) {
       var r = x.r, li = el('li', 'cq-i'), m = el('div', 'cq-m'), b = el('div', 'cq-b');
-      m.appendChild(el('b', 'cq-no', no + '.')); m.appendChild(el('span', 'cq-p', r[3])); m.appendChild(el('span', 'tg lv-' + r[4], 'L' + r[4])); m.appendChild(el('span', 'cq-t', D.t[r[5]]));
+      m.appendChild(el('b', 'cq-no', no + '.')); var p = el('a', 'cq-p', r[3]); p.href = '/q/' + r[0]; p.target = '_blank'; p.rel = 'noopener'; p.title = 'Open this question on its own page'; m.appendChild(p); m.appendChild(el('span', 'tg lv-' + r[4], 'L' + r[4])); m.appendChild(el('span', 'cq-t', (D.c && !fixed && F.c === '' ? D.c[r[1]][0] + ' \u00b7 ' : '') + D.t[r[5]]));
       li.appendChild(m);
       if (x.also.length) li.appendChild(el('p', 'cq-al', 'Also in: ' + x.also.slice(0, 4).join('; ') + (x.also.length > 4 ? ' and ' + (x.also.length - 4) + ' more' : '')));
       b.appendChild(el('p', 'cq-w', 'Loading the question\u2026')); li.appendChild(b);
       function load() {
         window.AvantiQ.get(r[0]).then(function (q) {
           b.textContent = ''; q.q.forEach(function (n) { b.appendChild(n); });
-          var foot = el('div', 'cq-a'), link = el('a', null, 'Question page \u203a'); link.href = '/q/' + r[0]; link.target = '_blank'; link.rel = 'noopener';
           if (q.sol.length) {
-            var sol = el('div', 'cq-s'), btn = el('button', null, 'Show answer and solution'); sol.hidden = true; btn.type = 'button'; btn.setAttribute('aria-expanded', 'false');
+            var foot = el('div', 'cq-a'), sol = el('div', 'cq-s'), btn = el('button', null, 'Show answer and solution'); sol.hidden = true; btn.type = 'button'; btn.setAttribute('aria-expanded', 'false');
             q.sol.forEach(function (n) { sol.appendChild(n); });
             btn.addEventListener('click', function () { sol.hidden = !sol.hidden; btn.textContent = sol.hidden ? 'Show answer and solution' : 'Hide answer and solution'; btn.setAttribute('aria-expanded', String(!sol.hidden)); if (!sol.hidden && !sol.getAttribute('data-d')) { sol.setAttribute('data-d', '1'); window.AvantiQ.draw(sol); } });
-            foot.appendChild(btn); foot.appendChild(link); b.appendChild(foot); b.appendChild(sol);
-          } else { foot.appendChild(link); b.appendChild(foot); }
+            foot.appendChild(btn); b.appendChild(foot); b.appendChild(sol);
+          }
           if (li.isConnected) window.AvantiQ.draw(b);
         }).catch(function () {
           b.textContent = ''; var p = el('p', 'cq-w', 'Could not load this question. '), again = el('button', null, 'Try again'); again.type = 'button';
@@ -74,17 +82,18 @@
       if (run) return; run = 1; info.textContent = 'Loading the questions\u2026';
       fetch(box.getAttribute('data-list'), { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
         D = d;
-        [['y', 'Year'], ['t', 'Topic'], ['l', 'Level']].forEach(function (k) {
+        if (D.c) D.c.forEach(function (c, i) { if (c[1] === wantCh) F.c = String(i); });
+        (D.c && !fixed ? [['c', 'Chapter']] : []).concat([['y', 'Year'], ['t', 'Topic'], ['l', 'Level']]).forEach(function (k) {
           var lb = el('label', 'cq-f' + k[0], k[1]), s = el('select'); pick[k[0]] = s; lb.appendChild(s); bar.appendChild(lb);
-          s.addEventListener('change', function () { F[k[0]] = s.value; draw(); });
+          s.addEventListener('change', function () { F[k[0]] = s.value; if (k[0] === 'c') { F.t = ''; address(); } draw(); });
         });
         bar.hidden = false; draw();
-      }).catch(function () { run = 0; D = null; bar.textContent = ''; info.textContent = 'Could not load the questions. Check your connection and click an exam to try again.'; });
+      }).catch(function () { run = 0; D = null; bar.textContent = ''; info.textContent = 'Could not load the questions. Check your connection and open the page again.'; });
     }
+    function address() { try { history.replaceState(null, '', location.pathname + (F.ex ? '?exam=' + F.ex : F.c !== '' && !fixed ? '?chapter=' + D.c[F.c][1] : '') + '#questions'); } catch (e) { /* only the address */ } }
     exs.forEach(function (b) {
       b.addEventListener('click', function () {
-        F = { ex: b.getAttribute('data-ex'), y: '', t: '', l: '' }; mark();
-        try { history.replaceState(null, '', location.pathname + (F.ex ? '?exam=' + F.ex : '') + '#questions'); } catch (e) { /* only the address */ }
+        F = { ex: b.getAttribute('data-ex'), c: '', y: '', t: '', l: '' }; mark(); address();
         if (D) draw(); else open();
       });
     });
