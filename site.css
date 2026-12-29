@@ -1070,3 +1070,4 @@ button.sh-ddb { cursor: default; } .an-go { display: flex; flex-wrap: wrap; gap:
 @media (min-width: 641px) and (max-width: 1240px) { .cq-f { gap: 10px 8px; grid-template-columns: minmax(0, 1.25fr) 106px minmax(0, 1.75fr) 112px; } .cq-f:has(.cq-ft[hidden]) { grid-template-columns: minmax(0, 2fr) minmax(106px, 1fr) minmax(112px, 1fr); } .cq-x { padding: 6px 24px 6px 10px; } .cq-x::after { right: 10px; } .cq-v { font-size: 14px; } .cq-v.cq-lg { font-size: 13px; } }
 @media (max-width: 640px) { .cq-f { grid-template-columns: minmax(0, 1fr) 114px; } .cq-v.cq-lg { font-size: 13px; } }
 @media (max-width: 370px) { .cq-f { gap: 10px 8px; grid-template-columns: minmax(0, 1fr) 102px; } .cq-x { padding: 6px 21px 6px 9px; } .cq-x::after { right: 9px; } .cq-v { font-size: 13.5px; } .cq-v.cq-lg { font-size: 12.5px; } }
+.pg-main .cq-l { overflow-x: clip; }   /* a long formula is wide for a moment, until mathfit.js has fitted it: the page never moves sideways */
