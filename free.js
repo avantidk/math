@@ -1,13 +1,17 @@
 /* /free-paper/<exam> (owner's order, 25 Dec 2026): the latest paper of each exam as a real timed test for everybody, without a login. After Submit the
    full result is shown: marks, answers and solutions (free/<exam>-sol.json, read only then). NOTHING is saved: no account, no database, no browser storage; a refresh starts again. The papers are free/<exam>.json
-   (made by .github/scripts/free_papers.py). The marking follows grade_attempt() of supabase/schema.sql: change both together. */
+   (made by .github/scripts/free_papers.py). The rules of the dashboard's test screen hold here too (portal.js violation(): change both together): full screen; leaving the tab, the app, full screen or the page = a warning; the 5th submits the test. The marking follows grade_attempt() of supabase/schema.sql: change both together. */
 (function () {
   'use strict';
-  var d = document, L = 'ABCDEFGH', V = (/[?&]v=(\w+)/.exec(d.currentScript.src) || [])[1] || '', root, join, T = null, PAPER = null;
+  var d = document, L = 'ABCDEFGH', V = (/[?&]v=(\w+)/.exec(d.currentScript.src) || [])[1] || '', root, join, T = null;
   function el(tag, cls, kids) {
     var e = d.createElement(tag); if (cls) e.className = cls;
     [].concat(kids == null ? [] : kids).forEach(function (k) { if (k != null && k !== '') e.append(k); }); return e;
   }
+  var MAX_WARN = 5;
+  function isFull() { return d.fullscreenElement || d.webkitFullscreenElement; }
+  function full() { var e = d.documentElement, f = e.requestFullscreen || e.webkitRequestFullscreen; try { var p = f && f.call(e); if (p && p.catch) p.catch(function () {}); } catch (x) { /* an iPhone has no full screen: the other rules still hold */ } }
+  function unfull() { var f = d.exitFullscreen || d.webkitExitFullscreen; if (isFull() && f) try { var p = f.call(d); if (p && p.catch) p.catch(function () {}); } catch (x) { /* already out */ } }
   function btn(cls, text, fn) { var b = el('button', cls, text); b.type = 'button'; b.addEventListener('click', fn); return b; }
   function attr(e, o) { Object.keys(o).forEach(function (k) { e.setAttribute(k, o[k]); }); return e; }
   function num(n) { return String(Math.round(n * 100) / 100).replace('-', '\u2212'); }
@@ -86,10 +90,10 @@
     show(el('div', 'fp-card', [back(), top(P),
       el('div', 'fp-tiles', [tile(String(qs.length), 'Questions'), tile(P.mins + ' min', 'Time'), tile(num(sum(qs)), 'Maximum marks')]),
       el('div', 'fp-tw', el('table', 'fp-t', [el('thead', '', el('tr', '', th)), tb])), pick,
-      el('ul', 'fp-li', ['The clock starts when you press Start. The test is submitted by itself when the time is over.', 'You can submit at any time: you do not have to answer every question.',
+      el('ul', 'fp-li', ['The clock starts when you press Start. The test is submitted by itself when the time is over.', 'The test opens in full screen, as in the real exam. Do not switch to another tab or app, leave full screen or press Back: each time counts as a warning, and at ' + MAX_WARN + ' warnings the test is submitted by itself. The clock keeps running.', 'You can submit at any time: you do not have to answer every question.',
         P.slug === 'cbse' ? 'These are the 20 multiple choice questions (Section A) of the paper. Sections B to E have written answers: read or download the whole paper.' : P.slug === 'isc' ? 'These are the 16 multiple choice questions of the paper. In the real exam you answer Section A and then Section B or C; here you can try both. The other questions have written answers: read or download the whole paper.' : null,
         'No login needed. Nothing is saved: you see your result, with the full solutions, once, and it is gone when you close or refresh the page.'].filter(Boolean).map(function (t) { return el('li', '', t); })),
-      btn('sb sb-gold sb-lg fp-start', 'Start the test', function () { run(P, pickQs(P, sec), sec); })]));
+      btn('sb sb-gold sb-lg fp-start', 'Start the test', function () { full(); run(P, pickQs(P, sec), sec); })]));
   }
 
   /* ---------- page 2: the test ---------- */
@@ -148,20 +152,43 @@
     }
     function tick() {
       var s = Math.max(0, Math.ceil((end - Date.now()) / 1000)); timer.textContent = clock(s); timer.classList.toggle('low', s <= 300);
-      if (s <= 0) finish(true);
+      if (s <= 0) finish('The time is over: your test was submitted.');
     }
     function submit() {
       var n = ans.filter(function (a) { return a.r.length; }).length, m = ans.filter(function (a) { return a.m; }).length;
-      ask('Submit the test?', el('p', '', 'Answered: ' + n + ' \u00b7 Not answered: ' + (qs.length - n) + (m ? ' \u00b7 Marked for review: ' + m : '')), 'Back to test', 'Submit', function () { finish(false); });
+      ask('Submit the test?', el('p', '', 'Answered: ' + n + ' \u00b7 Not answered: ' + (qs.length - n) + (m ? ' \u00b7 Marked for review: ' + m : '')), 'Back to test', 'Submit', function () { finish(''); });
     }
-    function stop() { clearInterval(T.iv); window.removeEventListener('beforeunload', T.un); box.remove(); d.documentElement.classList.remove('fp-on'); d.querySelectorAll('.fp-dlg').forEach(function (g) { g.remove(); }); T = null; history.back(); }
-    function finish(up) { if (!T) return; spent(); var took = Math.round((Math.min(Date.now(), end) - t0) / 1000); stop(); result(P, qs, ans, took, up); }
-    history.pushState(null, ''); T = { stop: stop, un: function (e) { e.preventDefault(); e.returnValue = ''; }, iv: setInterval(tick, 500) };
-    window.addEventListener('beforeunload', T.un); d.documentElement.classList.add('fp-on'); d.body.append(box); tick(); draw();
+    /* ---------- the strict rules: warnings, as in the dashboard's test ---------- */
+    var warns = 0, last = 0, wasFull = !!isFull(), leaving = false, away = false, wl = null, lock = null;
+    function warn(what) {
+      var now = Date.now(); if (!T || now - last < 2500) return; last = now;   /* one action counts once: a tab switch often also leaves full screen */
+      warns++; if (warns >= MAX_WARN) return finish('The test was submitted by itself after ' + MAX_WARN + ' warnings.');
+      if (wl) wl.remove();
+      var g = wl = attr(el('dialog', 'fp-dlg fp-warn', [el('h2', '', 'Warning ' + warns + ' of ' + MAX_WARN), el('p', '', what + '.'), el('p', '', 'At ' + MAX_WARN + ' warnings the test is submitted by itself. The clock keeps running.')]), { 'aria-label': 'Warning ' + warns + ' of ' + MAX_WARN });
+      g.append(el('div', 'fp-dlg-b', btn('sb sb-pri', 'Back to the test', function () { g.close(); if (!isFull()) full(); })));
+      g.addEventListener('cancel', function (e) { e.preventDefault(); }); g.addEventListener('close', function () { g.remove(); if (wl === g) wl = null; }); d.body.append(g); g.showModal();
+    }
+    function awake() { if (T && navigator.wakeLock && d.visibilityState === 'visible') navigator.wakeLock.request('screen').then(function (l) { if (T) lock = l; else l.release(); }, function () {}); }   /* a phone's own screen lock would count as leaving */
+    function onVis() {
+      if (d.visibilityState === 'hidden') { if (!leaving) { away = true; warn('You left the test to open another tab or app'); } return; }
+      if (away) { away = false; last = Math.max(last, Date.now()); }   /* the full screen lost by the same switch is reported only now */
+      awake();
+    }
+    function onFull() { if (isFull()) wasFull = true; else if (wasFull) { wasFull = false; warn('You left full screen'); } }
+    function onHide() { leaving = true; } function onShow() { leaving = false; }   /* a refresh or closing the page is not a tab switch */
+    function rules(on) {
+      var f = on ? 'addEventListener' : 'removeEventListener';
+      d[f]('visibilitychange', onVis); d[f]('fullscreenchange', onFull); d[f]('webkitfullscreenchange', onFull); window[f]('pagehide', onHide); window[f]('pageshow', onShow);
+      if (!on && lock) { lock.release(); lock = null; }
+    }
+    function stop() { clearInterval(T.iv); rules(false); window.removeEventListener('beforeunload', T.un); box.remove(); d.documentElement.classList.remove('fp-on'); d.querySelectorAll('.fp-dlg').forEach(function (g) { g.remove(); }); T = null; unfull(); history.back(); }
+    function finish(why) { if (!T) return; spent(); var took = Math.round((Math.min(Date.now(), end) - t0) / 1000); stop(); result(P, qs, ans, took, why); }
+    history.pushState(null, ''); T = { warn: warn, un: function (e) { e.preventDefault(); e.returnValue = ''; }, iv: setInterval(tick, 500) };
+    window.addEventListener('beforeunload', T.un); d.documentElement.classList.add('fp-on'); d.body.append(box); rules(true); awake(); tick(); draw();
   }
 
   /* ---------- page 3: the result (shown once, never saved) ---------- */
-  function result(P, qs, ans, took, up) {
+  function result(P, qs, ans, took, why) {
     var R = qs.map(function (q, i) { return mark(q, ans[i]); }), score = R.reduce(function (a, r) { return a + r[1]; }, 0);
     function cnt(k, list) { return (list || R).filter(function (r) { return k.indexOf(r[0]) >= 0; }).length; }
     var ok = cnt(['ok', 'part']), bad = cnt(['bad']), part = cnt(['part']), secs = P.secs.filter(function (s) { return qs.some(function (q) { return q.s === s.k; }); }), tab = null;
@@ -208,7 +235,7 @@
       var c = attr(btn('fp-p r-' + r[0], String(i + 1), function () { row.open = true; row.scrollIntoView({ block: 'start' }); row.firstChild.focus({ preventScroll: true }); }), { 'aria-label': 'Question ' + (i + 1) + ': ' + SAY[r[0]] + '. Open its solution' }); grid.append(c);
     });
     var gain = R.reduce(function (a, r) { return a + Math.max(0, r[1]); }, 0), loss = gain - score, max = sum(qs);
-    show(el('div', 'fp-card', [back(), top(P), up ? el('p', 'fp-note', 'The time is over: your test was submitted.') : null,
+    show(el('div', 'fp-card', [back(), top(P), why ? el('p', 'fp-note', why) : null,
       el('div', 'fp-score', [el('b', '', num(score)), el('span', '', 'out of ' + num(max) + ' (' + num(Math.round(1000 * score / max) / 10) + '%)')]),
       el('div', 'fp-tiles fp-t4', [tile(String(ok), 'Correct' + (part ? ' (' + part + ' partly)' : '')), tile(String(bad), 'Wrong'), tile(String(cnt(['skip'])), 'Not answered'), tile((ok + bad ? Math.round(100 * ok / (ok + bad)) : 0) + '%', 'Accuracy')]),
       el('p', 'fp-took', 'Marks earned: +' + num(gain) + ' \u00b7 Marks lost: ' + (loss ? num(-loss) : '0') + ' \u00b7 Time taken: ' + clock(took) + ' of ' + clock(P.mins * 60)), tab, up2,
@@ -220,14 +247,13 @@
   /* ---------- one address per exam (/free-paper/<exam>, made by build_seo.py free_exam_page()); /free-paper only lists them ---------- */
   function open() {
     show(el('p', 'fp-wait', 'Loading the paper\u2026'));
-    fetch('/free/' + root.dataset.p + '.json?v=' + V).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (P) { P.qs.forEach(function (q, i) { q.i = i; }); PAPER = P; intro(P); })
+    fetch('/free/' + root.dataset.p + '.json?v=' + V).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (P) { P.qs.forEach(function (q, i) { q.i = i; }); intro(P); })
       .catch(function () { show(el('div', 'fp-card', [back(), el('p', '', 'The paper could not be loaded. Check your internet connection.'), btn('sb sb-pri', 'Try again', open)])); });
   }
-  /* the browser's Back button while the test runs: stay, and ask (run() added one step to the history for this) */
+  /* the browser's Back button while the test runs: stay, with a warning (run() added one step to the history for this) */
   function onBack() {
     if (!T) return;
-    var X = T; history.pushState(null, ''); if (d.querySelector('.fp-dlg[open]')) return;
-    ask('Leave the test?', el('p', '', 'Your answers are not saved: they will be lost.'), 'Back to test', 'Leave', function () { if (T !== X) return; X.stop(); intro(PAPER); });
+    history.pushState(null, ''); T.warn('You tried to leave the test page');
   }
   window.AvantiFree = { mark: mark };
   function start() {

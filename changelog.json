@@ -1,5 +1,12 @@
 [
   {
+    "v": "1280",
+    "date": "29 Dec 2026",
+    "items": [
+      "The free papers without login follow the same strict rules as the tests in the dashboard: the test opens in full screen; switching to another tab or app, leaving full screen or pressing Back gives a warning, and at 5 warnings the test is submitted by itself."
+    ]
+  },
+  {
     "v": "1279",
     "date": "29 Dec 2026",
     "items": [
