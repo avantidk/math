@@ -227,8 +227,8 @@
       open({ msg: 'Google sign-in was not completed (' + (e.message || e) + '). Please use Continue with Google.' });
     }
   }
-  /* started by the visitor's first move, touch, scroll or key, never by the page itself: a browser without a Google account (search engines, Lighthouse) writes an error for every try */
-  var WAKE = ['pointermove', 'pointerdown', 'touchstart', 'scroll', 'keydown'], woken = false;
+  /* started by the visitor's first move, touch, wheel or key, never by the page itself (no 'scroll': drawing the formulas scrolls too): a browser without a Google account (search engines, Lighthouse) writes an error for every try */
+  var WAKE = ['pointermove', 'pointerdown', 'touchstart', 'wheel', 'keydown'], woken = false;
   function wake() {
     if (woken) return; woken = true;
     WAKE.forEach(function (n) { window.removeEventListener(n, wake, true); });
