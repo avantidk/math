@@ -160,13 +160,14 @@ def load(work):
     paths = set()
     for p in out:
         d, name, *_ = EXAMS[p['exam']]
-        p['when'], p['long'], a = label_of(p['rs'][0], cnt[p['exam'], p['rs'][0]['year']] == 1); p['path'] = f'exams/{d}/maths-pyps/{a}'   # below the list of the exam (owner's order, 29 Dec 2026, v1286); the old address /<exam>/maths-<a> leads here (old_addresses() in build_seo.py)
+        p['when'], p['long'], a = label_of(p['rs'][0], cnt[p['exam'], p['rs'][0]['year']] == 1); p['old'] = a
+        p['path'] = f'exams/{d}/maths-pyps/' + re.sub(r'[^a-z0-9]+', '-', f'{name} {p["when"]}'.lower().replace('&', 'and')).strip('-')   # the paper's full name (owner's order, 29 Dec 2026, v1287); /<exam>/maths-<old> and /exams/<exam>/maths-pyps/<old> lead here (old_addresses() in build_seo.py)
         if p['path'] in paths: raise SystemExit(f'build_papers: two papers with the address {p["path"]}')
         paths.add(p['path']); p['head'] = f'{name} {p["when"]}'; p['headl'] = f'{name} {p["long"]}'
         units = {re.sub(r'(Q\d+)[AB]$', r'\1', r['id']) if p['exam'] == 'CBSE' else r['qno'] if p['exam'] == 'ISC' else r['id'] for r in p['rs']}; p['n'] = len(units)
         p['written'] = p['exam'] != 'CBSE' and any(r['type'] == 'Subjective' for r in p['rs'])
         p['mcq'] = sum(r['type'] == 'MCQ' for r in p['rs']) if p['exam'] in ('CBSE', 'ISC') else 0   # board papers (owner, 26 Dec 2026): the online test has only the MCQs, the whole paper is a download
-        p['max'] = max_marks(p['rs'], p['sch']) if p['sch'] and p['path'] != 'exams/iit-jee/maths-pyps/2001-mains' else None   # 2001 Mains: parts (a), (b) share marks in a way the stored scheme does not say
+        p['max'] = max_marks(p['rs'], p['sch']) if p['sch'] and p['path'] != 'exams/iit-jee/maths-pyps/iit-jee-2001-mains' else None   # 2001 Mains: parts (a), (b) share marks in a way the stored scheme does not say
         for l in ('L1', 'L2', 'L3'): p[l] = sum(r.get('difficulty') == l for r in p['rs'])
         p['by'], p['top'] = analysis(p['rs'])
         s = str(p['rs'][0].get('sort_date') or ''); m = re.search(r'Paper (\d)|Shift (\d)|65/(\d)/(\d)', p['rs'][0]['paper']); sh = tuple(int(x) for x in m.groups() if x) if m else ()
@@ -374,10 +375,10 @@ def main(work):
     exs = [e for e in EXAMS if any(p['exam'] == e for p in allp)]
     for ex in exs:
         path, h = exam_hub(ex, allp); B.write(path + '.html', h); d = EXAMS[ex][0]
-        keep = {p['path'] for p in allp if p['exam'] == ex}
+        keep = {p['path'] for p in allp if p['exam'] == ex} | {f'{path}/{p["old"]}' for p in allp if p['exam'] == ex}   # the second set: redirects
         for fn in os.listdir(path):
             if f'{path}/{fn[:-5]}' not in keep: print('removed old page', f'{path}/{fn}'); os.remove(f'{path}/{fn}')
-    rows = [{'ex': EXAMS[p['exam']][2] or p['exam'], 'e': p['exam'], 'dir': EXAMS[p['exam']][0], 'p': p['rs'][0]['paper'], 'y': p['y'], 'path': p['path'], 'head': p['head'], 'n': p['n'], 'q': len(p['rs']), 'L1': p['L1'], 'L2': p['L2'], 'L3': p['L3'], 'key': p['key']} for p in allp]
+    rows = [{'ex': EXAMS[p['exam']][2] or p['exam'], 'e': p['exam'], 'dir': EXAMS[p['exam']][0], 'p': p['rs'][0]['paper'], 'y': p['y'], 'path': p['path'], 'old': p['old'], 'head': p['head'], 'n': p['n'], 'q': len(p['rs']), 'L1': p['L1'], 'L2': p['L2'], 'L3': p['L3'], 'key': p['key']} for p in allp]
     json.dump(rows, open(B.PAPERS_FILE, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     B.PAPERS[:] = rows; Q.sitemap([], Q.load_manifest()); B.stamp_sitemaps()
     print(len(allp), 'paper pages,', len(exs), 'exam lists')

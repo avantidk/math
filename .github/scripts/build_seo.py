@@ -1823,7 +1823,8 @@ def old_addresses():
     go('question-papers', 'maths-pyps', 'Maths PYPs'); go('resources/paper-wise-analysis', 'maths-pyps', 'Maths PYPs')
     for old in ('chapter-weightage', 'syllabus-priority', 'question-counts', 'chapter-wise-count'): go(old, 'maths', 'Maths Analysis')   # the weightage page was removed (owner's order, 29 Dec 2026, v1282)
     go('exams/important-exams', 'resources/important-exams', 'Important Exams After Class 12'); go('exams/safe-scores', 'exams', 'Exams We Cover')
-    for p in PAPERS: go(f'{p["dir"]}/maths-{p["path"].rsplit("/", 1)[1]}', p['path'], f'{p["head"]} Maths Paper', p['head'])   # a whole paper stood at /<exam>/maths-<...> until v1285
+    for p in PAPERS:   # a whole paper stood at /<exam>/maths-<...> until v1285 and at /exams/<exam>/maths-pyps/<...> without the name of the exam in v1286
+        for old in (f'{p["dir"]}/maths-{p["old"]}', f'exams/{p["dir"]}/maths-pyps/{p["old"]}'): go(old, p['path'], f'{p["head"]} Maths Paper', p['head'])
     for e in ALL_EXAMS + [JAM]:
         x, X, n = rslug(e), xdir(e), e[1]; home = X if e in ALL_EXAMS else papers_url(e)
         go(x, home, f'{n}: Basic Info' if e in ALL_EXAMS else f'{n}: Maths PYPs')   # /jee-main: the folder of its whole papers
