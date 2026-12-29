@@ -372,13 +372,15 @@ def header(depth, up=None):
     chev = svg('<path d="m6 9 6 6 6-6"/>', 16)
     grid_ico = svg('<rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6"/>', 20)
     def dd(label, href, panel, cls=''):
-        return f'<div class="sh-dd {cls}"><a class="sh-ddb" href="{href}" aria-haspopup="true" aria-expanded="false">{label} {chev}</a>{panel}</div>'
+        b = f'<a class="sh-ddb" href="{href}" aria-haspopup="true" aria-expanded="false">{label} {chev}</a>' if href else f'<button type="button" class="sh-ddb" aria-haspopup="true" aria-expanded="false">{label} {chev}</button>'
+        return f'<div class="sh-dd {cls}">{b}{panel}</div>'
     cards = ''.join(f'<div class="mega-card" role="none">{exlogo(e, up, 44)}<span class="mc-body"><a class="stretch" role="menuitem" href="{up}{info_url(e)}">{E(e[1])}</a>{menu_meta(e)}</span></div>' for e in ALL_EXAMS)
     exams_panel = (f'<div class="sh-mega" role="menu"><div class="mega-in"><p class="mega-h">Exams we cover <span>previous-year maths questions, dates and safe scores</span></p><div class="mega-grid">{cards}</div>'
                    f'<div class="mega-foot"><a class="mega-all" href="{up}exams/">View all exams &rarr;</a></div></div></div>')
-    # Resources menu: five items (owner's order, 28 Dec 2026, v1274). One icon, one name, one short line each: never a second line of text.
+    # Resources menu: six items (owner's orders, 28 and 29 Dec 2026, v1274 / v1280); "Resources" itself is no link, it only opens the menu. One icon, one name, one short line each: never a second line of text.
     def ritem(href, title, sub, cls_, ico): return f'<a role="menuitem" class="rm rm-{cls_}" href="{up}{href}"><i aria-hidden="true">{svg(ico, 20)}</i><span><b>{E(title)}</b><small>{E(sub)}</small></span></a>'
     res_panel = ('<div class="sh-panel" role="menu"><div class="pn-in pn-res">'
+                 + ritem('maths', 'Chapterwise Analysis', 'Every chapter: exams, topics, levels, trends', 'an', '<path d="M3 17l6-6 4 4 8-9M15 6h6v6"/>')
                  + ritem('maths-pyqs', 'Maths Chapterwise Previous Year Questions (PYQs)', 'Choose an exam, then a chapter', 'ch', '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>')
                  + ritem('maths-pyps', 'Maths Previous Year Papers (PYPs)', 'Each paper: levels, toughness, answer key', 'pp', PDF_PATH)
                  + ritem('syllabus/', 'Maths Syllabus', 'Chapters and topics of each exam', 'sy', '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5zM19 19v2H6M9 8h6M9 12h6"/>')
@@ -386,7 +388,7 @@ def header(depth, up=None):
                  + ritem('resources/important-exams/', 'Important Exams after Class 12', 'A roadmap of every maths-based exam', 'ie', '<path d="M12 3l9 5-9 5-9-5 9-5zM7 11v5c0 1 2.2 3 5 3s5-2 5-3v-5"/>')
                  + '</div></div>')
     dash = f'<a class="sh-dash" href="{up}dashboard">{grid_ico}<span>Dashboard</span></a>'   # on the right, beside Login / the round profile icon (owner's order, 27 Dec 2026)
-    nav = (dd('Exams', f'{up}exams/', exams_panel) + dd('Resources', f'{up}maths', res_panel, 'rel')
+    nav = (dd('Exams', f'{up}exams/', exams_panel) + dd('Resources', '', res_panel, 'rel')
            + f'<a href="{up}games/">Games</a><a href="{up}#plans">Plans</a><a href="{up}contact/">Help</a>')
     login = f'<a class="sb sb-pri when-out" data-login href="#login" rel="nofollow">Login</a>'
     user = (f'<div class="sh-user when-in"><div class="sh-pf"><a class="sh-av" data-av data-profile href="{up}dashboard#/profile" aria-label="Your account" aria-haspopup="true" aria-expanded="false">&nbsp;</a><div class="pfm" role="menu"></div></div></div>')
@@ -562,7 +564,7 @@ def chapter_page(i, c):
     legacy = [(f'{exlogo(e, "/", 24)}{E(e[1])}', STATS[e[0]]['chapters'].get(c['code'], {}).get('by_year', {})) for e in CH_EXAMS if (e in have or e in EXAMS) and STATS[e[0]]['last'] < 2013]
     trend = '<h2 id="years">Year-wise trend</h2><p>Questions per year from this chapter in every exam. Darker cells mean more questions that year.</p>' + (heat(modern, 2013, Y1) if modern else '')
     if legacy: trend += '<p class="pg-fine">Earlier exams, before 2013:</p>' + heat(legacy, 2000, 2012)
-    crumbs, bc = trail(('Maths analysis', 'maths'), (name, f'maths/{slug(c)}'))
+    crumbs, bc = trail(('Chapterwise Analysis', 'maths'), (name, f'maths/{slug(c)}'))
     total = len(chapter_list(c)['r'])
     main = f"""<p class="pg-lead">Class {cl} · Chapter {n} of {len(CH)} · {len(c["subs"])} subtopics</p>
 <p>{E(INTRO[n])}</p>
@@ -585,10 +587,10 @@ def chapter_page(i, c):
     return page(title, desc, url(c), body, 2, ld, wide=True)
 
 def analysis_hub():
-    """/maths, opened by "Resources" in the top bar (owner's order, 29 Dec 2026, v1279): ONLY the names of all chapters, the exams and the links to every analysis page. No question lists here: those start at /maths-pyqs."""
-    title = pick_title('Maths Chapter Analysis: All Chapters, All Exams')
+    """/maths, opened by the menu item "Chapterwise Analysis" (owner's orders, 29 Dec 2026, v1279 / v1280): ONLY the names of all chapters, the exams and the links to every analysis page. No question lists here: those start at /maths-pyqs."""
+    title = pick_title('Maths Chapterwise Analysis: All Chapters, All Exams', 'Maths Chapterwise Analysis of All Exams')
     desc = compose(f'Analysis of all {len(CH)} maths chapters of Class 11 and 12: how many questions {len(CH_EXAMS)} exams asked, with subtopics, levels and year-wise trends.', 'Free on अंक-IT.')
-    crumbs, bc = trail(('Maths analysis', 'maths'))
+    crumbs, bc = trail(('Chapterwise Analysis', 'maths'))
     n = lambda e, c: STATS[e[0]]['chapters'].get(c['code'], {}).get('questions', 0)
     mx = {e[2]: max(n(e, c) for c in CH) for e in CH_EXAMS}
     th = ''.join(f'<th scope="col">{exlogo(e, "/", 26)}<br>{E(e[1].replace(" Class 12", ""))}</th>' for e in CH_EXAMS)
@@ -596,7 +598,7 @@ def analysis_hub():
         return (f'<tr><th scope="row"><a href="/maths/{slug(c)}">{E(short(c))}</a></th>' + ''.join((lambda v: f'<td class="h{0 if not v else min(4, 1 + int(3.999 * v / mx[e[2]]))}">{v or "&middot;"}</td>')(n(e, c)) for e in CH_EXAMS)
                 + f'<td class="tot">{sum(n(e, c) for e in CH_EXAMS):,}</td></tr>')
     chs = ''.join(f'<h3 id="class-{k}">Class {k}</h3><div class="pg-table yr"><table class="heat heat-t"><thead><tr><th scope="col">Chapter</th>{th}<th scope="col" class="tot">All</th></tr></thead><tbody>{"".join(row(c) for c in CH if cls(c) == k)}</tbody></table></div>' for k in ('11', '12'))
-    ex = ''.join(f'<tr><td class="exn">{exlogo(e, "/", 38)}<a href="/{papers_url(e).strip("/")}#years">{E(e[1])}</a></td><td class="num">{STATS[e[0]]["papers"]}</td><td>{yr_span(STATS[e[0]])}</td><td class="num">{STATS[e[0]]["questions"]:,}</td>{lvcells(STATS[e[0]]["by_level"])}</tr>' for e in CH_EXAMS)
+    ex = ''.join(f'<tr><td class="exn">{exlogo(e, "/", 38)}<a href="/{ana_url(e)}">{E(e[1])}</a></td><td class="num">{STATS[e[0]]["papers"]}</td><td>{yr_span(STATS[e[0]])}</td><td class="num">{STATS[e[0]]["questions"]:,}</td>{lvcells(STATS[e[0]]["by_level"])}</tr>' for e in CH_EXAMS)
     more = ''.join(f'<li><a href="/chapter-weightage{a}">{t}</a><span>{x}</span></li>' for a, t, x in (
         ('', 'Chapter weightage', 'The most asked chapters of JEE Main and JEE Advanced as a chart.'), ('#priority', 'Which chapters to study first', 'Every chapter with its priority.'),
         ('#topics', 'Most asked topics', 'The subtopics that come again and again.'), ('#question-counts', 'Questions per exam and year', 'How many questions of each year we hold.')))
@@ -606,13 +608,13 @@ def analysis_hub():
 <p>Open a chapter for its subtopics, levels and year-wise trend. The numbers are its past-paper questions in each exam; a darker cell means that the exam asks the chapter more often.</p>
 {chs}
 <h2 id="exams">Analysis of each exam</h2>
-<p>Open an exam to see how its papers changed from year to year.</p>
+<p>Open an exam to see the weight, the topics and the year-wise trend of each of its chapters.</p>
 {tbl(['Exam', 'Papers', 'Years', 'Questions', LVH], ex, '', (1, 3))}
 <p class="pg-fine">L1 easy, L2 medium, L3 hard.</p>
 <h2 id="more">Weightage and topics</h2>
 <ul class="pg-chlist exam-list">{more}</ul>"""
     ld = [bc, {'@context': 'https://schema.org', '@type': 'ItemList', 'name': 'Maths chapters', 'itemListElement': [{'@type': 'ListItem', 'position': k + 1, 'name': short(c), 'url': url(c)} for k, c in enumerate(CH)]}]
-    return page(title, desc, f'{SITE}/maths', band(crumbs, 'Maths Analysis: Chapters and Exams') + '\n' + grid(main, 1), 1, ld, wide=True)
+    return page(title, desc, f'{SITE}/maths', band(crumbs, 'Maths Chapterwise Analysis') + '\n' + grid(main, 1), 1, ld, wide=True)
 
 def pyqs_hub():
     """/maths-pyqs: "Maths Chapterwise Previous Year Questions (PYQs)" (owner's order, 29 Dec 2026, v1279): like /maths-pyps the student ONLY chooses an exam here, never a chapter; the chapter is chosen on the exam's page."""
@@ -624,7 +626,7 @@ def pyqs_hub():
     main = f"""<p class="pg-lead">{total:,} past-paper maths questions of {len(CH_EXAMS)} exams, each with its answer and solution. Choose an exam; its page lets you pick the chapter, the year, the topic and the level.</p>
 {tbl(['Exam', 'Questions', 'Years', 'Papers', LVH], ex, '', (1, 3))}
 <p class="pg-fine">L1 easy, L2 medium, L3 hard: the number of questions of each level.</p>
-{related('/', ('maths-pyps', 'Maths previous year papers (PYPs)'), ('maths', 'Maths analysis: chapters and exams'), ('syllabus', 'Maths syllabus of each exam'), ('exams', 'All exams we cover'))}"""
+{related('/', ('maths-pyps', 'Maths previous year papers (PYPs)'), ('maths', 'Chapterwise analysis of all exams'), ('syllabus', 'Maths syllabus of each exam'), ('exams', 'All exams we cover'))}"""
     ld = [bc, {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': title, 'url': f'{SITE}/maths-pyqs', 'description': desc, 'inLanguage': LANG}]
     body = re.sub(r'<div class="side-box"><p class="side-title">Popular chapters</p>.*?</div>', '', grid(main, 1), flags=re.S)   # no chapter names on this page, not even in the sidebar
     return page(title, desc, f'{SITE}/maths-pyqs', band(crumbs, 'Maths Chapterwise Previous Year Questions (PYQs)') + '\n' + body, 1, ld, wide=True)
@@ -909,7 +911,7 @@ def analysis_page(e):
     ch_ul = ''.join(f'<li><a href="/{pyqs_url(e, c)}">{E(SY_CH[c]["name"] if sl == "cbse" and c in SY_CH else CH_NAME[c])}</a><span>{d["questions"]:,} question{"" if d["questions"] == 1 else "s"}</span></li>' for c, d in sorted(bk['chapters'].items(), key=lambda kv: (-kv[1]['questions'], kv[0])))
     ask = 'Want to analyse a chapter first?'
     main = f"""{res_tabs(e, 'ch')}
-{know_box(ask, 'See its important subtopics, the exams that ask it, the year-wise trend and the levels.', '/maths#chapters', 'Chapter analysis', f' data-an="{ask}"')}
+{know_box(ask, f'See how often {name} asks it, its important topics, the levels and the year-wise trend.', f'/{ana_url(e)}', 'Chapterwise Analysis', f' data-an="{ask}"')}
 {cq_shell(f'exams/list/{rslug(e)}.json', f'All {name} maths PYQs', f'{s["questions"]:,} questions of {s["papers"]} paper{"" if s["papers"] == 1 else "s"} ({yr_span(s, "&ndash;")}), newest first, each with its answer and solution. Choose a chapter, a year or a level. A question that came again in another paper is shown once.', f' data-name="{E(name)}"')}
 <h2 id="chapters">Questions of each chapter</h2>
 <ul class="pg-chlist exam-list">{ch_ul}</ul>
@@ -921,6 +923,44 @@ def analysis_page(e):
     u = f'{SITE}/{pyqs_url(e)}'
     ld = [bc]
     return page(title, desc, u, body, 3, ld, wide=True)
+
+def ana_url(e, code=None): return f'{xdir(e)}/chapterwise-analysis' + (f'#{ANY_SLUG[code]}' if code else '')
+def chapters_page(e):
+    """/exams/<exam>/chapterwise-analysis (owner's order, 29 Dec 2026, v1280): the analysis of every chapter for ONE exam: share, per paper, levels, years, topics. Numbers only, never questions."""
+    key, name, sl = e[:3]; s = STATS[key]; bk = book(key)['chapters']; u = ana_url(e); span = yr_span(s)
+    cs = sorted(bk.items(), key=lambda kv: (-kv[1]['questions'], kv[0])); nm = lambda c: SY_CH[c]['name'] if sl == 'cbse' and c in SY_CH else CH_NAME[c]
+    title = pick_title(f'{name} Maths Chapterwise Analysis {span}', f'{name} Maths Chapter Analysis {span}', f'{name} Maths Chapter Analysis')
+    desc = compose(f'{name} maths chapterwise analysis: {len(cs)} chapters with questions asked, share, average per paper, levels and year-wise trend, {span}.', 'Free on अंक-IT.')
+    crumbs, bc = exam_trail(name, xdir(e).split('/')[-1], ('Chapterwise Analysis', u))
+    few = lambda v: f'{v:.1f}' if v >= .05 else '&lt;0.1'
+    rows = ''.join(f'<tr><th scope="row"><a href="#{ANY_SLUG[c]}">{E(nm(c))}</a></th><td class="num">{"11" if c in ("12M26", "12M27", "12M28") else c[:2]}</td><td class="num">{d["questions"]}</td><td class="num">{few(100 * d["questions"] / s["questions"])}%</td><td class="num">{few(d["questions"] / s["papers"])}</td>{lvcells(d["by_level"])}</tr>' for c, d in cs)
+    ys = sorted((int(y) for y in s['by_year']), reverse=True); tot = {y: s['by_year'][str(y)] for y in ys}
+    sh = {(c, y): d['by_year'].get(str(y), 0) / tot[y] for c, d in cs for y in ys}; mx = max(sh.values())
+    def cell(c, d, y): v = d['by_year'].get(str(y), 0); return f'<td class="h{0 if not v else min(4, 1 + int(3.999 * sh[c, y] / mx))}" title="{y}: {v} of {tot[y]} questions">{v or "&middot;"}</td>'
+    yt = ('<div class="pg-table yr"><table class="heat heat-t heat-y"><thead><tr><th scope="col">Chapter</th>' + ''.join(f'<th scope="col">{y}</th>' for y in ys) + '<th scope="col" class="tot">All</th></tr></thead><tbody>'
+          + ''.join(f'<tr><th scope="row">{E(nm(c))}</th>' + ''.join(cell(c, d, y) for y in ys) + f'<td class="tot">{d["questions"]}</td></tr>' for c, d in cs)
+          + '<tr><th scope="row">All chapters</th>' + ''.join(f'<td class="tot">{tot[y]}</td>' for y in ys) + f'<td class="tot">{s["questions"]:,}</td></tr></tbody></table></div>')
+    def part(i, c, d):
+        n = d['questions']; full = CH_SLUG.get(c) or CH_SLUG.get(d.get('src'))
+        t = ''.join(f'<tr><td>{E(k)}</td><td class="num">{v["n"]}</td><td class="num">{100 * v["n"] / n:.0f}%</td>{lvcells(v)}</tr>' for k, v in sorted(d['topics_lv'].items(), key=lambda kv: (-kv[1]['n'], kv[0])))
+        go = f'<p class="an-go"><a class="sb sb-pri" href="/{pyqs_url(e, c)}">Practise these questions</a>' + (f'<a class="sb sb-line" href="/maths/{full}">This chapter in all exams</a>' if full else '') + '</p>'
+        return fold(ANY_SLUG[c], E(nm(c)), tbl(['Topic', 'Questions', 'Share', LVH], t, '', (1, 2)) + go, i == 0, 'an-ch', f'{n} question{"" if n == 1 else "s"} &middot; {few(100 * n / s["questions"])}%')
+    note = '<p>The chapters are those of the ' + ('O.P. Malhotra ISC book' if sl == 'isc' else 'NCERT books') + ', as in the syllabus of this exam.</p>' if 'book' in s else ''
+    main = f"""{res_tabs(e, 'an')}
+<p class="pg-lead">Which chapters {E(name)} asks, how often and how hard: {s["questions"]:,} questions of {s["papers"]} papers, {yr_span(s, "&ndash;")}.</p>
+<nav class="qlinks" aria-label="On this page"><a href="#chapters">All chapters</a><a href="#years">Year-wise</a><a href="#topics">Topics of each chapter</a></nav>
+<h2 id="chapters">Weight of each chapter</h2>
+<p>The most asked chapter stands first. &ldquo;Per paper&rdquo; is the average number of questions in one paper. L1 easy, L2 medium, L3 hard. Click a chapter for its topics.</p>{note}
+{tbl(['Chapter', 'Class', 'Questions', 'Share', 'Per paper', LVH], rows, '', (1, 2, 3, 4))}
+<h2 id="years">Year-wise trend of each chapter</h2>
+<p>Questions of each chapter in every year. Some years had more papers than others, so the colour shows the share: the darker the cell, the larger the part of that year&rsquo;s questions.</p>
+{yt}
+<h2 id="topics">Topics of each chapter</h2>
+{''.join(part(i, c, d) for i, (c, d) in enumerate(cs))}
+{related('/', (pyqs_url(e), f'{name} chapterwise questions (PYQs)'), (papers_url(e), f'{name} previous year papers (PYPs)'), ('maths', 'Chapterwise analysis of all exams'))}
+{cta(3, f"Practise {name} questions chapter-wise with full solutions, build DPPs and open whole papers in exam format. Everything is inside after you sign in.", cur=u, exam=e)}"""
+    body = band(crumbs, f'{exlogo(e, "/", 44)} {E(name)}: Maths Chapterwise Analysis') + '\n' + grid(main, 3, sl)
+    return page(title, desc, f'{SITE}/{u}', body, 3, [bc], wide=True)
 
 def tough_score(p): return (p['L1'] + 2 * p['L2'] + 3 * p['L3']) / max(1, p['n'])
 
@@ -936,8 +976,9 @@ def lv_bar(p):
     return f'<span class="lvbar" aria-hidden="true"><i class="l1 w{w("L1")}"></i><i class="l2 w{w("L2")}"></i><i class="l3 w{w("L3")}"></i></span>'   # the L1/L2/L3 columns carry the same numbers
 
 def res_tabs(e, cur=''):
-    """The five pages of one exam, one click apart (owner's order, 28 Dec 2026, v1276): /exams/<exam> (Basic Info) and its subparts maths-pyqs, maths-pyps, syllabus, marking-scheme. IIT JAM has no Basic Info and no chapterwise page."""
+    """The six pages of one exam, one click apart (owner's orders, 28 and 29 Dec 2026, v1276 / v1280): /exams/<exam> (Basic Info) and its subparts chapterwise-analysis, maths-pyqs, maths-pyps, syllabus, marking-scheme. IIT JAM has no Basic Info and no chapterwise page."""
     x = xdir(e); t = [('in', f'/{x}', 'Basic Info')] if e in ALL_EXAMS else []
+    if e in CH_EXAMS: t.append(('an', f'/{x}/chapterwise-analysis', 'Chapterwise Analysis'))
     if e in CH_EXAMS: t.append(('ch', f'/{x}/maths-pyqs', 'Chapterwise (PYQs)'))
     if papers_of(e[0]): t.append(('pp', f'/{x}/maths-pyps', 'Paperwise (PYPs)'))
     if e[2] in SYL_OF: t.append(('sy', f'/{x}/syllabus', 'Syllabus'))
@@ -1826,7 +1867,7 @@ def sitemap():
     urls += [one(f'games/{g["slug"]}', '0.8') for g in GAMES] + [one(f'free-paper/{f["slug"]}', '0.8') for f in FREE] + [(url(c), '0.8') for c in CH]
     for e in EX + [JAM]:   # the five pages of each exam (its maths-pyps page stands in the sitemap of its papers), then its chapters
         if e in ALL_EXAMS: urls.append((exam_url(e), '0.9'))
-        if e in CH_EXAMS: urls.append(one(pyqs_url(e), '0.8'))
+        if e in CH_EXAMS: urls += [one(ana_url(e), '0.8'), one(pyqs_url(e), '0.8')]
         if e[2] in SYL_OF: urls.append(one(f'{xdir(e)}/syllabus', '0.8'))
         urls.append(one(f'{xdir(e)}/marking-scheme', '0.8'))
     urls += [one(p, '0.3') for p in ('about', 'contact', 'privacy', 'terms', 'refund-policy')]
@@ -1948,6 +1989,7 @@ def main():
         if e[2] in SYL_OF: write(f'{x}/syllabus.html', syllabus_page(e))
         write(f'{x}/marking-scheme.html', marking_page(e))
         if e in CH_EXAMS:
+            write(f'{x}/chapterwise-analysis.html', chapters_page(e))
             write(f'{x}/maths-pyqs/index.html', maths_shell(analysis_page(e)))
     old_addresses()
     for slug_, fn in (('about', about_page), ('contact', contact_page), ('privacy', privacy_page), ('terms', terms_page), ('refund-policy', refund_page)): write(f'{slug_}/index.html', fn())

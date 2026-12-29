@@ -3,7 +3,9 @@
     "v": "1280",
     "date": "29 Dec 2026",
     "items": [
-      "The free papers without login follow the same strict rules as the tests in the dashboard: the test opens in full screen; switching to another tab or app, leaving full screen or pressing Back gives a warning, and at 5 warnings the test is submitted by itself."
+      "The free papers without login follow the same strict rules as the tests in the dashboard: the test opens in full screen; switching to another tab or app, leaving full screen or pressing Back gives a warning, and at 5 warnings the test is submitted by itself.",
+      "Each exam has a new page Chapterwise Analysis (unkganit.com/exams/jee-main/chapterwise-analysis ...): the weight, the topics, the levels and the year-wise trend of every chapter in that exam.",
+      "The Resources menu starts with Chapterwise Analysis (unkganit.com/maths); Resources itself is no link any more, it only opens the menu."
     ]
   },
   {

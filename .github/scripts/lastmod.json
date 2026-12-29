@@ -351,6 +351,10 @@
 "90f869030f50",
 "2026-12-29"
 ],
+"exams/aieee/chapterwise-analysis": [
+"c35f32ccdd87",
+"2026-12-29"
+],
 "exams/aieee/marking-scheme": [
 "ed4aff1248bf",
 "2026-12-28"
@@ -360,11 +364,15 @@
 "2026-12-29"
 ],
 "exams/aieee/maths-pyqs": [
-"13ddbf464506",
+"6144461201ea",
 "2026-12-29"
 ],
 "exams/cbse": [
 "96e71d68ccd1",
+"2026-12-29"
+],
+"exams/cbse/chapterwise-analysis": [
+"419904fdacb9",
 "2026-12-29"
 ],
 "exams/cbse/marking-scheme": [
@@ -376,7 +384,7 @@
 "2026-12-29"
 ],
 "exams/cbse/maths-pyqs": [
-"1f93f40d7e1e",
+"608d3ee819f0",
 "2026-12-29"
 ],
 "exams/cbse/syllabus": [
@@ -385,6 +393,10 @@
 ],
 "exams/cuet-ug": [
 "3f3a35cdfafd",
+"2026-12-29"
+],
+"exams/cuet-ug/chapterwise-analysis": [
+"b438a11be5d7",
 "2026-12-29"
 ],
 "exams/cuet-ug/marking-scheme": [
@@ -396,7 +408,7 @@
 "2026-12-29"
 ],
 "exams/cuet-ug/maths-pyqs": [
-"cb58c550b5be",
+"aa97877df398",
 "2026-12-29"
 ],
 "exams/cuet-ug/syllabus": [
@@ -405,6 +417,10 @@
 ],
 "exams/iat": [
 "8e7d86e95884",
+"2026-12-29"
+],
+"exams/iat/chapterwise-analysis": [
+"c512d2b27e6b",
 "2026-12-29"
 ],
 "exams/iat/marking-scheme": [
@@ -416,7 +432,7 @@
 "2026-12-29"
 ],
 "exams/iat/maths-pyqs": [
-"88172887bf34",
+"01167f516581",
 "2026-12-29"
 ],
 "exams/iat/syllabus": [
@@ -439,6 +455,10 @@
 "87478e8641d6",
 "2026-12-29"
 ],
+"exams/iit-jee/chapterwise-analysis": [
+"bf5efd1249de",
+"2026-12-29"
+],
 "exams/iit-jee/marking-scheme": [
 "c2826b3fc1a5",
 "2026-12-29"
@@ -448,11 +468,15 @@
 "2026-12-29"
 ],
 "exams/iit-jee/maths-pyqs": [
-"dcd23abe3bb1",
+"8527cfb51a0d",
 "2026-12-29"
 ],
 "exams/isc": [
 "b90de7d5fddb",
+"2026-12-29"
+],
+"exams/isc/chapterwise-analysis": [
+"05c3af137ab2",
 "2026-12-29"
 ],
 "exams/isc/marking-scheme": [
@@ -464,7 +488,7 @@
 "2026-12-29"
 ],
 "exams/isc/maths-pyqs": [
-"41b770bc0034",
+"689f05b7579e",
 "2026-12-29"
 ],
 "exams/isc/syllabus": [
@@ -473,6 +497,10 @@
 ],
 "exams/jee-advanced": [
 "c58c57283b1d",
+"2026-12-29"
+],
+"exams/jee-advanced/chapterwise-analysis": [
+"a6e830d7bc16",
 "2026-12-29"
 ],
 "exams/jee-advanced/marking-scheme": [
@@ -484,7 +512,7 @@
 "2026-12-29"
 ],
 "exams/jee-advanced/maths-pyqs": [
-"417cd58b8e60",
+"efd2a349ae69",
 "2026-12-29"
 ],
 "exams/jee-advanced/syllabus": [
@@ -493,6 +521,10 @@
 ],
 "exams/jee-main": [
 "2804b044333b",
+"2026-12-29"
+],
+"exams/jee-main/chapterwise-analysis": [
+"e6691aad5c75",
 "2026-12-29"
 ],
 "exams/jee-main/marking-scheme": [
@@ -504,7 +536,7 @@
 "2026-12-29"
 ],
 "exams/jee-main/maths-pyqs": [
-"7c02c77fabb1",
+"93413f13979b",
 "2026-12-29"
 ],
 "exams/jee-main/syllabus": [
@@ -513,6 +545,10 @@
 ],
 "exams/kcet": [
 "519278af60d1",
+"2026-12-29"
+],
+"exams/kcet/chapterwise-analysis": [
+"356224377ae6",
 "2026-12-29"
 ],
 "exams/kcet/marking-scheme": [
@@ -524,7 +560,7 @@
 "2026-12-29"
 ],
 "exams/kcet/maths-pyqs": [
-"371a12f47165",
+"2231343eea39",
 "2026-12-29"
 ],
 "exams/kcet/syllabus": [
@@ -533,6 +569,10 @@
 ],
 "exams/nda": [
 "4681e7331c38",
+"2026-12-29"
+],
+"exams/nda/chapterwise-analysis": [
+"a22c3ce3019d",
 "2026-12-29"
 ],
 "exams/nda/marking-scheme": [
@@ -544,7 +584,7 @@
 "2026-12-29"
 ],
 "exams/nda/maths-pyqs": [
-"12eae36db051",
+"9d32da136837",
 "2026-12-29"
 ],
 "exams/nda/syllabus": [
@@ -1732,7 +1772,7 @@
 "2026-12-29"
 ],
 "maths": [
-"08f47a7cb27c",
+"ea2ed62b89aa",
 "2026-12-29"
 ],
 "maths-pyps": [
@@ -1740,7 +1780,7 @@
 "2026-12-29"
 ],
 "maths-pyqs": [
-"73406340404b",
+"31671051546a",
 "2026-12-29"
 ],
 "maths/application-of-derivatives": [

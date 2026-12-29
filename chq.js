@@ -42,9 +42,9 @@
       var c = count('c', 1); fill('c', 'All chapters', Object.keys(c).sort(function (a, b) { return a - b; }).map(function (k) { return [k, D.c[k][0], c[k]]; }));
       pick.t.parentNode.hidden = F.c === ''; if (F.c === '') F.t = '';   /* the topics of all chapters together would be a list of hundreds */
       if (an) {   /* the box above: the analysis of the chosen chapter */
-        var ch = F.c === '' ? null : D.c[F.c], go = ch && ch[2];
-        an.querySelector('b').textContent = go ? 'Want to analyse \u201c' + ch[0] + '\u201d?' : an.getAttribute('data-an');
-        an.querySelector('a').href = go ? '/maths/' + ch[2] : '/maths#chapters';
+        var go = F.c === '' ? null : D.c[F.c], to = location.pathname.replace(/maths-pyqs$/, 'chapterwise-analysis');
+        an.querySelector('b').textContent = go ? 'Want to analyse \u201c' + go[0] + '\u201d?' : an.getAttribute('data-an');
+        an.querySelector('a').href = to + (go ? '#' + go[1] : '');
       }
       var y = count('y', 2), t = count('t', 5), l = count('l', 4);
       fill('y', 'All years', Object.keys(y).sort().reverse().map(function (k) { return [k, k, y[k]]; }));

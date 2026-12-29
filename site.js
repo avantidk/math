@@ -85,6 +85,7 @@
     dds.forEach(function (dd) {
       var btn = dd.querySelector('.sh-ddb');
       var setOpen = function (v) { dd.classList.toggle('open', v); btn.setAttribute('aria-expanded', String(v)); if (!v) btn.blur(); };
+      if (canHover && btn.tagName === 'BUTTON') btn.addEventListener('mousedown', function (e) { e.preventDefault(); });   /* a click does nothing: the menu follows the mouse */
       if (!canHover) btn.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); var was = dd.classList.contains('open'); dds.forEach(function (o) { if (o !== dd) { o.classList.remove('open'); } }); setOpen(!was); });
       d.addEventListener('click', function (e) { if (dd.classList.contains('open') && !dd.contains(e.target)) setOpen(false); });
       d.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
@@ -93,12 +94,12 @@
     (function () {
       var path = window.location.pathname.replace(/index\.html$/, ''), mark = function (a) { a.classList.add('on'); a.setAttribute('aria-current', 'page'); };
       Array.prototype.forEach.call(d.querySelectorAll('.sh-nav > a, .sh-dd > .sh-ddb'), function (a) {
-        var u; try { u = new URL(a.getAttribute('href'), window.location.href); } catch (e) { return; }
-        if (u.hash || u.search) return;
-        var base = u.pathname.replace(/index\.html$/, '');
+        var u; try { u = new URL(a.getAttribute('href') || '#menu', window.location.href); } catch (e) { return; }
+        var res = a.tagName === 'BUTTON'; if (!res && (u.hash || u.search)) return;   /* Resources is a button: it only opens its menu */
+        var base = res ? '/maths' : u.pathname.replace(/index\.html$/, '');
         if (base === '/' ) return;
         var rel = a.parentNode.classList.contains('rel');   /* .rel = Resources: its pages have several addresses; /exams/<exam> (Basic Info) belongs to Exams */
-        var sub = /^\/exams\/[a-z-]+\/(maths-py|syllabus|marking-scheme)/.test(path);
+        var sub = /^\/exams\/[a-z-]+\/(chapterwise-analysis|maths-py|syllabus|marking-scheme)/.test(path);
         if (path === base || (path.indexOf(base + '/') === 0 && !sub) || (rel && (sub || /^\/(resources|maths|maths-pyqs|maths-pyps|syllabus|marking-scheme|chapter-weightage)(\/|$)|^\/[a-z-]+\/maths-/.test(path)))) mark(a);
       });
     })();
