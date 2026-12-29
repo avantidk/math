@@ -1,5 +1,14 @@
 [
   {
+    "v": "1284",
+    "date": "29 Dec 2026",
+    "items": [
+      "Search engines: 6,337 question pages link straight to today's pages instead of old addresses, also in their breadcrumb data for Google.",
+      "Old addresses now pass their value on to the new pages, and the pages of most important questions are linked from the questions of their exam.",
+      "Question papers show their name and text when a link is shared, and seven more pages have breadcrumb data."
+    ]
+  },
+  {
     "v": "1283",
     "date": "29 Dec 2026",
     "items": [

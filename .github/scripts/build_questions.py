@@ -525,7 +525,7 @@ def build(work, qid, man=None):
     return slug
 
 
-def lean_page(title, desc, canon, body, ld, noindex, widget=''):
+def lean_page(title, desc, canon, body, ld, noindex, widget='', og=False):
     """A /q/ page is made small on purpose (about 5 KB): a short head, a compact top bar and footer, the question; the shared site.css, katex css, KaTeX and q.js are cached by the browser."""
     if not (len(title) <= B.TITLE_MAX and title.endswith(B.BRAND) or len(title) <= Q_TITLE_MAX and re.search(r' \| .* Q[0-9]+[^|]*$', title)): B.ERRORS.append(f'title must end with "{B.BRAND}" and fit {B.TITLE_MAX} characters: {title!r}')
     if len(desc) > B.DESC_MAX: B.ERRORS.append(f'description longer than {B.DESC_MAX} characters or cut short ({len(desc)}): {desc!r}')
@@ -543,7 +543,7 @@ def lean_page(title, desc, canon, body, ld, noindex, widget=''):
 <meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{E(canon)}">
 <meta name="robots" content="{robots}">
-<meta property="og:url" content="{E(canon)}">
+{f'<meta property="og:type" content="website">{chr(10)}<meta property="og:title" content="{E(title)}">{chr(10)}<meta property="og:description" content="{E(desc)}">{chr(10)}<meta name="twitter:card" content="summary_large_image">{chr(10)}' if og else ''}<meta property="og:url" content="{E(canon)}">
 <meta property="og:image" content="{B.SITE}/img/og-share.png">
 <link rel="icon" type="image/png" sizes="32x32" href="../../img/icon/icon-32.png?v={v}">
 <link rel="stylesheet" href="../../katex-q.css?v={v}">
@@ -681,7 +681,7 @@ def write_hubs(man):
                 f'<div class="swrap qp-hubwrap"><main id="main">{secs}</main></div>')
         ld = [{'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': title, 'url': cu, 'description': desc, 'inLanguage': B.LANG, 'isPartOf': {'@type': 'WebSite', 'name': 'अंक-IT Mathematics Dashboard', 'url': B.SITE + '/'}},
               bc]
-        B.write(f'most-important/{xs}/index.html', lean_page(title, desc, cu, body, ld, not INDEX))
+        B.write(f'most-important/{xs}/index.html', lean_page(title, desc, cu, body, ld, not INDEX, og=True))
         print('hub', xs, len(ids), 'questions')
 
 

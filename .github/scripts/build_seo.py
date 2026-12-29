@@ -884,6 +884,7 @@ def exam_page(e):
             {'@type': 'ListItem', 'position': 3, 'name': name, 'item': exam_url(e)}]}]
     return page(title, desc, exam_url(e), body, 2, ld, wide=True)
 
+MOST = ('jee-main', 'jee-advanced', 'aieee', 'iit-jee')   # the exams with a page /most-important/<exam> (build_questions.py write_hubs): linked from the questions of the exam, or no page would lead there
 def analysis_page(e):
     """/exams/<exam>/maths-pyqs (/resources/questions-analysis/<exam> until v1275): ALL past-paper questions of the exam with chapter, year, topic and level as filters (owner's order, 29 Dec 2026, v1277: no analysis here)."""
     key, name, sl, tag, about = e
@@ -902,7 +903,7 @@ def analysis_page(e):
 <ul class="pg-chlist exam-list">{ch_ul}</ul>
 {papers_box(e)}
 {know}
-{related('/', (papers_url(e), f'{name} previous year papers (PYPs)'), ('maths', 'Chapterwise analysis of all exams'), (f'{info_url(e)}#dates', f'{name} dates and countdown') if sl not in ('aieee', 'iit-jee') else (info_url(e), f'{name}: Basic Info'), ('resources/important-exams/', 'Important exams after Class 12'))}
+{related('/', (papers_url(e), f'{name} previous year papers (PYPs)'), *([(f'most-important/{sl}', f'Most important {name} questions')] if sl in MOST else []), ('maths', 'Chapterwise analysis of all exams'), (f'{info_url(e)}#dates', f'{name} dates and countdown') if sl not in ('aieee', 'iit-jee') else (info_url(e), f'{name}: Basic Info'), ('resources/important-exams/', 'Important exams after Class 12'))}
 {cta(3, f"Practise {name} questions chapter-wise with full solutions, build DPPs and open whole papers in exam format. Everything is inside after you sign in.", cur=pyqs_url(e), exam=e)}"""
     body = band(crumbs, f'{exlogo(e, "/", 44)} {E(name)}: Maths Chapterwise Previous Year Questions (PYQs)', f'Every past question of {E(name)} with its answer and solution. Choose a chapter, a year, a topic or a level.', ((f'{s["questions"]:,}', 'questions in all'), *hkpi(e)[1:])) + '\n' + grid(main, 3, sl)
     u = f'{SITE}/{pyqs_url(e)}'
@@ -1197,7 +1198,8 @@ CSP = "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self';
 
 def redirect_page(to, depth, name, alt=None):
     """An old address (for example /jee-maths/..., /exams/<exam>/<chapter>/, /exams/<exam>/about/). It sends the visitor on at once,
-    its canonical is the new page, and it is noindex and left out of the sitemap, so only the new page is indexed."""
+    its canonical is the new page and it is left out of the sitemap. NEVER noindex (v1284): search engines read refresh 0 as a permanent move and hand the value of the old address
+    to the new page, but a noindex can make them drop the old one first."""
     up = '../' * depth; target = f'{SITE}/{to}'
     title = pick_title(f'Moved: {name}', *([f'Moved: {alt}'] if alt else []), f'Moved: {name.split(":")[0]}')
     return f'''<!doctype html>
@@ -1208,7 +1210,6 @@ def redirect_page(to, depth, name, alt=None):
 <meta http-equiv="Content-Security-Policy" content="{CSP}">
 <meta http-equiv="refresh" content="0;url={E(target)}">
 <title>{E(title)}</title>
-<meta name="robots" content="noindex, follow">
 <link rel="canonical" href="{E(target.split('#')[0])}">
 <link rel="icon" type="image/png" sizes="32x32" href="{up}img/icon/icon-32.png?v={VER}">
 <link rel="stylesheet" href="{up}site.css?v={VER}">
@@ -1239,7 +1240,7 @@ def exams_hub():
 {an_sec('dates', 'Next exam dates', 'The nearest exam stands first. For CBSE and ISC it is the day of the Mathematics paper.', f'<div class="cd-grid">{cds}</div>' + (f'<p class="pg-fine">{E(" and ".join(e[1] for e in wait))}: the date of 2027 is not announced yet. Dates can change, so confirm them on the official website of the exam.</p>' if wait else ''))}
 {cta(1, "Pick an exam, open its papers shift by shift and practise with full solutions. Starting is free.", cur='exams/')}"""
     body = band(crumbs, 'Exams We Cover', 'Every exam with its date, pattern, colleges and all of its past maths questions.', ((len(ALL_EXAMS), 'exams'), (f'{total:,}', 'past questions'), (sum(STATS[e[0]]['papers'] for e in CH_EXAMS), 'past papers'), (f'{min(STATS[e[0]]["first"] for e in CH_EXAMS)}&ndash;{max(STATS[e[0]]["last"] for e in CH_EXAMS)}', 'years'))) + '\n' + grid(main, 1)
-    ld = [{'@context': 'https://schema.org', '@type': 'ItemList', 'name': 'Exams', 'itemListElement': [
+    ld = [crumb_ld(('Home', '/'), ('Exams', '/exams')), {'@context': 'https://schema.org', '@type': 'ItemList', 'name': 'Exams', 'itemListElement': [
             {'@type': 'ListItem', 'position': k + 1, 'name': e[1], 'url': exam_url(e)} for k, e in enumerate(ALL_EXAMS)]}]
     return page(title, desc, f'{SITE}/exams/', body, 1, ld, wide=True)
 
@@ -1249,7 +1250,7 @@ def info_page(slug_, title, h1, desc, inner, ptype='WebPage', sub='', kpis=(), s
     body = band(crumbs, E(h1), sub, kpis, side) + '\n' + grid((inner if 'class="an-s"' in inner else parts(inner, toc)) + cta(1, '', cur=slug_ + '/'), 1, cls_='pg-text')
     canon = f'{SITE}/{slug_}/'
     ld = [{'@context': 'https://schema.org', '@type': ptype, 'name': h1, 'url': canon, 'description': desc, 'inLanguage': LANG,
-           'isPartOf': {'@type': 'WebSite', 'name': 'अंक-IT Mathematics Dashboard', 'url': SITE + '/'}}]
+           'isPartOf': {'@type': 'WebSite', 'name': 'अंक-IT Mathematics Dashboard', 'url': SITE + '/'}}, crumb_ld(('Home', '/'), (h1, '/' + slug_))]
     return page(title, desc, canon, body, 1, ld)
 
 MAIL = f'<a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>'
@@ -1330,7 +1331,7 @@ def not_found_page():
             f'<p class="nf-btns"><a class="sb sb-gold sb-lg" href="{I}">Go to the home page</a><a class="sb sb-lg nf-alt when-in" href="{I}dashboard">Open your dashboard</a>'
             f'<a class="sb sb-lg nf-alt when-out" data-login href="#login" rel="nofollow">Login</a></p></div></section>'
             f'<div class="swrap nf-wrap"><h2 class="nf-h">Or try one of these</h2><div class="nf-grid">{items}</div></div></main>')
-    html = page('Page not found | अंक-IT', 'This page does not exist or has moved. Try the home page, the exams, the maths chapters or the syllabus priority on अंक-IT instead.', None, body, 0, up=I, noindex=True)
+    html = page('Page not found | अंक-IT', 'This page does not exist or has moved. Try the home page, the exams, the maths chapters or the past papers on अंक-IT instead.', None, body, 0, up=I, noindex=True)
     # an address that ends with a slash (/maths/circle/) is normally served by Cloudflare's URL Rewrite rule "Slash at the end" and never reaches this page.
     # Safety net (visitors whose internet provider still sends them straight to GitHub, or if Cloudflare is ever turned off): fix-slash.js, FIRST in the head,
     # sends them to the address without the slash before anything is drawn.
@@ -1462,7 +1463,7 @@ def free_page():
     crumbs = '<a href="./">Home</a> &rsaquo; <span aria-current="page">Free papers</span>'
     body = (band(crumbs, 'Mathematics Exams - Without Login (NTA Style)', 'Take the latest maths paper of any exam as a real timed test. Your score and the full solutions follow as soon as you submit.')
             + f'<main id="main" class="swrap fp-wrap">{free_tiles()}</main>')
-    return free_shell(page('Free Maths Mock Test: Latest Papers | अंक-IT', 'Take the latest JEE Main, JEE Advanced, KCET, NDA, IAT, CBSE, ISC and CUET-UG maths paper as a free timed test. No login needed, and your score at once.', SITE + '/free-paper', body, 0))
+    return free_shell(page('Free Maths Mock Test: Latest Papers | अंक-IT', 'Take the latest JEE Main, JEE Advanced, KCET, NDA, IAT, CBSE, ISC and CUET-UG maths paper as a free timed test. No login needed, and your score at once.', SITE + '/free-paper', body, 0, [crumb_ld(('Home', '/'), ('Free papers', '/free-paper'))]))
 
 # ---------- Games (owner's order, 27 Dec 2026): free for everybody without a login, saving a score needs an account. /games = the games dashboard (every game and "Your scores");
 # each game has its own page /games/<slug> (what it is, instructions, settings, Start Game, its scores). A new game = its page function, a row in GAMES and its own script (see games/games.js). ----------

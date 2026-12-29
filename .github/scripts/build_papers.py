@@ -309,7 +309,7 @@ def paper_page(p, allp, slug_of, free):
     cu = f'{B.SITE}/{p["path"]}'
     ld = [{'@context': 'https://schema.org', '@type': 'LearningResource', 'name': title, 'url': cu, 'description': desc, 'inLanguage': B.LANG, 'learningResourceType': 'Question paper', 'isAccessibleForFree': True, 'about': 'Mathematics', 'isPartOf': {'@type': 'WebSite', 'name': 'अंक-IT Mathematics Dashboard', 'url': B.SITE + '/'}},
           bc]
-    return Q.lean_page(title, desc, cu, body, ld, False)
+    return Q.lean_page(title, desc, cu, body, ld, False, og=True)
 
 
 def side(name, hub, say, rows, tops, latest, k):
