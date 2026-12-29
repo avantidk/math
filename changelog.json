@@ -1,5 +1,14 @@
 [
   {
+    "v": "1282",
+    "date": "29 Dec 2026",
+    "items": [
+      "The chapter analysis pages (unkganit.com/maths/trigonometry ...) start with a green card and \"Questions by exam\": each exam has a Practise button that opens its questions of the chapter. The list of subtopics with High / Medium / Low labels was removed.",
+      "The page Chapter weightage was removed; its old addresses open unkganit.com/maths, which has the same facts for every exam.",
+      "The chart button in the top bar of the dashboard opens the Chapterwise Analysis."
+    ]
+  },
+  {
     "v": "1281",
     "date": "29 Dec 2026",
     "items": [

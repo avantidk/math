@@ -171,22 +171,16 @@ function shell() {
   SIDE = h('aside', { class: 'd-side', 'aria-label': 'Dashboard menu' }); MAIN = h('main', { class: 'd-main', id: 'dMain' });
   const C = window.AvantiChrome;   /* the same top bar and footer as /qbank */
   root.append(h('div', { class: 'shell d-shell' },
-    h('header', { class: 'topbar' }, C.head(), C.home(), C.themeBtn(), ...C.tools(), C.nav('dash', 'dash')),
+    h('header', { class: 'topbar' }, C.head(), C.home(), C.themeBtn(), ...C.tools(true), C.nav('dash', 'dash')),
     h('div', { class: 'd-body' }, SIDE, MAIN), C.footer()));
   C.themeInit(); C.footerInit();
-  const pop = () => $('#qbPop'), info = () => $('#qbInfoBtn');
-  const shut = () => { if (pop()) pop().hidden = true; if (info()) info().setAttribute('aria-expanded', 'false'); };
   document.addEventListener('click', e => { const m = document.getElementById('guideModal'); if (m && (e.target === m || e.target.closest('[data-act="guideclose"]'))) m.remove(); });
   root.addEventListener('click', async e => {
-    const g = e.target.closest('#guideBtn'), i = e.target.closest('#qbInfoBtn'), it = e.target.closest('#qbPop .tb-item');
+    const g = e.target.closest('#guideBtn');
     if (g) { try { const t = await realTE(); t.guide(); } catch (x) { toast('The guide did not load. Try again.'); } return; }
-    if (i) { const open = pop().hidden; pop().hidden = !open; i.setAttribute('aria-expanded', String(open)); return; }
-    if (it) { shut(); const k = it.dataset.qbpanel || it.dataset.k, pg = PANELS[k]; if (pg) popPage(pg[0], pg[1]); return; }
-    shut();
+    if (e.target.closest('#qbInfoBtn')) popPage('Maths Chapterwise Analysis', 'maths');   /* a public page (numbers only) in a pop-up, for every plan */
   });
 }
-/* the four chart buttons of the top bar open the matching public page (no question in them) inside a pop-up, for every plan */
-const PANELS = { heroov: ['Mathematics Bank: Question Counts', 'chapter-weightage#question-counts'], overview: ['Chapter-wise Count', 'chapter-weightage#chapter-count'], syl: ['Syllabus Priority', 'chapter-weightage#priority'], wchart: ['Chapter Weightage', 'chapter-weightage'] };   /* one public page with four sections */
 let COLL = false; try { COLL = localStorage.getItem('d-side-collapsed') === '1'; } catch (e) { /* default open */ }
 const PANEL_IC = svg('<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M9.5 4.5v15"/>');
 function applyColl() { const b = $('.d-body'); if (b) b.classList.toggle('d-collapsed', COLL); document.querySelectorAll('.d-colbtn').forEach(x => { x.setAttribute('aria-pressed', String(COLL)); x.title = COLL ? 'Show the menu' : 'Hide the menu'; x.setAttribute('aria-label', x.title); }); }

@@ -1,6 +1,6 @@
 {
 "about": [
-"7fc25abf0a20",
+"dfbc7a39ecb9",
 "2026-12-29"
 ],
 "aieee/maths-2002": [
@@ -267,12 +267,8 @@
 "c50b6156ef63",
 "2026-12-28"
 ],
-"chapter-weightage": [
-"30fab517b697",
-"2026-12-29"
-],
 "contact": [
-"c81e4a15d1d3",
+"18d7f6f91c0a",
 "2026-12-29"
 ],
 "cuet-ug/maths-2023-15-june-shift-2": [
@@ -344,11 +340,11 @@
 "2026-12-28"
 ],
 "exams": [
-"354a0939b6d6",
+"67ed5a2a0f01",
 "2026-12-29"
 ],
 "exams/aieee": [
-"90f869030f50",
+"9f3865317b8d",
 "2026-12-29"
 ],
 "exams/aieee/chapterwise-analysis": [
@@ -356,19 +352,19 @@
 "2026-12-29"
 ],
 "exams/aieee/marking-scheme": [
-"ed4aff1248bf",
-"2026-12-28"
+"8f0c14386567",
+"2026-12-29"
 ],
 "exams/aieee/maths-pyps": [
 "cebe062c02bc",
 "2026-12-29"
 ],
 "exams/aieee/maths-pyqs": [
-"6144461201ea",
+"d99ec10be345",
 "2026-12-29"
 ],
 "exams/cbse": [
-"96e71d68ccd1",
+"610b14c3f830",
 "2026-12-29"
 ],
 "exams/cbse/chapterwise-analysis": [
@@ -384,7 +380,7 @@
 "2026-12-29"
 ],
 "exams/cbse/maths-pyqs": [
-"608d3ee819f0",
+"8f4c29f9ecb5",
 "2026-12-29"
 ],
 "exams/cbse/syllabus": [
@@ -392,7 +388,7 @@
 "2026-12-29"
 ],
 "exams/cuet-ug": [
-"3f3a35cdfafd",
+"f553e9905573",
 "2026-12-29"
 ],
 "exams/cuet-ug/chapterwise-analysis": [
@@ -400,15 +396,15 @@
 "2026-12-29"
 ],
 "exams/cuet-ug/marking-scheme": [
-"f1f30bc35a15",
-"2026-12-28"
+"ce79990c3ef4",
+"2026-12-29"
 ],
 "exams/cuet-ug/maths-pyps": [
 "30be8afb0fbd",
 "2026-12-29"
 ],
 "exams/cuet-ug/maths-pyqs": [
-"aa97877df398",
+"bc56e7fba809",
 "2026-12-29"
 ],
 "exams/cuet-ug/syllabus": [
@@ -416,7 +412,7 @@
 "2026-12-29"
 ],
 "exams/iat": [
-"8e7d86e95884",
+"4fcea9ba54db",
 "2026-12-29"
 ],
 "exams/iat/chapterwise-analysis": [
@@ -424,15 +420,15 @@
 "2026-12-29"
 ],
 "exams/iat/marking-scheme": [
-"f72ee4532a1d",
-"2026-12-28"
+"695d77ce0d2b",
+"2026-12-29"
 ],
 "exams/iat/maths-pyps": [
 "301c67c943ca",
 "2026-12-29"
 ],
 "exams/iat/maths-pyqs": [
-"01167f516581",
+"8b004d8486be",
 "2026-12-29"
 ],
 "exams/iat/syllabus": [
@@ -440,7 +436,7 @@
 "2026-12-29"
 ],
 "exams/iit-jam/marking-scheme": [
-"d13102138423",
+"306c7153a0c1",
 "2026-12-29"
 ],
 "exams/iit-jam/maths-pyps": [
@@ -448,11 +444,11 @@
 "2026-12-29"
 ],
 "exams/iit-jam/syllabus": [
-"f7a613b3f980",
+"bc99eae8b7fa",
 "2026-12-29"
 ],
 "exams/iit-jee": [
-"87478e8641d6",
+"806b2a5b5fd5",
 "2026-12-29"
 ],
 "exams/iit-jee/chapterwise-analysis": [
@@ -460,7 +456,7 @@
 "2026-12-29"
 ],
 "exams/iit-jee/marking-scheme": [
-"c2826b3fc1a5",
+"1b22edfa216b",
 "2026-12-29"
 ],
 "exams/iit-jee/maths-pyps": [
@@ -468,11 +464,11 @@
 "2026-12-29"
 ],
 "exams/iit-jee/maths-pyqs": [
-"8527cfb51a0d",
+"8bb1fb7a9f87",
 "2026-12-29"
 ],
 "exams/isc": [
-"b90de7d5fddb",
+"67150d3cc681",
 "2026-12-29"
 ],
 "exams/isc/chapterwise-analysis": [
@@ -480,15 +476,15 @@
 "2026-12-29"
 ],
 "exams/isc/marking-scheme": [
-"cb6405bd34b3",
-"2026-12-28"
+"c99eef89de37",
+"2026-12-29"
 ],
 "exams/isc/maths-pyps": [
 "fd94da14332d",
 "2026-12-29"
 ],
 "exams/isc/maths-pyqs": [
-"689f05b7579e",
+"b473ff5461d5",
 "2026-12-29"
 ],
 "exams/isc/syllabus": [
@@ -496,7 +492,7 @@
 "2026-12-29"
 ],
 "exams/jee-advanced": [
-"c58c57283b1d",
+"19d3b5d24e1c",
 "2026-12-29"
 ],
 "exams/jee-advanced/chapterwise-analysis": [
@@ -504,7 +500,7 @@
 "2026-12-29"
 ],
 "exams/jee-advanced/marking-scheme": [
-"7c9f0977bf8e",
+"e0d0d736a12e",
 "2026-12-29"
 ],
 "exams/jee-advanced/maths-pyps": [
@@ -512,7 +508,7 @@
 "2026-12-29"
 ],
 "exams/jee-advanced/maths-pyqs": [
-"efd2a349ae69",
+"93299c7a24a0",
 "2026-12-29"
 ],
 "exams/jee-advanced/syllabus": [
@@ -520,7 +516,7 @@
 "2026-12-29"
 ],
 "exams/jee-main": [
-"2804b044333b",
+"16515a576f37",
 "2026-12-29"
 ],
 "exams/jee-main/chapterwise-analysis": [
@@ -528,15 +524,15 @@
 "2026-12-29"
 ],
 "exams/jee-main/marking-scheme": [
-"4a1efd03bfb5",
-"2026-12-28"
+"0d719fc0557e",
+"2026-12-29"
 ],
 "exams/jee-main/maths-pyps": [
 "8298a89e76f4",
 "2026-12-29"
 ],
 "exams/jee-main/maths-pyqs": [
-"93413f13979b",
+"e768db9dbad2",
 "2026-12-29"
 ],
 "exams/jee-main/syllabus": [
@@ -544,7 +540,7 @@
 "2026-12-29"
 ],
 "exams/kcet": [
-"519278af60d1",
+"a60b982eb9b4",
 "2026-12-29"
 ],
 "exams/kcet/chapterwise-analysis": [
@@ -552,15 +548,15 @@
 "2026-12-29"
 ],
 "exams/kcet/marking-scheme": [
-"f8b0dced886f",
-"2026-12-28"
+"8d5e69e263de",
+"2026-12-29"
 ],
 "exams/kcet/maths-pyps": [
 "9164f701ac52",
 "2026-12-29"
 ],
 "exams/kcet/maths-pyqs": [
-"2231343eea39",
+"53f0bbc1552d",
 "2026-12-29"
 ],
 "exams/kcet/syllabus": [
@@ -568,7 +564,7 @@
 "2026-12-29"
 ],
 "exams/nda": [
-"4681e7331c38",
+"9b26b8fe74e4",
 "2026-12-29"
 ],
 "exams/nda/chapterwise-analysis": [
@@ -576,15 +572,15 @@
 "2026-12-29"
 ],
 "exams/nda/marking-scheme": [
-"4bedbd943cf7",
-"2026-12-28"
+"b85efbbe80ce",
+"2026-12-29"
 ],
 "exams/nda/maths-pyps": [
 "37ae643e92a8",
 "2026-12-29"
 ],
 "exams/nda/maths-pyqs": [
-"9d32da136837",
+"e46a15c853f2",
 "2026-12-29"
 ],
 "exams/nda/syllabus": [
@@ -1768,11 +1764,11 @@
 "2026-12-29"
 ],
 "marking-scheme": [
-"bb89afe3d82b",
+"2f1ed670fc66",
 "2026-12-29"
 ],
 "maths": [
-"c324024186f4",
+"30ee61213eb3",
 "2026-12-29"
 ],
 "maths-pyps": [
@@ -1784,99 +1780,99 @@
 "2026-12-29"
 ],
 "maths/application-of-derivatives": [
-"10adb094e1c7",
+"95ee3fe3c97a",
 "2026-12-29"
 ],
 "maths/binomial-theorem": [
-"09ff5fdae054",
+"25620b2abd2f",
 "2026-12-29"
 ],
 "maths/circle": [
-"25b25cdd1268",
+"a162dec6ca5b",
 "2026-12-29"
 ],
 "maths/complex-numbers": [
-"64415d4d070f",
+"970767742c6f",
 "2026-12-29"
 ],
 "maths/conic-sections": [
-"4b88c5f29968",
+"9aedb2b4f4d9",
 "2026-12-29"
 ],
 "maths/continuity-and-differentiability": [
-"b5951e6206a4",
+"699793f13767",
 "2026-12-29"
 ],
 "maths/definite-integration": [
-"644b67754c85",
+"5baa4efcf7ae",
 "2026-12-29"
 ],
 "maths/differential-equations": [
-"b3e25c81ecd4",
+"5be320a3f58c",
 "2026-12-29"
 ],
 "maths/functions": [
-"9b23e5e80a76",
+"321138a30120",
 "2026-12-29"
 ],
 "maths/fundamentals-of-mathematics": [
-"b71745255b4a",
+"c470f3fd8ab5",
 "2026-12-29"
 ],
 "maths/indefinite-integration": [
-"b98634b30137",
+"0ce0b6fef072",
 "2026-12-29"
 ],
 "maths/inverse-trigonometric-functions": [
-"8471edc763f5",
+"f64057a95611",
 "2026-12-29"
 ],
 "maths/limits": [
-"4ae760b0c92a",
+"9a47e2b2d021",
 "2026-12-29"
 ],
 "maths/matrices-and-determinants": [
-"316190324ec8",
+"e96c170d5b00",
 "2026-12-29"
 ],
 "maths/permutations-and-combinations": [
-"ee22768860df",
+"49c69a1dbc55",
 "2026-12-29"
 ],
 "maths/probability": [
-"106a509544c8",
+"8c1e78a38faa",
 "2026-12-29"
 ],
 "maths/quadratic-equations": [
-"3b9916aa94fb",
+"9e1a8f7bd8a3",
 "2026-12-29"
 ],
 "maths/sequences-and-series": [
-"82e9f2a4eae7",
+"d8d9bd663891",
 "2026-12-29"
 ],
 "maths/sets-relations-and-functions": [
-"931a6ffa5b20",
+"9c022795f7d0",
 "2026-12-29"
 ],
 "maths/statistics": [
-"f385a402a061",
+"fb070fb87edf",
 "2026-12-29"
 ],
 "maths/straight-lines": [
-"6e0c8802f24d",
+"73fc7db2d933",
 "2026-12-29"
 ],
 "maths/three-dimensional-geometry": [
-"69d9ee6f5c55",
+"09934ead4014",
 "2026-12-29"
 ],
 "maths/trigonometry": [
-"7175f36c3186",
+"468f783298bd",
 "2026-12-29"
 ],
 "maths/vectors": [
-"a3abb17cc276",
+"8118562f124e",
 "2026-12-29"
 ],
 "most-important/aieee": [
@@ -1948,7 +1944,7 @@
 "2026-12-29"
 ],
 "privacy": [
-"8eab9a8dc12e",
+"1ad57b353471",
 "2026-12-29"
 ],
 "q/16-sin-20-sin-40-sin-80-is-equal-to-4ea19d": [
@@ -13732,19 +13728,19 @@
 "2026-12-28"
 ],
 "refund-policy": [
-"6ea66b89f506",
+"71424a349f3c",
 "2026-12-29"
 ],
 "resources/important-exams": [
-"382f976f0574",
+"bdbebd13e8cf",
 "2026-12-29"
 ],
 "syllabus": [
-"da4ba43c52d4",
+"bc4630bdacd9",
 "2026-12-29"
 ],
 "terms": [
-"bb046f4c26c8",
+"c9b07107b6b9",
 "2026-12-29"
 ]
 }

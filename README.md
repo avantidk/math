@@ -23,7 +23,7 @@ Question bank, previous-year papers (PYQs), DPPs, handwritten handouts and NTA-s
 - [Maths chapters](https://unkganit.com/maths/): all 24 chapters with subtopics and question counts
 - [Exams](https://unkganit.com/exams/): JEE Main, JEE Advanced, IIT-JEE, AIEEE, KCET, NDA and IAT, with chapter-wise and year-wise counts
 - Exam guides, for example [JEE Main](https://unkganit.com/exams/jee-main/about/): paper pattern, fees, cutoffs, seats and colleges
-- [Syllabus priority](https://unkganit.com/syllabus-priority/), [question counts](https://unkganit.com/question-counts/), [chapter-wise count](https://unkganit.com/chapter-wise-count/) and [chapter weightage](https://unkganit.com/chapter-weightage/)
+- [Chapterwise analysis](https://unkganit.com/maths): every chapter and exam in numbers
 
 The public pages show numbers only. The questions and solutions are inside the dashboard after you sign in.
 
