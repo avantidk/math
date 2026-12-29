@@ -329,10 +329,10 @@ def exam_hub(ex, allp):
     label = B.tough_label(sorted(map(tough, ps))); q_ = lambda p: {**{k: p[k] for k in B.LV}, 'n': len(p['rs'])}
     def rows(q): return ''.join(f'<tr data-y="{p["y"]}"><td><a href="/{p["path"]}"><b>{E(p["head"])}</b></a></td><td class="num">{p["n"]}</td><td class="num">{num(p["max"]) if p["max"] else "&ndash;"}</td>' + ''.join(f'<td class="num lc l{k[1]}">{p[k]}</td>' for k in B.LV) + f'<td>{B.lv_bar(q_(p))}</td>{B.tough_cell(tough(p), label)}</tr>' for p in q)
     head = [lab, 'Questions', 'Marks', B.LVH, 'Mix', 'Toughness']   # the paper wise analysis stands in this list (owner's order, 28 Dec 2026, v1274): toughness, never the most-asked chapters (those are on the chapterwise pages)
-    split = len(ps) > 40   # JEE Main: one table a year
+    split = len(ps) > 40   # JEE Main, CBSE: one fold a year (owner's order, 29 Dec 2026, v1278), the newest one open; they need no year buttons
     # the year filter (owner, 26 Dec 2026, v1234): buttons on the list page of EVERY exam with more than one year; site.js shows only the rows (or, for JEE Main, the tables) of that year
     pick = '<div class="yrs" data-yrs role="group" aria-label="Year" hidden><b>Choose year</b><button type="button" aria-pressed="true" data-y="">All years</button>' + ''.join(f'<button type="button" aria-pressed="false" data-y="{y}">{y}</button>' for y in years) + '</div>' if len(years) > 1 else ''
-    if split: tables = pick + ''.join(f'<section data-y="{y}"><h2 id="y{y}">{name} {y} {M} question papers</h2>' + B.tbl(head, rows([p for p in ps if p['y'] == y]), 'pq-t', (1, 2)) + '</section>' for y in years)
+    if split: tables = f'<h2 id="papers">Papers of every year</h2><p class="pg-fine">Tap a year to open or close it.</p>' + ''.join(B.fold(f'y{y}', f'{name} {y}', B.tbl(head, rows([p for p in ps if p['y'] == y]), 'pq-t', (1, 2)), y == years[0], 'fold-t', f'{sum(p["y"] == y for p in ps)} papers') for y in years)
     else: tables = f'<h2 id="papers">{"All papers: " + str(len(ps)) + ", " + yr if len(ps) > 1 else "The " + yr + " paper"}</h2>' + pick + B.tbl(head, rows(ps), 'pq-t', (1, 2))
     L = [sum(p[k] for p in ps) for k in B.LV]; avg = sum(map(tough, ps)) / len(ps); pct = lambda a, n: f'{round(100 * a / n)}%'
     tiles = (f'<div class="gd-tiles"><div><b>{len(ps)}</b><span>paper{"" if len(ps) == 1 else "s"} analysed</span></div><div><b>{tot:,}</b><span>questions</span></div><div><b class="lv3">{" · ".join(pct(a, tot) for a in L)}</b><span>L1 · L2 · L3</span></div><div><b>{avg:.2f}/3</b><span>average toughness</span></div></div>')
@@ -344,6 +344,7 @@ def exam_hub(ex, allp):
     if len(ps) >= 10:
         top5 = lambda lst: ''.join(f'<li><b><a href="/{p["path"]}">{E(p["head"])}</a></b><span>{p["L1"]} L1 · {p["L2"]} L2 · {p["L3"]} L3</span><em>{tough(p):.2f}</em></li>' for p in lst)
         ana += f'<h2 id="extremes">Toughest and easiest papers</h2><div class="pw-two"><div><h3>Toughest 5</h3><ol class="pw-list">{top5(sorted(ps, key=tough, reverse=True)[:5])}</ol></div><div><h3>Easiest 5</h3><ol class="pw-list">{top5(sorted(ps, key=tough)[:5])}</ol></div></div>'
+    if split: ana = B.fold_h2(ana, False)   # the analysis under a long list is folded too
     same = '' if len(ps) < 2 else f' The label compares a paper with our {len(ps)} {E(name)} papers: the easiest fifth are Easy, the toughest fifth Very tough.'
     e = next((x for x in B.ALL_EXAMS + [B.JAM] if x[2] == (sl or d)), None)
     old = {'AIEEE': ' AIEEE became JEE Main in 2013.', 'IIT': ' IIT-JEE became JEE Advanced in 2013.'}.get(ex, '')

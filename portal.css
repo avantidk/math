@@ -65,7 +65,7 @@ html.plan-free .main :not(input):not(textarea):not(select) { -webkit-user-select
 .pf-out { color: var(--bad) !important; border-top: 1px solid var(--rule) !important; border-radius: 0 0 10px 10px !important; margin-top: 4px; }
 
 /* ---------- page frame ---------- */
-.pt-wrap { width: 100%; max-width: 1240px; margin: 0 auto; padding: 4px clamp(12px, 2.5vw, 28px) 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; color: var(--body); }
+.pt-wrap { width: 100%; max-width: none; margin: 0 auto; padding: 4px clamp(12px, 2.5vw, 28px) 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; color: var(--body); }
 .pt-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px 16px; padding: 8px 0 12px; border-bottom: 1px solid var(--rule); }
 .pt-head h1 { margin: 0; font-size: clamp(22px, 3.2vw, 28px); line-height: 1.2; color: var(--ink); }
 .pt-sub { margin: 4px 0 0; color: var(--muted); font-size: 14px; overflow-wrap: anywhere; }
@@ -528,7 +528,7 @@ body.ex-on .ch-fab, body.ex-on .ch-panel, body.hv-on .ch-fab { display: none !im
 }
 
 /* ---------- Membership pricing page ---------- */
-.mb { display: flex; flex-direction: column; gap: 28px; max-width: 1080px; margin: 0 auto; }
+.mb { display: flex; flex-direction: column; gap: 28px; max-width: none; margin: 0 auto; }
 .mb-hero { position: relative; overflow: hidden; overflow: clip; display: grid; grid-template-columns: 1.25fr 1fr; align-items: center; gap: 16px 28px; padding: 36px 36px 32px; border-radius: 22px; color: #fff;
   background: radial-gradient(120% 140% at 100% 0%, #3b5fc4 0%, rgba(59,95,196,0) 55%), linear-gradient(135deg, #0f1f4d 0%, #1b357f 60%, #24449b 100%); box-shadow: 0 18px 40px rgba(15,31,77,.28); }
 .mb-hero::before { content: ""; position: absolute; right: -80px; bottom: -120px; width: 340px; height: 340px; border-radius: 50%; background: radial-gradient(circle, rgba(246,196,69,.35), rgba(246,196,69,0) 70%); pointer-events: none; }
@@ -958,7 +958,7 @@ html.hv-drag .hv-pages { pointer-events: none; }
 .hv .hv-pages { overflow: auto; }
 
 /* Create Test: three clear steps (details, questions, review) */
-.pt-wizard { width: 100%; max-width: 1320px; box-sizing: border-box; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; padding-bottom: 84px; }
+.pt-wizard { width: 100%; max-width: none; box-sizing: border-box; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; padding-bottom: 84px; }
 .pt-wizard .pt-step { display: flex; flex-direction: column; gap: 16px; }
 .pt-wizard .pt-step[hidden] { display: none; }
 .pt-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; counter-reset: none; }
@@ -1101,7 +1101,7 @@ html.plan-free [data-act="lexp"][data-k="pdf"], html.plan-free .dmk [data-act="x
 html.plan-free .dmk #libExp { display: flex !important; }   /* the PYQ sheet maker: its PDF is free too (v1220) */
 
 /* DPP seven blocks (v973) */
-.dpph { max-width: 1100px; margin: 0 auto; padding: 8px clamp(10px, 2vw, 20px) 24px; display: flex; flex-direction: column; gap: 16px; }
+.dpph { max-width: none; margin: 0 auto; padding: 8px clamp(10px, 2vw, 20px) 24px; display: flex; flex-direction: column; gap: 16px; }
 .dpp-head h2 { margin: 0 0 4px; font: 700 clamp(22px, 3vw, 28px) var(--font-head); color: var(--head); } .dpp-head p { margin: 0; color: var(--muted); }
 .dpp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 14px; }
 .dpp-card { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; text-align: left; padding: 18px; min-height: 170px; border-radius: 16px; border: 1px solid var(--rule); background: var(--panel); color: var(--ink); font: inherit; cursor: pointer; box-shadow: var(--shadow-sm); transition: transform .15s, box-shadow .15s, border-color .15s; }

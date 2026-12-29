@@ -23,7 +23,7 @@ h1,h2,h3{font-family:var(--font-head);color:var(--head);text-wrap:balance;margin
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.wrap{max-width:1480px;margin-inline:auto}
+.wrap{max-width:none;margin-inline:auto}
 .take{max-width:520px;margin:12vh auto;padding:0 16px;text-align:center}
 .take h1{font-weight:400;font-size:28px;margin-bottom:8px}
 
@@ -257,7 +257,7 @@ svg.trend .dot.aiat{fill:var(--accent)}
 .main{min-width:0;padding:20px clamp(12px,2.5vw,32px) 40px}
 .main>.make{padding-block:0}
 .qbhost{margin:0;padding:0;background:transparent;border-radius:0}
-.qbhost .qb{max-width:1180px}
+.qbhost .qb{max-width:none}
 .qbload{display:flex;flex-direction:column;align-items:center;gap:14px;padding:18vh 16px;color:var(--muted)}
 .spin{width:30px;height:30px;border-radius:50%;border:3px solid var(--rule);border-top-color:var(--accent);animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -461,7 +461,7 @@ body.hasmax{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.tb-menu .tb{transition:none}.tb-menu .tb:hover{transform:none}}
 
 
-.hoview{display:flex;flex-direction:column;gap:22px;max-width:1240px;margin:0 auto;padding-block:4px 24px;min-width:0}
+.hoview{display:flex;flex-direction:column;gap:22px;max-width:none;margin:0 auto;padding-block:4px 24px;min-width:0}
 .hoview[hidden]{display:none}
 .hohero{display:grid;grid-template-columns:1.6fr 1fr;gap:18px;align-items:stretch;background:linear-gradient(135deg,color-mix(in srgb,#7a3fd1 14%,var(--panel)),color-mix(in srgb,#0a86c2 14%,var(--panel)));border:1px solid var(--rule);border-radius:18px;padding:22px 24px}
 .hohd h1{margin:0 0 6px;font-size:30px;line-height:1.15;color:var(--ink);letter-spacing:-.01em}

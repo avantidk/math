@@ -348,8 +348,8 @@
 "2026-12-28"
 ],
 "exams/aieee": [
-"2a32cc374a66",
-"2026-12-28"
+"0b069cbb5193",
+"2026-12-29"
 ],
 "exams/aieee/marking-scheme": [
 "ed4aff1248bf",
@@ -364,16 +364,16 @@
 "2026-12-29"
 ],
 "exams/cbse": [
-"891c199a1631",
-"2026-12-28"
+"7970f7c34f8b",
+"2026-12-29"
 ],
 "exams/cbse/marking-scheme": [
 "abb66041c379",
 "2026-12-28"
 ],
 "exams/cbse/math-pyps": [
-"28ae55c5f9b7",
-"2026-12-28"
+"417880838930",
+"2026-12-29"
 ],
 "exams/cbse/math-pyqs": [
 "3d655672b324",
@@ -384,12 +384,12 @@
 "2026-12-29"
 ],
 "exams/cbse/syllabus": [
-"44c4ae264698",
-"2026-12-28"
+"4323c67887ca",
+"2026-12-29"
 ],
 "exams/cuet-ug": [
-"1ac967a19772",
-"2026-12-28"
+"614741839df5",
+"2026-12-29"
 ],
 "exams/cuet-ug/marking-scheme": [
 "f1f30bc35a15",
@@ -424,12 +424,12 @@
 "2026-12-29"
 ],
 "exams/cuet-ug/syllabus": [
-"319b1c181948",
-"2026-12-28"
+"626435390244",
+"2026-12-29"
 ],
 "exams/iat": [
-"277dcac93988",
-"2026-12-28"
+"3a4f4e2673fc",
+"2026-12-29"
 ],
 "exams/iat/marking-scheme": [
 "f72ee4532a1d",
@@ -444,8 +444,8 @@
 "2026-12-29"
 ],
 "exams/iat/syllabus": [
-"15de7d3ba89c",
-"2026-12-28"
+"567511c62b7b",
+"2026-12-29"
 ],
 "exams/iit-jam/marking-scheme": [
 "95126873b355",
@@ -460,12 +460,12 @@
 "2026-12-28"
 ],
 "exams/iit-jee": [
-"ef8e2d74655d",
-"2026-12-28"
+"55aa2b7bdbf4",
+"2026-12-29"
 ],
 "exams/iit-jee/marking-scheme": [
-"fdb5c41ea3b4",
-"2026-12-28"
+"c2826b3fc1a5",
+"2026-12-29"
 ],
 "exams/iit-jee/math-pyps": [
 "0c2afd9f2cfe",
@@ -476,8 +476,8 @@
 "2026-12-29"
 ],
 "exams/isc": [
-"7b1951c77aad",
-"2026-12-28"
+"7eb36a42c5f6",
+"2026-12-29"
 ],
 "exams/isc/marking-scheme": [
 "cb6405bd34b3",
@@ -492,16 +492,16 @@
 "2026-12-29"
 ],
 "exams/isc/syllabus": [
-"1fee09db510b",
-"2026-12-28"
+"d32af38c1185",
+"2026-12-29"
 ],
 "exams/jee-advanced": [
-"ef829fac97f2",
-"2026-12-28"
+"a943828810e4",
+"2026-12-29"
 ],
 "exams/jee-advanced/marking-scheme": [
-"e7d75295cb0c",
-"2026-12-28"
+"7c9f0977bf8e",
+"2026-12-29"
 ],
 "exams/jee-advanced/math-pyps": [
 "64ada3821d77",
@@ -588,20 +588,20 @@
 "2026-12-29"
 ],
 "exams/jee-advanced/syllabus": [
-"ba40e23874ee",
-"2026-12-28"
+"d335c445a93b",
+"2026-12-29"
 ],
 "exams/jee-main": [
-"52e5e0d0840a",
-"2026-12-28"
+"0e5ac803c752",
+"2026-12-29"
 ],
 "exams/jee-main/marking-scheme": [
 "4a1efd03bfb5",
 "2026-12-28"
 ],
 "exams/jee-main/math-pyps": [
-"28f4160a2e87",
-"2026-12-28"
+"8298a89e76f4",
+"2026-12-29"
 ],
 "exams/jee-main/math-pyqs": [
 "d0aad811e44a",
@@ -716,12 +716,12 @@
 "2026-12-29"
 ],
 "exams/jee-main/syllabus": [
-"21814588a448",
-"2026-12-28"
+"2321437de0e8",
+"2026-12-29"
 ],
 "exams/kcet": [
-"097492ee6d6f",
-"2026-12-28"
+"e40b45452f15",
+"2026-12-29"
 ],
 "exams/kcet/marking-scheme": [
 "f8b0dced886f",
@@ -736,12 +736,12 @@
 "2026-12-29"
 ],
 "exams/kcet/syllabus": [
-"67a93a1506ad",
-"2026-12-28"
+"02286a61efbb",
+"2026-12-29"
 ],
 "exams/nda": [
-"49318f45dd7b",
-"2026-12-28"
+"a654434f7ef9",
+"2026-12-29"
 ],
 "exams/nda/marking-scheme": [
 "4bedbd943cf7",
@@ -756,8 +756,8 @@
 "2026-12-29"
 ],
 "exams/nda/syllabus": [
-"e524dd4cea70",
-"2026-12-28"
+"898875edd31f",
+"2026-12-29"
 ],
 "free-paper": [
 "b92b68e1d4cb",
@@ -2140,19 +2140,19 @@
 "2026-12-29"
 ],
 "most-important/aieee": [
-"c35701ce2530",
+"97f05b39b9e5",
 "2026-12-29"
 ],
 "most-important/iit-jee": [
-"cd42ceee748f",
+"0d393ea52e25",
 "2026-12-29"
 ],
 "most-important/jee-advanced": [
-"0b9069e9f6ee",
+"704cb09e9682",
 "2026-12-29"
 ],
 "most-important/jee-main": [
-"74dc85025e14",
+"7f74ecf0a535",
 "2026-12-29"
 ],
 "nda/maths-2020-nda-1-and-2": [
@@ -13996,8 +13996,8 @@
 "2026-12-28"
 ],
 "resources/important-exams": [
-"d4b4ffe5aea8",
-"2026-12-28"
+"be9e75e3386d",
+"2026-12-29"
 ],
 "syllabus": [
 "b8c2fbdd2272",

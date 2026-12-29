@@ -668,8 +668,8 @@ def write_hubs(man):
         secs = ''
         for no in sorted(by, key=int):
             c = next((c for c in B.CH if int(c['no']) == int(no)), None) or chapter_of(f'12M{no}')
-            secs += f'<section class="qp-card qp-hub"><h2 class="qp-h">{E(c["name"])}</h2><ul class="qp-hubl">' + ''.join(
-                f'<li><a href="../../q/{x}/">{E(man[x]["l"])}</a>' + (f' <span class="qp-times">asked {man[x]["n"]} times</span>' if man[x]['n'] > 1 else '') + '</li>' for x in by[no]) + '</ul></section>\n'
+            secs += B.fold(B.ANY_SLUG[c['code']], E(c['name']), '<ul class="qp-hubl">' + ''.join(
+                f'<li><a href="../../q/{x}/">{E(man[x]["l"])}</a>' + (f' <span class="qp-times">asked {man[x]["n"]} times</span>' if man[x]['n'] > 1 else '') + '</li>' for x in by[no]) + '</ul>', not secs, small=f'{len(by[no])} question{"" if len(by[no]) == 1 else "s"}') + '\n'
         if not secs: secs = '<section class="qp-card"><p>These questions are being added chapter by chapter. Please check again soon.</p></section>'
         title = B.pick_title(f'Most Important {xh} Maths Questions', f'Most Important {xh} Questions')
         desc = B.compose(f'The most important {xh} maths questions: questions that came again and again and hand-picked sure-shot ones, chapter by chapter.',

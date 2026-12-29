@@ -218,6 +218,26 @@
     }
     phoneMenu();
     window.addEventListener('avanti-chrome', function () { header(); shares(); phoneMenu(); });
+    /* long pages: parts that open and close (details.fold) */
+    var folds = [].slice.call(d.querySelectorAll('details.fold'));
+    if (folds.length) {
+      var openHash = function () {   /* #y2025 or #sec4 in the address opens that part */
+        var t = null; try { t = location.hash.length > 1 && d.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) { /* not an id */ }
+        for (var f = t; f; f = f.parentElement) if (f.tagName === 'DETAILS') f.open = true;
+        if (t && t.closest('details.fold')) t.scrollIntoView();
+      };
+      openHash(); window.addEventListener('hashchange', openHash);
+      if (folds.length > 3) {
+        var all = d.createElement('button'); all.type = 'button'; all.className = 'fold-all';
+        var name = function () { all.textContent = folds.every(function (f) { return f.open; }) ? 'Close all' : 'Open all'; };
+        all.addEventListener('click', function () { var o = all.textContent === 'Open all'; folds.forEach(function (f) { f.open = o; }); });
+        folds.forEach(function (f) { f.addEventListener('toggle', name); }); name();
+        var at = folds[0].closest('.sy') || folds[0]; at.parentNode.insertBefore(all, at);
+      }
+      var shut = [];
+      window.addEventListener('beforeprint', function () { shut = folds.filter(function (f) { return !f.open; }); shut.forEach(function (f) { f.open = true; }); });
+      window.addEventListener('afterprint', function () { shut.forEach(function (f) { f.open = false; }); });
+    }
     /* year filter of a list of question papers: rows and tables carry data-y; #y2025 in the address opens that year */
     Array.prototype.forEach.call(d.querySelectorAll('[data-yrs]'), function (bar) {
       var bs = bar.querySelectorAll('button'), items = d.querySelectorAll('tr[data-y],section[data-y]');

@@ -737,7 +737,7 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:76px}
 /* marking scheme */
 .mk-p { color: #17794a; font-weight: 700; } .mk-n { color: #b0182c; font-weight: 700; } .mk-0 { color: var(--mute); }
 .pg-main .mk-h, .pg-main .mk-y h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; } .mk-h small, .mk-y h3 small { font: 600 13px var(--body); color: var(--mute); }
-.mk-y { padding-bottom: 4px; } .pg-main .mk-y h3 { margin: 14px 18px 8px; } .mk-y > p { margin: 0 18px 14px; } .mk-y[open] > summary { border-bottom: 1px solid var(--line); }
+.mk-y[open] { padding-bottom: 4px; } .pg-main .mk-y h3 { margin: 14px 18px 8px; } .mk-y > p { margin: 0 18px 14px; } .mk-y[open] > summary { border-bottom: 1px solid var(--line); }
 .pw-list li b a { text-decoration: none; }
 
 .pg-table:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
@@ -977,10 +977,8 @@ html.qp-pop-on{overflow:hidden}
 .yrs button:hover{border-color:var(--blue);background:#f4f7ff}
 .yrs button[aria-pressed=true]{border-color:var(--navy);background:var(--navy);color:#fff}
 .pq-t .lvbar { width: 72px; } .pq-t td, .pq-t th { padding-left: 11px; padding-right: 11px; } .gd-tiles b.lv3 { font-size: 18px; line-height: 29px; white-space: nowrap; }
-/* past papers in the full width of the screen (owner's order, 28 Dec 2026, v1275); only on the screen: the PDF and the print keep their A4 design */
-@media screen and (min-width:981px) { body:is(.pg-wide, :has(.pq-sheet)) .swrap { max-width: none; padding-left: clamp(20px, 2.4vw, 56px); padding-right: clamp(20px, 2.4vw, 56px); } }
-/* exam pages, chapter pages and lists in the full width too (owner's order, 28 Dec 2026, v1276): long sentences keep a readable length */
-@media screen and (min-width:981px) { .pg-wide .pg-main > p, .pg-wide .pg-main .gd-sec p, .pg-wide .pg-main > ul:not([class]) { max-width: 105ch; } }
+/* EVERY page in the full width of the screen (owner's order, 29 Dec 2026, v1278); only on the screen: the PDF and the print keep their A4 design */
+@media screen and (min-width:981px) { body .swrap, .clock .swrap, .qp-hubwrap { max-width: none; padding-left: clamp(20px, 2.4vw, 56px); padding-right: clamp(20px, 2.4vw, 56px); } }
 /* questions of a chapter with the exam as a filter (chq.js) */
 .cq { margin: 40px 0 10px; scroll-margin-top: 80px; } .pg-main .cq > h2 { margin-top: 0; }
 .cq-ex { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 12px; }
@@ -1008,3 +1006,21 @@ html.qp-pop-on{overflow:hidden}
 .pg-table .heat-t th[scope=row] { white-space: normal; min-width: 170px; line-height: 1.35; } .pg-main > .cq { margin-top: 26px; }
 @media (max-width: 640px) { .cq-f .cq-fc { flex: 1 1 100%; order: -1; } }
 .heat-t tbody td.tot:not(:last-child) { text-align: center; padding-left: 1px; padding-right: 1px; }
+/* v1278: parts of long pages that open and close (details.fold) */
+.pw-y > summary { border-radius: 14px; } .pw-y[open] > summary { border-radius: 14px 14px 0 0; }
+.fold { scroll-margin-top: 84px; } .fold > summary { padding-top: 14px; padding-bottom: 14px; } .fold > summary h2 { flex-wrap: wrap; gap: 2px 12px; font-size: 20px; line-height: 1.3; }
+.fold[open] > summary { border-bottom: 1px solid var(--line); } .fold-b { padding: 16px 20px 8px; } .fold-b > :first-child { margin-top: 0; } .pw-y .fold-b .pg-table { border: 1px solid var(--line); border-radius: 12px; }
+.fold-t > .fold-b { padding: 0; } .pw-y.fold-t .fold-b .pg-table { margin: 0; border: 0; border-radius: 0 0 14px 14px; box-shadow: none; }
+.gd-f > summary h2 { flex-wrap: nowrap; align-items: center; gap: 14px; } .gd-f .gd-ico { width: 40px; height: 40px; border-radius: 11px; } .gd-f > summary { padding-top: 11px; padding-bottom: 11px; }
+.fold-b > p, .fold-b .gd-sub > p { margin: 0 0 14px; }
+.fold-all { display: block; margin: 14px 0 0 auto; padding: 7px 16px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--blue); font: 600 14px var(--body); cursor: pointer; } .fold-all:hover { border-color: var(--blue); }
+details.sy-ch { padding: 0; } details.sy-ch > summary { position: relative; cursor: pointer; list-style: none; padding: 12px 54px 12px 18px; border-radius: 14px; } details.sy-ch > summary::-webkit-details-marker { display: none; }
+details.sy-ch > summary:hover { background: #f6f8fd; } .pg-main details.sy-ch > summary h3 { margin: 0; } .sy { gap: 10px; } .pg-main details.sy-ch > ul { margin: 0; padding: 12px 20px; } .pg-main details.sy-ch > p { margin: 0 20px 12px; } .sy-go a { font-weight: 600; text-decoration: none; }
+details.sy-ch > summary::after { content: ""; position: absolute; right: 20px; top: 50%; width: 10px; height: 10px; margin-top: -8px; border-right: 2.5px solid var(--navy); border-bottom: 2.5px solid var(--navy); transform: rotate(45deg); transition: transform .2s; } details.sy-ch[open] > summary::after { transform: rotate(225deg); margin-top: -2px; }
+@media (max-width: 640px) { .fold > summary h2 { font-size: 17.5px; } .fold-b { padding: 14px 14px 6px; } .fold-t > .fold-b { padding: 0; } .pw-y > summary { padding-left: 14px; padding-right: 46px; } details.sy-ch > summary { padding: 11px 46px 11px 12px; } }
+/* v1278: the parts of the home page and other pages that had a narrow width of their own */
+@media screen and (min-width: 981px) {
+  .faq, .clock-grid { max-width: none; } .car { max-width: min(100%, 1500px); } .sec-head { max-width: 1000px; } .cta h2 { max-width: 1000px; }
+  .hero p.lead { max-width: 720px; } .qp-wrap { grid-template-columns: minmax(0, 1fr) 320px; }
+}
+@media screen and (min-width: 1500px) { .qp-hubl { columns: 2; column-gap: 40px; } .qp-hubl li { break-inside: avoid; } }

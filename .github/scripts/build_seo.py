@@ -3,6 +3,7 @@
    the home page (inside index.html), maths/index.html, maths/<chapter>/index.html, about/, contact/, privacy/, terms/,
    robots.txt and sitemap.xml. Run from the repository root:  python3 .github/scripts/build_seo.py
    Nothing here reads the private content (questions, answers, solutions, handouts)."""
+import functools, glob
 import hashlib, json, html, re, os, datetime
 
 SITE = os.environ.get('SITE_URL', 'https://unkganit.com').rstrip('/')
@@ -652,6 +653,16 @@ def hub_page():
 
 # ---------- exam pages ----------
 # ---------- exam guide pages: /exams/<exam>/about/ ----------
+def fold(id_, head, body, open_=False, cls='', small=''):
+    """One part of a long page that opens and closes with a click (owner's order, 29 Dec 2026, v1278: "use these wherever pages are long"). site.js opens the part named in the address (#id), adds "Open all"
+    to a page with four or more parts and opens them for the print. The text stays in the page, so search engines read it."""
+    return f'<details class="pw-y fold {cls}"' + (f' id="{id_}"' if id_ else '') + (' open' if open_ else '') + f'><summary><h2>{head}' + (f'<small>{small}</small>' if small else '') + f'</h2></summary><div class="fold-b">{body}</div></details>'
+def fold_h2(h, first=True):
+    """Every <h2 id="..."> part of some HTML becomes a fold; the first one is open."""
+    p = re.split(r'<h2 id="([^"]+)">(.*?)</h2>', h, flags=re.S)
+    return p[0] + ''.join(fold(p[i], p[i + 1], p[i + 2], first and i == 1) for i in range(1, len(p), 3))
+def gd_fold(i, head, body): return fold(f'sec{i}', f'<span class="gd-ico">{svg(GD_ICONS[(i - 1) % len(GD_ICONS)], 20)}</span><span class="gd-t">{E(head)}</span>', body, i == 1, 'gd-f')
+
 def gd_cell(c):
     if isinstance(c, dict): return '<ul class="gd-ul">' + ''.join(f'<li>{E(x)}</li>' for x in c['list']) + '</ul>'
     return E(c)
@@ -864,11 +875,7 @@ def exam_page(e):
         if d and ('<table' in d or 'bulletin' in d): items.append((f'{name}: important dates', d.split('</h2>', 1)[1]))
         sb_html = safe_block(e, h2=False)
         if sb_html: items.append(('Safe scores and 10-year marks vs rank', sb_html))
-    toc = ''; secs_html = ''
-    for i, (h2, body) in enumerate(items, 1):
-        sid = f'sec{i}'
-        toc += f'<a href="#{sid}"><b>{i}</b>{E(h2)}</a>'
-        secs_html += (f'<section class="gd-sec" id="{sid}"><h2><span class="gd-ico">{svg(GD_ICONS[(i - 1) % len(GD_ICONS)], 22)}</span><span class="gd-t"><small>Section {i}</small>{E(h2)}</span></h2>{autolink(body, "/", sl)}</section>')
+    secs_html = ''.join(gd_fold(i, h2, autolink(body, "/", sl)) for i, (h2, body) in enumerate(items, 1))
     facts = ''
     if not g and key in FACTS:
         facts = f'<h2 id="glance">{E(name)} at a glance</h2><div class="pg-table pg-facts"><table><tbody>' + ''.join(f'<tr><th scope="row">{E(k)}</th><td>{E(v)}</td></tr>' for k, v in FACTS[key]) + '</tbody></table></div>'
@@ -889,7 +896,6 @@ def exam_page(e):
 {papers_box(e)}
 {cd_top}
 {lead}
-{('<nav class="gd-toc" aria-label="On this page"><p class="gd-toc-h">On this page</p><div>' + toc + '</div></nav>') if toc else ''}
 {facts}
 {secs_html}
 {official}<p class="pg-fine">The figures here are rounded or approximate and are compiled from the official notifications and public reports. They change from year to year, so always confirm the latest rules, dates and fees on the official website of the exam.</p>
@@ -992,10 +998,10 @@ def syllabus_page(e):
             if not jam and not (sl == 'cbse' and c['c'].startswith('11')):
                 n, span = asked(e, c['c']); cnt = f'<span class="sy-n">{n} question{"" if n == 1 else "s"}<small>{span}</small></span>'
             page_ = not jam and c['c'] in book(e[0])['chapters'] and c['c'] in ANY_SLUG
-            head = f'<a href="/{pyqs_url(e, c["c"])}">{E(nm)}</a>' if page_ else E(nm)
+            more_ = f'<p class="sy-go"><a href="/{pyqs_url(e, c["c"])}">{E(name)} questions of this chapter &rarr;</a></p>' if page_ else ''
             li = ''.join(f'<li{" class=\"s\"" if x == "s" else ""}>{E(t)}</li>' for t, x in tops)
             cut_ = f'<p class="sy-off"><b>Not in the {SYL_SRC[sl][0]} syllabus:</b> {E("; ".join(off))}</p>' if strict and off else ''
-            out += f'<section class="sy-ch"><h3><i>{k}</i><span>{head}</span>{cnt}</h3><ul>{li}</ul>{cut_}</section>'
+            out += f'<details class="sy-ch fold"{" open" if k == 1 else ""}><summary><h3><i>{k}</i><span>{E(nm)}</span>{cnt}</h3></summary><ul>{li}</ul>{cut_}{more_}</details>'
         if g: toc += f'<a href="#g{gi}">{E(g.split(":")[0].split(" (")[0])}</a>'; body += f'<h2 id="g{gi}">{E(g)}</h2>'
         else: body += '<h2>Chapters and topics</h2>'
         body += f'<div class="sy">{out}</div>'
@@ -1061,6 +1067,18 @@ def mk_tbl(t, cls_=''):
         return f'<td>{x}</td>'
     return tbl([E(h) for h in head], ''.join('<tr>' + ''.join(td(h, v) for h, v in zip(head, r)) + '</tr>' for r in rows), ('mk ' + cls_).strip())
 
+@functools.lru_cache(maxsize=None)
+def para_sections():
+    """(exam, "2026 Paper 2" / "9 Apr 2006", section) of the JEE Advanced and IIT-JEE sections whose questions all stand on a shared PARA: their type is "paragraph" (owner, 29 Dec 2026). Read from the papers themselves."""
+    by = {}
+    for f in glob.glob('bank/pyq/*M*.json'):
+        for r in json.load(open(f, encoding='utf-8')):
+            if r['exam'] in ('JEE Advanced', 'IIT'): by.setdefault((r['exam'], str(r['year']), r['paper'], str(r.get('section'))), []).append(str(r['question']).lstrip().startswith('Para:'))
+    return {('IIT-JEE', p, x) if e == 'IIT' else (e, f'{y} {p}', x) for (e, y, p, x), v in by.items() if all(v)}
+def with_para(name, r):
+    if not r['table']: return r['table']
+    p = para_sections(); return [r['table'][0], [[*x[:2], f'paragraph ({x[2]})', *x[3:]] if (name, r['h'], x[0]) in p else x for x in r['table'][1]]]
+
 def marking_page(e):
     name, sl = e[1], e[2]; now = next((r for r in MK['current'][1] if r[0] == MK_ROW.get(sl)), None); ys = MK['years'].get(name, []); body = ''; toc = ''
     if now:
@@ -1081,11 +1099,11 @@ def marking_page(e):
             for r in sorted(by[y], key=lambda r: (not re.search('Paper 1|Screening', r['h']), r['h'])):
                 h = re.sub(r'^(\d+ \w+) (20\d\d) ?(.*)$', r'\3 (\1 \2)', r['h']).strip() if sl == 'iit-jee' else r['h'][5:]
                 if h.startswith('('): h = h.strip('()')
-                inner += f'<h3>{E(h)}{f"<small>{r["marks"]} marks</small>" if r["marks"] else ""}</h3>' + (mk_tbl(r['table']) if r['table'] else f'<p>{r["unknown"]} questions. We have not found the marks of this paper in a reliable source.</p>')
-            body += f'<details class="pw-y mk-y" id="y{y}"{" open" if i == 0 else ""}><summary><h2>{y}</h2></summary>{inner}</details>'
+                inner += f'<h3>{E(h)}{f"<small>{r["marks"]} marks</small>" if r["marks"] else ""}</h3>' + (mk_tbl(with_para(name, r)) if r['table'] else f'<p>{r["unknown"]} questions. We have not found the marks of this paper in a reliable source.</p>')
+            body += f'<details class="pw-y mk-y fold" id="y{y}"{" open" if i == 0 else ""}><summary><h2>{y}</h2></summary>{inner}</details>'
     elif ys:
         body += '<h2 id="years">Year by year</h2><p class="pg-fine">Marks of the mathematics part.</p>'
-        for r in ys: body += f'<h3 class="mk-h">{E(name)} {E(r["h"])}<small>{r["marks"]} marks</small></h3>' + mk_tbl(r['table'])
+        for k, r in enumerate(ys): body += fold('', f'{E(name)} {E(r["h"])}', mk_tbl(r['table']), k == 0, 'fold-t', f'{r["marks"]} marks')
     toc += '<a href="#years">Year by year</a><a href="#rules">Rules</a>'
     whole = [r for r in MK['whole'][1] if r[0].startswith(name)] if sl in ('iit-jee', 'aieee') else []
     if whole: body += '<h2 id="whole">Total of the whole paper</h2>' + tbl(['Exam', 'All subjects together'], ''.join(f'<tr><td>{E(a)}</td><td>{E(b)}</td></tr>' for a, b in whole))
@@ -1124,17 +1142,14 @@ def marking_hub():
     return page(title, desc, f'{SITE}/marking-scheme', band('<a href="/">Home</a> &rsaquo; <span aria-current="page">Marking scheme</span>', 'Marking Scheme of Each Exam') + '\n' + grid(main, 1), 1, wide=True, jsonld=[crumb_ld(('Home', '/'), ('Marking scheme', '/marking-scheme'))])
 
 def doc_sections(g):
-    secs = ''; toc = ''
+    secs = ''
     for i, sec in enumerate(g['sections'], 1):
-        sid = f'sec{i}'
-        toc += f'<a href="#{sid}"><b>{i}</b>{E(sec["h"])}</a>'
         subs = ''.join(f'<div class="gd-sub"><h3>{E(sb["h"])}</h3>{gd_blocks(sb["blocks"])}</div>' for sb in sec['subs'])
-        secs += (f'<section class="gd-sec" id="{sid}"><h2><span class="gd-ico">{svg(GD_ICONS[(i - 1) % len(GD_ICONS)], 22)}</span><span class="gd-t"><small>Section {i}</small>{E(sec["h"])}</span></h2>'
-                 f'{gd_blocks(sec["blocks"])}{subs}</section>')
-    return toc, secs
+        secs += gd_fold(i, sec['h'], gd_blocks(sec['blocks']) + subs)
+    return secs
 
 def important_page():
-    g = IMPORTANT; toc, secs = doc_sections(g)
+    g = IMPORTANT; secs = doc_sections(g)
     for nm, sl in EXAM_LINKS:   # the name of each exam with a guide on this site opens that guide
         row = f'<th scope="row">{nm}'
         if row not in secs: raise SystemExit(f'important exams: no row for {nm}')
@@ -1144,7 +1159,6 @@ def important_page():
     crumbs = '<a href="../../">Home</a> &rsaquo; <span>Resources</span> &rsaquo; <span aria-current="page">Important exams after Class 12</span>'
     main = f"""<p class="gd-kick">{E(g["kicker"].title())}</p>
 <p class="pg-lead">{E(g["intro"])}</p>
-<nav class="gd-toc" aria-label="On this page"><p class="gd-toc-h">On this page</p><div>{toc}</div></nav>
 {secs}
 <p class="pg-fine">Dates, fees and patterns change every year. Always confirm them on the official website of each exam.</p>
 {cta(2, "Practise mathematics chapter by chapter for JEE, KCET, NDA, IAT and more, with full solutions. Starting is free.", cur='resources/important-exams/')}"""
@@ -1183,13 +1197,13 @@ def exam_chapter_page(e, code):
 {box}
 {qs}
 <p>{E(intro)} It holds {share}% of all {E(name)} maths questions (rank {rank} among its chapters).</p>
-<h2>Year-wise questions</h2>
-<p class="pg-fine">{E(name)} {yr_span(STATS[key], '&ndash;')} ({nyrs(STATS[key]['last'] - STATS[key]['first'] + 1)}): the questions of this chapter in each year, with their level (L1 easy, L2 medium, L3 hard).</p>
+{fold('years', 'Year-wise questions', f'''<p class="pg-fine">{E(name)} {yr_span(STATS[key], '&ndash;')} ({nyrs(STATS[key]['last'] - STATS[key]['first'] + 1)}): the questions of this chapter in each year, with their level (L1 easy, L2 medium, L3 hard).</p>
 {yrtbl(d['by_year_lv'], STATS[key]['first'], STATS[key]['last'])}
-<h2>Topic-wise questions in {E(name)}</h2>
-<p>The topics of {E(ch)} that {E(name)} has asked, with the number of questions for each and their level (L1 easy, L2 medium, L3 hard).</p>
+''')}
+{fold('topics', f'Topic-wise questions in {E(name)}', f'''<p>The topics of {E(ch)} that {E(name)} has asked, with the number of questions for each and their level (L1 easy, L2 medium, L3 hard).</p>
 {tbl(['Topic', 'Questions', LVH], topics, 'pg-narrow', (1,))}
-{('<h2>The same chapter in other exams</h2>' + tbl(['Exam', 'Questions', LVH], others, 'pg-narrow', (1,))) if others else ''}
+''')}
+{fold('other-exams', 'The same chapter in other exams', tbl(['Exam', 'Questions', LVH], others, 'pg-narrow', (1,))) if others else ''}
 {related('/', (info_url(e), f'{name}: Basic Info'), (pyqs_url(e), f'{name} chapterwise questions (PYQs)'), *([(papers_url(e), f'{name} previous year papers (PYPs)')] if papers_of(e[0]) else []), ('chapter-weightage/', 'Chapter weightage'))}
 {cta(4, f"Practise {name} {ch} questions with full solutions, build a DPP for this chapter and open whole papers. Everything is inside after you sign in.", exam=e)}"""
     body = band(crumbs, f'{exlogo(e, "/", 40)} {E(name)}: {E(ch)}') + '\n' + grid(main, 4, sl)
@@ -1811,11 +1825,10 @@ def weightage_page():
     cards = (f'<div class="wc-cards"><div><b data-wc-total>{num(total)}</b><span>previous-year questions counted</span></div>'
              f'<div><b data-wc-top>{E(CH_NAME[rows[0][0]])}</b><span data-wc-topn>most asked chapter ({n_of(rows[0][1])} questions)</span></div>'
              f'<div><b data-wc-top5>{round(top5 / total * 100)}%</b><span>of all questions come from the top 5 chapters</span></div></div>')
-    toc = ('<nav class="qlinks" aria-label="On this page"><a href="#weightage">Weightage chart</a><a href="#priority">Chapters to study first</a><a href="#topics">Most important topics</a><a href="#chapter-count">Questions per chapter</a><a href="#question-counts">Questions per exam and year</a></nav>')
-    inner = (toc + f'<h2 id="weightage">Chapter weightage, most asked first</h2><p class="wc-note" data-wc-note>Showing JEE Main and JEE Advanced questions from all years. A longer bar means more questions came from that chapter. Chapters whose old papers are still being added may show fewer questions.</p>'
+    inner = (f'<h2 id="weightage">Chapter weightage, most asked first</h2><p class="wc-note" data-wc-note>Showing JEE Main and JEE Advanced questions from all years. A longer bar means more questions came from that chapter. Chapters whose old papers are still being added may show fewer questions.</p>'
              f'{ctl}{cards}<ol class="wc-list" data-wc-list>{items}</ol>'
              '<div class="wc-leg"><span class="k hi">Most asked (top third)</span><span class="k mid">Often asked</span><span class="k lo">Asked less</span></div>'
-             + priority_parts() + chapter_counts_part() + counts_part() + f'<script src="../weightage.js?v={VER}" defer></script>')
+             + priority_parts() + chapter_counts_part() + counts_part()); inner = (fold_h2(inner) + f'<script src="../weightage.js?v={VER}" defer></script>')
     return stat_shell('chapter-weightage', 'JEE Maths Chapter Wise Weightage (Main & Advanced) | अंक-IT', 'JEE Maths Chapter Wise Weightage',
         'JEE maths weightage by chapter: the most asked chapters and topics of JEE Main and JEE Advanced, with question counts for every exam and year.',
         f'Which math chapters and topics matter most, from {num(PYQ_N)} previous-year questions. Choose the exam and the period.', inner, 'Chapter weightage')
