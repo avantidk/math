@@ -60,12 +60,6 @@
       function load() {
         window.AvantiQ.get(r[0]).then(function (q) {
           b.textContent = ''; q.q.forEach(function (n) { b.appendChild(n); });
-          if (q.sol.length) {
-            var foot = el('div', 'cq-a'), sol = el('div', 'cq-s'), btn = el('button', null, 'Show answer and solution'); sol.hidden = true; btn.type = 'button'; btn.setAttribute('aria-expanded', 'false');
-            q.sol.forEach(function (n) { sol.appendChild(n); });
-            btn.addEventListener('click', function () { sol.hidden = !sol.hidden; btn.textContent = sol.hidden ? 'Show answer and solution' : 'Hide answer and solution'; btn.setAttribute('aria-expanded', String(!sol.hidden)); if (!sol.hidden && !sol.getAttribute('data-d')) { sol.setAttribute('data-d', '1'); window.AvantiQ.draw(sol); } });
-            foot.appendChild(btn); b.appendChild(foot); b.appendChild(sol);
-          }
           if (li.isConnected) window.AvantiQ.draw(b);
         }).catch(function () {
           b.textContent = ''; var p = el('p', 'cq-w', 'Could not load this question. '), again = el('button', null, 'Try again'); again.type = 'button';

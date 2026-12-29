@@ -949,11 +949,10 @@ html.qp-pop-on{overflow:hidden}
 .cq-m { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid var(--line); font-size: 14px; } .cq-no { font-size: 16px; color: var(--navy); } .cq-p { font-weight: 600; color: var(--blue); } .cq-m .cq-t { color: var(--mute); }
 .cq-m .lv-1 { background: #dff3e8; color: #17794a; } .cq-m .lv-2 { background: #fdf0cf; color: #8a6200; } .cq-m .lv-3 { background: #fbd5da; color: #b0182c; }
 .pg-main .cq-al { margin: -4px 0 10px; font-size: 13.5px; color: var(--mute); } .pg-main .cq-w { margin: 0; min-height: 90px; color: var(--mute); }
-.cq-i .qp-q { color: var(--ink); line-height: 1.7; overflow-wrap: anywhere; } .cq-i .qp-q img, .cq-s img { max-width: 100%; height: auto; }
-.cq-a { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 14px; } .cq-a a { font-weight: 600; font-size: 14.5px; text-decoration: none; }
+.cq-i .qp-q { color: var(--ink); line-height: 1.7; overflow-wrap: anywhere; } .cq-i .qp-q img { max-width: 100%; height: auto; }
 .cq-i button { min-height: 42px; padding: 8px 16px; border: 1px solid var(--navy); border-radius: 11px; background: #fff; color: var(--navy); font: 600 14.5px var(--body); cursor: pointer; } .cq-i button:hover { background: var(--navy); color: #fff; }
-.cq-s { margin-top: 14px; padding: 14px 18px; border-radius: 12px; background: var(--bg); line-height: 1.7; overflow-wrap: anywhere; } .cq-more { cursor: pointer; border: 0; } .cq-more[hidden] { display: none; }
-@media (max-width: 640px) { .cq-ex button { padding: 7px 11px; font-size: 14px; } .cq-f label { flex: 1 1 130px; } .cq-f .cq-ft { flex: 1 1 100%; order: 3; } .pg-main .cq-i { padding: 14px 14px 16px; } .cq-s { padding: 12px 13px; } .cq-more { width: 100%; } }
+.cq-more { cursor: pointer; border: 0; } .cq-more[hidden] { display: none; }
+@media (max-width: 640px) { .cq-ex button { padding: 7px 11px; font-size: 14px; } .cq-f label { flex: 1 1 130px; } .cq-f .cq-ft { flex: 1 1 100%; order: 3; } .pg-main .cq-i { padding: 14px 14px 16px; } .cq-more { width: 100%; } }
 .cq-i span:has(> .katex-display) + br, .cq-i .katex-display + br, .cq-i .qp-fig + br, .cq-i br:has(+ .qp-fig) { display: none; }
 /* v1277: the label of a question opens its own page; subtopic by exam table */
 .cq-m a.cq-p { text-decoration: none; } .cq-m a.cq-p:hover { color: var(--navy); } .cq-f label[hidden] { display: none; } .cq-f .cq-fc { flex: 0 1 380px; }
@@ -1059,3 +1058,6 @@ button.sh-ddb { cursor: default; } .an-go { display: flex; flex-wrap: wrap; gap:
 @media (max-width: 700px) { .ct-h { gap: 12px; } .ct-h .ct-ic { width: 44px; height: 44px; } .ct-h b { font-size: 19px; } .an-t td[data-l="Next exam"] { grid-column: 1 / -1; } .an-kpi li:nth-child(3):last-child { grid-column: 1 / -1; } .an-t.mk td[data-l="Marks"] { grid-column: 1 / -1; } }
 @media (min-width: 701px) and (max-width: 900px) { .an-ex .an-tx { width: 25%; } .an-ex .an-t, .an-t.an-ex { font-size: 13.5px; } .an-ex .exn .exlogo { width: 28px; height: 28px; margin-right: 7px; } .an-ex .an-w { width: 13%; } .an-ex .an-do .sb { padding: 7px 11px; } }
 @media (min-width: 701px) and (max-width: 900px) { .an-ex tr > :nth-child(4) { display: none; } }
+/* v1285: golden card under the green one: free PDFs of past questions */
+.know-g { background: linear-gradient(120deg, #ffd873, #f5b32c); color: var(--navy); box-shadow: 0 10px 26px rgba(214, 150, 20, .24); } .know-g b { color: var(--navy); } .know-g span { color: #4a3a0c; }
+.know-g .know-btn { background: var(--navy); color: #fff !important; } .know + .know-g { margin-top: 0; }

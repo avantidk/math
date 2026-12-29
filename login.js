@@ -6,7 +6,7 @@
   'use strict';
   var SUPABASE_URL = 'https://usehxhvzhdbcmnmqaxoo.supabase.co';
   var SUPABASE_KEY = 'sb_publishable_QQ_N_B6kl416kbGMF0DQtw_9Jg58PoN';
-  var NEXT_OK = /^#(d\/q\/[A-Za-z0-9_#-]+|\/modes\/pyq\/[A-Za-z0-9-]+)$/;   /* what a public page may ask the dashboard to open after the login: one question, one past paper */
+  var NEXT_OK = /^#(d\/q\/[A-Za-z0-9_#-]+|d\/pyq\/[a-z0-9-]+|\/modes\/pyq\/[A-Za-z0-9-]+)$/;   /* what a public page may ask the dashboard to open after the login: one question, the questions of one exam, one past paper */
   var ROLE_KEY = 'avanti-md-role', NEXT_KEY = 'avanti-md-next';   /* same keys as auth.js */
   /* Telegram sign-in (owner's order, 5 Dec 2026): the NUMBER before the ":" of the login bot's token (public; the token itself is a
      Supabase secret of the Edge Function telegram-login and never goes here). Empty = the Telegram button is not shown. */
@@ -52,7 +52,7 @@
   var picked = '';   /* Teacher or Student as chosen in the open pop-up */
   var root = null, api = { after: null }, lastFocus = null;
   function close(signedIn) {
-    if (signedIn !== true && /^(#(d\/q\/|\/membership$)|\/games)/.test(store.get(NEXT_KEY) || '')) store.set(NEXT_KEY, null);   /* closed without signing in: the question link is not kept for a later sign-in */
+    if (signedIn !== true && /^(#(d\/(q|pyq)\/|\/membership$)|\/games)/.test(store.get(NEXT_KEY) || '')) store.set(NEXT_KEY, null);   /* closed without signing in: the question link is not kept for a later sign-in */
     if (root) root.hidden = true; document.body.classList.remove('lm-open'); if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) { /* the page may have changed */ } } lastFocus = null; }
   /* keep Tab inside the pop-up while it is open */
   function trap(e) {
@@ -170,7 +170,7 @@
       } }));
     var dialog = h('div', { class: 'lm-dialog' },
       h('button', { type: 'button', class: 'lm-x', 'aria-label': 'Close', text: '×', onclick: close }),
-      h('img', { class: 'lm-logo', src: base + 'img/ankit-logo-light.png?v=1284', alt: 'अंक-IT Mathematics', width: 220, height: 81 }),
+      h('img', { class: 'lm-logo', src: base + 'img/ankit-logo-light.png?v=1285', alt: 'अंक-IT Mathematics', width: 220, height: 81 }),
       h('h2', { id: 'lmTitle', text: 'Log in or register' }),
       h('p', { class: 'lm-sub', text: 'New here? Continue with Google' + (DISCORD_ON ? ', Discord' : '') + (TELEGRAM_BOT_ID ? ' or Telegram' : '') + ' and your account is created for you.' }),
       h('div', { class: 'lm-free', role: 'note' }, h('b', { text: 'Free when you sign up' }), h('span', { text: 'Practise chapter-wise JEE, KCET, NDA and IAT PYQs, attempt Previous Year Papers, bookmark key problems and track your accuracy. No payment needed.' })),

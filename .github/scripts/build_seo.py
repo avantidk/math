@@ -514,6 +514,11 @@ def maths_shell(h):
 def know_box(title, text, href, btn, attr=''):
     """The green box that leads from the questions to the analysis and back (owner's order, 29 Dec 2026, v1277)."""
     return f'<div class="know"{attr}><div><b>{E(title)}</b><span>{E(text)}</span></div><a class="know-btn" href="{href}">{BOOK}{E(btn)}{ARROW}</a></div>'
+def pdf_box(e):
+    """The golden card under the green one (owner's order, 29 Dec 2026, v1285): chapterwise and topicwise PDFs of past questions (with the answer key) are free for every account; after the login the dashboard opens this exam."""
+    nx = '#d/pyq/' + {'cbse': 'cbse-12', 'isc': 'isc-12'}.get(e[2], e[2]); btn = lambda c, a, t: f'<a class="know-btn {c}" {a}>{t}{ARROW}</a>'
+    return (f'<div class="know know-g"><div><b>Want to download chapterwise PYQs as a PDF?</b><span>Login or sign up free: no Premium needed. Download chapterwise and topicwise PDFs of {E(e[1])} questions with the answer key.</span></div>'
+            + btn('when-out', f'data-login data-next="{nx}" href="/?login=1" rel="nofollow"', 'Login / Sign up free') + btn('when-in', f'href="/dashboard{nx}"', 'Download PDFs') + '</div>')
 def cq_shell(lst, head, text, attr=''):
     """The question list of a page: the page holds only the buttons, chq.js reads the light list (chapter_lists.py) and shows 10 questions at a time from their own /q/ pages. PAST PAPERS only."""
     return (f'<section class="cq" id="questions" data-list="/{lst}?v={VER}"{attr}><h2>{E(head)}</h2><p>{text}</p><div class="cq-f" hidden></div><p class="cq-n" role="status"></p><ol class="cq-l"></ol>'
@@ -898,7 +903,8 @@ def analysis_page(e):
     ask = 'Want to analyse a chapter first?'
     main = f"""{res_tabs(e, 'ch')}
 {know_box(ask, f'See how often {name} asks it, its important topics, the levels and the year-wise trend.', f'/{ana_url(e)}', 'Chapterwise Analysis', f' data-an="{ask}"')}
-{cq_shell(f'exams/list/{rslug(e)}.json', f'All {name} maths PYQs', f'{s["questions"]:,} questions of {s["papers"]} paper{"" if s["papers"] == 1 else "s"} ({yr_span(s, "&ndash;")}), newest first, each with its answer and solution. Choose a chapter, a year or a level. A question that came again in another paper is shown once.', f' data-name="{E(name)}"')}
+{pdf_box(e)}
+{cq_shell(f'exams/list/{rslug(e)}.json', f'All {name} maths PYQs', f'{s["questions"]:,} questions of {s["papers"]} paper{"" if s["papers"] == 1 else "s"} ({yr_span(s, "&ndash;")}), newest first. Choose a chapter, a year or a level. Click the paper name above a question to open it with its answer and solution. A question that came again in another paper is shown once.', f' data-name="{E(name)}"')}
 <h2 id="chapters">Questions of each chapter</h2>
 <ul class="pg-chlist exam-list">{ch_ul}</ul>
 {papers_box(e)}
