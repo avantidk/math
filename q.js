@@ -9,7 +9,7 @@
     if (f) { f.insertAdjacentHTML('beforebegin', c.f); f.remove(); }
     /* question pages made before v1276 name the addresses of that time: the links go straight to the page of today */
     document.querySelectorAll('a[href]').forEach(function (a) {
-      var u = a.getAttribute('href'), n = u.replace(/^\/math-pyqs$/, '/maths-pyqs').replace(/^\/resources\/questions-analysis$/, '/maths').replace(/^\/resources\/questions-analysis\/([a-z-]+)/, function (m, e) { return '/exams/' + (e === 'cuet' ? 'cuet-ug' : e) + '/math-pyqs'; }).replace(/^(\/exams\/[a-z-]+\/math-pyqs)\/([a-z0-9-]+)$/, '$1?chapter=$2');
+      var u = a.getAttribute('href'), n = u.replace(/^\/math-pyqs$/, '/maths-pyqs').replace(/^\/resources\/questions-analysis$/, '/maths').replace(/^\/resources\/questions-analysis\/([a-z-]+)/, function (m, e) { return '/exams/' + (e === 'cuet' ? 'cuet-ug' : e) + '/maths-pyqs'; }).replace(/^(\/exams\/[a-z-]+\/)math-py([qp]s)/, '$1maths-py$2').replace(/^(\/exams\/[a-z-]+\/maths-pyqs)\/([a-z0-9-]+)$/, '$1?chapter=$2');
       if (n !== u) a.setAttribute('href', n);
     });
     window.dispatchEvent(new Event('avanti-chrome'));   /* site.js has usually run already: it sets up the new top bar and footer now */
@@ -27,7 +27,7 @@
         var li = mk('li'), a = mk('a', null, x[1]); a.href = '/' + x[0]; if (own && own.getAttribute('href') === a.getAttribute('href')) a.setAttribute('aria-current', 'true');   /* the paper this question is from */
         li.appendChild(a); ul.appendChild(li);
       });
-      more.href = '/exams/' + d.d + '/math-pyps'; box.appendChild(ul); box.appendChild(more); w.appendChild(box);
+      more.href = '/exams/' + d.d + '/maths-pyps'; box.appendChild(ul); box.appendChild(more); w.appendChild(box);
     }
     var card = mk('div', 'qp-card qp-wid'), ol = mk('ol', 'qp-wl'); card.appendChild(mk('h2', 'qp-h', '5 most important questions of all time'));
     (d.i || []).forEach(function (x) {

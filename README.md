@@ -1,6 +1,6 @@
 # अंक-IT Mathematics Dashboard
 
-**Free-to-start math practice for Class 11 and 12 and for JEE, KCET, NDA and IAT.**
+**Free-to-start maths practice for Class 11 and 12 and for JEE, KCET, NDA and IAT.**
 Question bank, previous-year papers (PYQs), DPPs, handwritten handouts and NTA-style online tests, all with full solutions.
 
 **Website: [unkganit.com](https://unkganit.com)**
@@ -11,7 +11,7 @@ Question bank, previous-year papers (PYQs), DPPs, handwritten handouts and NTA-s
 
 | Feature | What it gives you |
 |---|---|
-| **Question Bank** | 16,000+ math questions tagged by chapter, subtopic and level (L1 easy, L2 medium, L3 hard), with full solutions |
+| **Question Bank** | 16,000+ maths questions tagged by chapter, subtopic and level (L1 easy, L2 medium, L3 hard), with full solutions |
 | **PYQs** | Past papers from 2000 to 2026: JEE Main, JEE Advanced, AIEEE, IIT-JEE, KCET, IAT and NDA, shift by shift |
 | **DPPs** | Ready-made daily practice problems for every subtopic, or build your own by chapter, source, level and question type |
 | **Handouts** | Handwritten-style revision notes for every chapter |
@@ -20,7 +20,7 @@ Question bank, previous-year papers (PYQs), DPPs, handwritten handouts and NTA-s
 
 ### Free pages anyone can read (no login)
 
-- [Math chapters](https://unkganit.com/maths/): all 24 chapters with subtopics and question counts
+- [Maths chapters](https://unkganit.com/maths/): all 24 chapters with subtopics and question counts
 - [Exams](https://unkganit.com/exams/): JEE Main, JEE Advanced, IIT-JEE, AIEEE, KCET, NDA and IAT, with chapter-wise and year-wise counts
 - Exam guides, for example [JEE Main](https://unkganit.com/exams/jee-main/about/): paper pattern, fees, cutoffs, seats and colleges
 - [Syllabus priority](https://unkganit.com/syllabus-priority/), [question counts](https://unkganit.com/question-counts/), [chapter-wise count](https://unkganit.com/chapter-wise-count/) and [chapter weightage](https://unkganit.com/chapter-weightage/)

@@ -1,4 +1,4 @@
-/* The question list of an exam, /exams/<exam>/math-pyqs (owner's orders, 28 and 29 Dec 2026): chapter, year, topic and level are filters; ?chapter=<chapter> opens one chapter, and the title, the heading and the
+/* The question list of an exam, /exams/<exam>/maths-pyqs (owner's orders, 28 and 29 Dec 2026): chapter, year, topic and level are filters; ?chapter=<chapter> opens one chapter, and the title, the heading and the
    breadcrumb then name it. The light list (chapter_lists.py) holds no text: each question on screen is read from its own public page /q/<address> (AvantiQ in q.js), 10 at a time. */
 (function () {
   'use strict';

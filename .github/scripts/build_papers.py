@@ -5,7 +5,7 @@
 
 <work folder> = copies from the private bucket / database (never committed): papers/<key>.json, qb/data/figures.json and marking.json (the paper_marking rows).
 Writes /<exam>/maths-<...>.html (the paper: heading, time, marks, instructions, sections, questions in their own order, answer key at the end, short analysis),
-/exams/<exam>/math-pyps.html (the list of one exam), .github/scripts/papers.json (light facts read by build_seo.py)
+/exams/<exam>/maths-pyps.html (the list of one exam), .github/scripts/papers.json (light facts read by build_seo.py)
 and the sitemaps again. Run it AFTER build_questions.py (the pages link to the /q/ pages of the questions) and BEFORE the last build_seo.py.
 A page holds NO worked solutions and never a practice question; PDFs with solutions, practice questions and handouts are Premium.
 IIT JAM has its own syllabus: its pages never link to the JEE / school chapter pages."""
@@ -140,7 +140,7 @@ def analysis(rs):
 def ch_link(code, name, exam):
     if exam == 'IIT JAM': return E(name)
     stat = EXAMS[exam][2]; d = B.book(stat)['chapters'].get(code) if stat in B.STATS else None
-    return f'<a href="/exams/{EXAMS[exam][0]}/math-pyqs?chapter={B.ANY_SLUG[code]}">{E(name)}</a>' if d and code in B.ANY_SLUG else E(name)
+    return f'<a href="/exams/{EXAMS[exam][0]}/maths-pyqs?chapter={B.ANY_SLUG[code]}">{E(name)}</a>' if d and code in B.ANY_SLUG else E(name)
 
 
 def full_names():
@@ -268,7 +268,7 @@ def paper_page(p, allp, slug_of, free):
     mk = f'{num(p["max"])} marks' if p['max'] else ''
     desc = B.compose(f'{p["head"]} {M} question paper with answer key: all {nq} questions on one page{", " + mk if mk else ""}.', 'Read it free and download the PDF.' if p['written'] and not p['mcq'] else 'Read it free, download the PDF or take ' + ('its MCQs' if p['mcq'] else 'it') + ' as a timed test.', 'No login needed to read.', 'Solutions included.')
     if len(desc) < B.DESC_MIN: desc = B.compose(desc, 'Step-by-step solution of every question.')
-    hub = f'exams/{d}/math-pyps'
+    hub = f'exams/{d}/maths-pyps'
     if p['written'] and not p['mcq']: go = ''
     elif p['key'] in free: go = f'<a class="sb sb-gold sb-lg" href="{free[p["key"]]}">{f"Take the {p['mcq']} MCQs as a test, free" if p["mcq"] else "Take it as a timed test, free"}</a>'
     else:
@@ -290,8 +290,8 @@ def paper_page(p, allp, slug_of, free):
     elif ex == 'ISC': who = 'Every answer is worked out by us. CISCE does not print an answer key with the paper: this key has not been compared with an official one.'
     else: who = 'Every question was worked out again by us and compared with the official or published answer key. Where a key is clearly wrong, the page of that question says so.'
     prem = 'A PDF of the paper <b>with full solutions</b>, practice questions, DPPs and handouts are part of Premium.'
-    links = [] if jam else [f'<a href="/exams/{d}/math-pyqs">{name} chapterwise questions (PYQs)</a>'] + ([f'<a href="/exams/{d}">{name}: Basic Info</a>'])
-    links = [f'<a href="/{hub}">All {name} previous year papers (PYPs)</a>', '<a href="/math-pyps">Previous year papers of every exam</a>'] + links
+    links = [] if jam else [f'<a href="/exams/{d}/maths-pyqs">{name} chapterwise questions (PYQs)</a>'] + ([f'<a href="/exams/{d}">{name}: Basic Info</a>'])
+    links = [f'<a href="/{hub}">All {name} previous year papers (PYPs)</a>', '<a href="/maths-pyps">Previous year papers of every exam</a>'] + links
     crumbs, bc = B.exam_trail(name, hub.split('/')[1], ('Paperwise (PYPs)', hub), (p['when'], p['path']))
     body = f'''<section class="pg-hero"><div class="swrap"><nav class="pg-crumbs" aria-label="Breadcrumb">{crumbs}</nav><h1>{E(p["headl"])} {M} Question Paper</h1>
 <p class="qp-meta">{nq} questions{" &middot; " + mk if mk else ""}{" &middot; " + time_text(p) if time_text(p) else ""} &middot; with answer key</p></div></section>
@@ -348,7 +348,7 @@ def exam_hub(ex, allp):
     same = '' if len(ps) < 2 else f' The label compares a paper with our {len(ps)} {E(name)} papers: the easiest fifth are Easy, the toughest fifth Very tough.'
     e = next((x for x in B.ALL_EXAMS + [B.JAM] if x[2] == (sl or d)), None)
     old = {'AIEEE': ' AIEEE became JEE Main in 2013.', 'IIT': ' IIT-JEE became JEE Advanced in 2013.'}.get(ex, '')
-    rel = [('math-pyps', 'Papers of every exam')] + ([] if jam else [(f'exams/{d}/math-pyqs', f'{name} chapterwise questions (PYQs)')]) + [(f'exams/{d}/marking-scheme', f'{name} marking scheme')] + ([] if jam else [(f'exams/{d}', f'{name}: Basic Info')])
+    rel = [('maths-pyps', 'Papers of every exam')] + ([] if jam else [(f'exams/{d}/maths-pyqs', f'{name} chapterwise questions (PYQs)')]) + [(f'exams/{d}/marking-scheme', f'{name} marking scheme')] + ([] if jam else [(f'exams/{d}', f'{name}: Basic Info')])
     main = f'''{B.res_tabs(e, 'pp')}
 <p class="pg-lead">{f"{len(ps)} {E(name)} {M} question papers" if len(ps) > 1 else f"The {E(name)} {M} question paper"}{" of " + yr if y0 == y1 else f" from {y0} to {y1}"}, {"each " if len(ps) > 1 else ""}on one page with its marking scheme and answer key.{old} Open {"a" if len(ps) > 1 else "the"} paper to read it, share it or save it as a PDF: no login needed.</p>
 {f'''<div class="know"><div><b>Try the latest {E(name)} paper as a real test</b><span>With the clock, your score and full solutions at the end. No login needed.</span></div><a class="know-btn" href="/free-paper/{logo}">{B.BOOK}Start the free paper{B.ARROW}</a></div>'''}
@@ -358,11 +358,11 @@ def exam_hub(ex, allp):
 {ana}
 {B.related("/", *rel)}'''
     if not jam: main += '\n' + B.cta(2, f'Practise {name} questions chapter-wise and take whole papers in exam format. Starting is free.', exam=e)
-    path = f'exams/{d}/math-pyps'; crumbs, bc = B.exam_trail(name, d, ('Paperwise (PYPs)', path))
+    path = f'exams/{d}/maths-pyps'; crumbs, bc = B.exam_trail(name, d, ('Paperwise (PYPs)', path))
     ld = [bc,
           {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': title, 'url': f'{B.SITE}/{path}', 'description': desc, 'inLanguage': B.LANG,
            'mainEntity': {'@type': 'ItemList', 'numberOfItems': len(ps), 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': f'{p["head"]} {M}', 'url': f'{B.SITE}/{p["path"]}'} for i, p in enumerate(ps)]}}]
-    return path, B.page(title, desc, f'{B.SITE}/{path}', B.band(crumbs, f'{E(name)}: {M if jam else "Math"} Previous Year Papers (PYPs) {yr}') + '\n' + B.grid(main, 2, sl or None), 2, ld, wide=True)
+    return path, B.page(title, desc, f'{B.SITE}/{path}', B.band(crumbs, f'{E(name)}: {M if jam else "Maths"} Previous Year Papers (PYPs) {yr}') + '\n' + B.grid(main, 2, sl or None), 2, ld, wide=True)
 
 
 def main(work):

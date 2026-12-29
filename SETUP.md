@@ -138,9 +138,9 @@ Premium is given only after the server checks Razorpay's signature (and the sign
 
 ## Google sign-in screen shows the Supabase address
 
-Google shows "Sign in to usehxhvzhdbcmnmqaxoo.supabase.co" because that is where Google sends people back after sign-in. To show "Sign in to Math Dashboard" instead, Google needs a sign-in address on a domain Avanti owns, and a verified app brand:
+Google shows "Sign in to usehxhvzhdbcmnmqaxoo.supabase.co" because that is where Google sends people back after sign-in. To show "Sign in to Maths Dashboard" instead, Google needs a sign-in address on a domain Avanti owns, and a verified app brand:
 1. Supabase → **Project Settings** → **Custom Domains** (needs the paid Pro plan plus the custom-domain add-on): add e.g. `auth.avantifellows.org`, add the DNS records it shows, and activate it.
-2. In Google Cloud → **Google Auth Platform** → **Branding**: App name "Math Dashboard", add the logo, add `avantifellows.org` under **Authorized domains**, then **Verify branding**. In **Clients**, add `https://auth.avantifellows.org/auth/v1/callback` as a redirect URI.
+2. In Google Cloud → **Google Auth Platform** → **Branding**: App name "Maths Dashboard", add the logo, add `avantifellows.org` under **Authorized domains**, then **Verify branding**. In **Clients**, add `https://auth.avantifellows.org/auth/v1/callback` as a redirect URI.
 3. Tell Claude the new address so the website uses it.
 
 ## Plans

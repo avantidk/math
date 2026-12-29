@@ -1,6 +1,6 @@
 {
 "about": [
-"862fde578db0",
+"7fc25abf0a20",
 "2026-12-29"
 ],
 "aieee/maths-2002": [
@@ -268,11 +268,11 @@
 "2026-12-28"
 ],
 "chapter-weightage": [
-"5864af807e33",
+"30fab517b697",
 "2026-12-29"
 ],
 "contact": [
-"dd5e06560b86",
+"c81e4a15d1d3",
 "2026-12-29"
 ],
 "cuet-ug/maths-2023-15-june-shift-2": [
@@ -344,38 +344,38 @@
 "2026-12-28"
 ],
 "exams": [
-"eda545a27f69",
+"354a0939b6d6",
 "2026-12-29"
 ],
 "exams/aieee": [
-"0b069cbb5193",
+"90f869030f50",
 "2026-12-29"
 ],
 "exams/aieee/marking-scheme": [
 "ed4aff1248bf",
 "2026-12-28"
 ],
-"exams/aieee/math-pyps": [
+"exams/aieee/maths-pyps": [
 "cebe062c02bc",
-"2026-12-28"
+"2026-12-29"
 ],
-"exams/aieee/math-pyqs": [
+"exams/aieee/maths-pyqs": [
 "13ddbf464506",
 "2026-12-29"
 ],
 "exams/cbse": [
-"7970f7c34f8b",
+"96e71d68ccd1",
 "2026-12-29"
 ],
 "exams/cbse/marking-scheme": [
 "abb66041c379",
 "2026-12-28"
 ],
-"exams/cbse/math-pyps": [
+"exams/cbse/maths-pyps": [
 "417880838930",
 "2026-12-29"
 ],
-"exams/cbse/math-pyqs": [
+"exams/cbse/maths-pyqs": [
 "1f93f40d7e1e",
 "2026-12-29"
 ],
@@ -384,18 +384,18 @@
 "2026-12-29"
 ],
 "exams/cuet-ug": [
-"614741839df5",
+"3f3a35cdfafd",
 "2026-12-29"
 ],
 "exams/cuet-ug/marking-scheme": [
 "f1f30bc35a15",
 "2026-12-28"
 ],
-"exams/cuet-ug/math-pyps": [
+"exams/cuet-ug/maths-pyps": [
 "30be8afb0fbd",
-"2026-12-28"
+"2026-12-29"
 ],
-"exams/cuet-ug/math-pyqs": [
+"exams/cuet-ug/maths-pyqs": [
 "cb58c550b5be",
 "2026-12-29"
 ],
@@ -404,18 +404,18 @@
 "2026-12-29"
 ],
 "exams/iat": [
-"3a4f4e2673fc",
+"8e7d86e95884",
 "2026-12-29"
 ],
 "exams/iat/marking-scheme": [
 "f72ee4532a1d",
 "2026-12-28"
 ],
-"exams/iat/math-pyps": [
+"exams/iat/maths-pyps": [
 "301c67c943ca",
-"2026-12-28"
+"2026-12-29"
 ],
-"exams/iat/math-pyqs": [
+"exams/iat/maths-pyqs": [
 "88172887bf34",
 "2026-12-29"
 ],
@@ -424,46 +424,46 @@
 "2026-12-29"
 ],
 "exams/iit-jam/marking-scheme": [
-"149edd367f83",
+"d13102138423",
 "2026-12-29"
 ],
-"exams/iit-jam/math-pyps": [
+"exams/iit-jam/maths-pyps": [
 "3e63aa8013e8",
-"2026-12-28"
+"2026-12-29"
 ],
 "exams/iit-jam/syllabus": [
-"65cc79a137c4",
+"f7a613b3f980",
 "2026-12-29"
 ],
 "exams/iit-jee": [
-"55aa2b7bdbf4",
+"87478e8641d6",
 "2026-12-29"
 ],
 "exams/iit-jee/marking-scheme": [
 "c2826b3fc1a5",
 "2026-12-29"
 ],
-"exams/iit-jee/math-pyps": [
+"exams/iit-jee/maths-pyps": [
 "0c2afd9f2cfe",
-"2026-12-28"
+"2026-12-29"
 ],
-"exams/iit-jee/math-pyqs": [
+"exams/iit-jee/maths-pyqs": [
 "dcd23abe3bb1",
 "2026-12-29"
 ],
 "exams/isc": [
-"7eb36a42c5f6",
+"b90de7d5fddb",
 "2026-12-29"
 ],
 "exams/isc/marking-scheme": [
 "cb6405bd34b3",
 "2026-12-28"
 ],
-"exams/isc/math-pyps": [
+"exams/isc/maths-pyps": [
 "fd94da14332d",
-"2026-12-28"
+"2026-12-29"
 ],
-"exams/isc/math-pyqs": [
+"exams/isc/maths-pyqs": [
 "41b770bc0034",
 "2026-12-29"
 ],
@@ -472,18 +472,18 @@
 "2026-12-29"
 ],
 "exams/jee-advanced": [
-"a943828810e4",
+"c58c57283b1d",
 "2026-12-29"
 ],
 "exams/jee-advanced/marking-scheme": [
 "7c9f0977bf8e",
 "2026-12-29"
 ],
-"exams/jee-advanced/math-pyps": [
+"exams/jee-advanced/maths-pyps": [
 "64ada3821d77",
-"2026-12-28"
+"2026-12-29"
 ],
-"exams/jee-advanced/math-pyqs": [
+"exams/jee-advanced/maths-pyqs": [
 "417cd58b8e60",
 "2026-12-29"
 ],
@@ -492,18 +492,18 @@
 "2026-12-29"
 ],
 "exams/jee-main": [
-"0e5ac803c752",
+"2804b044333b",
 "2026-12-29"
 ],
 "exams/jee-main/marking-scheme": [
 "4a1efd03bfb5",
 "2026-12-28"
 ],
-"exams/jee-main/math-pyps": [
+"exams/jee-main/maths-pyps": [
 "8298a89e76f4",
 "2026-12-29"
 ],
-"exams/jee-main/math-pyqs": [
+"exams/jee-main/maths-pyqs": [
 "7c02c77fabb1",
 "2026-12-29"
 ],
@@ -512,18 +512,18 @@
 "2026-12-29"
 ],
 "exams/kcet": [
-"e40b45452f15",
+"519278af60d1",
 "2026-12-29"
 ],
 "exams/kcet/marking-scheme": [
 "f8b0dced886f",
 "2026-12-28"
 ],
-"exams/kcet/math-pyps": [
+"exams/kcet/maths-pyps": [
 "9164f701ac52",
-"2026-12-28"
+"2026-12-29"
 ],
-"exams/kcet/math-pyqs": [
+"exams/kcet/maths-pyqs": [
 "371a12f47165",
 "2026-12-29"
 ],
@@ -532,18 +532,18 @@
 "2026-12-29"
 ],
 "exams/nda": [
-"a654434f7ef9",
+"4681e7331c38",
 "2026-12-29"
 ],
 "exams/nda/marking-scheme": [
 "4bedbd943cf7",
 "2026-12-28"
 ],
-"exams/nda/math-pyps": [
+"exams/nda/maths-pyps": [
 "37ae643e92a8",
-"2026-12-28"
+"2026-12-29"
 ],
-"exams/nda/math-pyqs": [
+"exams/nda/maths-pyqs": [
 "12eae36db051",
 "2026-12-29"
 ],
@@ -552,52 +552,52 @@
 "2026-12-29"
 ],
 "free-paper": [
-"b92b68e1d4cb",
-"2026-12-27"
+"03ef9fe519f5",
+"2026-12-29"
 ],
 "free-paper/aieee": [
-"da10c008bf74",
-"2026-12-28"
+"5682fbb08d61",
+"2026-12-29"
 ],
 "free-paper/cbse": [
-"4811a899331b",
-"2026-12-28"
+"fd6b127d9058",
+"2026-12-29"
 ],
 "free-paper/cuet-ug": [
-"2012e3a1f537",
-"2026-12-28"
+"3a9206b88b08",
+"2026-12-29"
 ],
 "free-paper/iat": [
-"3929c540f979",
-"2026-12-28"
+"be568c9e1c62",
+"2026-12-29"
 ],
 "free-paper/iit-jam": [
-"425bb4b1b5a1",
-"2026-12-27"
+"8ad8b409e01d",
+"2026-12-29"
 ],
 "free-paper/iit-jee": [
-"650d738898bd",
-"2026-12-28"
+"3d11e1ada333",
+"2026-12-29"
 ],
 "free-paper/isc": [
-"165b42d839db",
-"2026-12-28"
+"47f704cb2f09",
+"2026-12-29"
 ],
 "free-paper/jee-advanced": [
-"9b25f0aa599a",
-"2026-12-28"
+"2718b585da45",
+"2026-12-29"
 ],
 "free-paper/jee-main": [
-"25dca3987896",
-"2026-12-28"
+"452943d76755",
+"2026-12-29"
 ],
 "free-paper/kcet": [
-"83ec59c4a894",
-"2026-12-28"
+"10a29e453f9f",
+"2026-12-29"
 ],
 "free-paper/nda": [
-"4604ea595d0a",
-"2026-12-28"
+"a138a811c6bf",
+"2026-12-29"
 ],
 "games": [
 "890dbc9dc048",
@@ -780,8 +780,8 @@
 "2026-12-29"
 ],
 "index": [
-"3104bc2506b3",
-"2026-12-28"
+"dc017f4806c4",
+"2026-12-29"
 ],
 "isc/maths-2020": [
 "38e03cdf3dae",
@@ -1728,115 +1728,115 @@
 "2026-12-29"
 ],
 "marking-scheme": [
-"14c3937b958c",
+"bb89afe3d82b",
 "2026-12-29"
-],
-"math-pyps": [
-"41a674a4b2d7",
-"2026-12-28"
 ],
 "maths": [
 "08f47a7cb27c",
 "2026-12-29"
 ],
+"maths-pyps": [
+"8bff1ff6d5fc",
+"2026-12-29"
+],
 "maths-pyqs": [
-"baf19f2d3509",
+"73406340404b",
 "2026-12-29"
 ],
 "maths/application-of-derivatives": [
-"660e6df7f0db",
+"3dcf585ea4cf",
 "2026-12-29"
 ],
 "maths/binomial-theorem": [
-"c38798ecd12e",
+"017be33d197a",
 "2026-12-29"
 ],
 "maths/circle": [
-"9bd453980368",
+"5c64d031adb4",
 "2026-12-29"
 ],
 "maths/complex-numbers": [
-"67e87cb85aa6",
+"a74ec0f357cf",
 "2026-12-29"
 ],
 "maths/conic-sections": [
-"054a31f4fc1c",
+"11bd382c0cce",
 "2026-12-29"
 ],
 "maths/continuity-and-differentiability": [
-"93e704fa3527",
+"a35b7e9d5f87",
 "2026-12-29"
 ],
 "maths/definite-integration": [
-"b5340e6c1c6c",
+"700b96fedf0f",
 "2026-12-29"
 ],
 "maths/differential-equations": [
-"53553f80310c",
+"15008948aa6b",
 "2026-12-29"
 ],
 "maths/functions": [
-"9831c1788956",
+"c71240c17f90",
 "2026-12-29"
 ],
 "maths/fundamentals-of-mathematics": [
-"76c53d1c1fbe",
+"62173719d256",
 "2026-12-29"
 ],
 "maths/indefinite-integration": [
-"02d12455e341",
+"6dc536e7116f",
 "2026-12-29"
 ],
 "maths/inverse-trigonometric-functions": [
-"13c06e678b55",
+"24024c351258",
 "2026-12-29"
 ],
 "maths/limits": [
-"854fba9069fb",
+"adffcba4d0a7",
 "2026-12-29"
 ],
 "maths/matrices-and-determinants": [
-"248ff1001a82",
+"9baec2e05287",
 "2026-12-29"
 ],
 "maths/permutations-and-combinations": [
-"7176288bee0b",
+"7fad492500c0",
 "2026-12-29"
 ],
 "maths/probability": [
-"fc95fc7810c3",
+"d34b49f8e578",
 "2026-12-29"
 ],
 "maths/quadratic-equations": [
-"160d52809221",
+"9b5afa6cf343",
 "2026-12-29"
 ],
 "maths/sequences-and-series": [
-"b476c027173d",
+"548daa9dbcdc",
 "2026-12-29"
 ],
 "maths/sets-relations-and-functions": [
-"a1e26b1c673c",
+"d6460a1b9527",
 "2026-12-29"
 ],
 "maths/statistics": [
-"6f49c2f0ae4b",
+"cc915c184a47",
 "2026-12-29"
 ],
 "maths/straight-lines": [
-"4fe59797cb0a",
+"6540886acddc",
 "2026-12-29"
 ],
 "maths/three-dimensional-geometry": [
-"9a0f0d0168a1",
+"921c0b6ca344",
 "2026-12-29"
 ],
 "maths/trigonometry": [
-"53d4f5540177",
+"48047896cc5f",
 "2026-12-29"
 ],
 "maths/vectors": [
-"2f909d02a99f",
+"24c45cca5ff0",
 "2026-12-29"
 ],
 "most-important/aieee": [
@@ -1908,7 +1908,7 @@
 "2026-12-29"
 ],
 "privacy": [
-"c5ae63b3cf21",
+"8eab9a8dc12e",
 "2026-12-29"
 ],
 "q/16-sin-20-sin-40-sin-80-is-equal-to-4ea19d": [
@@ -1928,8 +1928,8 @@
 "2026-12-28"
 ],
 "q/a-row-matrix-has-only-0e8c18": [
-"eed9ea596996",
-"2026-12-28"
+"d876b72a7e09",
+"2026-12-29"
 ],
 "q/a-value-of-theta-0-pi-3-for-which-cos-6-theta-0-is-f92ee1": [
 "bd5078877143",
@@ -2672,8 +2672,8 @@
 "2026-12-28"
 ],
 "q/evaluate-int-dx-x-3-x-2-x-1-1da02d": [
-"9d3ab920757f",
-"2026-12-28"
+"c76b032aa028",
+"2026-12-29"
 ],
 "q/evaluate-lim-x-0-sin-pi-cos-2-x-x-2-80e1c2": [
 "bc277942a331",
@@ -3364,16 +3364,16 @@
 "2026-12-26"
 ],
 "q/if-1-1-1-c-b-x-a-b-then-x-is-equal-to-3b3cd5": [
-"974784179368",
-"2026-12-28"
+"d67ff2adce09",
+"2026-12-29"
 ],
 "q/if-1-15-c-0-1-15-c-1-30-alpha-is-equal-to-84a897": [
 "6b310b96cfad",
 "2026-12-28"
 ],
 "q/if-1-3-x-5-0-then-06c11f": [
-"f6dcb4d5b77c",
-"2026-12-26"
+"08910cb96986",
+"2026-12-29"
 ],
 "q/if-1-4-3-2-a-16-6-7-then-the-matrix-a-is-f40ebc": [
 "437ef5ae5e5c",
@@ -3384,24 +3384,24 @@
 "2026-12-27"
 ],
 "q/if-1-x-2-1-1-1-1-y-then-k-is-equal-to-a5a2cb": [
-"0ae7c8555a75",
-"2026-12-28"
+"2a22bdf45f3a",
+"2026-12-29"
 ],
 "q/if-1-x-3-10-sum-r-0-10-a-10-is-equal-to-c3d966": [
 "ee01dc5b01f8",
 "2026-12-26"
 ],
 "q/if-2-cos-1-x-y-then-50ac82": [
-"83117f1752d9",
-"2026-12-27"
+"27156f3f5d4e",
+"2026-12-29"
 ],
 "q/if-2-x-1-4-x-y-3-2-2-4-7-3-then-25fd46": [
-"c86fa216080e",
-"2026-12-28"
+"8625eb46ac55",
+"2026-12-29"
 ],
 "q/if-2-x-2-4-x-10-then-x-is-360201": [
-"ed91765ee4d2",
-"2026-12-28"
+"3773fefa2af4",
+"2026-12-29"
 ],
 "q/if-2-x-4-4-x-6-10-then-9e1f43": [
 "842bcf0cc4d9",
@@ -3412,8 +3412,8 @@
 "2026-12-28"
 ],
 "q/if-3-x-4-7-x-6-3-2-1-then-67aa0c": [
-"6b22fd075c60",
-"2026-12-28"
+"d057672c049c",
+"2026-12-29"
 ],
 "q/if-8-3-x-8-3-x-x-r-then-x-lies-in-46a728": [
 "6daae4bbc642",
@@ -3424,8 +3424,8 @@
 "2026-12-28"
 ],
 "q/if-a-1-0-0-0-1-0-x-1-then-a-2-is-2c92dc": [
-"fca4223bca51",
-"2026-12-28"
+"f781c12a8d84",
+"2026-12-29"
 ],
 "q/if-a-1-1-0-1-then-a-26-is-equal-to-dd5751": [
 "b965e2ee020b",
@@ -3444,28 +3444,28 @@
 "2026-12-28"
 ],
 "q/if-a-1-3-5-1-0-3-0-0-then-adj-a-is-9cda89": [
-"92f9e6bbf9c4",
-"2026-12-27"
+"d6a9cf3e9bca",
+"2026-12-29"
 ],
 "q/if-a-1-5-6-7-5-6-7-2-a-is-equal-to-60ba48": [
 "79a3f797ae66",
 "2026-12-28"
 ],
 "q/if-a-2-1-1-4-1-6-0-2-1-6-7-then-bc675f": [
-"3d9d3efaa924",
-"2026-12-28"
+"cdd81c0182bc",
+"2026-12-29"
 ],
 "q/if-a-2-3-1-2-and-b-1-3-a-2-b-is-6658ad": [
 "5c31cb5fede4",
 "2026-12-27"
 ],
 "q/if-a-2-6-5-1-then-a-1-is-cab2b8": [
-"903b32fccf14",
-"2026-12-28"
+"746fee2eb9fa",
+"2026-12-29"
 ],
 "q/if-a-3-1-1-2-then-a-2-5-a-7-i-6b377a": [
-"63a5d52d47d3",
-"2026-12-28"
+"a5f1415e2251",
+"2026-12-29"
 ],
 "q/if-a-3-1-1-2-then-a-2-5-a-is-equal-to-ca91df": [
 "3d7ff6d960fd",
@@ -3504,8 +3504,8 @@
 "2026-12-28"
 ],
 "q/if-a-t-a-b-c-d-and-a-p-q-r-s-then-740abc": [
-"f2012030a1e4",
-"2026-12-28"
+"333f6464ac93",
+"2026-12-29"
 ],
 "q/if-a-x-1-y-1-b-1-1-a-2-b-2-then-ad3a80": [
 "7aff3e0fb112",
@@ -3988,8 +3988,8 @@
 "2026-12-27"
 ],
 "q/if-and-then-which-of-the-following-are-true-from-the-options-given-below-a38003": [
-"562f49f5076d",
-"2026-12-28"
+"61d6630c4b98",
+"2026-12-29"
 ],
 "q/if-and-then-which-of-the-following-are-true-from-the-options-given-below-d0ea5e": [
 "dc77d44a14bd",
@@ -4004,8 +4004,8 @@
 "2026-12-28"
 ],
 "q/if-and-then-which-of-the-following-is-true-bcd90d": [
-"aea1bbe9f383",
-"2026-12-28"
+"d7f4fec260c1",
+"2026-12-29"
 ],
 "q/if-and-where-and-are-independent-events-then-the-value-of-is-4484d6": [
 "89946106ff45",
@@ -4124,8 +4124,8 @@
 "2026-12-28"
 ],
 "q/if-delta-1-1-0-0-0-2-0-0-0-0-6-then-476324": [
-"a1404bd062a1",
-"2026-12-28"
+"f4efd84c1b31",
+"2026-12-29"
 ],
 "q/if-discrete-random-variable-has-the-following-probability-distribution-then-is-32e5c9": [
 "df8dacf4c2c7",
@@ -4160,8 +4160,8 @@
 "2026-12-28"
 ],
 "q/if-f-x-2-x-8-1-x-2-4-f-x-dx-is-cc2197": [
-"66b1476c7f5e",
-"2026-12-28"
+"d2ef1dcfbdbf",
+"2026-12-29"
 ],
 "q/if-f-x-27-x-3-and-g-x-then-g-f-x-is-8b1f86": [
 "aad8f45cb66f",
@@ -4204,8 +4204,8 @@
 "2026-12-28"
 ],
 "q/if-f-x-x-2-9-x-3-x-x-3-then-f-x-114f12": [
-"1fdf416ebe8d",
-"2026-12-28"
+"45e6e5f27d81",
+"2026-12-29"
 ],
 "q/if-f-x-x-2-x-2-a-x-continuous-at-x-2-then-94ec7f": [
 "1ce0b9c1e734",
@@ -4732,8 +4732,8 @@
 "2026-12-28"
 ],
 "q/if-p-1-0-1-2-1-then-p-50-is-e1ddcc": [
-"356e4a9b3fea",
-"2026-12-28"
+"b95f1745a7af",
+"2026-12-29"
 ],
 "q/if-p-sqrt-3-2-1-2-1-2-t-q-2005-p-is-24d8cc": [
 "07efc8dc31dc",
@@ -6144,8 +6144,8 @@
 "2026-12-28"
 ],
 "q/if-y-log-e-x-x-then-d-2-y-dx-2-is-147d0f": [
-"1a86db0ea3aa",
-"2026-12-27"
+"8b9a87f6a0d3",
+"2026-12-29"
 ],
 "q/if-y-log-x-5-e-5-then-d-2-y-dx-2-is-728985": [
 "61ccba86cef7",
@@ -6388,8 +6388,8 @@
 "2026-12-26"
 ],
 "q/int-0-1-log-1-x-1-dx-is-e1b84a": [
-"13905a7a5639",
-"2026-12-28"
+"63a8ab6c3ea0",
+"2026-12-29"
 ],
 "q/int-0-pi-2-1-cot-x-cosec-x-cos-x-d-x-7f985f": [
 "e328ebe2f26a",
@@ -6432,8 +6432,8 @@
 "2026-12-27"
 ],
 "q/int-e-x-2-x-1-2-sqrt-x-dx-c1e9ee": [
-"fe69f072be8a",
-"2026-12-27"
+"26150ec05753",
+"2026-12-29"
 ],
 "q/int-e-x-log-2-2-x-dx-is-equal-to-789449": [
 "b49d5b6ed18c",
@@ -6444,16 +6444,16 @@
 "2026-12-27"
 ],
 "q/int-e-x-tan-x-log-e-sec-x-dx-is-equal-to-cfa3ad": [
-"80a14b38395c",
-"2026-12-27"
+"bae591496964",
+"2026-12-29"
 ],
 "q/int-pi-6-pi-3-dx-1-sqrt-tan-x-is-equal-to-d4936f": [
 "b0c935854107",
 "2026-12-28"
 ],
 "q/int-pi-x-n-1-x-d-x-7205ae": [
-"4ad470a46a0c",
-"2026-12-28"
+"f7f530d48b07",
+"2026-12-29"
 ],
 "q/int-sqrt-1-x-2-x-4-dx-is-equal-to-b565d4": [
 "f7dc12c0e52a",
@@ -6464,8 +6464,8 @@
 "2026-12-28"
 ],
 "q/int-x-1-x-2-dx-equals-b5539e": [
-"37f77332f3cc",
-"2026-12-27"
+"db779da7d820",
+"2026-12-29"
 ],
 "q/int-x-8-x-3-1-1-3-dx-is-equal-to-325d16": [
 "446dc6c00e47",
@@ -6568,16 +6568,16 @@
 "2026-12-26"
 ],
 "q/lambda-sin-theta-cos-theta-sin-theta-lambda-1-1-lambda-is-equal-to-89474f": [
-"a14265041f94",
-"2026-12-28"
+"28752204e6a6",
+"2026-12-29"
 ],
 "q/let-a-0-2-q-r-p-q-r-i-3-then-p-is-5c4a4c": [
 "f44b566d60d7",
 "2026-12-28"
 ],
 "q/let-a-3-1-2-4-then-adj-a-is-d50b10": [
-"60f9d6b8e772",
-"2026-12-28"
+"6298502dbd7d",
+"2026-12-29"
 ],
 "q/let-a-a-b-c-a-b-c-are-n-a-is-equal-to-e715ad": [
 "e21fb8db4fff",
@@ -6956,8 +6956,8 @@
 "2026-12-28"
 ],
 "q/let-and-if-then-is-equal-to-6a6227": [
-"73372d2e1a8f",
-"2026-12-28"
+"a8e3bbd990b0",
+"2026-12-29"
 ],
 "q/let-and-if-then-is-equal-to-991310": [
 "086446699af1",
@@ -8164,8 +8164,8 @@
 "2026-12-28"
 ],
 "q/let-f-x-2-x-1-x-1-1-1-then-at-x-1-9a9226": [
-"cb32bc50c401",
-"2026-12-28"
+"a123c130b307",
+"2026-12-29"
 ],
 "q/let-f-x-x-3-x-2-f-1-f-10-is-equal-to-3a57a6": [
 "d3911ad119e8",
@@ -10716,8 +10716,8 @@
 "2026-12-28"
 ],
 "q/the-determinant-x-sin-theta-cos-theta-sin-theta-cos-theta-1-x-is-70b61e": [
-"97732c0a24ca",
-"2026-12-28"
+"fe741a92901e",
+"2026-12-29"
 ],
 "q/the-differential-coefficient-of-with-respect-to-is-915dd4": [
 "697e0051c049",
@@ -10996,8 +10996,8 @@
 "2026-12-28"
 ],
 "q/the-function-f-x-x-2-2-x-3-1-2-x-1-is-f04ff0": [
-"5c8965b48918",
-"2026-12-28"
+"f9b8b6c47660",
+"2026-12-29"
 ],
 "q/the-function-f-x-x-3-x-r-has-eeea61": [
 "19dfaa992f5c",
@@ -11340,8 +11340,8 @@
 "2026-12-28"
 ],
 "q/the-matrix-2-0-0-0-1-0-0-0-1-is-47a335": [
-"1e93148630e8",
-"2026-12-28"
+"6b1281c02b3b",
+"2026-12-29"
 ],
 "q/the-matrix-is-not-invertible-for-dce0c1": [
 "65ee04be3f11",
@@ -12280,8 +12280,8 @@
 "2026-12-28"
 ],
 "q/the-solution-of-7-x-3-pmod-5-is-b43519": [
-"36ef7643e230",
-"2026-12-26"
+"25bc99dc3b87",
+"2026-12-29"
 ],
 "q/the-solution-of-is-choose-the-correct-answer-from-the-options-given-below-ced1ca": [
 "10ea4958fbb2",
@@ -12640,16 +12640,16 @@
 "2026-12-26"
 ],
 "q/the-value-of-1-a-a-2-1-b-1-c-c-2-is-bccb7f": [
-"9ab010efee26",
-"2026-12-28"
+"fa1dc6d8ccdd",
+"2026-12-29"
 ],
 "q/the-value-of-1-a-b-c-1-b-1-c-a-b-is-bc1731": [
-"546258be1924",
-"2026-12-28"
+"fa8eadf37960",
+"2026-12-29"
 ],
 "q/the-value-of-2-48-pmod-15-is-068d3f": [
-"e2526ec3fc09",
-"2026-12-26"
+"0eb926c3dad7",
+"2026-12-29"
 ],
 "q/the-value-of-2-sin-12-sin-72-is-28beaa": [
 "4d9cc11b4b27",
@@ -12660,20 +12660,20 @@
 "2026-12-28"
 ],
 "q/the-value-of-3-16-pmod-4-is-06e5d5": [
-"71ae4d98a2f1",
-"2026-12-26"
+"a71d81673ec5",
+"2026-12-29"
 ],
 "q/the-value-of-5-100-pmod-9-is-851748": [
-"026944f3c7fa",
-"2026-12-26"
+"bad982b0640b",
+"2026-12-29"
 ],
 "q/the-value-of-51-52-101-is-185467": [
-"55208adbf7db",
-"2026-12-28"
+"4f592aef764c",
+"2026-12-29"
 ],
 "q/the-value-of-6-10-bmod-5-is-e46153": [
-"d6e71a900a29",
-"2026-12-26"
+"2f99c2d30bde",
+"2026-12-29"
 ],
 "q/the-value-of-an-item-costing-depreciates-in-such-value-the-annual-depreciation-is-7f7738": [
 "a2c46a497ef4",
@@ -12764,12 +12764,12 @@
 "2026-12-28"
 ],
 "q/the-value-of-int-dx-1-sqrt-x-is-39853a": [
-"50559adfaf44",
-"2026-12-28"
+"c21789a1e034",
+"2026-12-29"
 ],
 "q/the-value-of-int-dx-x-2-6-x-13-is-ae95f0": [
-"98cfe4d66616",
-"2026-12-28"
+"818b26ffca52",
+"2026-12-29"
 ],
 "q/the-value-of-int-pi-2-pi-2-sin-x-cos-x-dx-is-c27ffe": [
 "404f37d26a9e",
@@ -12852,16 +12852,16 @@
 "2026-12-27"
 ],
 "q/the-value-of-k-if-1-k-3-3-2-3-1-33-is-8445f1": [
-"3acd9053abe6",
-"2026-12-28"
+"019ddf5b2104",
+"2026-12-29"
 ],
 "q/the-value-of-lim-x-0-x-2-sin-2-sin-2-x-is-f8aa70": [
 "1a69c393735c",
 "2026-12-28"
 ],
 "q/the-value-of-log-3-512-log-4-3-8-log-4-9-is-97aeba": [
-"d47082ffa102",
-"2026-12-28"
+"dd883255f412",
+"2026-12-29"
 ],
 "q/the-value-of-sin-1-12-13-cos-1-tan-1-63-16-is-3b8f17": [
 "3a439dbd9cc4",
@@ -12880,8 +12880,8 @@
 "2026-12-27"
 ],
 "q/the-value-of-sqrt-3-2-1-2-sqrt-3-2-1-2-is-d6c211": [
-"92b9b67a3313",
-"2026-12-28"
+"e4564233977c",
+"2026-12-29"
 ],
 "q/the-value-of-sum-k-1-1-k-1-k-k-1-k-is-2f3104": [
 "d285d8537ce0",
@@ -13012,8 +13012,8 @@
 "2026-12-27"
 ],
 "q/the-value-of-x-x-1-x-1-x-is-64abae": [
-"1972f2671c09",
-"2026-12-28"
+"ac78f63df479",
+"2026-12-29"
 ],
 "q/the-values-of-and-for-which-the-system-infinitely-many-solutions-are-respectively-633e0e": [
 "510934d8f715",
@@ -13308,8 +13308,8 @@
 "2026-12-28"
 ],
 "q/what-is-1-a-bc-a-3-1-a-3-c-3-equal-to-391c71": [
-"898a404c0e27",
-"2026-12-28"
+"5cd2aa148dfe",
+"2026-12-29"
 ],
 "q/what-is-6-sin-pi-18-8-sin-3-pi-18-equal-to-d049fe": [
 "f7f7536a9501",
@@ -13692,19 +13692,19 @@
 "2026-12-28"
 ],
 "refund-policy": [
-"eeda2cc43b68",
+"6ea66b89f506",
 "2026-12-29"
 ],
 "resources/important-exams": [
-"005c5b692a47",
+"382f976f0574",
 "2026-12-29"
 ],
 "syllabus": [
-"df48dbd5022c",
+"da4ba43c52d4",
 "2026-12-29"
 ],
 "terms": [
-"5cae21c81ed9",
+"bb046f4c26c8",
 "2026-12-29"
 ]
 }
