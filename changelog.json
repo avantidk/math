@@ -5,7 +5,8 @@
     "items": [
       "Search engines: 6,337 question pages link straight to today's pages instead of old addresses, also in their breadcrumb data for Google.",
       "Old addresses now pass their value on to the new pages, and the pages of most important questions are linked from the questions of their exam.",
-      "Question papers show their name and text when a link is shared, and seven more pages have breadcrumb data."
+      "Question papers show their name and text when a link is shared, and seven more pages have breadcrumb data.",
+      "The quick Google sign-in box starts with the visitor's first touch, scroll or mouse move, so the page itself no longer writes an error to the browser console."
     ]
   },
   {

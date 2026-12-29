@@ -227,7 +227,14 @@
       open({ msg: 'Google sign-in was not completed (' + (e.message || e) + '). Please use Continue with Google.' });
     }
   }
-  if (document.readyState === 'complete') quickGoogle(); else window.addEventListener('load', quickGoogle);
+  /* started by the visitor's first move, touch, scroll or key, never by the page itself: a browser without a Google account (search engines, Lighthouse) writes an error for every try */
+  var WAKE = ['pointermove', 'pointerdown', 'touchstart', 'scroll', 'keydown'], woken = false;
+  function wake() {
+    if (woken) return; woken = true;
+    WAKE.forEach(function (n) { window.removeEventListener(n, wake, true); });
+    if (document.readyState === 'complete') quickGoogle(); else window.addEventListener('load', quickGoogle);
+  }
+  WAKE.forEach(function (n) { window.addEventListener(n, wake, { capture: true, passive: true }); });
 
   /* sign out from a public page (the dashboard page uses AvantiAuth.signOut, which does the same) */
   api.signOut = async function () {
