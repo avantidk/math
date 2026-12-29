@@ -1,5 +1,5 @@
 // Supabase Edge Function: send-emails
-// Sends the emails that the database has queued (table email_queue) from unkganit@gmail.com:
+// Sends the emails that the database has queued (table email_queue) from admin@unkganit.com through Resend (answers go to unkganit@gmail.com):
 //   welcome          after someone chooses a role and a school (asks for the school / teacher ID card while the school is pending)
 //   school_changed   when a person's school is changed (by themselves after approval, or by the admin)
 //   school_approved  when the admin verifies a school
@@ -12,6 +12,7 @@
 // Deploy: Supabase → Edge Functions → Deploy a new function → Via Editor → name it  send-emails → paste → Deploy.
 //         Then open the function → Details → turn OFF "Verify JWT" (like the other two functions) → Save.
 // Secrets (Supabase → Edge Functions → Secrets):
+//   RESEND_API_KEY       the key of resend.com ("Sending access"). While it is missing, the mails go through Gmail as before.
 //   GMAIL_APP_PASSWORD   a Google "App password" of unkganit@gmail.com (Google account → Security → 2-Step Verification → App passwords)
 //   GMAIL_USER           optional, default unkganit@gmail.com
 
@@ -22,6 +23,8 @@ const SUPABASE_URL = Deno.env.get('SUPABASE_URL') ?? '';
 const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
 const GMAIL_USER = Deno.env.get('GMAIL_USER') ?? 'unkganit@gmail.com';
 const GMAIL_PASS = Deno.env.get('GMAIL_APP_PASSWORD') ?? '';
+const RESEND_KEY = (Deno.env.get('RESEND_API_KEY') ?? '').trim();
+const FROM = RESEND_KEY ? 'admin@unkganit.com' : GMAIL_USER;   // Resend sends only from the verified domain
 const SITE = 'https://unkganit.com';
 const admin = createClient(SUPABASE_URL, SERVICE_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
 
@@ -101,14 +104,16 @@ export function build(kind: string, p: Record<string, any>, who: Who): Mail {
   throw new Error('Unknown email kind ' + kind);
 }
 
-// Gmail itself cannot be used now (wrong app password, no connection, daily limit reached): every other mail would fail too. The mails must wait, not be used up.
-const mailDown = (e: any) => /^(EAUTH|ECONNECTION|ETIMEDOUT|ESOCKET|EDNS|ECONNREFUSED|ECONNRESET)$/.test(String(e?.code ?? '')) || [421, 450, 454, 534, 535].includes(Number(e?.responseCode)) || /5\.4\.5|sending limit/i.test(String(e?.message ?? ''));
+// The mail service itself cannot be used now (wrong key or password, domain not verified, no connection, daily limit reached): every other mail would fail too. The mails must wait, not be used up.
+const mailDown = (e: any) => /^(EAUTH|ECONNECTION|ETIMEDOUT|ESOCKET|EDNS|ECONNREFUSED|ECONNRESET)$/.test(String(e?.code ?? '')) || [421, 450, 454, 534, 535].includes(Number(e?.responseCode)) || /5\.4\.5|sending limit|quota|rate limit|too many requests|not verified|api key/i.test(String(e?.message ?? ''));
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
   if (req.method !== 'POST') return json({ error: 'POST only' }, 405);
-  if (!GMAIL_PASS) return json({ error: 'GMAIL_APP_PASSWORD is not set in the function secrets' }, 500);
-  const transport = nodemailer.createTransport({ host: 'smtp.gmail.com', port: 465, secure: true, auth: { user: GMAIL_USER, pass: GMAIL_PASS } });
+  if (!RESEND_KEY && !GMAIL_PASS) return json({ error: 'RESEND_API_KEY is not set in the function secrets' }, 500);
+  const transport = nodemailer.createTransport(RESEND_KEY
+    ? { host: 'smtp.resend.com', port: 465, secure: true, auth: { user: 'resend', pass: RESEND_KEY } }
+    : { host: 'smtp.gmail.com', port: 465, secure: true, auth: { user: GMAIL_USER, pass: GMAIL_PASS } });
   await admin.rpc('queue_premium_reminders');   // a missing function (schema.sql not run yet) only means no reminders
   // the oldest first; one run stops after about 45 seconds, the next run goes on
   const { data: rows, error } = await admin.from('email_queue').select('*').is('sent_at', null).lt('attempts', 5).order('id').limit(100);
@@ -131,14 +136,14 @@ Deno.serve(async (req) => {
         await admin.from('email_queue').update({ sent_at: new Date().toISOString(), error: 'not needed any more' }).eq('id', r.id); continue;
       }
       const m = build(r.kind, r.payload || {}, u);
-      await transport.sendMail({ from: `"अंक-IT Mathematics" <${GMAIL_USER}>`, replyTo: GMAIL_USER, to: u.email, subject: m.subject, text: m.text, html: m.html });
+      await transport.sendMail({ from: `"अंक-IT Mathematics" <${FROM}>`, replyTo: GMAIL_USER, to: u.email, subject: m.subject, text: m.text, html: m.html });
       await admin.from('email_queue').update({ sent_at: new Date().toISOString(), error: null }).eq('id', r.id);
       sent++;
     } catch (e) {
       const why = String((e as Error).message || e).slice(0, 300);
       if (mailDown(e)) {   // give the try back and stop; the answer 500 makes the scheduled job fail, so the owner gets a message from GitHub
         await admin.from('email_queue').update({ attempts: r.attempts, error: why }).eq('id', r.id);
-        return json({ error: 'Gmail is not available: ' + why, sent, failed }, 500);
+        return json({ error: 'The mail service is not available: ' + why, sent, failed }, 500);
       }
       failed++;
       await admin.from('email_queue').update({ error: why }).eq('id', r.id);
