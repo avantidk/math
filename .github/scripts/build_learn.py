@@ -3,13 +3,13 @@
   /learn/<exam>                   the chapters of the exam (JEE Main, JEE Advanced)
   /learn/jee/<chapter>            the contents page of the chapter: what every lecture holds, how to study the chapter, the tags, all PDFs
   /learn/jee/<chapter>/<topic>    one lecture (also lecture 1): lectures on the left, notes on the right, its DPP, previous / next topic, the box with six buttons
-Source of a chapter: learn/<code>-<slug>.md (text), learn/figs_<code>.py (its figures, drawn with geo.py from exact coordinates) and learn/dpp.json (the 20 questions of every DPP, chosen by learn_dpp.py).
+Source of a chapter: learn/<code>-<slug>.md (text), learn/figs_<code>.py (its figures, drawn with geo.py from exact coordinates) and learn/dpp.json (the questions of the two DPPs, chosen by learn_dpp.py; learn/hints.json holds the hints).
 Before the first lecture: "about:" / "need:" ... end and "part: <from>-<to> | <title> | <text>" (lecture numbers) for the contents page.
 One lecture = "# <number of the subtopic in jee-subtopics.json> | <name>". Inside it: "tag: adv" or "tag: star" (see TAG; a heading takes it as "## heading {adv}"), "> aim" (contents page only), "## heading", "- item", "1. item", \\[ formula \\],
 **bold**, and the blocks def: / thm: / note: / trick: <title> ... end;  exq: <question id> | <title> (a solved example that is a real past-paper question; owner: examples come from PYQs);  exn: <id> | <title> (the same with a practice question, see learn_np.py);  ex: <title> / question / sol: / steps ... end (our own, only where no
-past question fits);  sum: ... end;  fig: <name> | caption;  pyq: <question ids>;  try: and own: question || answer ... end (our own questions for the DPP);  dppx: <ids> (past questions of a neighbouring topic for the DPP).
+past question fits);  sum: ... end;  fig: <name> | caption;  pyq: <question ids>;  try: and own: question || answer ... end (our own questions for the DPP);  npown: own questions for the Non-PYQ DPP;  dppx: <ids> (past questions of a neighbouring topic for the DPP).
 The past-paper questions are read from their own /q/ pages, so run build_questions.py first. Solutions are always closed until the reader opens them. The PDFs are made by learn_pdf.py after this script."""
-import os, re, json, importlib, sys, html
+import os, re, json, importlib, sys, html, hashlib
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 def parse(path):
@@ -27,11 +27,21 @@ STEP = re.compile(r'(?<=[.;:]) (?=(?:Now p|P)ut |Similarly, put |(?:Now s|S)ubtr
 def steps(s):
     """A step such as "Put y = 0: ..." always starts a new line (owner's order)."""
     return STEP.split(s)
+def sentences(s):
+    """Every sentence starts on a new line (owner's order, 30 Dec 2026, v1297), never inside a formula or bold words."""
+    o = ['']; k = 0
+    for m in re.finditer(r'(?<=[.!?])(?<!\b[A-Z]\.)(?<!vs\.) (?=[A-Z\\*])', s):
+        a = s[:m.start()]
+        if a.count('\\(') == a.count('\\)') and a.count('**') % 2 == 0: o[-1] += s[k:m.start()]; o.append(''); k = m.end()
+    o[-1] += s[k:]; return o
+def paras(s):
+    """One paragraph: its sentences one below the other (ln-l), the last one with the usual space after it."""
+    p = [y for x in steps(s) for y in sentences(x)]; return ''.join(f'<p{"" if y is p[-1] else " class=\"ln-l\""}>{text(y)}</p>' for y in p)
 def flow(src):
     """Paragraphs, lists and display formulas."""
     o, buf, lst = [], [], None
     def para():
-        if buf: o.extend(f'<p>{text(x)}</p>' for x in steps(' '.join(buf))); buf.clear()
+        if buf: o.append(paras(' '.join(buf))); buf.clear()
     def close():
         nonlocal lst
         if lst: o.append(f'</{lst}>'); lst = None
@@ -54,13 +64,14 @@ def flow(src):
     return ''.join(o)
 
 NP = {}
+def hkey(q): return 'own-' + hashlib.sha1(q.encode()).hexdigest()[:10]   # our own question in learn/hints.json
 def practice(B, i):
     """A practice (Non-PYQ) question as a solved example: from learn/np.json (learn_np.py), drawn like a question page."""
     from build_questions import raw_html, opt_mode
-    if not NP: NP.update(json.load(open(HERE + '/learn/np.json', encoding='utf-8')))
+    if not NP: [NP.update(json.load(open(f'{HERE}/learn/{f}', encoding='utf-8'))) for f in ('np-dpp.json', 'np.json') if os.path.exists(f'{HERE}/learn/{f}')]
     if i not in NP: raise SystemExit(f'build_learn: {i} is not in learn/np.json (run learn_np.py)')
     r = NP[i]; im = lambda f, alt: f'<img class="qp-fig" src="/img/learn/np/{f[0]}" width="{f[1]}" height="{f[2]}" alt="{alt}" loading="lazy">' if f else ''
-    q, s, a, *o = raw_html([r['q'], r['s'], r['a']] + r['o']); f, g = im(r['f'], 'Figure for this question'), im(r['g'], 'Figure for the solution')
+    q, s, a, *o = raw_html([r['q'], r.get('s') or '', r['a']] + r['o']); f, g = im(r['f'], 'Figure for this question'), im(r.get('g'), 'Figure for the solution')
     q = q.replace('{{figure}}', f) if '{{figure}}' in q else q + f; s = s.replace('{{figure}}', '{{solfig}}'); s = s.replace('{{solfig}}', g) if '{{solfig}}' in s else s + g
     op = f'<div class="qp-opts {opt_mode(r["o"])}" data-opts style="--opts-n:{len(o)}">' + ''.join(f'<div class="qp-opt"><b>{"ABCDE"[k]}</b><span>{x}</span></div>' for k, x in enumerate(o)) + '</div>' if o else ''
     return f'<div class="qp-q">{q}</div>{op}', f'<p class="qp-ans">{"Correct answer" if o else "Answer"}: <b>{a}</b></p><div class="qp-s">{s}</div>'
@@ -79,7 +90,7 @@ def lesson(B, src, figs, slug_of, sl):
         buf.clear()
     LABEL = {'def': 'Definition', 'thm': 'Result', 'note': 'Take care', 'trick': 'Trick'}
     while i < len(lines):
-        s = lines[i]; m = re.match(r'(def|thm|note|trick|exq|exn|ex|sum|try|own|dppx|tag|fig|pyq):\s*(.*)', s)
+        s = lines[i]; m = re.match(r'(def|thm|note|trick|exq|exn|ex|sum|try|own|npown|dppx|tag|fig|pyq):\s*(.*)', s)
         if s.startswith('> '): aims.append(text(s[2:]))
         elif s.startswith('## '): put(); t, g = re.fullmatch(r'(.*?)(?: \{(\w+)\})?', s[3:].strip()).groups(); o.append(f'<h2 id="{B.slugify(t)}">{text(t)}{tag(g) if g else ""}</h2>')
         elif m and m[1] == 'fig':
@@ -102,10 +113,10 @@ def lesson(B, src, figs, slug_of, sl):
             while lines[i].strip() != 'end': body.append(lines[i]); i += 1
             if kind == 'ex':
                 k = next(j for j, x in enumerate(body) if x.strip() == 'sol:'); n['ex'] += 1
-                sol = ''.join(''.join(f'<p>{text(y)}</p>' for y in steps(x)) if not x.startswith('\\[') else f'<div class="ln-eq">{text(x)}</div>' for x in body[k + 1:] if x.strip())
+                sol = ''.join(paras(x) if not x.startswith('\\[') else f'<div class="ln-eq">{text(x)}</div>' for x in body[k + 1:] if x.strip())
                 o.append(f'<section class="ln-b ln-ex"><h3><span>Example {n["ex"]}</span>{text(title)}</h3>{flow(chr(10).join(body[:k]))}<details class="ln-a"><summary>Show solution</summary><div>{sol}</div></details></section>')
             elif kind == 'sum': o.append(f'<h2 id="summary">Summary</h2><section class="ln-b ln-sum">{flow(chr(10).join(body))}</section>')
-            elif kind in ('try', 'own'): pass   # for the DPP (learn_dpp.py)
+            elif kind in ('try', 'own', 'npown'): pass   # for the DPP (learn_dpp.py)
             else: o.append(f'<section class="ln-b ln-{kind}"><h3><span>{LABEL[kind]}</span>{text(title)}</h3>{flow(chr(10).join(body))}</section>')
         else: buf.append(s)
         i += 1
@@ -127,10 +138,10 @@ def chapter(B, code, sl, slug_of, dpp, prints):
         if names.get(f'JEE-{code}.{x["n"]}') != x['name']: raise SystemExit(f'build_learn: {code} lecture "{x["name"]}" is not the subtopic {x["n"]} ({names.get(f"JEE-{code}.{x["n"]}")})')
     if len(L) != len(names): raise SystemExit(f'build_learn: {code} has {len(names)} subtopics and {len(L)} lectures')
     for x in L:
-        x['slug'] = B.topic_slug(x['name']); x['url'] = f'{root}/{x["slug"]}'; m = re.search(r'(?m)^tag: (\w+)', x['src']); x['tag'] = m[1] if m else 'main'; x['dpp'] = dpp.get(code, {}).get(str(x['n']), [])
-        if len(x['dpp']) != 20: raise SystemExit(f'build_learn: the DPP of {code} "{x["name"]}" has {len(x["dpp"])} questions (run learn_dpp.py)')
+        x['slug'] = B.topic_slug(x['name']); x['url'] = f'{root}/{x["slug"]}'; m = re.search(r'(?m)^tag: (\w+)', x['src']); x['tag'] = m[1] if m else 'main'; x['dpp'], x['npd'] = (dpp.get(code, {}).get(str(x['n']), {}).get(k, []) for k in ('pyq', 'np'))
+        if len(x['dpp']) < 12 or len(x['npd']) < 5: raise SystemExit(f'build_learn: the DPPs of {code} "{x["name"]}" have {len(x["dpp"])} and {len(x["npd"])} questions (run learn_dpp.py)')
         x['body'], x['aims'], x['cnt'] = lesson(B, x['src'], figs, slug_of, sl)
-    arrow = lambda d: B.svg('<path d="M15 5l-7 7 7 7"/>' if d < 0 else '<path d="M9 5l7 7-7 7"/>', 18); main, adv = B.EXAMS[0], B.EXAMS[1]; lv = lambda x, k: sum(z[0] == k for z in x['dpp'])
+    arrow = lambda d: B.svg('<path d="M15 5l-7 7 7 7"/>' if d < 0 else '<path d="M9 5l7 7-7 7"/>', 18); main, adv = B.EXAMS[0], B.EXAMS[1]; lv = lambda x, k, d='dpp': sum(z['l'] == k for z in x[d]); HN = json.load(open(HERE + '/learn/hints.json', encoding='utf-8'))
     def side(on):
         rows = ''.join(f'<li><a href="/{y["url"]}"{" class=\"on\" aria-current=\"page\"" if y is on else ""}><small>Lecture {j + 1}{"" if y["tag"] == "main" else f" <i class=\"t-{y["tag"]}\">{TAG[y["tag"]][0]}</i>"}</small><b>{B.E(y["name"])}</b></a></li>' for j, y in enumerate(L))
         return (f'<nav class="ln-side" aria-label="Lectures of {B.E(nm)}"><button type="button" class="ln-tg" aria-expanded="false"><span>{f"Lecture {L.index(on) + 1} of {len(L)}" if on else "Contents"}</span>All lectures</button><p class="ln-st">{B.E(nm)}: {len(L)} lectures</p>'
@@ -139,23 +150,23 @@ def chapter(B, code, sl, slug_of, dpp, prints):
     mu, au = B.pyqs_url(main, code), B.pyqs_url(adv, code); rest = [(f'/{mu}', f'JEE Main {nm} PYQs'), (f'/{au}', f'JEE Advanced {nm} PYQs'), (f'/dashboard#d/handouts/{code}', f'{nm} Handouts'), (f'/maths/{sl}', f'{nm} Analysis'), ('/learn', 'All Chapters')]
     # ---------- the contents page ----------
     crumbs, ld = B.trail(('Learn', 'learn'), (nm, root)); tot = {k: sum(x['cnt'][k] for x in L) for k in ('fig', 'ex', 'pyq')}
-    desc = f'{nm} for JEE Main and Advanced: contents of all {len(L)} lectures, how to study the chapter, notes as PDF and a DPP of 20 questions with answer key for every topic.'
-    if len(desc) > B.DESC_MAX: desc = f'{nm} for JEE: contents of all {len(L)} lectures, how to study the chapter, notes as PDF and a DPP of 20 questions for every topic.'
-    hero = B.band(crumbs, B.E(nm), f'Contents of the chapter: what you study in each lecture, and how to study it for JEE Main and JEE Advanced.', ((len(L), 'lectures'), (tot['ex'], 'solved examples'), (tot['fig'], 'figures'), (20 * len(L), 'DPP questions')))
+    desc = f'{nm} for JEE Main and Advanced: contents of all {len(L)} lectures, how to study the chapter, notes as PDF and two DPPs with answer key for every topic.'
+    if len(desc) > B.DESC_MAX: desc = f'{nm} for JEE: contents of all {len(L)} lectures, how to study the chapter, notes as PDF and two DPPs for every topic.'
+    hero = B.band(crumbs, B.E(nm), f'Contents of the chapter: what you study in each lecture, and how to study it for JEE Main and JEE Advanced.', ((len(L), 'lectures'), (tot['ex'], 'solved examples'), (tot['fig'], 'figures'), (sum(len(x['dpp']) + len(x['npd']) for x in L), 'DPP questions')))
     cnt = lambda e: sum(B.STATS[e[0]]['chapters'].get(code, {}).get('by_year', {}).values()); parts_ = [re.match(r'(\d+)-(\d+) \| (.*?) \| (.*)', p).groups() for p in re.findall(r'(?m)^part: (.*)$', pre)]
     if [int(p[0]) for p in parts_] != [1] + [int(p[1]) + 1 for p in parts_[:-1]] or int(parts_[-1][1]) != len(L): raise SystemExit(f'build_learn: the "part:" lines of {code} do not cover lectures 1 to {len(L)}')
     def card(j, x):
         c = x['cnt']; nd = f'{nm} {j + 1}. {x["name"]}'
         return (f'<li class="ln-lc"><div class="ln-lh"><span class="ln-no">{j + 1}</span><h4><a href="/{x["url"]}">{B.E(x["name"])}</a></h4>{tag(x["tag"])}</div><ul>{"".join(f"<li>{a}</li>" for a in x["aims"])}</ul>'
-                f'<p class="ln-meta">{c["fig"]} figures &middot; {c["ex"]} solved examples &middot; {c["pyq"]} JEE questions &middot; DPP of 20</p>'
-                f'<p class="ln-bar"><a class="ln-btn pri" href="/{x["url"]}">Start lecture {j + 1}</a>{dbtn(B, pdf_url(sl, x, "notes"), "Notes", name=nd + " - Notes.pdf")}{dbtn(B, pdf_url(sl, x, "dpp"), "DPP", name=nd + " - DPP.pdf")}</p></li>')
+                f'<p class="ln-meta">{c["fig"]} figures &middot; {c["ex"]} solved examples &middot; {c["pyq"]} JEE questions &middot; {len(x["dpp"])} + {len(x["npd"])} DPP questions</p>'
+                f'<p class="ln-bar"><a class="ln-btn pri" href="/{x["url"]}">Start lecture {j + 1}</a>{dbtn(B, pdf_url(sl, x, "notes"), "Notes", name=nd + " - Notes.pdf")}{dbtn(B, pdf_url(sl, x, "dpp"), "DPP", name=nd + " - DPP.pdf")}{dbtn(B, pdf_url(sl, x, "np-dpp"), "Non-PYQ DPP", name=nd + " - Non-PYQ DPP.pdf")}</p></li>')
     lst = ''.join(f'<section class="ln-part"><h3><small>Part {i + 1}: lectures {a} to {b}</small>{B.E(t)}</h3>{flow(d)}<ol class="ln-lcs">' + ''.join(card(j, L[j]) for j in range(int(a) - 1, int(b))) + '</ol></section>' for i, (a, b, t, d) in enumerate(parts_))
     has = {x['tag'] for x in L} | set(re.findall(r'(?m)^## .* \{(\w+)\}$', open(md, encoding='utf-8').read())); leg = f'<li>{tag("main")}<span>In the syllabus of both exams. Study it completely.</span></li>'
     if 'star' in has: leg += f'<li>{tag("star")}<span>Not named in the present JEE Main syllabus, but JEE Main papers since 2024 still asked it. Do not leave it out.</span></li>'
     if 'adv' in has: leg += f'<li>{tag("adv")}<span>Needed for JEE Advanced. If you prepare only for JEE Main, read it last or leave it out.</span></li>'
     how = ['<b>Read the theory with a pencil.</b> Draw every figure yourself and write down each result with its reason.', '<b>Solve the example before you open its solution.</b> The solutions are closed for this reason. Give each question at least three minutes.',
            '<b>Copy the tricks and the summary</b> into one notebook. This is your revision sheet before the exam.', '<b>Try the JEE questions</b> at the end of the lecture without looking back at the theory.',
-           '<b>Solve the DPP the same day.</b> It has 20 questions of this topic: 5 easy, 10 to 12 medium and the rest a bit tough. Check the answer key only at the end.', '<b>Come back after a week.</b> Solve the questions you got wrong once more, then go to the past questions of the chapter.']
+           '<b>Solve the DPP the same day.</b> Its questions go from easy to a bit tough. Stuck? Read the hint on the last page. Check the answer key only at the end.', '<b>Then take the Non-PYQ DPP.</b> It has two pages of practice questions that no JEE paper has asked.', '<b>Come back after a week.</b> Solve the questions you got wrong once more, then go to the past questions of the chapter.']
     body = (f'<article class="ln-art ln-cont"><h2 id="about">What this chapter is about</h2>{flow(blocks(pre, "about"))}<p class="ln-cntq"><span><b>{cnt(main)}</b> questions in JEE Main papers since 2013</span><span><b>{cnt(adv)}</b> questions in JEE Advanced papers since 2013</span></p>'
             f'<h2 id="need">What you should know before</h2>{flow(blocks(pre, "need"))}<h2 id="how">How to study this chapter</h2><ol class="ln-steps">{"".join(f"<li>{x}</li>" for x in how)}</ol><h2 id="tags">What the tags mean</h2><ul class="ln-leg">{leg}</ul>'
             f'<h2 id="lectures">What you will study in each lecture</h2>{lst}</article><nav class="ln-pn" aria-label="Start"><span></span><a class="n" href="/{L[0]["url"]}" rel="next"><span><small>Start with lecture 1</small><b>{B.E(L[0]["name"])}</b></span>{arrow(1)}</a></nav>')
@@ -163,38 +174,48 @@ def chapter(B, code, sl, slug_of, dpp, prints):
     out.append((root, B.maths_shell(B.page(B.pick_title(f'{nm} for JEE: Lecture Notes, Contents and DPPs', f'{nm} for JEE: Lecture Notes and DPPs', f'{nm}: JEE Notes and DPPs'), desc, f'{B.SITE}/{root}', hero + f'<div class="swrap ln-wrap">{side(None)}<main id="main" class="ln-main">{body}{six([(f"/{B.pyqs_url(main)}", "JEE Main PYQs")] + rest)}</main></div>', 0, lds, up='/', wide=True))))
     # ---------- the lectures ----------
     for k, x in enumerate(L):
-        body, n = x['body'], x['cnt']; toc = ''.join(f'<li><a href="#{i}">{re.sub(r"<span class=.ln-tag.*?</span>", "", t)}</a></li>' for i, t in re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', body)) + '<li><a href="#dpp">DPP: 20 questions</a></li>'
+        body, n = x['body'], x['cnt']; toc = ''.join(f'<li><a href="#{i}">{re.sub(r"<span class=.ln-tag.*?</span>", "", t)}</a></li>' for i, t in re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', body)) + '<li><a href="#dpp">DPPs of this topic</a></li>'
         pv, nx = L[k - 1] if k else None, L[k + 1] if k + 1 < len(L) else None; nd = f'{nm} {k + 1}. {x["name"]}'
         pn = ('<nav class="ln-pn" aria-label="Previous and next topic">' + (f'<a class="p" href="/{pv["url"]}" rel="prev">{arrow(-1)}<span><small>Previous Topic</small><b>{B.E(pv["name"])}</b></span></a>' if pv else f'<a class="p" href="/{root}">{arrow(-1)}<span><small>{B.E(nm)}</small><b>Contents</b></span></a>')
               + (f'<a class="n" href="/{nx["url"]}" rel="next"><span><small>Next Topic</small><b>{B.E(nx["name"])}</b></span>{arrow(1)}</a>' if nx else '<a class="n" href="/learn"><span><small>Chapter complete</small><b>Choose another chapter</b></span></a>') + '</nav>')
         box = six([(f'/{mu}&amp;topic={x["slug"]}', f'{x["name"]} PYQs')] + rest)
         crumbs, ld = B.trail(('Learn', 'learn'), (nm, root), (x['name'], x['url']))
         title = B.pick_title(f'{x["name"]}: {nm} Notes for JEE Maths', f'{x["name"]}: {nm} Notes for JEE', f'{x["name"]}: {nm} Notes', f'{x["name"]} Notes')
-        desc = f'Lecture {k + 1} of {len(L)} on {nm} for JEE Main and Advanced: {x["name"]}, with theory, {n["fig"]} figures, {n["ex"]} solved examples and a DPP of 20 questions.'
-        if len(desc) > B.DESC_MAX: desc = f'{nm}, lecture {k + 1} for JEE: {x["name"]}, with theory, {n["fig"]} figures, {n["ex"]} solved examples and a DPP of 20 questions.'
+        desc = f'Lecture {k + 1} of {len(L)} on {nm} for JEE Main and Advanced: {x["name"]}, with theory, {n["fig"]} figures, {n["ex"]} solved examples and two DPPs.'
+        if len(desc) > B.DESC_MAX: desc = f'{nm}, lecture {k + 1} for JEE: {x["name"]}, with theory, {n["fig"]} figures, {n["ex"]} solved examples and two DPPs.'
         hero = B.band(crumbs, B.E(x['name']), f'{B.E(nm)} for JEE Main and JEE Advanced: complete class notes.', ((f'{k + 1} of {len(L)}', 'lecture'), (n['fig'], 'figures'), (n['ex'], 'solved examples'), (n['pyq'], 'JEE questions')))
         why = {'main': '', 'star': '<p class="ln-why t-star">This topic is not named in the present JEE Main syllabus, but JEE Main papers since 2024 still asked it. Study it for both exams.</p>', 'adv': '<p class="ln-why t-adv">This topic was deleted from the JEE Main syllabus. JEE Advanced still asks it.</p>'}[x['tag']]
         bar = f'<div class="ln-bar ln-top">{tag(x["tag"])}<span class="ln-sp"></span>{sbtn(B, "Share this lecture", "page", f"{x["name"]}: {nm} notes for JEE")}{dbtn(B, pdf_url(sl, x, "notes"), "Download PDF", "pri", nd + " - Notes.pdf")}</div>'
-        q20 = f'{lv(x, "L1")} easy, {lv(x, "L2")} medium and {lv(x, "L3")} a bit tough'
-        dbox = (f'<section class="ln-dpp" id="dpp"><div><h2>DPP {k + 1}: {B.E(x["name"])}</h2><p>20 questions of this topic only: {q20}, from KCET, NDA, JEE Main and JEE Advanced level, with the answer key.</p></div>'
-                f'<p class="ln-bar">{dbtn(B, pdf_url(sl, x, "dpp"), "Download DPP", "pri", nd + " - DPP.pdf")}{sbtn(B, "Share DPP (PDF)", "pdf", f"DPP {k + 1}: {x["name"]} ({nm})", pdf_url(sl, x, "dpp"), nd + " - DPP.pdf")}</p></section>')
+        jee = sum(bool(re.match('JM|JA', z.get('i', ''))) for z in x['dpp']); mix = lambda d: ' and '.join(', '.join(f'{lv(x, z, d)} {w}' for z, w in (('L1', 'easy'), ('L2', 'medium'), ('L3', 'a bit tough')) if lv(x, z, d)).rsplit(', ', 1))
+        def drow(i, h, p, kind, words, share): return (f'<div class="ln-dr" id="{i}"><div><h2>{h}</h2><p>{p}</p></div><p class="ln-bar">{dbtn(B, pdf_url(sl, x, kind), words, "pri", f"{nd} - {h.split(" ", 1)[0]}{" DPP" if h[0] == "N" else ""}.pdf")}{sbtn(B, "Share PDF", "pdf", share, pdf_url(sl, x, kind), f"{nd} - {h.split(" ", 1)[0]}{" DPP" if h[0] == "N" else ""}.pdf")}</p></div>')
+        dbox = ('<section class="ln-dpp" aria-label="DPPs of this lecture">' + drow('dpp', f'DPP {k + 1}: {B.E(x["name"])}', f'{len(x["dpp"])} questions of this topic only: {mix("dpp")}. {jee} of them are from JEE Main and JEE Advanced. 4 pages, with the answer key and a hint for every question.', 'dpp', 'Download DPP', f'DPP {k + 1}: {x["name"]} ({nm})')
+                + drow('non-pyq-dpp', f'Non-PYQ DPP {k + 1}: {B.E(x["name"])}', f'{len(x["npd"])} practice questions that are not from past papers: {mix("npd")}. 2 pages, with the answer key.', 'np-dpp', 'Download DPP', f'Non-PYQ DPP {k + 1}: {x["name"]} ({nm})') + '</section>')
         html_ = (hero + f'<div class="swrap ln-wrap">{side(x)}<main id="main" class="ln-main"><article class="ln-art">{bar}{why}<details class="ln-toc" open><summary>Parts of this lecture</summary><ol>{toc}</ol></details>{body}{dbox}</article>{pn}{box}</main></div>')
         lds = [ld, {'@context': 'https://schema.org', '@type': 'LearningResource', 'name': f'{x["name"]}: {nm}', 'url': f'{B.SITE}/{x["url"]}', 'description': desc, 'inLanguage': 'en-IN', 'learningResourceType': 'Lecture notes', 'educationalLevel': 'JEE Main, JEE Advanced', 'isAccessibleForFree': True}]
         out.append((x['url'], B.maths_shell(B.page(title, desc, f'{B.SITE}/{x["url"]}', html_, 0, lds, up='/', wide=True))))
         prints.append({'pdf': pdf_url(sl, x, 'notes'), 'kind': 'notes', 'chapter': nm, 'no': k + 1, 'of': len(L), 'name': x['name'], 'tag': x['tag'], 'url': x['url'], 'html': f'{why}{body}'})
-        prints.append({'pdf': pdf_url(sl, x, 'dpp'), 'kind': 'dpp', 'chapter': nm, 'no': k + 1, 'of': len(L), 'name': x['name'], 'tag': x['tag'], 'url': x['url'], 'levels': [lv(x, z) for z in ('L1', 'L2', 'L3')], 'html': dpp_html(B, x['dpp'], slug_of)})
+        for kd, d, hn in (('dpp', 'dpp', HN), ('np-dpp', 'npd', None)):
+            prints.append({'pdf': pdf_url(sl, x, kd), 'kind': kd, 'chapter': nm, 'no': k + 1, 'of': len(L), 'name': x['name'], 'tag': x['tag'], 'url': x['url'], 'levels': [lv(x, z, d) for z in ('L1', 'L2', 'L3')], 'html': dpp_html(B, x[d], slug_of, hn)})
     return out, [x['name'] for x in L]
 
-def dpp_html(B, rows, slug_of):
-    """The 20 questions of a DPP and its answer key (learn_pdf.py lays them out)."""
-    o, key = [], []; last = ''; LV = {'L1': 'Easy', 'L2': 'Medium', 'L3': 'A bit tough'}
+def dq(B, z, slug_of):
+    """One question of a DPP: (html, answer, link to its page)."""
+    if 'q' in z: return f'<div class="qp-q">{text(z["q"])}</div>', text(z['a']), ''
+    if re.match(r'(CG|BB|AL)-', z['i']): q, a = practice(B, z['i']); src = ''
+    else: q, a, sl = pyq(B, z['i'], slug_of, True); src = f'<a class="dp-src" href="https://unkganit.com/q/{sl}">{html.escape(slug_of["label", z["i"]])}</a>'
+    if z.get('m'): q = q.replace('<div class="qp-q">', '<div class="qp-q"><i class="dp-m">One or more correct.</i> ', 1)
+    return q, re.search(r'<p class="qp-ans">.*?<b>(.*?)</b></p>', a, re.S)[1], src
+def dpp_html(B, rows, slug_of, hints=None):
+    """The questions of a DPP, page by page, its answer key and hints (learn_pdf.py lays them out)."""
+    pages, key, hs = {}, [], []; last = ''; LV = {'L1': 'Easy', 'L2': 'Medium', 'L3': 'A bit tough'}
     for n, z in enumerate(rows, 1):
-        if z[0] != last: last = z[0]; o.append(f'<h2 class="dp-l {last}">{LV[last]}</h2>')
-        if z[1] == 'own': q, a, src = f'<div class="qp-q">{text(z[2])}</div>', text(z[3]), ''
-        else:
-            q, a, sl = pyq(B, z[1], slug_of, True); a = re.search(r'<p class="qp-ans">.*?<b>(.*?)</b>', a, re.S)[1]; src = f'<a class="dp-src" href="{B.SITE}/q/{sl}">{B.E(slug_of["label", z[1]])}</a>'
-        o.append(f'<section class="dp-q"><b class="dp-n">{n}.</b><div>{q}{src}</div></section>'); key.append((n, a))
-    return ''.join(o), key
+        q, a, src = dq(B, z, slug_of); h = f'<h2 class="dp-l {z["l"]}">{LV[z["l"]]}</h2>' if z['l'] != last else ''; last = z['l']
+        pages[z['p']] = pages.get(z['p'], '') + f'<div class="dp-w">{h}<section class="dp-q"><b class="dp-n">{n}.</b><div>{q}{src}</div></section></div>'; key.append((n, a))
+        if hints is not None:
+            k = z.get('i') or hkey(z['q'])
+            if k not in hints: raise SystemExit(f'build_learn: no hint for {k} in learn/hints.json')
+            hs.append((n, text(hints[k])))
+    return [pages[k] for k in sorted(pages)], key, hs
 
 def build(B):
     man = json.load(open(os.path.join(HERE, 'q-manifest.json'), encoding='utf-8')); slug_of = {}
@@ -209,9 +230,9 @@ def build(B):
     # ---------- /learn ----------
     card = lambda e, on: (f'<a class="ln-ex1" href="/learn/{B.rslug(e)}">' if on else '<div class="ln-ex1 off">') + f'{B.exlogo(e, "/", 52)}<span><b>{B.E(e[1])}</b><small>{f"{len(B.CH)} chapters, {len(topics)} ready" if on else "Notes coming later"}</small></span>' + ('</a>' if on else '</div>')
     crumbs, ld = B.trail(('Learn', 'learn')); desc = 'Free lecture-wise maths notes for JEE Main and JEE Advanced: full theory in simple English, exact figures, solved examples and real past questions.'
-    body = B.band(crumbs, 'Learn Maths, Lecture by Lecture', 'Complete class notes: theory with proofs, figures, real past questions as examples and a DPP for every topic. First choose your exam.', ((nl, 'lectures ready'), ('Free', 'no login needed')))
+    body = B.band(crumbs, 'Learn Maths, Lecture by Lecture', 'Complete class notes: theory with proofs, figures, real past questions as examples and two DPPs for every topic. First choose your exam.', ((nl, 'lectures ready'), ('Free', 'no login needed')))
     body += '<div class="swrap"><main id="main" class="pg-main">' + B.an_sec('exam', 'Choose your exam', 'JEE Main and JEE Advanced share the same notes. Notes for the other exams come later.', '<div class="ln-exs">' + ''.join(card(e, True) for e in ready) + ''.join(card(e, False) for e in soon) + '</div>')
-    body += B.an_sec('how', 'What a lecture holds', 'Every lecture has the same parts. You can also download it as a PDF.', '<ol class="ln-how"><li><b>Theory</b>Definitions and results, each with its reason.</li><li><b>Figures</b>Drawn to scale from exact coordinates.</li><li><b>Solved examples</b>Real past questions. Try first, then open the solution.</li><li><b>Tricks and summary</b>The short ways, and all results in one place.</li><li><b>DPP</b>20 questions of the topic with an answer key, as a PDF.</li></ol>') + '</main></div>'
+    body += B.an_sec('how', 'What a lecture holds', 'Every lecture has the same parts. You can also download it as a PDF.', '<ol class="ln-how"><li><b>Theory</b>Definitions and results, each with its reason.</li><li><b>Figures</b>Drawn to scale from exact coordinates.</li><li><b>Solved examples</b>Real past questions. Try first, then open the solution.</li><li><b>Tricks and summary</b>The short ways, and all results in one place.</li><li><b>Two DPPs</b>Past questions with hints, and Non-PYQs, both as PDFs with an answer key.</li></ol>') + '</main></div>'
     B.write('learn.html', B.page(B.pick_title('Learn Maths: Free Lecture Notes for JEE', 'Learn Maths: JEE Lecture Notes'), desc, f'{B.SITE}/learn', body, 0, [ld], up='/', wide=True)); urls.insert(0, 'learn')
     # ---------- /learn/<exam> ----------
     for e in ready:

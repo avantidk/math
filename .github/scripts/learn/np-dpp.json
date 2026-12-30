@@ -1,0 +1,4531 @@
+{
+ "AL-11M10-DY1-11i": {
+  "t": "Subjective",
+  "q": "Find the equation to the circle passing through \\((0,0),(a,0)\\) and \\((0,b)\\).",
+  "o": [],
+  "a": "\\(x^{2} + y^{2} - ax - by = 0\\)",
+  "f": ""
+ },
+ "AL-11M10-DY1-11ii": {
+  "t": "Subjective",
+  "q": "Find the equation to the circle passing through \\((1,2),(3,-4)\\) and \\((5,-6)\\).",
+  "o": [],
+  "a": "\\(x^{2} + y^{2} - 22x - 4y + 25 = 0\\)",
+  "f": ""
+ },
+ "AL-11M10-DY1-5a": {
+  "t": "Subjective",
+  "q": "Find the equation to the circle which touches the axis of \\(x\\) at a distance \\(+ 3\\) from the origin and intercepts a distance \\(6\\) on the axis of \\(y\\).",
+  "o": [],
+  "a": "\\(x^{2} + y^{2} - 6x \\pm 6\\sqrt{2}y + 9 = 0\\)",
+  "f": ""
+ },
+ "AL-11M10-DY1-6": {
+  "t": "Subjective",
+  "q": "Find the equation of the circle the end points of whose diameter are the centres of \\(x^{2} + y^{2} + 16x - 14y = 1\\) and \\(x^{2} + y^{2} - 4x + 10y = 2\\).",
+  "o": [],
+  "a": "\\(x^{2} + y^{2} + 6x - 2y - 51 = 0\\)",
+  "f": ""
+ },
+ "AL-11M10-DY10-2": {
+  "t": "Subjective",
+  "q": "Find the equation of the radical axis of \\(x^{2} + y^{2} - 3x - 4y + 5 = 0\\) and \\(3x^{2} + 3y^{2} - 7x - 8y + 11 = 0\\).",
+  "o": [],
+  "a": "\\(x + 2y - 2 = 0\\)",
+  "f": ""
+ },
+ "AL-11M10-DY10-4": {
+  "t": "MCQ",
+  "q": "The angle at which \\((x - 1)^{2} + y^{2} = 10\\) and \\(x^{2} + (y - 2)^{2} = 5\\) intersect is:",
+  "o": [
+   "\\(\\frac{\\pi}{6}\\)",
+   "\\(\\frac{\\pi}{4}\\)",
+   "\\(\\frac{\\pi}{3}\\)",
+   "\\(\\frac{\\pi}{2}\\)"
+  ],
+  "a": "B",
+  "f": ""
+ },
+ "AL-11M10-DY11-1": {
+  "t": "Numerical",
+  "q": "When \\(x^{2} + y^{2} + 4x + 6y + 3 = 0\\) and \\(2\\left( x^{2} + y^{2} \\right) + 6x + 4y + c = 0\\) intersect orthogonally, find \\(c\\).",
+  "o": [],
+  "a": "18",
+  "f": ""
+ },
+ "AL-11M10-DY11-2": {
+  "t": "MCQ",
+  "q": "Two circles whose radii are \\(4\\) and \\(8\\) intersect at right angles. The length of their common chord is:",
+  "o": [
+   "\\(\\frac{16}{\\sqrt{5}}\\)",
+   "\\(8\\)",
+   "\\(4\\sqrt{6}\\)",
+   "\\(\\frac{8\\sqrt{5}}{5}\\)"
+  ],
+  "a": "A",
+  "f": ""
+ },
+ "AL-11M10-DY11-4": {
+  "t": "MCQ",
+  "q": "The equation of a circle which touches \\(x + y = 5\\) at \\(N(-2,7)\\) and cuts \\(x^{2} + y^{2} + 4x - 6y + 9 = 0\\) orthogonally is:",
+  "o": [
+   "\\(x^{2} + y^{2} + 7x - 11y + 38 = 0\\)",
+   "\\(x^{2} + y^{2} = 53\\)",
+   "\\(x^{2} + y^{2} + x - y - 44 = 0\\)",
+   "\\(x^{2} + y^{2} - x + y - 62 = 0\\)"
+  ],
+  "a": "A",
+  "f": ""
+ },
+ "AL-11M10-DY2-1": {
+  "t": "Subjective",
+  "q": "Find the position of the points \\((1,2)\\) and \\((6,0)\\) with respect to the circle \\(x^{2} + y^{2} - 4x + 2y - 11 = 0\\).",
+  "o": [],
+  "a": "\\((1,2)\\) lies inside and \\((6,0)\\) lies outside the circle",
+  "f": ""
+ },
+ "AL-11M10-DY2-2": {
+  "t": "Subjective",
+  "q": "Find the greatest and least distances of the point \\(P(7,3)\\) from the circle \\(x^2+y^2-8x-6y+16=0\\). Also find the power of \\(P\\) with respect to the circle.",
+  "o": [],
+  "a": "Greatest distance \\(6\\), least distance \\(0\\), power \\(0\\)",
+  "f": ""
+ },
+ "AL-11M10-DY2-4a": {
+  "t": "Numerical",
+  "q": "Find the shortest distance from \\(M(-7,2)\\) to \\(x^{2} + y^{2} - 10x - 14y - 151 = 0\\).",
+  "o": [],
+  "a": "2",
+  "f": ""
+ },
+ "AL-11M10-DY2-4b": {
+  "t": "Subjective",
+  "q": "Find the coordinate of the point on \\(x^{2} + y^{2} - 12x - 4y + 30 = 0\\), which is farthest from the origin.",
+  "o": [],
+  "a": "\\((9,3)\\)",
+  "f": ""
+ },
+ "AL-11M10-DY3-14": {
+  "t": "Subjective",
+  "q": "Let \\(L_1\\) be a straight line through the origin and \\(L_2\\) be the line \\(x+y=1\\). If the intercepts made by the circle \\(x^2+y^2-x+3y=0\\) on \\(L_1\\) and \\(L_2\\) are equal, find the equation of \\(L_1\\).",
+  "o": [],
+  "a": "\\(y = x\\) and \\(x + 7y = 0\\)",
+  "f": ""
+ },
+ "AL-11M10-DY3-15": {
+  "t": "Subjective",
+  "q": "Find the equation of the line with gradient \\(1\\) on which the circles \\(x^2+y^2=4\\) and \\(x^2+y^2-10x-14y+65=0\\) intercept equal lengths.",
+  "o": [],
+  "a": "\\(2x - 2y - 3 = 0\\)",
+  "f": ""
+ },
+ "AL-11M10-DY3-16": {
+  "t": "Subjective",
+  "q": "Find the equations of the straight lines through the intersection of \\(x-2y-5=0\\) and \\(7x+y=50\\) which divide the circumference of the circle \\(x^2+y^2=100\\) into two arcs whose lengths are in the ratio \\(2:1\\).",
+  "o": [],
+  "a": "\\(4x - 3y - 25 = 0\\) and \\(3x + 4y - 25 = 0\\)",
+  "f": ""
+ },
+ "AL-11M10-DY3-4": {
+  "t": "Numerical",
+  "q": "Find \\(c\\) if \\(y = c\\) is a tangent to \\(x^{2} + y^{2} - 2x + 2y - 2 = 0\\) at \\((1,1)\\).",
+  "o": [],
+  "a": "1",
+  "f": ""
+ },
+ "AL-11M10-DY3-5ii": {
+  "t": "Subjective",
+  "q": "Find the condition that \\(3x + 4y = k\\) may touch \\(x^{2} + y^{2} = 10x\\).",
+  "o": [],
+  "a": "\\(k = 40\\) or \\(k =-10\\)",
+  "f": ""
+ },
+ "AL-11M10-DY3-7": {
+  "t": "Numerical",
+  "q": "If \\(M\\) and \\(m\\) are the maximum and minimum values of \\(\\frac{y}{x}\\) for \\((x - 3)^{2} + (y - 3)^{2} = 6\\), find \\(M + m\\).",
+  "o": [],
+  "a": "6",
+  "f": ""
+ },
+ "AL-11M10-DY5-2": {
+  "t": "Subjective",
+  "q": "Tangents are drawn from \\(P(4,6)\\) to \\(x^{2} + y^{2} = 25\\). Find the area of the triangle formed by them and their chord of contact.",
+  "o": [],
+  "a": "\\(\\frac{405\\sqrt{3}}{52}\\)",
+  "f": ""
+ },
+ "AL-11M10-DY5-4": {
+  "t": "Subjective",
+  "q": "Tangents \\(OP\\) and \\(OQ\\) are drawn from origin \\(O\\) to \\(x^{2} + y^{2} + 2gx + 2fy + c = 0\\). Find the equation of circumcircle of \\(\\triangle OPQ\\).",
+  "o": [],
+  "a": "\\(x^{2} + y^{2} + gx + fy = 0\\)",
+  "f": ""
+ },
+ "AL-11M10-DY5-5": {
+  "t": "Subjective",
+  "q": "The line \\(x - 2y + 1 = 0\\) intersects \\(x^{2} + y^{2} = 25\\) in \\(T\\) and \\(T'\\); find the coordinates of intersection of tangents at \\(T\\) and \\(T'\\).",
+  "o": [],
+  "a": "\\((-25,50)\\)",
+  "f": ""
+ },
+ "AL-11M10-DY6-1": {
+  "t": "Subjective",
+  "q": "Find the equation of the chord of \\(x^{2} + y^{2} - 6x + 10 - a = 0\\) which is bisected at \\((-2,4)\\).",
+  "o": [],
+  "a": "\\(5x - 4y + 26 = 0\\)",
+  "f": ""
+ },
+ "AL-11M10-DY6-2": {
+  "t": "Subjective",
+  "q": "Find the locus of midpoint of chord of \\(x^{2} + y^{2} + 2gx + 2fy + c = 0\\) that passes through the origin.",
+  "o": [],
+  "a": "\\(x^{2} + y^{2} + gx + fy = 0\\)",
+  "f": ""
+ },
+ "AL-11M10-DY6-4": {
+  "t": "Subjective",
+  "q": "Find the locus of the midpoints of all chords of the circle \\(x^2+y^2-2x-2y=0\\) such that the pair of lines joining \\((0,0)\\) to the points of intersection of the chord with the circle make equal angles with the axis of \\(x\\).",
+  "o": [],
+  "a": "\\(x + y = 2\\)",
+  "f": ""
+ },
+ "AL-11M10-DY8-2": {
+  "t": "Subjective",
+  "q": "Find the circle through intersection of \\(x^{2} + y^{2} + 2x + 3y - 7 = 0\\) and \\(x^{2} + y^{2} + 3x - 2y - 1 = 0\\) and passing through \\((1,2)\\).",
+  "o": [],
+  "a": "\\(x^{2} + y^{2} + 4x - 7y + 5 = 0\\)",
+  "f": ""
+ },
+ "AL-11M10-DY9-2": {
+  "t": "Numerical",
+  "q": "Find the number of common tangents to \\(x^{2} + y^{2} = 1\\) and \\(x^{2} + y^{2} - 2x - 6y + 6 = 0\\).",
+  "o": [],
+  "a": "4",
+  "f": ""
+ },
+ "AL-11M10-DY9-3": {
+  "t": "MCQ",
+  "q": "As shown in the figure, three circles which have the same radius \\(r\\) have centres at \\((0,0)\\), \\((1,1)\\) and \\((2,1)\\). If they have a common tangent line, as shown, then their radius \\(r\\) is:\n{{figure}}",
+  "o": [
+   "\\(\\frac{\\sqrt{5} - 1}{2}\\)",
+   "\\(\\frac{\\sqrt{5}}{10}\\)",
+   "\\(\\frac{1}{2}\\)",
+   "\\(\\frac{\\sqrt{3} - 1}{2}\\)"
+  ],
+  "a": "B",
+  "f": [
+   "312554fdd622.svg",
+   300,
+   204
+  ]
+ },
+ "AL-11M10-DY9-4": {
+  "t": "MCQ",
+  "q": "The circle \\(K\\) is the largest circle in the first quadrant which touches both the coordinate axes and touches the circle \\(x^2+y^2=36\\) internally. The radius of \\(K\\) is:",
+  "o": [
+   "\\(\\frac{6 - \\sqrt{2}}{2}\\)",
+   "\\(\\frac{3\\sqrt{2}}{2}\\)",
+   "\\(3\\)",
+   "\\(6\\left( \\sqrt{2} - 1 \\right)\\)"
+  ],
+  "a": "D",
+  "f": ""
+ },
+ "AL-11M10-O1-10": {
+  "t": "MCQ",
+  "q": "The locus of the centres of the circles for which the point \\((2,3)\\) is the midpoint of the chord \\(5x+2y=16\\) is:",
+  "o": [
+   "\\(2x - 5y + 11 = 0\\)",
+   "\\(2x + 5y - 11 = 0\\)",
+   "\\(2x + 5y + 11 = 0\\)",
+   "none"
+  ],
+  "a": "A",
+  "f": ""
+ },
+ "AL-11M10-O1-12": {
+  "t": "MCQ",
+  "q": "Tangents \\(PA\\) and \\(PB\\) are drawn to the circle \\(x^{2}+y^{2}=4\\). The locus of the point \\(P\\), if the triangle \\(PAB\\) is equilateral, is:",
+  "o": [
+   "\\(x^{2} + y^{2} = 16\\)",
+   "\\(x^{2} + y^{2} = 8\\)",
+   "\\(x^{2} + y^{2} = 64\\)",
+   "\\(x^{2} + y^{2} = 32\\)"
+  ],
+  "a": "A",
+  "f": ""
+ },
+ "AL-11M10-O1-13": {
+  "t": "MCQ",
+  "q": "The points \\((x_{1},y_{1})\\), \\((x_{2},y_{2})\\), \\((x_{1},y_{2})\\) and \\((x_{2},y_{1})\\), where \\(x_{1}\\neq x_{2}\\) and \\(y_{1}\\neq y_{2}\\), are always:",
+  "o": [
+   "collinear",
+   "concyclic",
+   "vertices of a square",
+   "vertices of a rhombus"
+  ],
+  "a": "B",
+  "f": ""
+ },
+ "AL-11M10-O1-14": {
+  "t": "MCQ",
+  "q": "The locus of all points \\(P(x,y)\\) satisfying \\(x^{3}+y^{3}+3xy=1\\) consists of the union of:",
+  "o": [
+   "a line and an isolated point",
+   "a line pair and an isolated point",
+   "a line and a circle",
+   "a circle and an isolated point"
+  ],
+  "a": "A",
+  "f": ""
+ },
+ "AL-11M10-O1-15": {
+  "t": "MCQ",
+  "q": "In the \\(xy\\)-plane, the segment with end points \\((3,8)\\) and \\((-5,2)\\) is a diameter of a circle. The point \\((k,10)\\) lies on the circle for:",
+  "o": [
+   "no value of \\(k\\)",
+   "exactly one integral \\(k\\)",
+   "exactly one non-integral \\(k\\)",
+   "two real values of \\(k\\)"
+  ],
+  "a": "B",
+  "f": ""
+ },
+ "AL-11M10-O1-16": {
+  "t": "MCQ",
+  "q": "If a circle of constant radius \\(3k\\) passes through the origin \\(O\\) and meets the coordinate axes at \\(A\\) and \\(B\\), then the locus of the centroid of the triangle \\(OAB\\) is:",
+  "o": [
+   "\\(x^{2} + y^{2} = (2k)^{2}\\)",
+   "\\(x^{2} + y^{2} = (3k)^{2}\\)",
+   "\\(x^{2} + y^{2} = (4k)^{2}\\)",
+   "\\(x^{2} + y^{2} = (6k)^{2}\\)"
+  ],
+  "a": "A",
+  "f": ""
+ },
+ "AL-11M10-O1-18": {
+  "t": "MCQ",
+  "q": "\\(B\\) and \\(C\\) are fixed points having coordinates \\((3,0)\\) and \\((-3,0)\\) respectively. If the vertical angle \\(BAC\\) is \\(90^{\\circ}\\), then the locus of the centroid of \\(\\triangle ABC\\) has the equation:",
+  "o": [
+   "\\(x^{2} + y^{2} = 1\\)",
+   "\\(x^{2} + y^{2} = 2\\)",
+   "\\(9\\left( x^{2} + y^{2} \\right) = 1\\)",
+   "\\(9\\left( x^{2} + y^{2} \\right) = 4\\)"
+  ],
+  "a": "A",
+  "f": ""
+ },
+ "AL-11M10-O1-19": {
+  "t": "MCQ",
+  "q": "The angle between the two tangents from the origin to the circle \\((x-7)^{2}+(y+1)^{2}=25\\) equals:",
+  "o": [
+   "\\(\\frac{\\pi}{6}\\)",
+   "\\(\\frac{\\pi}{3}\\)",
+   "\\(\\frac{\\pi}{2}\\)",
+   "\\(\\frac{\\pi}{4}\\)"
+  ],
+  "a": "C",
+  "f": ""
+ },
+ "AL-11M10-O1-2": {
+  "t": "MCQ",
+  "q": "\\(y-1=m_{1}(x-3)\\) and \\(y-3=m_{2}(x-1)\\) are two families of straight lines at right angles to each other. The locus of their point of intersection is:",
+  "o": [
+   "\\(x^{2} + y^{2} - 2x - 6y + 10 = 0\\)",
+   "\\(x^{2} + y^{2} - 4x - 4y + 6 = 0\\)",
+   "\\(x^{2} + y^{2} - 2x - 6y + 6 = 0\\)",
+   "\\(x^{2} + y^{2} - 4x - 4y - 6 = 0\\)"
+  ],
+  "a": "B",
+  "f": ""
+ },
+ "AL-11M10-O1-20": {
+  "t": "MCQ",
+  "q": "Tangents are drawn from \\((4,4)\\) to the circle \\(x^{2}+y^{2}-2x-2y-7=0\\) to meet the circle at \\(A\\) and \\(B\\). The length of the chord \\(AB\\) is:",
+  "o": [
+   "\\(2\\sqrt{3}\\)",
+   "\\(3\\sqrt{2}\\)",
+   "\\(2\\sqrt{6}\\)",
+   "\\(6\\sqrt{2}\\)"
+  ],
+  "a": "B",
+  "f": ""
+ },
+ "AL-11M10-O1-22": {
+  "t": "MCQ",
+  "q": "If \\(L_{1}\\) and \\(L_{2}\\) are the lengths of the tangents from \\((0,5)\\) to the circles \\(x^{2}+y^{2}+2x-4=0\\) and \\(x^{2}+y^{2}-2x-y+1=0\\) respectively, then:",
+  "o": [
+   "\\(L_{1} = 2L_{2}\\)",
+   "\\(L_{2} = 2L_{1}\\)",
+   "\\(L_{1} = L_{2}\\)",
+   "\\(L_{1}^{2} = L_{2}\\)"
+  ],
+  "a": "C",
+  "f": ""
+ },
+ "AL-11M10-O1-24": {
+  "t": "MCQ",
+  "q": "Tangents are drawn to the unit circle with centre at the origin from each point on the line \\(2x+y=4\\). Then the equation of the locus of the midpoint of the chord of contact is:",
+  "o": [
+   "\\(2\\left( x^{2} + y^{2} \\right) = x + y\\)",
+   "\\(2\\left( x^{2} + y^{2} \\right) = x + 2y\\)",
+   "\\(4\\left( x^{2} + y^{2} \\right) = 2x + y\\)",
+   "none"
+  ],
+  "a": "C",
+  "f": ""
+ },
+ "AL-11M10-O1-25": {
+  "t": "MCQ",
+  "q": "A chord \\(AB\\) of the circle \\(x^{2}+y^{2}=100\\) passes through the point \\((7,1)\\) and subtends an angle of \\(60^{\\circ}\\) at the circumference of the circle. If \\(m_{1}\\) and \\(m_{2}\\) are the slopes of the two such chords, then the value of \\(m_{1}m_{2}\\) is:",
+  "o": [
+   "\\(-1\\)",
+   "\\(1\\)",
+   "\\(\\frac{7}{12}\\)",
+   "\\(-3\\)"
+  ],
+  "a": "A",
+  "f": ""
+ },
+ "AL-11M10-O1-28": {
+  "t": "MCQ",
+  "q": "A circle of radius \\(5\\) touches the line \\(4x-3y=18\\) at \\(M(3,-2)\\) and lies above the line. The equation of the circle is:",
+  "o": [
+   "\\(x^{2} + y^{2} - 6x + 4y - 12 = 0\\)",
+   "\\(x^{2} + y^{2} + 2x - 2y - 3 = 0\\)",
+   "\\(x^{2} + y^{2} + 2x - 2y - 23 = 0\\)",
+   "\\(x^{2} + y^{2} + 6x + 4y - 12 = 0\\)"
+  ],
+  "a": "C",
+  "f": ""
+ },
+ "AL-11M10-O1-3": {
+  "t": "MCQ",
+  "q": "Suppose that the equation of the circle having \\((-3,5)\\) and \\((5,-1)\\) as the end points of a diameter is \\((x-a)^{2}+(y-b)^{2}=r^{2}\\). Then \\(a+b+r\\) \\((r>0)\\) is:",
+  "o": [
+   "\\(8\\)",
+   "\\(9\\)",
+   "\\(10\\)",
+   "\\(11\\)"
+  ],
+  "a": "A",
+  "f": ""
+ },
+ "AL-11M10-O1-30": {
+  "t": "MCQ",
+  "q": "Let \\(C_{1}\\) and \\(C_{2}\\) be the circles defined by \\(x^{2}+y^{2}-20x+64=0\\) and \\(x^{2}+y^{2}+30x+144=0\\). The length of the shortest line segment \\(PQ\\) that is tangent to \\(C_{1}\\) at \\(P\\) and to \\(C_{2}\\) at \\(Q\\) is:",
+  "o": [
+   "\\(15\\)",
+   "\\(18\\)",
+   "\\(20\\)",
+   "\\(24\\)"
+  ],
+  "a": "C",
+  "f": ""
+ },
+ "AL-11M10-O1-4": {
+  "t": "MCQ",
+  "q": "The area of an equilateral triangle inscribed in the circle \\(x^{2}+y^{2}-2x=0\\) is:",
+  "o": [
+   "\\(\\frac{3\\sqrt{3}}{4}\\)",
+   "\\(\\frac{3\\sqrt{3}}{2}\\)",
+   "\\(\\frac{3\\sqrt{3}}{8}\\)",
+   "none"
+  ],
+  "a": "A",
+  "f": ""
+ },
+ "AL-11M10-O1-5": {
+  "t": "MCQ",
+  "q": "The smallest distance between the circle \\((x-5)^{2}+(y+3)^{2}=1\\) and the line \\(5x+12y-4=0\\) is:",
+  "o": [
+   "\\(\\frac{1}{13}\\)",
+   "\\(\\frac{2}{13}\\)",
+   "\\(\\frac{3}{15}\\)",
+   "\\(\\frac{4}{15}\\)"
+  ],
+  "a": "B",
+  "f": ""
+ },
+ "AL-11M10-O1-6": {
+  "t": "MCQ",
+  "q": "The equation of the image of the circle \\(x^{2}+y^{2}+16x-24y+183=0\\) in the line mirror \\(4x+7y+13=0\\) is:",
+  "o": [
+   "\\(x^{2} + y^{2} + 32x - 4y + 235 = 0\\)",
+   "\\(x^{2} + y^{2} + 32x + 4y - 235 = 0\\)",
+   "\\(x^{2} + y^{2} + 32x - 4y - 235 = 0\\)",
+   "\\(x^{2} + y^{2} + 32x + 4y + 235 = 0\\)"
+  ],
+  "a": "D",
+  "f": ""
+ },
+ "AL-11M10-O1-7": {
+  "t": "MCQ",
+  "q": "The radius of the circle passing through the vertices of the triangle \\(ABC\\) is:\n{{figure}}",
+  "o": [
+   "\\(\\frac{8\\sqrt{15}}{5}\\)",
+   "\\(\\frac{3\\sqrt{15}}{5}\\)",
+   "\\(3\\sqrt{5}\\)",
+   "\\(3\\sqrt{2}\\)"
+  ],
+  "a": "A",
+  "f": [
+   "bffb10608bf6.svg",
+   200,
+   234
+  ]
+ },
+ "AL-11M10-O1-8": {
+  "t": "MCQ",
+  "q": "\\((6,0)\\), \\((0,6)\\) and \\((7,7)\\) are the vertices of a triangle. The circle inscribed in the triangle has the equation:",
+  "o": [
+   "\\(x^{2} + y^{2} - 9x + 9y + 36 = 0\\)",
+   "\\(x^{2} + y^{2} - 9x - 9y + 36 = 0\\)",
+   "\\(x^{2} + y^{2} + 9x - 9y + 36 = 0\\)",
+   "\\(x^{2} + y^{2} - 9x - 9y - 36 = 0\\)"
+  ],
+  "a": "B",
+  "f": ""
+ },
+ "AL-11M10-O1-9": {
+  "t": "MCQ",
+  "q": "The line joining \\((5,0)\\) to \\((10\\cos\\theta,10\\sin\\theta)\\) is divided internally in the ratio \\(2:3\\) at \\(P\\). If \\(\\theta\\) varies, then the locus of \\(P\\) is:",
+  "o": [
+   "a pair of straight lines",
+   "a circle",
+   "a straight line",
+   "a second degree curve which is not a circle"
+  ],
+  "a": "B",
+  "f": ""
+ },
+ "AL-11M10-O2-1": {
+  "t": "MSQ",
+  "q": "The equation \\(\\frac{x-x_{1}}{\\cos\\theta}=\\frac{y-y_{1}}{\\sin\\theta}=r\\), where \\(x_{1},y_{1}\\) are constants, represents:",
+  "o": [
+   "a straight line, if \\(\\theta\\) is constant and \\(r\\) is variable",
+   "a circle, if \\(r\\) is constant and \\(\\theta\\) is variable",
+   "a straight line in all cases",
+   "a circle in all cases"
+  ],
+  "a": "A,B",
+  "f": ""
+ },
+ "AL-11M10-O2-10": {
+  "t": "MSQ",
+  "q": "A family of linear functions is given by \\(f(x)=1+c(x+3)\\), where \\(c\\in\\mathbb{R}\\). If a member of this family meets the unit circle centred at the origin in two coincident points, then \\(c\\) can be equal to:",
+  "o": [
+   "\\(-\\frac{3}{4}\\)",
+   "\\(0\\)",
+   "\\(\\frac{3}{4}\\)",
+   "\\(1\\)"
+  ],
+  "a": "A,B",
+  "f": ""
+ },
+ "AL-11M10-O2-11": {
+  "t": "MSQ",
+  "q": "The equations of the tangents drawn from the origin to the circle \\(x^{2}+y^{2}-2rx-2hy+h^{2}=0\\) are:",
+  "o": [
+   "\\(x = 0\\)",
+   "\\(y = 0\\)",
+   "\\(\\left( h^{2} - r^{2} \\right)x - 2rhy = 0\\)",
+   "\\(\\left( h^{2} - r^{2} \\right)x + 2rhy = 0\\)"
+  ],
+  "a": "A,C",
+  "f": ""
+ },
+ "AL-11M10-O2-12": {
+  "t": "MSQ",
+  "q": "Tangents \\(PA\\) and \\(PB\\) are drawn to the circle \\(S:x^{2}+y^{2}-2y-3=0\\) from the point \\(P(3,4)\\). Which of the following alternative(s) is/are correct?",
+  "o": [
+   "The power of the point \\(P(3,4)\\) with respect to the circle \\(S\\) is \\(14\\).",
+   "The angle between the tangents from \\(P(3,4)\\) to the circle \\(S\\) is \\(\\frac{\\pi}{3}\\).",
+   "The equation of the circumcircle of \\(\\triangle PAB\\) is \\(x^{2}+y^{2}-3x-5y+4=0\\).",
+   "The area of the quadrilateral \\(PACB\\) is \\(3\\sqrt{7}\\) square units, where \\(C\\) is the centre of the circle \\(S\\)."
+  ],
+  "a": "A,C",
+  "f": ""
+ },
+ "AL-11M10-O2-13": {
+  "t": "MSQ",
+  "q": "Consider the circles \\(C_{1}:x^{2}+y^{2}=16\\) and \\(C_{2}:x^{2}+y^{2}-12x+32=0\\). Which of the following statement(s) is/are correct?",
+  "o": [
+   "The number of common tangents to these circles is \\(3\\).",
+   "The point \\(P(4,1)\\) lies outside the circle \\(C_{1}\\) and inside the circle \\(C_{2}\\).",
+   "Their direct common tangents intersect at \\((12,0)\\).",
+   "The slope of their radical axis is not defined."
+  ],
+  "a": "A,C,D",
+  "f": ""
+ },
+ "AL-11M10-O2-14": {
+  "t": "MSQ",
+  "q": "The circles \\(x^{2}+y^{2}-6x-6y+9=0\\) and \\(x^{2}+y^{2}+6x+6y+9=0\\) are such that:",
+  "o": [
+   "they do not intersect",
+   "they touch each other",
+   "their exterior common tangents are parallel",
+   "their interior common tangents are perpendicular"
+  ],
+  "a": "A,C,D",
+  "f": ""
+ },
+ "AL-11M10-O2-16": {
+  "t": "MSQ",
+  "q": "For the circles \\(x^{2}+y^{2}-10x+16y+89-r^{2}=0\\) and \\(x^{2}+y^{2}+6x-14y+42=0\\), which of the following is/are true?",
+  "o": [
+   "The number of integral values of \\(r\\) for which the circles intersect is \\(14\\).",
+   "The number of integral values of \\(r\\) for which the circles intersect is \\(9\\).",
+   "For \\(r=13\\), the number of common tangents is \\(3\\).",
+   "For \\(r=21\\), the number of common tangents is \\(2\\)."
+  ],
+  "a": "A,C",
+  "f": ""
+ },
+ "AL-11M10-O2-17": {
+  "t": "MSQ",
+  "q": "Which of the following statement(s) is/are correct with respect to the circles \\(S_{1}:x^{2}+y^{2}-4=0\\) and \\(S_{2}:x^{2}+y^{2}-2x-4y+4=0\\)?",
+  "o": [
+   "\\(S_{1}\\) and \\(S_{2}\\) intersect at an angle of \\(90^{\\circ}\\).",
+   "The points of intersection of the two circles are \\((2,0)\\) and \\(\\left(\\frac{6}{5},\\frac{8}{5}\\right)\\).",
+   "The length of the common chord of \\(S_{1}\\) and \\(S_{2}\\) is \\(\\frac{4}{\\sqrt{5}}\\).",
+   "The point \\((2,3)\\) lies outside the circles \\(S_{1}\\) and \\(S_{2}\\)."
+  ],
+  "a": "A,C,D",
+  "f": ""
+ },
+ "AL-11M10-O2-18": {
+  "t": "MSQ",
+  "q": "Two circles of radii \\(r_{1}\\) and \\(r_{2}\\) both touch the coordinate axes and intersect each other orthogonally. The value of \\(\\frac{r_{1}}{r_{2}}\\) can be:",
+  "o": [
+   "\\(2 + \\sqrt{3}\\)",
+   "\\(\\sqrt{3} + 1\\)",
+   "\\(2 - \\sqrt{3}\\)",
+   "\\(2 + \\sqrt{5}\\)"
+  ],
+  "a": "A,C",
+  "f": ""
+ },
+ "AL-11M10-O2-2": {
+  "t": "MSQ",
+  "q": "Which of the following lines have intercepts of equal lengths on the circle \\(x^{2}+y^{2}-2x+4y=0\\)?",
+  "o": [
+   "\\(3x - y = 0\\)",
+   "\\(x + 3y = 0\\)",
+   "\\(x + 3y + 10 = 0\\)",
+   "\\(3x - y - 10 = 0\\)"
+  ],
+  "a": "A,B,C,D",
+  "f": ""
+ },
+ "AL-11M10-O2-20": {
+  "t": "MSQ",
+  "q": "If the circle \\(C_{1}:x^{2}+y^{2}=16\\) intersects another circle \\(C_{2}\\) of radius \\(5\\) in such a manner that the common chord is of maximum length and has a slope equal to \\(\\frac{3}{4}\\), then the coordinates of the centre of \\(C_{2}\\) are:",
+  "o": [
+   "\\(\\left(\\frac{9}{5},\\frac{12}{5}\\right)\\)",
+   "\\(\\left(\\frac{9}{5},-\\frac{12}{5}\\right)\\)",
+   "\\(\\left(-\\frac{9}{5},-\\frac{12}{5}\\right)\\)",
+   "\\(\\left(-\\frac{9}{5},\\frac{12}{5}\\right)\\)"
+  ],
+  "a": "B,D",
+  "f": ""
+ },
+ "AL-11M10-O2-3": {
+  "t": "MSQ",
+  "q": "Consider two circles \\(C_{1}:x^{2}+y^{2}-1=0\\) and \\(C_{2}:x^{2}+y^{2}-2=0\\). Let \\(A(1,0)\\) be a fixed point on the circle \\(C_{1}\\) and \\(B\\) be any variable point on the circle \\(C_{2}\\). The line \\(BA\\) meets the curve \\(C_{2}\\) again at \\(C\\). Which of the following alternative(s) is/are correct?",
+  "o": [
+   "\\(OA^{2}+OB^{2}+BC^{2}\\in[7,11]\\), where \\(O\\) is the origin",
+   "\\(OA^{2}+OB^{2}+BC^{2}\\in[4,7]\\), where \\(O\\) is the origin",
+   "The locus of the midpoint of \\(AB\\) is a circle of radius \\(\\frac{1}{\\sqrt{2}}\\)",
+   "The locus of the midpoint of \\(AB\\) is a circle of area \\(\\frac{\\pi}{2}\\)"
+  ],
+  "a": "A,C,D",
+  "f": ""
+ },
+ "AL-11M10-O2-4": {
+  "t": "MSQ",
+  "q": "One of the diameters of the circle circumscribing the rectangle \\(ABCD\\) is \\(x-3y+1=0\\). If two vertices of the rectangle are the points \\((-2,5)\\) and \\((6,5)\\), then which of the following hold(s) good?",
+  "o": [
+   "The area of the rectangle \\(ABCD\\) is \\(64\\) square units.",
+   "The centre of the circle is \\((2,1)\\).",
+   "The other two vertices of the rectangle are \\((-2,-3)\\) and \\((6,-3)\\).",
+   "The equations of the sides are \\(x=-2\\), \\(y=-3\\), \\(x=5\\) and \\(y=6\\)."
+  ],
+  "a": "A,B,C",
+  "f": ""
+ },
+ "AL-11M10-O2-6": {
+  "t": "MSQ",
+  "q": "If \\(4\\ell^{2}-5m^{2}+6\\ell+1=0\\), then the line \\(\\ell x+my+1=0\\) touches a definite circle. Which of the following is/are true for this circle?",
+  "o": [
+   "The centre is \\((0,3)\\).",
+   "The centre is \\((3,0)\\).",
+   "The radius is \\(\\sqrt{5}\\).",
+   "The radius is \\(5\\)."
+  ],
+  "a": "B,C",
+  "f": ""
+ },
+ "AL-11M10-O2-7": {
+  "t": "MSQ",
+  "q": "The equations of the circles passing through \\((3,-6)\\) and touching both the axes are:",
+  "o": [
+   "\\(x^{2} + y^{2} - 6x + 6y + 9 = 0\\)",
+   "\\(x^{2} + y^{2} + 6x - 6y + 9 = 0\\)",
+   "\\(x^{2} + y^{2} + 30x - 30y + 225 = 0\\)",
+   "\\(x^{2} + y^{2} - 30x + 30y + 225 = 0\\)"
+  ],
+  "a": "A,D",
+  "f": ""
+ },
+ "AL-11M10-O2-8": {
+  "t": "MSQ",
+  "q": "Tangents are drawn to the circle \\(x^{2}+y^{2}=50\\) from a point \\(P\\) lying on the \\(x\\)-axis. These tangents meet the \\(y\\)-axis at the points \\(P_{1}\\) and \\(P_{2}\\). The possible coordinates of \\(P\\), so that the area of the triangle \\(PP_{1}P_{2}\\) is minimum, is/are:",
+  "o": [
+   "\\((10,0)\\)",
+   "\\(\\left( 10\\sqrt{2},0 \\right)\\)",
+   "\\((-10,0)\\)",
+   "\\(\\left(-10\\sqrt{2},0 \\right)\\)"
+  ],
+  "a": "A,C",
+  "f": ""
+ },
+ "AL-11M10-O2-9": {
+  "t": "MSQ",
+  "q": "\\(x^{2}+y^{2}=a^{2}\\) and \\((x-2a)^{2}+y^{2}=a^{2}\\) are two equal circles touching each other. The equation(s) of the circle(s) of the same radius touching both the circles is/are:",
+  "o": [
+   "\\(x^{2} + y^{2} + 2ax + 2\\sqrt{3}ay + 3a^{2} = 0\\)",
+   "\\(x^{2} + y^{2} - 2ax + 2\\sqrt{3}ay + 3a^{2} = 0\\)",
+   "\\(x^{2} + y^{2} + 2ax - 2\\sqrt{3}ay + 3a^{2} = 0\\)",
+   "\\(x^{2} + y^{2} - 2ax - 2\\sqrt{3}ay + 3a^{2} = 0\\)"
+  ],
+  "a": "B,D",
+  "f": ""
+ },
+ "AL-11M10-O3-4": {
+  "t": "MSQ",
+  "q": "Para: Consider the circle \\(S:x^{2}+y^{2}-4x-1=0\\) and the line \\(L:y=3x-1\\). The line \\(L\\) cuts the circle at \\(A\\) and \\(B\\).\nWhich of the following option(s) is/are correct?",
+  "o": [
+   "The length of the chord \\(AB\\) is \\(\\sqrt{10}\\) units.",
+   "The angle subtended by the chord \\(AB\\) in the minor arc of \\(S\\) is \\(\\frac{3\\pi}{4}\\).",
+   "The acute angle between the line \\(L\\) and the circle \\(S\\) is \\(\\frac{\\pi}{4}\\).",
+   "The area bounded by \\(L\\) and the minor arc of \\(S\\) is \\(\\frac{5}{4}(\\pi-2)\\) square units."
+  ],
+  "a": "A,B,C,D",
+  "f": ""
+ },
+ "AL-11M10-O3-6": {
+  "t": "Numerical",
+  "q": "Para: Let \\(S_{1}\\), \\(S_{2}\\) and \\(S_{3}\\) be the circles \\(x^{2}+y^{2}+3x+2y+1=0\\), \\(x^{2}+y^{2}-x+6y+5=0\\) and \\(x^{2}+y^{2}+5x-8y+15=0\\) respectively.\nIf the point from which the lengths of the tangents to these three circles are equal is \\((\\alpha,\\beta)\\), then \\(\\alpha+\\beta\\) is:",
+  "o": [],
+  "a": "5",
+  "f": ""
+ },
+ "AL-11M10-O3-8": {
+  "t": "Numerical",
+  "q": "Para: Let \\(S_{1}\\), \\(S_{2}\\) and \\(S_{3}\\) be the circles \\(x^{2}+y^{2}+3x+2y+1=0\\), \\(x^{2}+y^{2}-x+6y+5=0\\) and \\(x^{2}+y^{2}+5x-8y+15=0\\) respectively.\nLet \\(S_{4}\\) be the circle which cuts all the given circles orthogonally. If the radical centre of the circles \\(S_{1}\\), \\(S_{2}\\) and \\(S_{4}\\) is \\((p,q)\\), then \\(|p+q|\\) is:",
+  "o": [],
+  "a": "2.2",
+  "f": ""
+ },
+ "AL-11M10-O4-1": {
+  "t": "Numerical",
+  "q": "A circle with centre in the first quadrant is tangent to \\(y=x+10\\), \\(y=x-6\\) and the \\(y\\)-axis. Let \\((h,k)\\) be the centre of the circle. If \\(h+k=a+b\\sqrt{a}\\), where \\(\\sqrt{a}\\) is a surd and \\(a,b\\) are integers, find the value of \\(a+b\\).",
+  "o": [],
+  "a": "10",
+  "f": ""
+ },
+ "AL-11M10-O4-3": {
+  "t": "Numerical",
+  "q": "One of the diameters of the circle circumscribing the rectangle \\(ABCD\\) is \\(4y=x+7\\). If \\(A\\) and \\(B\\) are the points \\((-3,4)\\) and \\((5,4)\\) respectively, then find the area of the rectangle (in square units).",
+  "o": [],
+  "a": "32",
+  "f": ""
+ },
+ "AL-11M10-O4-5": {
+  "t": "Numerical",
+  "q": "Consider a circle \\(S\\) with centre at the origin and radius \\(4\\). Four circles \\(A\\), \\(B\\), \\(C\\) and \\(D\\), each with radius \\(1\\) and centres \\((-3,0)\\), \\((-1,0)\\), \\((1,0)\\) and \\((3,0)\\) respectively, are drawn. A chord \\(PQ\\) of the circle \\(S\\) touches the circle \\(B\\) and passes through the centre of the circle \\(C\\). If the length of this chord can be expressed as \\(\\sqrt{x}\\), find \\(x\\).",
+  "o": [],
+  "a": "63",
+  "f": ""
+ },
+ "AL-11M10-O4-6": {
+  "t": "Numerical",
+  "q": "A line with gradient \\(2\\) passes through the point \\(P(1,7)\\) and touches the circle \\(x^{2}+y^{2}+16x+12y+c=0\\) at the point \\(Q\\). If \\((a,b)\\) are the coordinates of the point \\(Q\\), then find the value of \\(7a+7b+c\\).",
+  "o": [],
+  "a": "4",
+  "f": ""
+ },
+ "AL-11M10-O4-7": {
+  "t": "Numerical",
+  "q": "The real numbers \\(x,y\\) satisfy \\(x^{2}+y^{2}=1\\). If the maximum and the minimum values of the expression \\(z=\\frac{4-y}{7-x}\\) are \\(M\\) and \\(m\\) respectively, then find the value of \\(2M+6m\\).",
+  "o": [],
+  "a": "4",
+  "f": ""
+ },
+ "AL-11M10-O4-8": {
+  "t": "Numerical",
+  "q": "Let \\(S_{1}=0\\) and \\(S_{2}=0\\) be two circles intersecting at \\(P(6,4)\\), both tangent to the \\(x\\)-axis and the line \\(y=mx\\) (where \\(m>0\\)). If the product of the radii of the circles \\(S_{1}=0\\) and \\(S_{2}=0\\) is \\(\\frac{52}{3}\\), then the value of \\(m^{2}\\) is:",
+  "o": [],
+  "a": "3",
+  "f": ""
+ },
+ "AL-11M11-DY1-15": {
+  "t": "Subjective",
+  "q": "A point \\(P\\) on \\(y^{2} = 4x\\), the foot of perpendicular from it upon the directrix, and the focus form an equilateral triangle; find its area.",
+  "o": [],
+  "a": "\\(4\\sqrt{3}\\)",
+  "f": ""
+ },
+ "AL-11M11-DY1-4": {
+  "t": "Subjective",
+  "q": "Find the equation of the parabola whose latus rectum is \\(4\\) units, axis is \\(3x + 4y = 4\\) and tangent at the vertex is \\(4x - 3y + 7 = 0\\).",
+  "o": [],
+  "a": "\\((3x + 4y - 4)^{2} = \\pm 20(4x - 3y + 7)\\)",
+  "f": ""
+ },
+ "AL-11M11-DY1-6": {
+  "t": "MCQ",
+  "q": "The length of the latus rectum of the parabola \\(25[(x-2)^2+(y-3)^2]=(3x-4y+7)^2\\) is:",
+  "o": [
+   "\\(4\\)",
+   "\\(2\\)",
+   "\\(1/5\\)",
+   "\\(2/5\\)"
+  ],
+  "a": "D",
+  "f": ""
+ },
+ "AL-11M11-DY12-2": {
+  "t": "Subjective",
+  "q": "Let \\(P\\) be a variable point on the ellipse \\(\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1\\) (\\(a>b\\)) with foci \\(F_1\\) and \\(F_2\\) and eccentricity \\(e\\). Find the maximum area of \\(\\triangle PF_1F_2\\).",
+  "o": [],
+  "a": "\\(abe\\)",
+  "f": ""
+ },
+ "AL-11M11-DY13-1": {
+  "t": "Subjective",
+  "q": "Find the equation of the chord of contact to the ellipse \\(\\frac{x^2}{16}+\\frac{y^2}{9}=1\\) at the point \\((1,3)\\).",
+  "o": [],
+  "a": "\\(3x + 16y = 48\\)",
+  "f": ""
+ },
+ "AL-11M11-DY13-2": {
+  "t": "Subjective",
+  "q": "If the chords of contact of the tangents from the points \\((x_1,y_1)\\) and \\((x_2,y_2)\\) to the ellipse \\(\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1\\) are at right angles, find \\(\\frac{x_1x_2}{y_1y_2}\\).",
+  "o": [],
+  "a": "\\(-\\frac{a^{4}}{b^{4}}\\)",
+  "f": ""
+ },
+ "AL-11M11-DY13-3": {
+  "t": "Subjective",
+  "q": "If the line \\(3x-y=2\\) intersects the ellipse \\(\\frac{x^2}{8}+\\frac{y^2}{4}=1\\) at \\(A\\) and \\(B\\), find the coordinates of the point of intersection of the tangents at \\(A\\) and \\(B\\).",
+  "o": [],
+  "a": "\\((12,-2)\\)",
+  "f": ""
+ },
+ "AL-11M11-DY13-4": {
+  "t": "Subjective",
+  "q": "Tangents are drawn from the point \\((-2,2)\\) to the ellipse \\(x^2+2y^2=6\\). Find the equation of the chord of contact.",
+  "o": [],
+  "a": "\\(x - 2y + 3 = 0\\)",
+  "f": ""
+ },
+ "AL-11M11-DY13-5": {
+  "t": "Numerical",
+  "q": "The line \\(3x+4y=12\\) intersects the ellipse \\(\\frac{x^2}{25}+\\frac{y^2}{16}=1\\) at \\(P\\) and \\(Q\\). If the tangents at \\(P\\) and \\(Q\\) meet at \\((\\frac{25}{a},\\frac{16}{b})\\), find \\(a+b\\).",
+  "o": [],
+  "a": "7",
+  "f": ""
+ },
+ "AL-11M11-DY14-1": {
+  "t": "Subjective",
+  "q": "Find the equation of the chord of the ellipse \\(\\frac{x^2}{16}+\\frac{y^2}{9}=1\\) whose midpoint is \\((-1,1)\\).",
+  "o": [],
+  "a": "\\(9x - 16y + 25 = 0\\)",
+  "f": ""
+ },
+ "AL-11M11-DY15-1": {
+  "t": "Subjective",
+  "q": "A person running round a racecourse notes that the sum of the distances of two flag-posts from the runner is always \\(20\\,\\text{m}\\) and that the distance between the flag-posts is \\(16\\,\\text{m}\\). Find the area enclosed by the path.",
+  "o": [],
+  "a": "\\(60\\pi\\,\\text{m}^2\\)",
+  "f": ""
+ },
+ "AL-11M11-DY15-3": {
+  "t": "Subjective",
+  "q": "If the ratio of the area of a triangle inscribed in the ellipse \\(\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1\\) (\\(a>b\\)) to that of the triangle formed by the corresponding points on the auxiliary circle is \\(\\frac{1}{3}\\), find the eccentricity of the ellipse.",
+  "o": [],
+  "a": "\\(\\frac{2\\sqrt{2}}{3}\\)",
+  "f": ""
+ },
+ "AL-11M11-DY16-4": {
+  "t": "Subjective",
+  "q": "Find the equation of the hyperbola in standard form, the distance between whose foci is \\(16\\) and whose eccentricity is \\(\\sqrt{2}\\).",
+  "o": [],
+  "a": "\\(x^{2} - y^{2} = 32\\)",
+  "f": ""
+ },
+ "AL-11M11-DY16-6b": {
+  "t": "Subjective",
+  "q": "Find the equation of the hyperbola in standard form whose conjugate axis is \\(5\\) and the distance between whose foci is \\(13\\).",
+  "o": [],
+  "a": "\\(\\frac{x^{2}}{36} - \\frac{4y^{2}}{25} = 1\\)",
+  "f": ""
+ },
+ "AL-11M11-DY17-3": {
+  "t": "Subjective",
+  "q": "Find the coordinates of the points common to the hyperbola \\(25x^2-9y^2=225\\) and the straight line \\(25x+12y-45=0\\).",
+  "o": [],
+  "a": "\\(\\left( 5,-\\frac{20}{3} \\right)\\)",
+  "f": ""
+ },
+ "AL-11M11-DY18-2": {
+  "t": "Subjective",
+  "q": "Find the equation of the tangent to the hyperbola \\(16x^2-9y^2=144\\) at the point \\((5,\\frac{16}{3})\\).",
+  "o": [],
+  "a": "\\(5x - 3y = 9\\)",
+  "f": ""
+ },
+ "AL-11M11-DY2-10": {
+  "t": "MCQ",
+  "q": "Through the focus of the parabola \\(y^2=2px\\) (\\(p>0\\)) a line is drawn which intersects the curve at \\(A(x_1,y_1)\\) and \\(B(x_2,y_2)\\). The ratio \\(\\frac{y_1y_2}{x_1x_2}\\) equals:",
+  "o": [
+   "\\(2\\)",
+   "\\(-1\\)",
+   "\\(-4\\)",
+   "A function of \\(p\\)"
+  ],
+  "a": "C",
+  "f": ""
+ },
+ "AL-11M11-DY2-2": {
+  "t": "Subjective",
+  "q": "The focal distance of a point on \\((x - 1)^{2} = 16(y - 4)\\) is \\(8\\). Find the coordinates.",
+  "o": [],
+  "a": "\\((9,8)\\) and \\((-7,8)\\)",
+  "f": ""
+ },
+ "AL-11M11-DY2-5": {
+  "t": "Subjective",
+  "q": "Find the length of the chord of \\(y^{2} = 8x\\) whose equation is \\(x + y = 1\\).",
+  "o": [],
+  "a": "\\(8\\sqrt{3}\\)",
+  "f": ""
+ },
+ "AL-11M11-DY2-9": {
+  "t": "MCQ",
+  "q": "A triangle \\(PQR\\) of area \\(A\\) is inscribed in the parabola \\(y^2=4ax\\) such that \\(P\\) lies at the vertex of the parabola and \\(QR\\) is a focal chord. The numerical difference of the ordinates of the points \\(Q\\) and \\(R\\) is:",
+  "o": [
+   "\\(\\frac{A}{2a}\\)",
+   "\\(\\frac{A}{a}\\)",
+   "\\(\\frac{2A}{a}\\)",
+   "\\(\\frac{4A}{a}\\)"
+  ],
+  "a": "C",
+  "f": ""
+ },
+ "AL-11M11-DY3-11": {
+  "t": "Subjective",
+  "q": "Find the equations to the common tangents of \\(y^{2} = 4ax\\) and \\(x^{2} = 4by\\).",
+  "o": [],
+  "a": "\\(a^{1/3}x + b^{1/3}y + a^{2/3}b^{2/3} = 0\\)",
+  "f": ""
+ },
+ "AL-11M11-DY3-13": {
+  "t": "MCQ",
+  "q": "The line joining a point \\(P\\) on the parabola \\(y^2=4ax\\) to the vertex and the perpendicular from the focus to the tangent at \\(P\\) intersect at \\(R\\). The locus of \\(R\\) is:",
+  "o": [
+   "\\(x^{2} + 2y^{2} - ax = 0\\)",
+   "\\(2x^{2} + y^{2} - 2ax = 0\\)",
+   "\\(2x^{2} + 2y^{2} - ay = 0\\)",
+   "\\(2x^{2} + y^{2} - 2ay = 0\\)"
+  ],
+  "a": "B",
+  "f": ""
+ },
+ "AL-11M11-DY3-14": {
+  "t": "MCQ",
+  "q": "Through the vertex \\(O\\) of the parabola \\(y^2=4ax\\), two chords \\(OP\\) and \\(OQ\\) are drawn, and the circles on \\(OP\\) and \\(OQ\\) as diameters intersect again in \\(R\\). If \\(\\theta_1,\\theta_2\\) and \\(\\phi\\) are the angles made with the axis by the tangents at \\(P\\) and \\(Q\\) and by \\(OR\\) respectively, then \\(\\cot\\theta_1+\\cot\\theta_2\\) is equal to:",
+  "o": [
+   "\\(-2\\tan\\phi\\)",
+   "\\(-2\\tan(\\pi - \\phi)\\)",
+   "\\(0\\)",
+   "\\(2\\cot\\phi\\)"
+  ],
+  "a": "A",
+  "f": ""
+ },
+ "AL-11M11-DY3-18": {
+  "t": "Numerical",
+  "q": "Tangents to the parabola \\(y^2=12x\\) at \\(A\\), \\(B\\) and \\(C\\) form a triangle \\(PQR\\). If \\(\\theta_1,\\theta_2,\\theta_3\\) are the inclinations of these tangents and \\(\\cot\\theta_1,\\cot\\theta_2,\\cot\\theta_3\\) are in AP with common difference \\(2\\), find the area of \\(\\triangle PQR\\).",
+  "o": [],
+  "a": "72",
+  "f": ""
+ },
+ "AL-11M11-DY3-5": {
+  "t": "Subjective",
+  "q": "Write down the equations to the tangent at the ends of the latus rectum of \\(y^{2} = 12x\\).",
+  "o": [],
+  "a": "\\(x \\mp y + 3 = 0\\)",
+  "f": ""
+ },
+ "AL-11M11-DY3-6": {
+  "t": "Subjective",
+  "q": "Find the tangent to \\(y^{2} = 7x\\) parallel to \\(4y - x + 3 = 0\\) and its point of contact.",
+  "o": [],
+  "a": "\\(x - 4y + 28 = 0\\); point of contact \\((28,14)\\)",
+  "f": ""
+ },
+ "AL-11M11-DY4-1": {
+  "t": "MCQ",
+  "q": "If three distinct and real normals can be drawn to \\(y^{2} = 8x\\) from \\((a,0)\\), then:",
+  "o": [
+   "\\(a > 2\\)",
+   "\\(a \\in (2,4)\\)",
+   "\\(a > 4\\)",
+   "None of these"
+  ],
+  "a": "C",
+  "f": ""
+ },
+ "AL-11M11-DY4-11": {
+  "t": "MCQ",
+  "q": "The tangent and the normal at the point \\(P(at^2,2at)\\), \\(t>0\\), of the parabola \\(y^2=4ax\\) meet the axis in \\(T\\) and \\(G\\) respectively. The angle between the tangent at \\(P\\) to the parabola and the tangent at \\(P\\) to the circle through \\(P\\), \\(T\\) and \\(G\\) is:",
+  "o": [
+   "\\(\\cot^{-1}t\\)",
+   "\\(\\cot^{-1}t^{2}\\)",
+   "\\(\\tan^{-1}t\\)",
+   "\\(\\tan^{-1}t^{2}\\)"
+  ],
+  "a": "C",
+  "f": ""
+ },
+ "AL-11M11-DY4-12": {
+  "t": "MCQ",
+  "q": "The normal to the parabola \\(y^2=8x\\) at the point \\(P(2,4)\\) meets the parabola again at the point \\(Q\\). If \\(C\\) is the centre of the circle described on \\(PQ\\) as diameter, then the image of \\(C\\) in the line \\(y=x\\) is:",
+  "o": [
+   "\\((-4,10)\\)",
+   "\\((-3,8)\\)",
+   "\\((4,-10)\\)",
+   "\\((-3,10)\\)"
+  ],
+  "a": "A",
+  "f": ""
+ },
+ "AL-11M11-DY4-13": {
+  "t": "MCQ",
+  "q": "\\(PQ\\) is a normal chord of the parabola \\(y^2=4ax\\) at \\(P\\), and \\(A\\) is the vertex of the parabola. Through \\(P\\) a line is drawn parallel to \\(AQ\\), meeting the \\(x\\)-axis in \\(R\\). The length of \\(AR\\) is equal to:",
+  "o": [
+   "the length of the latus rectum",
+   "the focal distance of the point \\(P\\)",
+   "twice the focal distance of the point \\(P\\)",
+   "the distance of the point \\(P\\) from the directrix"
+  ],
+  "a": "C",
+  "f": ""
+ },
+ "AL-11M11-DY4-14": {
+  "t": "MCQ",
+  "q": "Normals at three points \\(A\\), \\(B\\), \\(C\\) on the parabola \\(y^2=4x\\) intersect at \\(P(h,k)\\). The locus of \\(P\\), if the slope of \\(AB\\) is \\(2\\), is:",
+  "o": [
+   "\\(x + y = 1\\)",
+   "\\(x - y = 3\\)",
+   "\\(y^{2} = 2(x - 1)\\)",
+   "\\(y^{2} = 2(x - 1/2)\\)"
+  ],
+  "a": "B",
+  "f": ""
+ },
+ "AL-11M11-DY4-19": {
+  "t": "Numerical",
+  "q": "\\(P(a,b)\\) and \\(Q(c,d)\\) are two points on the parabola \\(y^2=8x\\) such that the normals at them meet at \\((18,12)\\). Find the product \\(abcd\\).",
+  "o": [],
+  "a": "512",
+  "f": ""
+ },
+ "AL-11M11-DY4-2": {
+  "t": "Numerical",
+  "q": "Find the number of distinct normals that can be drawn from \\((-2,1)\\) to \\(y^{2} - 4x - 2y - 3 = 0\\).",
+  "o": [],
+  "a": "1",
+  "f": ""
+ },
+ "AL-11M11-DY4-20": {
+  "t": "Subjective",
+  "q": "Find the condition on \\(a\\) and \\(b\\) so that the two tangents drawn to the parabola \\(y^2=4ax\\) from a point are normals to the parabola \\(x^2=4by\\).",
+  "o": [],
+  "a": "\\(a^{2} > 8b^{2}\\)",
+  "f": ""
+ },
+ "AL-11M11-DY4-3": {
+  "t": "Numerical",
+  "q": "If \\(2x + y + k = 0\\) is a normal to \\(y^{2} =-16x\\), find \\(k\\).",
+  "o": [],
+  "a": "48",
+  "f": ""
+ },
+ "AL-11M11-DY4-5": {
+  "t": "Subjective",
+  "q": "Write down the equation to the normal at \\((4,6)\\) of \\(y^{2} = 9x\\).",
+  "o": [],
+  "a": "\\(4x + 3y - 34 = 0\\)",
+  "f": ""
+ },
+ "AL-11M11-DY4-8": {
+  "t": "MCQ",
+  "q": "If two normals to \\(y^{2} = 4ax\\) intersect at right angles then the chord joining their feet passes through a fixed point:",
+  "o": [
+   "\\((-2a,0)\\)",
+   "\\((a,0)\\)",
+   "\\((2a,0)\\)",
+   "None of these"
+  ],
+  "a": "B",
+  "f": ""
+ },
+ "AL-11M11-DY4-9": {
+  "t": "MCQ",
+  "q": "The normal at a point \\(P\\) of the parabola \\(y^2=4ax\\) meets the curve again at \\(Q\\). If \\(PQ\\) and the normal at \\(Q\\) make angles \\(\\alpha\\) and \\(\\beta\\) respectively with the \\(x\\)-axis, then \\(\\tan\\alpha(\\tan\\alpha+\\tan\\beta)\\) is equal to:",
+  "o": [
+   "\\(0\\)",
+   "\\(-2\\)",
+   "\\(-1/2\\)",
+   "\\(-1\\)"
+  ],
+  "a": "B",
+  "f": ""
+ },
+ "AL-11M11-DY5-1": {
+  "t": "Subjective",
+  "q": "If \\(\\lambda^{2}x + \\lambda y - \\lambda^{2} + 2\\lambda + 7 = 0\\) represents a family of lines, find the curve to which they are always tangents.",
+  "o": [],
+  "a": "\\((y + 2)^{2} - 28(x - 1) = 0\\)",
+  "f": ""
+ },
+ "AL-11M11-DY5-2": {
+  "t": "Subjective",
+  "q": "Find the angle between the tangents drawn from the origin to \\(y^{2} = 4a(x - a)\\).",
+  "o": [],
+  "a": "\\(90^{\\circ}\\)",
+  "f": ""
+ },
+ "AL-11M11-DY5-3": {
+  "t": "MCQ",
+  "q": "Tangents are drawn from the point \\((-1,2)\\) to the parabola \\(y^2=4x\\). The length which these tangents intercept on the line \\(x=2\\) is:",
+  "o": [
+   "\\(6\\)",
+   "\\(6\\sqrt{2}\\)",
+   "\\(2\\sqrt{6}\\)",
+   "None of these"
+  ],
+  "a": "B",
+  "f": ""
+ },
+ "AL-11M11-DY6-2": {
+  "t": "Subjective",
+  "q": "Find the middle point of the chord of \\(y^{2} = 16x\\) whose equation is \\(2x - 3y + 8 = 0\\).",
+  "o": [],
+  "a": "\\((14,12)\\)",
+  "f": ""
+ },
+ "AL-11M11-DY6-4": {
+  "t": "Subjective",
+  "q": "What is the equation to the chord of \\(y^{2} = 8x\\) bisected at \\((2,-3)\\)?",
+  "o": [],
+  "a": "\\(4x + 3y + 1 = 0\\)",
+  "f": ""
+ },
+ "AL-11M11-O1-10": {
+  "t": "MCQ",
+  "q": "If \\((2,-8)\\) is one end of a focal chord of the parabola \\(y^{2}=32x\\), then the other end of the focal chord is:",
+  "o": [
+   "\\((32,32)\\)",
+   "\\((32,-32)\\)",
+   "\\((-2,8)\\)",
+   "\\((2,8)\\)"
+  ],
+  "a": "A",
+  "f": ""
+ },
+ "AL-11M11-O1-11": {
+  "t": "MCQ",
+  "q": "If the length of a focal chord of the parabola \\(y^{2}=4ax\\) at a distance \\(b\\) from the vertex is \\(c\\), then:",
+  "o": [
+   "\\(2a^{2} = bc\\)",
+   "\\(a^{3} = b^{2}c\\)",
+   "\\(ac = b^{2}\\)",
+   "\\(b^{2}c = 4a^{3}\\)"
+  ],
+  "a": "D",
+  "f": ""
+ },
+ "AL-11M11-O1-14": {
+  "t": "MCQ",
+  "q": "From an external point \\(P\\), a pair of tangent lines is drawn to the parabola \\(y^{2}=4x\\). If \\(\\theta_{1}\\) and \\(\\theta_{2}\\) are the inclinations of these tangents with the axis of \\(x\\) such that \\(\\theta_{1}+\\theta_{2}=\\frac{\\pi}{4}\\), then the locus of \\(P\\) is:",
+  "o": [
+   "\\(x - y + 1 = 0\\)",
+   "\\(x + y - 1 = 0\\)",
+   "\\(x - y - 1 = 0\\)",
+   "\\(x + y + 1 = 0\\)"
+  ],
+  "a": "C",
+  "f": ""
+ },
+ "AL-11M11-O1-15": {
+  "t": "MCQ",
+  "q": "The \\(y\\)-intercept of the common tangent to the parabolas \\(y^{2}=32x\\) and \\(x^{2}=108y\\) is:",
+  "o": [
+   "\\(-18\\)",
+   "\\(-12\\)",
+   "\\(-9\\)",
+   "\\(-6\\)"
+  ],
+  "a": "B",
+  "f": ""
+ },
+ "AL-11M11-O1-16": {
+  "t": "MCQ",
+  "q": "The points of contact \\(Q\\) and \\(R\\) of the tangents from the point \\(P(2,3)\\) to the parabola \\(y^{2}=4x\\) are:",
+  "o": [
+   "\\((9,6)\\) and \\((1,2)\\)",
+   "\\((1,2)\\) and \\((4,4)\\)",
+   "\\((4,4)\\) and \\((9,6)\\)",
+   "\\((9,6)\\) and \\(\\left(\\frac{1}{4},1\\right)\\)"
+  ],
+  "a": "B",
+  "f": ""
+ },
+ "AL-11M11-O1-17": {
+  "t": "MCQ",
+  "q": "If the lines \\(y-b=m_{1}(x+a)\\) and \\(y-b=m_{2}(x+a)\\) are tangents to the parabola \\(y^{2}=4ax\\), then:",
+  "o": [
+   "\\(m_{1} + m_{2} = 0\\)",
+   "\\(m_{1}m_{2} = 1\\)",
+   "\\(m_{1}m_{2} =-1\\)",
+   "\\(m_{1} + m_{2} = 1\\)"
+  ],
+  "a": "C",
+  "f": ""
+ },
+ "AL-11M11-O1-2": {
+  "t": "MCQ",
+  "q": "The length of the intercept on the \\(y\\)-axis cut off by the parabola \\(y^{2}-5y=3x-6\\) is:",
+  "o": [
+   "\\(1\\)",
+   "\\(2\\)",
+   "\\(3\\)",
+   "\\(5\\)"
+  ],
+  "a": "A",
+  "f": ""
+ },
+ "AL-11M11-O1-22": {
+  "t": "MCQ",
+  "q": "Suppose that three points on the parabola \\(y=x^{2}\\) have the property that their normal lines intersect at a common point \\((a,b)\\). The sum of their \\(x\\)-coordinates is:",
+  "o": [
+   "\\(0\\)",
+   "\\(\\frac{2b - 1}{2}\\)",
+   "\\(\\frac{a}{2}\\)",
+   "\\(a + b\\)"
+  ],
+  "a": "A",
+  "f": ""
+ },
+ "AL-11M11-O1-23": {
+  "t": "MCQ",
+  "q": "The normal chord of the parabola \\(y^{2}=4ax\\) at the point (other than the vertex) whose ordinate is equal to its abscissa subtends at the focus an angle equal to:",
+  "o": [
+   "\\(\\frac{\\pi}{4}\\)",
+   "\\(\\tan^{-1}\\sqrt{2}\\)",
+   "\\(\\tan^{-1}2\\)",
+   "\\(\\frac{\\pi}{2}\\)"
+  ],
+  "a": "D",
+  "f": ""
+ },
+ "AL-11M11-O1-24": {
+  "t": "MCQ",
+  "q": "Which one of the following lines cannot be a normal to \\(x^{2}=4y\\)?",
+  "o": [
+   "\\(x - y + 3 = 0\\)",
+   "\\(x + y - 3 = 0\\)",
+   "\\(x - 2y + 12 = 0\\)",
+   "\\(x + 2y + 12 = 0\\)"
+  ],
+  "a": "D",
+  "f": ""
+ },
+ "AL-11M11-O1-25": {
+  "t": "MCQ",
+  "q": "Tangents are drawn from the points on the line \\(x-y+3=0\\) to the parabola \\(y^{2}=8x\\). Then the variable chords of contact pass through a fixed point whose coordinates are:",
+  "o": [
+   "\\((3,2)\\)",
+   "\\((2,4)\\)",
+   "\\((3,4)\\)",
+   "\\((4,1)\\)"
+  ],
+  "a": "C",
+  "f": ""
+ },
+ "AL-11M11-O1-27": {
+  "t": "MCQ",
+  "q": "\\(C\\) is the circle with centre \\((0,1)\\) and radius unity. \\(P\\) is the parabola \\(y=ax^{2}\\). The set of values of \\(a\\) for which they meet at a point other than the origin is:",
+  "o": [
+   "\\((0,\\infty)\\)",
+   "\\(\\left(0,\\frac{1}{2}\\right)\\)",
+   "\\(\\left(\\frac{1}{4},\\frac{1}{2}\\right)\\)",
+   "\\(\\left(\\frac{1}{2},\\infty\\right)\\)"
+  ],
+  "a": "D",
+  "f": ""
+ },
+ "AL-11M11-O1-29": {
+  "t": "MCQ",
+  "q": "\\(PN\\) is an ordinate of the parabola \\(y^{2}=4ax\\) (\\(P\\) is on the parabola and \\(N\\) is on the \\(x\\)-axis). A straight line is drawn parallel to the axis to bisect \\(NP\\) and it meets the curve at \\(Q\\). \\(NQ\\) meets the tangent at the vertex \\(A\\) in a point \\(T\\) such that \\(AT=kNP\\). Then the value of \\(k\\) is:",
+  "o": [
+   "\\(\\frac{3}{2}\\)",
+   "\\(\\frac{2}{3}\\)",
+   "\\(1\\)",
+   "None of these"
+  ],
+  "a": "B",
+  "f": ""
+ },
+ "AL-11M11-O1-30": {
+  "t": "MCQ",
+  "q": "Let \\(A\\) and \\(B\\) be two points on the parabola \\(y^{2}=x\\) with vertex \\(V\\) such that \\(VA\\) is perpendicular to \\(VB\\) and \\(\\theta\\) is the acute angle between the chord \\(VA\\) and the axis of the parabola. The value of \\(\\frac{|VA|}{|VB|}\\) is:",
+  "o": [
+   "\\(\\tan\\theta\\)",
+   "\\(\\tan^{3}\\theta\\)",
+   "\\(\\cot^{2}\\theta\\)",
+   "\\(\\cot^{3}\\theta\\)"
+  ],
+  "a": "D",
+  "f": ""
+ },
+ "AL-11M11-O1-32": {
+  "t": "MCQ",
+  "q": "The eccentricity of the ellipse \\((x-3)^{2}+(y-4)^{2}=\\frac{y^{2}}{9}\\) is:",
+  "o": [
+   "\\(\\frac{\\sqrt{3}}{2}\\)",
+   "\\(\\frac{1}{3}\\)",
+   "\\(\\frac{1}{3\\sqrt{2}}\\)",
+   "\\(\\frac{1}{\\sqrt{3}}\\)"
+  ],
+  "a": "B",
+  "f": ""
+ },
+ "AL-11M11-O1-33": {
+  "t": "MCQ",
+  "q": "The equation \\(2x^{2}+3y^{2}-8x-18y+35=K\\) represents:",
+  "o": [
+   "no locus if \\(K>0\\)",
+   "an ellipse if \\(K<0\\)",
+   "a point if \\(K=0\\)",
+   "a hyperbola if \\(K>0\\)"
+  ],
+  "a": "C",
+  "f": ""
+ },
+ "AL-11M11-O1-34": {
+  "t": "MCQ",
+  "q": "If \\(P=(x,y)\\), \\(F_{1}=(3,0)\\), \\(F_{2}=(-3,0)\\) and \\(16x^{2}+25y^{2}=400\\), then \\(PF_{1}+PF_{2}\\) equals:",
+  "o": [
+   "\\(8\\)",
+   "\\(6\\)",
+   "\\(10\\)",
+   "\\(12\\)"
+  ],
+  "a": "C",
+  "f": ""
+ },
+ "AL-11M11-O1-35": {
+  "t": "MCQ",
+  "q": "The ellipse \\(\\frac{(x-h)^{2}}{M}+\\frac{(y-k)^{2}}{N}=1\\) has its major axis on the line \\(y=2\\) and its minor axis on the line \\(x=-1\\). The major axis has length \\(10\\) and the minor axis has length \\(4\\). The numbers \\(h,k,M,N\\) (in this order only) are:",
+  "o": [
+   "\\(-1,2,5,2\\)",
+   "\\(-1,2,10,4\\)",
+   "\\(1,-2,25,4\\)",
+   "\\(-1,2,25,4\\)"
+  ],
+  "a": "D",
+  "f": ""
+ },
+ "AL-11M11-O1-37": {
+  "t": "MCQ",
+  "q": "The \\(y\\)-axis is a directrix of an ellipse with eccentricity \\(e=\\frac{1}{2}\\) and the corresponding focus is at \\((3,0)\\). The equation of its auxiliary circle is:",
+  "o": [
+   "\\(x^{2} + y^{2} - 8x + 12 = 0\\)",
+   "\\(x^{2} + y^{2} - 8x - 12 = 0\\)",
+   "\\(x^{2} + y^{2} - 8x + 9 = 0\\)",
+   "\\(x^{2} + y^{2} = 4\\)"
+  ],
+  "a": "A",
+  "f": ""
+ },
+ "AL-11M11-O1-38": {
+  "t": "MCQ",
+  "q": "Imagine that you have two thumbtacks placed at two points \\(A\\) and \\(B\\). If the ends of a fixed length of string are fastened to the thumbtacks and the string is drawn taut with a pencil, the path traced by the pencil is an ellipse. The area surrounded by the curve with a fixed length of string is maximum when:\n(I) the two points \\(A\\) and \\(B\\) have the maximum distance between them.\n(II) the two points \\(A\\) and \\(B\\) coincide.\n(III) \\(A\\) and \\(B\\) are placed vertically.\n(IV) The area is always the same regardless of the location of \\(A\\) and \\(B\\).",
+  "o": [
+   "(I)",
+   "(II)",
+   "(III)",
+   "(IV)"
+  ],
+  "a": "B",
+  "f": ""
+ },
+ "AL-11M11-O1-40": {
+  "t": "MCQ",
+  "q": "Let \\(S(5,12)\\) and \\(S'(-12,5)\\) be the foci of an ellipse passing through the origin. The eccentricity of the ellipse equals:",
+  "o": [
+   "\\(\\frac{1}{2}\\)",
+   "\\(\\frac{1}{3}\\)",
+   "\\(\\frac{1}{\\sqrt{2}}\\)",
+   "\\(\\frac{2}{3}\\)"
+  ],
+  "a": "C",
+  "f": ""
+ },
+ "AL-11M11-O1-41": {
+  "t": "MCQ",
+  "q": "A circle has the same centre as an ellipse and passes through the foci \\(F_{1}\\) and \\(F_{2}\\) of the ellipse, such that the two curves intersect in \\(4\\) points. Let \\(P\\) be any one of their points of intersection. If the major axis of the ellipse is \\(17\\) and the area of the triangle \\(PF_{1}F_{2}\\) is \\(30\\), then the distance between the foci is:",
+  "o": [
+   "\\(11\\)",
+   "\\(12\\)",
+   "\\(13\\)",
+   "None of these"
+  ],
+  "a": "C",
+  "f": ""
+ },
+ "AL-11M11-O1-42": {
+  "t": "MCQ",
+  "q": "An ellipse is inscribed in a circle and a point within the circle is chosen at random. If the probability that this point lies outside the ellipse is \\(\\frac{2}{3}\\), then the eccentricity of the ellipse is:",
+  "o": [
+   "\\(\\frac{2\\sqrt{2}}{3}\\)",
+   "\\(\\frac{\\sqrt{5}}{3}\\)",
+   "\\(\\frac{8}{9}\\)",
+   "\\(\\frac{2}{3}\\)"
+  ],
+  "a": "A",
+  "f": ""
+ },
+ "AL-11M11-O1-43": {
+  "t": "MSQ",
+  "q": "An ellipse has its centre at \\((-2,1)\\), its major axis running from \\((-2,6)\\) to \\((-2,-4)\\) and a focus at \\((-2,5)\\). Which of the following statement(s) is/are correct for this ellipse?",
+  "o": [
+   "Its auxiliary circle is \\((x+2)^{2}+(y-1)^{2}=25\\).",
+   "Its director circle is \\((x+2)^{2}+(y-1)^{2}=34\\).",
+   "Its latus rectum is \\(\\frac{18}{5}\\).",
+   "Its equation is \\(\\frac{(x+2)^{2}}{9}+\\frac{(y-1)^{2}}{25}=1\\) and its eccentricity is \\(\\frac{4}{5}\\)."
+  ],
+  "a": "A,B,C,D",
+  "f": ""
+ },
+ "AL-11M11-O1-44": {
+  "t": "MCQ",
+  "q": "\\(x-2y+4=0\\) is a common tangent to \\(y^{2}=4x\\) and \\(\\frac{x^{2}}{4}+\\frac{y^{2}}{b^{2}}=1\\) \\((b>0)\\). Then the value of \\(b\\) and the other common tangent are given by:",
+  "o": [
+   "\\(b=\\sqrt{3}\\); \\(x+2y+4=0\\)",
+   "\\(b=3\\); \\(x+2y+4=0\\)",
+   "\\(b=\\sqrt{3}\\); \\(x+2y-4=0\\)",
+   "\\(b=\\sqrt{3}\\); \\(x-2y-4=0\\)"
+  ],
+  "a": "A",
+  "f": ""
+ },
+ "AL-11M11-O1-46": {
+  "t": "MCQ",
+  "q": "The number of values of \\(c\\) such that the straight line \\(y=4x+c\\) touches the curve \\(\\frac{x^{2}}{4}+y^{2}=1\\) is:",
+  "o": [
+   "\\(0\\)",
+   "\\(2\\)",
+   "\\(1\\)",
+   "infinite"
+  ],
+  "a": "B",
+  "f": ""
+ },
+ "AL-11M11-O1-47": {
+  "t": "MCQ",
+  "q": "If \\(\\alpha\\) and \\(\\beta\\) are the eccentric angles of the extremities of a focal chord of a standard ellipse, then the eccentricity of the ellipse is:",
+  "o": [
+   "\\(\\frac{\\cos\\alpha + \\cos\\beta}{\\cos(\\alpha + \\beta)}\\)",
+   "\\(\\frac{\\sin\\alpha - \\sin\\beta}{\\sin(\\alpha - \\beta)}\\)",
+   "\\(\\frac{\\cos\\alpha - \\cos\\beta}{\\cos(\\alpha - \\beta)}\\)",
+   "\\(\\frac{\\sin\\alpha + \\sin\\beta}{\\sin(\\alpha + \\beta)}\\)"
+  ],
+  "a": "D",
+  "f": ""
+ },
+ "AL-11M11-O1-48": {
+  "t": "MCQ",
+  "q": "If \\(P\\) is any point on an ellipse with foci \\(S_{1}\\) and \\(S_{2}\\) and eccentricity \\(\\frac{1}{2}\\) such that \\(\\angle PS_{1}S_{2}=\\alpha\\), \\(\\angle PS_{2}S_{1}=\\beta\\) and \\(\\angle S_{1}PS_{2}=\\gamma\\), then \\(\\cot\\frac{\\alpha}{2},\\cot\\frac{\\gamma}{2},\\cot\\frac{\\beta}{2}\\) are in:",
+  "o": [
+   "A.P.",
+   "G.P.",
+   "H.P.",
+   "none of A.P., G.P. and H.P."
+  ],
+  "a": "A",
+  "f": ""
+ },
+ "AL-11M11-O1-49": {
+  "t": "MCQ",
+  "q": "The equation of a common tangent to the ellipses \\(\\frac{x^{2}}{a^{2}+b^{2}}+\\frac{y^{2}}{b^{2}}=1\\) and \\(\\frac{x^{2}}{a^{2}}+\\frac{y^{2}}{a^{2}+b^{2}}=1\\) is:",
+  "o": [
+   "\\(ay = bx + \\sqrt{a^{4} - a^{2}b^{2} + b^{4}}\\)",
+   "\\(by = ax - \\sqrt{a^{4} + a^{2}b^{2} + b^{4}}\\)",
+   "\\(ay = bx - \\sqrt{a^{4} + a^{2}b^{2} + b^{4}}\\)",
+   "\\(by = ax + \\sqrt{a^{4} - a^{2}b^{2} + b^{4}}\\)"
+  ],
+  "a": "B",
+  "f": ""
+ },
+ "AL-11M11-O1-5": {
+  "t": "MCQ",
+  "q": "The straight line \\(y=m(x-a)\\) will meet the parabola \\(y^{2}=4ax\\) in two distinct real points if:",
+  "o": [
+   "\\(m\\in\\mathbb{R}\\)",
+   "\\(m\\in[-1,1]\\)",
+   "\\(m\\in(-\\infty,-1]\\cup[1,\\infty)\\)",
+   "\\(m\\in\\mathbb{R}-\\{0\\}\\)"
+  ],
+  "a": "D",
+  "f": ""
+ },
+ "AL-11M11-O1-51": {
+  "t": "MCQ",
+  "q": "The area of the rectangle formed by the perpendiculars from the centre of the standard ellipse \\(\\frac{x^{2}}{a^{2}}+\\frac{y^{2}}{b^{2}}=1\\) \\((a>b)\\) to the tangent and the normal at its point whose eccentric angle is \\(\\frac{\\pi}{4}\\) is:",
+  "o": [
+   "\\(\\frac{\\left( a^{2} - b^{2} \\right)ab}{a^{2} + b^{2}}\\)",
+   "\\(\\frac{\\left( a^{2} + b^{2} \\right)ab}{a^{2} - b^{2}}\\)",
+   "\\(\\frac{a^{2} - b^{2}}{ab\\left( a^{2} + b^{2} \\right)}\\)",
+   "\\(\\frac{a^{2} + b^{2}}{\\left( a^{2} - b^{2} \\right)ab}\\)"
+  ],
+  "a": "A",
+  "f": ""
+ },
+ "AL-11M11-O1-53": {
+  "t": "MCQ",
+  "q": "Statement-1: The ellipses \\(\\frac{x^{2}}{16}+\\frac{y^{2}}{9}=1\\) and \\(\\frac{x^{2}}{9}+\\frac{y^{2}}{16}=1\\) are congruent.\nStatement-2: The ellipses \\(\\frac{x^{2}}{16}+\\frac{y^{2}}{9}=1\\) and \\(\\frac{x^{2}}{9}+\\frac{y^{2}}{16}=1\\) have the same eccentricity.",
+  "o": [
+   "Statement-1 is true, Statement-2 is true; Statement-2 is a correct explanation for Statement-1.",
+   "Statement-1 is true, Statement-2 is true; Statement-2 is NOT a correct explanation for Statement-1.",
+   "Statement-1 is true, Statement-2 is false.",
+   "Statement-1 is false, Statement-2 is true."
+  ],
+  "a": "B",
+  "f": ""
+ },
+ "AL-11M11-O1-54": {
+  "t": "MCQ",
+  "q": "Tangents are drawn from the point \\(P(-\\sqrt{3},\\sqrt{2})\\) to the ellipse \\(4x^{2}+y^{2}=4\\).\nStatement-1: The tangents are mutually perpendicular.\nStatement-2: The locus of the points from which mutually perpendicular tangents can be drawn to the given ellipse is \\(x^{2}+y^{2}=5\\).",
+  "o": [
+   "Statement-1 is true, Statement-2 is true; Statement-2 is a correct explanation for Statement-1.",
+   "Statement-1 is true, Statement-2 is true; Statement-2 is NOT a correct explanation for Statement-1.",
+   "Statement-1 is true, Statement-2 is false.",
+   "Statement-1 is false, Statement-2 is true."
+  ],
+  "a": "A",
+  "f": ""
+ },
+ "AL-11M11-O1-55": {
+  "t": "MCQ",
+  "q": "Suppose \\(x\\) and \\(y\\) are real numbers such that \\(x^{2}+9y^{2}-4x+6y+4=0\\). Then the maximum value of \\(4x-9y\\) is:",
+  "o": [
+   "\\(10\\)",
+   "\\(16\\)",
+   "\\(32\\)",
+   "\\(22\\)"
+  ],
+  "a": "B",
+  "f": ""
+ },
+ "AL-11M11-O1-56": {
+  "t": "MCQ",
+  "q": "A tangent having slope \\(-\\frac{4}{3}\\) to the ellipse \\(\\frac{x^{2}}{18}+\\frac{y^{2}}{32}=1\\) intersects the axes of \\(x\\) and \\(y\\) in the points \\(A\\) and \\(B\\) respectively. If \\(O\\) is the origin, then the area (in square units) of the triangle \\(OAB\\) is:",
+  "o": [
+   "\\(12\\)",
+   "\\(36\\)",
+   "\\(24\\)",
+   "\\(30\\)"
+  ],
+  "a": "C",
+  "f": ""
+ },
+ "AL-11M11-O1-57": {
+  "t": "MCQ",
+  "q": "Tangents drawn from the point \\(P(2,3)\\) to the circle \\(x^{2}+y^{2}-8x+6y+1=0\\) touch the circle at the points \\(A\\) and \\(B\\). If the circumcircle of \\(\\triangle PAB\\) cuts the director circle of the ellipse \\(\\frac{(x+5)^{2}}{9}+\\frac{(y-3)^{2}}{b^{2}}=1\\) orthogonally, then the value of \\(b^{2}\\) is:",
+  "o": [
+   "\\(44\\)",
+   "\\(24\\)",
+   "\\(64\\)",
+   "\\(54\\)"
+  ],
+  "a": "D",
+  "f": ""
+ },
+ "AL-11M11-O1-59": {
+  "t": "MCQ",
+  "q": "The equation of the largest circle with centre \\((1,0)\\) that can be inscribed in the ellipse \\(x^{2}+4y^{2}=16\\) is:",
+  "o": [
+   "\\((x + 1)^{2} + y^{2} = \\frac{11}{3}\\)",
+   "\\((x - 1)^{2} + y^{2} = \\frac{11}{3}\\)",
+   "\\((x - 1)^{2} + y^{2} = \\frac{13}{3}\\)",
+   "\\((x + 1)^{2} + y^{2} = \\frac{13}{3}\\)"
+  ],
+  "a": "B",
+  "f": ""
+ },
+ "AL-11M11-O1-60": {
+  "t": "MCQ",
+  "q": "The point \\(O\\) is the centre of the ellipse with major axis \\(AB\\) and minor axis \\(CD\\). The point \\(F\\) is one focus of the ellipse. If \\(OF=6\\) and the diameter of the inscribed circle of the triangle \\(OCF\\) is \\(2\\), then the product \\((AB)(CD)\\) is:",
+  "o": [
+   "\\(55\\)",
+   "\\(45\\)",
+   "\\(65\\)",
+   "\\(75\\)"
+  ],
+  "a": "C",
+  "f": ""
+ },
+ "AL-11M11-O1-61": {
+  "t": "MCQ",
+  "q": "The eccentricity of the hyperbola conjugate to the hyperbola \\(\\frac{x^{2}}{4}-\\frac{y^{2}}{12}=1\\) is:",
+  "o": [
+   "\\(\\frac{2}{\\sqrt{3}}\\)",
+   "\\(2\\)",
+   "\\(\\sqrt{3}\\)",
+   "\\(\\frac{4}{3}\\)"
+  ],
+  "a": "A",
+  "f": ""
+ },
+ "AL-11M11-O1-66": {
+  "t": "MCQ",
+  "q": "The focal length (the distance between the foci) of the hyperbola \\(x^{2}-3y^{2}-4x-6y-11=0\\) is:",
+  "o": [
+   "\\(4\\)",
+   "\\(6\\)",
+   "\\(8\\)",
+   "\\(10\\)"
+  ],
+  "a": "C",
+  "f": ""
+ },
+ "AL-11M11-O1-7": {
+  "t": "MCQ",
+  "q": "The equation of the circle drawn with the focus of the parabola \\((x-1)^{2}-8y=0\\) as its centre and touching the parabola at its vertex is:",
+  "o": [
+   "\\(x^{2} + y^{2} - 4y = 0\\)",
+   "\\(x^{2} + y^{2} - 4y + 1 = 0\\)",
+   "\\(x^{2} + y^{2} - 2x - 4y = 0\\)",
+   "\\(x^{2} + y^{2} - 2x - 4y + 1 = 0\\)"
+  ],
+  "a": "D",
+  "f": ""
+ },
+ "AL-11M11-O1-71": {
+  "t": "MCQ",
+  "q": "The magnitude of the gradient of the tangent at an extremity of a latus rectum of the hyperbola \\(\\frac{x^{2}}{a^{2}}-\\frac{y^{2}}{b^{2}}=1\\) is equal to (where \\(e\\) is the eccentricity of the hyperbola):",
+  "o": [
+   "\\(be\\)",
+   "\\(e\\)",
+   "\\(ab\\)",
+   "\\(ae\\)"
+  ],
+  "a": "B",
+  "f": ""
+ },
+ "AL-11M11-O1-72": {
+  "t": "MCQ",
+  "q": "The number of possible tangents which can be drawn to the curve \\(4x^{2}-9y^{2}=36\\) and which are perpendicular to the straight line \\(5x+2y-10=0\\) is:",
+  "o": [
+   "\\(0\\)",
+   "\\(1\\)",
+   "\\(2\\)",
+   "\\(4\\)"
+  ],
+  "a": "A",
+  "f": ""
+ },
+ "AL-11M11-O1-73": {
+  "t": "MCQ",
+  "q": "The locus of the point of intersection of the tangents at the points with eccentric angles \\(\\phi\\) and \\(\\frac{\\pi}{2}-\\phi\\) on the hyperbola \\(\\frac{x^{2}}{a^{2}}-\\frac{y^{2}}{b^{2}}=1\\) is:",
+  "o": [
+   "\\(x = a\\)",
+   "\\(y = b\\)",
+   "\\(x = ab\\)",
+   "\\(y = ab\\)"
+  ],
+  "a": "B",
+  "f": ""
+ },
+ "AL-11M11-O1-75": {
+  "t": "MCQ",
+  "q": "A tangent to the ellipse \\(\\frac{x^{2}}{9}+\\frac{y^{2}}{4}=1\\) with centre \\(C\\) meets its director circle at \\(P\\) and \\(Q\\). Then the product of the slopes of \\(CP\\) and \\(CQ\\) is:",
+  "o": [
+   "\\(\\frac{9}{4}\\)",
+   "\\(-\\frac{4}{9}\\)",
+   "\\(\\frac{2}{9}\\)",
+   "\\(-\\frac{1}{4}\\)"
+  ],
+  "a": "B",
+  "f": ""
+ },
+ "AL-11M11-O1-76": {
+  "t": "MCQ",
+  "q": "The asymptotes of the hyperbola \\(\\frac{x^{2}}{a^{2}}-\\frac{y^{2}}{b^{2}}=1\\) form with any tangent to the hyperbola a triangle whose area is \\(a^{2}\\tan\\lambda\\) in magnitude. Then its eccentricity is:",
+  "o": [
+   "\\(\\sec\\lambda\\)",
+   "\\(\\operatorname{cosec}\\lambda\\)",
+   "\\(\\sec 2\\lambda\\)",
+   "\\(\\operatorname{cosec} 2\\lambda\\)"
+  ],
+  "a": "A",
+  "f": ""
+ },
+ "AL-11M11-O1-77": {
+  "t": "MCQ",
+  "q": "In which of the following cases can the maximum number of normals be drawn from a point \\(P\\) lying in the same plane?",
+  "o": [
+   "circle",
+   "parabola",
+   "ellipse",
+   "hyperbola"
+  ],
+  "a": "A",
+  "f": ""
+ },
+ "AL-11M11-O1-79": {
+  "t": "MCQ",
+  "q": "With one focus of the hyperbola \\(\\frac{x^{2}}{9}-\\frac{y^{2}}{16}=1\\) as the centre, a circle is drawn which is tangent to the hyperbola with no part of the circle being outside the hyperbola. The radius of the circle is:",
+  "o": [
+   "less than \\(2\\)",
+   "\\(2\\)",
+   "\\(\\frac{11}{3}\\)",
+   "None of these"
+  ],
+  "a": "B",
+  "f": ""
+ },
+ "AL-11M11-O1-8": {
+  "t": "MCQ",
+  "q": "If a focal chord of \\(y^{2}=4x\\) makes an angle \\(\\alpha\\), \\(\\alpha\\in\\left(0,\\frac{\\pi}{4}\\right]\\), with the positive direction of the \\(x\\)-axis, then the minimum length of this focal chord is:",
+  "o": [
+   "\\(2\\sqrt{2}\\)",
+   "\\(4\\sqrt{2}\\)",
+   "\\(8\\)",
+   "\\(16\\)"
+  ],
+  "a": "C",
+  "f": ""
+ },
+ "AL-11M11-O1-80": {
+  "t": "MCQ",
+  "q": "If the normal to the rectangular hyperbola \\(xy=c^{2}\\) at the point \\(t\\) meets the curve again at \\(t_{1}\\), then \\(t^{3}t_{1}\\) has the value equal to:",
+  "o": [
+   "\\(1\\)",
+   "\\(-1\\)",
+   "\\(0\\)",
+   "None of these"
+  ],
+  "a": "B",
+  "f": ""
+ },
+ "AL-11M11-O1-81": {
+  "t": "MCQ",
+  "q": "The number of common tangents with finite slope to the curves \\(xy=c^{2}\\) and \\(y^{2}=4ax\\) is:",
+  "o": [
+   "\\(0\\)",
+   "\\(1\\)",
+   "\\(2\\)",
+   "\\(4\\)"
+  ],
+  "a": "B",
+  "f": ""
+ },
+ "AL-11M11-O1-83": {
+  "t": "MCQ",
+  "q": "Let \\(F_{1},F_{2}\\) be the foci of the hyperbola \\(\\frac{x^{2}}{16}-\\frac{y^{2}}{9}=1\\) and \\(F_{3},F_{4}\\) be the foci of its conjugate hyperbola. If \\(e_{H}\\) and \\(e_{C}\\) are their eccentricities respectively, then the statement which holds true is:",
+  "o": [
+   "The equations of their asymptotes are different.",
+   "\\(e_{H}>e_{C}\\)",
+   "The area of the quadrilateral formed by their foci is \\(50\\) square units.",
+   "Their auxiliary circles have the same equation."
+  ],
+  "a": "C",
+  "f": ""
+ },
+ "AL-11M11-O1-84": {
+  "t": "MCQ",
+  "q": "\\(AB\\) is a double ordinate of the hyperbola \\(\\frac{x^{2}}{a^{2}}-\\frac{y^{2}}{b^{2}}=1\\) such that \\(\\triangle AOB\\) (where \\(O\\) is the origin) is an equilateral triangle. Then the eccentricity \\(e\\) of the hyperbola satisfies:",
+  "o": [
+   "\\(e > \\sqrt{3}\\)",
+   "\\(1 < e < \\frac{2}{\\sqrt{3}}\\)",
+   "\\(e = \\frac{2}{\\sqrt{3}}\\)",
+   "\\(e > \\frac{2}{\\sqrt{3}}\\)"
+  ],
+  "a": "D",
+  "f": ""
+ },
+ "AL-11M11-O1-86": {
+  "t": "MCQ",
+  "q": "Let the major axis of a standard ellipse be equal to the transverse axis of a standard hyperbola, and let their director circles have radii equal to \\(2R\\) and \\(R\\) respectively. If \\(e_{1}\\) and \\(e_{2}\\) are the eccentricities of the ellipse and the hyperbola respectively, then the correct relation is:",
+  "o": [
+   "\\(4e_{1}^{2} - e_{2}^{2} = 6\\)",
+   "\\(e_{1}^{2} - 4e_{2}^{2} = 2\\)",
+   "\\(4e_{2}^{2} - e_{1}^{2} = 6\\)",
+   "\\(2e_{1}^{2} - e_{2}^{2} = 4\\)"
+  ],
+  "a": "C",
+  "f": ""
+ },
+ "AL-11M11-O1-88": {
+  "t": "MCQ",
+  "q": "The chord \\(PQ\\) of the rectangular hyperbola \\(xy=a^{2}\\) meets the axis of \\(x\\) at \\(A\\). If \\(C\\) is the midpoint of \\(PQ\\) and \\(O\\) is the origin, then \\(\\triangle ACO\\) is:",
+  "o": [
+   "equilateral",
+   "isosceles",
+   "right-angled",
+   "right isosceles"
+  ],
+  "a": "B",
+  "f": ""
+ },
+ "AL-11M11-O1-9": {
+  "t": "MCQ",
+  "q": "A parabola \\(y=ax^{2}+bx+c\\) crosses the \\(x\\)-axis at \\((\\alpha,0)\\) and \\((\\beta,0)\\), both to the right of the origin. A circle also passes through these two points. The length of a tangent from the origin to the circle is:",
+  "o": [
+   "\\(\\sqrt{\\frac{bc}{a}}\\)",
+   "\\(ac^{2}\\)",
+   "\\(\\frac{b}{a}\\)",
+   "\\(\\sqrt{\\frac{c}{a}}\\)"
+  ],
+  "a": "D",
+  "f": ""
+ },
+ "AL-11M11-O2-1": {
+  "t": "MSQ",
+  "q": "The locus of the midpoint of the focal radii of a variable point moving on the parabola \\(y^{2}=8x\\) is a parabola whose:",
+  "o": [
+   "latus rectum is half the latus rectum of the original parabola",
+   "vertex is \\((1,0)\\)",
+   "directrix is the \\(y\\)-axis",
+   "focus has the coordinates \\((2,0)\\)"
+  ],
+  "a": "A,B,C,D",
+  "f": ""
+ },
+ "AL-11M11-O2-14": {
+  "t": "MSQ",
+  "q": "A subset of the complete set of values of \\(m\\) for which a chord of slope \\(m\\) of the circle \\(x^{2}+y^{2}=4\\) touches the parabola \\(y^{2}=4x\\) can be:",
+  "o": [
+   "\\(\\left(-\\infty,-\\sqrt{\\frac{\\sqrt{2} - 1}{2}} \\right)\\)",
+   "\\(\\left( 0,\\frac{1}{2} \\right)\\)",
+   "\\(\\left( \\sqrt{\\frac{\\sqrt{2} - 1}{2}},\\infty \\right)\\)",
+   "\\(\\left(-\\frac{1}{2},0 \\right)\\)"
+  ],
+  "a": "A,C",
+  "f": ""
+ },
+ "AL-11M11-O2-16": {
+  "t": "MSQ",
+  "q": "The equation of the ellipse (with the coordinate axes as its axes) whose minor axis is equal to the distance between its foci and whose latus rectum is \\(10\\) is:",
+  "o": [
+   "\\(2x^{2}+y^{2}=100\\)",
+   "\\(x^{2}+2y^{2}=100\\)",
+   "\\(2x^{2}+3y^{2}=80\\)",
+   "None of these"
+  ],
+  "a": "A,B",
+  "f": ""
+ },
+ "AL-11M11-O2-18": {
+  "t": "MSQ",
+  "q": "Let \\(A(\\alpha)\\) and \\(B(\\beta)\\) be the extremities of a chord of an ellipse. If the slope of \\(AB\\) is equal to the slope of the tangent at a point \\(C(\\theta)\\) on the ellipse, then the value of \\(\\theta\\) is:",
+  "o": [
+   "\\(\\frac{\\alpha + \\beta}{2}\\)",
+   "\\(\\frac{\\alpha - \\beta}{2}\\)",
+   "\\(\\frac{\\alpha + \\beta}{2} + \\pi\\)",
+   "\\(\\frac{\\alpha - \\beta}{2} - \\pi\\)"
+  ],
+  "a": "A,C",
+  "f": ""
+ },
+ "AL-11M11-O2-19": {
+  "t": "MSQ",
+  "q": "Let \\(F_{1}\\) and \\(F_{2}\\) be the two foci of an ellipse, and \\(PT\\) and \\(PN\\) be the tangent and the normal respectively to the ellipse at the point \\(P\\). Then:",
+  "o": [
+   "\\(PN\\) bisects \\(\\angle F_{1}PF_{2}\\)",
+   "\\(PT\\) bisects \\(\\angle F_{1}PF_{2}\\)",
+   "\\(PT\\) bisects the angle \\((180^{\\circ}-\\angle F_{1}PF_{2})\\)",
+   "None of these"
+  ],
+  "a": "A,C",
+  "f": ""
+ },
+ "AL-11M11-O2-2": {
+  "t": "MSQ",
+  "q": "Consider a circle with its centre at the focus of the parabola \\(y^{2}=2px\\) such that it touches the directrix of the parabola. Then a point of intersection of the circle and the parabola is:",
+  "o": [
+   "\\(\\left( \\frac{p}{2},p \\right)\\)",
+   "\\(\\left( \\frac{p}{2},-p \\right)\\)",
+   "\\(\\left(-\\frac{p}{2},p \\right)\\)",
+   "\\(\\left(-\\frac{p}{2},-p \\right)\\)"
+  ],
+  "a": "A,B",
+  "f": ""
+ },
+ "AL-11M11-O2-20": {
+  "t": "MSQ",
+  "q": "If \\(\\ell_{1}\\) is the common tangent in the first quadrant to the circle \\(x^{2}+y^{2}=16\\) and the ellipse \\(\\frac{x^{2}}{25}+\\frac{y^{2}}{4}=1\\), and \\(\\lambda_{1}\\) is the length of the intercept of this common tangent between the coordinate axes, then:",
+  "o": [
+   "\\(\\lambda_{1}=\\frac{14}{\\sqrt{3}}\\)",
+   "the equation of \\(\\ell_{1}\\) is \\(2x+\\sqrt{3}y=4\\sqrt{7}\\)",
+   "\\(\\lambda_{1}=\\frac{4}{\\sqrt{3}}\\)",
+   "the equation of \\(\\ell_{1}\\) is \\(x+\\sqrt{3}y=4\\sqrt{7}\\)"
+  ],
+  "a": "A,B",
+  "f": ""
+ },
+ "AL-11M11-O2-21": {
+  "t": "MSQ",
+  "q": "If the latus rectum of the ellipse \\(\\frac{x^{2}}{16}+\\frac{y^{2}}{b^{2}}=1\\) \\((0<b<4)\\) subtends an angle \\(2\\theta\\) at the farthest vertex such that \\(\\cosec\\theta=\\sqrt{5}\\), then:",
+  "o": [
+   "\\(e=\\frac{1}{2}\\)",
+   "no such ellipse exists",
+   "\\(b=2\\sqrt{3}\\)",
+   "the area of the triangle formed by the latus rectum and the nearest vertex is \\(6\\) square units"
+  ],
+  "a": "A,C,D",
+  "f": ""
+ },
+ "AL-11M11-O2-29": {
+  "t": "MSQ",
+  "q": "If the length of the perpendicular drawn from the origin to any normal of the ellipse \\(\\frac{x^{2}}{16}+\\frac{y^{2}}{25}=1\\) is \\(\\ell\\), then \\(\\ell\\) cannot be:",
+  "o": [
+   "\\(4\\)",
+   "\\(\\frac{5}{2}\\)",
+   "\\(\\frac{1}{2}\\)",
+   "\\(\\frac{2}{3}\\)"
+  ],
+  "a": "A,B",
+  "f": ""
+ },
+ "AL-11M11-O2-3": {
+  "t": "MSQ",
+  "q": "The straight line \\(x+y=1\\) touches the parabola:",
+  "o": [
+   "\\(x^{2} + 4y = 0\\)",
+   "\\(x^{2} - x + y = 0\\)",
+   "\\(4x^{2} - 3x + y = 0\\)",
+   "\\(x^{2} - 2x + 2y = 0\\)"
+  ],
+  "a": "A,B,C",
+  "f": ""
+ },
+ "AL-11M11-O2-31": {
+  "t": "MSQ",
+  "q": "If a number of ellipses (whose axes are the \\(x\\)-axis and the \\(y\\)-axis) are described having the same major axis \\(2a\\) but a variable minor axis, then the tangents at the ends of their latera recta pass through fixed points which can be:",
+  "o": [
+   "\\((0,a)\\)",
+   "\\((0,0)\\)",
+   "\\((0,-a)\\)",
+   "\\((a,a)\\)"
+  ],
+  "a": "A,C",
+  "f": ""
+ },
+ "AL-11M11-O2-33": {
+  "t": "MSQ",
+  "q": "Two lines are drawn from the point \\(P(\\alpha,\\beta)\\) which touch \\(y^{2}=8x\\) at \\(A\\), \\(B\\) and touch \\(\\frac{x^{2}}{4}+\\frac{y^{2}}{6}=1\\) at \\(C\\), \\(D\\). Then:",
+  "o": [
+   "\\(\\alpha+\\beta=-4\\)",
+   "\\(\\alpha\\beta=4\\)",
+   "the area of the triangle \\(PAB\\) is \\(128\\sqrt{2}\\)",
+   "the area of the triangle \\(PAB\\) is \\(32\\sqrt{2}\\)"
+  ],
+  "a": "A,D",
+  "f": ""
+ },
+ "AL-11M11-O2-34": {
+  "t": "MSQ",
+  "q": "Let \\(LMNP\\) be a rectangle (which is not a square) inscribed in the ellipse as shown in the figure. Let \\(\\lambda\\) denote the number of ways in which we can select four points out of \\(A,A',B,B',L,M,N\\) and \\(P\\) such that the normals at these four points are concurrent. Then \\(\\lambda\\) is less than or equal to:\n{{figure}}",
+  "o": [
+   "\\(5\\)",
+   "\\(6\\)",
+   "\\(7\\)",
+   "\\(4\\)"
+  ],
+  "a": "A,B,C",
+  "f": [
+   "c6ab33d99386.svg",
+   250,
+   199
+  ]
+ },
+ "AL-11M11-O2-35": {
+  "t": "MSQ",
+  "q": "Let \\(P(r,s)\\) \\((r<0)\\) be a variable point on the ellipse \\(C_{1}:\\frac{x^{2}}{16}+\\frac{y^{2}}{9}=1\\). \\(PA\\) and \\(PB\\) are two tangents to the parabola \\(C_{2}:y^{2}-4x=0\\), where \\(A\\) and \\(B\\) are the points of contact. Then:",
+  "o": [
+   "the number of common tangents of the curves \\(C_{1}\\) and \\(C_{2}\\) is \\(4\\)",
+   "the minimum integral value of \\(r+s\\) is \\(-5\\)",
+   "the midpoint of the chord \\(AB\\) lies on the curve \\(\\frac{(y^{2}-2x)^{2}}{64}+\\frac{y^{2}}{9}=1\\)",
+   "the midpoint of the chord \\(AB\\) lies on the curve \\(\\frac{(y^{2}-2x)^{2}}{64}+\\frac{x^{2}}{9}=1\\)"
+  ],
+  "a": "B,C",
+  "f": ""
+ },
+ "AL-11M11-O2-38": {
+  "t": "MSQ",
+  "q": "The tangent to the hyperbola \\(x^{2}-3y^{2}=3\\) at the point \\((\\sqrt{3},0)\\), when associated with the two asymptotes, constitutes:",
+  "o": [
+   "an isosceles triangle which is not equilateral",
+   "an equilateral triangle",
+   "a triangle whose area is \\(\\sqrt{3}\\) square units",
+   "a right-angled isosceles triangle"
+  ],
+  "a": "B,C",
+  "f": ""
+ },
+ "AL-11M11-O2-39": {
+  "t": "MSQ",
+  "q": "If a latus rectum of a hyperbola subtends a right angle at the other focus of the hyperbola, then its eccentricity is equal to:",
+  "o": [
+   "\\(\\sqrt{2}-1\\)",
+   "\\(\\tan\\frac{\\pi}{8}\\)",
+   "\\(\\cot\\frac{\\pi}{8}\\)",
+   "\\(\\frac{1}{\\sqrt{2}-1}\\)"
+  ],
+  "a": "C,D",
+  "f": ""
+ },
+ "AL-11M11-O2-4": {
+  "t": "MSQ",
+  "q": "\\(P\\) is a point on the parabola \\(y^{2}=4ax\\) \\((a>0)\\) whose vertex is \\(A\\). \\(PA\\) is produced to meet the directrix at \\(D\\), and \\(M\\) is the foot of the perpendicular from \\(P\\) on the directrix. If a circle is described on \\(MD\\) as a diameter, then it intersects the \\(x\\)-axis at a point whose coordinates are:",
+  "o": [
+   "\\((-3a,0)\\)",
+   "\\((-a,0)\\)",
+   "\\((-2a,0)\\)",
+   "\\((a,0)\\)"
+  ],
+  "a": "A,D",
+  "f": ""
+ },
+ "AL-11M11-O2-41": {
+  "t": "MSQ",
+  "q": "Which of the following equations in parametric form can represent a hyperbola, where \\(t\\) is a parameter?",
+  "o": [
+   "\\(x=\\frac{a}{2}\\left(t+\\frac{1}{t}\\right)\\) and \\(y=\\frac{b}{2}\\left(t-\\frac{1}{t}\\right)\\)",
+   "\\(\\frac{tx}{a}-\\frac{y}{b}+t=0\\) and \\(\\frac{x}{a}+\\frac{ty}{b}-1=0\\)",
+   "\\(x=e^{t}+e^{-t}\\) and \\(y=e^{t}-e^{-t}\\)",
+   "\\(x^{2}-6=2\\cos t\\) and \\(y^{2}+2=4\\cos^{2}\\frac{t}{2}\\)"
+  ],
+  "a": "A,C,D",
+  "f": ""
+ },
+ "AL-11M11-O2-43": {
+  "t": "MSQ",
+  "q": "The hyperbola \\(\\frac{x^{2}}{a^{2}}-\\frac{y^{2}}{3}=1\\) of eccentricity \\(e\\) is confocal with the ellipse \\(\\frac{x^{2}}{8}+\\frac{y^{2}}{4}=1\\). Let \\(A\\), \\(B\\), \\(C\\) and \\(D\\) be the points of intersection of the hyperbola and the ellipse. Then:",
+  "o": [
+   "\\(e=\\frac{5}{2}\\)",
+   "\\(e=2\\)",
+   "\\(A\\), \\(B\\), \\(C\\) and \\(D\\) are concyclic points",
+   "the number of common tangents of the hyperbola and the ellipse is \\(2\\)"
+  ],
+  "a": "B,C",
+  "f": ""
+ },
+ "AL-11M11-O2-45": {
+  "t": "MSQ",
+  "q": "If the eccentricity of the ellipse \\(\\frac{x^{2}}{(\\ln a)^{2}}+\\frac{y^{2}}{(\\ln b)^{2}}=1\\) \\((a>b>1)\\) is \\(\\frac{1}{\\sqrt{2}}\\) and \\(e\\) is the eccentricity of the hyperbola \\(\\frac{x^{2}}{(\\log_{b}a)^{2}}-y^{2}=1\\), then \\(e^{2}\\) is greater than:",
+  "o": [
+   "\\(\\frac{3}{2}\\)",
+   "\\(\\frac{1}{2}\\)",
+   "\\(\\frac{2}{3}\\)",
+   "\\(\\frac{5}{4}\\)"
+  ],
+  "a": "B,C,D",
+  "f": ""
+ },
+ "AL-11M11-O2-52": {
+  "t": "MSQ",
+  "q": "If the equation of a hyperbola is given as \\(\\left|\\sqrt{(x-3)^{2}+(y-3)^{2}}-\\sqrt{(x-1)^{2}+(y-1)^{2}}\\right|=2\\), then:",
+  "o": [
+   "the given hyperbola is a rectangular hyperbola",
+   "the distance between the two directrices is \\(\\sqrt{2}\\)",
+   "the centre of the hyperbola lies on the line \\(y=x\\)",
+   "the asymptotes are inclined at an angle of \\(45^{\\circ}\\) with each other"
+  ],
+  "a": "A,B,C",
+  "f": ""
+ },
+ "AL-11M11-O2-53": {
+  "t": "MSQ",
+  "q": "Let the variable line \\(y=kx+h\\) be a tangent to the hyperbola \\(\\frac{x^{2}}{4}-\\frac{y^{2}}{9}=1\\). If the locus of \\(P(h,k)\\) is a conic, then which of the following is/are true?",
+  "o": [
+   "the foci of the conic lie on the \\(y\\)-axis",
+   "the eccentricity of the conic is greater than the eccentricity of the given hyperbola",
+   "the centre of the conic is at the origin",
+   "the conic is an ellipse"
+  ],
+  "a": "A,B,C",
+  "f": ""
+ },
+ "AL-11M11-O2-54": {
+  "t": "MSQ",
+  "q": "If the ellipse \\(x^{2}+2y^{2}=4\\) touches the hyperbola \\(xy=c\\) at the points \\(P\\) and \\(Q\\), then:",
+  "o": [
+   "\\(c\\) is a rational number",
+   "\\(O\\), \\(P\\) and \\(Q\\) are collinear points (where \\(O\\) is the origin)",
+   "the length of \\(PQ\\) is \\(2\\sqrt{3}\\)",
+   "the length of \\(PQ\\) is \\(2\\sqrt{2}\\)"
+  ],
+  "a": "B,C",
+  "f": ""
+ },
+ "AL-11M11-O2-55": {
+  "t": "MSQ",
+  "q": "If \\((3,4)\\) and \\((8,6)\\) are the foci of a conic passing through the origin, then the eccentricity of the conic is:",
+  "o": [
+   "\\(\\frac{\\sqrt{29}}{16}\\)",
+   "\\(\\frac{\\sqrt{29}}{15}\\)",
+   "\\(\\frac{\\sqrt{29}}{12}\\)",
+   "\\(\\frac{\\sqrt{29}}{5}\\)"
+  ],
+  "a": "B,D",
+  "f": ""
+ },
+ "AL-11M11-O2-7": {
+  "t": "MSQ",
+  "q": "\\(TP\\) and \\(TQ\\) are tangents to the parabola \\(y^{2}=4x\\) and the normals at \\(P\\) and \\(Q\\) intersect at a point \\(R\\) on the curve. The locus of the centre of the circle circumscribing \\(\\triangle TPQ\\) is a parabola whose:",
+  "o": [
+   "vertex is \\((1,0)\\)",
+   "foot of the directrix is \\(\\left(\\frac{7}{8},0\\right)\\)",
+   "length of the latus rectum is \\(\\frac{1}{4}\\)",
+   "focus is \\(\\left(\\frac{9}{8},0\\right)\\)"
+  ],
+  "a": "A,B,D",
+  "f": ""
+ },
+ "AL-11M11-O2-9": {
+  "t": "MSQ",
+  "q": "Let \\(A\\) be the vertex and \\(L\\) be the length of the latus rectum of the parabola \\(y^{2}-2y-4x-7=0\\). The equation of the parabola with \\(A\\) as the vertex, \\(2L\\) as the length of the latus rectum and the axis at right angles to that of the given curve is:",
+  "o": [
+   "\\(x^{2} + 4x + 8y - 4 = 0\\)",
+   "\\(x^{2} + 4x - 8y + 12 = 0\\)",
+   "\\(x^{2} + 4x + 8y + 12 = 0\\)",
+   "\\(x^{2} + 8x - 4y + 8 = 0\\)"
+  ],
+  "a": "A,B",
+  "f": ""
+ },
+ "AL-11M11-O3-1": {
+  "t": "Comprehension",
+  "q": "Para: Tangents are drawn to the parabola \\(y^{2}=4x\\) from the point \\(P(6,5)\\) to touch the parabola at \\(Q\\) and \\(R\\). \\(C_{1}\\) is a circle which touches the parabola at \\(Q\\) and \\(C_{2}\\) is a circle which touches the parabola at \\(R\\). Both the circles \\(C_{1}\\) and \\(C_{2}\\) pass through the focus of the parabola.\nThe area of \\(\\triangle PQR\\) equals:",
+  "o": [
+   "\\(\\frac{1}{2}\\)",
+   "\\(1\\)",
+   "\\(2\\)",
+   "\\(\\frac{1}{4}\\)"
+  ],
+  "a": "A",
+  "f": ""
+ },
+ "AL-11M11-O3-10": {
+  "t": "Matching",
+  "q": "\\(AB\\) is a chord of the parabola \\(y^{2}=4ax\\) joining \\(A(at_{1}^{2},2at_{1})\\) and \\(B(at_{2}^{2},2at_{2})\\). Match Column-I with Column-II:\nColumn I:\n(1) \\(AB\\) is a normal chord (normal at \\(A\\))\n(2) \\(AB\\) is a focal chord\n(3) \\(AB\\) subtends \\(90^{\\circ}\\) at \\((0,0)\\)\n(4) \\(AB\\) is inclined at \\(45^{\\circ}\\) to the axis of the parabola\nColumn II:\n(p) \\(t_{2}=-t_{1}+2\\)\n(q) \\(t_{2}=-\\frac{4}{t_{1}}\\)\n(r) \\(t_{2}=-\\frac{1}{t_{1}}\\)\n(s) \\(t_{2}=-t_{1}-\\frac{2}{t_{1}}\\)",
+  "o": [
+   "(1) - (s), (2) - (r), (3) - (r), (4) - (p)",
+   "(1) - (s), (2) - (r), (3) - (q), (4) - (p)",
+   "(1) - (s), (2) - (q), (3) - (r), (4) - (p)",
+   "(1) - (r), (2) - (p), (3) - (q), (4) - (s)"
+  ],
+  "a": "B",
+  "f": ""
+ },
+ "AL-11M11-O3-25": {
+  "t": "MSQ",
+  "q": "Para: Consider the conic \\(C:\\frac{x^{2}}{16}+\\frac{y^{2}}{12}=1\\).\nThe equation(s) of a parabola having a common latus rectum with the conic \\(C\\) is/are:",
+  "o": [
+   "\\(y^{2} - 6x + 3 = 0\\)",
+   "\\(y^{2} + 6x - 21 = 0\\)",
+   "\\(y^{2} - 6x - 21 = 0\\)",
+   "\\(y^{2} + 6x + 3 = 0\\)"
+  ],
+  "a": "A,B,C,D",
+  "f": ""
+ },
+ "AL-11M11-O3-26": {
+  "t": "MSQ",
+  "q": "Para: Consider the conic \\(C:\\frac{x^{2}}{16}+\\frac{y^{2}}{12}=1\\).\nIf a hyperbola passes through the extremities of the minor axis of the conic \\(C\\), its transverse and conjugate axes coincide with the minor and major axes of the conic \\(C\\) respectively, and the product of the eccentricities of the hyperbola and the conic \\(C\\) is \\(1\\), then:",
+  "o": [
+   "the equation of the hyperbola is \\(\\frac{x^{2}}{36}-\\frac{y^{2}}{12}=-1\\)",
+   "the equation of the hyperbola is \\(\\frac{x^{2}}{9}-\\frac{y^{2}}{3}=-1\\)",
+   "a focus of the hyperbola is \\((0,2\\sqrt{3})\\)",
+   "a focus of the hyperbola is \\((0,-4\\sqrt{3})\\)"
+  ],
+  "a": "A,D",
+  "f": ""
+ },
+ "AL-11M11-O3-28": {
+  "t": "Numerical",
+  "q": "Para: The graph of the conic \\(x^{2}-(y-1)^{2}=1\\) has one tangent line with positive slope that passes through the origin, the point of tangency being \\((a,b)\\).\nThe length of the latus rectum of the conic is:",
+  "o": [],
+  "a": "2",
+  "f": ""
+ },
+ "AL-11M11-O3-3": {
+  "t": "Comprehension",
+  "q": "Para: Tangents are drawn to the parabola \\(y^{2}=4x\\) from the point \\(P(6,5)\\) to touch the parabola at \\(Q\\) and \\(R\\). \\(C_{1}\\) is a circle which touches the parabola at \\(Q\\) and \\(C_{2}\\) is a circle which touches the parabola at \\(R\\). Both the circles \\(C_{1}\\) and \\(C_{2}\\) pass through the focus of the parabola.\nThe common chord of the circles \\(C_{1}\\) and \\(C_{2}\\) passes through the:",
+  "o": [
+   "incentre of \\(\\triangle PQR\\)",
+   "circumcentre of \\(\\triangle PQR\\)",
+   "centroid of \\(\\triangle PQR\\)",
+   "orthocentre of \\(\\triangle PQR\\)"
+  ],
+  "a": "C",
+  "f": ""
+ },
+ "AL-11M11-O3-5": {
+  "t": "MSQ",
+  "q": "Para: Consider the three lines: the \\(y\\)-axis, \\(y=2\\) and \\(\\ell x+my=1\\), where \\((\\ell,m)\\) lies on \\(y^{2}=4x\\). The locus of the circumcentre of the triangle formed by these lines is a parabola.\nThe area (in square units) of the triangle formed by the vertex and the end points of the latus rectum of this parabola is:",
+  "o": [
+   "\\(\\frac{1}{2^{8}}\\)",
+   "\\(\\frac{1}{2^{9}}\\)",
+   "\\(\\frac{1}{2^{10}}\\)",
+   "the reciprocal of the total number of subsets of a set containing \\(9\\) elements"
+  ],
+  "a": "B,D",
+  "f": ""
+ },
+ "AL-11M11-O3-7": {
+  "t": "Numerical",
+  "q": "Para: The normal at any point \\(P\\) to the parabola \\(y^{2}=8x\\) makes an angle \\(\\theta\\in\\left(0,\\frac{\\pi}{4}\\right]\\) with the positive direction of the \\(x\\)-axis.\nIf the maximum distance of the point \\(P\\) from the origin is \\(2\\sqrt{\\lambda}\\), then \\(\\lambda\\) is:",
+  "o": [],
+  "a": "5",
+  "f": ""
+ },
+ "AL-11M11-O4-1": {
+  "t": "Numerical",
+  "q": "If \\((a^{2},a-2)\\) is a point in the interior of the region of the parabola \\(y^{2}=2x\\) bounded by the chord joining the points \\((2,2)\\) and \\((8,-4)\\), then the number of all possible integral values of \\(a\\) is:",
+  "o": [],
+  "a": "1",
+  "f": ""
+ },
+ "AL-11M11-O4-10": {
+  "t": "Numerical",
+  "q": "Through the vertex \\(O\\) of the parabola \\(y^{2}=8x\\), a perpendicular is drawn to any tangent, meeting it at \\(P\\) and the parabola at \\(Q\\). Then the value of \\(\\frac{OP \\cdot OQ}{10}\\) is:",
+  "o": [],
+  "a": "1.6",
+  "f": ""
+ },
+ "AL-11M11-O4-13": {
+  "t": "Numerical",
+  "q": "A rectangle \\(ABCD\\) has area \\(200\\). An ellipse with area \\(200\\pi\\) passes through \\(A\\) and \\(C\\) and has its foci at \\(B\\) and \\(D\\). Find the perimeter of the rectangle.",
+  "o": [],
+  "a": "80",
+  "f": ""
+ },
+ "AL-11M11-O4-17": {
+  "t": "Numerical",
+  "q": "The tangent and the normal to the ellipse \\(x^{2}+4y^{2}=4\\) at a point \\(P(\\theta)\\) on it meet the major axis at \\(Q\\) and \\(R\\) respectively. If \\(QR=2\\) and the eccentric angle \\(\\theta\\) of \\(P\\) is given by \\(\\theta=\\pm\\cos^{-1}\\left(\\frac{a}{b}\\right)\\), where \\(a\\) and \\(b\\) are relatively prime positive integers, then the value of \\(\\frac{2b}{a}\\) is equal to:",
+  "o": [],
+  "a": "3",
+  "f": ""
+ },
+ "AL-11M11-O4-18": {
+  "t": "Numerical",
+  "q": "If \\(x,y\\in\\mathbb{R}\\) satisfy the equation \\(\\frac{(x-4)^{2}}{4}+\\frac{y^{2}}{9}=1\\), then the difference between the largest and the smallest value of the expression \\(\\frac{x^{2}}{4}+\\frac{y^{2}}{9}\\) is:",
+  "o": [],
+  "a": "8",
+  "f": ""
+ },
+ "AL-11M11-O4-2": {
+  "t": "Numerical",
+  "q": "The number of integral values of \\(a\\) for which the point \\((-2a,a+1)\\) is an interior point of the smaller region bounded by the circle \\(x^{2}+y^{2}=4\\) and the parabola \\(y^{2}=4x\\) is:",
+  "o": [],
+  "a": "0",
+  "f": ""
+ },
+ "AL-11M11-O4-20": {
+  "t": "Numerical",
+  "q": "\\(S_{1}\\) and \\(S_{2}\\) are the foci of an ellipse whose major axis has length \\(10\\) units, and \\(P\\) is any point on the ellipse such that the perimeter of the triangle \\(PS_{1}S_{2}\\) is \\(15\\). Then the eccentricity of the ellipse is:",
+  "o": [],
+  "a": "0.5",
+  "f": ""
+ },
+ "AL-11M11-O4-23": {
+  "t": "Numerical",
+  "q": "Tangents to the hyperbola \\(x^{2}-9y^{2}=9\\) are drawn from \\((3,2)\\). Find the area (in square units) of the triangle that these tangents form with their chord of contact.",
+  "o": [],
+  "a": "8",
+  "f": ""
+ },
+ "AL-11M11-O4-25": {
+  "t": "Numerical",
+  "q": "From the centre \\(C\\) of the hyperbola \\(x^{2}-y^{2}=9\\), \\(CM\\) is drawn perpendicular to the tangent at any point of the curve, meeting the tangent at \\(M\\) and the curve at \\(N\\). Find the value of the product \\((CM)(CN)\\).",
+  "o": [],
+  "a": "9",
+  "f": ""
+ },
+ "AL-11M11-O4-26": {
+  "t": "Numerical",
+  "q": "A hyperbola has a directrix \\(2x+y=1\\), the corresponding focus \\((1,1)\\) and eccentricity \\(\\sqrt{3}\\). If the length of its latus rectum is \\(\\sqrt{\\frac{p}{q}}\\), where \\(p\\) and \\(q\\) are coprime natural numbers, then \\(p+q\\) is:",
+  "o": [],
+  "a": "53",
+  "f": ""
+ },
+ "AL-11M11-O4-27": {
+  "t": "Numerical",
+  "q": "The hyperbola \\(\\frac{x^{2}}{a^{2}}-\\frac{y^{2}}{b^{2}}=1\\) \\((a,b>0)\\) passes through the point of intersection of the lines \\(7x+13y-87=0\\) and \\(5x-8y+7=0\\), and its latus rectum is \\(\\frac{32\\sqrt{2}}{5}\\). Find the value of \\(2a^{2}+b^{2}\\).",
+  "o": [],
+  "a": "41",
+  "f": ""
+ },
+ "AL-11M11-O4-3": {
+  "t": "Numerical",
+  "q": "A variable chord \\(PQ\\) of the parabola \\(y^{2}=4x\\) is drawn parallel to the line \\(y=x\\). If the parameters of the points \\(P\\) and \\(Q\\) on the parabola are \\(p\\) and \\(q\\) respectively, then \\(p+q\\) is equal to:",
+  "o": [],
+  "a": "2",
+  "f": ""
+ },
+ "AL-11M11-O4-4": {
+  "t": "Numerical",
+  "q": "A parabola whose axis is parallel to the \\(y\\)-axis and which passes through the points \\((0,4)\\), \\((1,9)\\) and \\((-2,6)\\) also passes through \\((2,\\alpha)\\). Then the value of \\(\\alpha\\) is:",
+  "o": [],
+  "a": "18",
+  "f": ""
+ },
+ "AL-11M11-O4-7": {
+  "t": "Numerical",
+  "q": "Points \\(A\\), \\(B\\) and \\(C\\) lie on the parabola \\(y^{2}=4ax\\). The tangents to the parabola at \\(A\\), \\(B\\) and \\(C\\), taken in pairs, intersect at the points \\(P\\), \\(Q\\) and \\(R\\). The ratio of the area of the triangle \\(PQR\\) to the area of the triangle \\(ABC\\) is:",
+  "o": [],
+  "a": "0.5",
+  "f": ""
+ },
+ "AL-11M9-DY10-7": {
+  "t": "MCQ",
+  "q": "The locus of the midpoint of the portion of \\(x\\cos\\alpha+y\\sin\\alpha=p\\) between the axes, where \\(p\\) is a constant, is:",
+  "o": [
+   "\\(x^{2} + y^{2} = \\frac{4}{p^{2}}\\)",
+   "\\(x^{2} + y^{2} = 4p^{2}\\)",
+   "\\(\\frac{1}{x^{2}} + \\frac{1}{y^{2}} = \\frac{2}{p^{2}}\\)",
+   "\\(\\frac{1}{x^{2}} + \\frac{1}{y^{2}} = \\frac{4}{p^{2}}\\)"
+  ],
+  "a": "D",
+  "f": ""
+ },
+ "AL-11M9-DY10-9": {
+  "t": "MCQ",
+  "q": "If the \\(x\\)-intercept of the line \\(y=mx+2\\) is greater than \\(\\frac{1}{2}\\), then the gradient of the line lies in the interval:",
+  "o": [
+   "\\((-1,0)\\)",
+   "\\(\\left(-\\frac{1}{4},0\\right)\\)",
+   "\\((-\\infty,-4)\\)",
+   "\\((-4,0)\\)"
+  ],
+  "a": "D",
+  "f": ""
+ },
+ "AL-11M9-DY11-3": {
+  "t": "Subjective",
+  "q": "Find the equation of the line which has positive \\(y\\)-intercept \\(4\\) units and is parallel to \\(2x-3y-7=0\\). Also find the point where it cuts the \\(x\\)-axis.",
+  "o": [],
+  "a": "\\(2x - 3y + 12 = 0\\); \\((-6,0)\\)",
+  "f": ""
+ },
+ "AL-11M9-DY12-1a": {
+  "t": "Numerical",
+  "q": "Find the distance between the parallel lines \\(3x + 4y = 13\\) and \\(3x + 4y = 3\\).",
+  "o": [],
+  "a": "2",
+  "f": ""
+ },
+ "AL-11M9-DY12-1b": {
+  "t": "Subjective",
+  "q": "Find the distance between the parallel lines \\(3x-4y+9=0\\) and \\(6x-8y-15=0\\).",
+  "o": [],
+  "a": "\\(\\frac{33}{10}\\)",
+  "f": ""
+ },
+ "AL-11M9-DY13-1": {
+  "t": "Subjective",
+  "q": "Examine the positions of the points \\((3,4)\\) and \\((2,-6)\\) with respect to the line \\(3x-4y=8\\).",
+  "o": [],
+  "a": "The points lie on opposite sides of the line.",
+  "f": ""
+ },
+ "AL-11M9-DY13-3": {
+  "t": "Subjective",
+  "q": "Find the equation of the line joining \\((2,-9)\\) and the point of intersection of \\(2x+5y-8=0\\) and \\(3x-4y-35=0\\).",
+  "o": [],
+  "a": "\\(x - y - 11 = 0\\)",
+  "f": ""
+ },
+ "AL-11M9-DY13-4": {
+  "t": "Numerical",
+  "q": "Find the value of \\(\\lambda\\) if the lines \\(3x-4y-13=0\\), \\(8x-11y-33=0\\) and \\(2x-3y+\\lambda=0\\) are concurrent.",
+  "o": [],
+  "a": "-7",
+  "f": ""
+ },
+ "AL-11M9-DY14-11": {
+  "t": "Numerical",
+  "q": "Let \\(P\\) be the point \\((3,2)\\). Let \\(Q\\) be the reflection of \\(P\\) about the \\(x\\)-axis, \\(R\\) the reflection of \\(Q\\) about the line \\(y=-x\\), and \\(S\\) the reflection of \\(R\\) through the origin. Find the area of the quadrilateral \\(PQRS\\).",
+  "o": [],
+  "a": "15",
+  "f": ""
+ },
+ "AL-11M9-DY14-7": {
+  "t": "MCQ",
+  "q": "A ray of light coming from the point \\((2,2\\sqrt{3})\\) is incident on the line \\(x=1\\) at the point \\(A\\), making an angle of \\(30^{\\circ}\\) with this line. The ray gets reflected at \\(A\\) and meets the \\(x\\)-axis at the point \\(B\\). Then the line \\(AB\\) passes through the point:",
+  "o": [
+   "\\(\\left( 3,-\\frac{1}{\\sqrt{3}} \\right)\\)",
+   "\\(\\left( 3,-\\sqrt{3} \\right)\\)",
+   "\\(\\left( 4,-\\frac{\\sqrt{3}}{2} \\right)\\)",
+   "\\(\\left( 4,-\\sqrt{3} \\right)\\)"
+  ],
+  "a": "B",
+  "f": ""
+ },
+ "AL-11M9-DY15-10": {
+  "t": "Subjective",
+  "q": "Consider the families of lines \\((x-y-6)+\\lambda(2x+y+3)=0\\) and \\((x+2y-4)+\\mu(3x-2y-4)=0\\). If a line of the first family is perpendicular to a line of the second family, find the locus of their point of intersection.",
+  "o": [],
+  "a": "\\(x^{2} + y^{2} - 3x + 4y - 3 = 0\\)",
+  "f": ""
+ },
+ "AL-11M9-DY15-11": {
+  "t": "Subjective",
+  "q": "Given \\(A(1,1)\\), \\(B(4,-2)\\) and \\(C(5,5)\\), find the equation of the perpendicular dropped from \\(C\\) to the interior bisector of \\(\\angle A\\).",
+  "o": [],
+  "a": "\\(x=5\\)",
+  "f": ""
+ },
+ "AL-11M9-DY15-2": {
+  "t": "Subjective",
+  "q": "Find the equations of the lines through the point of intersection of \\(4x-3y=1\\) and \\(2x-5y+3=0\\) and equally inclined to the coordinate axes.",
+  "o": [],
+  "a": "\\(x - y = 0\\) and \\(x + y = 2\\)",
+  "f": ""
+ },
+ "AL-11M9-DY15-3": {
+  "t": "Subjective",
+  "q": "Find the equation of the line through the point of intersection of \\(3x-4y+1=0\\) and \\(5x+y-1=0\\) and perpendicular to \\(2x-3y=10\\).",
+  "o": [],
+  "a": "\\(69x + 46y - 25 = 0\\)",
+  "f": ""
+ },
+ "AL-11M9-DY16-10": {
+  "t": "MCQ",
+  "q": "The pair of lines represented by \\(3ax^{2}+5xy+(a^{2}-2)y^{2}=0\\) are perpendicular to each other for:",
+  "o": [
+   "two values of \\(a\\)",
+   "all values of \\(a\\)",
+   "one value of \\(a\\)",
+   "no value of \\(a\\)"
+  ],
+  "a": "A",
+  "f": ""
+ },
+ "AL-11M9-DY16-11": {
+  "t": "MCQ",
+  "q": "If the pair of straight lines \\(ax^{2}+2hxy+by^{2}+2gx+2fy+c=0\\) intersect on the \\(y\\)-axis, then:",
+  "o": [
+   "\\(2fgh = bg^{2} + ch^{2}\\)",
+   "\\(bg^{2} \\neq ch^{2}\\)",
+   "\\(abc = 2fgh\\)",
+   "None of these"
+  ],
+  "a": "A",
+  "f": ""
+ },
+ "AL-11M9-DY16-12": {
+  "t": "MCQ",
+  "q": "If \\(y=mx\\) bisects the angle between the lines \\(ax^{2}+2hxy+by^{2}=0\\), then \\(m\\) is a root of the equation:",
+  "o": [
+   "\\(hx^{2} + (a - b)x - h = 0\\)",
+   "\\(x^{2} + h(a - b)x - 1 = 0\\)",
+   "\\((a - b)x^{2} + hx - (a - b) = 0\\)",
+   "\\((a - b)x^{2} - hx - (a - b) = 0\\)"
+  ],
+  "a": "A",
+  "f": ""
+ },
+ "AL-11M9-DY17-3": {
+  "t": "Subjective",
+  "q": "A straight line is drawn from the point \\((1,0)\\) to the curve \\(x^{2}+y^{2}+6x-10y+1=0\\) such that the intercept made on it by the curve subtends a right angle at the origin. Find the equations of the line.",
+  "o": [],
+  "a": "\\(x + y = 1\\) and \\(x + 9y = 1\\)",
+  "f": ""
+ },
+ "AL-11M9-DY17-6": {
+  "t": "Numerical",
+  "q": "If the line \\(2x-y-1=0\\) intersects the curve \\(ax^{2}+2hxy+by^{2}+2gx+2fy+c=0\\) at \\(A\\) and \\(B\\) such that \\(\\angle AOB=90^{\\circ}\\), where \\(O\\) is the origin, then \\(\\left|\\frac{a+b+5c}{2g-f}\\right|\\) is equal to:",
+  "o": [],
+  "a": "2",
+  "f": ""
+ },
+ "AL-11M9-DY2-5": {
+  "t": "MCQ",
+  "q": "In \\(\\triangle ABC\\), \\(D\\) is a point on \\(BC\\). If \\(CD=15\\), \\(DB=9\\), \\(AD\\) bisects \\(\\angle A\\) and \\(\\angle ABC=90^{\\circ}\\), then \\(AB\\) has length:",
+  "o": [
+   "\\(32\\)",
+   "\\(18\\)",
+   "\\(7\\)",
+   "\\(24\\)"
+  ],
+  "a": "B",
+  "f": ""
+ },
+ "AL-11M9-DY4-2": {
+  "t": "Numerical",
+  "q": "\\(PQR\\) is a right-angled triangle, right angled at \\(Q\\), with \\(PQ=12\\,\\text{cm}\\) and \\(QR=5\\,\\text{cm}\\). A circle with centre \\(O\\) and radius \\(x\\,\\text{cm}\\) is inscribed in \\(\\triangle PQR\\). Find the value of \\(x\\).",
+  "o": [],
+  "a": "2",
+  "f": ""
+ },
+ "AL-11M9-DY4-5": {
+  "t": "Numerical",
+  "q": "The inradius and the circumradius of a right-angled triangle are \\(9\\) and \\(37.5\\), respectively. Find the perimeter of the triangle.",
+  "o": [],
+  "a": "168",
+  "f": ""
+ },
+ "AL-11M9-DY5-6": {
+  "t": "MCQ",
+  "q": "The four points whose coordinates are \\((2,1)\\), \\((1,4)\\), \\((4,5)\\) and \\((5,2)\\) form:",
+  "o": [
+   "a rectangle which is not a square",
+   "a trapezium which is not a parallelogram",
+   "a square",
+   "a rhombus which is not a square"
+  ],
+  "a": "C",
+  "f": ""
+ },
+ "AL-11M9-DY6-5": {
+  "t": "MCQ",
+  "q": "If two vertices of a triangle are \\((7,2)\\) and \\((1,6)\\), its centroid is \\((4,6)\\) and the third vertex is \\((a,b)\\), then the value of \\(a+b\\) is:",
+  "o": [
+   "\\(13\\)",
+   "\\(14\\)",
+   "\\(15\\)",
+   "\\(16\\)"
+  ],
+  "a": "B",
+  "f": ""
+ },
+ "AL-11M9-DY7-1": {
+  "t": "Numerical",
+  "q": "Find the area of the triangle whose vertices are \\(A(1,1)\\), \\(B(7,-3)\\) and \\(C(12,2)\\).",
+  "o": [],
+  "a": "25",
+  "f": ""
+ },
+ "AL-11M9-DY8-1": {
+  "t": "Subjective",
+  "q": "Find the locus of a variable point which is at a distance of \\(2\\) units from the \\(y\\)-axis.",
+  "o": [],
+  "a": "\\(x = \\pm 2\\)",
+  "f": ""
+ },
+ "AL-11M9-DY8-10": {
+  "t": "Subjective",
+  "q": "Find the equation of the locus of a point which moves so that its distance from the axis of \\(x\\) is always one half its distance from the origin.",
+  "o": [],
+  "a": "\\(x^{2} - 3y^{2} = 0\\)",
+  "f": ""
+ },
+ "AL-11M9-DY8-2": {
+  "t": "Subjective",
+  "q": "Find the locus of a point which is equidistant from both the axes.",
+  "o": [],
+  "a": "\\(y = \\pm x\\)",
+  "f": ""
+ },
+ "AL-11M9-DY8-8": {
+  "t": "Subjective",
+  "q": "Find the equation of the locus of a point which moves so that the sum of the squares of its distances from the axes is equal to \\(3\\).",
+  "o": [],
+  "a": "\\(x^{2} + y^{2} = 3\\)",
+  "f": ""
+ },
+ "AL-11M9-DY8-9": {
+  "t": "Subjective",
+  "q": "Find the equation of the locus of a point which moves so that its distance from the point \\((3,0)\\) is three times its distance from \\((0,2)\\).",
+  "o": [],
+  "a": "\\(8x^{2} + 8y^{2} + 6x - 36y + 27 = 0\\)",
+  "f": ""
+ },
+ "AL-11M9-DY9-10": {
+  "t": "MCQ",
+  "q": "If \\(A(2,-3)\\) and \\(B(-2,1)\\) are two vertices of a triangle and the third vertex moves on the line \\(2x+3y=9\\), then the locus of the centroid of the triangle is:",
+  "o": [
+   "\\(2x - 3y = 1\\)",
+   "\\(x - y = 1\\)",
+   "\\(2x + 3y = 1\\)",
+   "\\(2x + 3y = 3\\)"
+  ],
+  "a": "C",
+  "f": ""
+ },
+ "AL-11M9-DY9-16": {
+  "t": "MCQ",
+  "q": "The diagonals of a parallelogram \\(PQRS\\) are along the lines \\(x + 3y = 4\\) and \\(6x - 2y = 7\\). Then \\(PQRS\\) must be a:",
+  "o": [
+   "rectangle",
+   "square",
+   "cyclic quadrilateral",
+   "rhombus"
+  ],
+  "a": "D",
+  "f": ""
+ },
+ "AL-11M9-DY9-17": {
+  "t": "MCQ",
+  "q": "The number of lines that can be drawn through the point \\((4,-5)\\) so that their distance from \\((-2,3)\\) is \\(12\\) is:",
+  "o": [
+   "\\(0\\)",
+   "\\(1\\)",
+   "\\(2\\)",
+   "\\(3\\)"
+  ],
+  "a": "A",
+  "f": ""
+ },
+ "AL-11M9-DY9-20a": {
+  "t": "Numerical",
+  "q": "In \\(\\triangle ABC\\), the sides \\(AB\\), \\(AC\\) and \\(BC\\) lie along the lines \\(L_{1}=0\\), \\(L_{2}=0\\) and \\(L=0\\), respectively. If \\(L_{1}\\equiv2x-y\\), \\(L_{2}\\equiv x+y-3\\) and the centroid is \\(G(2,3)\\), find the slope of \\(BC\\).",
+  "o": [],
+  "a": "5",
+  "f": ""
+ },
+ "AL-11M9-DY9-20b": {
+  "t": "Numerical",
+  "q": "In \\(\\triangle ABC\\), the sides \\(AB\\), \\(AC\\) and \\(BC\\) lie along the lines \\(L_{1}=0\\), \\(L_{2}=0\\) and \\(L=0\\), respectively. If \\(L_{1}\\equiv2x+y\\), \\(L_{2}\\equiv x-y+2\\) and the orthocentre is \\(H(2,3)\\), find the \\(y\\)-intercept of the line \\(L=0\\).",
+  "o": [],
+  "a": "2",
+  "f": ""
+ },
+ "AL-11M9-O1-10": {
+  "t": "MCQ",
+  "q": "A stick of length \\(10\\) units rests against the floor and a wall of a room. If the stick begins to slide on the floor, then the locus of its middle point is:",
+  "o": [
+   "\\(x^{2} + y^{2} = 2.5\\)",
+   "\\(x^{2} + y^{2} = 25\\)",
+   "\\(x^{2} + y^{2} = 100\\)",
+   "none"
+  ],
+  "a": "B",
+  "f": ""
+ },
+ "AL-11M9-O1-11": {
+  "t": "MCQ",
+  "q": "\\(A\\) and \\(B\\) are any two points on the positive \\(x\\)-axis and the positive \\(y\\)-axis respectively satisfying \\(2(OA)+3(OB)=10\\). If \\(P\\) is the midpoint of \\(AB\\), then the locus of \\(P\\) is:",
+  "o": [
+   "\\(2x + 3y = 5\\)",
+   "\\(2x + 3y = 10\\)",
+   "\\(3x + 2y = 5\\)",
+   "\\(3x + 2y = 10\\)"
+  ],
+  "a": "A",
+  "f": ""
+ },
+ "AL-11M9-O1-12": {
+  "t": "MCQ",
+  "q": "Given the points \\(A(0,4)\\) and \\(B(0,-4)\\), the equation of the locus of the point \\(P\\) such that \\(|AP-BP|=6\\) is:",
+  "o": [
+   "\\(9x^{2} - 7y^{2} + 63 = 0\\)",
+   "\\(9x^{2} - 7y^{2} - 63 = 0\\)",
+   "\\(7x^{2} - 9y^{2} + 63 = 0\\)",
+   "\\(7x^{2} - 9y^{2} - 63 = 0\\)"
+  ],
+  "a": "A",
+  "f": ""
+ },
+ "AL-11M9-O1-13": {
+  "t": "MCQ",
+  "q": "If \\(x_{1},y_{1}\\) are the roots of \\(x^{2}+8x-20=0\\), \\(x_{2},y_{2}\\) are the roots of \\(4x^{2}+32x-57=0\\) and \\(x_{3},y_{3}\\) are the roots of \\(9x^{2}+72x-112=0\\), then the points \\((x_{1},y_{1})\\), \\((x_{2},y_{2})\\) and \\((x_{3},y_{3})\\):",
+  "o": [
+   "are collinear",
+   "form an equilateral triangle",
+   "form a right-angled isosceles triangle",
+   "are concyclic"
+  ],
+  "a": "A",
+  "f": ""
+ },
+ "AL-11M9-O1-15": {
+  "t": "MCQ",
+  "q": "Suppose that a ray of light leaves the point \\((3,4)\\), reflects off the \\(y\\)-axis towards the \\(x\\)-axis, reflects off the \\(x\\)-axis, and finally arrives at the point \\((8,2)\\). The value of \\(x\\) is:\n{{figure}}",
+  "o": [
+   "\\(4\\frac{1}{2}\\)",
+   "\\(4\\frac{1}{3}\\)",
+   "\\(4\\frac{2}{3}\\)",
+   "\\(5\\frac{1}{3}\\)"
+  ],
+  "a": "B",
+  "f": [
+   "3df06bc74e36.svg",
+   300,
+   194
+  ]
+ },
+ "AL-11M9-O1-16": {
+  "t": "MCQ",
+  "q": "\\(m\\) and \\(n\\) are integers with \\(0<n<m\\). \\(A\\) is the point \\((m,n)\\) on the cartesian plane. \\(B\\) is the reflection of \\(A\\) in the line \\(y=x\\), \\(C\\) is the reflection of \\(B\\) in the \\(y\\)-axis, \\(D\\) is the reflection of \\(C\\) in the \\(x\\)-axis and \\(E\\) is the reflection of \\(D\\) in the \\(y\\)-axis. The area of the pentagon \\(ABCDE\\) is:",
+  "o": [
+   "\\(2m(m + n)\\)",
+   "\\(m(m + 3n)\\)",
+   "\\(m(2m + 3n)\\)",
+   "\\(2m(m + 3n)\\)"
+  ],
+  "a": "B",
+  "f": ""
+ },
+ "AL-11M9-O1-17": {
+  "t": "MCQ",
+  "q": "If the lines \\(\\lambda x+(\\sin\\alpha)y+\\cos\\alpha=0\\), \\(x+(\\cos\\alpha)y+\\sin\\alpha=0\\) and \\(x-(\\sin\\alpha)y+\\cos\\alpha=0\\) pass through the same point, where \\(\\alpha\\in\\mathbb{R}\\), then \\(\\lambda\\) lies in the interval:",
+  "o": [
+   "\\([-1,1]\\)",
+   "\\(\\left[-\\sqrt{2},\\sqrt{2} \\right]\\)",
+   "\\([-2,2]\\)",
+   "\\((-\\infty,\\infty)\\)"
+  ],
+  "a": "B",
+  "f": ""
+ },
+ "AL-11M9-O1-18": {
+  "t": "MCQ",
+  "q": "If the straight lines \\(ax+amy+1=0\\), \\(bx+(m+1)by+1=0\\) and \\(cx+(m+2)cy+1=0\\), \\(m\\neq0\\), are concurrent, then \\(a,b,c\\) are in:",
+  "o": [
+   "A.P. only for \\(m=1\\)",
+   "A.P. for all \\(m\\)",
+   "G.P. for all \\(m\\)",
+   "H.P. for all \\(m\\)"
+  ],
+  "a": "D",
+  "f": ""
+ },
+ "AL-11M9-O1-19": {
+  "t": "MCQ",
+  "q": "The family of lines represented by the equation \\((\\cos\\theta+\\sin\\theta)x+(\\cos\\theta-\\sin\\theta)y-3(3\\cos\\theta+\\sin\\theta)=0\\) passes through a fixed point \\(M\\) for all real values of \\(\\theta\\). The reflection of \\(M\\) in the line \\(x-y=0\\) is:",
+  "o": [
+   "\\((6,3)\\)",
+   "\\((3,6)\\)",
+   "\\((-6,3)\\)",
+   "\\((3,-6)\\)"
+  ],
+  "a": "B",
+  "f": ""
+ },
+ "AL-11M9-O1-23": {
+  "t": "MCQ",
+  "q": "The line \\(x=c\\) cuts the triangle with vertices \\((0,0)\\), \\((1,1)\\) and \\((9,1)\\) into two regions. For the areas of the two regions to be equal, \\(c\\) must be equal to:",
+  "o": [
+   "\\(\\frac{5}{2}\\)",
+   "\\(3\\)",
+   "\\(\\frac{7}{2}\\)",
+   "\\(3\\) or \\(15\\)"
+  ],
+  "a": "B",
+  "f": ""
+ },
+ "AL-11M9-O1-24": {
+  "t": "MCQ",
+  "q": "If \\(m\\) and \\(b\\) are real numbers and \\(mb>0\\), then the line whose equation is \\(y=mx+b\\) cannot contain the point:",
+  "o": [
+   "\\((0,2009)\\)",
+   "\\((2009,0)\\)",
+   "\\((0,-2009)\\)",
+   "\\((20,-100)\\)"
+  ],
+  "a": "B",
+  "f": ""
+ },
+ "AL-11M9-O1-25": {
+  "t": "MCQ",
+  "q": "In a triangle \\(ABC\\), the side \\(AB\\) has the equation \\(2x+3y=29\\) and the side \\(AC\\) has the equation \\(x+2y=16\\). If the midpoint of \\(BC\\) is \\((5,6)\\), then the equation of \\(BC\\) is:",
+  "o": [
+   "\\(x - y =-1\\)",
+   "\\(5x - 2y = 13\\)",
+   "\\(x + y = 11\\)",
+   "\\(3x - 4y =-9\\)"
+  ],
+  "a": "C",
+  "f": ""
+ },
+ "AL-11M9-O1-26": {
+  "t": "MCQ",
+  "q": "The vertex of the right angle of a right-angled triangle lies on the straight line \\(2x-y-10=0\\), and the two other vertices are at the points \\((2,-3)\\) and \\((4,1)\\). Then the area of the triangle in square units is:",
+  "o": [
+   "\\(\\sqrt{10}\\)",
+   "\\(3\\)",
+   "\\(\\frac{33}{5}\\)",
+   "\\(11\\)"
+  ],
+  "a": "B",
+  "f": ""
+ },
+ "AL-11M9-O1-27": {
+  "t": "MCQ",
+  "q": "A triangle \\(ABC\\) is formed by the lines \\(2x-3y-6=0\\), \\(3x-y+3=0\\) and \\(3x+4y-12=0\\). If the points \\(P(\\alpha,0)\\) and \\(Q(0,\\beta)\\) always lie on or inside the \\(\\triangle ABC\\), then:",
+  "o": [
+   "\\(\\alpha \\in [-1,2]\\) and \\(\\beta \\in [-2,3]\\)",
+   "\\(\\alpha \\in [-1,3]\\) and \\(\\beta \\in [-2,4]\\)",
+   "\\(\\alpha \\in [-2,4]\\) and \\(\\beta \\in [-3,4]\\)",
+   "\\(\\alpha \\in [-1,3]\\) and \\(\\beta \\in [-2,3]\\)"
+  ],
+  "a": "D",
+  "f": ""
+ },
+ "AL-11M9-O1-28": {
+  "t": "MCQ",
+  "q": "The coordinates of a point \\(P\\) on the line \\(2x-y+5=0\\) such that \\(|PA-PB|\\) is maximum, where \\(A\\) is \\((4,-2)\\) and \\(B\\) is \\((2,-4)\\), are:",
+  "o": [
+   "\\((11,27)\\)",
+   "\\((-11,-17)\\)",
+   "\\((-11,17)\\)",
+   "\\((0,5)\\)"
+  ],
+  "a": "B",
+  "f": ""
+ },
+ "AL-11M9-O1-29": {
+  "t": "MCQ",
+  "q": "The line \\((k+1)^{2}x+ky-2k^{2}-2=0\\) passes through a fixed point regardless of the value of \\(k\\). Which of the following is the line with slope \\(2\\) passing through this point?",
+  "o": [
+   "\\(y = 2x - 8\\)",
+   "\\(y = 2x - 5\\)",
+   "\\(y = 2x - 4\\)",
+   "\\(y = 2x + 8\\)"
+  ],
+  "a": "A",
+  "f": ""
+ },
+ "AL-11M9-O1-30": {
+  "t": "MCQ",
+  "q": "If the straight lines joining the origin to the points of intersection of the curve \\(5x^{2}+12xy-6y^{2}+4x-2y+3=0\\) and the line \\(x+ky-1=0\\) are equally inclined to the \\(x\\)-axis, then the value of \\(k\\):",
+  "o": [
+   "is equal to \\(1\\)",
+   "is equal to \\(-1\\)",
+   "is equal to \\(2\\)",
+   "does not exist in the set of real numbers"
+  ],
+  "a": "B",
+  "f": ""
+ },
+ "AL-11M9-O1-39": {
+  "t": "MCQ",
+  "q": "In a \\(\\triangle ABC\\), if \\(P\\) is the point of intersection of the interior angle bisectors of the angles \\(B\\) and \\(C\\), and \\(Q\\) is the point of intersection of their exterior angle bisectors, then the figure \\(BPCQ\\) is a:",
+  "o": [
+   "parallelogram",
+   "rhombus",
+   "trapezium",
+   "cyclic quadrilateral"
+  ],
+  "a": "D",
+  "f": ""
+ },
+ "AL-11M9-O1-4": {
+  "t": "MCQ",
+  "q": "Consider the points \\(P(2,-4)\\), \\(Q(4,-2)\\) and \\(R(7,1)\\). The points \\(P\\), \\(Q\\), \\(R\\):",
+  "o": [
+   "form an equilateral triangle",
+   "form a right-angled triangle",
+   "form an isosceles triangle which is not equilateral",
+   "are collinear"
+  ],
+  "a": "D",
+  "f": ""
+ },
+ "AL-11M9-O1-6": {
+  "t": "MCQ",
+  "q": "The coordinates of the orthocentre of the triangle bounded by the lines \\(4x-7y+10=0\\), \\(x+y=5\\) and \\(7x+4y=15\\) are:",
+  "o": [
+   "\\((2,1)\\)",
+   "\\((-1,2)\\)",
+   "\\((1,2)\\)",
+   "\\((1,-2)\\)"
+  ],
+  "a": "C",
+  "f": ""
+ },
+ "AL-11M9-O1-7": {
+  "t": "MCQ",
+  "q": "A triangle has two of its vertices at \\((0,1)\\) and \\((2,2)\\) in the cartesian plane. Its third vertex lies on the \\(x\\)-axis. If the area of the triangle is \\(2\\) square units, then the sum of the possible abscissae of the third vertex is:",
+  "o": [
+   "\\(-4\\)",
+   "\\(0\\)",
+   "\\(5\\)",
+   "\\(6\\)"
+  ],
+  "a": "A",
+  "f": ""
+ },
+ "AL-11M9-O2-1": {
+  "t": "MSQ",
+  "q": "The \\(x\\)-coordinates of the vertices of a square of unit area are the roots of the equation \\(x^{2}-3|x|+2=0\\), and the \\(y\\)-coordinates of the vertices are the roots of the equation \\(y^{2}-3y+2=0\\). Then the possible vertices of the square are:",
+  "o": [
+   "\\((1,1)\\), \\((2,1)\\), \\((2,2)\\), \\((1,2)\\)",
+   "\\((-1,1)\\), \\((-2,1)\\), \\((-2,2)\\), \\((-1,2)\\)",
+   "\\((2,1)\\), \\((1,-1)\\), \\((1,2)\\), \\((2,2)\\)",
+   "\\((-2,1)\\), \\((-1,-1)\\), \\((-1,2)\\), \\((-2,2)\\)"
+  ],
+  "a": "A,B",
+  "f": ""
+ },
+ "AL-11M9-O2-12": {
+  "t": "MSQ",
+  "q": "If \\(a^{2}+9b^{2}-4c^{2}=6ab\\), then the lines \\(ax+by+c=0\\) pass through one or the other of the points:",
+  "o": [
+   "\\(\\left(\\frac{1}{2},\\frac{3}{2}\\right)\\)",
+   "\\(\\left(-\\frac{1}{2},-\\frac{3}{2}\\right)\\)",
+   "\\(\\left(-\\frac{1}{2},\\frac{3}{2}\\right)\\)",
+   "\\(\\left(\\frac{1}{2},-\\frac{3}{2}\\right)\\)"
+  ],
+  "a": "C,D",
+  "f": ""
+ },
+ "AL-11M9-O2-13": {
+  "t": "MSQ",
+  "q": "The lines \\(L_{1}\\) and \\(L_{2}\\) given by \\(3x^{2}+10xy+8y^{2}+14x+22y+15=0\\) intersect at the point \\(P\\) and have gradients \\(m_{1}\\) and \\(m_{2}\\) respectively. The acute angle between them is \\(\\theta\\). Which of the following relations hold good?",
+  "o": [
+   "\\(m_{1}+m_{2}=\\frac{5}{4}\\)",
+   "\\(m_{1}m_{2}=\\frac{3}{8}\\)",
+   "the acute angle between \\(L_{1}\\) and \\(L_{2}\\) is \\(\\sin^{-1}\\left(\\frac{2}{5\\sqrt{5}}\\right)\\)",
+   "the sum of the abscissa and the ordinate of the point \\(P\\) is \\(-1\\)"
+  ],
+  "a": "B,C,D",
+  "f": ""
+ },
+ "AL-11M9-O2-16": {
+  "t": "MSQ",
+  "q": "The triangle formed by the lines \\((5x+12y)^{2}=(12x-5y)^{2}\\) and \\(5x+12y=13\\) is:",
+  "o": [
+   "acute-angled",
+   "right-angled",
+   "obtuse-angled",
+   "isosceles"
+  ],
+  "a": "B,D",
+  "f": ""
+ },
+ "AL-11M9-O2-18": {
+  "t": "MSQ",
+  "q": "If the point \\((\\alpha^{2},\\alpha-1)\\) lies on the same side of the line \\(x-6y+2=0\\) as the point \\((-1,1)\\), then \\(\\alpha\\) may be:",
+  "o": [
+   "\\(\\frac{5}{2}\\)",
+   "\\(3\\)",
+   "\\(\\frac{9}{2}\\)",
+   "\\(\\frac{7}{3}\\)"
+  ],
+  "a": "A,B,D",
+  "f": ""
+ },
+ "AL-11M9-O2-19": {
+  "t": "MSQ",
+  "q": "The position of the point \\((1,1)\\) with respect to the lines \\(L_{1}:2x+3y+7=0\\) and \\(L_{2}:4x+6y-19=0\\) is such that:",
+  "o": [
+   "it is below \\(L_{2}\\)",
+   "it is above \\(L_{1}\\)",
+   "it is between \\(L_{1}\\) and \\(L_{2}\\)",
+   "it is above both \\(L_{1}\\) and \\(L_{2}\\)"
+  ],
+  "a": "A,B,C",
+  "f": ""
+ },
+ "AL-11M9-O2-2": {
+  "t": "MSQ",
+  "q": "Three vertices of a triangle are \\(A(4,3)\\), \\(B(1,-1)\\) and \\(C(7,k)\\). The value(s) of \\(k\\) for which the centroid, orthocentre, incentre and circumcentre of \\(\\triangle ABC\\) lie on the same straight line is/are:",
+  "o": [
+   "\\(7\\)",
+   "\\(-1\\)",
+   "\\(-\\frac{19}{8}\\)",
+   "None of these"
+  ],
+  "a": "B,C",
+  "f": ""
+ },
+ "AL-11M9-O2-22": {
+  "t": "MSQ",
+  "q": "The point \\(P(2,3)\\) lies on the line \\(4x+3y=17\\). The coordinates of the points which are at a distance of \\(5\\) units from \\(P\\) and are farthest from the line are:",
+  "o": [
+   "\\((6,6)\\)",
+   "\\((6,-6)\\)",
+   "\\((2,0)\\)",
+   "\\((-2,0)\\)"
+  ],
+  "a": "A,D",
+  "f": ""
+ },
+ "AL-11M9-O2-23": {
+  "t": "MSQ",
+  "q": "If one side of a square is parallel to \\(3x-4y=0\\), its area is \\(16\\) and its centre is \\((1,1)\\), then the equations of the sides of the square are:",
+  "o": [
+   "\\(3x - 4y + 11 = 0\\)",
+   "\\(3x - 4y - 9 = 0\\)",
+   "\\(4x + 3y + 3 = 0\\)",
+   "\\(4x + 3y - 17 = 0\\)"
+  ],
+  "a": "A,B,C,D",
+  "f": ""
+ },
+ "AL-11M9-O2-25": {
+  "t": "MSQ",
+  "q": "The equations of the sides of a triangle having \\((4,-1)\\) as a vertex, if the lines \\(x-1=0\\) and \\(x-y-1=0\\) are the equations of two internal bisectors of its angles, are:",
+  "o": [
+   "\\(2x - y + 3 = 0\\)",
+   "\\(x + 2y - 6 = 0\\)",
+   "\\(2x + y - 7 = 0\\)",
+   "\\(x - 2y - 6 = 0\\)"
+  ],
+  "a": "A,C,D",
+  "f": ""
+ },
+ "AL-11M9-O2-3": {
+  "t": "MSQ",
+  "q": "The line \\(\\frac{x}{a}+\\frac{y}{b}=1\\) cuts the coordinate axes at \\(A(a,0)\\) and \\(B(0,b)\\), and the line \\(\\frac{x}{a'}+\\frac{y}{b'}=-1\\) at \\(A'(-a',0)\\) and \\(B'(0,-b')\\). If the points \\(A\\), \\(B\\), \\(A'\\), \\(B'\\) are concyclic, then the orthocentre of the triangle \\(ABA'\\) is:",
+  "o": [
+   "\\((0,0)\\)",
+   "\\((0,b')\\)",
+   "\\(\\left(0,\\frac{aa'}{b}\\right)\\)",
+   "\\(\\left(0,\\frac{bb'}{a}\\right)\\)"
+  ],
+  "a": "B,C",
+  "f": ""
+ },
+ "AL-11M9-O2-4": {
+  "t": "MSQ",
+  "q": "If the vertices \\(P\\), \\(Q\\), \\(R\\) of a triangle \\(PQR\\) are rational points, which of the following points of the triangle \\(PQR\\) is/are always rational point(s)?",
+  "o": [
+   "centroid",
+   "incentre",
+   "circumcentre",
+   "orthocentre"
+  ],
+  "a": "A,C,D",
+  "f": ""
+ },
+ "AL-11M9-O2-6": {
+  "t": "MSQ",
+  "q": "Consider the equation \\(y-y_{1}=m(x-x_{1})\\). If \\(m\\) and \\(x_{1}\\) are fixed and different lines are drawn for different values of \\(y_{1}\\), then:",
+  "o": [
+   "the lines will pass through a fixed point",
+   "there will be a set of parallel lines",
+   "all the lines intersect the line \\(x=x_{1}\\)",
+   "all the lines will be parallel to the line \\(y=x_{1}\\)"
+  ],
+  "a": "B,C",
+  "f": ""
+ },
+ "AL-11M9-O2-7": {
+  "t": "MSQ",
+  "q": "If one vertex of an equilateral triangle of side \\(a\\) lies at the origin and another vertex lies on the line \\(x-\\sqrt{3}y=0\\), then the coordinates of the third vertex can be:",
+  "o": [
+   "\\((0,a)\\)",
+   "\\(\\left( \\frac{\\sqrt{3}a}{2},-\\frac{a}{2} \\right)\\)",
+   "\\((0,-a)\\)",
+   "\\(\\left(-\\frac{\\sqrt{3}a}{2},\\frac{a}{2} \\right)\\)"
+  ],
+  "a": "A,B,C,D",
+  "f": ""
+ },
+ "AL-11M9-O2-8": {
+  "t": "MSQ",
+  "q": "Let \\(B(1,-3)\\) and \\(D(0,4)\\) represent two vertices of a rhombus \\(ABCD\\) in the \\(xy\\)-plane. Then the coordinates of the vertex \\(A\\), if \\(\\angle BAD=60^{\\circ}\\), can be equal to:",
+  "o": [
+   "\\(\\left( \\frac{1 - 7\\sqrt{3}}{2},\\frac{1 - \\sqrt{3}}{2} \\right)\\)",
+   "\\(\\left( \\frac{1 + 7\\sqrt{3}}{2},\\frac{1 + \\sqrt{3}}{2} \\right)\\)",
+   "\\(\\left( \\frac{1 - 14\\sqrt{3}}{2},\\frac{1 - 2\\sqrt{3}}{2} \\right)\\)",
+   "\\(\\left( \\frac{1 + 14\\sqrt{3}}{2},\\frac{1 + 2\\sqrt{3}}{2} \\right)\\)"
+  ],
+  "a": "A,B",
+  "f": ""
+ },
+ "AL-11M9-O2-9": {
+  "t": "MSQ",
+  "q": "The sides of a triangle are the straight lines \\(x+y=1\\), \\(7y=x\\) and \\(\\sqrt{3}y+x=0\\). Then which of the following is/are interior point(s) of the triangle?",
+  "o": [
+   "circumcentre",
+   "centroid",
+   "incentre",
+   "orthocentre"
+  ],
+  "a": "B,C",
+  "f": ""
+ },
+ "AL-11M9-O3-6": {
+  "t": "Numerical",
+  "q": "Para: In the diagram, a line is drawn through the points \\(A(0,16)\\) and \\(B(8,0)\\). A point \\(P\\) is chosen in the first quadrant on the line through \\(A\\) and \\(B\\). Points \\(C\\) and \\(D\\) are chosen on the \\(x\\)-axis and the \\(y\\)-axis respectively, so that \\(PDOC\\) is a rectangle.\n{{figure}}\nIf the perpendicular distance of the line \\(AB\\) from the point \\((2,2)\\) is \\(\\lambda\\sqrt{5}\\), then the value of \\(\\lambda\\) is:",
+  "o": [],
+  "a": "2",
+  "f": [
+   "95198915d7b5.svg",
+   200,
+   264
+  ]
+ },
+ "AL-11M9-O3-7": {
+  "t": "Numerical",
+  "q": "Para: In the diagram, a line is drawn through the points \\(A(0,16)\\) and \\(B(8,0)\\). A point \\(P\\) is chosen in the first quadrant on the line through \\(A\\) and \\(B\\). Points \\(C\\) and \\(D\\) are chosen on the \\(x\\)-axis and the \\(y\\)-axis respectively, so that \\(PDOC\\) is a rectangle.\n{{figure}}\nThe sum of the coordinates of the point \\(P\\), if \\(PDOC\\) is a square, is:",
+  "o": [],
+  "a": "10.66 to 10.67",
+  "f": [
+   "95198915d7b5.svg",
+   200,
+   264
+  ]
+ },
+ "AL-11M9-O3-8": {
+  "t": "Numerical",
+  "q": "Para: In the diagram, a line is drawn through the points \\(A(0,16)\\) and \\(B(8,0)\\). A point \\(P\\) is chosen in the first quadrant on the line through \\(A\\) and \\(B\\). Points \\(C\\) and \\(D\\) are chosen on the \\(x\\)-axis and the \\(y\\)-axis respectively, so that \\(PDOC\\) is a rectangle.\n{{figure}}\nThe number of possible positions of the point \\(P\\) on \\(AB\\), so that the area of the rectangle \\(PDOC\\) is \\(30\\) square units, is:",
+  "o": [],
+  "a": "2",
+  "f": [
+   "95198915d7b5.svg",
+   200,
+   264
+  ]
+ },
+ "AL-11M9-O4-10": {
+  "t": "Numerical",
+  "q": "If the algebraic sum of the lengths of the perpendiculars drawn from the vertices of a hexagon \\(ABCDEF\\), with \\(A(-2,-1)\\), \\(B(0,-2)\\), \\(C(4,0)\\), \\(D(3,2)\\), \\(E(2,3)\\) and \\(F(-1,4)\\), to a variable line \\(ax+by+c=0\\) is zero, then the variable line always passes through a fixed point \\((p,q)\\). The value of \\(p+q\\) is:",
+  "o": [],
+  "a": "2",
+  "f": ""
+ },
+ "AL-11M9-O4-3": {
+  "t": "Numerical",
+  "q": "The line \\(3x+2y=24\\) meets the \\(y\\)-axis at \\(A\\) and the \\(x\\)-axis at \\(B\\). The perpendicular bisector of \\(AB\\) meets the line through \\((0,-1)\\) parallel to the \\(x\\)-axis at \\(C\\). Find the area (in square units) of the triangle \\(ABC\\).",
+  "o": [],
+  "a": "91",
+  "f": ""
+ },
+ "AL-11M9-O4-6": {
+  "t": "Numerical",
+  "q": "Points \\(O,A,B,C,\\ldots\\) are shown in the figure, where \\(OA=2AB=4BC=\\cdots\\) and so on. Let \\(A\\) be the centroid of a triangle whose orthocentre and circumcentre are \\((2,4)\\) and \\(\\left(\\frac{7}{2},\\frac{5}{2}\\right)\\) respectively. If an insect starts moving from the point \\(O(0,0)\\) along the straight lines in zigzag fashion and terminates ultimately at the point \\(P(\\alpha,\\beta)\\), then find the value of \\(\\alpha+\\beta\\).\n{{figure}}",
+  "o": [],
+  "a": "8",
+  "f": [
+   "c3d6303aea90.svg",
+   280,
+   196
+  ]
+ },
+ "AL-11M9-O4-8": {
+  "t": "Numerical",
+  "q": "Two sides of a triangle have the combined equation \\(x^{2}-3y^{2}-2xy+8y-4=0\\). The third side, which is variable, always passes through the point \\((-5,-1)\\). If the range of values of the slope of the third side, so that the origin is an interior point of the triangle, is the interval \\((a,b)\\), then find the value of \\(a+\\frac{1}{b^{2}}\\).",
+  "o": [],
+  "a": "24",
+  "f": ""
+ },
+ "AL-11M9-O4-9": {
+  "t": "Numerical",
+  "q": "The interior angle bisector of the angle \\(A\\) of the triangle \\(ABC\\), whose vertices are \\(A(-8,5)\\), \\(B(-15,-19)\\) and \\(C(1,-7)\\), has the equation \\(ax+2y+c=0\\). Find the value of \\(a+c\\).",
+  "o": [],
+  "a": "89",
+  "f": ""
+ },
+ "BB-17-1-001": {
+  "t": "MCQ",
+  "q": "The ratio in which the line segment joining \\((2,-3)\\) and \\((5,6)\\) is divided by the \\(x\\)-axis is:",
+  "o": [
+   "\\(3:1\\)",
+   "\\(1:2\\)",
+   "\\(\\sqrt{3}:2\\)",
+   "\\(\\sqrt{2}:3\\)"
+  ],
+  "a": "B",
+  "f": ""
+ },
+ "BB-17-1-002": {
+  "t": "MCQ",
+  "q": "Let \\(L\\) be the line whose equation is \\(ax+by=c\\). Let \\(M\\) be the reflection of \\(L\\) in the \\(y\\)-axis, and let \\(N\\) be the reflection of \\(L\\) in the \\(x\\)-axis. Which of the following must be true about \\(M\\) and \\(N\\) for all choices of \\(a,b\\) and \\(c\\)?",
+  "o": [
+   "The \\(x\\)-intercepts of \\(M\\) and \\(N\\) are equal",
+   "The \\(y\\)-intercepts of \\(M\\) and \\(N\\) are equal",
+   "The slopes of \\(M\\) and \\(N\\) are equal",
+   "The slopes of \\(M\\) and \\(N\\) are reciprocals of each other"
+  ],
+  "a": "C",
+  "f": ""
+ },
+ "BB-17-1-003": {
+  "t": "MCQ",
+  "q": "The complete set of real values of \\(a\\) such that the point \\(P(a,\\sin a)\\) lies inside the triangle formed by the lines \\(x-2y+2=0\\), \\(x+y=0\\) and \\(x-y-\\pi=0\\) is:",
+  "o": [
+   "\\(\\left( 0,\\frac{\\pi}{6} \\right) \\cup \\left( \\frac{\\pi}{3},\\frac{\\pi}{2} \\right)\\)",
+   "\\(\\left( \\frac{\\pi}{2},\\pi \\right) \\cup \\left( \\pi,2\\pi \\right)\\)",
+   "\\((0,\\pi)\\)",
+   "\\(\\left( \\frac{\\pi}{3},\\frac{\\pi}{2} \\right)\\)"
+  ],
+  "a": "C",
+  "f": ""
+ },
+ "BB-17-1-004": {
+  "t": "MCQ",
+  "q": "Let \\(m\\) be a positive integer and let the lines \\(13x+11y=700\\) and \\(y=mx-1\\) intersect in a point whose coordinates are integers. Then \\(m\\) equals:",
+  "o": [
+   "\\(4\\)",
+   "\\(5\\)",
+   "\\(6\\)",
+   "\\(7\\)"
+  ],
+  "a": "C",
+  "f": ""
+ },
+ "BB-17-1-007": {
+  "t": "MCQ",
+  "q": "A piece of cheese is located at \\((12,10)\\) in a coordinate plane. A mouse is at \\((4,-2)\\) and is running up the line \\(y=-5x+18\\). At the point \\((a,b)\\), the mouse starts getting farther from the cheese rather than closer to it. The value of \\(a+b\\) is:",
+  "o": [
+   "\\(6\\)",
+   "\\(10\\)",
+   "\\(18\\)",
+   "\\(14\\)"
+  ],
+  "a": "B",
+  "f": ""
+ },
+ "BB-17-1-010": {
+  "t": "MCQ",
+  "q": "The point \\((0,\\beta)\\) lies on or inside the triangle formed by the lines \\(y=0\\), \\(x+y=8\\) and \\(3x-4y+12=0\\). Then \\(\\beta\\) can be:",
+  "o": [
+   "\\(2\\)",
+   "\\(4\\)",
+   "\\(8\\)",
+   "\\(12\\)"
+  ],
+  "a": "A",
+  "f": ""
+ },
+ "BB-17-1-011": {
+  "t": "MCQ",
+  "q": "If the lines \\(x+y+1=0\\), \\(4x+3y+4=0\\) and \\(x+\\alpha y+\\beta=0\\), where \\(\\alpha^{2}+\\beta^{2}=2\\), are concurrent, then:",
+  "o": [
+   "\\(\\alpha = 1,\\beta =-1\\)",
+   "\\(\\alpha = 1,\\beta = \\pm 1\\)",
+   "\\(\\alpha =-1,\\beta = \\pm 1\\)",
+   "\\(\\alpha = \\pm 1,\\beta = 1\\)"
+  ],
+  "a": "D",
+  "f": ""
+ },
+ "BB-17-1-013": {
+  "t": "MCQ",
+  "q": "If the points \\((2a,a)\\), \\((a,2a)\\) and \\((a,a)\\) enclose a triangle of area \\(72\\) square units, then the coordinates of the centroid of the triangle may be:",
+  "o": [
+   "\\((4,4)\\)",
+   "\\((-4,4)\\)",
+   "\\((12,12)\\)",
+   "\\((16,16)\\)"
+  ],
+  "a": "D",
+  "f": ""
+ },
+ "BB-17-1-015": {
+  "t": "MCQ",
+  "q": "If the distances of a point \\(P\\) from the points \\(A(a+b,a-b)\\) and \\(B(a-b,a+b)\\) are equal, then the locus of \\(P\\) is:",
+  "o": [
+   "\\(ax + by = 0\\)",
+   "\\(ax - by = 0\\)",
+   "\\(bx + ay = 0\\)",
+   "\\(x - y = 0\\)"
+  ],
+  "a": "D",
+  "f": ""
+ },
+ "BB-17-1-017": {
+  "t": "MCQ",
+  "q": "The orthocentre of the triangle formed by the lines \\(x - 7y + 6 = 0\\), \\(2x - 5y - 6 = 0\\) and \\(7x + y - 8 = 0\\) is:",
+  "o": [
+   "\\((8,2)\\)",
+   "\\((0,0)\\)",
+   "\\((1,1)\\)",
+   "\\((2,8)\\)"
+  ],
+  "a": "C",
+  "f": ""
+ },
+ "BB-17-1-019": {
+  "t": "MCQ",
+  "q": "From a point \\(P\\equiv (3,4)\\), perpendiculars \\(PQ\\) and \\(PR\\) are drawn to the line \\(3x+4y-7=0\\) and a variable line \\(y-1=m(x-7)\\) respectively. Then the maximum area of \\(\\triangle PQR\\) is:",
+  "o": [
+   "\\(10\\)",
+   "\\(12\\)",
+   "\\(6\\)",
+   "\\(9\\)"
+  ],
+  "a": "D",
+  "f": ""
+ },
+ "BB-17-1-020": {
+  "t": "MCQ",
+  "q": "The equations of two adjacent sides of a rhombus are \\(y=x\\) and \\(y=7x\\). The diagonals of the rhombus intersect each other at the point \\((1,2)\\). Then the area of the rhombus is:",
+  "o": [
+   "\\(\\frac{10}{3}\\)",
+   "\\(\\frac{20}{3}\\)",
+   "\\(\\frac{40}{3}\\)",
+   "\\(\\frac{50}{3}\\)"
+  ],
+  "a": "A",
+  "f": ""
+ },
+ "BB-17-1-021": {
+  "t": "MCQ",
+  "q": "The point \\(P(3,3)\\) is reflected across the line \\(y =-x\\). Then it is translated horizontally \\(3\\) units to the left and vertically \\(3\\) units up. Finally, it is reflected across the line \\(y = x\\). What are the coordinates of the point after these transformations?",
+  "o": [
+   "\\((0,-6)\\)",
+   "\\((0,0)\\)",
+   "\\((-6,6)\\)",
+   "\\((-6,0)\\)"
+  ],
+  "a": "A",
+  "f": ""
+ },
+ "BB-17-1-022": {
+  "t": "MCQ",
+  "q": "The equations \\(x=t^{3}+9\\) and \\(y=\\frac{3t^{3}}{4}+6\\) represent a straight line, where \\(t\\) is a parameter. Then the \\(y\\)-intercept of the line is:",
+  "o": [
+   "\\(-\\frac{3}{4}\\)",
+   "\\(9\\)",
+   "\\(6\\)",
+   "\\(1\\)"
+  ],
+  "a": "A",
+  "f": ""
+ },
+ "BB-17-1-025": {
+  "t": "MCQ",
+  "q": "The area of the triangle formed by the straight lines whose equations are \\(y=4x+2\\), \\(2y=x+3\\) and \\(x=0\\) is:",
+  "o": [
+   "\\(\\frac{25}{7\\sqrt{2}}\\)",
+   "\\(\\frac{\\sqrt{2}}{28}\\)",
+   "\\(\\frac{1}{28}\\)",
+   "\\(\\frac{15}{7}\\)"
+  ],
+  "a": "C",
+  "f": ""
+ },
+ "BB-17-1-027": {
+  "t": "MCQ",
+  "q": "The equation of the image of the pair of lines \\(y=|x-1|\\) with respect to the \\(y\\)-axis is:",
+  "o": [
+   "\\(x^{2} - y^{2} - 2x + 1 = 0\\)",
+   "\\(x^{2} - y^{2} - 4x + 4 = 0\\)",
+   "\\(4x^{2} - 4x - y^{2} + 1 = 0\\)",
+   "\\(x^{2} - y^{2} + 2x + 1 = 0\\)"
+  ],
+  "a": "D",
+  "f": ""
+ },
+ "BB-17-1-028": {
+  "t": "MCQ",
+  "q": "If \\(P,Q\\) and \\(R\\) are three points with coordinates \\((1,4)\\), \\((4,5)\\) and \\((m,m)\\) respectively, then the value of \\(m\\) for which \\(PR+RQ\\) is minimum is:",
+  "o": [
+   "\\(4\\)",
+   "\\(3\\)",
+   "\\(\\frac{17}{8}\\)",
+   "\\(\\frac{7}{2}\\)"
+  ],
+  "a": "A",
+  "f": ""
+ },
+ "BB-17-1-031": {
+  "t": "MCQ",
+  "q": "The equations of \\(L_{1}\\) and \\(L_{2}\\) are \\(y=mx\\) and \\(y=nx\\) respectively. Suppose \\(L_{1}\\) makes twice as large an angle with the horizontal (measured counterclockwise from the positive \\(x\\)-axis) as \\(L_{2}\\) does, and that \\(L_{1}\\) has \\(4\\) times the slope of \\(L_{2}\\). If \\(L_{1}\\) is not horizontal, then the value of the product \\(mn\\) equals:",
+  "o": [
+   "\\(\\frac{\\sqrt{2}}{2}\\)",
+   "\\(-\\frac{\\sqrt{2}}{2}\\)",
+   "\\(2\\)",
+   "\\(-2\\)"
+  ],
+  "a": "C",
+  "f": ""
+ },
+ "BB-17-1-032": {
+  "t": "MCQ",
+  "q": "Given \\(A(0,0)\\) and \\(B(x,y)\\) with \\(x\\in (0,1)\\) and \\(y>0\\). Let the slope of the line \\(AB\\) be \\(m_{1}\\). The point \\(C\\) lies on the line \\(x=1\\) such that the slope of \\(BC\\) is \\(m_{2}\\), where \\(0<m_{2}<m_{1}\\). If the area of the triangle \\(ABC\\) can be expressed as \\((m_{1}-m_{2})f(x)\\), then the largest possible value of \\(f(x)\\) is:",
+  "o": [
+   "\\(1\\)",
+   "\\(\\frac{1}{2}\\)",
+   "\\(\\frac{1}{4}\\)",
+   "\\(\\frac{1}{8}\\)"
+  ],
+  "a": "D",
+  "f": ""
+ },
+ "BB-17-1-035": {
+  "t": "MCQ",
+  "q": "Statement-1: A variable line drawn through a fixed point cuts the coordinate axes at \\(A\\) and \\(B\\). The locus of the midpoint of \\(AB\\) is a circle.\nStatement-2: Through \\(3\\) non-collinear points in a plane, only one circle can be drawn.",
+  "o": [
+   "Statement-1 is true, Statement-2 is true and Statement-2 is the correct explanation for Statement-1",
+   "Statement-1 is true, Statement-2 is true and Statement-2 is not the correct explanation for Statement-1",
+   "Statement-1 is true, Statement-2 is false",
+   "Statement-1 is false, Statement-2 is true"
+  ],
+  "a": "D",
+  "f": ""
+ },
+ "BB-17-1-042": {
+  "t": "MCQ",
+  "q": "The points \\((2,1)\\), \\((8,5)\\) and \\((x,7)\\) lie on a straight line. Then the value of \\(x\\) is:",
+  "o": [
+   "\\(10\\)",
+   "\\(11\\)",
+   "\\(12\\)",
+   "\\(\\frac{35}{3}\\)"
+  ],
+  "a": "B",
+  "f": ""
+ },
+ "BB-17-1-043": {
+  "t": "MCQ",
+  "q": "In a parallelogram \\(PQRS\\) (taken in order), \\(P\\) is the point \\((-1,-1)\\), \\(Q\\) is \\((8,0)\\) and \\(R\\) is \\((7,5)\\). Then \\(S\\) is the point:",
+  "o": [
+   "\\((-1,4)\\)",
+   "\\((-2,2)\\)",
+   "\\(\\left(-2,\\frac{7}{2} \\right)\\)",
+   "\\((-2,4)\\)"
+  ],
+  "a": "D",
+  "f": ""
+ },
+ "BB-17-1-045": {
+  "t": "MCQ",
+  "q": "The equation \\(x^{2} + y^{2} - 2xy - 1 = 0\\) represents:",
+  "o": [
+   "two parallel straight lines",
+   "two perpendicular straight lines",
+   "a point",
+   "a circle"
+  ],
+  "a": "A",
+  "f": ""
+ },
+ "BB-17-1-047": {
+  "t": "MCQ",
+  "q": "If \\(\\sqrt{2}\\) times the side of a rhombus is the mean of its two diagonals, then the angle between the sides of the rhombus is equal to:",
+  "o": [
+   "\\(30^{\\circ}\\)",
+   "\\(45^{\\circ}\\)",
+   "\\(60^{\\circ}\\)",
+   "\\(90^{\\circ}\\)"
+  ],
+  "a": "D",
+  "f": ""
+ },
+ "BB-17-1-048": {
+  "t": "MCQ",
+  "q": "A rod \\(AB\\) of length \\(3\\) rests on a wall as shown.\n{{figure}}\n\\(P\\) is a point on \\(AB\\) such that \\(AP:PB=1:2\\). If the rod slides along the wall, then the locus of \\(P\\) lies on:",
+  "o": [
+   "\\(2x + y + xy = 2\\)",
+   "\\(4x^{2} + xy + y^{2} = 4\\)",
+   "\\(4x^{2} + y^{2} = 4\\)",
+   "\\(x^{2} + y^{2} - x - 2y = 0\\)"
+  ],
+  "a": "C",
+  "f": [
+   "a679e19dfc4e.svg",
+   250,
+   217
+  ]
+ },
+ "BB-17-1-050": {
+  "t": "MCQ",
+  "q": "The locus of the point of reflection of the point \\((a,0)\\) in the line \\(yt=x+at^{2}\\) is: (\\(t\\) is a parameter, \\(t\\in \\mathbb{R}\\))",
+  "o": [
+   "\\(x - a = 0\\)",
+   "\\(y - a = 0\\)",
+   "\\(x + a = 0\\)",
+   "\\(y + a = 0\\)"
+  ],
+  "a": "C",
+  "f": ""
+ },
+ "BB-17-1-059": {
+  "t": "MCQ",
+  "q": "Let \\(A\\equiv (3,2)\\) and \\(B\\equiv (5,1)\\). An equilateral triangle \\(ABP\\) is constructed on the side of \\(AB\\) remote from the origin. Then the orthocentre of triangle \\(ABP\\) is:",
+  "o": [
+   "\\((4-\\frac{\\sqrt{3}}{2},\\frac{3}{2}-\\sqrt{3})\\)",
+   "\\((4+\\frac{\\sqrt{3}}{2},\\frac{3}{2}+\\sqrt{3})\\)",
+   "\\((4-\\frac{\\sqrt{3}}{6},\\frac{3}{2}-\\frac{\\sqrt{3}}{3})\\)",
+   "\\((4+\\frac{\\sqrt{3}}{6},\\frac{3}{2}+\\frac{\\sqrt{3}}{3})\\)"
+  ],
+  "a": "D",
+  "f": ""
+ },
+ "BB-17-1-061": {
+  "t": "MCQ",
+  "q": "The straight lines \\(3x + y - 4 = 0\\), \\(x + 3y - 4 = 0\\) and \\(x + y = 0\\) form a triangle which is:",
+  "o": [
+   "equilateral",
+   "right-angled",
+   "acute-angled and isosceles",
+   "obtuse-angled and isosceles"
+  ],
+  "a": "D",
+  "f": ""
+ },
+ "BB-17-2-001": {
+  "t": "MSQ",
+  "q": "A line makes intercepts on the coordinate axes whose sum is \\(9\\) and whose product is \\(20\\). Then its equation is/are:",
+  "o": [
+   "\\(4x + 5y - 20 = 0\\)",
+   "\\(5x + 4y - 20 = 0\\)",
+   "\\(4x - 5y - 20 = 0\\)",
+   "\\(4x + 5y + 20 = 0\\)"
+  ],
+  "a": "A,B",
+  "f": ""
+ },
+ "BB-17-2-002": {
+  "t": "MSQ",
+  "q": "The equation(s) of the medians of the triangle formed by the points \\((4,8)\\), \\((3,2)\\) and \\((5,-6)\\) is/are:",
+  "o": [
+   "\\(x = 4\\)",
+   "\\(x = 5y - 3\\)",
+   "\\(2x + 3y - 12 = 0\\)",
+   "\\(22x + 3y - 92 = 0\\)"
+  ],
+  "a": "A,C,D",
+  "f": ""
+ },
+ "BB-17-2-003": {
+  "t": "MSQ",
+  "q": "The value(s) of \\(t\\) for which the lines \\(2x+3y=5\\), \\(t^{2}x+ty-6=0\\) and \\(3x-2y-1=0\\) are concurrent can be:",
+  "o": [
+   "\\(t = 2\\)",
+   "\\(t =-3\\)",
+   "\\(t =-2\\)",
+   "\\(t = 3\\)"
+  ],
+  "a": "A,B",
+  "f": ""
+ },
+ "BB-17-2-004": {
+  "t": "MSQ",
+  "q": "If one of the lines given by the equation \\(ax^{2}+6xy+by^{2}=0\\) bisects the angle between the coordinate axes, then the value of \\(a+b\\) can be:",
+  "o": [
+   "\\(-6\\)",
+   "\\(3\\)",
+   "\\(6\\)",
+   "\\(12\\)"
+  ],
+  "a": "A,C",
+  "f": ""
+ },
+ "BB-17-2-006": {
+  "t": "MSQ",
+  "q": "One diagonal of a square is the portion of the line \\(\\sqrt{3}x + y = 2\\sqrt{3}\\) intercepted by the axes. Then an extremity of the other diagonal is:",
+  "o": [
+   "\\(\\left( 1 + \\sqrt{3},\\sqrt{3} - 1 \\right)\\)",
+   "\\(\\left( 1 + \\sqrt{3},\\sqrt{3} + 1 \\right)\\)",
+   "\\(\\left( 1 - \\sqrt{3},\\sqrt{3} - 1 \\right)\\)",
+   "\\(\\left( 1 - \\sqrt{3},\\sqrt{3} + 1 \\right)\\)"
+  ],
+  "a": "B,C",
+  "f": ""
+ },
+ "BB-17-2-008": {
+  "t": "MSQ",
+  "q": "A triangle has \\((3,-1)\\) as a vertex, and \\(x-4y+10=0\\) and \\(6x+10y-59=0\\) are an angle bisector and a median respectively, drawn from different vertices. The equations of the sides of the triangle are:",
+  "o": [
+   "\\(6x + 7y - 13 = 0\\)",
+   "\\(2x + 9y - 65 = 0\\)",
+   "\\(18x + 13y - 41 = 0\\)",
+   "\\(6x - 7y - 25 = 0\\)"
+  ],
+  "a": "B,C,D",
+  "f": ""
+ },
+ "BB-17-2-010": {
+  "t": "MSQ",
+  "q": "All the points lying inside the triangle formed by the points \\((1,3)\\), \\((5,6)\\), and \\((-1,2)\\) satisfy:",
+  "o": [
+   "\\(3x + 2y \\geq 0\\)",
+   "\\(2x + y + 1 \\geq 0\\)",
+   "\\(-2x + 11 \\geq 0\\)",
+   "\\(2x + 3y - 12 \\geq 0\\)"
+  ],
+  "a": "A,B,C",
+  "f": ""
+ },
+ "BB-17-3-004": {
+  "t": "Comprehension",
+  "q": "Para: Consider a triangle \\(ABC\\) with vertex \\(A(2,-4)\\). The internal bisectors of the angles \\(B\\) and \\(C\\) are \\(x+y=2\\) and \\(x-3y=6\\) respectively. Let the two bisectors meet at \\(I\\).\nIf \\((x_{1},y_{1})\\) and \\((x_{2},y_{2})\\) are the coordinates of the points \\(B\\) and \\(C\\) respectively, then the value of \\(x_{1}x_{2}+y_{1}y_{2}\\) is equal to:",
+  "o": [
+   "\\(4\\)",
+   "\\(5\\)",
+   "\\(6\\)",
+   "\\(8\\)"
+  ],
+  "a": "D",
+  "f": ""
+ },
+ "BB-17-5-002": {
+  "t": "Numerical",
+  "q": "The line through the midpoints of the sides \\(AB\\) and \\(AD\\) of a rhombus \\(ABCD\\), one of whose diagonals is \\(3x-4y+5=0\\) and one of whose vertices is \\(A(3,1)\\), is \\(ax+by+c=0\\). Find the absolute value of \\(a+b+c\\), where \\(a,b,c\\) are integers with no common factor.",
+  "o": [],
+  "a": "1",
+  "f": ""
+ },
+ "BB-17-5-003": {
+  "t": "Numerical",
+  "q": "If the point \\((\\alpha,\\alpha^{4})\\) lies on or inside the triangle formed by the lines \\(x^{2}y+xy^{2}-2xy=0\\), then the largest value of \\(\\alpha\\) is:",
+  "o": [],
+  "a": "1",
+  "f": ""
+ },
+ "BB-17-5-006": {
+  "t": "Numerical",
+  "q": "The graph of \\(x^{4}=x^{2}y^{2}\\) is a union of \\(n\\) different lines. Then the value of \\(n\\) is:",
+  "o": [],
+  "a": "3",
+  "f": ""
+ },
+ "BB-17-5-007": {
+  "t": "Numerical",
+  "q": "The orthocentre of the triangle formed by the lines \\(x+y-1=0\\), \\(2x+y-1=0\\) and \\(y=0\\) is \\((h,k)\\). Then \\(\\frac{1}{k^{2}}=\\)",
+  "o": [],
+  "a": "4",
+  "f": ""
+ },
+ "BB-17-5-009": {
+  "t": "Numerical",
+  "q": "Let \\(A\\equiv (-1,0)\\), \\(B\\equiv (3,0)\\) and let \\(PQ\\) be any line passing through \\((4,1)\\). The range of the slope of \\(PQ\\) for which there are two points on \\(PQ\\) at which \\(AB\\) subtends a right angle is \\((\\lambda_{1},\\lambda_{2})\\). Then \\(5(\\lambda_{1}+\\lambda_{2})\\) is equal to:",
+  "o": [],
+  "a": "6",
+  "f": ""
+ },
+ "BB-17-5-010": {
+  "t": "Numerical",
+  "q": "The three points where the curve \\(y=bx^{2}-2\\) intersects the \\(x\\)-axis and the \\(y\\)-axis form an equilateral triangle. Find the value of \\(2b\\).",
+  "o": [],
+  "a": "3",
+  "f": ""
+ },
+ "BB-18-1-001": {
+  "t": "MCQ",
+  "q": "The locus of the midpoints of the chords of the circle \\(x^{2}-2x+y^{2}-2y+1=0\\) which are of unit length is:",
+  "o": [
+   "\\((x-1)^{2}+(y-1)^{2}=\\frac{3}{4}\\)",
+   "\\((x-1)^{2}+(y-1)^{2}=2\\)",
+   "\\((x-1)^{2}+(y-1)^{2}=\\frac{1}{4}\\)",
+   "\\((x-1)^{2}+(y-1)^{2}=\\frac{2}{3}\\)"
+  ],
+  "a": "A",
+  "f": ""
+ },
+ "BB-18-1-003": {
+  "t": "MCQ",
+  "q": "A circle with centre \\((2,2)\\) touches the coordinate axes and a straight line \\(AB\\), where \\(A\\) and \\(B\\) lie on the positive coordinate axes, such that the circle lies between the origin and the line \\(AB\\). If \\(O\\) is the origin, then the locus of the circumcentre of \\(\\triangle OAB\\) is:",
+  "o": [
+   "\\(xy=x+y+\\sqrt{x^{2}+y^{2}}\\)",
+   "\\(xy=x+y-\\sqrt{x^{2}+y^{2}}\\)",
+   "\\(xy+x+y=\\sqrt{x^{2}+y^{2}}\\)",
+   "\\(xy+x+y+\\sqrt{x^{2}+y^{2}}=0\\)"
+  ],
+  "a": "A",
+  "f": ""
+ },
+ "BB-18-1-005": {
+  "t": "MCQ",
+  "q": "Let \\(P,Q,R,S\\) be the feet of the perpendiculars drawn from the point \\((1,1)\\) upon the lines \\(x+4y=12\\), \\(x-4y+4=0\\) and their angle bisectors respectively. Then the equation of the circle which passes through \\(Q,R,S\\) is:",
+  "o": [
+   "\\(x^{2}+y^{2}-5x+3y-6=0\\)",
+   "\\(x^{2}+y^{2}-5x-3y+6=0\\)",
+   "\\(x^{2}+y^{2}-5x-3y-6=0\\)",
+   "None of these"
+  ],
+  "a": "B",
+  "f": ""
+ },
+ "BB-18-1-006": {
+  "t": "MCQ",
+  "q": "From the point \\(P\\) on the line \\(2x-y-4=0\\) which is nearest to the circle \\(x^{2}+y^{2}-12y+35=0\\), tangents \\(PA\\) and \\(PB\\) are drawn to the circle. If \\(C\\) is the centre of the circle, then the area of the quadrilateral \\(PACB\\) is:",
+  "o": [
+   "\\(8\\)",
+   "\\(\\sqrt{110}\\)",
+   "\\(\\sqrt{19}\\)",
+   "None of these"
+  ],
+  "a": "C",
+  "f": ""
+ },
+ "BB-18-1-008": {
+  "t": "MCQ",
+  "q": "If \\(A(\\cos \\alpha,\\sin \\alpha)\\), \\(B(\\sin \\alpha,-\\cos \\alpha)\\) and \\(C(1,2)\\) are the vertices of a triangle, then as \\(\\alpha\\) varies, the locus of the centroid of \\(\\triangle ABC\\) is a circle whose radius is:",
+  "o": [
+   "\\(\\frac{2\\sqrt{2}}{3}\\)",
+   "\\(\\sqrt{\\frac{4}{3}}\\)",
+   "\\(\\frac{2}{3}\\)",
+   "\\(\\sqrt{\\frac{2}{9}}\\)"
+  ],
+  "a": "D",
+  "f": ""
+ },
+ "BB-18-1-009": {
+  "t": "MCQ",
+  "q": "The tangent drawn to the circle \\((x-1)^{2}+(y-1)^{2}=5\\) at the point \\(P\\) meets the line \\(2x+y+6=0\\) at a point \\(Q\\) on the \\(x\\)-axis. The length \\(PQ\\) is equal to:",
+  "o": [
+   "\\(\\sqrt{12}\\)",
+   "\\(\\sqrt{10}\\)",
+   "\\(4\\)",
+   "\\(\\sqrt{15}\\)"
+  ],
+  "a": "A",
+  "f": ""
+ },
+ "BB-18-1-010": {
+  "t": "MCQ",
+  "q": "\\(ABCD\\) is a square in which \\(A\\) lies on the positive \\(y\\)-axis and \\(B\\) lies on the positive \\(x\\)-axis. If \\(D\\) is the point \\((12,17)\\), then the coordinates of \\(C\\) are:",
+  "o": [
+   "\\((17,12)\\)",
+   "\\((17,5)\\)",
+   "\\((17,16)\\)",
+   "\\((15,3)\\)"
+  ],
+  "a": "B",
+  "f": ""
+ },
+ "BB-18-1-012": {
+  "t": "MCQ",
+  "q": "\\(A(1,0)\\) and \\(B(0,1)\\) are two fixed points on the circle \\(x^{2}+y^{2}=1\\). \\(C\\) is a variable point on this circle. As \\(C\\) moves, the locus of the orthocentre of the triangle \\(ABC\\) is:",
+  "o": [
+   "\\(x^{2}+y^{2}-2x-2y+1=0\\)",
+   "\\(x^{2}+y^{2}-x-y=0\\)",
+   "\\(x^{2}+y^{2}=4\\)",
+   "\\(x^{2}+y^{2}+2x-2y+1=0\\)"
+  ],
+  "a": "A",
+  "f": ""
+ },
+ "BB-18-1-013": {
+  "t": "MCQ",
+  "q": "The equation of the circle which passes through \\((1,2)\\) and \\((2,1)\\) and for which the line \\(x+y=2\\) is a diameter is:",
+  "o": [
+   "\\(x^{2}+y^{2}+2x+2y-11=0\\)",
+   "\\(x^{2}+y^{2}-2x-2y-1=0\\)",
+   "\\(x^{2}+y^{2}-2x-2y+1=0\\)",
+   "None of these"
+  ],
+  "a": "C",
+  "f": ""
+ },
+ "BB-18-1-014": {
+  "t": "MCQ",
+  "q": "The area of an equilateral triangle inscribed in a circle of radius \\(4\\text{ cm}\\) is:",
+  "o": [
+   "\\(12\\text{ cm}^{2}\\)",
+   "\\(9\\sqrt{3}\\text{ cm}^{2}\\)",
+   "\\(8\\sqrt{3}\\text{ cm}^{2}\\)",
+   "\\(12\\sqrt{3}\\text{ cm}^{2}\\)"
+  ],
+  "a": "D",
+  "f": ""
+ },
+ "BB-18-1-015": {
+  "t": "MCQ",
+  "q": "All the points on the curve \\(x^{2}+y^{2}-10x=0\\) are reflected about the line \\(y=x+3\\). The locus of the reflected points is of the form \\(x^{2}+y^{2}+gx+fy+c=0\\). The value of \\(g+f+c\\) is equal to:",
+  "o": [
+   "\\(28\\)",
+   "\\(-28\\)",
+   "\\(38\\)",
+   "\\(-38\\)"
+  ],
+  "a": "C",
+  "f": ""
+ },
+ "BB-18-1-016": {
+  "t": "MCQ",
+  "q": "The shortest distance from the line \\(3x+4y=25\\) to the circle \\(x^{2}+y^{2}=6x-8y\\) is equal to:",
+  "o": [
+   "\\(\\frac{7}{5}\\)",
+   "\\(\\frac{9}{5}\\)",
+   "\\(\\frac{11}{5}\\)",
+   "\\(\\frac{32}{5}\\)"
+  ],
+  "a": "A",
+  "f": ""
+ },
+ "BB-18-1-017": {
+  "t": "MCQ",
+  "q": "In the \\(xy\\)-plane, the length of the shortest path from \\((0,0)\\) to \\((12,16)\\) that does not go inside the circle \\((x-6)^{2}+(y-8)^{2}=25\\) is:",
+  "o": [
+   "\\(10\\sqrt{3}\\)",
+   "\\(10\\sqrt{5}\\)",
+   "\\(10\\sqrt{3}+\\frac{5\\pi}{3}\\)",
+   "\\(10+5\\pi\\)"
+  ],
+  "a": "C",
+  "f": ""
+ },
+ "BB-18-1-018": {
+  "t": "MCQ",
+  "q": "A circle is inscribed in an equilateral triangle of side \\(6\\) units. Another circle is drawn inside the triangle (but outside the first circle), tangent to the first circle and to two of the sides of the triangle. The radius of the smaller circle is:",
+  "o": [
+   "\\(\\frac{1}{\\sqrt{3}}\\)",
+   "\\(\\frac{2}{3}\\)",
+   "\\(\\frac{1}{2}\\)",
+   "\\(1\\)"
+  ],
+  "a": "A",
+  "f": ""
+ },
+ "BB-18-1-019": {
+  "t": "MCQ",
+  "q": "The equation of a tangent to the circle \\(x^{2}+y^{2}-4x=0\\) which is perpendicular to the normal drawn through the origin can be:",
+  "o": [
+   "\\(x=1\\)",
+   "\\(x=2\\)",
+   "\\(x+y=2\\)",
+   "\\(x=4\\)"
+  ],
+  "a": "D",
+  "f": ""
+ },
+ "BB-18-1-023": {
+  "t": "MCQ",
+  "q": "There are two circles of radius \\(\\sqrt{5}\\) passing through the points \\(A(-1,2)\\) and \\(B(2,3)\\). The length of the intercept made on the \\(x\\)-axis by the one which cuts the \\(x\\)-axis is:",
+  "o": [
+   "\\(2\\)",
+   "\\(3\\)",
+   "\\(4\\)",
+   "\\(5\\)"
+  ],
+  "a": "C",
+  "f": ""
+ },
+ "BB-18-1-024": {
+  "t": "MCQ",
+  "q": "A square \\(OABC\\) is formed by the line pairs \\(xy=0\\) and \\(xy+1=x+y\\), where \\(O\\) is the origin. A circle with centre \\(C_{1}\\) inside the square is drawn to touch the line pair \\(xy=0\\), and another circle with centre \\(C_{2}\\) and radius twice that of the first circle is drawn to touch the first circle and the other line pair. The radius of the circle with centre \\(C_{1}\\) is:",
+  "o": [
+   "\\(\\frac{\\sqrt{2}}{\\sqrt{3}\\left(\\sqrt{2}+1\\right)}\\)",
+   "\\(\\frac{2\\sqrt{2}}{3\\left(\\sqrt{2}+1\\right)}\\)",
+   "\\(\\frac{\\sqrt{2}}{3\\left(\\sqrt{2}+1\\right)}\\)",
+   "\\(\\frac{\\sqrt{2}+1}{3\\sqrt{2}}\\)"
+  ],
+  "a": "C",
+  "f": ""
+ },
+ "BB-18-1-026": {
+  "t": "MCQ",
+  "q": "The equation of the tangent to the circle \\(x^{2}+y^{2}+2gx+2fy=0\\) at the origin is:",
+  "o": [
+   "\\(fx+gy=0\\)",
+   "\\(gx+fy=0\\)",
+   "\\(x=0\\)",
+   "\\(y=0\\)"
+  ],
+  "a": "B",
+  "f": ""
+ },
+ "BB-18-1-027": {
+  "t": "MCQ",
+  "q": "The line \\(y=x\\) is tangent at \\((0,0)\\) to a circle of radius \\(1\\). The centre of the circle is:",
+  "o": [
+   "either \\(\\left( -\\frac{1}{2},\\frac{1}{2} \\right)\\) or \\(\\left( \\frac{1}{2},-\\frac{1}{2} \\right)\\)",
+   "either \\(\\left( \\frac{1}{\\sqrt{2}},\\frac{1}{\\sqrt{2}} \\right)\\) or \\(\\left( -\\frac{1}{\\sqrt{2}},-\\frac{1}{\\sqrt{2}} \\right)\\)",
+   "either \\(\\left( \\frac{1}{\\sqrt{2}},-\\frac{1}{\\sqrt{2}} \\right)\\) or \\(\\left( -\\frac{1}{\\sqrt{2}},\\frac{1}{\\sqrt{2}} \\right)\\)",
+   "either \\((1,0)\\) or \\((-1,0)\\)"
+  ],
+  "a": "C",
+  "f": ""
+ },
+ "BB-18-1-028": {
+  "t": "MCQ",
+  "q": "The circles \\(x^{2}+y^{2}+6x+6y=0\\) and \\(x^{2}+y^{2}-12x-12y=0\\):",
+  "o": [
+   "cut orthogonally",
+   "touch each other internally",
+   "intersect in two points",
+   "touch each other externally"
+  ],
+  "a": "D",
+  "f": ""
+ },
+ "BB-18-1-029": {
+  "t": "MCQ",
+  "q": "In a triangle \\(ABC\\) right-angled at \\(A\\), a semicircle is described on the leg \\(AC\\) as diameter. If \\(D\\) is the point of intersection of the hypotenuse and the semicircle, then the length \\(AC\\) is equal to:",
+  "o": [
+   "\\(\\frac{AB\\cdot AD}{\\sqrt{AB^{2}+AD^{2}}}\\)",
+   "\\(\\frac{AB\\cdot AD}{AB+AD}\\)",
+   "\\(\\sqrt{AB\\cdot AD}\\)",
+   "\\(\\frac{AB\\cdot AD}{\\sqrt{AB^{2}-AD^{2}}}\\)"
+  ],
+  "a": "D",
+  "f": ""
+ },
+ "BB-18-1-030": {
+  "t": "MCQ",
+  "q": "The radical centre of the circles drawn on the sides of the triangle formed by the lines \\(3x-4y+6=0\\), \\(x-y+2=0\\) and \\(4x+3y-17=0\\) as diameters is:",
+  "o": [
+   "\\((3,2)\\)",
+   "\\((3,-2)\\)",
+   "\\((2,-3)\\)",
+   "\\((2,3)\\)"
+  ],
+  "a": "D",
+  "f": ""
+ },
+ "BB-18-1-031": {
+  "t": "MCQ",
+  "q": "Statement-1: A circle can be inscribed in a quadrilateral whose sides are \\(3x-4y=0\\), \\(3x-4y=5\\), \\(3x+4y=0\\) and \\(3x+4y=7\\).\nStatement-2: A circle can be inscribed in a parallelogram if and only if it is a rhombus.",
+  "o": [
+   "Statement-1 is true, Statement-2 is true and Statement-2 is the correct explanation for Statement-1",
+   "Statement-1 is true, Statement-2 is true and Statement-2 is not the correct explanation for Statement-1",
+   "Statement-1 is true, Statement-2 is false",
+   "Statement-1 is false, Statement-2 is true"
+  ],
+  "a": "D",
+  "f": ""
+ },
+ "BB-18-1-034": {
+  "t": "MCQ",
+  "q": "The circle with equation \\(x^{2}+y^{2}=1\\) intersects the line \\(y=7x+5\\) at two distinct points \\(A\\) and \\(B\\). Let \\(C\\) be the point at which the positive \\(x\\)-axis intersects the circle. The angle \\(ACB\\) is:",
+  "o": [
+   "\\(\\tan^{-1}(\\frac{4}{3})\\)",
+   "\\(\\cot^{-1}(-1)\\)",
+   "\\(\\tan^{-1}(1)\\)",
+   "\\(\\cot^{-1}(\\frac{4}{3})\\)"
+  ],
+  "a": "C",
+  "f": ""
+ },
+ "BB-18-1-036": {
+  "t": "MCQ",
+  "q": "Let \\(C\\) be the circle of unit radius centred at the origin. If two positive numbers \\(x_{1}\\) and \\(x_{2}\\) are such that the line passing through \\((x_{1},-1)\\) and \\((x_{2},1)\\) is tangent to \\(C\\), then:",
+  "o": [
+   "\\(x_{1}x_{2}=1\\)",
+   "\\(x_{1}x_{2}=-1\\)",
+   "\\(x_{1}+x_{2}=1\\)",
+   "\\(4x_{1}x_{2}=1\\)"
+  ],
+  "a": "A",
+  "f": ""
+ },
+ "BB-18-1-037": {
+  "t": "MCQ",
+  "q": "A circle bisects the circumference of the circle \\(x^{2}+y^{2}+2y-3=0\\) and touches the line \\(y=x\\) at the point \\((1,1)\\). Its radius is:",
+  "o": [
+   "\\(\\frac{3}{\\sqrt{2}}\\)",
+   "\\(\\frac{9}{\\sqrt{2}}\\)",
+   "\\(4\\sqrt{2}\\)",
+   "\\(3\\sqrt{2}\\)"
+  ],
+  "a": "B",
+  "f": ""
+ },
+ "BB-18-1-042": {
+  "t": "MCQ",
+  "q": "A circle of unit radius is centred at the origin. Two particles start moving at the same time from the point \\((1,0)\\) and move around the circle in opposite directions. One of the particles moves counterclockwise with constant speed \\(v\\) and the other moves clockwise with constant speed \\(3v\\). After leaving \\((1,0)\\), the two particles meet first at a point \\(P\\), and continue until they meet next at a point \\(Q\\). The coordinates of the point \\(Q\\) are:",
+  "o": [
+   "\\((1,0)\\)",
+   "\\((0,1)\\)",
+   "\\((0,-1)\\)",
+   "\\((-1,0)\\)"
+  ],
+  "a": "D",
+  "f": ""
+ },
+ "BB-18-1-045": {
+  "t": "MCQ",
+  "q": "Three concentric circles, of which the biggest is \\(x^{2}+y^{2}=1\\), have their radii in A.P. If the line \\(y=x+1\\) cuts all the circles in real and distinct points, then the interval in which the common difference of the A.P. lies is:",
+  "o": [
+   "\\(\\left( 0,\\frac{1}{4} \\right)\\)",
+   "\\(\\left( 0,\\frac{1}{2\\sqrt{2}} \\right)\\)",
+   "\\(\\left( 0,\\frac{2-\\sqrt{2}}{4} \\right)\\)",
+   "None of these"
+  ],
+  "a": "C",
+  "f": ""
+ },
+ "BB-18-1-046": {
+  "t": "MCQ",
+  "q": "The locus of the point of intersection of the tangents to the circle \\(x^{2}+y^{2}=a^{2}\\) which include an angle of \\(45^{\\circ}\\) is the curve \\((x^{2}+y^{2})^{2}=\\lambda a^{2}(x^{2}+y^{2}-a^{2})\\). The value of \\(\\lambda\\) is:",
+  "o": [
+   "\\(2\\)",
+   "\\(4\\)",
+   "\\(8\\)",
+   "\\(16\\)"
+  ],
+  "a": "C",
+  "f": ""
+ },
+ "BB-18-1-047": {
+  "t": "MCQ",
+  "q": "A circle touches the line \\(y=x\\) at the point \\((4,4)\\) on it. The length of its chord on the line \\(x+y=0\\) is \\(6\\sqrt{2}\\). Then one of the possible equations of the circle is:",
+  "o": [
+   "\\(x^{2}+y^{2}+x-y+30=0\\)",
+   "\\(x^{2}+y^{2}+2x-18y+32=0\\)",
+   "\\(x^{2}+y^{2}+2x+18y+32=0\\)",
+   "\\(x^{2}+y^{2}-2x-22y+32=0\\)"
+  ],
+  "a": "B",
+  "f": ""
+ },
+ "BB-18-1-048": {
+  "t": "MCQ",
+  "q": "The point on the circle \\(x^{2}+y^{2}-2x+4y-4=0\\) which is nearest to the line \\(y=2x+11\\) is:",
+  "o": [
+   "\\(\\left( 1-\\frac{6}{\\sqrt{5}},-2+\\frac{3}{\\sqrt{5}} \\right)\\)",
+   "\\(\\left( 1+\\frac{6}{\\sqrt{5}},-2-\\frac{3}{\\sqrt{5}} \\right)\\)",
+   "\\(\\left( 1-\\frac{6}{\\sqrt{5}},-2-\\frac{3}{\\sqrt{5}} \\right)\\)",
+   "None of these"
+  ],
+  "a": "A",
+  "f": ""
+ },
+ "BB-18-1-049": {
+  "t": "MCQ",
+  "q": "The foot of the normal from the point \\((4,3)\\) to a circle is \\((2,1)\\), and a diameter of the circle has the equation \\(2x-y-2=0\\). Then the equation of the circle is:",
+  "o": [
+   "\\(x^{2}+y^{2}-4y+2=0\\)",
+   "\\(x^{2}+y^{2}-4y+1=0\\)",
+   "\\(x^{2}+y^{2}-2x-1=0\\)",
+   "\\(x^{2}+y^{2}-2x+1=0\\)"
+  ],
+  "a": "C",
+  "f": ""
+ },
+ "BB-18-2-001": {
+  "t": "MSQ",
+  "q": "The number of circles touching both the coordinate axes and the line \\(x+y=4\\) is greater than or equal to:",
+  "o": [
+   "\\(1\\)",
+   "\\(2\\)",
+   "\\(3\\)",
+   "\\(4\\)"
+  ],
+  "a": "A,B,C,D",
+  "f": ""
+ },
+ "BB-18-2-007": {
+  "t": "MSQ",
+  "q": "If \\(a=\\max \\{(x+2)^{2}+(y-3)^{2}\\}\\) and \\(b=\\min \\{(x+2)^{2}+(y-3)^{2}\\}\\), where \\(x,y\\) satisfy \\(x^{2}+y^{2}+8x-10y-40=0\\), then:",
+  "o": [
+   "\\(a+b=18\\)",
+   "\\(a+b=178\\)",
+   "\\(a-b=4\\sqrt{2}\\)",
+   "\\(a-b=72\\sqrt{2}\\)"
+  ],
+  "a": "B,D",
+  "f": ""
+ },
+ "BB-18-2-008": {
+  "t": "MSQ",
+  "q": "The locus of the points of intersection of the tangents to \\(x^{2}+y^{2}=a^{2}\\) at the extremities of a chord of this circle which touches the circle \\(x^{2}+y^{2}-2ax=0\\) is:",
+  "o": [
+   "\\(y^{2}=a(a-2x)\\)",
+   "\\(x^{2}=a(a-2y)\\)",
+   "\\(x^{2}+y^{2}=(x-a)^{2}\\)",
+   "\\(x^{2}+y^{2}=(y-a)^{2}\\)"
+  ],
+  "a": "A,C",
+  "f": ""
+ },
+ "BB-18-2-009": {
+  "t": "MSQ",
+  "q": "A circle passes through the points \\((-1,1)\\), \\((0,6)\\) and \\((5,5)\\). The point(s) on this circle, the tangent(s) at which is/are parallel to the straight line joining the origin to its centre, is/are:",
+  "o": [
+   "\\((1,-5)\\)",
+   "\\((5,1)\\)",
+   "\\((-5,-1)\\)",
+   "\\((-1,5)\\)"
+  ],
+  "a": "B,D",
+  "f": ""
+ },
+ "BB-18-3-007": {
+  "t": "Comprehension",
+  "q": "Para: Let the diameter of a subset \\(S\\) of the plane be defined as the maximum of the distances between arbitrary pairs of points of \\(S\\).\nLet \\(S=\\{(x,y):y-x \\leq 0,x+y \\geq 0,x^{2}+y^{2} \\leq 2\\}\\). Then the diameter of \\(S\\) is:",
+  "o": [
+   "\\(2\\)",
+   "\\(4\\)",
+   "\\(\\sqrt{2}\\)",
+   "\\(2\\sqrt{2}\\)"
+  ],
+  "a": "A",
+  "f": ""
+ },
+ "BB-18-5-001": {
+  "t": "Numerical",
+  "q": "Tangents are drawn to the circle \\(x^{2}+y^{2}=1\\) at its (distinct) points of intersection with the circle \\(x^{2}+y^{2}+(\\lambda-3)x+(2\\lambda+2)y+2=0\\). If the locus of the point of intersection of the tangents is a straight line, then the slope of that line is:",
+  "o": [],
+  "a": "2",
+  "f": ""
+ },
+ "BB-18-5-002": {
+  "t": "Numerical",
+  "q": "The radical centre of three circles is at the origin. The equations of two of the circles are \\(x^{2}+y^{2}=1\\) and \\(x^{2}+y^{2}+4x+4y-1=0\\). The third circle passes through the points \\((1,1)\\) and \\((-2,1)\\), and its radius can be expressed in the form \\(\\frac{p}{q}\\), where \\(p\\) and \\(q\\) are relatively prime positive integers. Find the value of \\(p+q\\).",
+  "o": [],
+  "a": "5",
+  "f": ""
+ },
+ "BB-18-5-003": {
+  "t": "Numerical",
+  "q": "Let \\(S=\\{(x,y)\\mid x,y\\in \\mathbb{R},x^{2}+y^{2}-10x+16=0\\}\\). For \\((x,y)\\in S\\), the largest value of \\(\\frac{y}{x}\\) can be put in the form \\(\\frac{m}{n}\\), where \\(m,n\\) are relatively prime natural numbers. Then \\(m^{2}+n^{2}=\\)",
+  "o": [],
+  "a": "25",
+  "f": ""
+ },
+ "BB-18-5-004": {
+  "t": "Numerical",
+  "q": "For points \\((x,y)\\) satisfying \\(x^{2}+y^{2}-10x+16=0\\), the complete range of the expression \\(x^{2}+y^{2}-26x+12y+210\\) is \\([a,b]\\). Then \\(b-2a=\\)",
+  "o": [],
+  "a": "66",
+  "f": ""
+ },
+ "BB-18-5-005": {
+  "t": "Numerical",
+  "q": "If the line \\(y=2-x\\) is tangent to a circle \\(S\\) at the point \\(P(1,1)\\) and the circle \\(S\\) is orthogonal to the circle \\(x^{2}+y^{2}+2x+2y-2=0\\), then find the length of the tangent drawn from the point \\((2,2)\\) to the circle \\(S\\).",
+  "o": [],
+  "a": "2",
+  "f": ""
+ },
+ "BB-18-5-006": {
+  "t": "Numerical",
+  "q": "Two circles having radii \\(r_{1}\\) and \\(r_{2}\\) pass through the vertex \\(A\\) of a triangle \\(ABC\\). One of the circles touches the side \\(BC\\) at \\(B\\) and the other touches the side \\(BC\\) at \\(C\\). If \\(a=5\\) and \\(A=30^{\\circ}\\), find \\(\\sqrt{r_{1}r_{2}}\\).",
+  "o": [],
+  "a": "5",
+  "f": ""
+ },
+ "BB-18-5-007": {
+  "t": "Numerical",
+  "q": "A circle \\(S\\) of radius \\(a\\) is the director circle of another circle \\(S_{1}\\), \\(S_{1}\\) is the director circle of \\(S_{2}\\), and so on. If the sum of the radii of the circles \\(S,S_{1},S_{2},S_{3},\\ldots\\) is \\(2\\) and \\(a=k-\\sqrt{k}\\), then the value of \\(k\\) is:",
+  "o": [],
+  "a": "2",
+  "f": ""
+ },
+ "BB-18-5-008": {
+  "t": "Numerical",
+  "q": "If \\(r_{1}\\) and \\(r_{2}\\) are the maximum and minimum radii of the circles which pass through the point \\((4,3)\\) and touch the circle \\(x^{2}+y^{2}=49\\), then \\(\\frac{r_{1}}{r_{2}}\\) is:",
+  "o": [],
+  "a": "6",
+  "f": ""
+ },
+ "BB-18-5-009": {
+  "t": "Numerical",
+  "q": "Let \\(C\\) be the circle \\(x^{2}+y^{2}-4x-4y-1=0\\). The number of points common to \\(C\\) and the sides of the rectangle determined by the lines \\(x=2\\), \\(x=5\\), \\(y=-1\\) and \\(y=5\\) is \\(P\\). Find \\(P\\).",
+  "o": [],
+  "a": "3",
+  "f": ""
+ },
+ "BB-18-5-010": {
+  "t": "Numerical",
+  "q": "Two congruent circles with centres at \\((2,3)\\) and \\((5,6)\\) intersect at right angles. Find the radius of the circles.",
+  "o": [],
+  "a": "3",
+  "f": ""
+ },
+ "BB-19-1-001": {
+  "t": "MCQ",
+  "q": "Let \\(PQ\\) be the latus rectum of the parabola \\(y^{2}=4x\\) with vertex \\(A\\). The minimum length of the projection of \\(PQ\\) on a tangent drawn at a point of the portion \\(PAQ\\) of the parabola is:",
+  "o": [
+   "\\(2\\)",
+   "\\(4\\)",
+   "\\(2\\sqrt{3}\\)",
+   "\\(2\\sqrt{2}\\)"
+  ],
+  "a": "D",
+  "f": ""
+ },
+ "BB-19-1-003": {
+  "t": "MCQ",
+  "q": "A trapezium is inscribed in the parabola \\(y^{2}=4x\\) such that its diagonals pass through the point \\((1,0)\\) and each has length \\(\\frac{25}{4}\\). If the area of the trapezium is \\(P\\), then \\(4P\\) is equal to:",
+  "o": [
+   "\\(70\\)",
+   "\\(71\\)",
+   "\\(80\\)",
+   "\\(75\\)"
+  ],
+  "a": "D",
+  "f": ""
+ },
+ "BB-19-1-004": {
+  "t": "MCQ",
+  "q": "The length of the normal chord of the parabola \\(y^{2}=4x\\) which subtends an angle of \\(90^{\\circ}\\) at the vertex is:",
+  "o": [
+   "\\(6\\sqrt{3}\\)",
+   "\\(7\\sqrt{2}\\)",
+   "\\(8\\sqrt{2}\\)",
+   "\\(9\\sqrt{2}\\)"
+  ],
+  "a": "A",
+  "f": ""
+ },
+ "BB-19-1-005": {
+  "t": "MCQ",
+  "q": "If \\(b\\) and \\(c\\) are the lengths of the segments of any focal chord of the parabola \\(y^{2}=4ax\\), then the length of the semi-latus rectum is:",
+  "o": [
+   "\\(\\frac{bc}{b + c}\\)",
+   "\\(\\frac{2bc}{b + c}\\)",
+   "\\(\\frac{b + c}{2}\\)",
+   "\\(\\sqrt{bc}\\)"
+  ],
+  "a": "B",
+  "f": ""
+ },
+ "BB-19-1-006": {
+  "t": "MCQ",
+  "q": "The length of the shortest path that begins at the point \\((-1,1)\\), touches the \\(x\\)-axis and then ends at a point on the parabola \\((x-y)^{2}=2(x+y-4)\\) is:",
+  "o": [
+   "\\(3\\sqrt{2}\\)",
+   "\\(5\\)",
+   "\\(4\\sqrt{10}\\)",
+   "\\(13\\)"
+  ],
+  "a": "A",
+  "f": ""
+ },
+ "BB-19-1-007": {
+  "t": "MCQ",
+  "q": "If the normals at three points \\(P,Q,R\\) of the parabola \\(y^{2}=4ax\\) meet in a point \\(O'\\) and \\(S\\) is its focus, then \\(|SP| \\cdot |SQ| \\cdot |SR|\\) is equal to:",
+  "o": [
+   "\\(a^{3}\\)",
+   "\\(a^{2}\\left( SO' \\right)\\)",
+   "\\(a\\left( SO' \\right)^{2}\\)",
+   "None of these"
+  ],
+  "a": "C",
+  "f": ""
+ },
+ "BB-19-1-008": {
+  "t": "MCQ",
+  "q": "Let \\(P\\) and \\(Q\\) be points on the parabola \\(y^{2}=4ax\\) with vertex \\(O\\) such that \\(OP\\) is perpendicular to \\(OQ\\), and let \\(OP\\) and \\(OQ\\) have lengths \\(r_{1}\\) and \\(r_{2}\\) respectively. Then the value of \\(\\frac{r_{1}^{4/3}r_{2}^{4/3}}{r_{1}^{2/3}+r_{2}^{2/3}}\\) is:",
+  "o": [
+   "\\(16a^{2}\\)",
+   "\\(a^{2}\\)",
+   "\\(4a\\)",
+   "None of these"
+  ],
+  "a": "A",
+  "f": ""
+ },
+ "BB-19-1-009": {
+  "t": "MCQ",
+  "q": "The length of the shortest chord of the parabola \\(y^{2}=4x+8\\) which belongs to the family of lines \\((1+\\lambda)y+(\\lambda-1)x+2(1-\\lambda)=0\\) is:",
+  "o": [
+   "\\(6\\)",
+   "\\(5\\)",
+   "\\(8\\)",
+   "\\(2\\)"
+  ],
+  "a": "C",
+  "f": ""
+ },
+ "BB-19-1-010": {
+  "t": "MCQ",
+  "q": "If the locus of the midpoint of any normal chord of the parabola \\(y^{2}=4x\\) is \\(x-a=\\frac{b}{y^{2}}+\\frac{y^{2}}{c}\\), where \\(a,b,c\\in \\mathbb{N}\\), then \\(a+b+c\\) equals:",
+  "o": [
+   "\\(5\\)",
+   "\\(8\\)",
+   "\\(10\\)",
+   "None of these"
+  ],
+  "a": "B",
+  "f": ""
+ },
+ "BB-19-1-011": {
+  "t": "MCQ",
+  "q": "Let the tangents at \\(P\\) and \\(Q\\) to the curve \\(y^{2}-4x-2y+5=0\\) intersect at \\(T\\). If \\(S(2,1)\\) is a point such that \\((SP)(SQ)=16\\), then the length \\(ST\\) is equal to:",
+  "o": [
+   "\\(3\\)",
+   "\\(4\\)",
+   "\\(5\\)",
+   "None of these"
+  ],
+  "a": "B",
+  "f": ""
+ },
+ "BB-19-1-012": {
+  "t": "MCQ",
+  "q": "The abscissae of two points \\(P\\) and \\(Q\\) on the parabola \\(y^{2}=8x\\) are the roots of the equation \\(x^{2}-17x+11=0\\). If the tangents at \\(P\\) and \\(Q\\) meet at the point \\(T\\), then the distance of \\(T\\) from the focus of the parabola is:",
+  "o": [
+   "\\(7\\)",
+   "\\(6\\)",
+   "\\(5\\)",
+   "\\(4\\)"
+  ],
+  "a": "A",
+  "f": ""
+ },
+ "BB-19-1-013": {
+  "t": "MCQ",
+  "q": "If \\(Ax + By = 1\\) is a normal to the curve \\(ay = x^{2}\\), then:",
+  "o": [
+   "\\(4A^{2}(1 - aB) = aB^{3}\\)",
+   "\\(4A^{2}(2 + aB) = aB^{3}\\)",
+   "\\(4A^{2}(1 + aB) + aB^{3} = 0\\)",
+   "\\(2A^{2}(2 - aB) = aB^{3}\\)"
+  ],
+  "a": "D",
+  "f": ""
+ },
+ "BB-19-1-015": {
+  "t": "MCQ",
+  "q": "The parabola \\(y=4-x^{2}\\) has vertex \\(P\\). It intersects the \\(x\\)-axis at \\(A(-2,0)\\) and \\(B(2,0)\\). If the parabola is translated from its initial position to a new position by moving its vertex along the line \\(y=x+4\\), so that it intersects the \\(x\\)-axis at \\(B\\) and \\(C\\), then the abscissa of \\(C\\) is:",
+  "o": [
+   "\\(3\\)",
+   "\\(4\\)",
+   "\\(6\\)",
+   "\\(8\\)"
+  ],
+  "a": "D",
+  "f": ""
+ },
+ "BB-19-1-017": {
+  "t": "MCQ",
+  "q": "The director circle of the parabola \\((y-2)^{2}=16(x+7)\\) (i.e. the locus of the point of intersection of perpendicular tangents) touches the circle \\((x-1)^{2}+(y+1)^{2}=r^{2}\\), where \\(r>0\\). Then \\(r\\) is equal to:",
+  "o": [
+   "\\(10\\)",
+   "\\(11\\)",
+   "\\(12\\)",
+   "None of these"
+  ],
+  "a": "C",
+  "f": ""
+ },
+ "BB-19-1-018": {
+  "t": "MCQ",
+  "q": "The chord of contact of the point \\(A(x_{A},y_{A})\\) with respect to the parabola \\(y^{2}=4x\\) passes through \\((3,1)\\), and the point \\(A\\) lies on \\(x^{2}+y^{2}=5^{2}\\). Then:",
+  "o": [
+   "\\(5x_{A}^{2} + 24x_{A} + 11 = 0\\)",
+   "\\(13x_{A}^{2} + 8x_{A} - 21 = 0\\)",
+   "\\(5x_{A}^{2} + 24x_{A} + 61 = 0\\)",
+   "\\(13x_{A}^{2} + 21x_{A} - 31 = 0\\)"
+  ],
+  "a": "A",
+  "f": ""
+ },
+ "BB-19-3-003": {
+  "t": "Comprehension",
+  "q": "Para: Consider the lines \\(L_{1}:x-y-1=0\\), \\(L_{2}:x+y-5=0\\) and \\(L_{3}:y-4=0\\). Let \\(L_{1}\\) be the axis of a parabola, \\(L_{2}\\) the tangent at the vertex of this parabola and \\(L_{3}\\) another tangent to this parabola at some point \\(P\\). Let \\(C\\) be the circle circumscribing the triangle formed by the tangent and the normal at the point \\(P\\) and the axis of the parabola. The tangents and normals at the extremities of the latus rectum of this parabola form a quadrilateral \\(ABCD\\).\nThe area of the quadrilateral \\(ABCD\\) is:",
+  "o": [
+   "\\(16\\)",
+   "\\(8\\)",
+   "\\(64\\)",
+   "\\(32\\)"
+  ],
+  "a": "C",
+  "f": ""
+ },
+ "BB-19-5-001": {
+  "t": "Numerical",
+  "q": "Points \\(A\\) and \\(B\\) lie on the parabola \\(y=2x^{2}+4x-2\\) such that the origin is the midpoint of the line segment \\(AB\\). If \\(l\\) is the length of the line segment \\(AB\\), then find the units digit of \\(l^{2}\\).",
+  "o": [],
+  "a": "8",
+  "f": ""
+ },
+ "BB-19-5-002": {
+  "t": "Numerical",
+  "q": "For the parabola \\(y=-x^{2}\\), let \\(a<0\\) and \\(b>0\\), and let \\(P\\) be \\((a,-a^{2})\\) and \\(Q\\) be \\((b,-b^{2})\\). Let \\(M\\) be the midpoint of \\(PQ\\) and \\(R\\) be the point of intersection of the vertical line through \\(M\\) with the parabola. If the ratio of the area of the region bounded by the parabola and the line segment \\(PQ\\) to the area of the triangle \\(PQR\\) is \\(\\frac{\\lambda}{\\mu}\\), where \\(\\lambda\\) and \\(\\mu\\) are relatively prime positive integers, then find the value of \\(\\lambda+\\mu\\).",
+  "o": [],
+  "a": "7",
+  "f": ""
+ },
+ "BB-19-5-003": {
+  "t": "Numerical",
+  "q": "The chord \\(AC\\) of the parabola \\(y^{2}=4ax\\) subtends an angle of \\(90^{\\circ}\\) at the points \\(B\\) and \\(D\\) on the parabola. If the points \\(A,B,C\\) and \\(D\\) are represented by \\((at_{i}^{2},2at_{i})\\), \\(i=1,2,3,4\\) respectively, and \\(t_{1}+t_{3}\\neq 0\\), then find the value of \\(|\\frac{t_{2}+t_{4}}{t_{1}+t_{3}}|\\).",
+  "o": [],
+  "a": "1",
+  "f": ""
+ },
+ "BB-20-1-001": {
+  "t": "MCQ",
+  "q": "If \\(CF\\) is the perpendicular from the centre \\(C\\) of the ellipse \\(\\frac{x^{2}}{12}+\\frac{y^{2}}{8}=1\\) on the tangent at any point \\(P\\) and \\(G\\) is the point where the normal at \\(P\\) meets the major axis, then the value of \\(CF \\cdot PG\\) is:",
+  "o": [
+   "\\(5\\)",
+   "\\(6\\)",
+   "\\(8\\)",
+   "None of these"
+  ],
+  "a": "C",
+  "f": ""
+ },
+ "BB-20-1-002": {
+  "t": "MCQ",
+  "q": "The minimum length of the intercept cut on any tangent to the ellipse \\(\\frac{x^{2}}{4}+\\frac{y^{2}}{9}=1\\) by the circle \\(x^{2}+y^{2}=25\\) is:",
+  "o": [
+   "\\(8\\)",
+   "\\(9\\)",
+   "\\(2\\)",
+   "\\(11\\)"
+  ],
+  "a": "A",
+  "f": ""
+ },
+ "BB-20-1-005": {
+  "t": "MCQ",
+  "q": "The area bounded by the circle \\(x^{2}+y^{2}=a^{2}\\) and the ellipse \\(\\frac{x^{2}}{a^{2}}+\\frac{y^{2}}{b^{2}}=1\\) (\\(a>b>0\\)) is equal to the area of another ellipse having semi-axes:",
+  "o": [
+   "\\(a+b\\) and \\(b\\)",
+   "\\(a-b\\) and \\(a\\)",
+   "\\(a\\) and \\(b\\)",
+   "None of these"
+  ],
+  "a": "B",
+  "f": ""
+ },
+ "BB-20-1-007": {
+  "t": "MCQ",
+  "q": "Consider the ellipse \\(\\frac{x^{2}}{f(k^{2}+2k+5)}+\\frac{y^{2}}{f(k+11)}=1\\), where \\(f(x)\\) is a positive decreasing function. The set of values of \\(k\\) for which the major axis coincides with the \\(x\\)-axis is:",
+  "o": [
+   "\\(k\\in (-7,-5)\\)",
+   "\\(k\\in (-5,-3)\\)",
+   "\\(k\\in (-3,2)\\)",
+   "None of these"
+  ],
+  "a": "C",
+  "f": ""
+ },
+ "BB-20-1-008": {
+  "t": "MCQ",
+  "q": "If the area of the ellipse \\(\\frac{x^{2}}{16}+\\frac{y^{2}}{b^{2}}=1\\) inscribed in a square of side length \\(5\\sqrt{2}\\) is \\(A\\), then \\(\\frac{A}{\\pi}\\) equals:",
+  "o": [
+   "\\(12\\)",
+   "\\(10\\)",
+   "\\(8\\)",
+   "\\(11\\)"
+  ],
+  "a": "A",
+  "f": ""
+ },
+ "BB-20-1-009": {
+  "t": "MCQ",
+  "q": "If any chord of the conic \\(x^{2}+y^{2}+xy=1\\) passing through the origin is bisected at the point \\((p,q)\\), then \\(p+q+12\\) equals:",
+  "o": [
+   "\\(13\\)",
+   "\\(14\\)",
+   "\\(11\\)",
+   "\\(12\\)"
+  ],
+  "a": "D",
+  "f": ""
+ },
+ "BB-21-1-001": {
+  "t": "MCQ",
+  "q": "The normal to the curve \\(xy=4\\) at the point \\((1,4)\\) meets the curve again at:",
+  "o": [
+   "\\((-4,-1)\\)",
+   "\\(\\left(-8,-\\frac{1}{2} \\right)\\)",
+   "\\(\\left(-16,-\\frac{1}{4} \\right)\\)",
+   "\\((-1,-4)\\)"
+  ],
+  "a": "C",
+  "f": ""
+ },
+ "BB-21-1-002": {
+  "t": "MCQ",
+  "q": "Let \\(PQ:2x+y+6=0\\) be a chord of the curve \\(x^{2}-4y^{2}=4\\). The coordinates of the point \\(R(\\alpha,\\beta)\\) which satisfies \\(\\alpha^{2}+\\beta^{2}-1 \\leq 0\\) and is such that the area of triangle \\(PQR\\) is minimum are:",
+  "o": [
+   "\\((-\\frac{2}{\\sqrt{5}},\\frac{1}{\\sqrt{5}})\\)",
+   "\\((-\\frac{2}{\\sqrt{5}},-\\frac{1}{\\sqrt{5}})\\)",
+   "\\((\\frac{2}{\\sqrt{5}},\\frac{1}{\\sqrt{5}})\\)",
+   "\\((\\frac{2}{\\sqrt{5}},-\\frac{1}{\\sqrt{5}})\\)"
+  ],
+  "a": "B",
+  "f": ""
+ },
+ "BB-21-1-005": {
+  "t": "MCQ",
+  "q": "If the eccentricity of the conjugate hyperbola of the hyperbola \\(|\\sqrt{(x-1)^{2}+(y-2)^{2}}-\\sqrt{(x-5)^{2}+(y-5)^{2}}|=3\\) is \\(e'\\), then the value of \\(8e'\\) is:",
+  "o": [
+   "\\(12\\)",
+   "\\(14\\)",
+   "\\(17\\)",
+   "\\(10\\)"
+  ],
+  "a": "D",
+  "f": ""
+ },
+ "BB-21-1-006": {
+  "t": "MCQ",
+  "q": "A normal to the hyperbola \\(\\frac{x^{2}}{4}-\\frac{y^{2}}{1}=1\\) has equal intercepts on the positive \\(x\\)-axis and the positive \\(y\\)-axis. If this normal touches the ellipse \\(\\frac{x^{2}}{a^{2}}+\\frac{y^{2}}{b^{2}}=1\\), then \\(3(a^{2}+b^{2})\\) is equal to:",
+  "o": [
+   "\\(5\\)",
+   "\\(25\\)",
+   "\\(16\\)",
+   "None of these"
+  ],
+  "a": "B",
+  "f": ""
+ },
+ "BB-21-2-001": {
+  "t": "MSQ",
+  "q": "The common tangent(s) to the hyperbola \\(9x^{2}-16y^{2}=144\\) and the circle \\(x^{2}+y^{2}=9\\) is/are:",
+  "o": [
+   "\\(y = \\frac{3}{\\sqrt{7}}x + \\frac{15}{\\sqrt{7}}\\)",
+   "\\(y = 3\\sqrt{\\frac{2}{7}}x + \\frac{15}{\\sqrt{7}}\\)",
+   "\\(y = 2\\sqrt{\\frac{3}{7}}x + 15\\sqrt{7}\\)",
+   "\\(y =-3\\sqrt{\\frac{2}{7}}x + \\frac{15}{\\sqrt{7}}\\)"
+  ],
+  "a": "B,D",
+  "f": ""
+ },
+ "BB-21-2-002": {
+  "t": "MSQ",
+  "q": "Tangents are drawn to the hyperbola \\(x^{2}-y^{2}=3\\) which are parallel to the line \\(2x+y+8=0\\). Then their points of contact are:",
+  "o": [
+   "\\((2,1)\\)",
+   "\\((2,-1)\\)",
+   "\\((-2,-1)\\)",
+   "\\((-2,1)\\)"
+  ],
+  "a": "B,D",
+  "f": ""
+ },
+ "BB-21-2-004": {
+  "t": "MSQ",
+  "q": "A circle cuts the rectangular hyperbola \\(xy=1\\) in the points \\((x_{r},y_{r})\\), \\(r=1,2,3,4\\). Then:",
+  "o": [
+   "\\(y_{1}y_{2}y_{3}y_{4} = 1\\)",
+   "\\(x_{1}x_{2}x_{3}x_{4} = 1\\)",
+   "\\(x_{1}x_{2}x_{3}x_{4} = y_{1}y_{2}y_{3}y_{4} =-1\\)",
+   "\\(y_{1}y_{2}y_{3}y_{4} = 0\\)"
+  ],
+  "a": "A,B",
+  "f": ""
+ },
+ "BB-21-4-001": {
+  "t": "Numerical",
+  "q": "If \\(y=mx+c\\) is a common tangent to \\(\\frac{x^{2}}{16}-\\frac{y^{2}}{9}=1\\) and \\(\\frac{x^{2}}{4}+\\frac{y^{2}}{3}=1\\), then find the value of \\(m^{2}+c^{2}\\).",
+  "o": [],
+  "a": "8",
+  "f": ""
+ },
+ "BB-21-4-002": {
+  "t": "Numerical",
+  "q": "The maximum number of normals that can be drawn to an ellipse or a hyperbola from a given point is:",
+  "o": [],
+  "a": "4",
+  "f": ""
+ },
+ "BB-21-4-003": {
+  "t": "Numerical",
+  "q": "The tangent at \\(P\\) to the rectangular hyperbola \\(xy=2\\) meets the coordinate axes at \\(A\\) and \\(B\\). Then the area of triangle \\(OAB\\) (where \\(O\\) is the origin) is:",
+  "o": [],
+  "a": "4",
+  "f": ""
+ },
+ "BB-22-1-079": {
+  "t": "MCQ",
+  "q": "If \\(x,y\\in \\mathbb{R}\\) satisfy \\((x+5)^{2}+(y-12)^{2}=14^{2}\\), then the minimum value of \\(x^{2}+y^{2}\\) is:",
+  "o": [
+   "\\(2\\)",
+   "\\(1\\)",
+   "\\(\\sqrt{3}\\)",
+   "\\(\\sqrt{2}\\)"
+  ],
+  "a": "B",
+  "f": ""
+ }
+}

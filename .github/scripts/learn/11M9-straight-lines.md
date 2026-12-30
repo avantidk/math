@@ -105,7 +105,7 @@ trick: Look for a side parallel to an axis
 If two vertices have the same \(x\) or the same \(y\), the side between them is parallel to an axis. Take it as the base. Then the area is \(\frac12\times\text{base}\times\text{height}\), and you read both from the coordinates.
 end
 
-exq: KCET20220616089 | Area from three vertices
+exq: JM20210803128 | The area is given
 
 For a polygon, take the vertices in order around the figure and add \(x_iy_{i+1}-x_{i+1}y_i\) for every side, coming back to the first vertex at the end. Half of the modulus of the sum is the area.
 
@@ -183,7 +183,7 @@ end
 
 The point where the bisector of angle \(A\) meets the bisectors of the exterior angles at \(B\) and \(C\) is the **excentre** opposite to \(A\). Its formula is the same with \(-a\) in place of \(a\).
 
-exq: JM201901101P66 | Incentre of a right triangle
+exq: JM20260402109 | Incentre from the midpoints of the sides
 
 For a right triangle with the right angle at the origin and legs \(p,q\) along the positive axes, the inscribed circle touches both axes. So the incentre is \((r,r)\) with \(r=\frac{p+q-\sqrt{p^2+q^2}}{2}\).
 
@@ -203,11 +203,11 @@ trick: Look for a right angle first
 Check the slopes of the sides before you start. In a right triangle nothing has to be calculated: the **orthocentre** is the vertex with the right angle, and the **circumcentre** is the midpoint of the hypotenuse.
 end
 
-exq: JM20200903294 | Finding an orthocentre
+exq: JM20230415196 | Finding an orthocentre
 
 The four points \(A,B,C,H\) are equal partners. In triangle \(HBC\), the altitude from \(B\) is perpendicular to \(HC\), so it is the line \(BA\). In the same way the altitude from \(C\) is \(CA\). These meet at \(A\). So **\(A\) is the orthocentre of triangle \(HBC\)**. If two vertices and the orthocentre are given, the third vertex is the orthocentre of the triangle formed by the three given points.
 
-exq: AIEEE201205120P28 | Third vertex from the orthocentre
+exq: JM20240406276 | Third vertex from the orthocentre
 
 ## The Euler line
 Put the origin at the circumcentre. Then \(A,B,C\) are at the same distance \(R\) from the origin. Consider the point \(S(x_1+x_2+x_3,\ y_1+y_2+y_3)\). The direction of \(AS\) is \((x_2+x_3,\ y_2+y_3)\) and the direction of \(BC\) is \((x_3-x_2,\ y_3-y_2)\). Multiply them:
@@ -222,7 +222,7 @@ end
 
 fig: l3e | \(G\) lies between \(H\) and \(O\), and \(HG=2\,GO\).
 
-exq: JM201804080P22 | Using the Euler line
+exq: JM20240408163 | Using the Euler line
 
 exq: JM20250122221 | Vertices at equal distances from the origin
 
@@ -256,6 +256,13 @@ Find the circumcentre of the triangle with vertices \((1,1)\), \((7,1)\) and \((
 Find the orthocentre of the triangle with vertices \((0,0)\), \((4,0)\) and \((1,3)\). || \((1,1)\)
 The centroid of a triangle is \((1,2)\) and its circumcentre is \((0,1)\). Find its orthocentre. || \((3,4)\)
 The midpoints of the sides of a triangle are \((2,1)\), \((3,5)\) and \((4,0)\). Find its centroid. || \((3,2)\)
+end
+
+npown:
+L1 | Find the centroid of the triangle with vertices \((1,4)\), \((-2,3)\) and \((4,-1)\). || \((1,2)\)
+L2 | The centroid of a triangle is \((2,1)\) and its circumcentre is \((1,3)\). Find its orthocentre. || \((4,-3)\)
+L2 | Find the circumcentre of the triangle with vertices \((1,1)\), \((5,1)\) and \((3,5)\). || \(\left(3,\frac52\right)\)
+L2 | Find the orthocentre of the triangle with vertices \((0,0)\), \((4,1)\) and \((1,4)\). || \(\left(\frac85,\frac85\right)\)
 end
 
 # 4 | Locus of a Point
@@ -328,7 +335,7 @@ exq: JM201804080P78 | Fourth vertex of a rectangle
 ## Removing an angle
 If the unknown is an angle, use \(\sin^2\theta+\cos^2\theta=1\). Solve for \(\sin\theta\) and \(\cos\theta\), or square and add.
 
-exq: AIEEE200305110P94 | Square and add to remove \(t\)
+exq: JM20250128109 | Square and add to remove \(t\)
 
 note: Does the point take every position?
 The algebra gives a curve, but the point may cover only a part of it. If \(h=\sin^2\theta\) and \(k=\cos^2\theta\), then \(h+k=1\), but the locus is only the segment from \((1,0)\) to \((0,1)\). Always check the range of the parameter.
@@ -417,7 +424,7 @@ Through a given point, two lines make an angle \(\alpha\) with a given line of s
 
 fig: l5c | Two lines through \(P\) make the angle \(\alpha\) with the given line.
 
-exq: JM201504111P15 | Lines at \(60^\circ\) to a given line
+exq: JM20210318198 | Lines at a given angle to a line
 
 note: Do not lose the vertical line
 If the denominator \(1\mp m_1\tan\alpha\) is zero, the line is vertical. When you get only one slope from this formula, the second line is \(x=\text{constant}\).
@@ -434,7 +441,10 @@ end
 If the inclination is a known angle, add and subtract angles as above. It is faster than the formula.
 
 ## An angle of a triangle
-To find angle \(A\) of a triangle, use the slopes of \(AB\) and \(AC\). The formula with the modulus gives the acute angle between the lines. If the triangle may be obtuse at \(A\), check the sign of \((x_2-x_1)(x_3-x_1)+(y_2-y_1)(y_3-y_1)\). It is positive for an acute angle at \(A\), zero for a right angle and negative for an obtuse angle.
+To find angle \(A\) of a triangle, use the slopes of \(AB\) and \(AC\). The formula with the modulus gives the acute angle between the lines. If the triangle may be obtuse at \(A\), check the sign of \((x_2-x_1)(x_3-x_1)+(y_2-y_1)(y_3-y_1)\). 
+- Positive: the angle at \(A\) is acute.
+- Zero: it is a right angle.
+- Negative: it is obtuse.
 
 exq: JM20240408291 | A segment that makes a given angle at the origin
 
@@ -561,7 +571,7 @@ Opposite sides of a parallelogram are parallel, and the diagonals bisect each ot
 
 fig: l6b | The centre \(M\) is the midpoint of both diagonals.
 
-exq: JM201901102P75 | Two sides and the meeting point of the diagonals
+exq: JM202107272106 | Two sides and one diagonal
 
 Now find the area of a parallelogram from its sides. Let \(p_1,p_2\) be the distances between the pairs of opposite sides and \(\varphi\) the angle between adjacent sides. One side is \(\frac{p_1}{\sin\varphi}\), so the area is \(\frac{p_1p_2}{\sin\varphi}\). Put in the values of \(p_1,p_2\) and \(\sin\varphi\).
 
@@ -665,7 +675,10 @@ exq: JM201901122P59 | Part between the axes bisected at a point
 exq: AIEEE200405230P96 | Intercepts with a given sum
 
 note: Equal intercepts
-If a question says "equal intercepts", take \(a=b\), so the line is \(x+y=a\). If it says "intercepts equal in magnitude", take \(x-y=a\) as well. A line through the origin has both intercepts zero, and it must be checked separately. The intercept form cannot show it.
+- "Equal intercepts": take \(a=b\), so the line is \(x+y=a\).
+- "Intercepts equal in magnitude": take \(x-y=a\) as well.
+
+A line through the origin has both intercepts zero, and it must be checked separately. The intercept form cannot show it.
 end
 
 ## The normal form
@@ -696,7 +709,7 @@ Use this form whenever a question speaks of a distance **measured along a line**
 
 exq: JM20240131276 | Distance measured along a direction
 
-exq: JM201904091P55 | Direction from a distance
+exq: JM20220725183 | Direction from a distance
 
 ## Turning a line about one of its points
 When a line turns about a point \(P\), the point \(P\) stays and the inclination changes. Add the angle for an anticlockwise turn and subtract it for a clockwise turn.
@@ -798,9 +811,9 @@ thm: Position of two points
 If \(b>0\), then \(L_P>0\) means that \(P\) is **above** the line.
 end
 
-exq: JM20200902295 | Two points on the same side
 
 A point is **inside a triangle** when, for each side, it lies on the same side of it as the opposite vertex. A sketch often decides the signs at once.
+exq: JM20250124215 | A point inside a triangle
 
 fig: l9d | Points \((a,2)\) move on the line \(y=2\). They are inside the triangle between \(Q\) and \(R\).
 
@@ -893,7 +906,7 @@ fig: l10b | The reflected ray \(AQ\) seems to come from \(P'\), the image of \(P
 So join the image \(P'\) to the point \(Q\) that the reflected ray reaches. The line \(P'Q\) cuts the mirror at the point of reflection \(A\).
 
 exq: JM20240409172 | Reflection at the \(x\)-axis
-exq: JM201604101P73 | Finding the incident ray
+exq: JM202301291100 | A reflected ray
 
 
 For a ray that meets the \(x\)-axis, the reflected ray has the opposite slope and passes through the same point of the axis. So for the \(x\)-axis simply change \(y\) to \(-y\) in the equation.
@@ -1025,7 +1038,7 @@ exq: NDA20210418059 | Coefficients in A.P.
 
 **A parameter in the equation.** Collect the terms with the parameter and the terms without it. The line then has the form \(L_1+\lambda L_2=0\), and the fixed point is the intersection of \(L_1=0\) and \(L_2=0\).
 
-exq: JM201901091P76 | A linear condition gives a fixed point
+exq: JM20210224188 | A condition on the intercepts gives a fixed point
 
 ## The bisectors of the angles between two lines {star}
 A point is on a bisector of the angle between two lines exactly when it is at **equal distances** from both lines. This gives both bisectors at once.

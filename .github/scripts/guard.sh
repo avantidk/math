@@ -121,8 +121,10 @@ for f in glob.glob('.github/scripts/learn/*.md'):
         x = re.findall(r'(?m)^exn: (\S+)', sec); named += x
         if len(x) > 8: bad.append(f'{f}: more than 8 practice questions in one lecture.')
 if set(named) != np: bad.append(f'learn/np.json and the exn: lines differ (run learn_np.py): {sorted(set(named) ^ np)[:5]}')
-used = [z[1] for c in json.load(open('.github/scripts/learn/dpp.json', encoding='utf-8')).values() for l in c.values() for z in l if z[1] != 'own']
-if len(used) != len(set(used)) or [x for x in used if re.match(r'(CG|BB|AL)-', x)]: bad.append('learn/dpp.json repeats a question or names practice content.')
+D = json.load(open('.github/scripts/learn/dpp.json', encoding='utf-8')); rows = {k: [z['i'] for c in D.values() for l in c.values() for z in l[k] if 'i' in z] for k in ('pyq', 'np')}; isnp = lambda i: re.match(r'(CG|BB|AL)-', i)
+if any(len(v) != len(set(v)) for v in rows.values()) or any(isnp(i) for i in rows['pyq']) or not all(isnp(i) for i in rows['np']): bad.append('learn/dpp.json repeats a question or mixes past papers and practice questions.')
+nd = json.load(open('.github/scripts/learn/np-dpp.json', encoding='utf-8'))   # the practice questions of the Non-PYQ DPPs (owner, 30 Dec 2026, v1297): only those, question and answer, never a solution
+if set(nd) != set(rows['np']) or any(z.get('s') for z in nd.values()): bad.append('learn/np-dpp.json holds other questions than the Non-PYQ DPPs, or a solution (run learn_dpp.py).')
 for b in bad: print('GUARD:', b)
 raise SystemExit(1 if bad else 0)
 PY
