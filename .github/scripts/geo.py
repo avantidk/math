@@ -46,6 +46,8 @@ class G:
         s.P[name] = (x, y); s.ext.append((x, y)); s.items.append(('p', x, y, name if show is None else show, d, dot)); return s
     def seg(s, *a, dash=0, col=None, w=None):   # seg(A, B) or a chain seg(A, B, C)
         q = [s._p(z) for z in a]; s.ext += q; s.items.append(('l', q, s._c(col if col is not None else 'black' if not dash else None, dash), dash, w or 1.5)); return s
+    def vec(s, a, b, name=None, col=None, dash=0, d=None):   # an arrow from a to b, its name beside the middle
+        a, b = s._p(a), s._p(b); s.ext += [a, b]; col = s._c(col, dash); s.items.append(('v', a, b, col, dash)); return s.mark(a, b, name, d, col if not dash else 'black') if name else s
     def poly(s, *a, fill=0, col=None): q = [s._p(z) for z in a]; s.ext += q; s.items.append(('l', q + q[:1], s._c(col, 0), 0, 1.8, fill)); return s
     def fill(s, *pts, col='#cfe3ff'): s.items.insert(0, ('f', [s._p(z) for z in pts], col)); return s
     def line(s, a, b, c, dash=0, col=None, name=None): s.items.append(('i', a, b, c, s._c(col, dash), dash, name)); return s   # ax + by + c = 0 across the picture
@@ -113,6 +115,9 @@ class G:
                         if len(run) < 2: continue
                         out.append(f'<polyline points="{" ".join(f(a) + "," + f(b) for a, b in run)}" fill="{"none" if not fl else "#cfe3ff" if fl == 1 else fl}" stroke="{it[2]}" stroke-width="{it[4]}" stroke-linejoin="round"' + (' stroke-dasharray="5 4"' if it[3] else '') + '/>')
                         for a, b in zip(run, run[1:]): n = max(1, int(dist(a, b) / 4)); busy.extend((a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n) for i in range(n + 1))
+            elif k == 'v':
+                a, b = T(it[1]), T(it[2]); L = dist(a, b) or 1; e = ((b[0] - a[0]) / L, (b[1] - a[1]) / L); m = (b[0] - 9 * e[0], b[1] - 9 * e[1]); ln(a, m, it[3], it[4], 1.8)
+                out.append(f'<polygon points="{f(b[0])},{f(b[1])} {f(m[0]-4*e[1])},{f(m[1]+4*e[0])} {f(m[0]+4*e[1])},{f(m[1]-4*e[0])}" fill="{it[3]}"/>'); busy.extend([b, m])
             elif k == 'f': out.append(f'<polygon points="{" ".join(f(a) + "," + f(b) for a, b in map(T, it[1]))}" fill="{it[2]}" stroke="none"/>')
             elif k == 'i':
                 z = clip(*it[1:4])
