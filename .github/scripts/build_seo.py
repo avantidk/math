@@ -1660,7 +1660,7 @@ def home_block():
 <div><span class="eyebrow"><i></i>JEE · CBSE · ISC · CUET-UG · KCET · NDA · IAT</span>
 <h1>Maths question bank, PYQs and DPPs <em>with full solutions</em></h1>
 <p class="lead">Practise maths with a question bank, PYQs (previous-year papers), DPPs, handouts and NTA-style online tests, all with full solutions, for Class 11 and 12 and for JEE, CBSE, ISC, CUET-UG, KCET, NDA and IAT.</p>
-<div class="hero-cta"><a class="sb sb-gold sb-lg when-out" data-login href="#login" rel="nofollow">Start practising free</a><a class="sb sb-gold sb-lg when-in" href="dashboard">Open your dashboard</a><a class="sb sb-white-line sb-lg" href="#dashboard">See the dashboard</a></div>
+<div class="hero-cta"><a class="sb sb-gold sb-lg when-out" data-login href="#login" rel="nofollow">Start practising free</a><a class="sb sb-gold sb-lg when-in" href="dashboard">Open your dashboard</a><a class="sb sb-white-line sb-lg" href="/maths-pyqs">ChapterWise PYQs</a></div>
 <ul class="hero-pts">{pts}</ul></div>
 {hero_shot}
 </div></section>
@@ -1714,12 +1714,11 @@ def papers_box(e):
             f'<a class="know-btn" href="/exams/{ps[0]["dir"]}/maths-pyps">{BOOK}{E(e[1])} question papers{ARROW}</a></div>')
 
 def paper_tiles():
-    """Home page: every card has two buttons, both to pages of this site (owner's order, 30 Dec 2026, v1289): all papers of the exam (its first button there is the free test of the latest paper, v1226) and its chapterwise PYQs. IIT JAM has no chapterwise page."""
-    out = ''; ch = {rslug(e): e for e in CH_EXAMS}
+    """Home page: every card opens the list of all papers of its exam; the free test of the latest paper is the first button there (owner's order, 26 Dec 2026, v1226)."""
+    out = ''
     for f in FREE:
         ps = [x for x in PAPERS if x['dir'] == f['slug']]
-        nm = E(f["exam"]); two = f'<a class="fpt-b" href="/{pyqs_url(ch[f["slug"]])}" aria-label="{nm}: chapterwise PYQs">Chapterwise PYQs</a>' if f['slug'] in ch else ''
-        out += f'<div class="fpt" data-p="{f["slug"]}"><img class="exlogo" src="/img/exams/{f["slug"]}.webp?v={VER}" alt="" width="52" height="52" loading="lazy"><b>{E(f["exam"])}</b><span>{len(ps)} papers</span><small>{papers_span(ps)}</small><div class="fpt-bs"><a class="fpt-b fpt-b1" href="/exams/{f["slug"]}/maths-pyps" aria-label="{nm}: all papers">See all papers</a>{two}</div></div>'
+        out += f'<a class="fpt" data-p="{f["slug"]}" href="/exams/{f["slug"]}/maths-pyps"><img class="exlogo" src="/img/exams/{f["slug"]}.webp?v={VER}" alt="" width="52" height="52" loading="lazy"><b>{E(f["exam"])}</b><span>{len(ps)} papers</span><small>{papers_span(ps)}</small><i>See all papers &rarr;</i></a>'
     return f'<div class="fpt-grid">{out}</div>'
 
 def papers_hub_page():

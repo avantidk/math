@@ -1072,12 +1072,6 @@ button.sh-ddb { cursor: default; } .an-go { display: flex; flex-wrap: wrap; gap:
 @media (max-width: 370px) { .cq-f { gap: 10px 8px; grid-template-columns: minmax(0, 1fr) 102px; } .cq-x { padding: 6px 21px 6px 9px; } .cq-x::after { right: 9px; } .cq-v { font-size: 13.5px; } .cq-v.cq-lg { font-size: 12.5px; } }
 .pg-main .cq-l { overflow-x: clip; }   /* a long formula is wide for a moment, until mathfit.js has fitted it: the page never moves sideways */
 .heat-t .an-tot th, .heat-t tbody.an-tot td.tot { border-top: 2px solid var(--line); background: #eef2fb; text-align: center; padding-left: 2px; padding-right: 2px; } .heat-t .an-tot th { text-align: left; padding-left: 8px; font-weight: 700; color: var(--navy); }
-/* home page: the exam cards have two buttons (v1289) */
-.fpt-bs { display: flex; flex-direction: column; gap: 7px; width: 100%; margin-top: auto; }
-.fpt-b { display: block; padding: 9px 6px; border: 1px solid var(--line); border-radius: 10px; font: 600 13.5px/1.25 var(--body); color: var(--blue) !important; text-decoration: none !important; }
-.fpt-b1 { background: var(--blue); border-color: var(--blue); color: #fff !important; }
-.fpt-b:hover { border-color: var(--navy); background: #eef2fb; } .fpt-b1:hover { background: var(--navy); }
-.fpt-b:focus-visible { outline: 3px solid #8fb0ff; outline-offset: 2px; }
 /* why an account is needed, in the login box (v1289) */
 .lm-free { margin-top: 12px; }
 .lm-free ul { margin: 0; padding: 0 0 0 18px; } .lm-free li { margin: 2px 0; } .lm-free li b { font-size: inherit; }

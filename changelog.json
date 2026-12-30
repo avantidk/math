@@ -1,12 +1,19 @@
 [
   {
+    "v": "1290",
+    "date": "30 Dec 2026",
+    "items": [
+      "Home page: the second button at the top is now ChapterWise PYQs; it opens the chapterwise questions on the public site, without a login."
+    ]
+  },
+  {
     "v": "1289",
     "date": "30 Dec 2026",
     "items": [
       "Login box: says why to sign up: to save scores and track performance, and to open Non-PYQs and handouts, which are only in the dashboard. Reading past papers needs no login.",
       "First form after sign-up: says why the details are asked: to take tests and to compare the performance with students all over India.",
       "Approvals (admin): after the two waiting lists come the schools (first 5) and the teachers (first 10), each with a button that shows all, then the blocked Avanti IDs.",
-      "Home page: today's numbers (352 subtopics, 373 past papers), all exams including CBSE, ISC and CUET-UG, new pictures of the dashboard, and two buttons on every exam card: all papers and Chapterwise PYQs.",
+      "Home page: today's numbers (352 subtopics, 373 past papers), all exams including CBSE, ISC and CUET-UG, new pictures of the dashboard.",
       "Chapterwise questions of an exam: a click on an option opens the page of the question with its answer and solution, like the paper name above it.",
       "Dashboard guide: brought up to date (all exams, all three games, written questions, exam dates of CUET-UG and IIT JAM)."
     ]
