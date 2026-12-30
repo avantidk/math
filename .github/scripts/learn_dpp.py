@@ -26,7 +26,7 @@ def tier(q):   # 0 = newest JEE papers ... 4 = other exams
     return 0 if i.startswith('JM') and y >= 2021 or i.startswith('JA2') and y >= 2016 else 1 if i.startswith(('JM', 'JA2')) else 2 if i.startswith(('IIT', 'AIEEE')) and y >= 2005 else 3 if i.startswith(('IIT', 'AIEEE')) else 4
 # read and left out: another topic, a chapter of Class 12, plane geometry, nearly the same as another one, or no clear answer
 DROP = set('''AL-11M10-DY1-8 BB-18-2-003 BB-18-1-043 BB-18-1-004 AL-11M11-DY18-3 AL-11M11-O2-27 AL-11M11-O2-22 AL-11M11-O4-8 AL-11M11-DY19-1 AL-11M11-DY3-12 AL-11M11-O1-70 AL-11M11-DY7-1
-BB-17-1-046 AL-11M9-DY3-5 AL-11M9-O1-36 AL-11M9-O1-32 AL-11M9-O1-34 AL-11M9-O1-35 AL-11M9-O1-41 AL-11M9-O1-46 AL-11M9-DY2-4 AL-11M9-DY2-6 AL-11M9-DY3-6 AL-11M9-DY4-4 AL-11M9-DY2-3 AL-11M9-DY3-1 AL-11M9-DY1-6 AL-11M9-DY1-3 AL-11M9-O1-33 AL-11M9-DY3-3 AL-11M9-O1-37 AL-11M9-DY1-1 AL-11M9-DY4-1 AL-11M9-DY1-5 AL-11M9-DY3-2 AL-11M9-O1-38 AL-11M9-O1-31 BB-17-1-052 AL-11M9-O2-24 AL-11M9-DY14-3 BB-17-1-014 BB-17-5-004 AL-11M9-O3-4 AL-11M9-DY10-10 BB-17-4-003'''.split())
+AL-12M23-O4-8 AL-12M23-DY10-4 AL-12M23-O1-23 BB-26-3-009 AL-12M23-DY1-3 AL-12M23-O2-15 BB-26-1-022 BB-26-2-020 AL-12M23-O3-5 AL-12M23-O3-6 AL-12M23-O2-7 AL-12M23-O1-28 AL-12M23-O1-17 AL-12M23-O3-10 BB-26-2-001 BB-26-2-003 BB-26-2-011 BB-26-3-001 BB-26-3-002 BB-26-4-001 BB-17-1-046 AL-11M9-DY3-5 AL-11M9-O1-36 AL-11M9-O1-32 AL-11M9-O1-34 AL-11M9-O1-35 AL-11M9-O1-41 AL-11M9-O1-46 AL-11M9-DY2-4 AL-11M9-DY2-6 AL-11M9-DY3-6 AL-11M9-DY4-4 AL-11M9-DY2-3 AL-11M9-DY3-1 AL-11M9-DY1-6 AL-11M9-DY1-3 AL-11M9-O1-33 AL-11M9-DY3-3 AL-11M9-O1-37 AL-11M9-DY1-1 AL-11M9-DY4-1 AL-11M9-DY1-5 AL-11M9-DY3-2 AL-11M9-O1-38 AL-11M9-O1-31 BB-17-1-052 AL-11M9-O2-24 AL-11M9-DY14-3 BB-17-1-014 BB-17-5-004 AL-11M9-O3-4 AL-11M9-DY10-10 BB-17-4-003'''.split())
 PAGE, GAP, HEAD = 256, 6, 10   # millimetres: height of a page, least space between two questions, the strip "Easy"
 def breaks(rows, caps):
     """The best page breaks: [(first, last+1)...] with every page filled about equally, or None when the rows do not fit."""
@@ -120,7 +120,9 @@ def main():
                 print(f'{code} {x["n"]:>2} {x["name"][:36]:<36} {k:<3} {len(r):>2} {n}', f'JEE new {t[0]} old {t[1]} IIT/AIEEE {t[2] + t[3]} other {t[4]} own {t[5]}' if k == 'pyq' else '', f'filled {sum(z["h"] + GAP for z in r) / sum(key(r)):.0%}')
             res[str(x['n'])] = r_
         out[code] = res
-    on = {z['i'] for c in out.values() for l in c.values() for z in l['np'] if 'i' in z}; json.dump({k: NP[k] for k in sorted(on)}, open(fn, 'w', encoding='utf-8'), ensure_ascii=False, indent=1); learn_np.sweep()
+    for k, a in EXACT.items():
+        if k in NP: NP[k]['a'] = a
+    on = {z['i'] for c in out.values() for l in c.values() for z in l['np'] if 'i' in z}; json.dump({k: NP[k] for k in sorted(on)}, open(fn, 'w', encoding='utf-8'), ensure_ascii=False, indent=1); __import__('learn_np').sweep()
     json.dump(out, open(f, 'w', encoding='utf-8'), ensure_ascii=False, indent=0); hf = f'{HERE}/learn/hints.json'; H = json.load(open(hf, encoding='utf-8')) if os.path.exists(hf) else {}; sol = {}; todo = []
     for c, ls in out.items():
         sol.update(json.load(open(f'bank/sol/{c}.json', encoding='utf-8')))
@@ -130,4 +132,6 @@ def main():
                 k = z.get('i') or hkey(z['q'])
                 if k not in H: s = sol.get(k, ''); s = s if isinstance(s, str) else s.get('t', ''); todo.append(f'{k} | {z["q"] if "q" in z else bank[k]["question"]} => {z.get("a") or bank[k]["answer"]} || {s[:260]}'.replace('\n', ' '))
     open(f'{W}/hints-todo.txt', 'w', encoding='utf-8').write('\n'.join(todo)); print(sum(' | ' in t for t in todo), 'hints to write')
+# answers stored as a range for the online tests: the printed key shows the exact value
+EXACT = {'AL-11M9-O3-7': r'\(\frac{32}3\)', 'AL-12M23-O3-7': r'\(\sqrt2\)', 'AL-12M23-O3-8': r'\(\frac23\)', 'AL-12M23-O4-10': r'\(\sqrt6\)'}
 if __name__ == '__main__': main()

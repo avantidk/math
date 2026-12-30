@@ -362,5 +362,360 @@
   "f": "",
   "s": "The bisectors are \\(\\frac{4x+3y-7}{5}=\\pm\\frac{24x+7y-31}{25}\\).\n\\(+\\) sign: \\(20x+15y-35=24x+7y-31 \\Rightarrow x-2y+1=0\\).\n\\(-\\) sign: \\(20x+15y-35=-24x-7y+31 \\Rightarrow 2x+y-3=0\\).\nWrite the lines with positive constant terms: \\(-4x-3y+7=0\\) and \\(-24x-7y+31=0\\).\n(a) The \\(+\\) sign gives the bisector of the angle containing the origin: \\(x-2y+1=0\\).\n(b) \\(a_{1}a_{2}+b_{1}b_{2}=96+21>0\\). So the \\(-\\) sign gives the bisector of the acute angle: \\(2x+y-3=0\\).",
   "g": ""
+ },
+ "AL-12M23-DY1-5": {
+  "t": "Subjective",
+  "q": "Find the ratio in which the line segment joining the points \\(P(-2,4,7)\\) and \\(Q(3,-5,8)\\) is divided by:\n(a) the \\(xy\\)-plane\n(b) the \\(yz\\)-plane",
+  "o": [],
+  "a": "(a) \\(7:8\\) externally; (b) \\(2:3\\) internally",
+  "f": "",
+  "s": "(a) Let the \\(xy\\)-plane \\((z=0)\\) divide \\(PQ\\) in the ratio \\(k:1\\).\n\\(\\frac{8k+7}{k+1}=0\\), so \\(k=-\\frac{7}{8}\\).\nHence the \\(xy\\)-plane divides \\(PQ\\) externally in the ratio \\(7:8\\).\n(b) Let the \\(yz\\)-plane \\((x=0)\\) divide \\(PQ\\) in the ratio \\(m:1\\).\n\\(\\frac{3m-2}{m+1}=0\\), so \\(m=\\frac{2}{3}\\).\nHence the \\(yz\\)-plane divides \\(PQ\\) internally in the ratio \\(2:3\\).",
+  "g": ""
+ },
+ "AL-12M23-DY1-4": {
+  "t": "Subjective",
+  "q": "Find the coordinates of the points which trisect the line segment joining the points \\(A(-3,2,4)\\) and \\(B(0,4,7)\\).",
+  "o": [],
+  "a": "\\(\\left(-2,\\frac{8}{3},5\\right)\\) and \\(\\left(-1,\\frac{10}{3},6\\right)\\)",
+  "f": "",
+  "s": "Let \\(P\\) and \\(Q\\) be the points of trisection.\n\\(P\\) divides \\(AB\\) internally in the ratio \\(1:2\\), so \\(P=\\left(\\frac{0-6}{3},\\frac{4+4}{3},\\frac{7+8}{3}\\right)=\\left(-2,\\frac{8}{3},5\\right)\\).\n\\(Q\\) divides \\(AB\\) internally in the ratio \\(2:1\\), so \\(Q=\\left(\\frac{0-3}{3},\\frac{8+2}{3},\\frac{14+4}{3}\\right)=\\left(-1,\\frac{10}{3},6\\right)\\).\n{{solfig}}",
+  "g": [
+   "61ec6230f5b0.svg",
+   300,
+   117
+  ]
+ },
+ "AL-12M23-DY2-2": {
+  "t": "Subjective",
+  "q": "Find the lengths of the projections of the line segment joining the points \\(P(3,2,5)\\) and \\(Q(0,-2,8)\\) on the axes.",
+  "o": [],
+  "a": "\\(3\\), \\(4\\), \\(3\\)",
+  "f": "",
+  "s": "The lengths of the projections of \\(PQ\\) on the axes are \\(|x_{2}-x_{1}|\\), \\(|y_{2}-y_{1}|\\) and \\(|z_{2}-z_{1}|\\).\nHence they are \\(|0-3|=3\\), \\(|-2-2|=4\\) and \\(|8-5|=3\\).",
+  "g": ""
+ },
+ "BB-26-2-017": {
+  "t": "MSQ",
+  "q": "If a line has the vector equation \\(\\vec{r}=2\\hat{i}+6\\hat{j}+\\lambda(\\hat{i}-3\\hat{j})\\), then which of the following statements hold good?",
+  "o": [
+   "the line is parallel to \\(2\\hat{i} + 6\\hat{j}\\)",
+   "the line passes through the point \\(3\\hat{i} + 3\\hat{j}\\)",
+   "the line passes through the point \\(\\hat{i} + 9\\hat{j}\\)",
+   "the line is parallel to the \\(xy\\)-plane"
+  ],
+  "a": "B,C,D",
+  "f": "",
+  "s": "The line passes through the point \\(2\\hat{i}+6\\hat{j}\\) and is parallel to \\(\\vec{b}=\\hat{i}-3\\hat{j}\\), which is not parallel to \\(2\\hat{i}+6\\hat{j}\\). So (A) is false.\nFor \\(\\lambda=1\\), \\(\\vec{r}=3\\hat{i}+3\\hat{j}\\), so (B) is true.\nFor \\(\\lambda=-1\\), \\(\\vec{r}=\\hat{i}+9\\hat{j}\\), so (C) is true.\nSince \\(\\vec{b} \\cdot \\hat{k}=0\\), the line is parallel to the \\(xy\\)-plane (in fact it lies in it), so (D) is true.",
+  "g": ""
+ },
+ "AL-12M23-O2-20": {
+  "t": "MSQ",
+  "q": "The line \\(\\frac{x+6}{5}=\\frac{y+10}{3}=\\frac{z+14}{8}\\) is the hypotenuse of an isosceles right-angled triangle whose opposite vertex is \\((7,2,4)\\). Then the equations of the remaining sides are:",
+  "o": [
+   "\\(\\frac{x - 7}{3} = \\frac{y - 2}{6} = \\frac{z - 4}{2}\\)",
+   "\\(\\frac{x - 7}{2} = \\frac{y - 2}{-3} = \\frac{z - 4}{6}\\)",
+   "\\(\\frac{x + 7}{3} = \\frac{y + 2}{6} = \\frac{z + 4}{2}\\)",
+   "\\(\\frac{x + 7}{2} = \\frac{y + 2}{-3} = \\frac{z + 4}{6}\\)"
+  ],
+  "a": "A,B",
+  "f": "",
+  "s": "Each side passes through \\((7,2,4)\\), meets the hypotenuse and makes an angle of \\(45^{\\circ}\\) with it.\nA point on the hypotenuse is \\((5s-6,3s-10,8s-14)\\). The vector from \\((7,2,4)\\) to it is \\((5s-13)\\widehat{i}+(3s-12)\\widehat{j}+(8s-18)\\widehat{k}\\).\n\\(\\frac{5(5s-13)+3(3s-12)+8(8s-18)}{\\sqrt{98}\\sqrt{(5s-13)^{2}+(3s-12)^{2}+(8s-18)^{2}}}=\\pm\\frac{1}{\\sqrt{2}}\\) gives \\((98s-245)^{2}=49(98s^{2}-490s+637)\\), i.e. \\(s^{2}-5s+6=0\\).\n• \\(s=2\\) gives the direction \\(-3\\widehat{i}-6\\widehat{j}-2\\widehat{k}\\). (A) is correct.\n• \\(s=3\\) gives the direction \\(2\\widehat{i}-3\\widehat{j}+6\\widehat{k}\\). (B) is correct.",
+  "g": ""
+ },
+ "AL-12M23-O2-9": {
+  "t": "MSQ",
+  "q": "Which of the following is/are correct?",
+  "o": [
+   "If two lines in space are not intersecting, then they must be skew lines.",
+   "If two lines are parallel to a plane \\(P\\), then their direction ratios will be proportional.",
+   "If two lines are perpendicular to a plane \\(P\\), then their direction ratios will be proportional.",
+   "The equation \\(\\frac{x+1}{a}=\\frac{y-1}{b}=\\frac{z}{c}\\), where \\(a\\), \\(b\\), \\(c\\) are real parameters, represents a family of concurrent lines in space."
+  ],
+  "a": "C,D",
+  "f": "",
+  "s": "• (A) Lines which do not intersect can also be parallel. It is wrong.\n• (B) Two lines parallel to a plane need not be parallel to each other. It is wrong.\n• (C) Both lines are parallel to the normal of the plane, so they are parallel to each other. It is correct.\n• (D) Every such line passes through the fixed point \\((-1,1,0)\\). It is correct.",
+  "g": ""
+ },
+ "BB-26-2-005": {
+  "t": "MSQ",
+  "q": "The value(s) of \\(\\mu\\) for which the straight lines \\(\\vec{r}=3\\hat{i}-2\\hat{j}-4\\hat{k}+\\lambda_{1}(\\hat{i}-\\hat{j}+\\mu \\hat{k})\\) and \\(\\vec{r}=5\\hat{i}-2\\hat{j}+\\hat{k}+\\lambda_{2}(\\hat{i}+\\mu \\hat{j}+2\\hat{k})\\) are coplanar is/are:",
+  "o": [
+   "\\(\\frac{5 + \\sqrt{33}}{4}\\)",
+   "\\(\\frac{-5 + \\sqrt{33}}{4}\\)",
+   "\\(\\frac{5 - \\sqrt{33}}{4}\\)",
+   "\\(\\frac{-5 - \\sqrt{33}}{4}\\)"
+  ],
+  "a": "A,C",
+  "f": "",
+  "s": "Two lines \\(\\vec{r} = \\vec{a}_{1} + \\lambda_{1}\\vec{b}_{1}\\) and \\(\\vec{r} = \\vec{a}_{2} + \\lambda_{2}\\vec{b}_{2}\\) are coplanar if and only if \\(\\left[ \\vec{a}_{2} - \\vec{a}_{1}\\quad \\vec{b}_{1}\\quad \\vec{b}_{2} \\right] = 0\\). Here \\(\\vec{a}_{2} - \\vec{a}_{1} = 2\\hat{i} + 0\\hat{j} + 5\\hat{k}\\).\nSet the determinant of the components equal to zero:\n\\[\\begin{vmatrix} 2 & 0 & 5 \\\\ 1 & - 1 & \\mu \\\\ 1 & \\mu & 2 \\end{vmatrix} = 0 \\Rightarrow 2\\left(-2 - \\mu^{2} \\right) + 5(\\mu + 1) = 0\\]\nSolve the resulting quadratic equation in \\(\\mu\\):\n\\[2\\mu^{2} - 5\\mu - 1 = 0 \\Rightarrow \\mu = \\frac{5 \\pm \\sqrt{25 - 4(2)(-1)}}{4} = \\frac{5 \\pm \\sqrt{33}}{4}\\]\n\n{{solfig}}",
+  "g": [
+   "3875ede1fa60.svg",
+   250,
+   140
+  ]
+ },
+ "AL-12M23-O1-25": {
+  "t": "MCQ",
+  "q": "Consider the lines \\(\\frac{x}{2}=\\frac{y}{3}=\\frac{z}{5}\\) and \\(\\frac{x}{1}=\\frac{y}{2}=\\frac{z}{3}\\). Then the equation of the line which:",
+  "o": [
+   "bisects the angle between the lines is \\(\\frac{x}{3}=\\frac{y}{3}=\\frac{z}{8}\\)",
+   "bisects the angle between the lines is \\(\\frac{x}{1}=\\frac{y}{2}=\\frac{z}{3}\\)",
+   "passes through the origin and is perpendicular to the given lines is \\(x=y=-z\\)",
+   "None of these"
+  ],
+  "a": "C",
+  "f": "",
+  "s": "The lines pass through the origin and are along \\(2\\widehat{i}+3\\widehat{j}+5\\widehat{k}\\) and \\(\\widehat{i}+2\\widehat{j}+3\\widehat{k}\\).\n• A line perpendicular to both is along \\(\\begin{vmatrix}\\widehat{i}&\\widehat{j}&\\widehat{k}\\\\2&3&5\\\\1&2&3\\end{vmatrix}=-\\widehat{i}-\\widehat{j}+\\widehat{k}\\). So the line through the origin is \\(x=y=-z\\). (C) is correct.\n• The bisectors are along \\(\\frac{2\\widehat{i}+3\\widehat{j}+5\\widehat{k}}{\\sqrt{38}}\\pm\\frac{\\widehat{i}+2\\widehat{j}+3\\widehat{k}}{\\sqrt{14}}\\). So (A) and (B) are wrong.",
+  "g": ""
+ },
+ "BB-26-5-001": {
+  "t": "Numerical",
+  "q": "A straight line \\(L\\) intersects perpendicularly both the lines \\(\\frac{x+2}{2}=\\frac{y+6}{3}=\\frac{z-34}{-10}\\) and \\(\\frac{x+6}{4}=\\frac{y-7}{-3}=\\frac{z-7}{-2}\\). Then the square of the perpendicular distance of the origin from \\(L\\) is:",
+  "o": [],
+  "a": "5",
+  "f": "",
+  "s": "Let \\(L\\) meet the lines at \\(P(-2+2\\lambda,-6+3\\lambda,34-10\\lambda)\\) and \\(Q(-6+4\\mu,7-3\\mu,7-2\\mu)\\). Then:\n\\[\\overrightarrow{PQ}=(-4+4\\mu-2\\lambda)\\hat{i}+(13-3\\mu-3\\lambda)\\hat{j}+(-27-2\\mu+10\\lambda)\\hat{k}\\]\n\\(\\overrightarrow{PQ}\\) is perpendicular to \\(2\\hat{i}+3\\hat{j}-10\\hat{k}\\) and \\(4\\hat{i}-3\\hat{j}-2\\hat{k}\\):\n\\[-113\\lambda+19\\mu+301=0,\\quad -19\\lambda+29\\mu-1=0\\]\nSolving, \\(\\lambda=3\\) and \\(\\mu=2\\). So \\(P=(4,3,4)\\), \\(Q=(2,1,3)\\) and \\(\\overrightarrow{PQ}=-(2\\hat{i}+2\\hat{j}+\\hat{k})\\).\nA point of \\(L\\) is \\((2+2t,1+2t,3+t)\\). It is the foot of the perpendicular from the origin if:\n\\[2(2+2t)+2(1+2t)+(3+t)=0 \\Rightarrow t=-1\\]\nThe foot is \\((0,-1,2)\\), so the square of the distance is \\(0+1+4=5\\).",
+  "g": ""
+ },
+ "BB-26-5-003": {
+  "t": "Numerical",
+  "q": "Let \\(OA,OB,OC\\) be coterminous edges of a cuboid. If \\(l,m,n\\) are the shortest distances between the sides \\(OA,OB,OC\\) and the body diagonals skew to them respectively, then find the value of \\(\\frac{\\frac{1}{l^{2}}+\\frac{1}{m^{2}}+\\frac{1}{n^{2}}}{\\frac{1}{OA^{2}}+\\frac{1}{OB^{2}}+\\frac{1}{OC^{2}}}\\).",
+  "o": [],
+  "a": "2",
+  "f": "",
+  "s": "Let the cuboid have dimensions \\(OA = a,OB = b,OC = c\\) along the coordinate axes. A body diagonal skew to \\(OA\\) (which lies along the \\(x\\)-axis) connects \\((0,b,0)\\) to \\((a,0,c)\\) and has direction vector \\((a,-b,c)\\).\nThe shortest distance \\(l\\) between the \\(x\\)-axis (direction \\((1,0,0)\\)) and this skew body diagonal equals the distance from the origin to the plane through \\((0,b,0)\\) parallel to \\((1,0,0)\\) and \\((a,-b,c)\\) (normal \\((0,c,b)\\)):\n\\[l = \\frac{bc}{\\sqrt{b^{2} + c^{2}}} \\Rightarrow \\frac{1}{l^{2}} = \\frac{b^{2} + c^{2}}{b^{2}c^{2}} = \\frac{1}{b^{2}} + \\frac{1}{c^{2}}\\]\nBy cyclic symmetry, \\(\\frac{1}{m^{2}} = \\frac{1}{c^{2}} + \\frac{1}{a^{2}}\\) and \\(\\frac{1}{n^{2}} = \\frac{1}{a^{2}} + \\frac{1}{b^{2}}\\). Summing the three expressions:\n\\[\\frac{1}{l^{2}} + \\frac{1}{m^{2}} + \\frac{1}{n^{2}} = 2\\left( \\frac{1}{a^{2}} + \\frac{1}{b^{2}} + \\frac{1}{c^{2}} \\right) = 2\\left( \\frac{1}{OA^{2}} + \\frac{1}{OB^{2}} + \\frac{1}{OC^{2}} \\right) \\Rightarrow \\text{Ratio} = 2\\]\n{{solfig}}",
+  "g": [
+   "b620849683d5.svg",
+   240,
+   187
+  ]
+ },
+ "AL-12M23-DY10-2": {
+  "t": "Subjective",
+  "q": "Find the area of the triangle whose vertices are the points \\((1,2,3)\\), \\((-2,1,-4)\\) and \\((3,4,-2)\\).",
+  "o": [],
+  "a": "\\(\\frac{\\sqrt{1218}}{2}\\) sq. units",
+  "f": "",
+  "s": "Let the points be \\(A\\), \\(B\\) and \\(C\\). \\(\\overrightarrow{AB}=-3\\widehat{i}-\\widehat{j}-7\\widehat{k}\\) and \\(\\overrightarrow{AC}=2\\widehat{i}+2\\widehat{j}-5\\widehat{k}\\).\n\\(\\overrightarrow{AB}×\\overrightarrow{AC}=\\begin{vmatrix}\\widehat{i}&\\widehat{j}&\\widehat{k}\\\\-3&-1&-7\\\\2&2&-5\\end{vmatrix}=19\\widehat{i}-29\\widehat{j}-4\\widehat{k}\\).\nThe area is \\(\\frac{1}{2}\\sqrt{361+841+16}\\).\nHence the area is \\(\\frac{\\sqrt{1218}}{2}\\) sq. units.",
+  "g": ""
+ },
+ "AL-12M23-O1-12": {
+  "t": "MCQ",
+  "q": "The equation of the plane \\(\\overrightarrow{r}=\\widehat{i}-\\widehat{j}+\\lambda(\\widehat{i}+\\widehat{j}+\\widehat{k})+\\mu(\\widehat{i}-2\\widehat{j}+3\\widehat{k})\\) in the scalar product form is:",
+  "o": [
+   "\\(\\overrightarrow{r} \\cdot \\left( 5\\widehat{i} - 2\\widehat{j} + 3\\widehat{k} \\right) = 7\\)",
+   "\\(\\overrightarrow{r} \\cdot \\left( 5\\widehat{i} + 2\\widehat{j} - 3\\widehat{k} \\right) = 7\\)",
+   "\\(\\overrightarrow{r} \\cdot \\left( 5\\widehat{i} - 2\\widehat{j} - 3\\widehat{k} \\right) = 7\\)",
+   "\\(\\overrightarrow{r} \\cdot \\left( 5\\widehat{i} + 2\\widehat{j} + 3\\widehat{k} \\right) = 7\\)"
+  ],
+  "a": "C",
+  "f": "",
+  "s": "The normal is \\(\\overrightarrow{n}=\\begin{vmatrix}\\widehat{i}&\\widehat{j}&\\widehat{k}\\\\1&1&1\\\\1&-2&3\\end{vmatrix}=5\\widehat{i}-2\\widehat{j}-3\\widehat{k}\\).\nThe plane passes through \\(\\widehat{i}-\\widehat{j}\\), and \\((\\widehat{i}-\\widehat{j}) \\cdot \\overrightarrow{n}=5+2=7\\).\nHence the equation is \\(\\overrightarrow{r} \\cdot (5\\widehat{i}-2\\widehat{j}-3\\widehat{k})=7\\).",
+  "g": ""
+ },
+ "AL-12M23-O1-4": {
+  "t": "MCQ",
+  "q": "If from the point \\(P(f,g,h)\\) perpendiculars \\(PL\\) and \\(PM\\) are drawn to the \\(yz\\) and \\(zx\\) planes respectively, then the equation of the plane \\(OLM\\) is (\\(O\\) being the origin and \\(f,g,h\\neq0\\)):",
+  "o": [
+   "\\(\\frac{x}{f} + \\frac{y}{g} - \\frac{z}{h} = 0\\)",
+   "\\(\\frac{x}{f} + \\frac{y}{g} + \\frac{z}{h} = 0\\)",
+   "\\(\\frac{x}{f} - \\frac{y}{g} + \\frac{z}{h} = 0\\)",
+   "\\(-\\frac{x}{f} + \\frac{y}{g} + \\frac{z}{h} = 0\\)"
+  ],
+  "a": "A",
+  "f": "",
+  "s": "\\(L\\) is \\((0,g,h)\\) and \\(M\\) is \\((f,0,h)\\).\nThe normal to the plane is \\(\\overrightarrow{OL}×\\overrightarrow{OM}=\\begin{vmatrix}\\widehat{i}&\\widehat{j}&\\widehat{k}\\\\0&g&h\\\\f&0&h\\end{vmatrix}=gh\\widehat{i}+fh\\widehat{j}-fg\\widehat{k}\\).\nThe plane passes through the origin, so its equation is \\(ghx+fhy-fgz=0\\).\nDividing by \\(fgh\\), \\(\\frac{x}{f}+\\frac{y}{g}-\\frac{z}{h}=0\\).\n{{solfig}}",
+  "g": [
+   "d8bf62d1644a.svg",
+   300,
+   259
+  ]
+ },
+ "AL-12M23-O1-27": {
+  "t": "MCQ",
+  "q": "The equation of the plane which passes through the point of intersection of the lines \\(\\frac{x-1}{3}=\\frac{y-2}{1}=\\frac{z-3}{2}\\) and \\(\\frac{x-3}{1}=\\frac{y-1}{2}=\\frac{z-2}{3}\\) and is at the greatest distance from the point \\((0,0,0)\\) is:",
+  "o": [
+   "\\(4x + 3y + 5z = 25\\)",
+   "\\(4x + 3y + 5z = 50\\)",
+   "\\(3x + 4y + 5z = 49\\)",
+   "\\(x + 7y - 5z = 2\\)"
+  ],
+  "a": "B",
+  "f": "",
+  "s": "Equating \\((1+3t,2+t,3+2t)\\) and \\((3+s,1+2s,2+3s)\\), \\(t=1\\) and \\(s=1\\). The point of intersection is \\(P(4,3,5)\\).\nThe distance of a plane through \\(P\\) from \\(O\\) is at most \\(OP\\). It is the greatest when \\(OP\\) is normal to the plane.\nSo the equation is \\(4(x-4)+3(y-3)+5(z-5)=0\\), i.e. \\(4x+3y+5z=50\\).",
+  "g": ""
+ },
+ "AL-12M23-O1-14": {
+  "t": "MCQ",
+  "q": "Consider the plane \\((x,y,z)=(0,1,1)+\\lambda(1,-1,1)+\\mu(2,-1,0)\\). The distance of this plane from the origin is:",
+  "o": [
+   "\\(\\frac{1}{3}\\)",
+   "\\(\\frac{\\sqrt{3}}{2}\\)",
+   "\\(\\sqrt{\\frac{3}{2}}\\)",
+   "\\(\\frac{2}{\\sqrt{3}}\\)"
+  ],
+  "a": "C",
+  "f": "",
+  "s": "The normal is \\(\\overrightarrow{n}=\\begin{vmatrix}\\widehat{i}&\\widehat{j}&\\widehat{k}\\\\1&-1&1\\\\2&-1&0\\end{vmatrix}=\\widehat{i}+2\\widehat{j}+\\widehat{k}\\).\nThe plane passes through \\((0,1,1)\\), so its equation is \\(x+2y+z=3\\).\nHence the distance from the origin is \\(\\frac{3}{\\sqrt{6}}=\\sqrt{\\frac{3}{2}}\\).",
+  "g": ""
+ },
+ "AL-12M23-DY7-1": {
+  "t": "Subjective",
+  "q": "Find the positions of the points \\(P(2,-2,1)\\), \\(Q(3,0,1)\\) and \\(R(-12,1,8)\\) with respect to the plane \\(2x-3y+4z-7=0\\).",
+  "o": [],
+  "a": "\\(P\\) and \\(Q\\) lie on the same side of the plane and \\(R\\) lies on the opposite side.",
+  "f": "",
+  "s": "Let \\(L=2x-3y+4z-7\\).\n• At \\(P\\), \\(L=4+6+4-7=7>0\\).\n• At \\(Q\\), \\(L=6-0+4-7=3>0\\).\n• At \\(R\\), \\(L=-24-3+32-7=-2<0\\).\nHence \\(P\\) and \\(Q\\) lie on the same side of the plane and \\(R\\) lies on the opposite side.",
+  "g": ""
+ },
+ "AL-12M23-O1-24": {
+  "t": "MCQ",
+  "q": "Let the distance between the planes \\(3x+4y+5z+c_{1}=0\\) and \\(3x+4y+5z-c_{2}=0\\) be \\(2\\sqrt{2}\\), where \\(c_{1}\\) and \\(c_{2}\\) are whole numbers. Then the number of possible ordered pairs \\((c_{1},c_{2})\\) is:",
+  "o": [
+   "\\(1\\)",
+   "\\(21\\)",
+   "\\(31\\)",
+   "\\(51\\)"
+  ],
+  "a": "B",
+  "f": "",
+  "s": "The distance is \\(\\frac{|c_{1}+c_{2}|}{\\sqrt{50}}=2\\sqrt{2}\\), so \\(c_{1}+c_{2}=20\\).\n\\(c_{1}\\) can be \\(0,1,2,\\ldots,20\\).\nHence there are \\(21\\) ordered pairs.",
+  "g": ""
+ },
+ "AL-12M23-DY9-1": {
+  "t": "Subjective",
+  "q": "Find the image of the point \\(P(1,3,2)\\) in the plane \\(2x-y+z+3=0\\), and also the foot of the perpendicular drawn from the point \\(P\\) to the plane.",
+  "o": [],
+  "a": "Foot: \\(\\left(-\\frac{1}{3},\\frac{11}{3},\\frac{4}{3}\\right)\\); image: \\(\\left(-\\frac{5}{3},\\frac{13}{3},\\frac{2}{3}\\right)\\)",
+  "f": "",
+  "s": "Let \\(M\\) be the foot of the perpendicular and \\(P'\\) be the image.\nThe line through \\(P\\) normal to the plane is \\(\\frac{x-1}{2}=\\frac{y-3}{-1}=\\frac{z-2}{1}=t\\).\nFor \\(M\\), \\(2(1+2t)-(3-t)+(2+t)+3=0\\), so \\(6t+4=0\\) and \\(t=-\\frac{2}{3}\\).\nSo \\(M\\) is \\(\\left(-\\frac{1}{3},\\frac{11}{3},\\frac{4}{3}\\right)\\).\nFor \\(P'\\), \\(t=-\\frac{4}{3}\\). So \\(P'\\) is \\(\\left(-\\frac{5}{3},\\frac{13}{3},\\frac{2}{3}\\right)\\).\n{{solfig}}",
+  "g": [
+   "8332296ac8e2.svg",
+   250,
+   271
+  ]
+ },
+ "AL-12M23-O4-2": {
+  "t": "Numerical",
+  "q": "The equation of the plane which has the property that the point \\(Q(5,4,5)\\) is the reflection of the point \\(P(1,2,3)\\) in that plane is \\(ax+by+cz=d\\), where \\(a,b,c,d\\in\\mathbb{N}\\). Find the least value of \\(a+b+c+d\\).",
+  "o": [],
+  "a": "17",
+  "f": "",
+  "s": "The plane bisects \\(PQ\\) at right angles. The midpoint of \\(PQ\\) is \\((3,3,4)\\).\n\\(\\overrightarrow{PQ}=4\\widehat{i}+2\\widehat{j}+2\\widehat{k}\\), so the normal is along \\(2\\widehat{i}+\\widehat{j}+\\widehat{k}\\).\nThe plane is \\(2(x-3)+(y-3)+(z-4)=0\\), i.e. \\(2x+y+z=13\\).\nHence the least value is \\(2+1+1+13=17\\).",
+  "g": ""
+ },
+ "AL-12M23-O1-10": {
+  "t": "MCQ",
+  "q": "Which of the following planes are parallel but not identical?\n\\(P_{1}:4x-2y+6z=3\\)\n\\(P_{2}:4x-2y-2z=6\\)\n\\(P_{3}:-6x+3y-9z=5\\)\n\\(P_{4}:2x-y-z=3\\)",
+  "o": [
+   "\\(P_{2}\\) and \\(P_{3}\\)",
+   "\\(P_{2}\\) and \\(P_{4}\\)",
+   "\\(P_{1}\\) and \\(P_{3}\\)",
+   "\\(P_{1}\\) and \\(P_{4}\\)"
+  ],
+  "a": "C",
+  "f": "",
+  "s": "\\(P_{1}\\) is \\(2x-y+3z=\\frac{3}{2}\\) and \\(P_{3}\\) is \\(2x-y+3z=-\\frac{5}{3}\\). They are parallel and distinct.\n\\(P_{2}\\) is \\(2x-y-z=3\\), which is the same as \\(P_{4}\\).\nHence the required planes are \\(P_{1}\\) and \\(P_{3}\\).",
+  "g": ""
+ },
+ "BB-26-3-010": {
+  "t": "Comprehension",
+  "q": "Para: Consider the three planes \\(2x+py+6z=8\\), \\(x+2y+qz=5\\) and \\(x+y+3z=4\\).\nThe three planes intersect at a point if:",
+  "o": [
+   "\\(p = 2,q \\neq 3\\)",
+   "\\(p \\neq 2,q \\neq 3\\)",
+   "\\(p \\neq 2,q = 3\\)",
+   "\\(p = 2,q = 3\\)"
+  ],
+  "a": "B",
+  "f": "",
+  "s": "By Cramer's rule, three planes intersect at a unique point if and only if the determinant \\(D\\) of their normal vectors is non-zero:\n\\[D = \\begin{vmatrix} 2 & p & 6 \\\\ 1 & 2 & q \\\\ 1 & 1 & 3 \\end{vmatrix} \\neq 0\\]\nApply the row operation \\(R_{1} \\rightarrow R_{1} - 2R_{3}\\):\n\\[D = \\begin{vmatrix} 0 & p - 2 & 0 \\\\ 1 & 2 & q \\\\ 1 & 1 & 3 \\end{vmatrix} =-(p - 2)(3 - q) = (p - 2)(q - 3)\\]\nThus \\(D \\neq 0 \\Leftrightarrow p \\neq 2\\) and \\(q \\neq 3\\).",
+  "g": ""
+ },
+ "AL-12M23-O1-29": {
+  "t": "MCQ",
+  "q": "A line having direction ratios \\(3\\), \\(4\\), \\(5\\) cuts the two planes \\(2x-3y+6z-12=0\\) and \\(2x-3y+6z+2=0\\) at the points \\(P\\) and \\(Q\\). Then the length of \\(PQ\\) is:",
+  "o": [
+   "\\(\\frac{35\\sqrt{2}}{12}\\)",
+   "\\(\\frac{35\\sqrt{2}}{24}\\)",
+   "\\(\\frac{35\\sqrt{2}}{6}\\)",
+   "\\(\\frac{35\\sqrt{2}}{8}\\)"
+  ],
+  "a": "A",
+  "f": "",
+  "s": "The distance between the parallel planes is \\(d=\\frac{14}{7}=2\\).\nIf \\(\\theta\\) is the angle between the line and the normal to the planes, \\(\\cos\\theta=\\frac{|6-12+30|}{5\\sqrt{2} \\cdot 7}=\\frac{24}{35\\sqrt{2}}\\).\nHence \\(PQ=\\frac{d}{\\cos\\theta}=\\frac{70\\sqrt{2}}{24}=\\frac{35\\sqrt{2}}{12}\\).\n{{solfig}}",
+  "g": [
+   "dbf519a4198d.svg",
+   300,
+   200
+  ]
+ },
+ "BB-26-3-007": {
+  "t": "Comprehension",
+  "q": "Para: Consider a plane \\(\\Pi:\\vec{r} \\cdot (2\\hat{i}+\\hat{j}-\\hat{k})=5\\), a line \\(L_{1}:\\vec{r}=(3\\hat{i}-\\hat{j}+2\\hat{k})+\\lambda(2\\hat{i}-3\\hat{j}-\\hat{k})\\) and a point \\(A(3,-4,1)\\). \\(L_{2}\\) is a line passing through \\(A\\), intersecting \\(L_{1}\\) and parallel to the plane \\(\\Pi\\).\nThe equation of \\(L_{2}\\) is:",
+  "o": [
+   "\\(\\vec{r}=(1+\\lambda)\\hat{i}+(2-3\\lambda)\\hat{j}+(1-\\lambda)\\hat{k}\\), \\(\\lambda\\in \\mathbb{R}\\)",
+   "\\(\\vec{r}=(3+\\lambda)\\hat{i}-(4-2\\lambda)\\hat{j}+(1+3\\lambda)\\hat{k}\\), \\(\\lambda\\in \\mathbb{R}\\)",
+   "\\(\\vec{r}=(3+\\lambda)\\hat{i}-(4+3\\lambda)\\hat{j}+(1-\\lambda)\\hat{k}\\), \\(\\lambda\\in \\mathbb{R}\\)",
+   "None of these"
+  ],
+  "a": "C",
+  "f": "",
+  "s": "Let \\(B(3 + 2\\mu,-1 - 3\\mu,2 - \\mu)\\) be the point where \\(L_{2}\\) intersects \\(L_{1}\\). Then the direction vector of \\(L_{2}\\) is \\(\\overrightarrow{AB} = 2\\mu\\hat{i} + (3 - 3\\mu)\\hat{j} + (1 - \\mu)\\hat{k}\\).\nSince \\(L_{2}\\) is parallel to the plane \\(\\Pi:\\vec{r} \\cdot \\left( 2\\hat{i} + \\hat{j} - \\hat{k} \\right) = 5\\), \\(\\overrightarrow{AB}\\) is orthogonal to the plane's normal \\(\\vec{n} = 2\\hat{i} + \\hat{j} - \\hat{k}\\):\n\\[2(2\\mu) + 1(3 - 3\\mu) - 1(1 - \\mu) = 0 \\Rightarrow 2\\mu + 2 = 0 \\Rightarrow \\mu =-1\\]\nSubstituting \\(\\mu =-1\\) gives \\(\\overrightarrow{AB} =-2\\hat{i} + 6\\hat{j} + 2\\hat{k} =-2\\left( \\hat{i} - 3\\hat{j} - \\hat{k} \\right)\\). Hence the equation of \\(L_{2}\\) passing through \\(A(3,-4,1)\\) is:\n\\[\\vec{r} = \\left( 3\\hat{i} - 4\\hat{j} + \\hat{k} \\right) + \\lambda\\left( \\hat{i} - 3\\hat{j} - \\hat{k} \\right) = (3 + \\lambda)\\hat{i} - (4 + 3\\lambda)\\hat{j} + (1 - \\lambda)\\hat{k}\\]\n\n{{solfig}}",
+  "g": [
+   "0a16fad5e162.svg",
+   240,
+   172
+  ]
+ },
+ "AL-12M23-O1-8": {
+  "t": "MCQ",
+  "q": "Let \\(ABCD\\) be a tetrahedron such that the edges \\(AB\\), \\(AC\\) and \\(AD\\) are mutually perpendicular. Let the areas of the triangles \\(ABC\\), \\(ACD\\) and \\(ADB\\) be \\(3\\), \\(4\\) and \\(5\\) sq. units respectively. Then the area (in sq. units) of the triangle \\(BCD\\) is:",
+  "o": [
+   "\\(5\\sqrt{2}\\)",
+   "\\(5\\)",
+   "\\(\\frac{5}{\\sqrt{2}}\\)",
+   "\\(\\frac{5}{2}\\)"
+  ],
+  "a": "A",
+  "f": "",
+  "s": "Take \\(A\\) as the origin, \\(\\overrightarrow{AB}=p\\widehat{i}\\), \\(\\overrightarrow{AC}=q\\widehat{j}\\) and \\(\\overrightarrow{AD}=r\\widehat{k}\\). Then \\(\\frac{pq}{2}=3\\), \\(\\frac{qr}{2}=4\\) and \\(\\frac{rp}{2}=5\\).\n\\(\\overrightarrow{BC}×\\overrightarrow{BD}=(-p\\widehat{i}+q\\widehat{j})×(-p\\widehat{i}+r\\widehat{k})=qr\\widehat{i}+rp\\widehat{j}+pq\\widehat{k}\\).\nArea of \\(\\triangle BCD=\\frac{1}{2}\\sqrt{(qr)^{2}+(rp)^{2}+(pq)^{2}}=\\sqrt{4^{2}+5^{2}+3^{2}}=5\\sqrt{2}\\).\n{{solfig}}",
+  "g": [
+   "03c48641e805.svg",
+   260,
+   236
+  ]
+ },
+ "BB-26-1-034": {
+  "t": "MCQ",
+  "q": "Let \\(PQ\\) and \\(QR\\) be diagonals of adjacent faces of a rectangular box with its centre at \\(O\\). If \\(\\angle QOR\\), \\(\\angle ROP\\) and \\(\\angle POQ\\) are \\(\\theta,\\phi\\) and \\(\\psi\\) respectively, then the value of \\(\\cos \\theta+\\cos \\phi+\\cos \\psi\\) is:",
+  "o": [
+   "\\(-2\\)",
+   "\\(-\\sqrt{3}\\)",
+   "\\(-1\\)",
+   "\\(0\\)"
+  ],
+  "a": "C",
+  "f": "",
+  "s": "Choose a coordinate system with one corner of the rectangular box (of dimensions \\(a,b,c\\)) at \\((0,0,0)\\) so that its centre \\(O\\) is at \\(\\left( \\frac{a}{2},\\frac{b}{2},\\frac{c}{2} \\right)\\), and the vertices of the two adjacent face diagonals \\(PQ\\) and \\(QR\\) are \\(Q(0,0,0),P(a,0,c),\\) and \\(R(0,b,c)\\).\nWrite the vectors from the centre \\(O\\left( \\frac{a}{2},\\frac{b}{2},\\frac{c}{2} \\right)\\) to \\(P,Q,\\) and \\(R\\), noting that each has magnitude \\(L = \\frac{1}{2}\\sqrt{a^{2} + b^{2} + c^{2}}\\):\n\\[\\overrightarrow{OQ} = \\frac{1}{2}\\left(-a\\hat{i} - b\\hat{j} - c\\hat{k} \\right),\\quad \\overrightarrow{OP} = \\frac{1}{2}\\left( a\\hat{i} - b\\hat{j} + c\\hat{k} \\right),\\quad \\overrightarrow{OR} = \\frac{1}{2}\\left(-a\\hat{i} + b\\hat{j} + c\\hat{k} \\right)\\]\nCompute \\(\\cos\\theta,\\cos\\phi,\\) and \\(\\cos\\psi\\) and sum them:\n\\[\\cos\\theta = \\frac{\\overrightarrow{OQ} \\cdot \\overrightarrow{OR}}{L^{2}} = \\frac{a^{2} - b^{2} - c^{2}}{a^{2} + b^{2} + c^{2}},\\quad \\cos\\phi = \\frac{\\overrightarrow{OR} \\cdot \\overrightarrow{OP}}{L^{2}} = \\frac{-a^{2} - b^{2} + c^{2}}{a^{2} + b^{2} + c^{2}},\\quad \\cos\\psi = \\frac{\\overrightarrow{OP} \\cdot \\overrightarrow{OQ}}{L^{2}} = \\frac{-a^{2} + b^{2} - c^{2}}{a^{2} + b^{2} + c^{2}}\\]\n\\[\\cos\\theta + \\cos\\phi + \\cos\\psi = \\frac{\\left( a^{2} - b^{2} - c^{2} \\right) + \\left(-a^{2} - b^{2} + c^{2} \\right) + \\left(-a^{2} + b^{2} - c^{2} \\right)}{a^{2} + b^{2} + c^{2}} = \\frac{-\\left( a^{2} + b^{2} + c^{2} \\right)}{a^{2} + b^{2} + c^{2}} =-1\\]\n\n{{solfig}}",
+  "g": [
+   "7c3fa93c618b.svg",
+   240,
+   191
+  ]
+ },
+ "AL-12M23-O2-6": {
+  "t": "MSQ",
+  "q": "A variable point \\(P(4\\cos t,4\\sin t,4\\sin t)\\) moves in space. Which of the following hold(s) good?",
+  "o": [
+   "The point \\(P\\) moves on a plane.",
+   "The point \\(P\\) traces a circle.",
+   "The area enclosed by the path of \\(P\\) is \\(16\\sqrt{2}\\pi\\).",
+   "The point \\(P\\) cannot lie on a fixed plane."
+  ],
+  "a": "A,C",
+  "f": "",
+  "s": "• For every \\(t\\), \\(y=z\\). So \\(P\\) moves on the fixed plane \\(y-z=0\\). (A) is correct and (D) is wrong.\n• \\(x^{2}+y^{2}=16\\). So the path is the section of this cylinder of radius \\(4\\) by the plane \\(y=z\\), which makes \\(45^{\\circ}\\) with the \\(xy\\)-plane. It is an ellipse with semi-axes \\(4\\) and \\(\\frac{4}{\\cos45^{\\circ}}=4\\sqrt{2}\\). (B) is wrong.\n• Its area is \\(\\pi \\cdot 4 \\cdot 4\\sqrt{2}=16\\sqrt{2}\\pi\\). (C) is correct.",
+  "g": ""
  }
 }

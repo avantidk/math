@@ -6654,5 +6654,2771 @@
 }
 ]
 }
+},
+"12M23": {
+"1": {
+"pyq": [
+{
+"l": "L1",
+"i": "AIEEE200205190Q35",
+"p": 1
+},
+{
+"l": "L1",
+"i": "KCET20250417120",
+"p": 1
+},
+{
+"l": "L1",
+"i": "KCET20220616075",
+"p": 1
+},
+{
+"l": "L1",
+"i": "NDA20211114063",
+"p": 1
+},
+{
+"l": "L1",
+"i": "KCET20210828080",
+"p": 1
+},
+{
+"l": "L1",
+"i": "KCET20200730083",
+"p": 1
+},
+{
+"l": "L1",
+"i": "NDA20200419064",
+"p": 1
+},
+{
+"l": "L1",
+"i": "KCET20190429074",
+"p": 1
+},
+{
+"l": "L1",
+"i": "KCET20170502070",
+"p": 2
+},
+{
+"l": "L1",
+"i": "KCET20170502112",
+"p": 2
+},
+{
+"l": "L1",
+"q": "Find the distance of \\((3,-4,12)\\) from the \\(z\\)-axis.",
+"a": "5",
+"p": 2
+},
+{
+"l": "L1",
+"q": "Find the distance between \\((1,2,3)\\) and \\((3,5,9)\\).",
+"a": "7",
+"p": 2
+},
+{
+"l": "L1",
+"q": "In which ratio does the \\(zx\\)-plane divide the segment from \\((1,-2,3)\\) to \\((4,6,5)\\)?",
+"a": "\\(1:3\\)",
+"p": 2
+},
+{
+"l": "L1",
+"q": "Find the centroid of the triangle with the corners \\((1,2,3)\\), \\((4,0,-1)\\), \\((1,4,7)\\).",
+"a": "\\((2,2,3)\\)",
+"p": 2
+},
+{
+"l": "L1",
+"q": "Three corners of a parallelogram \\(ABCD\\) are \\(A(1,2,3)\\), \\(B(-1,0,4)\\), \\(C(2,5,1)\\). Find \\(D\\).",
+"a": "\\((4,7,0)\\)",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM20230129296",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM201604101P71",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM201404111P18",
+"p": 2
+},
+{
+"l": "L2",
+"i": "NDA20260913061",
+"p": 3
+},
+{
+"l": "L2",
+"i": "NDA20250413023",
+"p": 3
+},
+{
+"l": "L2",
+"i": "NDA20220904062",
+"p": 3
+},
+{
+"l": "L2",
+"q": "Find the point of the \\(x\\)-axis that is equally far from \\((3,1,2)\\) and \\((1,4,5)\\).",
+"a": "\\((-7,0,0)\\)",
+"p": 3
+},
+{
+"l": "L2",
+"q": "The points \\((1,2,3)\\), \\((3,\\lambda,7)\\) and \\((4,8,\\mu)\\) are collinear. Find \\(\\lambda+\\mu\\).",
+"a": "15",
+"p": 3
+},
+{
+"l": "L2",
+"q": "Find the ratio in which the plane \\(z=4\\) divides the segment from \\((2,1,1)\\) to \\((5,7,6)\\), internally.",
+"a": "\\(3:2\\)",
+"p": 3
+},
+{
+"l": "L2",
+"q": "The corners of a triangle are \\(A(0,0,0)\\), \\(B(2,2,1)\\) and \\(C(6,2,3)\\). The internal bisector of the angle \\(A\\) meets \\(BC\\) in \\(D\\). Find the \\(x\\)-coordinate of \\(D\\).",
+"a": "\\(\\frac{16}5\\)",
+"p": 3
+},
+{
+"l": "L2",
+"q": "The midpoints of the sides of a triangle are \\((1,2,3)\\), \\((3,0,1)\\) and \\((2,4,-1)\\). Find the corner opposite to the midpoint \\((1,2,3)\\).",
+"a": "\\((4,2,-3)\\)",
+"p": 3
+},
+{
+"l": "L3",
+"q": "\\(A\\) is \\((1,1,1)\\) and \\(B\\) is \\((4,1,5)\\). A point \\(P\\) moves so that \\(PA^2+PB^2=25\\). Find the distance of \\(P\\) from the midpoint of \\(AB\\), which is always the same.",
+"a": "\\(\\frac52\\)",
+"p": 3
+}
+],
+"np": [
+{
+"l": "L1",
+"i": "AL-12M23-O1-11",
+"p": 1
+},
+{
+"l": "L1",
+"i": "AL-12M23-O1-6",
+"p": 1
+},
+{
+"l": "L1",
+"q": "Find the distance of the point \\((-6,8,3)\\) from the \\(z\\)-axis.",
+"a": "10",
+"p": 1
+},
+{
+"l": "L1",
+"q": "Find the image of \\((2,-3,5)\\) in the \\(yz\\)-plane.",
+"a": "\\((-2,-3,5)\\)",
+"p": 1
+},
+{
+"l": "L1",
+"q": "Find the distance between \\((2,-1,3)\\) and \\((4,2,9)\\).",
+"a": "7",
+"p": 1
+},
+{
+"l": "L1",
+"q": "Find the foot of the perpendicular from \\((5,-2,7)\\) to the \\(zx\\)-plane.",
+"a": "\\((5,0,7)\\)",
+"p": 1
+},
+{
+"l": "L1",
+"i": "AL-12M23-DY1-1",
+"p": 1
+},
+{
+"l": "L2",
+"i": "AL-12M23-O2-4",
+"m": 1,
+"p": 1
+},
+{
+"l": "L2",
+"i": "AL-12M23-O2-16",
+"m": 1,
+"p": 2
+},
+{
+"l": "L2",
+"q": "Find the ratio in which the point \\((4,5,-1)\\) divides the segment from \\((2,1,3)\\) to \\((7,11,-7)\\).",
+"a": "\\(2:3\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "The centroid of a triangle is the origin. Two corners are \\((3,-1,4)\\) and \\((-5,2,1)\\). Find the third corner.",
+"a": "\\((2,-1,-5)\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "How many points on the \\(z\\)-axis are at the distance 7 from \\((2,3,1)\\)?",
+"a": "2",
+"p": 2
+},
+{
+"l": "L2",
+"q": "Find the length of the median through \\(A\\) of the triangle \\(A(1,0,2)\\), \\(B(3,4,-1)\\), \\(C(5,4,9)\\).",
+"a": "\\(\\sqrt{29}\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "Find the point that divides the segment from \\((1,-2,3)\\) to \\((4,7,-3)\\) in the ratio \\(1:2\\).",
+"a": "\\((2,1,1)\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "Find the values of \\(k\\) for which the distance between \\((k,1,2)\\) and \\((3,-1,1)\\) is 3.",
+"a": "1 and 5",
+"p": 2
+},
+{
+"l": "L2",
+"q": "The box with the opposite corners \\((0,0,0)\\) and \\((a,2a,2a)\\) has a diagonal of length 12. Find \\(a>0\\).",
+"a": "4",
+"p": 2
+},
+{
+"l": "L3",
+"q": "The sum of the squares of the distances of a point \\(P\\) from the three axes is 50. Find the distance of \\(P\\) from the origin.",
+"a": "5",
+"p": 2
+},
+{
+"l": "L3",
+"q": "The sides of a triangle have the midpoints \\((0,1,1)\\), \\((1,0,1)\\) and \\((1,1,0)\\). Find its perimeter.",
+"a": "\\(6\\sqrt2\\)",
+"p": 2
+}
+]
+},
+"3": {
+"pyq": [
+{
+"l": "L1",
+"i": "JM20210804127",
+"p": 1
+},
+{
+"l": "L1",
+"i": "JM20200109196",
+"p": 1
+},
+{
+"l": "L1",
+"i": "JM201804161P66",
+"p": 1
+},
+{
+"l": "L1",
+"i": "JM201304231P19",
+"p": 1
+},
+{
+"l": "L1",
+"i": "AIEEE201004250P83",
+"p": 1
+},
+{
+"l": "L1",
+"i": "AIEEE200904260P83",
+"p": 1
+},
+{
+"l": "L1",
+"i": "AIEEE200704290P82",
+"p": 1
+},
+{
+"l": "L2",
+"i": "JM20220726274",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM20220626190",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM20210827297",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM20210803216",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM20210225138",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM201901092P73",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM201804152P65",
+"p": 3
+},
+{
+"l": "L2",
+"i": "JM201404091P20",
+"p": 3
+},
+{
+"l": "L2",
+"i": "JM201404060P71",
+"p": 3
+},
+{
+"l": "L2",
+"i": "JM201304231P20",
+"p": 3
+},
+{
+"l": "L2",
+"i": "JM201304221P19",
+"p": 3
+},
+{
+"l": "L2",
+"i": "NDA20260913062",
+"p": 3
+},
+{
+"l": "L2",
+"i": "NDA20250413021",
+"p": 3
+}
+],
+"np": [
+{
+"l": "L1",
+"i": "AL-12M23-O2-8",
+"m": 1,
+"p": 1
+},
+{
+"l": "L1",
+"i": "AL-12M23-O1-30",
+"p": 1
+},
+{
+"l": "L1",
+"i": "BB-26-1-028",
+"p": 1
+},
+{
+"l": "L1",
+"q": "A line makes equal acute angles with the three axes. Find the cosine of this angle.",
+"a": "\\(\\frac1{\\sqrt3}\\)",
+"p": 1
+},
+{
+"l": "L1",
+"i": "AL-12M23-DY3-1",
+"p": 1
+},
+{
+"l": "L1",
+"i": "AL-12M23-DY2-1",
+"p": 1
+},
+{
+"l": "L2",
+"q": "Find the acute angle between two diagonals of a cube.",
+"a": "\\(\\cos^{-1}\\frac13\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "Find the projection of the segment from \\((1,2,3)\\) to \\((4,3,5)\\) on the line with the direction \\((2,1,2)\\).",
+"a": "\\(\\frac{11}3\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "The direction cosines of two lines satisfy \\(l+m+n=0\\) and \\(lm=0\\). Find the acute angle between the lines.",
+"a": "\\(60^\\circ\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "A line makes the angles \\(\\alpha,\\beta,\\gamma\\) with the axes. Find \\(\\cos2\\alpha+\\cos2\\beta+\\cos2\\gamma\\).",
+"a": "\\(-1\\)",
+"p": 2
+},
+{
+"l": "L3",
+"i": "AL-12M23-O2-17",
+"m": 1,
+"p": 2
+}
+]
+},
+"4": {
+"pyq": [
+{
+"l": "L1",
+"i": "JM20210225137",
+"p": 1
+},
+{
+"l": "L1",
+"i": "KCET20210828061",
+"p": 1
+},
+{
+"l": "L1",
+"q": "Write the line through \\((1,2,3)\\) and \\((3,5,9)\\) in symmetric form.",
+"a": "\\(\\frac{x-1}2=\\frac{y-2}3=\\frac{z-3}6\\)",
+"p": 1
+},
+{
+"l": "L1",
+"q": "Where does the line \\(\\frac{x-1}2=\\frac{y+1}3=\\frac{z-4}{-2}\\) meet the \\(xy\\)-plane?",
+"a": "\\((5,5,0)\\)",
+"p": 1
+},
+{
+"l": "L1",
+"q": "Find the direction of the line \\(\\frac{1-x}2=\\frac{2y+1}4=\\frac z3\\).",
+"a": "\\((-2,2,3)\\)",
+"p": 1
+},
+{
+"l": "L1",
+"q": "Does \\((7,8,-2)\\) lie on the line \\(\\frac{x-1}2=\\frac{y+1}3=\\frac{z-4}{-2}\\)?",
+"a": "Yes, with \\(\\lambda=3\\)",
+"p": 1
+},
+{
+"l": "L1",
+"q": "Find the points of the line \\(\\frac{x-1}2=\\frac{y-2}{1}=\\frac{z}{2}\\) at the distance 6 from \\((1,2,0)\\).",
+"a": "\\((5,4,4)\\) and \\((-3,0,-4)\\)",
+"p": 1
+},
+{
+"l": "L2",
+"i": "JM20240201276",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM20220625194",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM201404121P28",
+"p": 2
+},
+{
+"l": "L2",
+"i": "AIEEE200804270P85",
+"p": 2
+},
+{
+"l": "L2",
+"i": "NDA20230903096",
+"p": 2
+},
+{
+"l": "L2",
+"i": "NDA20230903100",
+"p": 3
+},
+{
+"l": "L2",
+"i": "NDA20210418069",
+"p": 3
+},
+{
+"l": "L2",
+"q": "The line through \\((2,-1,4)\\) and \\((5,2,1)\\) meets the \\(zx\\)-plane in \\(P\\). Find the distance of \\(P\\) from the origin.",
+"a": "\\(3\\sqrt2\\)",
+"p": 3
+},
+{
+"l": "L2",
+"q": "Find the line through \\((1,2,3)\\) that is perpendicular to the lines \\(\\frac x1=\\frac y2=\\frac z1\\) and \\(\\frac x2=\\frac y1=\\frac z{-1}\\).",
+"a": "\\(\\frac{x-1}{1}=\\frac{y-2}{-1}=\\frac{z-3}{1}\\)",
+"p": 3
+},
+{
+"l": "L2",
+"q": "The point \\((a,b,1)\\) lies on the line through \\((2,3,5)\\) and \\((4,7,7)\\). Find \\(a+b\\).",
+"a": "\\(-7\\)",
+"p": 3
+},
+{
+"l": "L2",
+"q": "A line passes through \\((1,-1,2)\\) and is parallel to \\(\\frac{x}{2}=\\frac{y}{-3}=\\frac{z}{6}\\). Find the sum of the coordinates of its point that is 14 units from \\((1,-1,2)\\) and has a positive \\(x\\)-coordinate.",
+"a": "12",
+"p": 3
+},
+{
+"l": "L2",
+"q": "The line \\(x=2y+3,\\ z=3y-1\\) meets the \\(yz\\)-plane in \\((0,b,c)\\). Find \\(b-c\\).",
+"a": "4",
+"p": 3
+},
+{
+"l": "L3",
+"q": "The points \\(P\\) and \\(Q\\) lie on the line \\(\\frac{x-1}2=\\frac{y}{1}=\\frac{z+1}{2}\\) at the distance 5 from \\(R(3,4,1)\\). Find \\(PQ\\).",
+"a": "\\(2\\sqrt{17}\\)",
+"p": 3
+},
+{
+"l": "L3",
+"q": "A line through the origin meets the line \\(\\frac{x-1}1=\\frac{y-2}1=\\frac{z-3}1\\) at a right angle. Find its direction.",
+"a": "\\((-1,0,1)\\)",
+"p": 3
+}
+],
+"np": [
+{
+"l": "L1",
+"i": "AL-12M23-DY8-5",
+"p": 1
+},
+{
+"l": "L1",
+"i": "AL-12M23-O1-9",
+"p": 1
+},
+{
+"l": "L1",
+"q": "Find the point in which the line \\(\\vec r=3\\hat i-2\\hat j+6\\hat k+\\lambda(\\hat i+2\\hat j-3\\hat k)\\) meets the \\(xy\\)-plane.",
+"a": "\\((5,2,0)\\)",
+"p": 1
+},
+{
+"l": "L1",
+"q": "Find the direction ratios of the line \\(2x-1=3y+2=6-z\\).",
+"a": "\\((3,2,-6)\\)",
+"p": 1
+},
+{
+"l": "L1",
+"q": "Find the equation of the \\(z\\)-axis in vector form.",
+"a": "\\(\\vec r=\\lambda\\hat k\\)",
+"p": 1
+},
+{
+"l": "L1",
+"q": "Find \\(k\\) if \\((4,k,-1)\\) lies on the line \\(\\frac{x-2}1=\\frac{y+1}2=\\frac{z-3}{-2}\\).",
+"a": "3",
+"p": 1
+},
+{
+"l": "L1",
+"i": "AL-12M23-DY8-1",
+"p": 1
+},
+{
+"l": "L2",
+"i": "AL-12M23-O2-18",
+"m": 1,
+"p": 1
+},
+{
+"l": "L2",
+"i": "AL-12M23-O2-13",
+"m": 1,
+"p": 2
+},
+{
+"l": "L2",
+"i": "AL-12M23-O1-16",
+"p": 2
+},
+{
+"l": "L2",
+"q": "The line through \\((1,2,1)\\) and \\((3,4,k)\\) is perpendicular to the line \\(\\frac x1=\\frac y3=\\frac z2\\). Find \\(k\\).",
+"a": "\\(-3\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "Find the equation of the line through \\((2,0,-1)\\) that is parallel to the \\(y\\)-axis.",
+"a": "\\(x=2,\\ z=-1\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "A line passes through \\(A(1,1,1)\\) and \\(B(4,5,13)\\). Find the sum of the coordinates of the point \\(C\\) of the segment \\(AB\\) with \\(AC=\\frac{13}2\\).",
+"a": "\\(\\frac{25}{2}\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "Find a unit vector along the line \\(\\frac{x-1}{2}=\\frac{y+3}{-1}=\\frac{z}{2}\\).",
+"a": "\\(\\pm\\frac13(2,-1,2)\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "The line through \\((1,0,2)\\) with the direction \\((1,1,k)\\) passes through \\((4,3,11)\\). Find \\(k\\).",
+"a": "3",
+"p": 2
+},
+{
+"l": "L3",
+"q": "A line through \\((0,1,2)\\) meets the \\(x\\)-axis in \\((a,0,0)\\), where \\(a>0\\), and makes the angle \\(60^\\circ\\) with the \\(x\\)-axis. Find \\(a\\).",
+"a": "\\(\\frac{\\sqrt{15}}3\\)",
+"p": 2
+}
+]
+},
+"5": {
+"pyq": [
+{
+"l": "L1",
+"q": "Do the lines \\(\\frac x1=\\frac y2=\\frac z3\\) and \\(\\frac{x-2}2=\\frac{y-4}4=\\frac{z-5}6\\) meet?",
+"a": "No, they are parallel and different.",
+"p": 1
+},
+{
+"l": "L1",
+"q": "Find the common point of \\(\\vec r=\\lambda(1,1,1)\\) and \\(\\vec r=(3,1,2)+\\mu(1,-1,0)\\).",
+"a": "\\((2,2,2)\\)",
+"p": 1
+},
+{
+"l": "L1",
+"q": "Are the lines \\(\\frac x1=\\frac y1=\\frac z1\\) and \\(\\frac{x-1}1=\\frac{y}{2}=\\frac{z}{3}\\) coplanar?",
+"a": "No, they are skew.",
+"p": 1
+},
+{
+"l": "L1",
+"q": "For which \\(k\\) do the lines \\(\\frac x1=\\frac y1=\\frac z1\\) and \\(\\frac{x-k}1=\\frac{y}{2}=\\frac{z}{3}\\) meet?",
+"a": "0",
+"p": 1
+},
+{
+"l": "L2",
+"i": "JM20260405115",
+"p": 1
+},
+{
+"l": "L2",
+"i": "JM20260404114",
+"p": 1
+},
+{
+"l": "L2",
+"i": "JM20250129101",
+"p": 1
+},
+{
+"l": "L2",
+"i": "JM20250129114",
+"p": 1
+},
+{
+"l": "L2",
+"i": "JM20250124111",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM20240409170",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM20240405176",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM20240404290",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM20240130281",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM20240129181",
+"p": 3
+},
+{
+"l": "L2",
+"i": "JM20230406297",
+"p": 3
+},
+{
+"l": "L3",
+"i": "JA201300001TG054",
+"m": 1,
+"p": 3
+},
+{
+"l": "L3",
+"i": "JM20230415129",
+"p": 3
+},
+{
+"l": "L3",
+"i": "JM20210316145",
+"p": 3
+}
+],
+"np": [
+{
+"l": "L1",
+"q": "Find the point where the line \\(\\frac{x-1}{2}=\\frac{y-1}{1}=\\frac{z-1}{3}\\) meets the line \\(x=3,\\ y=2\\).",
+"a": "\\((3,2,4)\\)",
+"p": 1
+},
+{
+"l": "L2",
+"i": "AL-12M23-O4-3",
+"p": 1
+},
+{
+"l": "L2",
+"i": "AL-12M23-O4-10",
+"p": 1
+},
+{
+"l": "L2",
+"i": "AL-12M23-O1-15",
+"p": 1
+},
+{
+"l": "L2",
+"i": "BB-26-2-021",
+"m": 1,
+"p": 1
+},
+{
+"l": "L2",
+"i": "AL-12M23-O4-1",
+"p": 1
+},
+{
+"l": "L2",
+"i": "AL-12M23-O1-13",
+"p": 2
+},
+{
+"l": "L2",
+"q": "The lines \\(\\frac{x-1}2=\\frac{y-2}3=\\frac{z-3}4\\) and \\(\\frac{x-4}5=\\frac{y-1}2=\\frac{z}{1}\\) meet. Find the sum of the coordinates of the common point.",
+"a": "\\(-3\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "Find the point where the lines \\(\\vec r=(1,0,2)+\\lambda(1,1,1)\\) and \\(\\vec r=(5,2,3)+\\mu(2,0,-1)\\) meet.",
+"a": "\\((3,2,4)\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "The lines \\(\\frac{x}{1}=\\frac{y}{2}=\\frac{z}{k}\\) and \\(\\frac{x-1}{1}=\\frac{y-1}{0}=\\frac{z-1}{1}\\) are coplanar. Find \\(k\\).",
+"a": "1",
+"p": 2
+},
+{
+"l": "L2",
+"q": "A line parallel to the \\(z\\)-axis meets the lines \\(y=x,\\ z=0\\) and \\(y=2x-3,\\ z=4\\). Find the point in which it meets the first one.",
+"a": "\\((3,3,0)\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "How many of the 12 edges of a cube are skew to a given edge?",
+"a": "4",
+"p": 2
+},
+{
+"l": "L3",
+"i": "AL-12M23-O2-19",
+"m": 1,
+"p": 2
+}
+]
+},
+"6": {
+"pyq": [
+{
+"l": "L1",
+"i": "JM20260406214",
+"p": 1
+},
+{
+"l": "L1",
+"i": "JM20260404213",
+"p": 1
+},
+{
+"l": "L1",
+"i": "JM20240409169",
+"p": 1
+},
+{
+"l": "L1",
+"i": "JM20240406192",
+"p": 1
+},
+{
+"l": "L1",
+"i": "JM20230410191",
+"p": 1
+},
+{
+"l": "L2",
+"i": "JM20260122118",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM20250408201",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JA201900001TG047",
+"m": 1,
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM20250407117",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM20250404102",
+"p": 3
+},
+{
+"l": "L2",
+"i": "JM20250402213",
+"p": 3
+},
+{
+"l": "L2",
+"i": "JM20250122104",
+"p": 3
+},
+{
+"l": "L2",
+"i": "JM20240408161",
+"p": 3
+},
+{
+"l": "L2",
+"i": "JM20240406273",
+"p": 3
+},
+{
+"l": "L2",
+"i": "JM20240405275",
+"p": 3
+}
+],
+"np": [
+{
+"l": "L1",
+"q": "Find the shortest distance between the line \\(x=1,\\ y=2\\) and the \\(x\\)-axis.",
+"a": "2",
+"p": 1
+},
+{
+"l": "L1",
+"q": "Find the shortest distance between the lines \\(y=0,z=0\\) and \\(x=0,z=7\\).",
+"a": "7",
+"p": 1
+},
+{
+"l": "L1",
+"q": "Find the distance between the parallel lines \\(x=1,\\ y=2\\) and \\(x=4,\\ y=6\\).",
+"a": "5",
+"p": 1
+},
+{
+"l": "L2",
+"i": "BB-26-3-015",
+"p": 1
+},
+{
+"l": "L2",
+"q": "Find the shortest distance between \\(\\vec r=\\lambda(1,1,0)\\) and \\(\\vec r=(0,0,1)+\\mu(0,1,1)\\).",
+"a": "\\(\\frac1{\\sqrt3}\\)",
+"p": 1
+},
+{
+"l": "L2",
+"q": "Find the shortest distance between the lines \\(\\frac{x-1}1=\\frac{y}{2}=\\frac{z}{2}\\) and \\(\\frac{x}{2}=\\frac{y-1}{1}=\\frac{z}{-2}\\).",
+"a": "\\(\\frac43\\)",
+"p": 1
+},
+{
+"l": "L2",
+"q": "For which values of \\(k\\) is the shortest distance between the \\(x\\)-axis and the line \\(\\frac{x}{1}=\\frac{y-k}{1}=\\frac{z}{1}\\) equal to \\(\\sqrt2\\)?",
+"a": "\\(\\pm2\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "The edge of a cube is 6. Find the shortest distance between a body diagonal and an edge that does not meet it.",
+"a": "\\(3\\sqrt2\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "The edge of a cube is 3. Find the shortest distance between a face diagonal of the base and the diagonal of the top face that is not parallel to it.",
+"a": "3",
+"p": 2
+},
+{
+"l": "L2",
+"q": "Find the distance between the lines \\(\\frac{x-1}2=\\frac{y-2}{-1}=\\frac{z}{2}\\) and \\(\\frac{x-3}{4}=\\frac{y+1}{-2}=\\frac{z-1}{4}\\).",
+"a": "\\(\\sqrt5\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "Find the shortest distance between \\(\\vec r=(1,2,3)+\\lambda(1,0,1)\\) and \\(\\vec r=(4,2,0)+\\mu(1,0,-1)\\).",
+"a": "0",
+"p": 2
+},
+{
+"l": "L3",
+"q": "\\(P\\) lies on \\(\\vec r=\\lambda(1,1,1)\\) and \\(Q\\) on \\(\\vec r=(3,0,0)+\\mu(0,1,-1)\\). \\(PQ\\) is perpendicular to both lines. Find \\(P\\).",
+"a": "\\((1,1,1)\\)",
+"p": 2
+},
+{
+"l": "L3",
+"q": "The shortest distance between \\(\\vec r=\\lambda(1,0,1)\\) and \\(\\vec r=(1,k,0)+\\mu(0,1,1)\\) is \\(\\sqrt3\\). Find the sum of all values of \\(k\\).",
+"a": "\\(-2\\)",
+"p": 2
+}
+]
+},
+"8": {
+"pyq": [
+{
+"l": "L1",
+"q": "Find the distance of \\((1,2,3)\\) from the line \\(x=1,\\ y=5\\).",
+"a": "3",
+"p": 1
+},
+{
+"l": "L1",
+"q": "Find the distance of the origin from the line \\(\\vec r=(3,0,0)+\\lambda(0,1,1)\\).",
+"a": "3",
+"p": 1
+},
+{
+"l": "L1",
+"q": "Find the distance of \\((2,1,2)\\) from the line \\(\\frac x1=\\frac y0=\\frac z0\\).",
+"a": "\\(\\sqrt5\\)",
+"p": 1
+},
+{
+"l": "L1",
+"q": "\\(AP=13\\) and the projection of \\(AP\\) on the line is 5. How far is \\(P\\) from the line?",
+"a": "12",
+"p": 1
+},
+{
+"l": "L2",
+"i": "JM20260404115",
+"p": 1
+},
+{
+"l": "L2",
+"i": "JM20260122218",
+"p": 1
+},
+{
+"l": "L2",
+"i": "JM20250403113",
+"p": 1
+},
+{
+"l": "L2",
+"i": "JM20250403214",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM20250128205",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM20250122206",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM20240409291",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM20230406299",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM202301302100",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM20230125196",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM20220726179",
+"p": 3
+},
+{
+"l": "L2",
+"i": "JM20210901271",
+"p": 3
+},
+{
+"l": "L2",
+"i": "JM20210831294",
+"p": 3
+},
+{
+"l": "L2",
+"i": "JM201904102P100",
+"p": 3
+},
+{
+"l": "L2",
+"i": "JM201904101P52",
+"p": 3
+},
+{
+"l": "L2",
+"i": "JM201904081P68",
+"p": 3
+},
+{
+"l": "L2",
+"q": "Find the distance of the point \\((3,1,2)\\) from the line \\(\\frac{x-1}{1}=\\frac{y+1}{1}=\\frac{z}{-1}\\).",
+"a": "\\(\\frac{4\\sqrt6}{3}\\)",
+"p": 3
+},
+{
+"l": "L3",
+"q": "\\(P\\) moves on the \\(x\\)-axis. Find its least distance from the line \\(\\frac{x}{1}=\\frac{y-3}{4}=\\frac{z-4}{-3}\\).",
+"a": "5",
+"p": 3
+}
+],
+"np": [
+{
+"l": "L1",
+"q": "Find the distance of \\((5,-6,8)\\) from the \\(x\\)-axis.",
+"a": "10",
+"p": 1
+},
+{
+"l": "L1",
+"q": "Find the distance of \\((2,3,4)\\) from the line \\(y=7,\\ z=1\\).",
+"a": "5",
+"p": 1
+},
+{
+"l": "L1",
+"q": "Find the distance of the origin from the line \\(\\frac{x-2}{0}=\\frac{y-3}{0}=\\frac{z-6}{1}\\).",
+"a": "\\(\\sqrt{13}\\)",
+"p": 1
+},
+{
+"l": "L1",
+"q": "Find the distance of \\((0,0,5)\\) from the line \\(\\frac x3=\\frac y4=\\frac z0\\).",
+"a": "5",
+"p": 1
+},
+{
+"l": "L1",
+"q": "Find the distance of \\((7,1,1)\\) from the line \\(\\frac{x}{1}=\\frac{y-1}{0}=\\frac{z-1}{0}\\).",
+"a": "0",
+"p": 1
+},
+{
+"l": "L2",
+"q": "Find the distance of the origin from the line through \\((1,2,2)\\) and \\((3,1,0)\\).",
+"a": "\\(\\frac{\\sqrt{65}}3\\)",
+"p": 1
+},
+{
+"l": "L2",
+"q": "Find the distance of \\((3,-1,11)\\) from the line through \\((0,2,3)\\) with the direction \\((2,3,4)\\).",
+"a": "\\(\\sqrt{53}\\)",
+"p": 1
+},
+{
+"l": "L2",
+"q": "The corners of a triangle are \\(A(0,0,0)\\), \\(B(2,2,1)\\) and \\(C(3,0,0)\\). Find the length of the altitude from \\(C\\).",
+"a": "\\(\\sqrt5\\)",
+"p": 1
+},
+{
+"l": "L2",
+"q": "Find the values of \\(k\\) for which the point \\((1,k,0)\\) has the distance 3 from the line \\(\\frac{x-1}{1}=\\frac{y}{0}=\\frac{z}{0}\\).",
+"a": "\\(\\pm3\\)",
+"p": 1
+},
+{
+"l": "L2",
+"q": "Find the distance of the point \\((6,1,2)\\) from the line \\(\\frac{x-1}1=\\frac{y-1}1=\\frac{z}1\\) in the direction \\((3,-2,0)\\).",
+"a": "\\(\\sqrt{13}\\)",
+"p": 1
+},
+{
+"l": "L2",
+"q": "Find the distance of the point \\((1,1,1)\\) from the line \\(\\frac{x-3}{1}=\\frac{y-4}{1}=\\frac{z-7}{1}\\) in the direction \\((2,3,6)\\).",
+"a": "7",
+"p": 2
+},
+{
+"l": "L2",
+"q": "The distance of \\((a,a,a)\\) from the \\(z\\)-axis is 6. Find its distance from the origin, if \\(a>0\\).",
+"a": "\\(3\\sqrt6\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "Find the distance of \\((2,2,1)\\) from the line through \\((1,0,-1)\\) with the direction \\((0,1,0)\\).",
+"a": "\\(\\sqrt5\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "The point \\((k,0,0)\\) is equally far from the \\(y\\)-axis and from the point \\((1,2,0)\\). Find \\(k\\).",
+"a": "\\(\\frac52\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "Find the distance of the centre of the cube with the opposite corners \\((0,0,0)\\) and \\((2,2,2)\\) from an edge.",
+"a": "\\(\\sqrt2\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "Find the distance of a corner of a unit cube from a body diagonal that does not pass through it.",
+"a": "\\(\\frac{\\sqrt6}3\\)",
+"p": 2
+},
+{
+"l": "L3",
+"q": "The line \\(L\\) passes through the origin and makes equal acute angles with the axes. The point \\((1,2,k)\\) has the distance \\(\\sqrt2\\) from \\(L\\). Find the sum of all values of \\(k\\).",
+"a": "3",
+"p": 2
+},
+{
+"l": "L3",
+"q": "Find the greatest possible distance of the point \\((1,2,2)\\) from a line through the origin.",
+"a": "3",
+"p": 2
+},
+{
+"l": "L3",
+"q": "A cylinder has the \\(z\\)-axis as its axis and touches the line \\(\\frac{x-3}{4}=\\frac{y-4}{-3}=\\frac{z}{5}\\). Find its radius.",
+"a": "5",
+"p": 2
+}
+]
+},
+"9": {
+"pyq": [
+{
+"l": "L1",
+"q": "Find the foot of the perpendicular from \\((3,4,5)\\) to the \\(y\\)-axis.",
+"a": "\\((0,4,0)\\)",
+"p": 1
+},
+{
+"l": "L1",
+"q": "\\(P\\) is \\((1,2,3)\\) and the foot on a line is \\((2,0,1)\\). Find the image.",
+"a": "\\((3,-2,-1)\\)",
+"p": 1
+},
+{
+"l": "L1",
+"q": "Find the foot from \\((3,0,0)\\) to the line \\(\\frac x1=\\frac y1=\\frac z1\\).",
+"a": "\\((1,1,1)\\)",
+"p": 1
+},
+{
+"l": "L1",
+"q": "The image of \\((1,4,2)\\) in a line is \\((5,0,6)\\). Which point of the line do you know?",
+"a": "\\((3,2,4)\\)",
+"p": 1
+},
+{
+"l": "L2",
+"i": "JM20260405215",
+"p": 1
+},
+{
+"l": "L2",
+"i": "JM20260404214",
+"p": 1
+},
+{
+"l": "L2",
+"i": "JA201400001TG052",
+"m": 1,
+"p": 1
+},
+{
+"l": "L2",
+"i": "JM20260402115",
+"p": 1
+},
+{
+"l": "L2",
+"i": "JM20260402215",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM20260128216",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM20250402208",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM20250129218",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM20250128113",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM20250122124",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM20240409292",
+"p": 3
+},
+{
+"l": "L2",
+"i": "JM20240408225",
+"p": 3
+},
+{
+"l": "L2",
+"i": "JM20240406193",
+"p": 3
+},
+{
+"l": "L2",
+"i": "JM20240405274",
+"p": 3
+},
+{
+"l": "L2",
+"i": "JM20240404291",
+"p": 3
+},
+{
+"l": "L2",
+"i": "JM20240201277",
+"p": 3
+},
+{
+"l": "L2",
+"i": "JM20240131272",
+"p": 3
+},
+{
+"l": "L2",
+"i": "JM20240130107",
+"p": 3
+}
+],
+"np": [
+{
+"l": "L1",
+"q": "Find the image of \\((1,2,3)\\) in the line \\(x=4,\\ y=0\\).",
+"a": "\\((7,-2,3)\\)",
+"p": 1
+},
+{
+"l": "L1",
+"q": "Find the foot of the perpendicular from \\((0,0,6)\\) to the line \\(\\frac x1=\\frac y1=\\frac z2\\).",
+"a": "\\((2,2,4)\\)",
+"p": 1
+},
+{
+"l": "L1",
+"q": "\\(P\\) is \\((2,1,5)\\), and \\(Q\\) is its image in the \\(z\\)-axis. Find \\(Q\\).",
+"a": "\\((-2,-1,5)\\)",
+"p": 1
+},
+{
+"l": "L1",
+"q": "The foot of the perpendicular from \\(P\\) to a line is \\((1,2,0)\\), and the image of \\(P\\) is \\((-1,5,4)\\). Find \\(P\\).",
+"a": "\\((3,-1,-4)\\)",
+"p": 1
+},
+{
+"l": "L2",
+"q": "Find the image of \\((1,2,3)\\) in the line \\(\\frac x1=\\frac y1=\\frac z1\\).",
+"a": "\\((3,2,1)\\)",
+"p": 1
+},
+{
+"l": "L2",
+"q": "Find the foot of the perpendicular from \\((5,1,0)\\) to the line \\(\\frac{x-1}{2}=\\frac{y}{1}=\\frac{z}{-2}\\).",
+"a": "\\((3,1,-2)\\)",
+"p": 1
+},
+{
+"l": "L2",
+"q": "Find the image of \\((4,3,2)\\) in the line \\(\\frac{x-1}{1}=\\frac{y-1}{2}=\\frac{z-1}{1}\\).",
+"a": "\\(\\left(\\frac23,\\frac{13}{3},\\frac83\\right)\\)",
+"p": 1
+},
+{
+"l": "L2",
+"q": "The image of \\((a,1,0)\\) in the line \\(\\frac{x}{1}=\\frac{y}{1}=\\frac{z}{1}\\) is \\((b,c,2)\\) and the foot is \\((1,1,1)\\). Find \\(a+b+c\\).",
+"a": "3",
+"p": 1
+},
+{
+"l": "L2",
+"q": "Find the image of the origin in the line through \\((1,0,0)\\) and \\((0,1,1)\\).",
+"a": "\\(\\left(\\frac43,\\frac23,\\frac23\\right)\\)",
+"p": 1
+},
+{
+"l": "L2",
+"q": "\\(P\\) is \\((2,3,1)\\) and \\(Q\\) is its image in the line \\(\\frac{x}{0}=\\frac{y}{0}=\\frac{z}{1}\\). Find \\(PQ\\).",
+"a": "\\(2\\sqrt{13}\\)",
+"p": 1
+},
+{
+"l": "L2",
+"q": "Find the foot of the perpendicular from \\((1,3,4)\\) to the line \\(\\frac{x}{1}=\\frac{y-1}{0}=\\frac{z}{1}\\).",
+"a": "\\(\\left(\\frac52,1,\\frac52\\right)\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "\\(M\\) is the foot of the perpendicular from \\((3,3,3)\\) to the line \\(\\frac x2=\\frac y{-1}=\\frac z2\\). Find \\(OM\\).",
+"a": "3",
+"p": 2
+},
+{
+"l": "L2",
+"q": "Find \\(k\\) if the foot of the perpendicular from \\((k,1,2)\\) to the line \\(\\frac x1=\\frac y1=\\frac z1\\) is \\((3,3,3)\\).",
+"a": "6",
+"p": 2
+},
+{
+"l": "L2",
+"q": "\\(A(1,2,2)\\) and \\(B(3,4,k)\\) are image points of each other in a line with the direction \\((1,1,-2)\\). Find \\(k\\).",
+"a": "4",
+"p": 2
+},
+{
+"l": "L2",
+"q": "Find the least distance between \\((2,0,1)\\) and a point of the line \\(\\frac{x-1}1=\\frac{y+1}1=\\frac z{-1}\\).",
+"a": "\\(\\frac{2\\sqrt6}{3}\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "The foot of the perpendicular from the origin to a line is \\((2,-1,2)\\). Find the distance of the point of the line that is 5 units from the origin from this foot.",
+"a": "4",
+"p": 2
+},
+{
+"l": "L3",
+"q": "\\(A\\) is \\((1,0,0)\\) and \\(B\\) is \\((3,0,4)\\). \\(R\\) moves on the \\(z\\)-axis. Find the least value of \\(AR+RB\\).",
+"a": "\\(4\\sqrt2\\)",
+"p": 2
+},
+{
+"l": "L3",
+"q": "The foot of the perpendicular from \\((1,1,k)\\) to the line \\(\\frac{x}{1}=\\frac{y}{2}=\\frac{z}{2}\\) is 3 units from the origin. Find the sum of all values of \\(k\\).",
+"a": "\\(-3\\)",
+"p": 2
+}
+]
+},
+"10": {
+"pyq": [
+{
+"l": "L1",
+"q": "Find the area of the triangle \\((0,0,0)\\), \\((3,0,0)\\), \\((0,4,0)\\).",
+"a": "6",
+"p": 1
+},
+{
+"l": "L1",
+"q": "Find the area of the triangle with the corners \\((1,0,0)\\), \\((0,1,0)\\), \\((0,0,1)\\).",
+"a": "\\(\\frac{\\sqrt3}2\\)",
+"p": 1
+},
+{
+"l": "L1",
+"q": "Find the area of the parallelogram with the sides \\((1,2,2)\\) and \\((2,1,-2)\\).",
+"a": "9",
+"p": 1
+},
+{
+"l": "L1",
+"q": "The diagonals of a quadrilateral are \\((2,0,0)\\) and \\((0,3,4)\\). Find its area.",
+"a": "5",
+"p": 1
+},
+{
+"l": "L1",
+"q": "\\(BC=6\\) lies on the \\(x\\)-axis and \\(A\\) is \\((1,3,4)\\). Find the area of the triangle \\(ABC\\).",
+"a": "15",
+"p": 1
+},
+{
+"l": "L2",
+"i": "JM20260406224",
+"p": 1
+},
+{
+"l": "L2",
+"i": "JM20250407214",
+"p": 1
+},
+{
+"l": "L2",
+"i": "JM20250402102",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM20250123102",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM20250122202",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM20240406272",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM20230129197",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM20220726180",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM20220628185",
+"p": 3
+},
+{
+"l": "L2",
+"i": "JM201904092P102",
+"p": 3
+},
+{
+"l": "L2",
+"i": "NDA20260913063",
+"p": 3
+},
+{
+"l": "L2",
+"i": "NDA20250413022",
+"p": 3
+},
+{
+"l": "L2",
+"q": "\\(A\\) is \\((2,1,3)\\). \\(B\\) and \\(C\\) lie on the line \\(\\frac{x}{1}=\\frac{y}{2}=\\frac{z}{2}\\) with \\(BC=6\\). Find the area of the triangle \\(ABC\\).",
+"a": "\\(\\sqrt{26}\\)",
+"p": 3
+},
+{
+"l": "L2",
+"q": "The area of the triangle \\((0,0,0)\\), \\((1,2,2)\\), \\((k,0,0)\\) is \\(4\\sqrt2\\). Find the positive value of \\(k\\).",
+"a": "4",
+"p": 3
+},
+{
+"l": "L3",
+"q": "Two lines through \\(A\\) have the directions \\((1,2,2)\\) and \\((2,1,2)\\). \\(B\\) and \\(C\\) are points on them with \\(AB=AC=9\\). Find the area of the triangle \\(ABC\\).",
+"a": "\\(\\frac{9\\sqrt{17}}2\\)",
+"p": 3
+}
+],
+"np": [
+{
+"l": "L1",
+"q": "Find the area of the triangle with the corners \\((1,2,3)\\), \\((4,2,3)\\), \\((1,6,3)\\).",
+"a": "6",
+"p": 1
+},
+{
+"l": "L1",
+"q": "Find the area of the parallelogram with the sides \\(3\\hat i\\) and \\(2\\hat j+\\hat k\\).",
+"a": "\\(3\\sqrt5\\)",
+"p": 1
+},
+{
+"l": "L1",
+"q": "The diagonals of a rhombus are 6 and 8 units long. Find its area.",
+"a": "24",
+"p": 1
+},
+{
+"l": "L1",
+"q": "Two sides of a triangle are 6 and 10 units long and enclose \\(30^\\circ\\). Find its area.",
+"a": "15",
+"p": 1
+},
+{
+"l": "L2",
+"q": "Find the area of the triangle \\(A(1,1,1)\\), \\(B(2,3,3)\\), \\(C(3,0,3)\\).",
+"a": "\\(\\frac{\\sqrt{65}}{2}\\)",
+"p": 1
+},
+{
+"l": "L2",
+"q": "Find the area of the parallelogram with the diagonals \\((3,1,-2)\\) and \\((1,-3,4)\\).",
+"a": "\\(5\\sqrt3\\)",
+"p": 1
+},
+{
+"l": "L2",
+"q": "\\(ABC\\) has the corners \\(A(0,0,0)\\), \\(B(2,0,0)\\), \\(C(1,2,k)\\) and the area 3. Find the values of \\(k\\).",
+"a": "\\(\\pm\\sqrt5\\)",
+"p": 1
+},
+{
+"l": "L2",
+"q": "\\(P\\) is \\((1,2,3)\\). Its feet on the three axes are \\(A,B,C\\). Find the area of the triangle \\(ABC\\).",
+"a": "\\(\\frac72\\)",
+"p": 1
+},
+{
+"l": "L2",
+"q": "An equilateral triangle has one corner \\((3,0,3)\\), and its opposite side lies on the line \\(\\frac x1=\\frac y1=\\frac z1\\). Find its area.",
+"a": "\\(2\\sqrt3\\)",
+"p": 1
+},
+{
+"l": "L2",
+"q": "Find the area of the triangle that the line \\(\\frac{x}{1}=\\frac{y}{1}=\\frac{z}{1}\\) makes with \\((1,0,0)\\) when two of its points at the distance \\(\\sqrt6\\) from each other are the other corners.",
+"a": "1",
+"p": 2
+},
+{
+"l": "L2",
+"q": "Find the area of the quadrilateral \\(A(0,0,0)\\), \\(B(3,0,0)\\), \\(C(4,2,2)\\), \\(D(1,2,2)\\).",
+"a": "\\(6\\sqrt2\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "Find the area of the regular hexagon with the centre \\((0,0,0)\\) and one corner \\((1,1,-2)\\).",
+"a": "\\(9\\sqrt3\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "\\(ABCD\\) is a parallelogram with \\(A(1,0,1)\\), \\(B(2,1,3)\\), \\(D(0,2,2)\\). Find its area.",
+"a": "\\(3\\sqrt3\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "Find the area of the triangle that joins three corners of a cube with the edge 2, if every side is a face diagonal.",
+"a": "\\(2\\sqrt3\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "The lines \\(\\vec r=\\lambda(1,0,0)\\) and \\(\\vec r=\\mu(1,2,2)\\) meet in \\(O\\). \\(A\\) and \\(B\\) lie on them with \\(OA=2\\) and \\(OB=3\\). Find the area of the triangle \\(OAB\\).",
+"a": "\\(2\\sqrt2\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "The area of a triangle \\(ABC\\) is 12, and \\(BC=8\\) lies on a line. How far is \\(A\\) from this line?",
+"a": "3",
+"p": 2
+},
+{
+"l": "L3",
+"q": "\\(A\\) is \\((1,0,0)\\), \\(B\\) is \\((0,2,0)\\), and \\(C\\) moves on the \\(z\\)-axis. Find the least area of the triangle \\(ABC\\).",
+"a": "1",
+"p": 2
+},
+{
+"l": "L3",
+"q": "The corners of a triangle are \\((a,0,0)\\), \\((0,a,0)\\) and \\((0,0,a)\\), where \\(a>0\\). Its area is \\(8\\sqrt3\\). Find \\(a\\).",
+"a": "4",
+"p": 2
+}
+]
+},
+"11": {
+"pyq": [
+{
+"l": "L1",
+"i": "JM20210803116",
+"p": 1
+},
+{
+"l": "L1",
+"i": "JM20210317159",
+"p": 1
+},
+{
+"l": "L1",
+"i": "JM20200903292",
+"p": 1
+},
+{
+"l": "L1",
+"i": "JM201804152P66",
+"p": 1
+},
+{
+"l": "L1",
+"i": "NDA20260913064",
+"p": 1
+},
+{
+"l": "L1",
+"i": "NDA20250413025",
+"p": 1
+},
+{
+"l": "L2",
+"i": "JM202302012105",
+"p": 1
+},
+{
+"l": "L2",
+"i": "JM20230131295",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM202301302101",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM202301302102",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM20230130165",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM202207282102",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM20220725298",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM20220628286",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM20210727144",
+"p": 3
+},
+{
+"l": "L2",
+"i": "JM20210720182",
+"p": 3
+},
+{
+"l": "L2",
+"i": "JM20210226185",
+"p": 3
+},
+{
+"l": "L2",
+"i": "JM20210226186",
+"p": 3
+},
+{
+"l": "L2",
+"i": "JM20200906287",
+"p": 3
+},
+{
+"l": "L3",
+"i": "JM20210316298",
+"p": 3
+}
+],
+"np": [
+{
+"l": "L1",
+"i": "AL-12M23-O1-26",
+"p": 1
+},
+{
+"l": "L1",
+"i": "AL-12M23-O1-1",
+"p": 1
+},
+{
+"l": "L1",
+"q": "Find the plane through \\((3,-1,2)\\) that is parallel to the \\(xy\\)-plane.",
+"a": "\\(z=2\\)",
+"p": 1
+},
+{
+"l": "L1",
+"q": "Find the intercept of the plane \\(5x-2y+z=10\\) on the \\(y\\)-axis.",
+"a": "\\(-5\\)",
+"p": 1
+},
+{
+"l": "L2",
+"i": "AL-12M23-O2-11",
+"m": 1,
+"p": 1
+},
+{
+"l": "L2",
+"i": "BB-26-1-023",
+"p": 1
+},
+{
+"l": "L2",
+"i": "AL-12M23-DY4-4",
+"p": 2
+},
+{
+"l": "L2",
+"q": "Find the plane through the origin that is parallel to the directions \\((1,1,0)\\) and \\((0,1,1)\\).",
+"a": "\\(x-y+z=0\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "Find the plane that bisects the segment from \\((1,0,1)\\) to \\((3,4,-1)\\) at right angles.",
+"a": "\\(x+2y-z=6\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "The points \\((1,0,0)\\), \\((0,1,0)\\), \\((0,0,1)\\) and \\((k,k,k)\\) are coplanar. Find \\(k\\).",
+"a": "\\(\\frac13\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "Find the plane through \\((1,1,1)\\) that is perpendicular to the line \\(\\frac x2=\\frac y3=\\frac z{-4}\\).",
+"a": "\\(2x+3y-4z=1\\)",
+"p": 2
+},
+{
+"l": "L2",
+"i": "AL-12M23-DY9-4",
+"p": 2
+},
+{
+"l": "L3",
+"i": "AL-12M23-O2-12",
+"m": 1,
+"p": 2
+}
+]
+},
+"12": {
+"pyq": [
+{
+"l": "L1",
+"i": "JM201404121P29",
+"p": 1
+},
+{
+"l": "L1",
+"i": "JM201304070P79",
+"p": 1
+},
+{
+"l": "L1",
+"i": "AIEEE201205070P87",
+"p": 1
+},
+{
+"l": "L1",
+"i": "AIEEE201204290P82",
+"p": 1
+},
+{
+"l": "L1",
+"i": "NDA20240421056",
+"p": 1
+},
+{
+"l": "L1",
+"i": "KCET20240418113",
+"p": 1
+},
+{
+"l": "L2",
+"i": "JM20230415194",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM20230408197",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM20220626289",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM20210804128",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM20210803217",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM20210727145",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM20210318196",
+"p": 3
+},
+{
+"l": "L2",
+"i": "JM20200109249",
+"p": 3
+},
+{
+"l": "L2",
+"i": "JM201904122P49",
+"p": 3
+},
+{
+"l": "L2",
+"i": "JM201904102P102",
+"p": 3
+},
+{
+"l": "L2",
+"i": "JM201901121P70",
+"p": 3
+},
+{
+"l": "L2",
+"i": "JM201704020P66",
+"p": 3
+},
+{
+"l": "L3",
+"q": "A plane passes through \\((1,1,1)\\) and is as far from the origin as possible. Find its distance from \\((3,3,3)\\).",
+"a": "\\(2\\sqrt3\\)",
+"p": 3
+}
+],
+"np": [
+{
+"l": "L1",
+"i": "AL-12M23-O1-3",
+"p": 1
+},
+{
+"l": "L1",
+"q": "Find the distance of \\((2,-1,3)\\) from the plane \\(3x-4z=1\\).",
+"a": "\\(\\frac75\\)",
+"p": 1
+},
+{
+"l": "L1",
+"q": "Find the distance of the origin from the plane \\(\\frac x2+\\frac y2+\\frac z2=1\\).",
+"a": "\\(\\frac2{\\sqrt3}\\)",
+"p": 1
+},
+{
+"l": "L1",
+"q": "On which side of the plane \\(x-y+z=1\\) is \\((2,0,3)\\): the side of the origin or the other one?",
+"a": "The other side",
+"p": 1
+},
+{
+"l": "L1",
+"i": "AL-12M23-DY6-1",
+"p": 1
+},
+{
+"l": "L2",
+"i": "AL-12M23-O1-20",
+"p": 1
+},
+{
+"l": "L2",
+"i": "AL-12M23-O1-2",
+"p": 1
+},
+{
+"l": "L2",
+"q": "Find the values of \\(k\\) for which the plane \\(2x+y-2z=k\\) has the distance 5 from \\((1,0,1)\\).",
+"a": "\\(\\pm15\\)",
+"p": 1
+},
+{
+"l": "L2",
+"q": "Find the distance of the point \\((1,2,3)\\) from the plane through \\((1,0,0)\\), \\((0,1,0)\\) and \\((0,0,1)\\).",
+"a": "\\(\\frac5{\\sqrt3}\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "Two parallel faces of a cube lie in the planes \\(2x-y+2z=1\\) and \\(2x-y+2z=10\\). Find the volume of the cube.",
+"a": "27",
+"p": 2
+},
+{
+"l": "L2",
+"q": "Find the locus of the points that are equally far from the planes \\(x+y+z=2\\) and \\(x+y+z=8\\).",
+"a": "\\(x+y+z=5\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "Find the points of the \\(z\\)-axis at the distance 2 from the plane \\(x+2y+2z=4\\).",
+"a": "\\((0,0,5)\\) and \\((0,0,-1)\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "Find the distance between the plane \\(3x+4z=5\\) and the parallel plane through \\((1,1,3)\\).",
+"a": "2",
+"p": 2
+},
+{
+"l": "L2",
+"q": "Find the ratio in which the plane \\(x+y+z=6\\) divides the segment from \\((0,0,0)\\) to \\((3,3,3)\\).",
+"a": "\\(2:1\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "Find the locus of the points at the distance 1 from the plane \\(2x+2y+z=0\\).",
+"a": "\\(2x+2y+z=\\pm3\\)",
+"p": 2
+},
+{
+"l": "L3",
+"q": "A plane cuts the axes in \\(A,B,C\\) with \\(OA=OB=3\\) and \\(OC=6\\), all on the positive side. Find its distance from the origin.",
+"a": "2",
+"p": 2
+}
+]
+},
+"13": {
+"pyq": [
+{
+"l": "L1",
+"i": "AIEEE201004250P84",
+"p": 1
+},
+{
+"l": "L1",
+"i": "KCET20230520065",
+"p": 1
+},
+{
+"l": "L1",
+"i": "KCET20220616116",
+"p": 1
+},
+{
+"l": "L1",
+"i": "NDA20210418070",
+"p": 1
+},
+{
+"l": "L2",
+"i": "JM20230415193",
+"p": 1
+},
+{
+"l": "L2",
+"i": "JM20230413198",
+"p": 1
+},
+{
+"l": "L2",
+"i": "JA20250518105",
+"m": 1,
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM20230410295",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM20230410192",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM20230410297",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM20230408294",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM202304061101",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM202302011107",
+"p": 3
+},
+{
+"l": "L2",
+"i": "JM20220629198",
+"p": 3
+},
+{
+"l": "L3",
+"i": "JA201500001TG050",
+"m": 1,
+"p": 3
+},
+{
+"l": "L3",
+"i": "JM20220728157",
+"p": 3
+},
+{
+"l": "L3",
+"i": "JM20220629284",
+"p": 3
+},
+{
+"l": "L3",
+"i": "JM20220626191",
+"p": 3
+}
+],
+"np": [
+{
+"l": "L1",
+"q": "Find the image of \\((1,-2,3)\\) in the \\(zx\\)-plane.",
+"a": "\\((1,2,3)\\)",
+"p": 1
+},
+{
+"l": "L1",
+"q": "Find the foot of the perpendicular from \\((4,5,6)\\) to the plane \\(y=1\\).",
+"a": "\\((4,1,6)\\)",
+"p": 1
+},
+{
+"l": "L1",
+"q": "Find the distance of \\((1,2,7)\\) from its image in the plane \\(z=3\\).",
+"a": "8",
+"p": 1
+},
+{
+"l": "L2",
+"i": "BB-26-1-024",
+"p": 1
+},
+{
+"l": "L2",
+"q": "Find the image of \\((1,2,3)\\) in the plane \\(x+y+z=9\\).",
+"a": "\\((3,4,5)\\)",
+"p": 1
+},
+{
+"l": "L2",
+"q": "Find the plane in which \\((0,2,4)\\) is the image of \\((2,0,0)\\).",
+"a": "\\(x-y-2z+4=0\\)",
+"p": 1
+},
+{
+"l": "L2",
+"q": "The foot of the perpendicular from the origin to a plane is \\((2,-1,2)\\). Find the plane.",
+"a": "\\(2x-y+2z=9\\)",
+"p": 1
+},
+{
+"l": "L2",
+"q": "Find the length of the projection of the segment from \\((1,0,2)\\) to \\((3,3,3)\\) on the plane \\(z=0\\).",
+"a": "\\(\\sqrt{13}\\)",
+"p": 1
+},
+{
+"l": "L2",
+"q": "Find the length of the projection of the segment from the origin to \\((1,2,3)\\) on the plane \\(x+y+z=1\\).",
+"a": "\\(\\sqrt2\\)",
+"p": 1
+},
+{
+"l": "L2",
+"q": "Find the distance between \\((1,1,1)\\) and its image in the plane \\(2x+2y+z=14\\).",
+"a": "6",
+"p": 2
+},
+{
+"l": "L2",
+"q": "\\(A\\) is \\((1,2,3)\\). Find the distance between its images in the planes \\(x=0\\) and \\(y=0\\).",
+"a": "\\(2\\sqrt5\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "Find the plane whose foot of the perpendicular from \\((1,1,1)\\) is \\((3,0,3)\\).",
+"a": "\\(2x-y+2z=12\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "Find the image of \\((4,1,0)\\) in the plane \\(x=y\\).",
+"a": "\\((1,4,0)\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "Find \\(k\\) if the image of \\((1,0,k)\\) in the plane \\(x+y+z=7\\) is \\((3,2,5)\\).",
+"a": "3",
+"p": 2
+},
+{
+"l": "L2",
+"q": "Find the foot of the perpendicular from \\((1,2,-1)\\) to the plane \\(x-y+z=4\\).",
+"a": "\\((3,0,1)\\)",
+"p": 2
+},
+{
+"l": "L3",
+"q": "\\(A\\) is \\((0,0,2)\\), \\(B\\) is \\((3,4,3)\\), and \\(P\\) moves in the plane \\(z=0\\). Find the least value of \\(AP+PB\\).",
+"a": "\\(5\\sqrt2\\)",
+"p": 2
+},
+{
+"l": "L3",
+"q": "\\(A\\) is \\((1,0,5)\\) and \\(B\\) is \\((4,4,2)\\). \\(P\\) moves in the \\(xy\\)-plane. Find the greatest value of \\(|AP-BP|\\).",
+"a": "\\(\\sqrt{34}\\)",
+"p": 2
+}
+]
+},
+"14": {
+"pyq": [
+{
+"l": "L1",
+"i": "JM201904081P70",
+"p": 1
+},
+{
+"l": "L1",
+"i": "AIEEE201205260P86",
+"p": 1
+},
+{
+"l": "L1",
+"i": "IAT20210917039",
+"p": 1
+},
+{
+"l": "L1",
+"q": "Find the acute angle between \\(x+y=1\\) and \\(y+z=2\\).",
+"a": "\\(60^\\circ\\)",
+"p": 1
+},
+{
+"l": "L1",
+"q": "For which \\(k\\) are \\(2x-y+kz=1\\) and \\(x+4y+z=3\\) perpendicular?",
+"a": "2",
+"p": 1
+},
+{
+"l": "L1",
+"q": "Find a direction of the line in which \\(x+y+z=1\\) and \\(x-y=0\\) meet.",
+"a": "\\((1,1,-2)\\)",
+"p": 1
+},
+{
+"l": "L1",
+"q": "Find the plane through the origin and the line \\(x+y+z=1,\\ 2x-y=1\\).",
+"a": "\\(x-2y-z=0\\)",
+"p": 1
+},
+{
+"l": "L2",
+"i": "JM202304061100",
+"p": 1
+},
+{
+"l": "L2",
+"i": "JM202302012103",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM202301242104",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM20220727275",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM20220727128",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM20220629130",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM20220628187",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM20220626288",
+"p": 3
+},
+{
+"l": "L2",
+"i": "JM20220625292",
+"p": 3
+},
+{
+"l": "L2",
+"i": "JM20220624294",
+"p": 3
+},
+{
+"l": "L2",
+"i": "JM20210901272",
+"p": 3
+},
+{
+"l": "L2",
+"i": "JM20210831197",
+"p": 3
+},
+{
+"l": "L2",
+"i": "JM20210827298",
+"p": 3
+},
+{
+"l": "L2",
+"i": "JM202108262102",
+"p": 3
+}
+],
+"np": [
+{
+"l": "L1",
+"i": "BB-26-1-038",
+"p": 1
+},
+{
+"l": "L1",
+"q": "Find the angle between the planes \\(x=3\\) and \\(x+y=5\\).",
+"a": "\\(45^\\circ\\)",
+"p": 1
+},
+{
+"l": "L1",
+"i": "AL-12M23-DY6-2",
+"p": 1
+},
+{
+"l": "L1",
+"i": "AL-12M23-DY5-2",
+"p": 1
+},
+{
+"l": "L2",
+"i": "AL-12M23-O1-18",
+"p": 1
+},
+{
+"l": "L2",
+"i": "AL-12M23-O2-10",
+"m": 1,
+"p": 1
+},
+{
+"l": "L2",
+"i": "AL-12M23-O2-5",
+"m": 1,
+"p": 2
+},
+{
+"l": "L2",
+"i": "AL-12M23-O3-1",
+"p": 2
+},
+{
+"l": "L2",
+"q": "Find the plane through the line \\(x+y=1,\\ z=2\\) and the point \\((1,1,3)\\).",
+"a": "\\(x+y-z=-1\\)",
+"p": 2
+},
+{
+"l": "L3",
+"i": "BB-26-5-010",
+"p": 2
+},
+{
+"l": "L3",
+"i": "AL-12M23-O3-2",
+"p": 2
+}
+]
+},
+"15": {
+"pyq": [
+{
+"l": "L1",
+"i": "JM20210803115",
+"p": 1
+},
+{
+"l": "L1",
+"i": "JM201604030P70",
+"p": 1
+},
+{
+"l": "L1",
+"i": "IIT200304201Q07",
+"p": 1
+},
+{
+"l": "L1",
+"i": "KCET20240418114",
+"p": 1
+},
+{
+"l": "L1",
+"i": "NDA20230903097",
+"p": 1
+},
+{
+"l": "L1",
+"i": "KCET20190429072",
+"p": 1
+},
+{
+"l": "L2",
+"i": "JM20230415195",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM20230411293",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM20230410193",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM20230408196",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM202302012104",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM20230131292",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM20230131195",
+"p": 3
+},
+{
+"l": "L2",
+"i": "JM20230125198",
+"p": 3
+},
+{
+"l": "L2",
+"i": "JM20220729174",
+"p": 3
+},
+{
+"l": "L2",
+"i": "JM20220727129",
+"p": 3
+},
+{
+"l": "L2",
+"i": "JM20220725181",
+"p": 3
+},
+{
+"l": "L2",
+"i": "JM20210831295",
+"p": 3
+},
+{
+"l": "L3",
+"i": "JM20220726276",
+"p": 3
+}
+],
+"np": [
+{
+"l": "L1",
+"q": "Where does the \\(y\\)-axis meet the plane \\(2x+3y-z=12\\)?",
+"a": "\\((0,4,0)\\)",
+"p": 1
+},
+{
+"l": "L1",
+"i": "AL-12M23-DY8-3",
+"p": 1
+},
+{
+"l": "L2",
+"i": "BB-26-1-005",
+"p": 1
+},
+{
+"l": "L2",
+"i": "AL-12M23-O1-21",
+"p": 1
+},
+{
+"l": "L2",
+"i": "BB-26-1-026",
+"p": 1
+},
+{
+"l": "L2",
+"i": "AL-12M23-O1-22",
+"p": 1
+},
+{
+"l": "L2",
+"i": "AL-12M23-O2-3",
+"m": 1,
+"p": 2
+},
+{
+"l": "L2",
+"i": "AL-12M23-O1-19",
+"p": 2
+},
+{
+"l": "L2",
+"q": "Find the angle between the line \\(\\frac x1=\\frac y1=\\frac z0\\) and the plane \\(x+z=2\\).",
+"a": "\\(30^\\circ\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "For which \\(k\\) does the line \\(\\frac{x-1}2=\\frac{y-k}1=\\frac z{-1}\\) lie in the plane \\(x-y+z=3\\)?",
+"a": "\\(-2\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "Find the distance of \\((1,1,1)\\) from the plane \\(x+y+z=9\\) measured parallel to the \\(x\\)-axis.",
+"a": "6",
+"p": 2
+},
+{
+"l": "L2",
+"i": "AL-12M23-DY8-6",
+"p": 2
+}
+]
+},
+"16": {
+"pyq": [
+{
+"l": "L1",
+"i": "AIEEE200704290P83",
+"p": 1
+},
+{
+"l": "L1",
+"i": "AIEEE200305110P93",
+"p": 1
+},
+{
+"l": "L1",
+"i": "NDA20240421052",
+"p": 1
+},
+{
+"l": "L1",
+"i": "KCET20240418115",
+"p": 1
+},
+{
+"l": "L1",
+"i": "NDA20230903099",
+"p": 1
+},
+{
+"l": "L1",
+"i": "KCET20180418075",
+"p": 1
+},
+{
+"l": "L1",
+"q": "Find the volume of the tetrahedron that the plane \\(\\frac x2+\\frac y3+\\frac z4=1\\) cuts from the axes.",
+"a": "4",
+"p": 1
+},
+{
+"l": "L1",
+"q": "Find the centre and the radius of \\(x^2+y^2+z^2-2x+4y-4=0\\).",
+"a": "\\((1,-2,0)\\), radius 3",
+"p": 2
+},
+{
+"l": "L1",
+"q": "Find the length of a body diagonal of a cube with the edge 5.",
+"a": "\\(5\\sqrt3\\)",
+"p": 2
+},
+{
+"l": "L1",
+"q": "A sphere has the radius 5. A plane has the distance 3 from its centre. Find the radius of the circle.",
+"a": "4",
+"p": 2
+},
+{
+"l": "L1",
+"q": "Find the centroid of the tetrahedron \\((0,0,0)\\), \\((4,0,0)\\), \\((0,8,0)\\), \\((0,0,12)\\).",
+"a": "\\((1,2,3)\\)",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JM201804151P68",
+"p": 2
+},
+{
+"l": "L2",
+"i": "AIEEE201205120P86",
+"p": 2
+},
+{
+"l": "L2",
+"i": "AIEEE200505080P92",
+"p": 2
+},
+{
+"l": "L2",
+"i": "AIEEE200405230P94",
+"p": 2
+},
+{
+"l": "L2",
+"i": "AIEEE200305110P91",
+"p": 3
+},
+{
+"l": "L2",
+"i": "AIEEE200205190Q61",
+"p": 3
+},
+{
+"l": "L2",
+"i": "NDA20220904063",
+"p": 3
+},
+{
+"l": "L2",
+"i": "NDA20211114064",
+"p": 3
+},
+{
+"l": "L2",
+"i": "NDA20200419061",
+"p": 3
+},
+{
+"l": "L2",
+"q": "Find the volume of the tetrahedron with the corners \\((1,1,1)\\), \\((2,3,4)\\), \\((3,1,2)\\), \\((1,2,5)\\).",
+"a": "\\(\\frac{11}6\\)",
+"p": 3
+},
+{
+"l": "L2",
+"q": "Find the values of \\(k\\) for which the plane \\(2x-2y+z=k\\) touches the sphere \\(x^2+y^2+z^2=9\\).",
+"a": "\\(\\pm9\\)",
+"p": 3
+},
+{
+"l": "L2",
+"q": "The volume of a tetrahedron is 10, and one of its faces has the area 15. Find the height on this face.",
+"a": "2",
+"p": 3
+},
+{
+"l": "L3",
+"q": "Find the volume of the greatest sphere that touches the three coordinate planes and the plane \\(x+y+z=3+\\sqrt3\\) from the inside (first octant).",
+"a": "\\(\\frac{4\\pi}3\\)",
+"p": 3
+}
+],
+"np": [
+{
+"l": "L2",
+"i": "AL-12M23-O3-7",
+"p": 1
+},
+{
+"l": "L2",
+"i": "AL-12M23-O4-4",
+"p": 1
+},
+{
+"l": "L2",
+"i": "BB-26-5-011",
+"p": 1
+},
+{
+"l": "L2",
+"i": "AL-12M23-O1-7",
+"p": 1
+},
+{
+"l": "L2",
+"i": "BB-26-1-039",
+"p": 1
+},
+{
+"l": "L2",
+"i": "BB-26-3-003",
+"p": 1
+},
+{
+"l": "L2",
+"q": "Find the volume of the tetrahedron with the corners \\((0,0,0)\\), \\((1,2,0)\\), \\((0,1,3)\\), \\((2,0,1)\\).",
+"a": "\\(\\frac{13}6\\)",
+"p": 2
+},
+{
+"l": "L3",
+"i": "BB-26-2-015",
+"m": 1,
+"p": 2
+},
+{
+"l": "L3",
+"i": "BB-26-1-017",
+"p": 2
+},
+{
+"l": "L3",
+"i": "AL-12M23-O3-8",
+"p": 2
+},
+{
+"l": "L3",
+"i": "AL-12M23-O3-4",
+"p": 2
+}
+]
+}
 }
 }
