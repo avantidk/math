@@ -40,8 +40,8 @@
 "2026-12-29"
 ],
 "exams/aieee/maths-pyps/aieee-2003": [
-"17dbf181d6e1",
-"2026-12-29"
+"7da9d2cdb30a",
+"2026-12-30"
 ],
 "exams/aieee/maths-pyps/aieee-2004": [
 "d8d70175c684",
@@ -1816,15 +1816,15 @@
 "2026-12-30"
 ],
 "learn": [
-"7203b812fab9",
+"33e079b55d5b",
 "2026-12-30"
 ],
 "learn/jee-advanced": [
-"3481f5b435a9",
+"5b5693869de1",
 "2026-12-30"
 ],
 "learn/jee-main": [
-"95b26128832e",
+"290ab4baa6e1",
 "2026-12-30"
 ],
 "learn/jee/circle": [
@@ -1873,6 +1873,42 @@
 ],
 "learn/jee/circle/two-circles-and-common-tangents": [
 "b2a7053c6e2d",
+"2026-12-30"
+],
+"learn/jee/straight-lines": [
+"9cb61fbc17b3",
+"2026-12-30"
+],
+"learn/jee/straight-lines/angle-between-lines": [
+"ba3fc87c34a6",
+"2026-12-30"
+],
+"learn/jee/straight-lines/centres-of-a-triangle": [
+"a4949d777552",
+"2026-12-30"
+],
+"learn/jee/straight-lines/concurrent-lines-and-angle-bisectors": [
+"1814040a13d1",
+"2026-12-30"
+],
+"learn/jee/straight-lines/distance-from-a-line": [
+"6b582ce3dec1",
+"2026-12-30"
+],
+"learn/jee/straight-lines/foot-image-and-reflection": [
+"8f8a434c69f3",
+"2026-12-30"
+],
+"learn/jee/straight-lines/forms-of-a-line": [
+"7390d1384561",
+"2026-12-30"
+],
+"learn/jee/straight-lines/locus-of-a-point": [
+"247169dc71f9",
+"2026-12-30"
+],
+"learn/jee/straight-lines/parallel-and-perpendicular-lines": [
+"f46924d6e718",
 "2026-12-30"
 ],
 "marking-scheme": [
@@ -2044,7 +2080,7 @@
 "2026-12-30"
 ],
 "q/all-points-lying-inside-the-triangle-formed-by-the-from-the-options-given-below-29cc06": [
-"24daa51d5f97",
+"1036bb72b827",
 "2026-12-30"
 ],
 "q/amit-invested-in-no-fee-fund-after-one-year-return-on-the-investment-is-896e1f": [
@@ -2056,7 +2092,7 @@
 "2026-12-30"
 ],
 "q/among-the-statements-if-and-are-two-vertices-of-these-statements-is-are-correct-a4d002": [
-"6e70d73dd551",
+"77e3cb161f44",
 "2026-12-30"
 ],
 "q/among-the-statements-if-then-and-ii-if-then-152597": [
@@ -3348,7 +3384,7 @@
 "2026-12-30"
 ],
 "q/from-the-point-two-rays-are-sent-making-angles-then-the-value-of-is-2bdcb8": [
-"1f924fe495d7",
+"d0a719d50b02",
 "2026-12-30"
 ],
 "q/function-defined-as-satisfies-and-for-all-where-is-and-then-is-equal-to-dd93ba": [
@@ -4712,7 +4748,7 @@
 "2026-12-30"
 ],
 "q/if-is-the-mid-point-of-line-segment-between-the-equation-of-the-line-e448c3": [
-"baea516da64b",
+"0029cbdf406d",
 "2026-12-30"
 ],
 "q/if-is-the-origin-and-is-the-point-then-plane-through-and-perpendicular-to-d6eb3d": [
@@ -4916,11 +4952,11 @@
 "2026-12-30"
 ],
 "q/if-straight-line-drawn-through-the-point-of-intersection-the-mid-point-of-is-117aa6": [
-"842b03419e6e",
+"4284e5072b1d",
 "2026-12-30"
 ],
 "q/if-straight-line-passing-through-the-point-is-such-at-then-its-equation-is-393bcd": [
-"7ff94a0fa80d",
+"67d050d39cb0",
 "2026-12-30"
 ],
 "q/if-such-that-where-is-the-identity-matrix-of-from-the-options-given-below-59c1ea": [
@@ -4968,7 +5004,7 @@
 "2026-12-30"
 ],
 "q/if-the-area-of-the-triangle-with-vertices-and-then-the-value-of-is-90a9ce": [
-"9cb28621edb8",
+"6291efd4c26c",
 "2026-12-30"
 ],
 "q/if-the-cash-equivalent-of-perpetuity-of-payable-at-of-interest-per-annum-is-78747f": [
@@ -5348,7 +5384,7 @@
 "2026-12-30"
 ],
 "q/if-the-perpendicular-bisector-of-the-line-segment-joining-to-then-value-of-is-7a4f6c": [
-"bbf15a62a4c6",
+"d455ea02c0b9",
 "2026-12-30"
 ],
 "q/if-the-planes-and-are-perpendicular-to-each-other-then-the-value-of-is-524bd3": [
@@ -5364,11 +5400,11 @@
 "2026-12-30"
 ],
 "q/if-the-points-and-are-collinear-then-the-value-of-is-are-46e7eb": [
-"e9f375d81776",
+"58a9a2020558",
 "2026-12-30"
 ],
 "q/if-the-points-and-are-collinear-then-the-value-of-is-e6efd0": [
-"7d09720d6ba5",
+"1ae299aa5a56",
 "2026-12-30"
 ],
 "q/if-the-points-of-intersection-of-the-ellipses-and-then-the-value-of-is-05817f": [
@@ -5444,7 +5480,7 @@
 "2026-12-30"
 ],
 "q/if-the-straight-line-is-perpendicular-to-the-line-the-points-and-then-equals-fc8aaa": [
-"a88f7338a633",
+"af1719386109",
 "2026-12-30"
 ],
 "q/if-the-straight-lines-and-with-parameters-and-coplanar-then-is-equal-to-4f4860": [
@@ -6004,15 +6040,15 @@
 "2026-12-30"
 ],
 "q/if-variable-line-drawn-through-the-intersection-of-the-of-the-midpoint-of-is-a276f8": [
-"4a652cb3edb2",
+"c2c8a42495ba",
 "2026-12-30"
 ],
 "q/if-variable-line-passes-through-the-point-of-intersection-of-the-mid-point-of-c558b7": [
-"d5f1f164c51f",
+"334611af7964",
 "2026-12-30"
 ],
 "q/if-vertex-of-triangle-is-and-the-mid-points-centroid-of-the-triangle-is-e4e2fc": [
-"7c0443d3f1fa",
+"27c5954ade63",
 "2026-12-30"
 ],
 "q/if-vertices-and-of-lie-along-the-line-and-then-the-area-of-is-3f7c29": [
@@ -6300,7 +6336,7 @@
 "2026-12-30"
 ],
 "q/in-an-equilateral-triangle-let-the-vertex-be-at-is-then-is-equal-to-afc766": [
-"94b537e1a738",
+"5d9e2a0e218d",
 "2026-12-30"
 ],
 "q/in-an-increasing-geometric-progression-of-positive-terms-the-and-terms-is-equal-to-bd17ba": [
@@ -6628,7 +6664,7 @@
 "2026-12-30"
 ],
 "q/is-square-the-equations-of-and-are-and-respectively-what-is-the-equation-of-065f76": [
-"1ce59406726d",
+"7fd6af223a07",
 "2026-12-30"
 ],
 "q/is-triangle-right-angled-at-if-units-then-what-the-triangle-of-maximum-area-daa453": [
@@ -6636,11 +6672,11 @@
 "2026-12-30"
 ],
 "q/is-triangle-where-the-vertices-and-are-fixed-points-the-locus-of-the-point-06e126": [
-"c2c854913b0e",
+"5930a942830f",
 "2026-12-30"
 ],
 "q/is-triangle-with-the-mid-points-of-sides-are-of-centroid-of-the-triangle-93df81": [
-"285d194f3ea4",
+"bb7b63d0310c",
 "2026-12-30"
 ],
 "q/is-where-is-an-arbitrary-constant-1a1106": [
@@ -6796,7 +6832,7 @@
 "2026-12-30"
 ],
 "q/let-and-be-the-points-on-the-positive-axis-the-equation-of-the-line-91b34b": [
-"77eb34b239ab",
+"f21dfb30f9f8",
 "2026-12-30"
 ],
 "q/let-and-be-the-real-numbers-such-that-then-the-value-of-is-743e2e": [
@@ -6844,7 +6880,7 @@
 "2026-12-30"
 ],
 "q/let-and-be-the-vertices-of-triangle-if-is-where-is-the-point-is-bfc2a0": [
-"4e71a9bf37e6",
+"b1ad6ffb97b5",
 "2026-12-30"
 ],
 "q/let-and-be-the-vertices-of-variable-right-angled-of-latus-rectum-of-is-d57db1": [
@@ -6860,7 +6896,7 @@
 "2026-12-30"
 ],
 "q/let-and-be-three-points-if-the-equation-of-then-the-value-of-is-df7d2f": [
-"e78b56c10a4f",
+"322c3ea9f71e",
 "2026-12-30"
 ],
 "q/let-and-be-three-points-such-that-the-area-then-the-value-of-is-0af4f6": [
@@ -6884,7 +6920,7 @@
 "2026-12-30"
 ],
 "q/let-and-be-two-diagonally-opposite-vertices-of-rhombus-vertices-then-is-equal-to-7e3446": [
-"d76f9e186e83",
+"1dbd24579379",
 "2026-12-30"
 ],
 "q/let-and-be-two-digit-numbers-then-the-total-of-pairs-such-that-is-269f83": [
@@ -7220,7 +7256,7 @@
 "2026-12-30"
 ],
 "q/let-be-an-equilateral-triangle-with-orthocentre-at-the-than-or-equal-to-is-bfe4cc": [
-"58c9d15f8519",
+"305cac9cf0e9",
 "2026-12-30"
 ],
 "q/let-be-an-identity-matrix-of-order-and-then-for-which-is-equal-to-05d39c": [
@@ -7596,7 +7632,7 @@
 "2026-12-30"
 ],
 "q/let-be-points-on-the-two-half-lines-at-of-then-is-equal-to-b103a2": [
-"a513753320bb",
+"1517fce83891",
 "2026-12-30"
 ],
 "q/let-be-polynomial-function-of-degree-four-having-extreme-if-then-is-equal-to-f58943": [
@@ -8488,7 +8524,7 @@
 "2026-12-30"
 ],
 "q/let-point-lie-between-the-parallel-lines-and-such-the-lines-and-respectively-is-460e45": [
-"7c64319040b1",
+"2e1d0b093bb4",
 "2026-12-30"
 ],
 "q/let-relation-be-defined-on-the-set-as-then-following-statements-is-not-true-b77adc": [
@@ -8544,7 +8580,7 @@
 "2026-12-30"
 ],
 "q/let-the-angles-made-with-the-positive-axis-by-then-the-value-of-is-44a277": [
-"279abfc25942",
+"6cb66434926f",
 "2026-12-30"
 ],
 "q/let-the-area-of-the-region-bounded-by-the-be-then-is-equal-to-f3b004": [
@@ -8580,7 +8616,7 @@
 "2026-12-30"
 ],
 "q/let-the-distance-between-two-parallel-lines-be-units-other-then-is-equal-to-7a4bc0": [
-"66c8b123b9a5",
+"4ac494506378",
 "2026-12-30"
 ],
 "q/let-the-domain-of-the-function-be-the-interval-rectum-then-is-equal-to-2f4667": [
@@ -8660,7 +8696,7 @@
 "2026-12-30"
 ],
 "q/let-the-line-intersect-the-lines-and-at-the-point-then-is-equal-to-7d9dad": [
-"18a148ac3100",
+"adeb6abdca38",
 "2026-12-30"
 ],
 "q/let-the-line-pass-through-the-point-and-make-all-possible-values-of-is-1f2ef1": [
@@ -8704,7 +8740,7 @@
 "2026-12-30"
 ],
 "q/let-the-midpoints-of-the-sides-of-triangle-be-is-then-is-equal-to-704c39": [
-"ba09176dbed0",
+"59b2a025b92b",
 "2026-12-30"
 ],
 "q/let-the-number-of-one-one-functions-such-that-and-is-4b4fc8": [
@@ -8800,7 +8836,7 @@
 "2026-12-30"
 ],
 "q/let-the-vertex-of-triangle-be-and-the-mid-is-then-is-equal-to-ccafda": [
-"a7ea2fb8fc1c",
+"fc6be75c028d",
 "2026-12-30"
 ],
 "q/let-then-decreases-in-the-interval-5cfe51": [
@@ -8992,11 +9028,11 @@
 "2026-12-30"
 ],
 "q/line-cuts-off-intercept-on-the-axis-and-intercept-the-equation-of-the-line-88a58e": [
-"7aadda00c546",
+"059f0c59e083",
 "2026-12-30"
 ],
 "q/line-cuts-the-coordinate-axes-at-points-and-let-distance-of-from-the-origin-9b26b0": [
-"6ddb767a4ece",
+"135dd73c6761",
 "2026-12-30"
 ],
 "q/line-makes-angles-and-with-the-positive-directions-of-using-the-code-given-below-f93eb1": [
@@ -10008,7 +10044,7 @@
 "2026-12-30"
 ],
 "q/ray-of-light-passing-through-the-point-reflects-on-the-point-from-the-origin-07ae7e": [
-"12062820cfd7",
+"f58251672692",
 "2026-12-30"
 ],
 "q/recent-studies-suggest-that-of-the-world-population-handed-what-is-the-probability-736f8a": [
@@ -10016,7 +10052,7 @@
 "2026-12-30"
 ],
 "q/rectangle-is-formed-by-the-lines-and-let-the-the-line-is-equal-to-547df0": [
-"11d803498f15",
+"6cd917a7f845",
 "2026-12-30"
 ],
 "q/rectangular-sheet-of-fixed-perimeter-with-sides-having-the-rectangular-sheet-are-44680e": [
@@ -10176,7 +10212,7 @@
 "2026-12-30"
 ],
 "q/straight-line-through-the-point-is-such-that-its-bisected-at-its-equation-is-8c286e": [
-"b5a798129cbd",
+"8c423baa5b62",
 "2026-12-30"
 ],
 "q/student-wants-to-estimate-the-mean-of-population-from-taken-by-the-student-is-929c38": [
@@ -10960,7 +10996,7 @@
 "2026-12-30"
 ],
 "q/the-equation-of-the-locus-of-point-equidistant-from-what-is-the-value-of-74c301": [
-"d25aa6f1c383",
+"db09065a96c7",
 "2026-12-30"
 ],
 "q/the-equation-of-the-normal-to-the-curve-at-is-0a0c14": [
@@ -11416,7 +11452,7 @@
 "2026-12-30"
 ],
 "q/the-line-passing-through-divides-the-line-segment-joining-the-equation-of-line-is-f6a798": [
-"dc463a5b61c7",
+"8fb29f218c3a",
 "2026-12-30"
 ],
 "q/the-linear-constraints-for-which-the-shaded-region-in-is-the-feasible-region-are-3a0553": [
@@ -11688,7 +11724,7 @@
 "2026-12-30"
 ],
 "q/the-number-of-integral-values-of-so-that-the-is-also-an-integer-is-c9b65d": [
-"494cd2e85275",
+"6942c951d2f8",
 "2026-12-30"
 ],
 "q/the-number-of-letter-words-with-or-without-meaning-of-the-word-examination-is-eb02da": [
@@ -13264,7 +13300,7 @@
 "2026-12-30"
 ],
 "q/triangle-has-vertex-at-and-the-mid-points-of-centroid-of-this-triangle-is-650ab8": [
-"eb63c1548748",
+"6a96dcf9b8cb",
 "2026-12-30"
 ],
 "q/tv-set-costing-has-useful-life-of-years-if-the-straight-line-method-is-38c04e": [
@@ -13496,7 +13532,7 @@
 "2026-12-30"
 ],
 "q/what-is-the-equation-of-the-line-which-is-equidistant-from-the-lines-and-543336": [
-"b646f14bc00e",
+"5d1deba865e4",
 "2026-12-30"
 ],
 "q/what-is-the-lcm-of-and-006c7c": [
