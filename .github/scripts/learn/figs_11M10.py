@@ -20,6 +20,7 @@ for k, c in ((0, 0), (.9, 1), (-1.5, 2)): g.circle(0, k, hypot(1, k), col=c).pt(
 g.pt('A', A, d=180).pt('B', B, d=0).seg('A', 'B').line(1, 0, 0, dash=1)
 C = (4, 2.5); r = 5 / s2 * 1.25; p = sqrt(r * r - C[1] ** 2); q = sqrt(r * r - C[0] ** 2)
 N('l3a').circle(*C, r).pt('C(h, k)', C, d=60).pt('M', 4, 0, d=270).pt('A', 4 - p, 0, d=230).pt('B', 4 + p, 0, d=310).pt('N', 0, 2.5, d=180).pt('D', 0, 2.5 + q, d=140).pt('E', 0, 2.5 - q, d=215).seg('C(h, k)', 'M').seg('C(h, k)', 'B').seg('C(h, k)', 'N').seg('C(h, k)', 'D').mark('C(h, k)', 'M', '|k|', d=180).mark('C(h, k)', 'B', 'r', d=30).mark('C(h, k)', 'N', '|h|', d=270).mark('C(h, k)', 'D', 'r', d=90).right('C(h, k)', 'M', 'B').right('C(h, k)', 'N', 'D')
+N('l3int').circle(*C, r, col=0).pt('A', 4 - p, 0, d=230).pt('B', 4 + p, 0, d=310).pt('D', 0, 2.5 + q, d=140).pt('E', 0, 2.5 - q, d=215).seg('A', 'B', col=1, w=4).seg('D', 'E', col=2, w=4).pt('C', C, d=60)
 g = N('l3b', w=560, h=230, ax=0)
 def axes(g, x, y, a, b, c, d):   # a small pair of axes with the origin at (x, y)
     g.seg((x - a, y), (x + b, y), w=1).seg((x, y - c), (x, y + d), w=1).text(x + b, y, 'x', d=280).text(x, y + d, 'y', d=180).pt(f'O{x}', x, y, d=225, show='O', dot=0)

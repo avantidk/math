@@ -104,15 +104,19 @@ no += [f + ' is missing' for f in known if not os.path.exists(f)]
 print('\n'.join(no)); sys.exit(1 if no else 0)
 PY
 
-# Learn (/learn/jee/<chapter>/..., build_learn.py; owner's order, 30 Dec 2026): a lecture shows 2 to 4 real past-paper questions with their solutions, never practice questions or handouts.
+# Learn (/learn/jee/<chapter>/..., build_learn.py; owner's order, 30 Dec 2026): the examples and "JEE questions" of a lecture are real past-paper questions (v1295: at most 16 in a lecture), never practice questions or handouts; the contents page of a chapter shows none. The only PDFs of the site are the notes and DPPs named in learn/pdf.json.
 python3 - <<'PY' || fail=1
 import glob, json, os, re
 man = json.load(open('.github/scripts/q-manifest.json')); bad = []
 for f in glob.glob('learn/**/*.html', recursive=True):
     t = open(f, encoding='utf-8').read(); q = set(re.findall(r'href="/q/([^"#]*)"', t))
-    if len(q) > 4: bad.append(f'{f} shows more than 4 past-paper questions.')
+    if len(q) > (16 if f.count('/') == 3 else 0): bad.append(f'{f} shows too many past-paper questions.')
     if [x for x in q if x not in man or not os.path.exists(f'q/{x}.html')]: bad.append(f'{f} links to a question page that does not exist.')
     if re.search(r'\b(CG|BB|AL)-\d|nonpyq|sol-np|"/np/', t): bad.append(f'{f} names practice content.')
+pdfs = set(json.load(open('.github/scripts/learn/pdf.json'))); have = {f for f in glob.glob('**/*.pdf', recursive=True)}
+if pdfs != have: bad.append(f'PDFs that are missing or do not belong here (run learn_pdf.py): {sorted(pdfs ^ have)[:5]}')
+used = [z[1] for c in json.load(open('.github/scripts/learn/dpp.json', encoding='utf-8')).values() for l in c.values() for z in l if z[1] != 'own']
+if len(used) != len(set(used)) or [x for x in used if re.match(r'(CG|BB|AL)-', x)]: bad.append('learn/dpp.json repeats a question or names practice content.')
 for b in bad: print('GUARD:', b)
 raise SystemExit(1 if bad else 0)
 PY

@@ -1,3 +1,18 @@
+about:
+The parabola, the ellipse and the hyperbola have one definition: the distance from a fixed point (the focus) is \(e\) times the distance from a fixed line (the directrix). Only the value of \(e\) makes the difference.
+So this long chapter is really one story told three times. Learn the parabola with care. For the ellipse and the hyperbola the same questions come back (focus, chord, tangent, normal), and most formulas change only in a sign.
+end
+need:
+- The chapters Straight Lines and Circle, above all the condition of tangency "distance \(=\) radius"
+- Completing the square; sum and product of the roots of a quadratic equation
+- \(\sin^2\theta+\cos^2\theta=1\) and \(\sec^2\theta-\tan^2\theta=1\) for the parametric points
+- Simple derivatives, for the slope of a tangent
+end
+part: 1-5 | Parabola | Vertex, focus and directrix first, then chords, tangents and normals. Learn to work with the point \((at^2,2at)\).
+part: 6-9 | Ellipse | The same steps once more with two foci: eccentricity, focal distances, chords, tangents.
+part: 10-12 | Hyperbola | Compare every result with the ellipse. New here: the asymptotes and \(xy=c^2\).
+part: 13-16 | All conics together | Common tangents, two conics in one question, greatest and least values, and locus. This is where JEE joins several lectures.
+
 # 2 | Parabola: Vertex, Focus and Directrix
 > Know what a conic is and how the eccentricity decides its type.
 > Derive the standard equation of a parabola and read all its parts.
@@ -27,15 +42,7 @@ Let \(\Delta=abc+2fgh-af^2-bg^2-ch^2\). If \(\Delta=0\), the equation is a pair 
 - \(h^2>ab\): hyperbola.
 end
 
-ex: From focus and directrix to equation
-Find the equation of the parabola with focus \((1,2)\) and directrix \(x+y+1=0\).
-sol:
-For a point \((x,y)\) of the parabola, the distance from the focus equals the distance from the directrix:
-\((x-1)^2+(y-2)^2=\frac{(x+y+1)^2}{2}\).
-\(2x^2+2y^2-4x-8y+10=x^2+y^2+2xy+2x+2y+1\).
-\(x^2-2xy+y^2-6x-10y+9=0\).
-Check: the terms of degree 2 form the perfect square \((x-y)^2\).
-end
+exq: JM20250407103 | Points from focus and directrix
 
 ## The standard parabola
 Choose the axes so that the equation is as simple as possible. Put the focus at \(S(a,0)\) and take \(x=-a\) as the directrix, with \(a>0\). For a point \(P(x,y)\) with \(PM\) perpendicular to the directrix, \(SP=PM\) means
@@ -61,13 +68,7 @@ The other three standard positions come from this one by a turn (\(a>0\) in each
 
 The variable that is **not** squared gives the direction of the axis.
 
-ex: A focal distance
-Find the points of the parabola \(y^2=12x\) whose focal distance is 7.
-sol:
-\(4a=12\), so \(a=3\).
-\(x+3=7\), so \(x=4\) and \(y^2=48\).
-The points are \((4,4\sqrt3)\) and \((4,-4\sqrt3)\).
-end
+exq: NDA20240421064 | A focal distance
 
 ## Shifted parabolas
 If the vertex is \((h,k)\) and the axis is parallel to the \(x\)-axis, replace \(x\) by \(x-h\) and \(y\) by \(y-k\):
@@ -76,17 +77,13 @@ Its focus is \((h+a,k)\) and its directrix is \(x=h-a\). In the same way \((x-h)
 
 To find the parts, complete the square of the variable that is squared. Then compare with the standard form.
 
-fig: l2c | The parabola \((y-2)^2=8(x-2)\) of the next example.
+fig: l2c | The parabola \((y-2)^2=8(x-2)\) with the vertex \((2,2)\), the focus \((4,2)\) and the directrix \(x=0\).
 
-ex: Completing the square
-Find the vertex, focus, directrix and latus rectum of \(y^2-4y-8x+20=0\).
-sol:
-\(y^2-4y+4=8x-20+4\), so \((y-2)^2=8(x-2)\).
-Here \(4a=8\), so \(a=2\). The vertex is \((2,2)\).
-Focus: \((2+2,2)=(4,2)\).
-Directrix: \(x=2-2=0\), that is, the \(y\)-axis.
-The latus rectum has the length 8 and the ends \((4,6)\) and \((4,-2)\).
+trick: Read the direction in two looks
+First look: the variable that is **not** squared gives the direction of the axis. Second look: the sign of its coefficient (written on the other side of the square) tells the side to which the curve opens. The size of this coefficient is the latus rectum.
 end
+
+exq: IIT200104111Q14 | Completing the square
 
 ex: A quadratic graph
 Find the focus and the directrix of \(y=x^2-6x+11\).
@@ -105,15 +102,7 @@ thm: The rule for every parabola
 - Latus rectum \(=2\times\)(distance from focus to directrix) \(=4\times\)(distance from vertex to focus).
 end
 
-ex: Vertex and focus are given
-Find the equation of the parabola with vertex \((1,1)\) and focus \((3,3)\).
-sol:
-The axis passes through both points: \(x-y=0\).
-\(a=\sqrt{4+4}=2\sqrt2\), so the latus rectum is \(8\sqrt2\).
-The tangent at the vertex is perpendicular to the axis at \((1,1)\): \(x+y-2=0\).
-\(\left(\frac{x-y}{\sqrt2}\right)^2=8\sqrt2\cdot\frac{x+y-2}{\sqrt2}\).
-\((x-y)^2=16(x+y-2)\).
-end
+exq: IIT200604090Q10 | Vertex and focus are given
 
 fig: l2d | The parabola \((x-y)^2=16(x+y-2)\) with its axis and directrix. \(V\) is midway between \(S\) and the directrix.
 
@@ -180,13 +169,7 @@ end
 
 fig: l3a | A focal chord \(PQ\) and the feet \(M,N\) on the directrix. \(SP=PM\) and \(SQ=QN\).
 
-ex: The other end and the length
-One end of a focal chord of \(y^2=8x\) is \((8,8)\). Find the other end and the length of the chord.
-sol:
-\(a=2\). From \(2at=8\) we get \(t=2\).
-The other end has \(t=-\frac12\): it is \(\left(\frac12,-2\right)\).
-Length \(=SP+SQ=(8+2)+\left(\frac12+2\right)=\frac{25}{2}\).
-end
+exq: JM201904091P57 | Length from one end
 
 ## The length of a focal chord
 The length is \(SP+SQ=(at^2+a)+\left(\frac{a}{t^2}+a\right)\). This is a perfect square.
@@ -207,21 +190,9 @@ sol:
 Length \(=12\cdot4=48\).
 end
 
-ex: The length is given
-Find the focal chords of \(y^2=4x\) that have the length 8.
-sol:
-\(4\operatorname{cosec}^2\theta=8\), so \(\sin^2\theta=\frac12\) and \(\theta=45^\circ\) or \(135^\circ\).
-The slopes are \(1\) and \(-1\), and the focus is \((1,0)\).
-The chords are \(y=x-1\) and \(y=-x+1\).
-end
+exq: JM20240404171 | The length is given
 
-ex: Area with the vertex
-A focal chord \(PQ\) of \(y^2=16x\) makes the angle \(30^\circ\) with the axis. Find the area of triangle \(OPQ\), where \(O\) is the vertex.
-sol:
-\(a=4\). Base \(PQ=16\operatorname{cosec}^230^\circ=64\).
-Height \(=a\sin30^\circ=2\).
-Area \(=\frac12\cdot64\cdot2=64\).
-end
+exq: JM20220630164 | Area with the vertex
 
 ## The two parts of a focal chord
 \(SP=a(1+t^2)\) and \(SQ=a\left(1+\frac1{t^2}\right)=\frac{a(1+t^2)}{t^2}\). So
@@ -232,12 +203,13 @@ thm: The two parts
 In words: half of the latus rectum, \(2a\), is the harmonic mean of \(SP\) and \(SQ\).
 end
 
-ex: From the parts to the parabola
-The focus divides a focal chord of a parabola into parts of length 3 and 6. Find the latus rectum.
-sol:
-\(\frac1a=\frac13+\frac16=\frac12\), so \(a=2\).
-The latus rectum is \(4a=8\).
+trick: Latus rectum from the two parts
+If a focal chord is divided by the focus into parts \(p\) and \(q\), then
+\[\text{latus rectum}=4a=\frac{4pq}{p+q}.\]
+You need neither the equation nor the slope.
 end
+
+exq: JM20250402204 | The ratio of the two parts
 
 ## Circles on a focal chord and on a focal distance
 Let \(M\) and \(N\) be the feet of the perpendiculars from \(P\) and \(Q\) to the directrix. The midpoint \(C\) of \(PQ\) has the distance \(\frac{PM+QN}{2}=\frac{SP+SQ}{2}=\frac{PQ}{2}\) from the directrix. This is the radius of the circle on \(PQ\) as diameter. So this circle **touches the directrix**.
@@ -256,16 +228,9 @@ end
 
 For the last part: \(M\) is \((-a,2at)\) and \(N\) is \(\left(-a,-\frac{2a}{t}\right)\). The slopes of \(SM\) and \(SN\) are \(-t\) and \(\frac1t\), and their product is \(-1\).
 
-ex: Check with numbers
-One end of a focal chord of \(y^2=4x\) is \((4,4)\). Find the circle on this chord as diameter and check that it touches the directrix.
-sol:
-\(a=1\) and \(t=2\). The other end is \(\left(\frac14,-1\right)\).
-Centre \(\left(\frac{17}{8},\frac32\right)\), radius \(=\frac12\left(2+\frac12\right)^2=\frac{25}{8}\).
-The circle is \(\left(x-\frac{17}8\right)^2+\left(y-\frac32\right)^2=\frac{625}{64}\).
-The distance of the centre from \(x=-1\) is \(\frac{17}{8}+1=\frac{25}{8}\), equal to the radius.
-end
+exq: JM20250129222 | Circle on a focal chord
 
-note: Shift first
+trick: Shift first
 The results \(t_1t_2=-1\) and \(PQ=4a\operatorname{cosec}^2\theta\) are for the standard position. For \((y-k)^2=4a(x-h)\) put \(X=x-h\), \(Y=y-k\), work with \(Y^2=4aX\), and go back at the end. Lengths, angles and areas do not change.
 end
 
@@ -284,6 +249,11 @@ Find the length of the shortest focal chord of \(y^2=20x\). || 20
 A focal chord of \(y^2=4x\) makes \(60^\circ\) with the axis. Find its length. || \(\frac{16}{3}\)
 \(PQ\) is a focal chord of \(y^2=12x\) and \(SP=4\). Find \(SQ\). || 12
 A focal chord of \(y^2=8x\) has the length 16. How far is it from the vertex? || \(\sqrt2\)
+end
+
+own:
+L2 | Find the length of the focal chord of \(y^2=8x\) with slope 1. || \(16\)
+L2 | One end of a focal chord of \(y^2=12x\) is \((12,12)\). Find the length of the chord. || \(\frac{75}4\)
 end
 
 # 4 | Parabola: Chords
@@ -305,13 +275,13 @@ If \(m=0\), the line is parallel to the axis and meets the parabola in exactly o
 
 It is often shorter to remove \(x\) and to work with the ordinates, because \(x=\frac{y^2}{4a}\).
 
-ex: Length of a chord
-Find the length of the chord that the line \(y=x-3\) cuts from \(y^2=4x\).
-sol:
-\(x=y+3\), so \(y^2=4y+12\) and \((y-6)(y+2)=0\).
-The points are \((9,6)\) and \((1,-2)\).
-Length \(=\sqrt{8^2+8^2}=8\sqrt2\).
+trick: The length of a chord in one step
+The line \(y=mx+c\) cuts \(y^2=4ax\) in a chord of length
+\[\frac{4}{m^2}\sqrt{a(1+m^2)(a-mc)}.\]
+If \(a-mc=0\), the length is 0: the line is a tangent.
 end
+
+exq: JM201901102P77 | Length of a chord
 
 ## The chord joining two points
 We found the chord joining \(t_1\) and \(t_2\) in the last lecture:
@@ -342,12 +312,7 @@ end
 
 fig: l4a | Two chords that make a right angle at the vertex. Both pass through \((4a,0)\).
 
-ex: Finding a constant
-The line \(y=2x+c\), \(c\ne0\), cuts \(y^2=12x\) at \(P\) and \(Q\) so that \(\angle POQ=90^\circ\). Find \(c\).
-sol:
-\(a=3\), so the chord passes through \((12,0)\).
-\(0=24+c\), so \(c=-24\).
-end
+exq: JM20250123115 | The angle at the vertex
 
 You can also join the vertex to the ends by homogenisation, as in Straight Lines. This works for every angle.
 
@@ -367,13 +332,7 @@ The slope does not depend on \(h\). So parallel chords of slope \(m\) all have m
 
 fig: l4b | The midpoints of parallel chords lie on a line parallel to the axis.
 
-ex: Midpoint of a chord
-Find the chord of \(y^2=8x\) whose midpoint is \((2,1)\).
-sol:
-\(a=2\). \(T=S_1\): \(y-4(x+2)=1-16\).
-\(4x-y=7\).
-Check: \(8-1=7\), so \((2,1)\) is on the chord.
-end
+exq: JA20170000111M11Q07 | Midpoint of a chord
 
 ex: Midpoints of parallel chords
 Find the locus of the midpoints of the chords of \(y^2=12x\) that are parallel to \(y=3x\).
@@ -396,14 +355,7 @@ sol:
 Area \(=|(0-1)(1-3)(3-0)|=6\).
 end
 
-ex: Equilateral triangle at the vertex
-An equilateral triangle is inscribed in \(y^2=8x\) with one corner at the vertex. Find its side and its area.
-sol:
-By symmetry the two other sides make \(30^\circ\) with the axis. Let the side be \(r\).
-The corner \(\left(\frac{\sqrt3}{2}r,\frac r2\right)\) is on the parabola: \(\frac{r^2}{4}=8\cdot\frac{\sqrt3}{2}r\).
-\(r=16\sqrt3\).
-Area \(=\frac{\sqrt3}{4}\cdot768=192\sqrt3\).
-end
+exq: JM20200902297 | Equilateral triangle at the vertex
 
 fig: l4c | For \(y^2=4ax\) the side of this triangle is \(8\sqrt3\,a\).
 
@@ -429,7 +381,14 @@ Find the slope of the chord of \(y^2=4x\) that joins \(t=1\) and \(t=3\). || \(\
 Find the side of the equilateral triangle inscribed in \(y^2=4x\) with one corner at the vertex. || \(8\sqrt3\)
 end
 
+own:
+L2 | Find the length of the chord that the line \(y=x-3\) cuts from \(y^2=4x\). || \(8\sqrt2\)
+L2 | The line \(y=2x+c\), \(c\ne0\), cuts \(y^2=12x\) at \(P\) and \(Q\) so that \(\angle POQ=90^\circ\), where \(O\) is the origin. Find \(c\). || \(-24\)
+L3 | An equilateral triangle is inscribed in \(y^2=8x\) with one corner at the vertex. Find its area. || \(192\sqrt3\)
+end
+
 # 5 | Parabola: Tangents
+tag: star
 > Write a tangent from its slope, its point of contact, or the parameter.
 > Find the tangents from a point, the angle between them, and the chord of contact.
 > Use the main properties: feet of perpendiculars, the directrix, reflection.
@@ -450,20 +409,9 @@ end
 
 To write \(T\) for any conic, change \(x^2\to xx_1\), \(y^2\to yy_1\), \(2x\to x+x_1\), \(2y\to y+y_1\), \(2xy\to xy_1+x_1y\).
 
-ex: A given slope
-Find the tangent to \(y^2=8x\) parallel to \(2x-y+5=0\), and its point of contact.
-sol:
-\(a=2\) and \(m=2\).
-\(y=2x+\frac22\), so the tangent is \(y=2x+1\).
-Contact: \(\left(\frac24,\frac42\right)=\left(\frac12,2\right)\).
-end
+exq: JM20210225141 | A given slope
 
-ex: A shifted parabola
-Find the tangent to \((y-1)^2=8(x+2)\) at the point \((0,5)\).
-sol:
-Differentiate: \(2(y-1)\frac{dy}{dx}=8\). At \((0,5)\) the slope is \(\frac{4}{4}=1\).
-The tangent is \(y=x+5\).
-end
+exq: JM20240405277 | A shifted parabola
 
 For \(x^2=4ay\) the slope form is different. Put \(y=mx+c\) in \(x^2=4ay\): \(x^2-4amx-4ac=0\). Equal roots give \(c=-am^2\). So the tangent of slope \(m\) to \(x^2=4ay\) is \(y=mx-am^2\).
 
@@ -480,13 +428,11 @@ Let \(P(h,k)\) be outside \(y^2=4ax\). The tangent \(y=mx+\frac am\) passes thro
 \[hm^2-km+a=0.\]
 This quadratic gives the two slopes. Without solving it you know \(m_1+m_2=\frac kh\) and \(m_1m_2=\frac ah\).
 
-ex: Two tangents and the angle between them
-Find the tangents from \((2,3)\) to \(y^2=4x\) and the acute angle between them.
-sol:
-\(2m^2-3m+1=0\), so \(m=1\) or \(m=\frac12\).
-The tangents are \(y=x+1\) and \(x-2y+4=0\).
-\(\tan\varphi=\frac{1-\frac12}{1+\frac12}=\frac13\).
+trick: G.M. and A.M.
+Let the tangents at \((x_1,y_1)\) and \((x_2,y_2)\) of \(y^2=4ax\) meet at \(P\). The \(x\)-coordinate of \(P\) has the square \(x_1x_2\) and its \(y\)-coordinate is \(\frac{y_1+y_2}{2}\). This is quick when the points of contact are given.
 end
+
+exq: JM201404121P26 | Angle between two tangents
 
 If the tangents from \(P\) are perpendicular, then \(\frac ah=-1\), so \(h=-a\). This is the directrix. The tangents at the ends of a focal chord have \(t_1t_2=-1\), so they meet at a point with \(x=at_1t_2=-a\).
 
@@ -499,12 +445,7 @@ end
 
 fig: l5a | The tangents at the ends of a focal chord meet at a right angle on the directrix.
 
-ex: Where the tangents meet
-Find the point where the tangents at the ends of the focal chord through \((4,4)\) of \(y^2=4x\) meet.
-sol:
-\(t_1=2\), so \(t_2=-\frac12\).
-The point is \((t_1t_2,\ t_1+t_2)=\left(-1,\frac32\right)\). It is on the directrix \(x=-1\).
-end
+exq: JM201904122P54 | Where the tangents meet
 
 ## The chord of contact
 Let the tangents from \(P(h,k)\) touch the parabola at \(A\) and \(B\). The tangent at \(A(x_1,y_1)\) is \(yy_1=2a(x+x_1)\), and it passes through \(P\): \(ky_1=2a(h+x_1)\). So \(A\) is on the line \(ky=2a(x+h)\). The same is true for \(B\). So this line is \(AB\).
@@ -518,14 +459,7 @@ The equation \(T=0\) is the tangent if the point is on the curve, and the chord 
 
 fig: l5b | The chord of contact \(AB\) of the point \(P\).
 
-ex: Length of a chord of contact
-Tangents are drawn from \((1,3)\) to \(y^2=8x\). Find the length of the chord of contact.
-sol:
-\(T=0\): \(3y=4(x+1)\), so \(x=\frac{3y-4}{4}\).
-\(y^2=6y-8\), so \(y=2\) or \(y=4\).
-The points of contact are \(\left(\frac12,2\right)\) and \((2,4)\).
-Length \(=\sqrt{\frac94+4}=\frac52\).
-end
+exq: JM201804152P70 | Area with the chord of contact
 
 ## Properties of the tangent
 Let the tangent at \(P(at^2,2at)\) meet the axis at \(T\) and the tangent at the vertex at \(Y\). From \(ty=x+at^2\) we get \(T(-at^2,0)\) and \(Y(0,at)\).
@@ -574,6 +508,7 @@ Find the angle between the tangents from \((-3,5)\) to \(y^2=12x\). || \(90^\cir
 end
 
 # 6 | Parabola: Normals
+tag: adv
 > Write a normal from the parameter or from its slope.
 > Find where a normal meets the parabola again.
 > Find the normals through a given point and how many there are.
@@ -589,19 +524,9 @@ thm: Normals to \(y^2=4ax\)
 - At \((x_1,y_1)\): \(y-y_1=-\frac{y_1}{2a}(x-x_1)\).
 end
 
-ex: Normal at a point
-Find the normal to \(y^2=16x\) at \((1,4)\).
-sol:
-\(a=4\). The slope is \(-\frac{y_1}{2a}=-\frac48=-\frac12\).
-\(y-4=-\frac12(x-1)\), so \(x+2y=9\).
-end
+exq: JM201304231P28 | Normals at the ends of the latus rectum
 
-ex: Normal with a given slope
-Find the normal of slope \(-2\) to \(y^2=8x\) and its foot.
-sol:
-\(a=2,\ m=-2\): \(y=-2x+8+16\), so \(y=-2x+24\).
-The foot is \((am^2,-2am)=(8,8)\).
-end
+exq: IIT200004111Q02 | Normal with a given slope
 
 ## The normal and the axis
 Let the normal at \(P(at^2,2at)\) meet the axis at \(G\). Put \(y=0\): \(x=2a+at^2\). So \(SG=a+at^2=SP\).
@@ -610,13 +535,7 @@ Together with \(ST=SP\) from the last lecture, \(S\) is the centre of a circle t
 
 fig: l6a | \(ST=SP=SG\), and the subnormal \(NG\) is always \(2a\).
 
-ex: Tangent, normal and axis
-The tangent and the normal at a point \(P\) of \(y^2=12x\) meet the axis at \(T\) and \(G\), and \(TG=20\). Find \(P\).
-sol:
-\(TG=ST+SG=2SP\), so \(SP=10\).
-\(x+3=10\), so \(x=7\) and \(y=\pm2\sqrt{21}\).
-\(P\) is \((7,2\sqrt{21})\) or \((7,-2\sqrt{21})\).
-end
+exq: JM201804080P80 | Tangent, normal and axis
 
 ## Where the normal meets the parabola again
 Let the normal at \(t_1\) meet the parabola again at \(t_2\). The chord joining \(t_1\) and \(t_2\) has the slope \(\frac2{t_1+t_2}\). This must be \(-t_1\):
@@ -628,21 +547,9 @@ end
 
 fig: l6b | The normal at \(t_1\) meets the parabola again at \(t_2=-t_1-\frac2{t_1}\).
 
-ex: Length of a normal chord
-The normal to \(y^2=12x\) at \((3,6)\) meets the parabola again at \(Q\). Find \(Q\) and the length of the chord.
-sol:
-\(a=3,\ t_1=1\), so \(t_2=-1-2=-3\).
-\(Q=(27,-18)\).
-Length \(=\sqrt{24^2+24^2}=24\sqrt2\).
-end
+exq: JM20210901276 | Length of a normal chord
 
-ex: Normal chord with a right angle at the vertex
-The normal chord at the point \(t\) of \(y^2=4ax\) makes a right angle at the vertex. Find its slope.
-sol:
-Right angle at the vertex: \(t\,t_2=-4\).
-\(t\left(-t-\frac2t\right)=-4\), so \(t^2+2=4\) and \(t^2=2\).
-The slope is \(-t=\pm\sqrt2\).
-end
+exq: JM201604101P76 | Where the normal meets the curve again
 
 If the normals at \(t_1\) and \(t_2\) meet **on the parabola** at \(t_3\), then both satisfy \(t^2+t\,t_3+2=0\). So \(t_1t_2=2\) and \(t_3=-(t_1+t_2)\).
 
@@ -661,23 +568,15 @@ end
 
 For a point \((h,0)\) the cubic is \(m\left(am^2+2a-h\right)=0\). One root is \(m=0\) (the axis itself). The two others are real and different from 0 only if \(h>2a\).
 
-ex: Three normals
-Find the feet of the normals from \((15,12)\) to \(y^2=4x\).
-sol:
-\(a=1\): \(m^3+(2-15)m+12=0\), so \(m^3-13m+12=0\).
-\((m-1)(m-3)(m+4)=0\).
-The feet \((m^2,-2m)\) are \((1,-2),(9,-6),(16,8)\).
-Check: the ordinates have the sum \(-2-6+8=0\).
+trick: Look at \(h\) first
+If \(h\le2a\), only one normal can be drawn from \((h,k)\) to \(y^2=4ax\). Three different normals need \(h>2a\). And if there are three, the ordinates of their feet have the sum 0.
 end
+
+exq: IIT201104102Q51 | Normals through a point
 
 fig: l6c | From the point \(A\) three normals can be drawn. Their feet have ordinates with the sum 0.
 
-ex: Normals from a point of the axis
-Find all normals from \((3,0)\) to \(y^2=4x\).
-sol:
-\(m^3-m=0\), so \(m=0,1,-1\).
-The normals are \(y=0\), \(y=x-3\) and \(y=-x+3\). Their feet are \((0,0),(1,-2),(1,2)\).
-end
+exq: IIT200604090Q37 | Three normals from a point of the axis
 
 note: \(t\) and \(m\) have opposite signs
 The slope of the normal at \(t\) is \(-t\), not \(\frac1t\) and not \(t\). In the slope form the foot is \((am^2,-2am)\) with a minus sign. If you forget it, you get the mirror image of the foot.
@@ -699,6 +598,17 @@ The line \(y=x+c\) is a normal to \(y^2=8x\). Find \(c\). || \(-6\)
 The normal at \(t=2\) meets the parabola again at which value of \(t\)? || \(-3\)
 How many normals can be drawn from \((1,0)\) to \(y^2=4x\)? || 1
 Find the subnormal of \(y^2=10x\). || 5
+end
+
+own:
+L2 | Find the normal of slope \(-2\) to \(y^2=8x\) and its foot. || \(y=-2x+24\), foot \((8,8)\)
+L2 | The normal to \(y^2=12x\) at \((3,6)\) meets the parabola again at \(Q\). Find \(Q\). || \((27,-18)\)
+L2 | The tangent and the normal at a point \(P\) of \(y^2=12x\) meet the axis at \(T\) and \(G\), and \(TG=20\). Find the \(x\)-coordinate of \(P\). || \(7\)
+L3 | A normal chord of \(y^2=4ax\) makes a right angle at the vertex. Find its slope. || \(\pm\sqrt2\)
+L3 | Find the feet of the normals from \((15,12)\) to \(y^2=4x\). || \((1,-2)\), \((9,-6)\) and \((16,8)\)
+L3 | Find all normals from \((3,0)\) to \(y^2=4x\). || \(y=0\), \(y=x-3\) and \(y=-x+3\)
+L2 | Find the length of the normal chord of \(y^2=4x\) at \((1,2)\). || \(8\sqrt2\)
+L2 | The normal at a point \(P\) of \(y^2=8x\) has the slope \(-\frac12\). Find \(P\). || \(\left(\frac12,2\right)\)
 end
 
 # 7 | Ellipse: Eccentricity and Foci
@@ -731,34 +641,21 @@ To find the latus rectum, put \(x=ae\) in the equation: \(\frac{y^2}{b^2}=1-e^2=
 
 In the right triangle with the corners centre, focus and end \(B\) of the minor axis, the legs are \(ae\) and \(b\). So the hypotenuse is \(SB=a\).
 
-ex: All parts of an ellipse
-Find the eccentricity, foci, directrices and latus rectum of \(9x^2+25y^2=225\).
-sol:
-\(\frac{x^2}{25}+\frac{y^2}{9}=1\), so \(a=5,\ b=3\).
-\(ae=\sqrt{25-9}=4\), so \(e=\frac45\).
-Foci \((\pm4,0)\), directrices \(x=\pm\frac{25}4\).
-Latus rectum \(=\frac{2\cdot9}{5}=\frac{18}5\).
-end
+exq: KCET20190429086 | Eccentricity from the equation
 
 ## What the eccentricity says
 \(e\) measures how flat the ellipse is. If \(e\) is near 0, then \(b\) is near \(a\), the foci are close to the centre, and the ellipse is almost a circle. If \(e\) is near 1, the ellipse is long and thin. The circle is the limit \(e=0\); it has no directrix.
 
 fig: l7b | The same major axis with \(e=0.3\), \(e=0.7\) and \(e=0.95\).
 
-ex: Eccentricity from an angle
-The minor axis of an ellipse makes the angle \(90^\circ\) at a focus. Find \(e\).
-sol:
-Half the angle is \(45^\circ\), so the legs \(b\) and \(ae\) are equal.
-\(b^2=a^2e^2\) and \(b^2=a^2(1-e^2)\), so \(e^2=\frac12\).
-\(e=\frac1{\sqrt2}\).
+trick: Divide the latus rectum by the major axis
+\[\frac{\text{latus rectum}}{\text{major axis}}=\frac{2b^2/a}{2a}=\frac{b^2}{a^2}=1-e^2.\]
+So a question that gives a relation between these two lengths gives \(e\) in one line.
 end
 
-ex: Eccentricity from the latus rectum
-The latus rectum of an ellipse is half of its minor axis. Find \(e\).
-sol:
-\(\frac{2b^2}a=b\), so \(b=\frac a2\).
-\(e^2=1-\frac14=\frac34\), so \(e=\frac{\sqrt3}2\).
-end
+exq: NDA20240421065 | Eccentricity from an angle
+
+exq: JM201504111P17 | Eccentricity from the latus rectum
 
 ## When the major axis is vertical
 If the number under \(y^2\) is larger, the foci are on the \(y\)-axis. All formulas stay the same, but \(a\) and \(b\) change places. For \(\frac{x^2}{a^2}+\frac{y^2}{b^2}=1\) with \(b>a\):
@@ -770,14 +667,7 @@ It is safe to remember: \(e^2=1-\frac{\text{smaller}}{\text{larger}}\), and the 
 
 fig: l7c | The ellipse \(\frac{x^2}9+\frac{y^2}{16}=1\) has its foci on the \(y\)-axis.
 
-ex: A vertical major axis
-Find \(e\), the foci and the latus rectum of \(16x^2+9y^2=144\).
-sol:
-\(\frac{x^2}9+\frac{y^2}{16}=1\). The larger number is under \(y^2\).
-\(e=\sqrt{1-\frac9{16}}=\frac{\sqrt7}4\).
-Foci \(\left(0,\pm4\cdot\frac{\sqrt7}4\right)=(0,\pm\sqrt7)\).
-Latus rectum \(=\frac{2\cdot9}4=\frac92\).
-end
+exq: JM20260402110 | A vertical major axis
 
 note: Look before you use a formula
 Many mistakes come from \(e^2=1-\frac{b^2}{a^2}\) with \(b>a\). It would give a negative number. First compare the two denominators.
@@ -786,33 +676,14 @@ end
 ## Shifted ellipses
 If the centre is \((h,k)\), the equation is \(\frac{(x-h)^2}{a^2}+\frac{(y-k)^2}{b^2}=1\). Complete both squares, then move all points by \((h,k)\).
 
-ex: Completing two squares
-Find the centre, the foci and the latus rectum of \(4x^2+9y^2-16x+18y-11=0\).
-sol:
-\(4(x-2)^2+9(y+1)^2=11+16+9=36\).
-\(\frac{(x-2)^2}9+\frac{(y+1)^2}4=1\), so the centre is \((2,-1)\), \(a=3\), \(b=2\).
-\(ae=\sqrt5\), so the foci are \((2\pm\sqrt5,-1)\).
-Latus rectum \(=\frac{2\cdot4}3=\frac83\).
-end
+exq: JM202207271101 | Completing two squares
 
 ## Finding an ellipse
 The standard ellipse has two unknowns, \(a^2\) and \(b^2\), so you need two facts. If two points are given, write the ellipse as \(Ax^2+By^2=1\). Then the equations are linear.
 
-ex: Two points are given
-Find the ellipse with its axes along the coordinate axes that passes through \((1,4)\) and \((-6,1)\).
-sol:
-Let it be \(Ax^2+By^2=1\). Then \(A+16B=1\) and \(36A+B=1\).
-\(A=\frac3{115},\ B=\frac7{115}\).
-The ellipse is \(3x^2+7y^2=115\).
-end
+exq: JM201704091P79 | Two points are given
 
-ex: For which values is it an ellipse?
-For which \(k\) is \(\frac{x^2}{9-k}+\frac{y^2}{k-5}=1\) an ellipse?
-sol:
-Both denominators must be positive: \(5<k<9\).
-If they are equal, the curve is a circle: \(9-k=k-5\) gives \(k=7\).
-So \(5<k<9\), \(k\ne7\).
-end
+exq: JM20260408220 | Which axis is the major axis?
 
 sum:
 - \(b^2=a^2(1-e^2)\), \(ae=\sqrt{a^2-b^2}\) for \(a>b\).
@@ -850,20 +721,9 @@ fig: l8a | A string of length \(2a\) with its ends fixed at \(S\) and \(S'\) dra
 
 This gives a second definition: an ellipse is the locus of a point whose distances from two fixed points have a constant sum. The sum must be larger than the distance between the fixed points.
 
-ex: Focal distances of a point
-Find the focal distances of the points of \(\frac{x^2}{25}+\frac{y^2}{16}=1\) with \(x=3\).
-sol:
-\(a=5,\ ae=3,\ e=\frac35\).
-\(SP=5-\frac95=\frac{16}5\) and \(S'P=5+\frac95=\frac{34}5\).
-end
+exq: JM20250124108 | Product of the focal distances
 
-ex: An ellipse from its foci
-The sum of the distances of a point from \((1,2)\) and \((7,2)\) is 10. Find its locus.
-sol:
-The two points are the foci. The centre is their midpoint \((4,2)\).
-\(2a=10\) and \(2ae=6\), so \(a=5,\ ae=3,\ b^2=25-9=16\).
-\(\frac{(x-4)^2}{25}+\frac{(y-2)^2}{16}=1\).
-end
+exq: JM20200905191 | Sum of the focal distances
 
 The product is \(SP\cdot S'P=a^2-e^2x^2\). It is greatest at the ends of the minor axis (\(x=0\)), where it is \(a^2\). It is least at the vertices (\(x=\pm a\)), where it is \(a^2-a^2e^2=b^2\).
 
@@ -878,13 +738,7 @@ fig: l8b | \(P\) on the ellipse and \(Q\) on the auxiliary circle. The angle \(\
 
 For the same \(x\) the ordinates are in the ratio \(PN:QN=b:a\). So the ellipse is the auxiliary circle pressed together in the ratio \(b:a\). This gives its area at once: \(\pi a^2\cdot\frac ba=\pi ab\).
 
-ex: Finding the eccentric angle
-Find the eccentric angles of the points of \(\frac{x^2}6+\frac{y^2}2=1\) whose distance from the centre is 2.
-sol:
-\(P=(\sqrt6\cos\theta,\sqrt2\sin\theta)\), so \(6\cos^2\theta+2\sin^2\theta=4\).
-\(4\cos^2\theta=2\), so \(\cos\theta=\pm\frac1{\sqrt2}\).
-\(\theta=\frac\pi4,\frac{3\pi}4,\frac{5\pi}4,\frac{7\pi}4\).
-end
+exq: JA20220000111M11Q18 | Ellipse and auxiliary circle
 
 note: \(\theta\) is not the angle of \(OP\)
 The slope of \(OP\) is \(\frac{b\sin\theta}{a\cos\theta}=\frac ba\tan\theta\). It is \(\tan\theta\) only for a circle.
@@ -905,6 +759,10 @@ thm: Triangle \(SPS'\)
 end
 
 fig: l8c | The triangle \(SPS'\). Its perimeter does not change when \(P\) moves.
+
+trick: The area from the angle at \(P\)
+If \(\angle SPS'=\varphi\), the area of the triangle is \(b^2\tan\frac\varphi2\). For \(\varphi=90^\circ\) it is simply \(b^2\).
+end
 
 ex: A right angle at \(P\)
 \(P\) is a point of \(\frac{x^2}{25}+\frac{y^2}9=1\) with \(SP\perp S'P\). Find the area of \(SPS'\) and \(|y|\).
@@ -961,6 +819,19 @@ Find the focal distances of \((2,3)\) on \(\frac{x^2}{16}+\frac{y^2}{12}=1\). ||
 \(P\) is on \(\frac{x^2}{25}+\frac{y^2}{16}=1\) and \(\angle SPS'=60^\circ\). Find the area of \(SPS'\). || \(\frac{16}{\sqrt3}\)
 end
 
+own:
+L2 | The sum of the distances of a point from \((1,2)\) and \((7,2)\) is 10. Find its locus. || \(\frac{(x-4)^2}{25}+\frac{(y-2)^2}{16}=1\)
+L2 | Find the greatest area of the triangle \(SPS'\) for a point \(P\) of \(\frac{x^2}{25}+\frac{y^2}{16}=1\) with the foci \(S,S'\). || \(12\)
+L2 | \(P\) is on \(\frac{x^2}{36}+\frac{y^2}{20}=1\) and \(SP=2S'P\), where \(S,S'\) are the foci. Find \(SP\). || \(8\)
+L3 | Find the eccentric angles of the points of \(\frac{x^2}6+\frac{y^2}2=1\) whose distance from the centre is 2. || \(\frac\pi4,\frac{3\pi}4,\frac{5\pi}4,\frac{7\pi}4\)
+L3 | \(P\) is a point of \(\frac{x^2}{25}+\frac{y^2}9=1\) with \(SP\perp S'P\), where \(S,S'\) are the foci. Find the area of triangle \(SPS'\). || \(9\)
+L3 | \(PQ\) is a chord of \(\frac{x^2}{16}+\frac{y^2}{12}=1\) through the focus \(S\), and \(SP=4\). Find \(SQ\). || \(\frac{12}5\)
+L2 | Find the \(x\)-coordinate of the points of \(\frac{x^2}{16}+\frac{y^2}7=1\) at a distance \(\frac52\) from the focus \((3,0)\). || \(2\)
+L2 | Find the product of the focal distances of an end of a latus rectum of \(\frac{x^2}{25}+\frac{y^2}{16}=1\). || \(\frac{544}{25}\)
+L2 | The focal distances of an end of a latus rectum of an ellipse are 3 and 5. Find the eccentricity. || \(\frac12\)
+L2 | Find the greatest value of the angle \(SPS'\) for a point \(P\) of \(\frac{x^2}4+\frac{y^2}3=1\) with the foci \(S,S'\). || \(60^\circ\)
+end
+
 # 9 | Ellipse: Chords
 > Find where a line meets an ellipse and the length of the chord.
 > Write the chord joining two eccentric angles and the chord with a given midpoint.
@@ -973,13 +844,7 @@ Put \(y=mx+c\) in \(\frac{x^2}{a^2}+\frac{y^2}{b^2}=1\):
 \[(a^2m^2+b^2)x^2+2a^2mc\,x+a^2(c^2-b^2)=0.\]
 The sign of the discriminant is the sign of \(a^2m^2+b^2-c^2\). So the line cuts the ellipse in two points if \(c^2<a^2m^2+b^2\), touches it if \(c^2=a^2m^2+b^2\), and misses it if \(c^2>a^2m^2+b^2\).
 
-ex: Length of a chord
-Find the length of the chord that \(x+2y=6\) cuts from \(x^2+4y^2=20\).
-sol:
-\(x=6-2y\): \(36-24y+4y^2+4y^2=20\), so \(y^2-3y+2=0\).
-\(y=1\) or \(y=2\). The points are \((4,1)\) and \((2,2)\).
-Length \(=\sqrt{4+1}=\sqrt5\).
-end
+exq: JM20220625294 | Length of a chord
 
 ## The chord joining two eccentric angles
 The line through \((a\cos\alpha,b\sin\alpha)\) and \((a\cos\beta,b\sin\beta)\) is
@@ -1011,12 +876,11 @@ thm: Chord with the midpoint \((h,k)\)
 Remember it as: (slope of the chord) \(\times\) (slope of \(OM\)) \(=-\frac{b^2}{a^2}\).
 end
 
-ex: Chord from its midpoint
-Find the chord of \(\frac{x^2}9+\frac{y^2}4=1\) with the midpoint \((1,1)\).
-sol:
-\(\frac x9+\frac y4=\frac19+\frac14=\frac{13}{36}\).
-\(4x+9y=13\).
+trick: Slope first
+The chord with the midpoint \((h,k)\) has the slope \(-\dfrac{b^2h}{a^2k}\). With this slope and the point \((h,k)\) you can write the chord at once. For a hyperbola the minus sign goes away.
 end
+
+exq: JM20240127186 | Length from the midpoint
 
 ## Diameters
 Take all chords of slope \(m\). Their midpoints satisfy \(-\frac{b^2h}{a^2k}=m\), so they lie on the line \(y=-\frac{b^2}{a^2m}x\) through the centre. This line is the **diameter** that bisects these chords.
@@ -1058,14 +922,7 @@ sol:
 \(d=\frac6{\sqrt{13}}\).
 end
 
-ex: Any angle at the centre
-Find the acute angle that the chord \(x+2y=6\) of \(x^2+4y^2=20\) makes at the centre.
-sol:
-Make the equation homogeneous with \(\frac{x+2y}6=1\): \(x^2+4y^2=\frac{20(x+2y)^2}{36}\).
-\(9x^2+36y^2=5(x^2+4xy+4y^2)\), so \(x^2-5xy+4y^2=0\).
-The lines are \(y=x\) and \(y=\frac x4\).
-\(\tan\varphi=\frac{1-\frac14}{1+\frac14}=\frac35\).
-end
+exq: JM20210225265 | Angle at the centre
 
 note: Check that the midpoint is inside
 As for the parabola, \(T=S_1\) gives the chord only if \(S_1<0\), that is, if \((h,k)\) is inside the ellipse.
@@ -1088,7 +945,21 @@ For which \(k\) does \(y=x+k\) cut \(\frac{x^2}9+\frac{y^2}{16}=1\) in two point
 \(OP\perp OQ\) for two points of \(\frac{x^2}4+y^2=1\). Find \(\frac1{OP^2}+\frac1{OQ^2}\). || \(\frac54\)
 end
 
+own:
+L1 | Find the chord of \(\frac{x^2}9+\frac{y^2}4=1\) that joins the points with eccentric angles \(0^\circ\) and \(90^\circ\). || \(2x+3y=6\)
+L2 | Find the length of the chord that \(x+2y=6\) cuts from \(x^2+4y^2=20\). || \(\sqrt5\)
+L2 | Find the chord of \(\frac{x^2}9+\frac{y^2}4=1\) whose midpoint is \((1,1)\). || \(4x+9y=13\)
+L2 | Find the midpoint of the chord that \(y=x+1\) cuts from \(x^2+2y^2=4\). || \(\left(-\frac23,\frac13\right)\)
+L2 | \(CP\) and \(CD\) are conjugate semi-diameters of \(\frac{x^2}{25}+\frac{y^2}9=1\) and \(CP=4\). Find \(CD\). || \(3\sqrt2\)
+L2 | Find the length of the chord that \(y=x\) cuts from \(\frac{x^2}9+\frac{y^2}{16}=1\). || \(\frac{24\sqrt2}5\)
+L2 | The midpoint of the chord \(y=x+c\) of \(\frac{x^2}8+\frac{y^2}4=1\) is on the line \(x=2\). Find \(c\). || \(-3\)
+L3 | \(P\) and \(Q\) are points of \(\frac{x^2}{16}+\frac{y^2}9=1\) with \(OP\perp OQ\), where \(O\) is the centre. Find the distance of \(PQ\) from \(O\). || \(\frac{12}5\)
+L2 | For which values of \(k\) does \(3x+4y=k\) cut \(\frac{x^2}{16}+\frac{y^2}9=1\) in two points? || \(-12\sqrt2<k<12\sqrt2\)
+L2 | Find the slope of the chord of \(4x^2+9y^2=36\) whose midpoint is \((1,-1)\). || \(\frac49\)
+end
+
 # 10 | Ellipse: Tangents and Normals
+tag: star
 > Write tangents and normals in all forms.
 > Find tangents from a point, and use the director circle.
 > Use the feet of perpendiculars from the foci and the reflection property.
@@ -1105,33 +976,20 @@ end
 
 There are always **two** parallel tangents for a given slope, one on each side of the centre.
 
-ex: Tangents with a given slope
-Find the tangents to \(3x^2+4y^2=12\) with slope \(\frac12\). Where does the upper one touch?
-sol:
-\(\frac{x^2}4+\frac{y^2}3=1\): \(c^2=4\cdot\frac14+3=4\), so \(c=\pm2\).
-The tangents are \(x-2y+4=0\) and \(x-2y-4=0\).
-For \(c=2\): contact \(\left(-\frac{4\cdot\frac12}2,\frac32\right)=\left(-1,\frac32\right)\).
+trick: Where the tangent cuts the axes
+The tangent at \((x_1,y_1)\) meets the axes at \(\left(\frac{a^2}{x_1},0\right)\) and \(\left(0,\frac{b^2}{y_1}\right)\). The least area that a tangent forms with the axes is \(ab\).
 end
 
-ex: Equal intercepts
-Find the tangents to \(\frac{x^2}{16}+\frac{y^2}9=1\) that cut equal positive or equal negative intercepts from the axes.
-sol:
-The slope is \(-1\): \(c^2=16+9=25\), so \(c=\pm5\).
-The tangents are \(x+y=5\) and \(x+y=-5\).
-end
+exq: JM20200109250 | A given tangent line
+
+exq: JM20210804213 | Tangent and area with the axes
 
 ## Tangents from a point
 \(y=mx+c\) passes through \((h,k)\) when \(c=k-mh\). With \(c^2=a^2m^2+b^2\) we get
 \[(h^2-a^2)m^2-2hk\,m+(k^2-b^2)=0.\]
 Its roots are the slopes of the two tangents. The chord of contact is \(T=0\), and the pair of tangents is \(T^2=SS_1\), as for every conic.
 
-ex: Two tangents
-Find the tangents from \((4,1)\) to \(\frac{x^2}6+\frac{y^2}3=1\).
-sol:
-\((16-6)m^2-8m+(1-3)=0\), so \(5m^2-4m-1=0\).
-\(m=1\) or \(m=-\frac15\).
-The tangents are \(y=x-3\) and \(x+5y=9\).
-end
+exq: IIT201004112Q34 | Points of contact from an outside point
 
 If the two tangents are perpendicular, the product of the roots is \(-1\): \(\frac{k^2-b^2}{h^2-a^2}=-1\), so \(h^2+k^2=a^2+b^2\).
 
@@ -1158,22 +1016,9 @@ thm: Normals to \(\frac{x^2}{a^2}+\frac{y^2}{b^2}=1\)
 - Slope \(m\): \(y=mx\mp\frac{m(a^2-b^2)}{\sqrt{a^2+b^2m^2}}\).
 end
 
-ex: Tangent and normal at a point
-Find the tangent and the normal to \(\frac{x^2}{25}+\frac{y^2}9=1\) at \(\left(4,\frac95\right)\).
-sol:
-Tangent: \(\frac{4x}{25}+\frac y5=1\), so \(4x+5y=25\).
-Normal: \(\frac{25x}4-5y=16\), so \(25x-20y=64\).
-Check: \(25\cdot4-20\cdot\frac95=100-36=64\).
-end
+exq: JM201704020P70 | Normal at a point
 
-ex: A normal through an end of the minor axis
-The normal at an end of a latus rectum in the first quadrant passes through \((0,-b)\). Find the relation for \(e\).
-sol:
-The end is \(\left(ae,\frac{b^2}a\right)\). The normal is \(\frac{ax}e-ay=a^2-b^2=a^2e^2\).
-Put \((0,-b)\): \(ab=a^2e^2\), so \(b=ae^2\).
-\(b^2=a^2(1-e^2)\) gives \(e^4=1-e^2\).
-\(e^4+e^2=1\).
-end
+exq: JM20200906289 | A normal through an end of the minor axis
 
 ## Properties of tangent and normal
 Let the normal at \(P(x_1,y_1)\) meet the major axis at \(G\). Put \(y=0\): \(x=\frac{(a^2-b^2)x_1}{a^2}=e^2x_1\). Then
@@ -1193,13 +1038,7 @@ end
 
 fig: l10c | The feet \(Y,Y'\) of the perpendiculars from the foci lie on the auxiliary circle.
 
-ex: Check with numbers
-Find the product of the distances of the foci of \(\frac{x^2}{25}+\frac{y^2}9=1\) from the tangent \(4x+5y=25\).
-sol:
-The foci are \((4,0)\) and \((-4,0)\).
-The distances are \(\frac{|16-25|}{\sqrt{41}}=\frac9{\sqrt{41}}\) and \(\frac{|-16-25|}{\sqrt{41}}=\sqrt{41}\).
-The product is \(9=b^2\).
-end
+exq: JM20210826112 | Foci and a tangent
 
 note: Plus and minus
 Tangent: \(c^2=a^2m^2+b^2\) with **plus** for the ellipse. For the hyperbola it will be a minus. The director circle changes in the same way.
@@ -1218,7 +1057,7 @@ pyq: JM20250404209 JM20220726278 JM20230131196
 try:
 Find the tangents of slope 1 to \(\frac{x^2}9+\frac{y^2}{16}=1\). || \(y=x+5\) and \(y=x-5\)
 Find the tangent to \(\frac{x^2}4+\frac{y^2}3=1\) at \(\left(1,\frac32\right)\). || \(x+2y=4\)
-Find the normal at the same point. || \(4x-2y=1\)
+Find the normal to \(\frac{x^2}4+\frac{y^2}3=1\) at \(\left(1,\frac32\right)\). || \(4x-2y=1\)
 Find the director circle of \(\frac{x^2}9+\frac{y^2}7=1\). || \(x^2+y^2=16\)
 \(3x+4y=\lambda\) touches \(\frac{x^2}{16}+\frac{y^2}9=1\). Find \(\lambda\). || \(\pm12\sqrt2\)
 end
@@ -1249,29 +1088,15 @@ end
 
 Here \(b\) may be smaller than, equal to or larger than \(a\). The sign decides, not the size: \(a^2\) is always the number under the **positive** term.
 
-ex: All parts of a hyperbola
-Find the eccentricity, foci, directrices and latus rectum of \(9x^2-16y^2=144\).
-sol:
-\(\frac{x^2}{16}-\frac{y^2}9=1\), so \(a=4,\ b=3\).
-\(ae=\sqrt{16+9}=5\), so \(e=\frac54\).
-Foci \((\pm5,0)\), directrices \(x=\pm\frac{16}5\).
-Latus rectum \(=\frac{2\cdot9}4=\frac92\).
+trick: Values of \(e\) to recognise
+\(e^2=1+\frac{b^2}{a^2}\). So \(e=\sqrt2\) means \(b=a\), and \(e=2\) means \(b=\sqrt3\,a\). Also \(\frac{\text{latus rectum}}{\text{transverse axis}}=e^2-1\).
 end
 
-ex: From foci and eccentricity
-Find the hyperbola with the foci \((\pm5,0)\) and \(e=\frac53\).
-sol:
-\(ae=5\), so \(a=3\).
-\(b^2=25-9=16\).
-\(\frac{x^2}9-\frac{y^2}{16}=1\).
-end
+exq: JM201904102P104 | Focus from a directrix
 
-ex: Eccentricity from the latus rectum
-The latus rectum of a hyperbola is half of its transverse axis. Find \(e\).
-sol:
-\(\frac{2b^2}a=a\), so \(\frac{b^2}{a^2}=\frac12\).
-\(e=\sqrt{1+\frac12}=\sqrt{\frac32}\).
-end
+exq: KCET20180418087 | From foci and eccentricity
+
+exq: JM201604030P72 | Eccentricity from the latus rectum
 
 A useful parametric form is \((a\sec\theta,\ b\tan\theta)\), because \(\sec^2\theta-\tan^2\theta=1\).
 
@@ -1286,14 +1111,7 @@ thm: Eccentricities of conjugate hyperbolas
 \[\frac1{e^2}+\frac1{e'^2}=1.\]
 end
 
-ex: A hyperbola that opens up and down
-Find the eccentricity, the foci and the latus rectum of \(\frac{y^2}9-\frac{x^2}{16}=1\).
-sol:
-The positive term is \(\frac{y^2}9\), so the half transverse axis is 3.
-\(e=\sqrt{1+\frac{16}9}=\frac53\).
-Foci \((0,\pm5)\). Latus rectum \(=\frac{2\cdot16}3=\frac{32}3\).
-Its conjugate has \(e'=\frac54\), and \(\frac9{25}+\frac{16}{25}=1\).
-end
+exq: NDA20210418064 | A hyperbola that opens up and down
 
 ## The rectangular hyperbola
 If \(a=b\), the hyperbola is \(x^2-y^2=a^2\). It is called **rectangular** or equilateral. Then \(e=\sqrt{1+1}=\sqrt2\), whatever \(a\) is. Its latus rectum is \(2a\), equal to the transverse axis.
@@ -1304,23 +1122,9 @@ fig: l11c | The same vertices with \(e=1.1\), \(e=\sqrt2\) and \(e=2.2\).
 
 ## Shifted hyperbolas and families
 
-ex: Completing the squares
-Find the centre and the foci of \(9x^2-16y^2-18x-64y-199=0\).
-sol:
-\(9(x-1)^2-16(y+2)^2=199+9-64=144\).
-\(\frac{(x-1)^2}{16}-\frac{(y+2)^2}9=1\).
-The centre is \((1,-2)\) and \(ae=5\).
-The foci are \((6,-2)\) and \((-4,-2)\).
-end
+exq: JM20230131296 | A centre that is not the origin
 
-ex: Curves with the same foci
-Show that \(\frac{x^2}{9-k}+\frac{y^2}{4-k}=1\) is a hyperbola for \(4<k<9\), and find its foci.
-sol:
-For \(4<k<9\) the first denominator is positive and the second is negative.
-So \(a^2=9-k\) and \(b^2=k-4\).
-\((ae)^2=a^2+b^2=5\). The foci are \((\pm\sqrt5,0)\) for every such \(k\).
-For \(k<4\) the curve is an ellipse with \((ae)^2=(9-k)-(4-k)=5\), so it has the same foci.
-end
+exq: JM201901102P76 | Ellipse or hyperbola?
 
 note: Do not mix the two relations
 Ellipse: \((ae)^2=a^2-b^2\). Hyperbola: \((ae)^2=a^2+b^2\). For the hyperbola the focus is always farther out than the vertex.
@@ -1362,12 +1166,7 @@ So a hyperbola is the locus of a point whose distances from two fixed points hav
 
 fig: l12a | \(S'P-SP=2a\) for all points of the right branch.
 
-ex: Focal distances of a point
-Find the focal distances of the points of \(\frac{x^2}{16}-\frac{y^2}9=1\) with \(x=8\).
-sol:
-\(e=\frac54\), so \(ex=10\).
-The distances are \(10-4=6\) and \(10+4=14\).
-end
+exq: JM20250404204 | Sum and product of the focal distances
 
 ex: A hyperbola from its foci
 The distances of a point from \((5,0)\) and \((-5,0)\) differ by 8. Find its locus.
@@ -1385,13 +1184,11 @@ thm: Area of \(SPS'\)
 \[\text{Area}=ae\,|y|=b^2\cot\frac\varphi2.\]
 end
 
-ex: A right angle at \(P\)
-\(P\) is on \(\frac{x^2}9-\frac{y^2}{16}=1\) and \(SP\perp S'P\). Find the area of \(SPS'\).
-sol:
-Let the distances be \(p,q\): \(|p-q|=6\) and \(p^2+q^2=SS'^2=100\).
-\(2pq=100-36=64\), so \(pq=32\).
-Area \(=\frac{pq}2=16\). This is \(b^2\cot45^\circ\).
+trick: The area from the angle at \(P\)
+If \(\angle SPS'=\varphi\), the area of the triangle is \(b^2\cot\frac\varphi2\) (for the ellipse it was \(b^2\tan\frac\varphi2\)). For \(\varphi=90^\circ\) both give \(b^2\).
 end
+
+exq: JM20260122205 | Area of the triangle \(PSS'\)
 
 ## A line and a hyperbola
 Put \(y=mx+c\) in the equation:
@@ -1430,14 +1227,7 @@ end
 ## Special chords
 **A double ordinate** is a chord perpendicular to the transverse axis. If its upper end is \((x,y)\), its length is \(2y\).
 
-ex: An equilateral triangle at the centre
-A double ordinate \(PQ\) of a hyperbola forms an equilateral triangle \(OPQ\) with the centre \(O\). Which eccentricities are possible?
-sol:
-\(OP\) makes \(30^\circ\) with the axis, so \(y=\frac x{\sqrt3}\).
-\(x^2\left(\frac1{a^2}-\frac1{3b^2}\right)=1\), so the bracket must be positive: \(\frac{b^2}{a^2}>\frac13\).
-\(e^2=1+\frac{b^2}{a^2}>\frac43\).
-\(e>\frac2{\sqrt3}\).
-end
+exq: JM20260404211 | A chord perpendicular to the axis
 
 fig: l12c | The triangle \(OPQ\) exists only if the hyperbola opens wide enough.
 
@@ -1474,7 +1264,21 @@ Find the chord of \(x^2-4y^2=4\) with the midpoint \((4,1)\). || \(x-y=3\)
 Find the shortest distance between points of the two branches of \(\frac{x^2}{25}-\frac{y^2}9=1\). || 10
 end
 
+own:
+L1 | Find the length of the double ordinate of \(\frac{x^2}9-\frac{y^2}{16}=1\) at \(x=5\). || \(\frac{32}3\)
+L2 | Find the length of the chord that \(y=x-2\) cuts from \(x^2-2y^2=4\). || \(4\sqrt2\)
+L2 | Find the chord of \(\frac{x^2}9-\frac{y^2}4=1\) whose midpoint is \((6,2)\). || \(4x-3y=18\)
+L2 | One focal distance of a point \(P\) of \(\frac{x^2}{16}-\frac{y^2}9=1\) is 10. Find the possible values of the other one. || \(2\) or \(18\)
+L2 | For which values of \(m\) does the line \(y=mx\) meet \(\frac{x^2}9-\frac{y^2}{16}=1\)? || \(-\frac43<m<\frac43\)
+L2 | \(P\) is on \(\frac{x^2}9-\frac{y^2}{16}=1\) and \(SP\perp S'P\), where \(S,S'\) are the foci. Find the area of triangle \(SPS'\). || \(16\)
+L3 | \(P\) is on \(x^2-y^2=9\) and its distance from the centre is 5. Find \(SP\cdot S'P\), where \(S,S'\) are the foci. || \(25\)
+L2 | The distances of a point from \((5,0)\) and \((-5,0)\) always differ by 8. Find the locus of the point. || \(\frac{x^2}{16}-\frac{y^2}9=1\)
+L2 | Find the length of the chord that \(x=2y\) cuts from \(x^2-y^2=9\). || \(2\sqrt{15}\)
+L2 | Find the midpoint of the chord that \(y=2x-3\) cuts from \(x^2-y^2=1\). || \((2,1)\)
+end
+
 # 13 | Hyperbola: Tangents and Asymptotes
+tag: star
 > Write tangents and normals of a hyperbola.
 > Find the asymptotes and use their properties.
 > Work with the rectangular hyperbola \(xy=c^2\).
@@ -1491,27 +1295,15 @@ thm: Tangents and normals of \(\frac{x^2}{a^2}-\frac{y^2}{b^2}=1\)
 - Director circle: \(x^2+y^2=a^2-b^2\), only if \(a>b\).
 end
 
-ex: Tangents with a given slope
-Find the tangents to \(5x^2-4y^2=20\) with slope \(\frac32\).
-sol:
-\(\frac{x^2}4-\frac{y^2}5=1\): \(c^2=4\cdot\frac94-5=4\).
-\(y=\frac32x\pm2\), that is, \(3x-2y+4=0\) and \(3x-2y-4=0\).
+trick: From the ellipse to the hyperbola
+Take any result for the tangent or normal of the ellipse and change \(b^2\) to \(-b^2\). So \(c^2=a^2m^2+b^2\) becomes \(c^2=a^2m^2-b^2\). You need to learn only one list.
 end
 
-ex: Tangent and normal at a point
-Find the tangent and the normal to \(\frac{x^2}{16}-\frac{y^2}9=1\) at \(\left(5,\frac94\right)\).
-sol:
-Tangent: \(\frac{5x}{16}-\frac y4=1\), so \(5x-4y=16\).
-Normal: \(\frac{16x}5+4y=25\), so \(16x+20y=125\).
-end
+exq: JM201901101P67 | Tangents with a given slope
 
-ex: Tangents from a point
-Find the tangents from \((1,4)\) to \(\frac{x^2}3-\frac{y^2}8=1\).
-sol:
-\((1-3)m^2-8m+(16+8)=0\), so \(m^2+4m-12=0\).
-\(m=2\) or \(m=-6\).
-The tangents are \(y=2x+2\) and \(y=-6x+10\).
-end
+exq: JM201904082P58 | Tangent at a point
+
+exq: JM20220725184 | Tangents from a point
 
 The foci behave as for the ellipse. The feet of the perpendiculars from the foci to a tangent are on \(x^2+y^2=a^2\), the product of these perpendiculars is \(b^2\), and here the **tangent** bisects \(\angle SPS'\).
 
@@ -1573,12 +1365,7 @@ end
 
 fig: l13c | The tangent to \(xy=c^2\) cuts off a triangle of constant area \(2c^2\).
 
-ex: Tangent to \(xy=12\)
-Find the tangent to \(xy=12\) at \((2,6)\) and the area of the triangle it forms with the axes.
-sol:
-\(\frac x2+\frac y6=2\), so \(3x+y=12\).
-The intercepts are 4 and 12, so the area is \(\frac12\cdot4\cdot12=24=2c^2\).
-end
+exq: JM20260402211 | A chord of \(xy=12\)
 
 ex: The normal meets the curve again
 The normal to \(xy=4\) at \((4,1)\) meets the curve again at \(Q\). Find \(Q\).
@@ -1611,6 +1398,7 @@ The asymptotes of a hyperbola are perpendicular. Find \(e\). || \(\sqrt2\)
 end
 
 # 15 | Common Tangents
+tag: star
 > Know one method that finds the common tangents of any two conics.
 > Apply it to parabolas, circles, ellipses and hyperbolas.
 > Know when the slope method misses a tangent.
@@ -1634,6 +1422,10 @@ end
 
 If the curve is not in this list, put \(y=mx+c\) in its equation and make the discriminant zero.
 
+trick: Which curve first?
+Write the tangent of the curve that has the simplest slope form. For a parabola this is \(y=mx+\frac am\), with no square root. Then use the condition of the second curve, for a circle simply "distance from the centre \(=r\)".
+end
+
 ## Two parabolas
 For \(y^2=4ax\) and \(x^2=4by\) the two conditions give \(\frac am=-bm^2\), so \(m^3=-\frac ab\). There is exactly one real root. So there is exactly one common tangent.
 
@@ -1644,54 +1436,23 @@ end
 
 fig: l15a | The parabolas \(y^2=4x\) and \(x^2=4y\) have one common tangent, \(x+y+1=0\).
 
-ex: Two parabolas with different axes
-Find the common tangent of \(y^2=4x\) and \(x^2=32y\).
-sol:
-\(c=\frac1m\) and \(c=-8m^2\).
-\(m^3=-\frac18\), so \(m=-\frac12\) and \(c=-2\).
-The tangent is \(x+2y+4=0\).
-end
+exq: JM201404060P76 | Two parabolas with different axes
 
-ex: Two parabolas with the same axis
-Find the common tangents of \(y^2=4x\) and \(y^2=8(x-1)\).
-sol:
-First: \(c=\frac1m\). Second: \(c=\frac2m-m\).
-\(\frac1m=\frac2m-m\), so \(m^2=1\).
-The tangents are \(y=x+1\) and \(y=-x-1\).
-end
+exq: JM202301251100 | Two parabolas with the same axis
 
 ## Parabola and circle
 
-ex: Centre at the vertex
-Find the common tangents of \(y^2=4x\) and \(x^2+y^2=\frac12\).
-sol:
-\(c=\frac1m\) and \(c^2=\frac12(1+m^2)\).
-\(\frac1{m^2}=\frac{1+m^2}2\), so \(m^4+m^2-2=0\) and \((m^2+2)(m^2-1)=0\).
-\(m=\pm1\). The tangents are \(y=x+1\) and \(y=-x-1\).
-end
+exq: JM201904102P106 | Centre at the vertex
 
 fig: l15b | The common tangents of \(y^2=4x\) and \(x^2+y^2=\frac12\) meet on the axis at \((-1,0)\).
 
 Both curves are symmetric about the \(x\)-axis. So the tangents come in pairs \(\pm m\) and meet on this axis. This is a good check for every such question.
 
-ex: Centre on the axis
-Find the common tangents of \(y^2=8x\) and \((x-6)^2+y^2=32\) that have a slope.
-sol:
-\(c=\frac2m\). The distance of \((6,0)\) from \(y=mx+\frac2m\) must be \(\sqrt{32}\):
-\(\left(6m+\frac2m\right)^2=32(1+m^2)\).
-\(36m^2+24+\frac4{m^2}=32+32m^2\), so \(m^4-2m^2+1=0\) and \(m^2=1\).
-The tangents are \(y=x+2\) and \(y=-x-2\).
-end
+exq: IIT200104111Q10 | Centre on the axis
 
 ## Ellipse and circle
 
-ex: Same centre
-Find the common tangents of \(\frac{x^2}{25}+\frac{y^2}4=1\) and \(x^2+y^2=16\).
-sol:
-\(25m^2+4=16(1+m^2)\), so \(9m^2=12\) and \(m=\pm\frac2{\sqrt3}\).
-\(c^2=16\left(1+\frac43\right)=\frac{112}3\).
-There are four common tangents: \(y=\pm\frac2{\sqrt3}x\pm4\sqrt{\frac73}\).
-end
+exq: JM20230410299 | Same centre
 
 fig: l15c | An ellipse and a circle with the same centre that cut each other have four common tangents.
 
@@ -1699,32 +1460,14 @@ For the ellipse with half axes \(a>b\) and the circle of radius \(r\) you get \(
 
 ## With a hyperbola
 
-ex: Ellipse and hyperbola
-Find the common tangents of \(\frac{x^2}9+\frac{y^2}4=1\) and \(\frac{x^2}{25}-\frac{y^2}{12}=1\).
-sol:
-\(9m^2+4=25m^2-12\), so \(m^2=1\).
-\(c^2=13\).
-The tangents are \(y=\pm x\pm\sqrt{13}\) (four lines).
-end
+exq: JM20220727277 | Ellipse and hyperbola
 
-ex: A curve that is not in the list
-Find the common tangent of \(y^2=16x\) and \(xy=-4\).
-sol:
-\(y=mx+\frac4m\). Put it in \(xy=-4\): \(mx^2+\frac4mx+4=0\).
-Equal roots: \(\frac{16}{m^2}-16m=0\), so \(m^3=1\) and \(m=1\).
-The tangent is \(y=x+4\).
-end
+exq: JM201904122P53 | A curve that is not in the list
 
 ## The points of contact
 When the slope \(m\) is known, each formula gives the point of contact: \(\left(\frac a{m^2},\frac{2a}m\right)\) on \(y^2=4ax\), and \(\left(-\frac{a^2m}c,\frac{b^2}c\right)\) on the ellipse. On a circle it is the foot of the perpendicular from the centre. So you can find the length of the common tangent between the contacts, or an area, without solving any quadratic.
 
-ex: Distance between the contacts
-The line \(y=x+1\) touches \(y^2=4x\) and \(x^2+y^2=\frac12\). Find the distance between the two points of contact.
-sol:
-On the parabola: \((1,2)\).
-On the circle: the foot of the perpendicular from \((0,0)\) is \(\left(-\frac12,\frac12\right)\).
-Distance \(=\sqrt{\frac94+\frac94}=\frac3{\sqrt2}\).
-end
+exq: JM20230410195 | Distance between the contacts
 
 note: Vertical tangents have no slope
 The method gives only tangents with a slope. Check the vertical lines separately. For example, \(\frac{x^2}4+\frac{y^2}9=1\) and \((x-1)^2+y^2=1\) both have the tangent \(x=2\), and no equation in \(m\) will show it.
@@ -1760,13 +1503,11 @@ Conics with the same two foci are called **confocal**. The number \(c=ae\) is th
 
 Most questions of this kind need only these two lines. Find \(c\) from the first conic, then \(a_1=\frac c{e_1}\) for the second, and then \(b_1\).
 
-ex: Hyperbola from an ellipse
-A hyperbola has the foci of \(\frac{x^2}{25}+\frac{y^2}9=1\) and the eccentricity 2. Find its equation.
-sol:
-\(c^2=25-9=16\), so \(c=4\).
-\(a_1=\frac42=2\) and \(b_1^2=16-4=12\).
-\(\frac{x^2}4-\frac{y^2}{12}=1\).
+trick: Work with \(ae\), not with \(b\)
+Same foci means \(a_1e_1=a_2e_2\). If three of these four numbers are known, the fourth follows at once. Find \(b\) only at the end.
 end
+
+exq: JM20200903194 | Hyperbola from an ellipse
 
 thm: Confocal conics cut at right angles
 If an ellipse and a hyperbola have the same foci, their tangents at each common point are perpendicular.
@@ -1788,48 +1529,23 @@ end
 Compare \(\frac{x^2}{a^2}+\frac{y^2}{b^2}=1\) and \(\frac{x^2}{a^2}-\frac{y^2}{b^2}=1\) with \(a>b\). Then \(e_1^2=1-\frac{b^2}{a^2}\) and \(e_2^2=1+\frac{b^2}{a^2}\). So
 \[e_1^2+e_2^2=2.\]
 
-ex: Two eccentricities
-The ellipse \(\frac{x^2}{a^2}+\frac{y^2}{b^2}=1\), \(a>b\), has the eccentricity \(\frac12\). Find the eccentricity of \(\frac{x^2}{a^2}-\frac{y^2}{b^2}=1\).
-sol:
-\(e_2^2=2-\frac14=\frac74\).
-\(e_2=\frac{\sqrt7}2\).
-end
+exq: JM20240201179 | Two eccentricities
 
 ## Where two conics meet
 Remove one variable. If both equations have only \(x^2\) and \(y^2\), treat \(x^2\) and \(y^2\) as the unknowns; the equations are then linear. The four common points are \((\pm p,\pm q)\) and form a rectangle of area \(4pq\).
 
-ex: Four common points
-Find the area of the rectangle formed by the common points of \(x^2+4y^2=20\) and \(x^2-y^2=15\).
-sol:
-Subtract: \(5y^2=5\), so \(y^2=1\) and \(x^2=16\).
-The points are \((\pm4,\pm1)\).
-Area \(=8\cdot2=16\).
-end
+exq: JM20240129123 | Four common points
 
 If a parabola is one of the curves, some roots may have to be left out.
 
-ex: A parabola and an ellipse
-A parabola has its vertex at the centre of \(\frac{x^2}{25}+\frac{y^2}{16}=1\) and its focus at the right focus of the ellipse. Find the length of the common chord.
-sol:
-\(c=3\), so the parabola is \(y^2=12x\).
-\(16x^2+25\cdot12x=400\), so \(4x^2+75x-100=0\).
-\(x=\frac{-75\pm85}8\). Only \(x=\frac54\) is possible, because \(x\ge0\) on the parabola.
-\(y^2=15\), so the common chord has the length \(2\sqrt{15}\).
-end
+exq: IIT201204081Q60 | Common chord of a circle and a parabola
 
 fig: l16b | The parabola \(y^2=12x\) and the ellipse \(\frac{x^2}{25}+\frac{y^2}{16}=1\) share the focus \((3,0)\).
 
 ## The angle between two curves
 The angle between two curves at a common point is the angle between their tangents there. Find both slopes by differentiating, then use the angle formula. The curves are **orthogonal** if the angle is \(90^\circ\).
 
-ex: Two parabolas
-Find the length of the common chord of \(y^2=4x\) and \(x^2=4y\), and the angle between the curves at the end that is not the origin.
-sol:
-\(\left(\frac{x^2}4\right)^2=4x\), so \(x^3=64\) and the curves meet at \((0,0)\) and \((4,4)\).
-The common chord has the length \(4\sqrt2\).
-At \((4,4)\): the slopes are \(\frac2y=\frac12\) and \(\frac x2=2\).
-\(\tan\varphi=\frac{2-\frac12}{1+1}=\frac34\).
-end
+exq: JM201901091P79 | Angle between two parabolas
 
 fig: l16c | The parabolas \(y^2=4x\) and \(x^2=4y\) meet at \((0,0)\) and \((4,4)\).
 
@@ -1884,13 +1600,7 @@ fig: l17a | The shortest segment from \(A\) to the parabola is along a normal.
 
 So write the normal through \(A\). If there are several, compare the distances.
 
-ex: A point off the axis
-Find the point of \(y^2=4x\) that is nearest to \((3,6)\), and the distance.
-sol:
-The normal at \(t\) is \(y+tx=2t+t^3\). It passes through \((3,6)\): \(t^3-t-6=0\).
-\((t-2)(t^2+2t+3)=0\), so \(t=2\) is the only real root.
-The nearest point is \((4,4)\), and the distance is \(\sqrt{1+4}=\sqrt5\).
-end
+exq: JM20210720283 | A point off the axis
 
 For a point \((h,0)\) of the axis you can also work directly: \(AP^2=(x-h)^2+4ax\) with \(x\ge0\). This is a quadratic in \(x\), and it is least at \(x=h-2a\).
 
@@ -1899,32 +1609,20 @@ thm: From \((h,0)\) to \(y^2=4ax\)
 - If \(0\le h\le2a\), the shortest distance is \(h\), at the vertex.
 end
 
-ex: A point of the axis
-Find the shortest distance from \((10,0)\) to \(y^2=8x\).
-sol:
-\(a=2\) and \(h=10>4\).
-\(2\sqrt{2\cdot8}=8\), at the points with \(x=6\).
-Check: \(16+48=64\).
-end
+exq: JM20250123219 | A point of the axis
 
 ## From a circle or a line to a curve
 **Circle.** Find the shortest distance from the **centre** to the curve, then subtract the radius (if the curve is outside the circle).
 
-ex: Circle and parabola
-Find the shortest distance between \(y^2=4x\) and \((x-5)^2+y^2=4\).
-sol:
-From the centre \((5,0)\): \(2\sqrt{1\cdot4}=4\).
-\(4-2=2\).
+trick: The nearest point of a parabola
+The point of \(y^2=4ax\) that is nearest to a line of slope \(m\) (which does not meet the curve) is \(\left(\frac{a}{m^2},\frac{2a}{m}\right)\). Its distance from the line is the answer.
 end
+
+exq: JM20240127187 | From the centre of a circle
 
 **Line.** Let a line \(L\) not meet the curve. At the nearest point the tangent is parallel to \(L\). So find the tangent parallel to \(L\). The distance between the two parallel lines is the answer.
 
-ex: Line and parabola
-Find the point of \(y^2=4x\) nearest to the line \(x-y+4=0\), and the distance.
-sol:
-The slope is 1. The tangent of slope 1 is \(y=x+1\), and it touches at \((1,2)\).
-The distance between \(x-y+1=0\) and \(x-y+4=0\) is \(\frac3{\sqrt2}\).
-end
+exq: JM20210225266 | Line and parabola
 
 fig: l17b | At the nearest point the tangent is parallel to the line.
 
@@ -2021,23 +1719,15 @@ The chord with the midpoint \((h,k)\) of \(y^2=4ax\) is \(ky-2a(x+h)=k^2-4ah\). 
 - right angle at the vertex: the chord passes through \((4a,0)\);
 - tangent to another curve: use the condition of tangency.
 
-ex: Midpoints of focal chords
-Find the locus of the midpoints of the focal chords of \(y^2=8x\).
-sol:
-\(a=2\): \(ky-4(x+h)=k^2-8h\) passes through \((2,0)\).
-\(-8-4h=k^2-8h\), so \(k^2=4h-8\).
-The locus is \(y^2=4(x-2)\). Its vertex is the focus of the given parabola.
+trick: Test the locus with a special chord
+For focal chords take the latus rectum: its midpoint is the focus. So the locus must pass through the focus. An option that does not is wrong.
 end
+
+exq: JM20260408211 | Midpoints of chords with a right angle at the vertex
 
 fig: l18a | The midpoints of the focal chords of \(y^2=8x\) lie on the parabola \(y^2=4(x-2)\).
 
-ex: Chords of an ellipse through a point
-Find the locus of the midpoints of the chords of \(\frac{x^2}9+\frac{y^2}4=1\) that pass through \((3,0)\).
-sol:
-\(\frac{hx}9+\frac{ky}4=\frac{h^2}9+\frac{k^2}4\) passes through \((3,0)\): \(\frac h3=\frac{h^2}9+\frac{k^2}4\).
-\(4x^2+9y^2=12x\).
-It is an ellipse through the centre and \((3,0)\).
-end
+exq: JM20260406212 | Chords of an ellipse through a focus
 
 ## Meeting points of tangents
 For \(y^2=4ax\) the slopes of the tangents from \((h,k)\) satisfy \(hm^2-km+a=0\). So any condition on the slopes becomes a condition on \(h\) and \(k\).
@@ -2062,33 +1752,15 @@ You know the special case of \(90^\circ\): the directrix for a parabola, and the
 
 ## Using a parameter
 
-ex: Centroid of a triangle
-\(PQ\) is a focal chord of \(y^2=4x\) and \(O\) is the vertex. Find the locus of the centroid of \(OPQ\).
-sol:
-\(P=(t^2,2t)\) and \(Q=\left(\frac1{t^2},-\frac2t\right)\).
-\(3h=t^2+\frac1{t^2}\) and \(\frac{3k}2=t-\frac1t\).
-\(\frac{9k^2}4=3h-2\).
-The locus is \(9y^2=12x-8\).
-end
+exq: IIT200904122Q27 | Centroid of a triangle
 
-ex: Midpoint of the intercept of a tangent
-A tangent of \(\frac{x^2}9+\frac{y^2}4=1\) meets the axes at \(A\) and \(B\). Find the locus of the midpoint of \(AB\).
-sol:
-The tangent at \(\theta\) gives \(A\left(\frac3{\cos\theta},0\right)\) and \(B\left(0,\frac2{\sin\theta}\right)\).
-\(h=\frac3{2\cos\theta}\) and \(k=\frac1{\sin\theta}\), so \(\cos\theta=\frac3{2h}\) and \(\sin\theta=\frac1k\).
-\(\frac9{4x^2}+\frac1{y^2}=1\).
-end
+exq: JM201901111P62 | Midpoint of the intercept of a tangent
 
 **A sliding rod.** Let a rod \(AB\) slide with \(A\) on the \(x\)-axis and \(B\) on the \(y\)-axis. Take a point \(P\) of the rod with \(PA=p\) and \(PB=q\). If the rod makes the angle \(\theta\) with the \(x\)-axis, then \(P\) has the distance \(q\cos\theta\) from the \(y\)-axis and \(p\sin\theta\) from the \(x\)-axis. So \(P\) moves on the ellipse \(\frac{x^2}{q^2}+\frac{y^2}{p^2}=1\). Only for the midpoint is it a circle.
 
 fig: l18b | A point of a sliding rod moves on an ellipse with the half axes \(PB\) and \(PA\).
 
-ex: A rod of length 10
-The ends of a rod of length 10 slide on the axes. \(P\) is on the rod, 4 units from the end on the \(x\)-axis. Find the locus of \(P\).
-sol:
-\(p=4\) and \(q=6\).
-\(\frac{x^2}{36}+\frac{y^2}{16}=1\).
-end
+exq: JM201404111P15 | A sliding staircase
 
 ## From the definition
 Look for circles that touch something. If a moving circle has the centre \(P\) and the radius \(r\), then:
@@ -2117,13 +1789,7 @@ end
 
 fig: l18c | The centre \(P\) is equally far from \((3,0)\) and from the line \(x=-2\), so it moves on a parabola.
 
-ex: Two fixed circles
-A circle touches \((x+5)^2+y^2=49\) and \((x-5)^2+y^2=1\) from outside. Find the locus of its centre \(P\).
-sol:
-\(PA=7+r\) and \(PB=1+r\) with \(A(-5,0)\) and \(B(5,0)\).
-\(PA-PB=6\). So \(2a=6\), \(c=5\), \(b^2=25-9=16\).
-\(P\) moves on the right branch of \(\frac{x^2}9-\frac{y^2}{16}=1\).
-end
+exq: IIT200105200Q09 | A circle between two circles
 
 note: Only a part of the curve
 The equation you find may hold more points than the path. Midpoints of chords must be inside the conic, and points from which two tangents are drawn must be outside. In JEE the equation is usually enough, but a question about a region or a length needs the right part.

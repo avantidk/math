@@ -1,3 +1,17 @@
+about:
+A circle is fixed by two things: its centre and its radius. Almost every question of this chapter is solved by finding these two and comparing one distance with the radius.
+You will see the same three ideas again and again: the perpendicular from the centre to a chord, the right angle between a tangent and its radius, and the number \(S_1\) that tells how far a point is from the circle. Draw a figure for every question. It often gives the answer before the algebra does.
+end
+need:
+- The chapter Straight Lines: distance of a point from a line, slope, image of a point
+- Completing the square, and the discriminant of a quadratic equation
+- From geometry: the perpendicular from the centre bisects a chord; the angle in a semicircle is \(90^\circ\)
+end
+part: 1-4 | Finding the equation of a circle | Learn to find the centre and the radius from what is given: points, the axes or lines that touch the circle.
+part: 5-7 | A point or a line with a circle | Compare one distance with the radius: position of a point, length of a chord, tangents and normals.
+part: 8-9 | Chords from a point | Two short equations, \(T=0\) and \(T=S_1\), and what they mean.
+part: 10-12 | Two circles, families and paths | How two circles lie, their common tangents and common chord, and locus questions that use the whole chapter.
+
 # 1 | Centre and Radius
 > Write the equation of a circle from its centre and radius, and read both from an equation.
 > Recognise when a second-degree equation is a circle.
@@ -21,13 +35,7 @@ The circle with centre \((h,k)\) and radius \(r\) is
 If the centre is the origin, this becomes \(x^2+y^2=r^2\).
 end
 
-ex: From centre and one point
-Find the equation of the circle with centre \((2,-3)\) that passes through \((5,1)\).
-sol:
-The radius is the distance from the centre to the given point:
-\(r=\sqrt{(5-2)^2+(1+3)^2}=\sqrt{9+16}=5\).
-So the circle is \((x-2)^2+(y+3)^2=25\).
-end
+exq: NDA20250413086 | Two diameters and the radius
 
 ## The general form
 Expand the centre-radius form: \(x^2+y^2-2hx-2ky+(h^2+k^2-r^2)=0\). The second-degree part is always \(x^2+y^2\), followed by terms in \(x\) and \(y\) and a constant. It is usual to name the coefficients so that no fractions appear:
@@ -47,17 +55,15 @@ The number \(g^2+f^2-c\) decides what the equation represents.
 - If \(g^2+f^2-c=0\), it is the single point \((-g,-f)\), called a **point circle**.
 - If \(g^2+f^2-c<0\), no real point satisfies the equation.
 
+trick: Halve and change the sign
+When the coefficients of \(x^2\) and \(y^2\) are 1, the centre is found without any formula. Take half of the coefficient of \(x\) and half of the coefficient of \(y\), and change both signs. For \(x^2+y^2-6x+4y-12=0\) the centre is \((3,-2)\).
+end
+
 note: Make the coefficients of \(x^2\) and \(y^2\) equal to 1 first
 The formulas for centre and radius are true only when the coefficients of \(x^2\) and \(y^2\) are both 1. For \(3x^2+3y^2-6x+12y-1=0\), divide by 3 before reading anything.
 end
 
-ex: Reading the general form
-Find the centre and radius of \(2x^2+2y^2-8x+12y-6=0\).
-sol:
-Divide by 2: \(x^2+y^2-4x+6y-3=0\).
-Here \(2g=-4\) and \(2f=6\), so \(g=-2\), \(f=3\), \(c=-3\).
-The centre is \((-g,-f)=(2,-3)\) and \(r=\sqrt{4+9+3}=4\).
-end
+exq: NDA20210418056 | Reading the general form
 
 ## When is a second-degree equation a circle?
 The general second-degree equation is \(ax^2+2hxy+by^2+2gx+2fy+c=0\). A circle never has an \(xy\) term and its square terms have equal coefficients. So the equation represents a real circle exactly when
@@ -84,14 +90,7 @@ Many questions hide the centre. Three facts uncover it:
 
 So two diameters, two normals, or one of each always meet at the centre.
 
-ex: Two diameters
-The lines \(2x-3y=5\) and \(3x-4y=7\) are along diameters of a circle whose area is 154 square units. Take \(\pi=\frac{22}{7}\) and find its equation.
-sol:
-Solve the two lines together. From the first, \(x=\frac{5+3y}{2}\). Put it in the second: \(\frac{3(5+3y)}{2}-4y=7\), so \(15+9y-8y=14\) and \(y=-1\). Then \(x=1\).
-The centre is \((1,-1)\).
-\(\pi r^2=154\) gives \(r^2=49\).
-The circle is \((x-1)^2+(y+1)^2=49\).
-end
+exq: AIEEE200305110P101 | Two diameters and the area
 
 ## The diameter form
 Suppose we know the ends \(A(x_1,y_1)\) and \(B(x_2,y_2)\) of a diameter. The angle in a semicircle is a right angle, so for any other point \(P(x,y)\) of the circle, \(PA\perp PB\).
@@ -108,12 +107,7 @@ end
 
 This form is very helpful when only the **equations** of the coordinates are known. If \(x_1,x_2\) are the roots of \(x^2+ax+b=0\) and \(y_1,y_2\) are the roots of \(y^2+py+q=0\), then the two products are exactly those quadratics, and the circle is \(x^2+ax+b+y^2+py+q=0\). No root has to be found.
 
-ex: Ends of a diameter as roots
-The abscissae of \(A\) and \(B\) are the roots of \(x^2+2x-7=0\) and their ordinates are the roots of \(y^2-4y-4=0\). Find the radius of the circle on \(AB\) as diameter.
-sol:
-Add the two quadratics: \(x^2+y^2+2x-4y-11=0\).
-The centre is \((-1,2)\) and \(r=\sqrt{1+4+11}=4\).
-end
+exq: JM20220726281 | Ends of a diameter as roots
 
 ## The parametric form
 On the circle \((x-h)^2+(y-k)^2=r^2\), let the radius to \(P\) make an angle \(\theta\) with the positive direction of the \(x\)-axis. Then
@@ -134,14 +128,7 @@ A mirror keeps all lengths. So the image of a circle is a circle with the **same
 
 fig: l1c | The mirror changes the centre, not the radius.
 
-ex: Image of a circle
-Find the image of the circle \(x^2+y^2-6x+4y+12=0\) in the line \(x+y+3=0\).
-sol:
-The centre is \((3,-2)\) and \(r=\sqrt{9+4-12}=1\).
-For the image of the centre, \(\frac{x'-3}{1}=\frac{y'+2}{1}=-\frac{2(3-2+3)}{2}=-4\).
-So \((x',y')=(-1,-6)\).
-The image is \((x+1)^2+(y+6)^2=1\).
-end
+exq: JM20220729178 | Image of a circle
 
 ## Regular figures inside a circle
 For a circle of radius \(R\):
@@ -152,12 +139,7 @@ For a circle of radius \(R\):
 
 For an equilateral triangle, the centroid, circumcentre and incentre are the same point, and the inradius is \(\frac R2\).
 
-ex: Equilateral triangle in a circle
-An equilateral triangle is inscribed in \(x^2+y^2-4x+6y-3=0\). Find its area.
-sol:
-\(R^2=4+9+3=16\).
-Area \(=\frac{3\sqrt3}{4}\times16=12\sqrt3\) square units.
-end
+exq: JM201901102P78 | Equilateral triangle in a circle
 
 sum:
 - \((x-h)^2+(y-k)^2=r^2\) and \(x^2+y^2+2gx+2fy+c=0\) are the same circle with \((h,k)=(-g,-f)\), \(r^2=g^2+f^2-c\).
@@ -193,23 +175,15 @@ fig: l2a | The perpendicular bisectors of two chords meet at the centre of the c
 ## Method 1: put the points in the general equation
 Put each point in the general equation. This gives three linear equations in \(g,f,c\). Subtract them in pairs to remove \(c\).
 
-ex: Circle through three points
-Find the circle through \((1,1)\), \((2,-1)\) and \((3,2)\).
-sol:
-Let the circle be \(x^2+y^2+2gx+2fy+c=0\). The points give
-\((1,1):\ 2+2g+2f+c=0\)  ... (i)
-\((2,-1):\ 5+4g-2f+c=0\)  ... (ii)
-\((3,2):\ 13+6g+4f+c=0\)  ... (iii)
-(ii) − (i): \(3+2g-4f=0\). (iii) − (i): \(11+4g+2f=0\).
-Solving, \(g=-\frac52\) and \(f=-\frac12\). From (i), \(c=-2+5+1=4\).
-The circle is \(x^2+y^2-5x-y+4=0\).
-end
+exq: NDA20211114051 | Circle through three points
 
 ## Method 2: find the centre first
 The centre is equidistant from all three points. Write \(CA^2=CB^2\) and \(CB^2=CC'^2\). The square terms cancel and two linear equations remain. This method is quicker when the question wants only the centre or the radius.
 
-## Look for a right angle first
+## When the triangle has a right angle
+trick: Look for a right angle first
 Before you start a long calculation, check the slopes. If the triangle has a right angle, its **hypotenuse is a diameter** of the circle. The diameter form then gives the answer in one line.
+end
 
 thm: Circle through the origin and two points on the axes
 If a circle passes through \(O(0,0)\), \(A(a,0)\) and \(B(0,b)\), then \(\angle AOB=90^\circ\), so \(AB\) is a diameter and the circle is
@@ -226,24 +200,12 @@ The first point is the origin and the other two are on the axes, so \(a=6\) and 
 The circle is \(x^2+y^2-6x+8y=0\) and its radius is \(\frac12\sqrt{36+64}=5\).
 end
 
-ex: Centre on a given line
-A circle passes through \((1,2)\) and \((3,4)\), and its centre is on the line \(3x+y=9\). Find it.
-sol:
-The centre lies on the perpendicular bisector of the chord joining \((1,2)\) and \((3,4)\). The midpoint is \((2,3)\) and the slope of the chord is 1, so the bisector is \(y-3=-(x-2)\), that is, \(x+y=5\).
-Solve \(x+y=5\) and \(3x+y=9\): \(x=2,\ y=3\).
-\(r^2=(2-1)^2+(3-2)^2=2\).
-The circle is \((x-2)^2+(y-3)^2=2\). Here the given points turn out to be the ends of a diameter.
-end
+exq: JM201804151P73 | Two points and a line for the centre
 
 ## When are four points concyclic?
 Four points are **concyclic** if one circle passes through all of them. The method never changes: find the circle through the three easiest points and put the fourth point in it.
 
-ex: A concyclic condition
-The points \((0,0)\), \((2,0)\), \((0,4)\) and \((k,k)\), \(k\neq0\), are concyclic. Find \(k\).
-sol:
-The circle through the first three is \(x^2+y^2-2x-4y=0\).
-Put \((k,k)\): \(2k^2-6k=0\), so \(k=3\) (as \(k\neq0\)).
-end
+exq: NDA20260412059 | A concyclic condition
 
 Geometry gives a second test. If two lines through a point \(P\) cut a circle at \(A,B\) and at \(C,D\), then \(PA\cdot PB=PC\cdot PD\). So if the lines \(a_1x+b_1y+c_1=0\) and \(a_2x+b_2y+c_2=0\) meet the coordinate axes in four different concyclic points, taking \(P\) as the origin gives
 \[\frac{c_1}{a_1}\cdot\frac{c_2}{a_2}=\frac{c_1}{b_1}\cdot\frac{c_2}{b_2}\ \Rightarrow\ a_1a_2=b_1b_2.\]
@@ -265,16 +227,9 @@ end
 
 fig: l2c | Three members of the family through \(A\) and \(B\). Their centres are on the perpendicular bisector of \(AB\).
 
-ex: Choosing one member of the family
-Find the circle through \((1,0)\) and \((0,1)\) that also passes through \((3,2)\).
-sol:
-Circle on the segment as diameter: \((x-1)x+y(y-1)=0\). Line: \(x+y-1=0\).
-Family: \(x^2+y^2-x-y+\lambda(x+y-1)=0\).
-Put \((3,2)\): \(13-5+4\lambda=0\), so \(\lambda=-2\).
-The circle is \(x^2+y^2-3x-3y+2=0\).
-end
+exq: IAT20190606035 | The smallest circle through two points
 
-note: The smallest circle through two points
+trick: The smallest circle through two points
 Among all circles through \(A\) and \(B\), the one with \(AB\) as diameter has the least radius, because no chord can be longer than the diameter.
 end
 
@@ -295,15 +250,41 @@ The points \((1,0)\), \((0,1)\), \((-1,0)\) and \((k,2k)\) are concyclic. Find \
 Find the circle of least radius through \((2,3)\) and \((-4,5)\). || \(x^2+y^2+2x-8y+7=0\)
 end
 
+own:
+L2 | Find the circle through \((1,1)\), \((2,-1)\) and \((3,2)\). || \(x^2+y^2-5x-y+4=0\)
+L2 | A circle passes through \((1,2)\) and \((3,4)\), and its centre is on the line \(3x+y=9\). Find its equation. || \((x-2)^2+(y-3)^2=2\)
+L2 | The points \((0,0)\), \((2,0)\), \((0,4)\) and \((k,k)\), \(k\neq0\), are concyclic. Find \(k\). || \(3\)
+L3 | Find the circle that passes through \((1,0)\), \((0,1)\) and \((3,2)\). || \(x^2+y^2-3x-3y+2=0\)
+L3 | Find the circumradius of the triangle with vertices \((0,0)\), \((8,0)\) and \((2,4)\). || \(\frac{\sqrt{65}}{2}\)
+L3 | The lines \(2x+3y=6\) and \(kx+4y=12\) meet the axes in four different points that are concyclic. Find \(k\). || \(6\)
+end
+
+dppx: IAT20200918041 NDA20220904059 JM20240409174 JM20260124118 JM20210727147 JM20240409175
+
 # 3 | Circles Touching the Axes
 > Find the intercepts that a circle cuts on the axes.
 > Write the equation of a circle that touches one axis or both.
 > Count the points that a circle has in common with the axes.
 
 ## Intercepts on the axes
-Let the circle \(x^2+y^2+2gx+2fy+c=0\) meet the \(x\)-axis. Put \(y=0\): \(x^2+2gx+c=0\). If its roots are \(x_1,x_2\), the length cut off is
-\[|x_1-x_2|=\sqrt{(x_1+x_2)^2-4x_1x_2}=\sqrt{4g^2-4c}.\]
-Put \(x=0\) in the same way for the \(y\)-axis.
+A circle can cut the \(x\)-axis at two points \(A\) and \(B\). The part \(AB\) of the axis is inside the circle. Its length is the **intercept on the \(x\)-axis**. In the same way, if the circle cuts the \(y\)-axis at \(D\) and \(E\), the length \(DE\) is the **intercept on the \(y\)-axis**. So an intercept of a circle is the length of a chord that lies on an axis.
+
+fig: l3int | The red chord \(AB\) is the intercept on the \(x\)-axis, and the green chord \(DE\) is the intercept on the \(y\)-axis.
+
+Now let the circle be \(x^2+y^2+2gx+2fy+c=0\).
+
+**On the \(x\)-axis** every point has \(y=0\).
+
+Put \(y=0\): \(\ x^2+2gx+c=0\).
+
+Its roots \(x_1,x_2\) are the \(x\)-coordinates of \(A\) and \(B\), with \(x_1+x_2=-2g\) and \(x_1x_2=c\). So
+\[AB=|x_1-x_2|=\sqrt{(x_1+x_2)^2-4x_1x_2}=\sqrt{4g^2-4c}=2\sqrt{g^2-c}.\]
+
+**On the \(y\)-axis** every point has \(x=0\).
+
+Put \(x=0\): \(\ y^2+2fy+c=0\).
+
+In the same way, \(DE=2\sqrt{f^2-c}\).
 
 thm: Lengths of the intercepts
 \[\text{on the }x\text{-axis}=2\sqrt{g^2-c},\qquad \text{on the }y\text{-axis}=2\sqrt{f^2-c}.\]
@@ -339,25 +320,13 @@ end
 
 fig: l3b | Left: the circle touches the \(x\)-axis at \((h,0)\) and \(r=k\). Right: it touches the \(y\)-axis at \((0,k)\) and \(r=h\).
 
-ex: Touching the \(x\)-axis with a given intercept
-A circle touches the \(x\)-axis at \((4,0)\) and cuts off a length of 6 on the \(y\)-axis. Find it.
-sol:
-The centre is \((4,k)\) and \(r=|k|\).
-The distance of the centre from the \(y\)-axis is 4 and half the intercept is 3, so \(r^2=4^2+3^2=25\) and \(k=\pm5\).
-There are two circles: \((x-4)^2+(y\mp5)^2=25\).
-end
+exq: JA20130000211M10Q05 | Touching the \(x\)-axis with a given intercept
 
 note: Do not lose a circle
-"At a distance of 4 from the origin" means \((4,0)\) **or** \((-4,0)\). Together with \(k=\pm5\) there would be four circles. Read the words of the question again before you choose a sign.
+"It touches the \(x\)-axis at a distance of 4 from the origin" means \((4,0)\) **or** \((-4,0)\). The circle can also be above or below the axis. So there may be four circles. Read the words of the question again before you choose a sign.
 end
 
-ex: Touching the \(y\)-axis and passing through a point
-A circle touches the \(y\)-axis at \((0,3)\) and passes through \((1,0)\). Find its radius.
-sol:
-The centre is \((h,3)\) with \(r=|h|\).
-\((1-h)^2+9=h^2\) gives \(1-2h+9=0\), so \(h=5\).
-The radius is 5.
-end
+exq: AIEEE201204290P86 | Touching an axis and passing through a point
 
 ## Touching both axes
 If a circle touches both axes, \(|h|=|k|=r\). So the centre is on \(y=x\) or on \(y=-x\).
@@ -369,13 +338,13 @@ end
 
 fig: l3c | The four circles of radius \(a\) that touch both axes.
 
-ex: Through a given point
-Find the circles that touch both axes and pass through \((2,1)\).
-sol:
-The point is in the first quadrant, so the circle is there as well: \((x-a)^2+(y-a)^2=a^2\).
-Put \((2,1)\): \((2-a)^2+(1-a)^2=a^2\), so \(a^2-6a+5=0\) and \(a=1\) or \(a=5\).
-The circles are \((x-1)^2+(y-1)^2=1\) and \((x-5)^2+(y-5)^2=25\).
+trick: Through a point and touching both axes
+Let a circle touch both axes and pass through \((p,q)\) with \(p,q>0\). Its radius \(a\) satisfies
+\[a^2-2(p+q)a+p^2+q^2=0.\]
+So the two radii have the sum \(2(p+q)\) and the product \(p^2+q^2\). Many questions ask only for these.
 end
+
+exq: JM20230412196 | Two circles that touch both axes
 
 ## How many points in common with the axes?
 A favourite question asks when a circle and the two axes have **exactly three** common points. There are two ways for this to happen:
@@ -385,24 +354,9 @@ A favourite question asks when a circle and the two axes have **exactly three** 
 
 fig: l3d | Two different ways to have exactly three points in common with the axes.
 
-ex: Exactly three common points
-Find the values of \(c\) for which \(x^2+y^2-4x-6y+c=0\) has exactly three points in common with the axes.
-sol:
-Here \(g=-2,\ f=-3\), so \(g^2=4,\ f^2=9\), and the circle is real for \(c<13\).
-Case 1, through the origin: \(c=0\). The circle also passes through \((4,0)\) and \((0,6)\). That makes three points.
-Case 2, touching the \(x\)-axis: \(g^2=c\), so \(c=4\). Now \(f^2-c=5>0\), so it cuts the \(y\)-axis twice. That makes three points.
-Case 3, touching the \(y\)-axis: \(f^2=c\), so \(c=9\). But \(g^2-c<0\), so the \(x\)-axis is not met at all. That makes only one point.
-So \(c=0\) or \(c=4\).
-end
+exq: JA20170000111M10Q11 | Exactly three common points
 
-ex: Equal intercepts, and a check
-Is there a circle with centre in the first quadrant and on \(x+y=6\) that passes through \((3,4)\) and cuts off equal lengths on the axes?
-sol:
-Equal intercepts mean \(r^2-k^2=r^2-h^2\), so \(|h|=|k|\). In the first quadrant, \(h=k\).
-On \(x+y=6\) this gives the centre \((3,3)\).
-The radius is the distance from \((3,3)\) to \((3,4)\), which is 1. But then \(r<k\), and the circle does not reach the axes at all.
-So no such circle exists. Always check that the intercepts are real.
-end
+exq: JM202207271103 | Intercept on the \(x\)-axis
 
 sum:
 - Intercepts: \(2\sqrt{g^2-c}\) on the \(x\)-axis and \(2\sqrt{f^2-c}\) on the \(y\)-axis.
@@ -420,6 +374,14 @@ Find the circles that touch both axes and pass through \((4,2)\). || \((x-2)^2+(
 A circle touches the \(y\)-axis at \((0,4)\) and cuts off a length of 6 on the \(x\)-axis. Find its radius. || \(5\)
 end
 
+own:
+L3 | Find the values of \(c\) for which \(x^2+y^2-4x-6y+c=0\) has exactly three points in common with the axes. || \(c=0\) or \(c=4\)
+L2 | A circle passes through the origin and cuts off lengths of 6 and 8 on the positive \(x\)-axis and \(y\)-axis. Find its equation. || \(x^2+y^2-6x-8y=0\)
+L2 | A circle touches the \(x\)-axis at \((3,0)\) and cuts off a length of 8 on the \(y\)-axis. Find its radius. || \(5\)
+L3 | A circle with centre in the first quadrant touches both axes and the line \(3x+4y=12\). Find the possible radii. || \(1\) and \(6\)
+L3 | A circle with its centre on \(y=2x\) in the first quadrant touches the \(x\)-axis and cuts off a length of 6 on the \(y\)-axis. Find its radius. || \(2\sqrt3\)
+end
+
 # 4 | Circle Touching Given Lines
 > Turn the word "touches" into an equation.
 > Find circles that touch two or three given lines.
@@ -435,12 +397,7 @@ end
 
 fig: l4a | The perpendicular from the centre to a tangent meets it at the point of contact and has length \(r\).
 
-ex: Centre given
-Find the circle with centre \((1,-2)\) that touches \(3x-4y+4=0\).
-sol:
-\(r=\frac{|3+8+4|}{5}=3\).
-The circle is \((x-1)^2+(y+2)^2=9\).
-end
+exq: JM20240127287 | Touching a line at a known distance from the origin
 
 ## Touching two intersecting lines
 A point at equal distances from two lines lies on one of the two **bisectors** of the angles between them. So the centre of a circle that touches both lines is on a bisector.
@@ -450,16 +407,7 @@ fig: l4b | The centres of the circles that touch two lines are on the angle bise
 For the lines \(a_1x+b_1y+c_1=0\) and \(a_2x+b_2y+c_2=0\) the centres satisfy
 \[\frac{a_1x+b_1y+c_1}{\sqrt{a_1^2+b_1^2}}=\pm\frac{a_2x+b_2y+c_2}{\sqrt{a_2^2+b_2^2}}.\]
 
-ex: Two tangents and a line for the centre
-A circle touches \(3x+4y=1\) and \(4x-3y=7\), and its centre is on \(x-2y=3\). Find its centres and radii.
-sol:
-Equal distances: \(3h+4k-1=\pm(4h-3k-7)\).
-With +: \(-h+7k+6=0\), so \(h=7k+6\). On \(h-2k=3\): \(5k=-3\), \(k=-\frac35\), \(h=\frac95\).
-Then \(r=\frac15\left|\frac{27}{5}-\frac{12}{5}-1\right|=\frac25\).
-With −: \(7h+k-8=0\). With \(h=2k+3\): \(15k+13=0\), \(k=-\frac{13}{15}\), \(h=\frac{19}{15}\).
-Then \(r=\frac15\left|\frac{57}{15}-\frac{52}{15}-1\right|=\frac15\cdot\frac{2}{3}=\frac{2}{15}\).
-The two circles have centres \(\left(\frac95,-\frac35\right)\), \(\left(\frac{19}{15},-\frac{13}{15}\right)\) and radii \(\frac25\), \(\frac2{15}\).
-end
+exq: JM20200903196 | Two tangents and a line for the centre
 
 ## Touching two parallel lines
 If a circle touches two parallel lines, the distance between the lines is the **diameter**, and the centre is on the line midway between them.
@@ -471,12 +419,7 @@ If \(ax+by+c_1=0\) and \(ax+by+c_2=0\) both touch a circle, then
 \[2r=\frac{|c_1-c_2|}{\sqrt{a^2+b^2}}.\]
 end
 
-ex: Parallel tangents
-The lines \(3x-4y+4=0\) and \(6x-8y-7=0\) are tangents to the same circle. Find its radius.
-sol:
-Write the second line with the same coefficients: \(3x-4y-\frac72=0\).
-\(2r=\frac{4+\frac72}{5}=\frac32\), so \(r=\frac34\).
-end
+exq: JM20220625198 | Parallel tangents
 
 note: Two easy mistakes
 Make the coefficients of \(x\) and \(y\) equal before you use the formula. Do not forget to halve the distance.
@@ -487,15 +430,12 @@ Three lines that form a triangle are touched by **four** circles: the incircle, 
 \[I=\left(\frac{ax_1+bx_2+cx_3}{a+b+c},\ \frac{ay_1+by_2+cy_3}{a+b+c}\right),\]
 where \(a,b,c\) are the sides opposite to the vertices \((x_1,y_1),(x_2,y_2),(x_3,y_3)\).
 
-ex: Incircle of a right triangle
-Find the incircle of the triangle formed by the axes and \(4x+3y=24\).
-sol:
-The vertices are \((0,0),(6,0),(0,8)\) and the sides are 6, 8 and 10.
-The circle touches both axes in the first quadrant, so its centre is \((r,r)\).
-In a right triangle, \(r=\frac{6+8-10}{2}=2\).
-The incircle is \((x-2)^2+(y-2)^2=4\).
-Check: the distance from \((2,2)\) to \(4x+3y=24\) is \(\frac{|8+6-24|}{5}=2\).
+trick: Inradius without the incentre
+For every triangle \(r=\dfrac{\text{area}}{\text{half the perimeter}}\).
+For a right triangle with legs \(p,q\) and hypotenuse \(h\), it is even shorter: \(r=\dfrac{p+q-h}{2}\).
 end
+
+exq: JM20230130168 | Three tangent lines
 
 ## All circles that touch a line at a given point
 Suppose the circle touches the line \(L=0\) at the point \(P(x_1,y_1)\). The equation \((x-x_1)^2+(y-y_1)^2=0\) is a circle of radius 0 at \(P\). Add \(\lambda L\) to it.
@@ -518,13 +458,7 @@ end
 
 You can solve the same question without the family. The centre is on the normal at \(P\) and on the perpendicular bisector of the chord joining \(P\) to the second point. Choose the way that needs less work.
 
-ex: Using the normal
-A circle touches \(x+y=2\) at \((1,1)\) and its centre is on \(2x+y=6\). Find the radius.
-sol:
-The normal at \((1,1)\) is perpendicular to \(x+y=2\), so it is \(y=x\).
-It meets \(2x+y=6\) at \((2,2)\), which is the centre.
-\(r=\sqrt{(2-1)^2+(2-1)^2}=\sqrt2\).
-end
+exq: JM201904101P57 | Touching a line at a given point
 
 sum:
 - Tangent: distance from the centre \(=r\).
@@ -541,6 +475,19 @@ Find the radius of the circle with centre \((2,1)\) that touches \(5x+12y+4=0\).
 The lines \(x-y+3=0\) and \(x-y-1=0\) touch a circle. Find its area. || \(2\pi\)
 Find the circle that touches \(x-y=0\) at the origin and passes through \((2,0)\). || \(x^2+y^2-2x+2y=0\)
 Find the inradius of the triangle formed by the axes and \(5x+12y=60\). || \(2\)
+end
+
+own:
+L1 | Find the circle with centre \((1,-2)\) that touches \(3x-4y+4=0\). || \((x-1)^2+(y+2)^2=9\)
+L2 | The lines \(3x-4y+4=0\) and \(6x-8y-7=0\) are tangents to the same circle. Find its radius. || \(\frac34\)
+L2 | A circle touches \(x+y=2\) at \((1,1)\) and its centre is on \(2x+y=6\). Find its radius. || \(\sqrt2\)
+L2 | Find the incircle of the triangle formed by the axes and \(4x+3y=24\). || \((x-2)^2+(y-2)^2=4\)
+L3 | A circle touches \(3x+4y=1\) and \(4x-3y=7\), and its centre is on \(x-2y=3\). Find the possible radii. || \(\frac25\) and \(\frac2{15}\)
+L2 | Find the centres of the circles of radius 5 that touch \(3x+4y=16\) at \((4,1)\). || \((7,5)\) and \((1,-3)\)
+L2 | The line \(3x+4y=k\) touches the circle \(x^2+y^2=10x\). Find \(k\). || \(40\) or \(-10\)
+L2 | A circle with centre \((2,k)\), \(k>0\), touches the \(x\)-axis and the line \(3x-4y=0\). Find its radius. || \(\frac23\)
+L2 | The sides of a triangle are 13, 14 and 15. Find the area of its incircle. || \(16\pi\)
+L3 | Find the circle that touches the line \(y=x\) at \((1,1)\) and passes through \((3,1)\). || \(x^2+y^2-4x+2=0\)
 end
 
 # 5 | Position of a Point
@@ -595,13 +542,11 @@ end
 
 The formula works inside and outside. From a point inside the circle, the least distance is \(r-CP\).
 
-ex: Greatest and least distance
-Find the greatest and the least distance of \((7,9)\) from the circle \(x^2+y^2-2x-2y-7=0\).
-sol:
-The centre is \((1,1)\) and \(r=\sqrt{1+1+7}=3\).
-\(CP=\sqrt{36+64}=10\).
-The greatest distance is 13 and the least is 7.
+trick: \(x^2+y^2\) is a squared distance
+For a point \((x,y)\) of a circle, \(x^2+y^2\) is the square of its distance from the origin. So its greatest value is \((OC+r)^2\) and its least value is \((OC-r)^2\).
 end
+
+exq: AIEEE200205190Q56 | Greatest distance from a circle
 
 ex: The nearest point itself
 Find the point of \(x^2+y^2=25\) that is nearest to \((9,12)\).
@@ -612,12 +557,7 @@ end
 
 An expression such as \((x-a)^2+(y-b)^2\) is only the square of the distance from \((a,b)\). When you see it with a circle, use this result and not calculus.
 
-ex: An expression as a distance
-If \(x^2+y^2=1\), find the greatest value of \(x^2+y^2-6x-8y+25\).
-sol:
-The expression is \((x-3)^2+(y-4)^2\), the square of the distance of \((x,y)\) from \((3,4)\).
-The greatest distance is \(5+1=6\), so the greatest value is 36.
-end
+exq: JM201704081P82 | Greatest value of a squared distance
 
 ## The power of a point
 Draw any line through \(P\) that cuts the circle at \(A\) and \(B\). The product \(PA\cdot PB\) does not depend on the line. Let us prove it. A point of the line at a directed distance \(t\) from \(P\) is \((x_1+t\cos\theta,\ y_1+t\sin\theta)\). Put it in \(S=0\):
@@ -640,16 +580,7 @@ end
 ## Points in a region
 The inequality \(S\le0\) describes a disc. Questions often join a disc with a half-plane. Draw both and treat each inequality separately. To count the points with integer coordinates in a disc, go through the possible values of \(x\) one by one.
 
-ex: Counting integer points
-How many points with integer coordinates satisfy \(x^2+y^2\le5\) and \(x+y>0\)?
-sol:
-\(x=0\): \(y=1,2\), 2 points.
-\(x=1\): \(|y|\le2\) and \(y>-1\), so \(y=0,1,2\), 3 points.
-\(x=2\): \(|y|\le1\) and \(y>-2\), so \(y=-1,0,1\), 3 points.
-\(x=-1\): \(|y|\le2\) and \(y>1\), so \(y=2\), 1 point.
-\(x=-2\): \(|y|\le1\) and \(y>2\), no point.
-There are 9 points.
-end
+exq: JM202108272101 | Counting integer points
 
 sum:
 - \(S_1=CP^2-r^2\): negative inside, zero on, positive outside.
@@ -666,6 +597,19 @@ Find the least distance of \((1,1)\) from \(x^2+y^2=18\). || \(2\sqrt2\)
 For which values of \(k\) is \((k,2)\) inside \(x^2+y^2-2x-4y-4=0\)? || \(-2<k<4\)
 A chord through \((1,1)\) of \(x^2+y^2=11\) is divided by this point into parts, one of which is 2. Find the other part. || \(\frac92\)
 end
+
+own:
+L2 | Find the greatest and the least distance of \((7,9)\) from the circle \(x^2+y^2-2x-2y-7=0\). || \(13\) and \(7\)
+L2 | Find the greatest and the least value of \(x^2+y^2\) for the points of \(x^2+y^2-6x-8y+16=0\). || \(64\) and \(4\)
+L2 | A line through \(P(2,3)\) cuts \(x^2+y^2-2x-4y-20=0\) at \(A\) and \(B\). Find \(PA\cdot PB\). || \(23\)
+L2 | For which values of \(k\) is the point \((k,k+1)\) inside \(x^2+y^2=25\)? || \(-4<k<3\)
+L2 | How many points with integer coordinates satisfy \(x^2+y^2\le5\) and \(x+y>0\)? || \(9\)
+L3 | If \(x^2+y^2=1\), find the greatest value of \(x^2+y^2-6x-8y+25\). || \(36\)
+L3 | For which values of \(k\) is \(x^2+y^2-4x+6y+k=0\) a real circle with the point \((1,2)\) outside it? || \(-13<k<13\)
+L3 | Find the greatest value of \(3x+4y\) for the points of \(x^2+y^2-2x-4y-20=0\). || \(36\)
+end
+
+dppx: JM20210317163 JM20240405180 JM20260405211 JM20200904293
 
 # 6 | Line and Circle
 > Decide whether a line cuts, touches or misses a circle.
@@ -685,13 +629,7 @@ end
 
 There is an algebraic way as well. Put \(y=mx+c\) in the equation of the circle. A quadratic in \(x\) results, and its discriminant is positive, zero or negative in the three cases. For most questions the distance is much quicker. Use the quadratic when you need the points themselves, or the sum or product of their coordinates.
 
-ex: Counting integers
-For how many integers \(k\) does \(4x-3y=k\) cut \(x^2+y^2-2x+4y+1=0\) at two points?
-sol:
-The centre is \((1,-2)\) and \(r=2\).
-\(d=\frac{|4+6-k|}{5}<2\) gives \(|k-10|<10\), so \(0<k<20\).
-There are 19 integers.
-end
+exq: JM20200902197 | Counting integers
 
 ## The length of a chord
 The perpendicular from the centre bisects the chord. This gives a right triangle with sides \(d\), half the chord and \(r\).
@@ -702,12 +640,11 @@ thm: Length of a chord
 \[AB=2\sqrt{r^2-d^2}.\]
 end
 
-ex: Length of a chord
-Find the length of the chord that \(x+2y=5\) cuts off on \(x^2+y^2=9\).
-sol:
-\(d=\frac{5}{\sqrt5}=\sqrt5\).
-\(AB=2\sqrt{9-5}=4\).
+trick: Shortest and longest chord through a point
+Let \(P\) be inside the circle. The longest chord through \(P\) is the diameter, \(2r\). The shortest one is perpendicular to \(CP\), and its length is \(2\sqrt{r^2-CP^2}\).
 end
+
+exq: JM20200905290 | Radius from the length of a chord
 
 ex: Finding a line from its chord
 Find the lines through \((1,3)\) that cut off a chord of length 6 on \(x^2+y^2=10\).
@@ -742,12 +679,7 @@ Let the chord \(AB\) subtend an angle \(2\alpha\) at the centre. In the right tr
 \[d=r\cos\alpha,\qquad AB=2r\sin\alpha.\]
 At any point of the major arc, the chord subtends the angle \(\alpha\), half the angle at the centre. Remember the two common cases: a chord equal to the radius subtends \(60^\circ\) at the centre, and a chord of length \(r\sqrt2\) subtends \(90^\circ\).
 
-ex: Right angle at the centre
-The line \(x+y=c\) cuts off a chord on \(x^2+y^2=8\) that subtends a right angle at the centre. Find \(c\).
-sol:
-\(2\alpha=90^\circ\), so \(d=r\cos45^\circ=2\sqrt2\cdot\frac1{\sqrt2}=2\).
-\(\frac{|c|}{\sqrt2}=2\) gives \(c=\pm2\sqrt2\).
-end
+exq: IIT201004112Q26 | Angles of two parallel chords
 
 ## A diameter of one circle as a chord of another
 Suppose a diameter of a circle with centre \(C_1\) and radius \(r_1\) is a chord of a bigger circle with centre \(C_2\) and radius \(r_2\). Then \(C_1\) is the midpoint of that chord, so \(C_1C_2\) is perpendicular to it.
@@ -756,23 +688,12 @@ fig: l6c | \(AB\) is a diameter of the small circle and a chord of the large one
 
 \[r_2^2=r_1^2+C_1C_2^2.\]
 
-ex: Diameter as a chord
-A diameter of \(x^2+y^2-4x-2y-4=0\) is a chord of a circle with centre \((6,4)\). Find the radius of the second circle.
-sol:
-The first circle has centre \((2,1)\) and radius 3.
-\(C_1C_2^2=16+9=25\).
-\(r_2^2=9+25=34\), so \(r_2=\sqrt{34}\).
-end
+exq: JM201604030P74 | Diameter as a chord
 
 ## Distances from a line to a circle
 If a line does not meet the circle, the least distance between a point of the circle and the line is \(d-r\) and the greatest is \(d+r\).
 
-ex: Nearest approach
-Find the least distance between \(3x+4y=30\) and \(x^2+y^2=4\).
-sol:
-\(d=\frac{30}{5}=6\) and \(r=2\).
-The least distance is \(6-2=4\).
-end
+exq: JM201901121P76 | A line between two circles
 
 sum:
 - Compare \(d\) with \(r\): cut, touch or miss.
@@ -791,6 +712,7 @@ Find the shortest chord of \(x^2+y^2=25\) through \((3,0)\). || \(8\)
 A chord of \(x^2+y^2=16\) subtends \(120^\circ\) at the centre. Find its length. || \(4\sqrt3\)
 end
 # 7 | Tangents and Normals
+tag: adv
 > Write the tangent at a point, and the tangents with a given slope.
 > Find the tangents from an outside point and their length.
 > Write the normal and use the fact that it passes through the centre.
@@ -808,23 +730,11 @@ end
 
 fig: l7a | The tangent at \(P\) is perpendicular to the radius \(CP\). The normal at \(P\) passes through \(C\).
 
-ex: Tangent at a point
-Find the tangent to \(x^2+y^2-4x+2y-20=0\) at \((5,3)\).
-sol:
-Check the point: \(25+9-20+6-20=0\), so it is on the circle.
-\(T=0\): \(5x+3y-2(x+5)+(y+3)-20=0\).
-So \(3x+4y=27\).
-end
+exq: JM201604101P77 | Tangent at a point
 
 On \(x^2+y^2=a^2\), the tangent at the point \((a\cos\theta,a\sin\theta)\) is \(x\cos\theta+y\sin\theta=a\). It meets the axes at \((a\sec\theta,0)\) and \((0,a\operatorname{cosec}\theta)\). This form is good for questions about the intercepts of a tangent.
 
-ex: Least area with the axes
-A tangent to \(x^2+y^2=9\) meets the positive axes at \(A\) and \(B\). Find the least area of triangle \(OAB\).
-sol:
-The tangent is \(x\cos\theta+y\sin\theta=3\).
-Area \(=\frac12\cdot\frac{3}{\cos\theta}\cdot\frac{3}{\sin\theta}=\frac{9}{\sin2\theta}\).
-It is least when \(\sin2\theta=1\). The least area is 9 square units.
-end
+exq: JM201504101P26 | Least area with an axis
 
 ## Tangents with a given slope
 Take \(y=mx+k\) and the circle \(x^2+y^2=a^2\). Tangency needs \(\frac{|k|}{\sqrt{1+m^2}}=a\).
@@ -837,13 +747,7 @@ end
 
 For each slope there are **two** parallel tangents, one on each side of the centre.
 
-ex: Parallel to a given line
-Find the tangents to \(x^2+y^2-2x-4y-4=0\) that are parallel to \(3x-4y=1\).
-sol:
-The centre is \((1,2)\) and \(r=3\). A parallel line is \(3x-4y+k=0\).
-\(\frac{|3-8+k|}{5}=3\) gives \(k-5=\pm15\), so \(k=20\) or \(k=-10\).
-The tangents are \(3x-4y+20=0\) and \(3x-4y-10=0\).
-end
+exq: AIEEE200205190Q57 | Tangent with equal intercepts
 
 ## Tangents from an outside point
 Two tangents can be drawn from a point outside the circle. To find them, write the line through the point with an unknown slope \(m\) and use the condition \(d=r\).
@@ -868,13 +772,7 @@ fig: l7b | \(PA=PB=\sqrt{S_1}\), and \(PC\) bisects the angle between the tangen
 The figure shows more. The right triangles \(PAC\) and \(PBC\) are congruent, so the two tangents are equal and \(PC\) bisects the angle between them. If the angle between the tangents is \(2\theta\),
 \[\sin\theta=\frac{r}{CP},\qquad\tan\theta=\frac{r}{\sqrt{S_1}}.\]
 
-ex: Length and angle
-Tangents are drawn from \((7,1)\) to \(x^2+y^2=25\). Find their length and the angle between them.
-sol:
-\(S_1=49+1-25=25\), so the length is 5.
-\(\tan\theta=\frac{r}{\sqrt{S_1}}=\frac55=1\), so \(\theta=45^\circ\).
-The tangents are at right angles.
-end
+exq: IIT200704081Q55 | Perpendicular tangents
 
 ex: Equal tangents
 Find the point on the \(x\)-axis from which the tangents to \(x^2+y^2=4\) and \(x^2+y^2-12x+32=0\) are equal, and their length.
@@ -893,15 +791,10 @@ So the normal at \(P(x_1,y_1)\) is simply the line \(CP\):
 \[\frac{x-x_1}{x_1+g}=\frac{y-y_1}{y_1+f}.\]
 A line \(ax+by+c=0\) is a normal to a circle exactly when the centre satisfies it.
 
-ex: Triangle formed by a tangent and a normal
-The tangent and the normal to \(x^2+y^2=25\) at \((3,4)\) meet the \(x\)-axis at \(A\) and \(O\). Find the area of triangle \(OPA\), where \(P\) is \((3,4)\).
-sol:
-The normal is \(OP\) and the tangent is \(3x+4y=25\), which meets the \(x\)-axis at \(A\left(\frac{25}3,0\right)\).
-Area \(=\frac12\cdot OA\cdot4=\frac12\cdot\frac{25}{3}\cdot4=\frac{50}{3}\) square units.
-end
+exq: JM201904082P61 | Triangle formed by a tangent and a normal
 
 ## The two tests for a tangent, side by side
-note: Which form should I use?
+trick: Which form should I use?
 - The point of contact is known: use \(T=0\).
 - The slope is known, or the line is parallel or perpendicular to a given line: use the slope form.
 - The tangent passes through an outside point: use \(d=r\) with unknown slope, and test the vertical line.
@@ -925,7 +818,19 @@ Find the tangents to \(x^2+y^2=5\) of slope 2. || \(y=2x\pm5\)
 Find \(k\) if \(3x-y+k=0\) is a normal to \(x^2+y^2-4x+6y+4=0\). || \(k=-9\)
 end
 
+own:
+L2 | Find the tangent to \(x^2+y^2-4x+2y-20=0\) at \((5,3)\). || \(3x+4y=27\)
+L2 | Find the tangents to \(x^2+y^2-2x-4y-4=0\) that are parallel to \(3x-4y=1\). || \(3x-4y+20=0\) and \(3x-4y-10=0\)
+L2 | Tangents are drawn from \((7,1)\) to \(x^2+y^2=25\). Find the angle between them. || \(90^\circ\)
+L3 | A tangent to \(x^2+y^2=9\) meets the positive axes at \(A\) and \(B\). Find the least area of triangle \(OAB\). || \(9\)
+L3 | The tangent and the normal to \(x^2+y^2=25\) at \(P(3,4)\) meet the \(x\)-axis at \(A\) and \(O\). Find the area of triangle \(OPA\). || \(\frac{50}{3}\)
+L3 | Find the tangents from \((7,1)\) to \(x^2+y^2=25\). || \(3x+4y=25\) and \(4x-3y=25\)
+L2 | Find the normal to \(x^2+y^2-4x+6y-12=0\) at \((5,1)\). || \(4x-3y=17\)
+L2 | Find the length of the tangent from \((5,1)\) to \(x^2+y^2+6x-4y-3=0\). || \(7\)
+end
+
 # 9 | Chord of Contact
+tag: adv
 > Write the chord of contact of a point without finding the points of contact.
 > Find its length and the area of the triangle that it forms with the tangents.
 > Write the pair of tangents and the director circle.
@@ -957,13 +862,7 @@ sol:
 \(T=0\): \(4x+3y-(x+4)-4=0\), so \(3x+3y=8\).
 end
 
-ex: Going backwards
-The tangents to \(x^2+y^2=12\) at the ends of the chord \(2x+y=4\) meet at \(P\). Find \(P\).
-sol:
-Let \(P=(\alpha,\beta)\). Its chord of contact is \(\alpha x+\beta y=12\).
-This is the same line as \(2x+y=4\), so \(\frac{\alpha}{2}=\frac{\beta}{1}=\frac{12}{4}=3\).
-\(P=(6,3)\).
-end
+exq: JM202301292100 | Going backwards
 
 ## Lengths and areas
 Let \(L=\sqrt{S_1}\) be the length of the tangent and \(r\) the radius. In the right triangle \(CAP\), \(AM\) is the altitude to the hypotenuse \(CP\), and \(CP=\sqrt{L^2+r^2}\). The area of the triangle written in two ways gives \(AM\cdot CP=L\cdot r\).
@@ -977,14 +876,14 @@ end
 
 The area follows from \(PM=\frac{L^2}{\sqrt{L^2+r^2}}\) and area \(=\frac12\cdot AB\cdot PM\).
 
-ex: Length and area
-Tangents \(PA\) and \(PB\) are drawn from \(P(5,0)\) to \(x^2+y^2=9\). Find \(AB\), the area of \(PAB\) and the area of \(PAOB\).
-sol:
-\(L^2=25-9=16\), so \(L=4\). Also \(r=3\) and \(\sqrt{L^2+r^2}=5\).
-\(AB=\frac{2\cdot4\cdot3}{5}=\frac{24}{5}\).
-Area of \(PAB=\frac{3\cdot64}{25}=\frac{192}{25}\).
-Area of \(PAOB=rL=12\).
+trick: Two angles to know by heart
+- The tangents from \(P\) are at \(90^\circ\): \(CAPB\) is a square and \(CP=r\sqrt2\).
+- The tangents from \(P\) are at \(60^\circ\): \(PAB\) is an equilateral triangle and \(CP=2r\).
 end
+
+exq: JM202001072101 | Length of the chord of contact
+exq: JM202304062102 | Area of the triangle
+
 
 ## The circle through \(P,A,B\)
 The angles \(CAP\) and \(CBP\) are right angles. So \(A\) and \(B\) are on the circle with \(CP\) as diameter.
@@ -995,12 +894,7 @@ end
 
 fig: l9c | The circle through \(P,A,B\) has \(CP\) as diameter.
 
-ex: Circumcircle of the triangle
-Tangents from \((4,-2)\) touch \(x^2+y^2-4x-8y+4=0\) at \(A\) and \(B\). Find the circumcentre of triangle \(PAB\).
-sol:
-The centre of the circle is \((2,4)\).
-The circumcentre is the midpoint of \(CP\): \(\left(\frac{2+4}2,\frac{4-2}2\right)=(3,1)\).
-end
+exq: IIT200904121Q22 | Circumcircle of the triangle
 
 ## The pair of tangents in one equation
 Sometimes we need both tangents in one equation, for example to find the angle between them.
@@ -1053,7 +947,20 @@ The chord of contact of \(P\) with respect to \(x^2+y^2=8\) is \(x-y=2\). Find \
 Write the director circle of \((x-1)^2+(y-2)^2=8\). || \((x-1)^2+(y-2)^2=16\)
 end
 
+own:
+L2 | The tangents to \(x^2+y^2=12\) at the ends of the chord \(2x+y=4\) meet at \(P\). Find \(P\). || \((6,3)\)
+L2 | Tangents \(PA\) and \(PB\) are drawn from \(P(6,8)\) to \(x^2+y^2=25\). Find the area of triangle \(PAB\). || \(\frac{75\sqrt3}{4}\)
+L2 | Tangents from \(P(4,-2)\) touch \(x^2+y^2-4x-8y+4=0\) at \(A\) and \(B\). Find the circumcentre of triangle \(PAB\). || \((3,1)\)
+L2 | Find the points of the line \(x+y=4\) from which the two tangents to \(x^2+y^2=8\) are perpendicular. || \((4,0)\) and \((0,4)\)
+L2 | The chord of contact of \(P\) with respect to \(x^2+y^2=10\) passes through \((1,2)\). Find the locus of \(P\). || \(x+2y=10\)
+L2 | Tangents from \(P(6,8)\) touch \(x^2+y^2=25\) at \(A\) and \(B\). Find the circle through \(P,A,B\). || \(x^2+y^2-6x-8y=0\)
+L3 | Tangents \(PA\) and \(PB\) are drawn from \(P(5,0)\) to \(x^2+y^2=9\). Find the length \(AB\) and the area of triangle \(PAB\). || \(\frac{24}5\) and \(\frac{192}{25}\)
+L3 | The chord of contact of \(P\) with respect to \(x^2+y^2=16\) touches \(x^2+y^2=4\). Find the locus of \(P\). || \(x^2+y^2=64\)
+L1 | Find the angle between the tangents from \((5,5)\) to \(x^2+y^2=25\). || \(90^\circ\)
+end
+
 # 10 | Chord With a Given Midpoint
+tag: star
 > Write a chord when its midpoint is known.
 > Find the locus of the midpoints of a set of chords.
 > Decide when two chords from a point can be bisected by a line.
@@ -1070,18 +977,11 @@ end
 
 fig: l10a | A chord is perpendicular to the line that joins its midpoint \(M\) to the centre.
 
-note: Three uses of \(T\)
+trick: Three uses of \(T\)
 \(T=0\) with the point on the circle is the tangent. \(T=0\) with the point outside is the chord of contact. \(T=S_1\) with the point inside is the chord bisected at that point.
 end
 
-ex: Chord bisected at a point
-Find the chord of \(x^2+y^2-6x+2y-6=0\) that is bisected at \((1,1)\), and its length.
-sol:
-\(T=S_1\): \(x+y-3(x+1)+(y+1)-6=1+1-6+2-6\).
-\(-2x+2y-8=-8\), so \(y=x\).
-The centre is \((3,-1)\) and \(r=4\). \(CM^2=4+4=8\).
-Length \(=2\sqrt{16-8}=4\sqrt2\).
-end
+exq: JM20250129212 | Length of a chord from its midpoint
 
 ## The locus of midpoints
 Let the midpoint be \((h,k)\). Write the chord as \(T=S_1\), use the condition that is given and at the end replace \((h,k)\) by \((x,y)\).
@@ -1112,13 +1012,7 @@ thm: Midpoints of chords of a fixed length or angle
 If the chord has length \(2l\), the locus of its midpoint is the concentric circle of radius \(\sqrt{r^2-l^2}\). If the chord subtends the angle \(2\alpha\) at the centre, the radius is \(r\cos\alpha\).
 end
 
-ex: Chords that subtend a right angle at the centre
-Find the locus of the midpoints of the chords of \(x^2+y^2-2x+4y-13=0\) that subtend \(90^\circ\) at the centre.
-sol:
-The centre is \((1,-2)\) and \(r^2=1+4+13=18\).
-The midpoint is at the distance \(r\cos45^\circ=3\sqrt2\cdot\frac1{\sqrt2}=3\) from the centre.
-The locus is \((x-1)^2+(y+2)^2=9\).
-end
+exq: AIEEE200604300P93 | Chords with a given angle at the centre
 
 **A harder condition: the chord subtends a right angle at a point \(A\) that is not the centre.** The midpoint of the hypotenuse of a right triangle is equidistant from its three vertices. So \(MA\) is half the chord, and \(MA^2=r^2-CM^2\).
 
@@ -1136,14 +1030,7 @@ Take a point \(P\) **on** the circle and a line. How many chords through \(P\) h
 
 fig: l10d | The midpoints of the chords from \(P\) are on the smaller circle. The line cuts it twice, so two chords are bisected.
 
-ex: Two chords bisected by an axis
-\(P(p,q)\), \(pq\neq0\), is on the circle \(x^2+y^2-px-qy=0\). Show that two different chords from \(P\) are bisected by the \(x\)-axis exactly when \(p^2>8q^2\).
-sol:
-Let the midpoint be \((t,0)\). The other end of the chord is \((2t-p,-q)\).
-It is on the circle: \((2t-p)^2+q^2-p(2t-p)+q^2=0\).
-So \(4t^2-6pt+2p^2+2q^2=0\), that is, \(2t^2-3pt+p^2+q^2=0\).
-Two different values of \(t\) need \(9p^2-8(p^2+q^2)>0\), so \(p^2>8q^2\).
-end
+exq: JM20260404113 | Two chords bisected by an axis
 
 sum:
 - Chord with midpoint \((x_1,y_1)\): \(T=S_1\).
@@ -1161,7 +1048,23 @@ Find the locus of the midpoints of the chords of \(x^2+y^2=9\) that pass through
 Find the locus of the midpoints of the chords of \(x^2+y^2=4\) that subtend \(120^\circ\) at the centre. || \(x^2+y^2=1\)
 end
 
+own:
+L1 | Find the length of the chord of \(x^2+y^2=36\) whose midpoint is \((2,4)\). || \(8\)
+L2 | Find the chord of \(x^2+y^2-6x+2y-6=0\) that is bisected at \((1,1)\), and its length. || \(x-y=0\), \(4\sqrt2\)
+L2 | Find the chord of \(x^2+y^2-4x-6y-12=0\) whose midpoint is \((1,1)\). || \(x+2y=3\)
+L2 | Find the midpoint of the chord that \(x+2y=5\) cuts off on \(x^2+y^2=9\). || \((1,2)\)
+L2 | Find the locus of the midpoints of the chords of \(x^2+y^2=16\) that have the slope 2. || \(x+2y=0\)
+L2 | Find the locus of the midpoints of the chords of \(x^2+y^2-2x+4y-13=0\) that subtend \(90^\circ\) at the centre. || \((x-1)^2+(y+2)^2=9\)
+L2 | Find the locus of the midpoints of the chords of \(x^2+y^2-2x=0\) that pass through the origin. || \(x^2+y^2-x=0\)
+L3 | Find the locus of the midpoints of the chords of \(x^2+y^2=4\) that subtend a right angle at \((1,0)\). || \(2x^2+2y^2-2x-3=0\)
+L3 | \(P\) moves on the line \(x+y=4\). Find the locus of the midpoint of its chord of contact with respect to \(x^2+y^2=4\). || \(x^2+y^2-x-y=0\)
+L2 | Find the chord of \(x^2+y^2=25\) whose midpoint is \((2,1)\). || \(2x+y=5\)
+end
+
+dppx: IIT201204081Q50 IIT200505220Q10 JM20230410196 AIEEE200405230P102 JM201504101P15 JM20250129117
+
 # 11 | Two Circles and Common Tangents
+tag: star
 > Decide how two circles are placed from their centres and radii.
 > Count the common tangents.
 > Find the equations and the lengths of the common tangents.
@@ -1181,20 +1084,9 @@ end
 
 Do not learn this as a list. Draw the picture and count the lines. Two circles cut at two points exactly when \(r_1,r_2,d\) are the sides of a triangle, and that is the triangle inequality.
 
-ex: How are they placed?
-Find the number of common tangents of \(x^2+y^2=4\) and \(x^2+y^2-6x-8y+16=0\).
-sol:
-\(C_1(0,0),\ r_1=2\). \(C_2(3,4),\ r_2=\sqrt{9+16-16}=3\).
-\(d=5=r_1+r_2\). They touch externally, so there are 3 common tangents.
-end
+exq: AIEEE201205260P81 | How are they placed?
 
-ex: Two points of intersection
-For which values of \(r\) do \((x-1)^2+(y-3)^2=r^2\) and \(x^2+y^2-8x+2y+8=0\) cut at two points?
-sol:
-\(C_1(1,3)\). \(C_2(4,-1),\ r_2=\sqrt{16+1-8}=3\). \(d=\sqrt{9+16}=5\).
-\(|r-3|<5<r+3\) gives \(-2<r<8\) and \(r>2\).
-So \(2<r<8\).
-end
+exq: AIEEE200305110P102 | Two points of intersection
 
 ## The point of contact
 When two circles touch, their centres and the point of contact are in one line.
@@ -1202,21 +1094,11 @@ When two circles touch, their centres and the point of contact are in one line.
 - Touching externally: the point of contact divides \(C_1C_2\) **internally** in the ratio \(r_1:r_2\).
 - Touching internally: it divides \(C_1C_2\) **externally** in the ratio \(r_1:r_2\).
 
-ex: Point of contact
-Find the point of contact of the two circles in the first example above.
-sol:
-It divides the join of \((0,0)\) and \((3,4)\) internally in the ratio \(2:3\).
-The point is \(\left(\frac{6}{5},\frac{8}{5}\right)\).
-end
+exq: JM20210803226 | Point of contact
 
 The common tangent at the point of contact is \(S_1-S_2=0\), where \(S_1=0\) and \(S_2=0\) are the equations of the two circles with the coefficients of \(x^2\) equal to 1. We will prove this in the next lecture.
 
-ex: Tangent at the point of contact
-Find the common tangent of \(x^2+y^2=4\) and \(x^2+y^2-6x-8y+16=0\) at their point of contact.
-sol:
-Subtract: \(6x+8y-20=0\), so \(3x+4y=10\).
-Check: its distance from \((0,0)\) is 2, which is \(r_1\).
-end
+exq: JM201904092P108 | Tangent at the point of contact
 
 ## Direct and transverse common tangents
 def: Two kinds of common tangents
@@ -1262,13 +1144,7 @@ end
 
 If the circles touch externally, \(d=r_1+r_2\) and the direct tangent has length \(2\sqrt{r_1r_2}\). This small result solves many questions on circles that rest on a line.
 
-ex: Three circles on a line
-Circles of radii 9 and 4 touch each other externally and both touch a line. A third, smaller circle touches the line and both circles. Find its radius \(r\).
-sol:
-Let the points of contact with the line be \(A,B\) and, between them, \(N\) for the third circle.
-\(AB=2\sqrt{9\cdot4}=12\), \(AN=2\sqrt{9r}=6\sqrt r\) and \(NB=2\sqrt{4r}=4\sqrt r\).
-\(6\sqrt r+4\sqrt r=12\), so \(\sqrt r=\frac65\) and \(r=\frac{36}{25}\).
-end
+exq: JM201901091P27 | Three circles on a line
 
 fig: l11d | \(AN+NB=AB\) for three circles that rest on one line.
 
@@ -1292,7 +1168,13 @@ Find the least distance between a point of \(x^2+y^2=1\) and a point of \((x-6)^
 Two circles of radii 4 and 1 touch externally. Find the length of their direct common tangent. || \(4\)
 end
 
+own:
+L2 | Find the length of a transverse common tangent of \(x^2+y^2=4\) and \((x-5)^2+y^2=1\). || \(4\)
+L2 | Find the length of a direct common tangent of \(x^2+y^2=4\) and \((x-5)^2+y^2=1\). || \(2\sqrt6\)
+end
+
 # 12 | Common Chord and Family of Circles
+tag: star
 > Find the common chord of two circles, and its length.
 > Write all circles through the common points of two circles, or of a circle and a line.
 > Use the radical axis and the condition for circles to cut at right angles.
@@ -1311,24 +1193,11 @@ fig: l12a | The line of centres bisects the common chord \(PQ\) at right angles.
 
 The length comes from the chord formula: \(PQ=2\sqrt{r_1^2-d_1^2}\), where \(d_1\) is the distance of \(C_1\) from the chord.
 
-ex: Length of the common chord
-Find the length of the common chord of \(x^2+y^2=25\) and \(x^2+y^2-8x-6y+15=0\).
-sol:
-Common chord: \(S-S'=0\) gives \(8x+6y-40=0\), so \(4x+3y=20\).
-Its distance from \((0,0)\) is \(\frac{20}{5}=4\).
-\(PQ=2\sqrt{25-16}=6\).
-end
+exq: JM201904121P104 | Length of the common chord
 
 If the radii at \(P\) are perpendicular, triangle \(C_1PC_2\) is right-angled at \(P\), and half the common chord is the altitude to \(C_1C_2\). Then \(PQ=\frac{2r_1r_2}{\sqrt{r_1^2+r_2^2}}\).
 
-ex: Bisecting a circumference
-The circle \(x^2+y^2-2x-6y+k=0\) bisects the circumference of \(x^2+y^2-4x+2y-4=0\). Find \(k\).
-sol:
-The common chord must be a **diameter** of the second circle, so it passes through the centre \((2,-1)\).
-Common chord: \(2x-8y+k+4=0\).
-Put \((2,-1)\): \(4+8+k+4=0\), so \(k=-16\).
-The first circle is real, as \(1+9+16>0\).
-end
+exq: JM202108262106 | Bisecting a circumference
 
 ## Family of circles
 def: Family of circles
@@ -1343,23 +1212,11 @@ fig: l12b | All circles \(S+\lambda L=0\) pass through the same two points \(P\)
 
 The reason is the one used before. At a common point, both expressions are zero, so the sum is zero for every \(\lambda\). One more condition gives \(\lambda\), and we never need the common points.
 
-ex: Circle through three known places
-Find the circle that passes through the common points of \(x^2+y^2-4=0\) and \(x+y=1\), and through the origin.
-sol:
-Family: \(x^2+y^2-4+\lambda(x+y-1)=0\).
-Put \((0,0)\): \(-4-\lambda=0\), so \(\lambda=-4\).
-The circle is \(x^2+y^2-4x-4y=0\).
-end
+exq: AIEEE201205070P82 | Circle through the common points and one more point
 
-ex: The common chord as diameter
-Find the circle whose diameter is the chord that \(x-y+2=0\) cuts off on \(x^2+y^2=10\).
-sol:
-Family: \(x^2+y^2-10+\lambda(x-y+2)=0\), with centre \(\left(-\frac\lambda2,\frac\lambda2\right)\).
-The chord is a diameter, so the centre is on it: \(-\frac\lambda2-\frac\lambda2+2=0\), so \(\lambda=2\).
-The circle is \(x^2+y^2+2x-2y-6=0\).
-end
+exq: JM201404191P27 | The common chord as diameter
 
-note: Of all circles through two points, the smallest has the chord as diameter
+trick: Of all circles through two points, the smallest has the chord as diameter
 So "the circle of least radius through the common points" and "the circle on the common chord as diameter" ask the same thing. Put the centre on the chord.
 end
 
@@ -1372,7 +1229,7 @@ On \(x=y+3\): \(1-\frac\lambda2=-\lambda+3\), so \(\lambda=4\).
 The circle is \(x^2+y^2+2x+8y-4=0\), with centre \((-1,-4)\).
 end
 
-## The radical axis
+## The radical axis {adv}
 What does \(S-S'=0\) mean when the circles do not meet? The line still exists. At a point \((x,y)\) of it, \(S=S'\), so the powers of the point with respect to the two circles are equal.
 
 def: Radical axis
@@ -1388,16 +1245,9 @@ fig: l12c | Tangents from a point of the radical axis to the two circles are equ
 
 The radical axes of three circles, taken in pairs, meet at one point if the centres are not in a line. This is the **radical centre**. The tangents from it to the three circles are equal.
 
-ex: Radical centre
-Find the point from which the tangents to \(x^2+y^2=1\), \(x^2+y^2-8x+15=0\) and \(x^2+y^2+10y+24=0\) are equal, and their length.
-sol:
-First − second: \(8x-16=0\), so \(x=2\).
-First − third: \(-10y-25=0\), so \(y=-\frac52\).
-The point is \(\left(2,-\frac52\right)\).
-Length \(=\sqrt{4+\frac{25}{4}-1}=\frac{\sqrt{37}}{2}\).
-end
+exq: IIT200505220Q03 | Radical centre of three touching circles
 
-## Circles that cut at right angles
+## Circles that cut at right angles {adv}
 The angle between two circles is the angle between their tangents at a common point. If it is \(90^\circ\), the circles are **orthogonal**. Each tangent then passes through the centre of the other circle, so \(C_1P\perp C_2P\) and
 \[C_1C_2^2=r_1^2+r_2^2.\]
 
@@ -1409,22 +1259,9 @@ thm: Condition for orthogonal circles
 \[2g_1g_2+2f_1f_2=c_1+c_2.\]
 end
 
-ex: Orthogonal to a given circle
-Find \(k\) if \(x^2+y^2-4x+6y+k=0\) and \(x^2+y^2+2x-2y-7=0\) are orthogonal.
-sol:
-\(g_1=-2,\ f_1=3,\ c_1=k\) and \(g_2=1,\ f_2=-1,\ c_2=-7\).
-\(2(-2)(1)+2(3)(-1)=k-7\), so \(-10=k-7\) and \(k=-3\).
-end
+exq: IIT200004111Q24 | Orthogonal circles
 
-ex: Orthogonal circle through a point
-A circle passes through the origin, has its centre on \(x+y=4\) and is orthogonal to \(x^2+y^2-4x+2y+4=0\). Find it.
-sol:
-Let it be \(x^2+y^2+2gx+2fy=0\), since it passes through the origin.
-Centre on the line: \(-g-f=4\).
-Orthogonal: \(2g(-2)+2f(1)=0+4\), so \(f-2g=2\).
-Adding \(g+f=-4\) and solving, \(3g=-6\), so \(g=-2\) and \(f=-2\).
-The circle is \(x^2+y^2-4x-4y=0\).
-end
+exq: AIEEE200405230P103 | Orthogonal circle through a point
 
 sum:
 - Common chord or radical axis: \(S-S'=0\), with the coefficients of \(x^2\) equal to 1.
@@ -1441,6 +1278,15 @@ Find the common chord of \(x^2+y^2+4x-2y=5\) and \(x^2+y^2+2x+4y=1\). || \(x-3y=
 Find the circle through the common points of \(x^2+y^2=9\) and \(x+y=1\) that passes through \((3,4)\). || \(3x^2+3y^2-8x-8y-19=0\)
 Find \(k\) if \(x^2+y^2=4\) and \(x^2+y^2-6x+k=0\) are orthogonal. || \(k=4\)
 Two circles of radii 6 and 8 cut at right angles. Find the length of their common chord. || \(\frac{48}{5}\)
+end
+
+own:
+L2 | Find the length of the common chord of \(x^2+y^2=25\) and \(x^2+y^2-8x-6y+15=0\). || \(6\)
+L2 | Find the circle that passes through the common points of \(x^2+y^2-4=0\) and \(x+y=1\), and through the origin. || \(x^2+y^2-4x-4y=0\)
+L3 | The circle \(x^2+y^2-2x-6y+k=0\) bisects the circumference of \(x^2+y^2-4x+2y-4=0\). Find \(k\). || \(-16\)
+L3 | Find the point from which the tangents to \(x^2+y^2=1\), \(x^2+y^2-8x+15=0\) and \(x^2+y^2+10y+24=0\) are equal. || \(\left(2,-\frac52\right)\)
+L2 | Find the circle through \((1,1)\) and the common points of \(x^2+y^2=6\) and \(x^2+y^2-6x+8=0\). || \(x^2+y^2-3x+1=0\)
+L3 | Find the equation of the circle of least radius through the common points of \(x^2+y^2=10\) and \(x-y+2=0\). || \(x^2+y^2+2x-2y-6=0\)
 end
 
 # 14 | Locus Problems on Circles
@@ -1461,13 +1307,7 @@ The method is always the same.
 4. Replace \((h,k)\) by \((x,y)\).
 5. Check whether some points must be left out.
 
-ex: The basic method
-A point moves so that the sum of the squares of its distances from \((2,0)\) and \((-2,0)\) is 26. Find its locus.
-sol:
-Let the point be \((h,k)\). Then \((h-2)^2+k^2+(h+2)^2+k^2=26\).
-\(2h^2+2k^2+8=26\), so \(h^2+k^2=9\).
-The locus is \(x^2+y^2=9\).
-end
+exq: JM20210826113 | The basic method
 
 ## Four conditions that give a circle
 **1. A fixed distance from a fixed point.** This is the definition.
@@ -1484,13 +1324,7 @@ end
 
 fig: l14a | \(PA=2PB\) for every point \(P\) of the circle. \(D\) and \(E\) divide \(AB\) internally and externally in the ratio \(2:1\).
 
-ex: A fixed ratio
-Find the locus of \(P\) if \(PA=2PB\), where \(A=(0,0)\) and \(B=(3,0)\).
-sol:
-\(h^2+k^2=4\left[(h-3)^2+k^2\right]\).
-\(3h^2+3k^2-24h+36=0\).
-The locus is \(x^2+y^2-8x+12=0\), a circle with centre \((4,0)\) and radius 2. Its diameter joins \((2,0)\) and \((6,0)\).
-end
+exq: JM20210224288 | A fixed ratio of distances
 
 ## A point that depends on a point of a circle
 Suppose \(Q\) moves on a circle and \(P\) divides \(AQ\) in a fixed ratio, where \(A\) is fixed. Write \(Q\) in terms of \(P\) and put it in the circle. The locus is always a circle: the first circle, made smaller or larger from \(A\).
@@ -1501,13 +1335,11 @@ thm: Shrinking a circle towards a point
 If \(AP:AQ=t:1\) and \(Q\) moves on a circle with centre \(C\) and radius \(r\), then \(P\) moves on a circle of radius \(t\,r\). Its centre \(C'\) divides \(AC\) so that \(AC':AC=t:1\).
 end
 
-ex: Dividing a segment
-\(Q\) moves on \(x^2+y^2=9\) and \(A\) is \((6,3)\). \(P\) divides \(AQ\) in the ratio \(AP:PQ=1:2\). Find the locus of \(P\).
-sol:
-Here \(t=\frac13\).
-\(C'\) is one third of the way from \(A(6,3)\) to \(C(0,0)\), so \(C'=(4,2)\). The radius is \(\frac13\times3=1\).
-The locus is \((x-4)^2+(y-2)^2=1\).
+trick: Shrink the circle
+If \(P\) divides \(AQ\) in a fixed ratio and \(Q\) moves on a circle, you need no parameter. \(P\) moves on a smaller copy of the circle. Its centre divides \(AC\) in the same ratio, and its radius is \(r\cdot\frac{AP}{AQ}\).
 end
+
+exq: JM202304102100 | Dividing a segment
 
 ## Removing a parameter
 When the moving point is given through an angle \(\theta\), get \(\cos\theta\) and \(\sin\theta\) alone and use \(\cos^2\theta+\sin^2\theta=1\).
@@ -1521,12 +1353,7 @@ Square and add: \(\frac4{h^2}+\frac4{k^2}=1\).
 The locus is \(4(x^2+y^2)=x^2y^2\).
 end
 
-ex: A line of fixed length
-The ends \(A\) and \(B\) of a rod of length 10 move on the \(x\)-axis and the \(y\)-axis. Find the locus of the midpoint of the rod.
-sol:
-The angle \(AOB\) is \(90^\circ\), so the midpoint \(M\) of the hypotenuse is at the distance \(\frac{10}{2}=5\) from \(O\).
-The locus is \(x^2+y^2=25\).
-end
+exq: JM201404091P16 | Foot of a perpendicular
 
 ## The locus of a centre
 Let a moving circle have centre \(P(h,k)\) and radius \(\rho\). Write each contact as an equation:
@@ -1539,14 +1366,7 @@ Then remove \(\rho\).
 
 fig: l14c | The centres of the circles that touch the \(x\)-axis and the given circle externally are on a parabola.
 
-ex: Touching a circle and an axis
-A circle touches \(x^2+y^2-4y+3=0\) externally and also touches the \(x\)-axis, on the same side as the given circle. Find the locus of its centre.
-sol:
-The given circle has centre \((0,2)\) and radius 1.
-\(\rho=k\) and \(PC=k+1\): \(h^2+(k-2)^2=(k+1)^2\).
-\(h^2=6k-3\).
-The locus is the parabola \(x^2=6\left(y-\frac12\right)\).
-end
+exq: IIT200504101Q06 | Touching a circle and an axis
 
 If both conditions are contacts with circles, \(PC_1\pm PC_2\) becomes constant when \(\rho\) is removed. The locus is then an ellipse (constant sum) or a branch of a hyperbola (constant difference), with the fixed centres as foci.
 
@@ -1577,4 +1397,12 @@ Find the locus of a point whose distance from \((3,0)\) is twice its distance fr
 \(Q\) moves on \(x^2+y^2=16\) and \(A\) is \((4,0)\). Find the locus of the midpoint of \(AQ\). || \((x-2)^2+y^2=4\)
 Find the locus of the centre of a circle of radius 2 that touches \(x^2+y^2=9\) externally. || \(x^2+y^2=25\)
 A circle passes through \((0,1)\) and touches the \(x\)-axis. Find the locus of its centre. || \(x^2=2y-1\)
+end
+
+own:
+L2 | \(Q\) moves on \(x^2+y^2=9\) and \(A\) is \((6,3)\). \(P\) divides \(AQ\) in the ratio \(AP:PQ=1:2\). Find the locus of \(P\). || \((x-4)^2+(y-2)^2=1\)
+L2 | The ends of a rod of length 10 move on the \(x\)-axis and the \(y\)-axis. Find the locus of the midpoint of the rod. || \(x^2+y^2=25\)
+L3 | A circle touches \(x^2+y^2-4y+3=0\) externally and also touches the \(x\)-axis, on the same side as the given circle. Find the locus of its centre. || \(x^2=6y-3\)
+L1 | The length of the tangent from \(P\) to \(x^2+y^2=9\) is 4. Find the locus of \(P\). || \(x^2+y^2=25\)
+L2 | The tangents from \(P\) to \(x^2+y^2=4\) and \(x^2+y^2-6x+5=0\) have equal lengths. Find the locus of \(P\). || \(2x=3\)
 end

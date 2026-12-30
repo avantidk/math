@@ -1,4 +1,4 @@
-/* Learn (/learn/jee/<chapter>/...): the pages are ready-made; this script only opens the list of lectures on phones, shows the open lecture in the list and measures formulas again when a hidden answer is opened. */
+/* Learn (/learn/jee/<chapter>/...): the pages are ready-made; this script shares the lecture and its DPP, opens the list of lectures on phones, shows the open lecture in the list and measures formulas again when a hidden answer is opened. */
 (function () {
   'use strict';
   function go() {
@@ -8,6 +8,30 @@
     if (on && ol.scrollHeight > ol.clientHeight + 4) ol.scrollTop = on.offsetTop - ol.offsetTop - ol.clientHeight / 2 + on.offsetHeight / 2;
     document.querySelectorAll('.ln-a').forEach(function (d) {
       d.addEventListener('toggle', function () { if (d.open && window.AvantiMathFit) try { window.AvantiMathFit.fit(d); } catch (e) { /* only a polish */ } });
+    });
+    /* share: the phone's own share window (for a DPP with the PDF file in it); without one the link is copied */
+    document.querySelectorAll('[data-lshare]').forEach(function (b) {
+      var say = b.querySelector('span'), words = say.textContent, title = b.getAttribute('data-title'), pdf = b.getAttribute('data-pdf'), busy = false, file = null;
+      function tell(t) { say.textContent = t; setTimeout(function () { say.textContent = words; }, 2500); }
+      function link() { return pdf ? new URL(pdf.split('?')[0], location.href).href : location.origin + location.pathname; }
+      function plain() {
+        if (navigator.share) return navigator.share({ title: title, text: title, url: link() });
+        return navigator.clipboard.writeText(link()).then(function () { tell('Link copied'); });
+      }
+      b.addEventListener('click', function () {
+        if (busy) return; busy = true;
+        var p;
+        if (!pdf || !navigator.canShare || !window.File) p = plain();
+        else {
+          if (!file) say.textContent = 'Preparing PDF…';
+          p = (file ? Promise.resolve() : fetch(pdf).then(function (r) { if (!r.ok) throw new Error('no file'); return r.blob(); }).then(function (f) { file = new File([f], b.getAttribute('data-name'), { type: 'application/pdf' }); })).then(function () {
+            say.textContent = words;
+            return navigator.canShare({ files: [file] }) ? navigator.share({ files: [file], title: title }) : plain();
+          });
+        }
+        p.catch(function (e) { say.textContent = words; if (file && e && e.name === 'NotAllowedError') tell('Ready: tap again');   /* a slow download: the browser wants a fresh tap */
+          else if (e && e.name !== 'AbortError') window.prompt('Copy this link:', link()); }).then(function () { busy = false; });
+      });
     });
     window.addEventListener('beforeprint', function () { document.querySelectorAll('.ln-a').forEach(function (d) { d.open = true; }); });
   }

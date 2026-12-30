@@ -35,13 +35,14 @@ jobs:
           python3 .github/scripts/storage.py check index/np.json
       # Only the website files are published. The private content (content/), the database files, scripts and notes
       # never go to GitHub Pages: practice questions, their solutions and handouts are served from Supabase with plan checks.
+      # The only PDFs of the website are the lecture notes and DPPs in learn/pdf/ (owner, 30 Dec 2026), checked by guard.sh.
       # The past papers are public (owner, 27 Dec 2026): bank/, checked by bank.py (guard.sh).
       - name: Collect the website files
         run: |
           mkdir _site
           rsync -a --exclude '.git' --exclude '.github' --exclude 'content' --exclude 'supabase' --exclude '_site' \
                 --exclude '*.md' --exclude '*.py' --exclude '*.sh' ./ _site/
-          if find _site -name 'sol*.json' -o -name 'pyq.json' -o -name 'nonpyq.json' -o -name 'must.json' -o -name '*.pdf' -o -path '*/qb/data*' | grep -q .; then
+          if find _site -name 'sol*.json' -o -name 'pyq.json' -o -name 'nonpyq.json' -o -name 'must.json' -o \( -name '*.pdf' -not -path '_site/learn/pdf/*' \) -o -path '*/qb/data*' | grep -q .; then
             echo "::error::Private content found in the website files. It must stay in content/ (Supabase)."; exit 1
           fi
       # Smaller files for visitors: remove spaces and comments from the site's own scripts and styles in the published copy only

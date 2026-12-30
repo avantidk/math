@@ -74,8 +74,8 @@
       document.body.append(root);
     }
     var testLink = /^#\/t\//.test(location.hash) || /^#\/t\//.test(store.get(NEXT_KEY) || '');
-    /* no role is pre-selected: it is saved once and cannot be changed later, so the person must choose it */
-    var saved = store.get(ROLE_KEY), role = testLink ? 'student' : (saved === 'student' || saved === 'teacher' ? saved : '');
+    /* "Student" is chosen when the box opens (owner's order, 30 Dec 2026); the role is saved once, so the line under the buttons reminds a teacher to change it */
+    var saved = store.get(ROLE_KEY), role = testLink ? 'student' : (saved === 'student' || saved === 'teacher' ? saved : 'student');
     if (!lastFocus && document.activeElement && document.activeElement !== document.body) lastFocus = document.activeElement;
     var msg = opts.msg || '';
     var err = h('p', { class: 'lm-err', role: 'alert', hidden: !msg, text: msg });
@@ -88,8 +88,8 @@
       if (role && !err.hidden && err.textContent === NEED_ROLE) { err.hidden = true; err.textContent = ''; }   /* the role is chosen now: the old warning goes */
       Array.prototype.forEach.call(seg.querySelectorAll('button'), function (b) { b.setAttribute('aria-checked', String(b.getAttribute('data-r') === role)); });
       avBox.hidden = role !== 'student';
-      hint.textContent = role ? '' : 'Choose Teacher or Student to continue.';
-      hint.hidden = !!role;
+      hint.textContent = role === 'student' ? 'Are you a teacher? Choose Teacher above first: it is saved once.' : '';
+      hint.hidden = role !== 'student';
       [gBtn, dBtn, tBtn].forEach(function (b) { if (b) b.classList.toggle('lm-need', !role); });
     }
     [['teacher', 'Teacher'], ['student', 'Student']].forEach(function (p) {
@@ -170,7 +170,7 @@
       } }));
     var dialog = h('div', { class: 'lm-dialog' },
       h('button', { type: 'button', class: 'lm-x', 'aria-label': 'Close', text: '×', onclick: close }),
-      h('img', { class: 'lm-logo', src: base + 'img/ankit-logo-light.png?v=1294', alt: 'अंक-IT Mathematics', width: 220, height: 81 }),
+      h('img', { class: 'lm-logo', src: base + 'img/ankit-logo-light.png?v=1295', alt: 'अंक-IT Mathematics', width: 220, height: 81 }),
       h('h2', { id: 'lmTitle', text: 'Log in or register' }),
       h('p', { class: 'lm-sub', text: 'New here? Continue with Google' + (DISCORD_ON ? ', Discord' : '') + (TELEGRAM_BOT_ID ? ' or Telegram' : '') + ' and your account is created for you.' }),
       /* why an account is needed (owner's order, 30 Dec 2026, v1289): reading is open to everybody */

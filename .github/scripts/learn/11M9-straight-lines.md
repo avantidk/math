@@ -1,3 +1,17 @@
+about:
+A straight line is the simplest curve of coordinate geometry, and every later chapter uses it: the tangent of a circle, the axis of a parabola, the asymptotes of a hyperbola are all lines. In this chapter you learn to turn a picture into an equation, and an equation back into a picture.
+Most questions join two or three small ideas: a slope, a distance, a ratio, an image. So the formulas are few. What needs practice is to see which one to use.
+end
+need:
+- Coordinates of a point and the four quadrants
+- Similar triangles and the theorem of Pythagoras
+- \(\tan\theta\) of the usual angles, and the formula for \(\tan(A-B)\)
+- Linear equations in two unknowns
+end
+part: 1-3 | Points, triangles and paths | First work with points only: distance, ratio, area, the centres of a triangle and the path of a moving point.
+part: 4-6 | Lines and their equations | Then the slope: angles between lines, parallel and perpendicular lines, and the forms of the equation of a line.
+part: 7-9 | Distance, reflection and families | At last the ideas that decide most JEE questions: distance from a line, image in a line, angle bisectors and lines through a fixed point.
+
 # 2 | Distance, Section Formula and Area
 > Use the distance formula to find lengths and to name a figure.
 > Divide a segment in any ratio, inside or outside.
@@ -51,13 +65,7 @@ end
 
 Notice that \(m\), the part next to \(A\), multiplies the coordinates of \(B\). If the ratio is not known, take it as \(k:1\). There is then only one unknown. A negative value of \(k\) means that the division is external.
 
-ex: Points of trisection
-Find the points that divide the join of \(A(2,1)\) and \(B(5,-8)\) into three equal parts.
-sol:
-The first point \(P\) divides \(AB\) in the ratio \(1:2\):
-\(P=\left(\frac{1\cdot5+2\cdot2}{3},\frac{1\cdot(-8)+2\cdot1}{3}\right)=(3,-2)\).
-The second point \(Q\) is the midpoint of \(PB\): \(Q=\left(\frac{3+5}{2},\frac{-2-8}{2}\right)=(4,-5)\).
-end
+exq: JM202304061102 | Lines through the points of trisection
 
 ## The ratio in which a line cuts a segment
 Let the line \(L\equiv ax+by+c=0\) cut the join of \(A(x_1,y_1)\) and \(B(x_2,y_2)\) in the ratio \(k:1\). The point of division is \(\left(\frac{kx_2+x_1}{k+1},\frac{ky_2+y_1}{k+1}\right)\). It lies on the line, so
@@ -69,22 +77,13 @@ Write \(L_1=ax_1+by_1+c\) and \(L_2=ax_2+by_2+c\). The line divides \(AB\) in th
 - If they have the same sign, the division is external.
 end
 
-ex: A line cutting a segment
-In what ratio does the line \(2x+y-4=0\) divide the join of \(A(2,-2)\) and \(B(3,7)\)?
-sol:
-\(L_1=4-2-4=-2\) and \(L_2=6+7-4=9\).
-The ratio is \(-L_1:L_2=2:9\). It is positive, so the division is internal.
-end
+exq: NDA20230903089 | A line cutting a segment
 
 ## The fourth vertex of a parallelogram
 The diagonals of a parallelogram \(ABCD\) bisect each other. So the midpoint of \(AC\) is the midpoint of \(BD\), which gives \(A+C=B+D\) for both coordinates:
 \[D=A+C-B.\]
 
-ex: Fourth vertex
-Three vertices of a parallelogram \(ABCD\) are \(A(1,2)\), \(B(4,3)\) and \(C(6,7)\). Find \(D\).
-sol:
-\(D=(1+6-4,\ 2+7-3)=(3,6)\).
-end
+exq: JM20240131184 | A parallelogram and its diagonals
 
 note: Is the order of the vertices given?
 If a question only says that three points are vertices of a parallelogram, the fourth vertex can be opposite to any one of them. There are **three** answers: \(A+C-B\), \(A+B-C\) and \(B+C-A\).
@@ -102,12 +101,11 @@ thm: Area of a triangle
 \[\Delta=\frac12\left|x_1(y_2-y_3)+x_2(y_3-y_1)+x_3(y_1-y_2)\right|.\]
 end
 
-ex: Subtract first, then multiply
-Find the area of the triangle with vertices \((2,3)\), \((-1,0)\) and \((2,-4)\).
-sol:
-Subtract \((2,3)\) from the other two points: \((-3,-3)\) and \((0,-7)\).
-\(\Delta=\frac12|(-3)(-7)-(0)(-3)|=\frac{21}{2}\) square units.
+trick: Look for a side parallel to an axis
+If two vertices have the same \(x\) or the same \(y\), the side between them is parallel to an axis. Take it as the base. Then the area is \(\frac12\times\text{base}\times\text{height}\), and you read both from the coordinates.
 end
+
+exq: KCET20220616089 | Area from three vertices
 
 For a polygon, take the vertices in order around the figure and add \(x_iy_{i+1}-x_{i+1}y_i\) for every side, coming back to the first vertex at the end. Half of the modulus of the sum is the area.
 
@@ -121,12 +119,7 @@ end
 ## Three points in one line
 Three points are **collinear** exactly when the triangle they form has no area. In practice it is quicker to compare two slopes: \(A,B,C\) are collinear when the slope of \(AB\) equals the slope of \(BC\).
 
-ex: Collinear points
-Find \(k\) if \((k,2)\), \((3,4)\) and \((5,8)\) are collinear.
-sol:
-The slope of the join of \((3,4)\) and \((5,8)\) is \(\frac{4}{2}=2\).
-So \(\frac{4-2}{3-k}=2\), which gives \(3-k=1\) and \(k=2\).
-end
+exq: NDA20220410081 | Collinear points with parameters
 
 ## Ratios of areas
 Two triangles with the same height have areas in the ratio of their bases. This one fact answers many questions without coordinates. If \(D\) is on \(BC\), then
@@ -134,23 +127,11 @@ Two triangles with the same height have areas in the ratio of their bases. This 
 
 fig: l2d | Triangles \(ABD\) and \(ADC\) have the same height from \(A\), so their areas are as \(BD:DC\).
 
-ex: Using the same height twice
-In triangle \(ABC\), \(D\) is on \(BC\) with \(BD:DC=2:3\), and \(E\) is the midpoint of \(AD\). What part of the area of \(ABC\) is the area of \(ABE\)?
-sol:
-Area \(ABD=\frac25\) of area \(ABC\), because the bases are \(BD\) and \(BC\).
-\(E\) is the midpoint of \(AD\), so area \(ABE=\frac12\) of area \(ABD\).
-So area \(ABE=\frac15\) of area \(ABC\).
-end
+exq: JM202103162100 | A line that cuts a triangle in a given ratio of areas
 
 The triangle formed by the midpoints of the sides has half the sides, so it has **one fourth** of the area.
 
-ex: Midpoints of the sides
-The midpoints of the sides of a triangle are \((1,2)\), \((3,4)\) and \((2,6)\). Find the area of the triangle.
-sol:
-Subtract \((1,2)\): the other two become \((2,2)\) and \((1,4)\).
-The area of the small triangle is \(\frac12|2\cdot4-1\cdot2|=3\).
-The area of the given triangle is \(4\times3=12\) square units.
-end
+exq: JM20210901273 | Midpoints of the sides
 
 sum:
 - Distance: \(\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}\).
@@ -191,15 +172,9 @@ thm: Centroid
 The triangles \(GAB\), \(GBC\), \(GCA\) have equal areas, each one third of the area of \(ABC\). The triangle formed by the midpoints of the sides has the same centroid.
 end
 
-ex: Third vertex from the centroid
-Two vertices of a triangle are \((3,-5)\) and \((-7,4)\), and its centroid is \((2,-1)\). Find the third vertex.
-sol:
-The sum of the three \(x\)-coordinates is \(3\times2=6\), so \(x=6-3+7=10\).
-The sum of the three \(y\)-coordinates is \(3\times(-1)=-3\), so \(y=-3+5-4=-2\).
-The third vertex is \((10,-2)\).
-end
+exq: AIEEE200505080P95 | Centroid from one vertex and two midpoints
 
-## The incentre
+## The incentre {star}
 The bisectors of the three angles meet at the **incentre** \(I\). It is at the same distance from all three sides, and so it is the centre of the circle that touches them from inside. Let \(a=BC\), \(b=CA\), \(c=AB\) be the lengths of the sides.
 
 fig: l3b | The angle bisectors meet at \(I\), the centre of the inscribed circle.
@@ -213,14 +188,7 @@ end
 
 The point where the bisector of angle \(A\) meets the bisectors of the exterior angles at \(B\) and \(C\) is the **excentre** opposite to \(A\). Its formula is the same with \(-a\) in place of \(a\).
 
-ex: Finding an incentre
-Find the incentre of the triangle with vertices \(A(-36,7)\), \(B(20,7)\) and \(C(0,-8)\).
-sol:
-\(a=BC=\sqrt{20^2+15^2}=25\), \(b=CA=\sqrt{36^2+15^2}=39\), \(c=AB=56\).
-\(x=\frac{25(-36)+39(20)+56(0)}{120}=\frac{-120}{120}=-1\).
-\(y=\frac{25(7)+39(7)+56(-8)}{120}=\frac{0}{120}=0\).
-The incentre is \((-1,0)\).
-end
+exq: JM201901101P66 | Incentre of a right triangle
 
 For a right triangle with the right angle at the origin and legs \(p,q\) along the positive axes, the inscribed circle touches both axes. So the incentre is \((r,r)\) with \(r=\frac{p+q-\sqrt{p^2+q^2}}{2}\).
 
@@ -229,39 +197,22 @@ The perpendicular bisectors of the sides meet at the **circumcentre** \(O\). It 
 
 fig: l3c | The perpendicular bisectors of the sides meet at \(O\), and \(OA=OB=OC=R\).
 
-ex: Finding a circumcentre
-Find the circumcentre and circumradius of the triangle \(A(2,1)\), \(B(5,2)\), \(C(3,4)\).
-sol:
-Let \(O=(x,y)\).
-\(OA^2=OB^2\): \(5-4x-2y=29-10x-4y\), so \(3x+y=12\).
-\(OA^2=OC^2\): \(5-4x-2y=25-6x-8y\), so \(x+3y=10\).
-Solving, \(x=\frac{13}{4}\) and \(y=\frac94\).
-\(R^2=\left(\frac54\right)^2+\left(\frac54\right)^2=\frac{25}{8}\), so \(R=\frac{5}{2\sqrt2}\).
-end
+exq: JM20230408198 | Circumcentre from the three sides
 
 ## The orthocentre
 An **altitude** is the perpendicular from a vertex to the opposite side. The three altitudes meet at the **orthocentre** \(H\). Two altitudes are enough to find it.
 
 fig: l3d | Two altitudes are enough to find the orthocentre \(H\).
 
-ex: Finding an orthocentre
-Find the orthocentre of the triangle \(A(0,0)\), \(B(5,0)\), \(C(2,3)\).
-sol:
-\(AB\) is along the \(x\)-axis, so the altitude from \(C\) is \(x=2\).
-The slope of \(BC\) is \(\frac{3-0}{2-5}=-1\), so the altitude from \(A\) has slope 1 and is \(y=x\).
-They meet at \(H=(2,2)\).
+trick: Look for a right angle first
+Check the slopes of the sides before you start. In a right triangle nothing has to be calculated: the **orthocentre** is the vertex with the right angle, and the **circumcentre** is the midpoint of the hypotenuse.
 end
+
+exq: JM20200903294 | Finding an orthocentre
 
 The four points \(A,B,C,H\) are equal partners. In triangle \(HBC\), the altitude from \(B\) is perpendicular to \(HC\), so it is the line \(BA\). In the same way the altitude from \(C\) is \(CA\). These meet at \(A\). So **\(A\) is the orthocentre of triangle \(HBC\)**. If two vertices and the orthocentre are given, the third vertex is the orthocentre of the triangle formed by the three given points.
 
-ex: Third vertex from the orthocentre
-Two vertices of a triangle are \(B(1,0)\) and \(C(5,2)\), and the orthocentre is \(H(3,2)\). Find the vertex \(A\).
-sol:
-\(AC\) is perpendicular to \(BH\). The slope of \(BH\) is 1, so \(AC\) is \(y-2=-(x-5)\), that is, \(x+y=7\).
-\(AB\) is perpendicular to \(CH\). The line \(CH\) is horizontal, so \(AB\) is the vertical line \(x=1\).
-So \(A=(1,6)\).
-Check: the slope of \(AH\) is \(\frac{6-2}{1-3}=-2\) and the slope of \(BC\) is \(\frac12\). Their product is \(-1\).
-end
+exq: AIEEE201205120P28 | Third vertex from the orthocentre
 
 ## The Euler line
 Put the origin at the circumcentre. Then \(A,B,C\) are at the same distance \(R\) from the origin. Consider the point \(S(x_1+x_2+x_3,\ y_1+y_2+y_3)\). The direction of \(AS\) is \((x_2+x_3,\ y_2+y_3)\) and the direction of \(BC\) is \((x_3-x_2,\ y_3-y_2)\). Multiply them:
@@ -276,18 +227,9 @@ end
 
 fig: l3e | \(G\) lies between \(H\) and \(O\), and \(HG=2\,GO\).
 
-ex: Centroid from two other centres
-The orthocentre of a triangle is \((-2,5)\) and its circumcentre is \((4,-1)\). Find the centroid.
-sol:
-\(G=\left(\frac{-2+2\cdot4}{3},\frac{5+2(-1)}{3}\right)=(2,1)\).
-end
+exq: JM201804080P22 | Using the Euler line
 
-ex: Vertices at equal distances from the origin
-Find the orthocentre of the triangle with vertices \((3,4)\), \((-4,3)\) and \((0,-5)\).
-sol:
-Each vertex is at distance 5 from the origin, so the origin is the circumcentre.
-The orthocentre is the sum of the vertices: \((3-4+0,\ 4+3-5)=(-1,2)\).
-end
+exq: JM20250122221 | Vertices at equal distances from the origin
 
 ## Special triangles
 Look for a special triangle before you start a calculation.
@@ -296,13 +238,7 @@ Look for a special triangle before you start a calculation.
 - **Isosceles triangle**: all four centres lie on the axis of symmetry.
 - **Equilateral triangle**: all four centres are the same point. If this point is at a distance \(d\) from a side, then the inradius is \(d\), the circumradius is \(2d\) and the height is \(3d\).
 
-ex: Equilateral triangle from its centre
-The centroid of an equilateral triangle is \((1,1)\) and one side is along \(3x+4y+3=0\). Find its area.
-sol:
-The distance of \((1,1)\) from the side is \(\frac{|3+4+3|}{5}=2\). So the inradius is 2 and the height is 6.
-If the side is \(s\), then \(\frac{\sqrt3}{2}s=6\), so \(s=4\sqrt3\).
-The area is \(\frac12\times4\sqrt3\times6=12\sqrt3\) square units.
-end
+exq: JM20260405111 | Equilateral triangle: all centres are one point
 
 note: Which centre is always inside?
 The centroid and the incentre are always inside the triangle. In an obtuse triangle, the circumcentre and the orthocentre are both outside it.
@@ -349,14 +285,11 @@ The method is always the same:
 
 We use \((h,k)\) and not \((x,y)\) at the start because \(x\) and \(y\) may already appear in the equations of given lines.
 
-ex: Equal distances from two points
-Find the locus of a point that is equidistant from \(A(1,3)\) and \(B(5,1)\).
-sol:
-Let the point be \(P(h,k)\). The condition is \(PA^2=PB^2\):
-\((h-1)^2+(k-3)^2=(h-5)^2+(k-1)^2\).
-Simplify: \(-2h-6k+10=-10h-2k+26\), so \(8h-4k=16\) and \(2h-k=4\).
-The locus is \(2x-y-4=0\).
+trick: Test the options with one easy position
+Take one position of the moving point that is easy to find, and put its coordinates in the options. Usually only one option is left. This is also a quick check of your own answer.
 end
+
+exq: NDA20250914058 | Equal distances from two points
 
 This line is the **perpendicular bisector** of \(AB\).
 
@@ -365,13 +298,7 @@ fig: l4a | Every point \(P\) of the perpendicular bisector satisfies \(PA=PB\).
 ## Conditions on distances
 If the ratio \(PA:PB\) is a constant different from 1, the square terms do not cancel, and the locus is a circle.
 
-ex: A fixed ratio of distances
-\(A\) is \((-3,0)\) and \(B\) is \((3,0)\). Find the locus of \(P\) if \(PA=2\,PB\).
-sol:
-\((h+3)^2+k^2=4\left[(h-3)^2+k^2\right]\).
-Simplify: \(3h^2+3k^2-30h+27=0\), so \(h^2+k^2-10h+9=0\).
-The locus is \(x^2+y^2-10x+9=0\), the circle with centre \((5,0)\) and radius 4.
-end
+exq: JM20240406274 | A fixed ratio of distances
 
 fig: l4b | The point \(P\) with \(PA=2\,PB\) moves on a circle. It cuts the line \(AB\) at \((1,0)\) and \((9,0)\).
 
@@ -380,25 +307,12 @@ If \(\angle APB=90^\circ\), then \(P\) moves on the circle with \(AB\) as diamet
 ## A triangle with a fixed area
 Let \(A\) and \(B\) be fixed, and let the area of \(PAB\) stay the same. The base \(AB\) is fixed, so the height is fixed too. The point \(P\) stays at a constant distance from the line \(AB\). The locus is a **pair of lines parallel to \(AB\)**, one on each side.
 
-ex: Fixed area
-\(A\) is \((1,1)\) and \(B\) is \((4,5)\). Find the locus of \(P\) if the area of triangle \(PAB\) is 10.
-sol:
-\(\frac12|(4-1)(k-1)-(h-1)(5-1)|=10\), so \(|3k-4h+1|=20\).
-So \(4h-3k-1=20\) or \(4h-3k-1=-20\).
-The locus is the pair of lines \(4x-3y=21\) and \(4x-3y=-19\).
-end
+exq: JM20240405276 | A triangle with a fixed area
 
 ## A point that depends on another moving point
 Often \(P\) is tied to a second moving point \(Q\). Write the coordinates of \(Q\) in terms of \(h,k\), and put them in the equation that \(Q\) satisfies.
 
-ex: Centroid with one moving vertex
-\(A\) is \((2,3)\) and \(B\) is \((-4,1)\). The vertex \(C\) moves on the line \(x+2y=5\). Find the locus of the centroid of \(ABC\).
-sol:
-Let the centroid be \((h,k)\) and \(C=(x_3,y_3)\).
-\(3h=2-4+x_3\) and \(3k=3+1+y_3\), so \(C=(3h+2,\ 3k-4)\).
-\(C\) is on \(x+2y=5\): \((3h+2)+2(3k-4)=5\), so \(3h+6k=11\).
-The locus is \(3x+6y=11\), a line parallel to the path of \(C\).
-end
+exq: JM201901101P64 | Centroid with one moving vertex
 
 ## Rods and ladders
 A rod \(AB\) of fixed length slides with \(A\) on the \(x\)-axis and \(B\) on the \(y\)-axis. Take \(A(a,0)\) and \(B(0,b)\). There are two unknowns, \(a\) and \(b\), tied by \(a^2+b^2=(\text{length})^2\).
@@ -407,45 +321,25 @@ fig: l4c | The midpoint \(M\) of a sliding rod stays at a distance of half the r
 
 If \(M(h,k)\) is the midpoint, then \(a=2h\) and \(b=2k\). For a rod of length \(\ell\), \(4h^2+4k^2=\ell^2\). So the midpoint moves on the circle \(x^2+y^2=\frac{\ell^2}{4}\).
 
-ex: Another point of the rod
-A rod \(AB\) of length 6 slides with \(A\) on the \(x\)-axis and \(B\) on the \(y\)-axis. Find the locus of the point \(P\) that divides \(AB\) in the ratio \(1:2\).
-sol:
-Take \(A(a,0)\) and \(B(0,b)\) with \(a^2+b^2=36\).
-\(P=\left(\frac{2a}{3},\frac b3\right)=(h,k)\), so \(a=\frac{3h}{2}\) and \(b=3k\).
-\(\frac{9h^2}{4}+9k^2=36\), so \(h^2+4k^2=16\).
-The locus is \(x^2+4y^2=16\).
-end
+exq: JM20230412194 | Midpoints of the segments between the axes
 
 ## A variable line through a fixed point
 Let a variable line through a fixed point meet the axes at \(A(a,0)\) and \(B(0,b)\). Its equation is \(\frac xa+\frac yb=1\). The fixed point gives one relation between \(a\) and \(b\). Write \(a\) and \(b\) in terms of \(h,k\) and use that relation.
 
 fig: l4d | \(A\) and \(B\) move as the line turns about \(F\). \(P\) is the fourth vertex of the rectangle \(OAPB\).
 
-ex: Fourth vertex of a rectangle
-A variable line through \((2,3)\) meets the axes at \(A\) and \(B\). Find the locus of the point \(P\) for which \(OAPB\) is a rectangle.
-sol:
-If \(A=(a,0)\) and \(B=(0,b)\), then \(P=(a,b)=(h,k)\).
-The line \(\frac xa+\frac yb=1\) passes through \((2,3)\), so \(\frac2h+\frac3k=1\).
-Multiply by \(hk\): \(2k+3h=hk\).
-The locus is \(3x+2y=xy\).
-end
+exq: JM201804080P78 | Fourth vertex of a rectangle
 
 ## Removing an angle
 If the unknown is an angle, use \(\sin^2\theta+\cos^2\theta=1\). Solve for \(\sin\theta\) and \(\cos\theta\), or square and add.
 
-ex: Square and add
-Find the locus of the point of intersection of \(x\cos\theta+y\sin\theta=3\) and \(x\sin\theta-y\cos\theta=4\) as \(\theta\) changes.
-sol:
-The point \((h,k)\) satisfies both equations. Square them and add:
-\(h^2(\cos^2\theta+\sin^2\theta)+k^2(\sin^2\theta+\cos^2\theta)=9+16\). The product terms cancel.
-The locus is \(x^2+y^2=25\).
-end
+exq: AIEEE200305110P94 | Square and add to remove \(t\)
 
 note: Does the point take every position?
 The algebra gives a curve, but the point may cover only a part of it. If \(h=\sin^2\theta\) and \(k=\cos^2\theta\), then \(h+k=1\), but the locus is only the segment from \((1,0)\) to \((0,1)\). Always check the range of the parameter.
 end
 
-## Shifting the origin
+## Shifting the origin {adv}
 Sometimes a new origin makes an equation much simpler. Move the origin to \((\alpha,\beta)\) and keep the axes parallel to the old ones. If a point has old coordinates \((x,y)\) and new coordinates \((X,Y)\), then
 \[x=X+\alpha,\qquad y=Y+\beta.\]
 Distances, angles, areas and slopes do not change.
@@ -476,6 +370,14 @@ Find the locus of a point whose distance from the \(x\)-axis is twice its distan
 \(Q\) moves on the line \(3x-y=6\). Find the locus of the midpoint of \(OQ\), where \(O\) is the origin. || \(3x-y=3\)
 Find the locus of the point \((1+2\cos\theta,\ 3+2\sin\theta)\). || \((x-1)^2+(y-3)^2=4\)
 The line \(\frac xa+\frac yb=1\) moves so that \(\frac1a+\frac1b=\frac12\). Find the locus of the midpoint of the part between the axes. || \(x+y=xy\)
+end
+
+own:
+L2 | \(A\) is \((2,3)\) and \(B\) is \((-4,1)\). The vertex \(C\) moves on the line \(x+2y=5\). Find the locus of the centroid of triangle \(ABC\). || \(3x+6y=11\)
+L2 | A rod \(AB\) of length 6 slides with \(A\) on the \(x\)-axis and \(B\) on the \(y\)-axis. Find the locus of the point that divides \(AB\) in the ratio \(1:2\). || \(x^2+4y^2=16\)
+L2 | \(A\) is \((1,1)\) and \(B\) is \((4,5)\). Find the locus of \(P\) if the area of triangle \(PAB\) is 10. || \(4x-3y=21\) and \(4x-3y=-19\)
+L3 | Find the locus of the point of intersection of \(x\cos\theta+y\sin\theta=3\) and \(x\sin\theta-y\cos\theta=4\) as \(\theta\) changes. || \(x^2+y^2=25\)
+L3 | A variable line through \((2,3)\) meets the axes at \(A\) and \(B\). Find the locus of the point \(P\) for which \(OAPB\) is a rectangle, where \(O\) is the origin. || \(3x+2y=xy\)
 end
 
 # 5 | Angle Between Lines
@@ -512,12 +414,7 @@ If \(\varphi\) is the acute angle between lines of slopes \(m_1\) and \(m_2\), t
 - The lines are perpendicular when \(m_1m_2=-1\), because then the denominator is zero.
 end
 
-ex: A direct use
-Find the acute angle between \(2x-y+3=0\) and \(x-3y+1=0\).
-sol:
-\(m_1=2\) and \(m_2=\frac13\).
-\(\tan\varphi=\left|\frac{2-\frac13}{1+\frac23}\right|=1\), so \(\varphi=45^\circ\).
-end
+exq: KCET20240418071 | Angle between a line and a join of two points
 
 ## Lines through a point at a given angle
 Through a given point, two lines make an angle \(\alpha\) with a given line of slope \(m_1\). Their slopes come from the two signs in
@@ -525,13 +422,7 @@ Through a given point, two lines make an angle \(\alpha\) with a given line of s
 
 fig: l5c | Two lines through \(P\) make the angle \(\alpha\) with the given line.
 
-ex: Two lines at \(45^\circ\)
-Find the lines through \((2,3)\) that make an angle of \(45^\circ\) with \(x-2y+4=0\).
-sol:
-\(m_1=\frac12\) and \(\tan45^\circ=1\).
-\(m=\frac{\frac12+1}{1-\frac12}=3\) or \(m=\frac{\frac12-1}{1+\frac12}=-\frac13\).
-The lines are \(y-3=3(x-2)\) and \(y-3=-\frac13(x-2)\), that is, \(3x-y-3=0\) and \(x+3y-11=0\).
-end
+exq: JM201504111P15 | Lines at \(60^\circ\) to a given line
 
 note: Do not lose the vertical line
 If the denominator \(1\mp m_1\tan\alpha\) is zero, the line is vertical. When you get only one slope from this formula, the second line is \(x=\text{constant}\).
@@ -550,30 +441,16 @@ If the inclination is a known angle, add and subtract angles as above. It is fas
 ## An angle of a triangle
 To find angle \(A\) of a triangle, use the slopes of \(AB\) and \(AC\). The formula with the modulus gives the acute angle between the lines. If the triangle may be obtuse at \(A\), check the sign of \((x_2-x_1)(x_3-x_1)+(y_2-y_1)(y_3-y_1)\). It is positive for an acute angle at \(A\), zero for a right angle and negative for an obtuse angle.
 
-ex: Angle of a triangle
-Find angle \(A\) of the triangle \(A(1,1)\), \(B(4,2)\), \(C(3,5)\).
-sol:
-The slope of \(AB\) is \(\frac13\) and the slope of \(AC\) is 2.
-\(\tan A=\frac{2-\frac13}{1+\frac23}=1\).
-\((4-1)(3-1)+(2-1)(5-1)=10>0\), so the angle is acute.
-\(A=45^\circ\).
-end
+exq: JM20240408291 | A segment that makes a given angle at the origin
 
 ## Lines equally inclined to two lines
 In an isosceles triangle, the base makes equal angles with the two equal sides. Let the sides have slopes \(m_1,m_2\) and the base slope \(m\). The base turns from one side in the opposite sense to the other, so
 \[\frac{m-m_1}{1+mm_1}=-\frac{m-m_2}{1+mm_2}.\]
 This is a quadratic in \(m\). Its roots are the slopes of two perpendicular directions, parallel to the two angle bisectors.
 
-ex: Third side of an isosceles triangle
-The equal sides of an isosceles triangle are along \(7x-y+3=0\) and \(x+y-3=0\). The third side passes through \((1,-10)\). Find its equation.
-sol:
-\(m_1=7\) and \(m_2=-1\), so \(\frac{m-7}{1+7m}=-\frac{m+1}{1-m}\).
-Cross multiply: \((m-7)(1-m)=-(m+1)(1+7m)\), which gives \(3m^2+8m-3=0\).
-So \(m=\frac13\) or \(m=-3\).
-The third side is \(x-3y-31=0\) or \(3x+y+7=0\).
-end
+exq: JM20250128206 | Third side of an isosceles triangle
 
-## A pair of lines through the origin
+## A pair of lines through the origin {adv}
 Multiply the equations \(y-m_1x=0\) and \(y-m_2x=0\). One equation of the second degree now stands for both lines. The general form is
 \[ax^2+2hxy+by^2=0.\]
 All its terms have degree 2, so it is called **homogeneous**. Divide by \(x^2\) and put \(m=\frac yx\): \(bm^2+2hm+a=0\). The slopes of the lines are the roots of this quadratic, so
@@ -594,15 +471,16 @@ A point \((x,y)\) of the bisector has \(\tan\theta=\frac yx\), so \(\tan2\theta=
 
 fig: l5d | The lines \(x^2-5xy+6y^2=0\) and their two bisectors (dashed), which are perpendicular.
 
-ex: Angle and bisectors
-For the pair \(x^2-5xy+6y^2=0\), find the lines, the acute angle between them, and the equation of the bisectors.
-sol:
-\((x-2y)(x-3y)=0\), so the lines are \(x=2y\) and \(x=3y\).
-Here \(a=1,\ h=-\frac52,\ b=6\). \(\tan\varphi=\frac{2\sqrt{\frac{25}{4}-6}}{7}=\frac17\).
-Bisectors: \(\frac{x^2-y^2}{1-6}=\frac{xy}{-5/2}\), so \(x^2-y^2=2xy\), that is, \(x^2-2xy-y^2=0\).
+trick: Do not separate the lines
+Read what you need from \(ax^2+2hxy+by^2=0\):
+- sum of the slopes \(=-\frac{2h}{b}\), product of the slopes \(=\frac ab\);
+- the lines are perpendicular if \(a+b=0\);
+- the lines are the same if \(h^2=ab\).
 end
 
-## The general equation of a pair of lines
+exq: JM20210725246 | Bisectors of a pair of lines
+
+## The general equation of a pair of lines {adv}
 The product of any two linear equations has the form \(ax^2+2hxy+by^2+2gx+2fy+c=0\). The opposite is not true: such an equation may also be a circle or another curve.
 
 thm: Condition for a pair of lines
@@ -619,7 +497,7 @@ Compare the coefficients of \(x\) and \(y\): \(p+2q=5\) and \(p+3q=7\). So \(q=2
 \(k=pq=2\). The lines are \(2x+3y+1=0\) and \(x+y+2=0\).
 end
 
-## Joining the origin to the points where a line cuts a curve
+## Joining the origin to the points where a line cuts a curve {adv}
 Let the line \(\ell x+my=1\) cut a curve of the second degree at \(A\) and \(B\). We want the pair of lines \(OA,OB\). Its equation must be homogeneous. Since \(\ell x+my=1\) at \(A\) and at \(B\), multiply every term of degree 1 by \((\ell x+my)\) and every constant by \((\ell x+my)^2\). The new equation is homogeneous and is still true at \(A\) and \(B\). So it is the pair \(OA,OB\). This is called **homogenisation**.
 
 ex: A chord that subtends a right angle
@@ -649,6 +527,15 @@ Find the acute angle between the lines \(x^2-4xy+y^2=0\). || \(60^\circ\)
 Find the angle \(B\) of the triangle \(A(2,1)\), \(B(1,0)\), \(C(1,4)\). || \(45^\circ\)
 end
 
+own:
+L2 | Find the lines through \((2,3)\) that make an angle of \(45^\circ\) with \(x-2y+4=0\). || \(3x-y=3\) and \(x+3y=11\)
+L2 | Find the angle \(A\) of the triangle \(A(1,1)\), \(B(4,2)\), \(C(3,5)\). || \(45^\circ\)
+L2 | Find the equation of the bisectors of the angles between the lines \(x^2-5xy+6y^2=0\). || \(x^2-2xy-y^2=0\)
+L3 | The equal sides of an isosceles triangle are along \(7x-y+3=0\) and \(x+y-3=0\). The third side passes through \((1,-10)\). Find its equation. || \(x-3y-31=0\) or \(3x+y+7=0\)
+L3 | The lines that join the origin to the common points of \(x+y=1\) and \(x^2+y^2=a\) are perpendicular. Find \(a\). || \(1\)
+L3 | For what value of \(k\) does \(2x^2+7xy+3y^2+8x+14y+k=0\) represent two lines? || \(8\)
+end
+
 # 6 | Parallel and Perpendicular Lines
 > Write lines parallel or perpendicular to a given line at sight.
 > Find perpendicular bisectors and altitudes.
@@ -672,43 +559,27 @@ The last form is safer than \(m_1m_2=-1\), because it is also true for horizonta
 
 It follows that every line parallel to \(ax+by+c=0\) is \(ax+by+k=0\), and every line perpendicular to it is \(bx-ay+k=0\). Exchange the coefficients and change one sign. The given point then fixes \(k\).
 
-ex: Two lines through a point
-Find the lines through \((3,-2)\) parallel and perpendicular to \(4x-3y+5=0\).
-sol:
-Parallel: \(4x-3y+k=0\). Put the point: \(12+6+k=0\), so \(k=-18\). The line is \(4x-3y-18=0\).
-Perpendicular: \(3x+4y+k=0\). Put the point: \(9-8+k=0\), so \(k=-1\). The line is \(3x+4y-1=0\).
+trick: Write the new line in one step
+Through \((x_1,y_1)\), the line parallel to \(ax+by+c=0\) is \(ax+by=ax_1+by_1\).
+The line perpendicular to it is \(bx-ay=bx_1-ay_1\).
+No slope is needed, and vertical lines cause no trouble.
 end
 
-ex: Unknown coordinate
-The line joining \((2,k)\) and \((5,3)\) is perpendicular to \(3x+y=7\). Find \(k\).
-sol:
-The slope of \(3x+y=7\) is \(-3\), so the other slope is \(\frac13\).
-\(\frac{3-k}{5-2}=\frac13\), so \(k=2\).
-end
+exq: KCET20230520080 | A perpendicular line through a point
+
+exq: KCET20220616074 | Unknown coordinate
 
 ## The perpendicular bisector
 The perpendicular bisector of \(AB\) passes through the midpoint of \(AB\) and is perpendicular to it. It is the line of all points equidistant from \(A\) and \(B\).
 
-ex: Perpendicular bisector
-Find the perpendicular bisector of the join of \((1,2)\) and \((5,-6)\).
-sol:
-The midpoint is \((3,-2)\). The slope of the segment is \(\frac{-8}{4}=-2\), so the bisector has slope \(\frac12\).
-\(y+2=\frac12(x-3)\), that is, \(x-2y-7=0\).
-end
+exq: JM20200904291 | Perpendicular bisector
 
 ## Parallelograms
 Opposite sides of a parallelogram are parallel, and the diagonals bisect each other. So if two sides and the centre are known, everything is known: each vertex goes to the opposite vertex through the centre.
 
 fig: l6b | The centre \(M\) is the midpoint of both diagonals.
 
-ex: Two sides and the centre
-Two sides of a parallelogram are along \(x-y+1=0\) and \(x+2y-5=0\), and its diagonals meet at \((4,3)\). Find the other two sides.
-sol:
-The two sides meet at \(A(1,2)\). The opposite vertex is \(C=(2\cdot4-1,\ 2\cdot3-2)=(7,4)\).
-The other sides pass through \(C\) and are parallel to the given sides.
-\(x-y+k=0\): \(7-4+k=0\), so \(x-y-3=0\).
-\(x+2y+k=0\): \(7+8+k=0\), so \(x+2y-15=0\).
-end
+exq: JM201901102P75 | Two sides and the meeting point of the diagonals
 
 Now find the area of a parallelogram from its sides. Let \(p_1,p_2\) be the distances between the pairs of opposite sides and \(\varphi\) the angle between adjacent sides. One side is \(\frac{p_1}{\sin\varphi}\), so the area is \(\frac{p_1p_2}{\sin\varphi}\). Put in the values of \(p_1,p_2\) and \(\sin\varphi\).
 
@@ -718,21 +589,11 @@ The parallelogram with sides \(a_1x+b_1y+c_1=0\), \(a_1x+b_1y+d_1=0\), \(a_2x+b_
 It is a rhombus when the two distances are equal, \(p_1=p_2\).
 end
 
-ex: Area from four sides
-Find the area of the parallelogram of the last example.
-sol:
-The sides are \(x-y+1=0,\ x-y-3=0\) and \(x+2y-5=0,\ x+2y-15=0\).
-Area \(=\left|\frac{(1+3)(-5+15)}{1\cdot2-1\cdot(-1)}\right|=\frac{40}{3}\) square units.
-end
+exq: IIT200104111Q30 | Area from four sides
 
 A line through the centre of a parallelogram (also of a rectangle, rhombus or square) divides it into two parts of **equal area**. So a line that halves the area must pass through the centre.
 
-ex: Halving a rectangle
-A line of slope 2 divides the rectangle formed by \(x=0\), \(x=4\), \(y=0\), \(y=2\) into two equal parts. Find the line.
-sol:
-The centre of the rectangle is \((2,1)\).
-The line is \(y-1=2(x-2)\), that is, \(2x-y-3=0\).
-end
+exq: JM20260123111 | A line that halves a rectangle
 
 ## Rhombus and square
 In a rhombus the diagonals are perpendicular bisectors of each other. In a square they are also equal.
@@ -741,34 +602,16 @@ A useful tool for squares is a turn through \(90^\circ\). If the segment from \(
 
 fig: l6c | Turning \((p,q)\) through \(90^\circ\) gives \((-q,p)\), so the next side of the square is known.
 
-ex: Square on a given side
-\(A(1,1)\) and \(B(4,2)\) are adjacent vertices of a square \(ABCD\). Find \(C\) and \(D\).
-sol:
-\(AB\) moves by \((3,1)\). A turn through \(90^\circ\) gives \((-1,3)\) or \((1,-3)\).
-First square: \(D=(1-1,1+3)=(0,4)\) and \(C=(4-1,2+3)=(3,5)\).
-Second square: \(D=(1+1,1-3)=(2,-2)\) and \(C=(4+1,2-3)=(5,-1)\).
-There is one square on each side of \(AB\).
-end
+exq: JM20210804229 | Square on a given side
 
-ex: Square on a given diagonal
-\(A(1,2)\) and \(C(5,8)\) are opposite vertices of a square. Find the other two vertices.
-sol:
-The centre is \((3,5)\). From the centre to \(C\) the move is \((2,3)\).
-Turn it through \(90^\circ\): \((-3,2)\) and \((3,-2)\).
-The other vertices are \((3-3,5+2)=(0,7)\) and \((3+3,5-2)=(6,3)\).
-end
+exq: JM201604030P71 | A rhombus and its diagonals
 
 ## Regions bounded by moduli
 The equation \(|x|+|y|=a\) (with \(a>0\)) is one line in each quadrant: \(x+y=a\) in the first, \(-x+y=a\) in the second, and so on. Together they form a square with diagonals \(2a\), so its area is \(\frac12(2a)(2a)=2a^2\).
 
 fig: l6d | \(|x|+|y|\le a\) is a square with vertices \((\pm a,0)\) and \((0,\pm a)\).
 
-ex: A square that is not at the origin
-Find the area of the region \(|x-1|+|y+2|\le3\).
-sol:
-This is the square \(|X|+|Y|\le3\) with its centre moved to \((1,-2)\). A shift does not change the area.
-Area \(=2\cdot3^2=18\) square units.
-end
+exq: JM201904101P54 | A region bounded by moduli
 
 note: Zero coefficients
 Do not write \(\frac{a_1}{a_2}\) when \(a_2=0\). For lines such as \(x=3\) and \(y=-1\), use \(a_1b_2-a_2b_1=0\) for parallel lines and \(a_1a_2+b_1b_2=0\) for perpendicular lines.
@@ -814,12 +657,7 @@ thm: Point-slope, two-point and slope-intercept forms
 - Vertical line: \(x=x_1\). Horizontal line: \(y=y_1\).
 end
 
-ex: From an inclination
-Find the line through \((2,-1)\) with inclination \(135^\circ\).
-sol:
-\(m=\tan135^\circ=-1\).
-\(y+1=-(x-2)\), that is, \(x+y-1=0\).
-end
+exq: JM201404060P74 | Slope from a median
 
 ## The intercept form
 Let the line meet the axes at \(A(a,0)\) and \(B(0,b)\), with \(a,b\neq0\). The two-point form becomes the following.
@@ -834,20 +672,15 @@ fig: l7a | The line cuts the axes at \((a,0)\) and \((0,b)\).
 If \(P(h,k)\) is the midpoint of the part of the line between the axes, then \(a=2h\) and \(b=2k\), and the line is
 \[\frac xh+\frac yk=2.\]
 
-ex: Part between the axes bisected at a point
-The part of a line between the axes is bisected at \((3,-2)\). Find the line.
-sol:
-\(\frac x3+\frac{y}{-2}=2\), that is, \(2x-3y=12\).
+trick: A point that divides the part between the axes
+Let \(P(h,k)\) divide \(AB\) in the ratio \(m:n\), with \(A\) on the \(x\)-axis and \(B\) on the \(y\)-axis. Then
+\[A=\left(\frac{(m+n)h}{n},\,0\right),\qquad B=\left(0,\,\frac{(m+n)k}{m}\right).\]
+If \(P\) is the midpoint, the intercepts are simply \(2h\) and \(2k\).
 end
 
-ex: Area with the axes
-A line through \((1,4)\) makes positive intercepts on the axes and forms with them a triangle of area 9. Find the line.
-sol:
-Let the intercepts be \(a,b\). Then \(ab=18\) and \(\frac1a+\frac4b=1\), that is, \(b+4a=ab=18\).
-So \(a(18-4a)=18\), or \(2a^2-9a+9=0\). This gives \(a=3\) or \(a=\frac32\).
-\(a=3,\ b=6\): \(2x+y=6\).
-\(a=\frac32,\ b=12\): \(8x+y=12\).
-end
+exq: JM201901122P59 | Part between the axes bisected at a point
+
+exq: AIEEE200405230P96 | Intercepts with a given sum
 
 note: Equal intercepts
 If a question says "equal intercepts", take \(a=b\), so the line is \(x+y=a\). If it says "intercepts equal in magnitude", take \(x-y=a\) as well. A line through the origin has both intercepts zero, and it must be checked separately. The intercept form cannot show it.
@@ -863,20 +696,9 @@ thm: Normal form
 To change \(ax+by+c=0\) to this form, take the constant to the right side, make it positive, and divide by \(\sqrt{a^2+b^2}\).
 end
 
-ex: Writing the normal form
-Write \(x-y+3\sqrt2=0\) in the normal form.
-sol:
-The constant must be positive on the right side: \(-x+y=3\sqrt2\).
-Divide by \(\sqrt2\): \(-\frac{1}{\sqrt2}x+\frac{1}{\sqrt2}y=3\).
-\(\cos\alpha=-\frac1{\sqrt2}\) and \(\sin\alpha=\frac1{\sqrt2}\), so \(\alpha=135^\circ\) and \(p=3\).
-The line is \(x\cos135^\circ+y\sin135^\circ=3\).
-end
+exq: NDA20250914061 | Writing the normal form
 
-ex: From the perpendicular
-The perpendicular from the origin to a line has length 4 and makes \(60^\circ\) with the positive \(x\)-axis. Find the line.
-sol:
-\(x\cos60^\circ+y\sin60^\circ=4\), that is, \(x+\sqrt3y=8\).
-end
+exq: JM20230130120 | From the perpendicular and an area
 
 ## The distance form
 Let a line through \(P(x_1,y_1)\) have the inclination \(\theta\). Move along it through a distance \(r\). The horizontal part of this move is \(r\cos\theta\) and the vertical part is \(r\sin\theta\).
@@ -890,32 +712,14 @@ end
 
 Use this form whenever a question speaks of a distance **measured along a line** or "parallel to a line". It gives the distance without finding the point of intersection.
 
-ex: Distance measured along a direction
-Find the distance of \((1,2)\) from the line \(2x+y=15\), measured parallel to a line of slope \(\frac34\).
-sol:
-\(\tan\theta=\frac34\), so \(\cos\theta=\frac45\) and \(\sin\theta=\frac35\).
-A point at distance \(r\) is \(\left(1+\frac{4r}{5},\ 2+\frac{3r}{5}\right)\).
-Put it in the line: \(2+\frac{8r}{5}+2+\frac{3r}{5}=15\), so \(\frac{11r}{5}=11\) and \(r=5\).
-The distance is 5. The point reached is \((5,5)\).
-end
+exq: JM20240131276 | Distance measured along a direction
 
-ex: Direction from a distance
-A line through \((2,1)\) meets \(x+y=5\) at a distance 2 from \((2,1)\). Find the line.
-sol:
-The point is \((2+2\cos\theta,\ 1+2\sin\theta)\). Put it in \(x+y=5\): \(\cos\theta+\sin\theta=1\).
-So \(\theta=0^\circ\) or \(\theta=90^\circ\).
-The lines are \(y=1\) and \(x=2\).
-end
+exq: JM201904091P55 | Direction from a distance
 
 ## Turning a line about one of its points
 When a line turns about a point \(P\), the point \(P\) stays and the inclination changes. Add the angle for an anticlockwise turn and subtract it for a clockwise turn.
 
-ex: A line that turns
-The line through \((3,0)\) with inclination \(60^\circ\) turns about this point through \(15^\circ\) anticlockwise. Find its new equation.
-sol:
-The new inclination is \(75^\circ\) and \(\tan75^\circ=2+\sqrt3\).
-The line is \(y=(2+\sqrt3)(x-3)\).
-end
+exq: JM20240130108 | A line that turns about a point
 
 ## Which form should I choose?
 - A point and a direction: point-slope form.
@@ -962,11 +766,11 @@ thm: Distance of a point from a line
 The distance of the origin is \(\frac{|c|}{\sqrt{a^2+b^2}}\).
 end
 
-ex: A direct use
-Find the distance of \((3,-1)\) from \(5x+12y-16=0\).
-sol:
-\(d=\frac{|15-12-16|}{\sqrt{25+144}}=\frac{13}{13}=1\).
+trick: Know these numbers
+\(\sqrt{a^2+b^2}\) is a whole number for \((3,4)\to5\), \((5,12)\to13\), \((8,15)\to17\) and \((7,24)\to25\). Questions use these pairs again and again.
 end
+
+exq: JM20240129280 | Distance of a point from a line
 
 Let a line have intercepts \(a\) and \(b\). Its distance \(p\) from the origin satisfies \(p=\frac{1}{\sqrt{\frac{1}{a^2}+\frac{1}{b^2}}}\), so
 \[\frac{1}{p^2}=\frac1{a^2}+\frac1{b^2}.\]
@@ -983,21 +787,11 @@ note: Make the coefficients equal first
 The formula needs the **same** \(a\) and \(b\) in both equations. For \(3x-4y+7=0\) and \(6x-8y-6=0\), first divide the second by 2.
 end
 
-ex: Parallel lines
-Find the distance between \(3x-4y+7=0\) and \(6x-8y-6=0\).
-sol:
-The second line is \(3x-4y-3=0\).
-\(d=\frac{|7+3|}{5}=2\).
-end
+exq: AIEEE201004250P85 | Distance between parallel lines
 
 The lines at a distance \(d\) from \(ax+by+c=0\) are \(ax+by+c\pm d\sqrt{a^2+b^2}=0\), one on each side.
 
-ex: Lines at a given distance from the origin
-Find the lines parallel to \(5x-12y+26=0\) at a distance 3 from the origin.
-sol:
-Let the line be \(5x-12y+k=0\). Then \(\frac{|k|}{13}=3\), so \(k=\pm39\).
-The lines are \(5x-12y+39=0\) and \(5x-12y-39=0\).
-end
+exq: JM201904102P103 | Lines at a given distance from the origin
 
 ## Lines through a point at a given distance from another point
 Let a line through \(P\) turn about \(P\). How far can it be from a point \(O\)? In the figure, \(OPN\) is a right triangle with hypotenuse \(OP\), so \(ON\le OP\).
@@ -1033,26 +827,13 @@ thm: Position of two points
 If \(b>0\), then \(L_P>0\) means that \(P\) is **above** the line.
 end
 
-ex: Same side or opposite sides?
-Are \((1,1)\) and \((-2,3)\) on the same side of \(2x-3y+4=0\)?
-sol:
-At \((1,1)\): \(2-3+4=3>0\).
-At \((-2,3)\): \(-4-9+4=-9<0\).
-The signs are opposite, so the points are on opposite sides.
-end
+exq: JM20200902295 | Two points on the same side
 
 A point is **inside a triangle** when, for each side, it lies on the same side of it as the opposite vertex. A sketch often decides the signs at once.
 
 fig: l9d | Points \((a,2)\) move on the line \(y=2\). They are inside the triangle between \(Q\) and \(R\).
 
-ex: A point inside a triangle
-For which values of \(a\) is \((a,2)\) inside the triangle formed by \(x-y+2=0\), \(x+y-6=0\) and \(y=1\)?
-sol:
-The vertices are \((2,4)\), \((-1,1)\) and \((5,1)\), so the point \((2,2)\) is inside.
-At \((2,2)\): \(x-y+2>0\), \(x+y-6<0\) and \(y>1\). The point \((a,2)\) must give the same signs.
-\(a-2+2>0\) gives \(a>0\). \(a+2-6<0\) gives \(a<4\). The third condition is true.
-So \(0<a<4\).
-end
+exq: JM20210804112 | A point inside a triangle
 
 ## Points of a line at a given distance from another line
 Take a general point of the first line with one parameter. The modulus gives two answers.
@@ -1069,12 +850,7 @@ end
 In an equilateral triangle of side \(s\) the height is \(\frac{\sqrt3}{2}s\). So if a vertex and the opposite side are given, the distance \(d\) between them is the height, and
 \[s=\frac{2d}{\sqrt3},\qquad \text{area}=\frac{d^2}{\sqrt3}.\]
 
-ex: Area from a vertex and a side
-One vertex of an equilateral triangle is \((2,3)\) and the opposite side is along \(x+y=1\). Find its area.
-sol:
-\(d=\frac{|2+3-1|}{\sqrt2}=2\sqrt2\).
-Area \(=\frac{d^2}{\sqrt3}=\frac{8}{\sqrt3}\) square units.
-end
+exq: JM20220626192 | Area from a vertex and a side
 
 sum:
 - Point to line: \(\frac{|ax_1+by_1+c|}{\sqrt{a^2+b^2}}\).
@@ -1093,6 +869,10 @@ Find the distance between \(5x+12y=9\) and \(10x+24y+8=0\). || \(1\)
 Find the lines parallel to \(3x+4y=5\) at a distance 2 from it. || \(3x+4y=15\) and \(3x+4y=-5\)
 A line has equal positive intercepts and is at a distance \(3\sqrt2\) from the origin. Find it. || \(x+y=6\)
 For which values of \(k\) are \((k,1)\) and \((0,0)\) on the same side of \(2x+y=5\)? || \(k<2\)
+end
+
+own:
+L2 | Find the distance between the parallel lines \(8x+15y=10\) and \(16x+30y+14=0\). || \(1\)
 end
 
 # 10 | Foot, Image and Reflection
@@ -1116,14 +896,12 @@ thm: Foot and image
 \[\text{Image: }\ \frac{h-x_1}{a}=\frac{k-y_1}{b}=-\frac{2(ax_1+by_1+c)}{a^2+b^2}.\]
 end
 
-ex: Foot and image together
-Find the foot of the perpendicular from \((2,3)\) to \(x+2y-3=0\) and the image of \((2,3)\) in this line.
-sol:
-\(ax_1+by_1+c=2+6-3=5\) and \(a^2+b^2=5\).
-Foot: \(\frac{h-2}{1}=\frac{k-3}{2}=-1\), so \(N=(1,1)\).
-Image: \(\frac{h-2}{1}=\frac{k-3}{2}=-2\), so \(P'=(0,-1)\).
-Check: the midpoint of \((2,3)\) and \((0,-1)\) is \((1,1)\).
+trick: One formula for the foot and for the image
+\[\frac{x-x_1}{a}=\frac{y-y_1}{b}=-k\cdot\frac{ax_1+by_1+c}{a^2+b^2}\]
+Take \(k=1\) for the **foot** and \(k=2\) for the **image**, because the foot is half way to the image.
 end
+
+exq: JM20210225139 | Image of a point
 
 For simple mirrors no formula is needed. The image of \((x,y)\) is
 
@@ -1149,13 +927,9 @@ fig: l10b | The reflected ray \(AQ\) seems to come from \(P'\), the image of \(P
 
 So join the image \(P'\) to the point \(Q\) that the reflected ray reaches. The line \(P'Q\) cuts the mirror at the point of reflection \(A\).
 
-ex: Reflection at the \(x\)-axis
-A ray from \(P(1,4)\) is reflected at the \(x\)-axis and passes through \(Q(7,2)\). Find the point of reflection and the length of the path.
-sol:
-The image of \(P\) in the \(x\)-axis is \(P'(1,-4)\).
-The slope of \(P'Q\) is \(\frac{2+4}{7-1}=1\), so \(P'Q\) is \(y=x-5\). It meets the \(x\)-axis at \(A(5,0)\).
-The path is \(PA+AQ=P'A+AQ=P'Q=\sqrt{36+36}=6\sqrt2\).
-end
+exq: JM20240409172 | Reflection at the \(x\)-axis
+exq: JM201604101P73 | Finding the incident ray
+
 
 For a ray that meets the \(x\)-axis, the reflected ray has the opposite slope and passes through the same point of the axis. So for the \(x\)-axis simply change \(y\) to \(-y\) in the equation.
 
@@ -1171,13 +945,7 @@ end
 
 fig: l10c | \(PA+AQ=P'A+AQ\), so the path is shortest when \(P',A,Q\) are in one line.
 
-ex: Greatest difference
-\(P\) is \((1,3)\) and \(Q\) is \((5,1)\). Find the point \(A\) of the \(x\)-axis for which \(|PA-QA|\) is greatest.
-sol:
-Both points are above the \(x\)-axis, so \(A\) is on the line \(PQ\).
-The slope of \(PQ\) is \(-\frac12\), so \(PQ\) is \(y-1=-\frac12(x-5)\). Put \(y=0\): \(x=7\).
-\(A=(7,0)\), and the greatest difference is \(PQ=\sqrt{16+4}=2\sqrt5\).
-end
+exq: JM20210901274 | Shortest path that touches the \(x\)-axis
 
 ## A line through a fixed point: least area and least sum
 Let a line through a fixed point \(F(h,k)\), \(h,k>0\), cut the positive axes at \(A(a,0)\) and \(B(0,b)\). Then \(\frac ha+\frac kb=1\).
@@ -1193,15 +961,10 @@ thm: Line through \((h,k)\) that cuts the positive axes
 - Least value of \(OA+OB\): \(\left(\sqrt h+\sqrt k\right)^2\), with \(a=h+\sqrt{hk}\) and \(b=k+\sqrt{hk}\).
 end
 
-ex: Both least values
-A line through \((2,8)\) cuts the positive axes at \(A\) and \(B\). Find the least area of \(OAB\) and the least value of \(OA+OB\).
-sol:
-Least area \(=2\cdot2\cdot8=32\), for the line \(\frac x4+\frac{y}{16}=1\).
-Least sum \(=\left(\sqrt2+2\sqrt2\right)^2=18\). Here \(\sqrt{hk}=4\), so \(a=6\) and \(b=12\).
-end
+exq: JM20240409171 | Least area with the axes
 
 note: The two lines are different
-The line of least area is not the line of least intercept sum. In the last example they are \(4x+y=16\) and \(2x+y=12\).
+The line of least area is not the line of least intercept sum. Through \((1,4)\), for example, they are \(4x+y=8\) and \(2x+y=6\).
 end
 
 ## A chain of transformations
@@ -1213,13 +976,7 @@ A question may move a point several times. Work step by step, in the given order
 
 The rotation formula comes from polar form. If \(x=r\cos\alpha\) and \(y=r\sin\alpha\), the new point is \((r\cos(\alpha+\theta),\ r\sin(\alpha+\theta))\). A turn through \(90^\circ\) gives \((-y,x)\).
 
-ex: Three steps
-The point \((4,2)\) is reflected in \(y=x\), then moved 1 unit in the positive direction of the \(x\)-axis, and then turned through \(90^\circ\) anticlockwise about the origin. Find its final position.
-sol:
-Reflection in \(y=x\): \((2,4)\).
-Translation: \((3,4)\).
-Rotation through \(90^\circ\): \((-4,3)\).
-end
+exq: JM202107272105 | Three steps
 
 To rotate about a point \(C\) that is not the origin, subtract \(C\), rotate, and add \(C\) again.
 
@@ -1248,7 +1005,7 @@ end
 > Write both angle bisectors, and choose the acute one or the one that contains the origin.
 > Use a bisector to find a side of a triangle.
 
-## All lines through the intersection of two lines
+## All lines through the intersection of two lines {star}
 Let \(L_1=0\) and \(L_2=0\) be two lines that meet at \(P\). Look at the equation \(L_1+\lambda L_2=0\). It is of the first degree, so it is a line. At \(P\) both \(L_1\) and \(L_2\) are zero, so \(P\) satisfies it for every \(\lambda\).
 
 fig: l13a | Each value of \(\lambda\) gives one line through \(P\).
@@ -1261,14 +1018,7 @@ end
 
 The advantage is that you do not have to find \(P\).
 
-ex: Choosing a line of the family
-Find the line through the intersection of \(x+y-3=0\) and \(2x-y-3=0\) that passes through \((0,5)\).
-sol:
-The family is \((x+y-3)+\lambda(2x-y-3)=0\).
-Put \((0,5)\): \(2-8\lambda=0\), so \(\lambda=\frac14\).
-\(4(x+y-3)+(2x-y-3)=0\) gives \(6x+3y-15=0\).
-The line is \(2x+y-5=0\).
-end
+exq: AIEEE200505080P97 | A line of the family parallel to an axis
 
 ## Three concurrent lines
 Three lines are **concurrent** if they pass through one point. Find the intersection of the two easiest lines and put it in the third.
@@ -1282,12 +1032,7 @@ note: The determinant can be zero without a common point
 The determinant is also zero when all three lines are parallel, or when two of them are the same line. So check that at least two of the lines really meet at one point.
 end
 
-ex: Finding a coefficient
-The lines \(x+2y-5=0\), \(3x-y-1=0\) and \(kx+3y-4=0\) are concurrent. Find \(k\).
-sol:
-The first two lines meet at \((1,2)\).
-Put it in the third: \(k+6-4=0\), so \(k=-2\).
-end
+exq: JM201404121P18 | Three concurrent lines
 
 Three different lines form **no triangle** in exactly these cases: they are concurrent, or at least two of them are parallel. A question that asks for all values of a parameter for which no triangle is formed needs all the cases.
 
@@ -1300,30 +1045,24 @@ Parallel to the second: \(\frac21=\frac{k}{-1}\), so \(k=-2\).
 So \(k=3,\ 2\) or \(-2\).
 end
 
-## Finding the fixed point of a family
+## Finding the fixed point of a family {star}
 Suppose the coefficients of a line are not fixed but are tied by one linear relation. Then all these lines pass through one fixed point. There are two ways to see it.
 
 **A relation between \(a,b,c\).** Compare the relation with \(ax+by+c=0\), after making the coefficient of \(c\) equal to 1.
 
-ex: Coefficients in A.P.
-If \(a,b,c\) are in A.P., show that the line \(ax+by+c=0\) passes through a fixed point.
-sol:
-\(2b=a+c\), so \(a-2b+c=0\).
-Compare with \(ax+by+c=0\): it is satisfied by \(x=1,\ y=-2\).
-All these lines pass through \((1,-2)\).
+trick: Read the fixed point from the relation
+If \(pa+qb+rc=0\) for all lines \(ax+by+c=0\) of the family, divide by \(r\):
+\[a\cdot\frac pr+b\cdot\frac qr+c=0.\]
+So every line passes through \(\left(\frac pr,\frac qr\right)\).
 end
+
+exq: NDA20210418059 | Coefficients in A.P.
 
 **A parameter in the equation.** Collect the terms with the parameter and the terms without it. The line then has the form \(L_1+\lambda L_2=0\), and the fixed point is the intersection of \(L_1=0\) and \(L_2=0\).
 
-ex: One parameter
-Through which fixed point do all the lines \((1+2k)x+(1-k)y=5+k\) pass?
-sol:
-\((x+y-5)+k(2x-y-1)=0\).
-Solve \(x+y=5\) and \(2x-y=1\): \(x=2,\ y=3\).
-The fixed point is \((2,3)\).
-end
+exq: JM201901091P76 | A linear condition gives a fixed point
 
-## The bisectors of the angles between two lines
+## The bisectors of the angles between two lines {star}
 A point is on a bisector of the angle between two lines exactly when it is at **equal distances** from both lines. This gives both bisectors at once.
 
 thm: Angle bisectors
@@ -1352,32 +1091,21 @@ With \(-\): \(39x-52y+91=60x+25y-10\), so \(21x+77y-101=0\).
 So \(11x-3y+9=0\) bisects the acute angle, and it also bisects the angle that contains the origin.
 end
 
-## The bisector of an angle of a triangle
+## The bisector of an angle of a triangle {star}
 The internal bisector of angle \(A\) meets \(BC\) at a point \(D\) with \(BD:DC=AB:AC\). Find \(D\) by the section formula and join it to \(A\).
 
-ex: Internal bisector from three vertices
-Find the internal bisector of angle \(A\) of the triangle \(A(1,1)\), \(B(4,5)\), \(C(6,13)\).
-sol:
-\(AB=\sqrt{9+16}=5\) and \(AC=\sqrt{25+144}=13\). So \(BD:DC=5:13\).
-\(D=\left(\frac{5\cdot6+13\cdot4}{18},\frac{5\cdot13+13\cdot5}{18}\right)=\left(\frac{41}{9},\frac{65}{9}\right)\).
-The slope of \(AD\) is \(\frac{65/9-1}{41/9-1}=\frac{56}{32}=\frac74\).
-The bisector is \(y-1=\frac74(x-1)\), that is, \(7x-4y-3=0\).
-end
+exq: JM20260124112 | Internal bisector from three vertices
 
-You can check the direction in another way. Add the unit moves along \(AB\) and \(AC\): \(\left(\frac35,\frac45\right)+\left(\frac{5}{13},\frac{12}{13}\right)=\left(\frac{64}{65},\frac{112}{65}\right)\). Its slope is \(\frac{112}{64}=\frac74\).
+trick: Add the unit vectors
+Divide \(AB\) and \(AC\) by their lengths and add. The sum points along the internal bisector of the angle \(A\). If \(AB=(3,4)\) and \(AC=(5,12)\), then \(\left(\frac35,\frac45\right)+\left(\frac{5}{13},\frac{12}{13}\right)=\left(\frac{64}{65},\frac{112}{65}\right)\), so the slope of the bisector is \(\frac74\).
+end
 
 ## A bisector is a mirror
 The two sides of an angle are images of each other in its bisector. So if a bisector through \(B\) is known, the image of \(A\) in it lies on the line \(BC\). This is the key to questions that give bisectors and ask for a side.
 
 fig: l13c | The image of \(A\) in the bisector of \(B\), and its image in the bisector of \(C\), both lie on \(BC\).
 
-ex: A side from two bisectors
-In triangle \(ABC\), \(A\) is \((3,-1)\). The internal bisectors of the angles \(B\) and \(C\) are \(x=0\) and \(y=x\). Find the side \(BC\).
-sol:
-The image of \(A\) in \(x=0\) is \((-3,-1)\). The image of \(A\) in \(y=x\) is \((-1,3)\). Both are on \(BC\).
-The slope of \(BC\) is \(\frac{3+1}{-1+3}=2\).
-\(BC\) is \(y-3=2(x+1)\), that is, \(2x-y+5=0\).
-end
+exq: JM20240129183 | A bisector as a mirror
 
 If a **median** or an **altitude** is given in place of a bisector, use its own property: the midpoint of a side lies on the median, and a side is perpendicular to its altitude.
 
@@ -1398,4 +1126,14 @@ Find \(k\) if \(2x-3y=7\), \(3x-4y=10\) and \(kx+y=1\) are concurrent. || \(k=1\
 If \(2a+3b+c=0\), through which fixed point does \(ax+by+c=0\) always pass? || \((2,3)\)
 Find the bisectors of the angles between \(x+y=2\) and \(x-y=0\). || \(x=1\) and \(y=1\)
 Find the bisector of the acute angle between \(4x+3y+5=0\) and \(3x+4y+2=0\). || \(x-y+3=0\) bisects one angle and \(x+y+1=0\) the other; the acute one is \(x+y+1=0\)
+end
+
+own:
+L2 | Through which fixed point do all the lines \((1+2k)x+(1-k)y=5+k\) pass? || \((2,3)\)
+L2 | The lines \(x+2y-5=0\), \(3x-y-1=0\) and \(kx+3y-4=0\) are concurrent. Find \(k\). || \(-2\)
+L3 | Find the internal bisector of the angle \(A\) of the triangle \(A(1,1)\), \(B(4,5)\), \(C(6,13)\). || \(7x-4y-3=0\)
+L3 | In triangle \(ABC\), \(A\) is \((3,-1)\). The internal bisectors of the angles \(B\) and \(C\) are \(x=0\) and \(y=x\). Find the side \(BC\). || \(2x-y+5=0\)
+L2 | Find the line through the intersection of \(2x+3y=5\) and \(x-y=0\) that is perpendicular to \(3x-4y=7\). || \(4x+3y=7\)
+L2 | If \(3a+2b+4c=0\), through which fixed point does the line \(ax+by+c=0\) always pass? || \(\left(\frac34,\frac12\right)\)
+L2 | Find the bisectors of the angles between \(3x-4y+7=0\) and \(12x+5y-2=0\). || \(21x+77y-101=0\) and \(11x-3y+9=0\)
 end

@@ -11,7 +11,7 @@ Previous year questions and papers with full solutions, practice questions, DPPs
 
 | Feature | What it gives you |
 |---|---|
-| **Learn** | Lecture-wise class notes with figures, solved examples and real JEE questions. First chapter: Circle |
+| **Learn** | Lecture-wise class notes with figures, solved examples from past papers, a PDF of every lecture and a DPP of 20 questions with answer key. Ready: Straight Lines, Circle, Conic Sections |
 | **PYQs** | 13,600+ previous year questions of 10 exams, 2000 to 2026, chapterwise and topicwise, each with its answer and full solution |
 | **Past papers** | 373 whole papers with answer keys and free PDFs: JEE Main, JEE Advanced, IIT-JEE, AIEEE, CBSE Class 12, ISC Class 12, CUET-UG, KCET, NDA, IAT and IIT JAM |
 | **Non-PYQs** | 10,000+ practice questions from books and sheets, by chapter, subtopic and level (L1 easy, L2 medium, L3 hard) |

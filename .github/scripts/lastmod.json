@@ -1816,7 +1816,7 @@
 "2026-12-30"
 ],
 "learn": [
-"96f9a5b20b27",
+"05498e53d468",
 "2026-12-30"
 ],
 "learn/jee-advanced": [
@@ -1828,151 +1828,163 @@
 "2026-12-30"
 ],
 "learn/jee/circle": [
-"2e4505a2d1a4",
+"23d6167b103d",
+"2026-12-30"
+],
+"learn/jee/circle/centre-and-radius": [
+"a6ff727ccf67",
 "2026-12-30"
 ],
 "learn/jee/circle/chord-of-contact": [
-"b39b222c6230",
+"4611b18d0f53",
 "2026-12-30"
 ],
 "learn/jee/circle/chord-with-a-given-midpoint": [
-"2a95c83b48ac",
+"0006f337a752",
 "2026-12-30"
 ],
 "learn/jee/circle/circle-through-given-points": [
-"d3ad26928b22",
+"d0590003a4b1",
 "2026-12-30"
 ],
 "learn/jee/circle/circle-touching-given-lines": [
-"c8a2f06c4389",
+"37dfa0b3ca21",
 "2026-12-30"
 ],
 "learn/jee/circle/circles-touching-the-axes": [
-"e3ca63fb3815",
+"9827ad8a7f2f",
 "2026-12-30"
 ],
 "learn/jee/circle/common-chord-and-family-of-circles": [
-"a1f3409f09b8",
+"374ea7c85f55",
 "2026-12-30"
 ],
 "learn/jee/circle/line-and-circle": [
-"56d48f9301d6",
+"0081cc394de1",
 "2026-12-30"
 ],
 "learn/jee/circle/locus-problems-on-circles": [
-"0a1e62a3e666",
+"528c0568e0e2",
 "2026-12-30"
 ],
 "learn/jee/circle/position-of-a-point": [
-"bc09cb57a38e",
+"7e622f042f8c",
 "2026-12-30"
 ],
 "learn/jee/circle/tangents-and-normals": [
-"4635389fa0ef",
+"4e061bf5f74c",
 "2026-12-30"
 ],
 "learn/jee/circle/two-circles-and-common-tangents": [
-"b2a7053c6e2d",
+"533e222e5d53",
 "2026-12-30"
 ],
 "learn/jee/conic-sections": [
-"77f0a40026c9",
+"1eb7f8df869b",
 "2026-12-30"
 ],
 "learn/jee/conic-sections/area-and-maximum-minimum": [
-"94cf45b4d3c3",
+"2ef8e42e40bc",
 "2026-12-30"
 ],
 "learn/jee/conic-sections/common-tangents": [
-"7cbf8d15de85",
+"5c951f2d65c8",
 "2026-12-30"
 ],
 "learn/jee/conic-sections/ellipse-chords": [
-"70c5924d3b53",
+"938a7c0ae579",
 "2026-12-30"
 ],
 "learn/jee/conic-sections/ellipse-eccentricity-and-foci": [
-"00be36a4462e",
+"57684580e18f",
 "2026-12-30"
 ],
 "learn/jee/conic-sections/ellipse-focal-distances": [
-"58f60ab254ad",
+"e7b8bb9af306",
 "2026-12-30"
 ],
 "learn/jee/conic-sections/ellipse-tangents-and-normals": [
-"b7dee15bc4b5",
+"5cd50348156c",
 "2026-12-30"
 ],
 "learn/jee/conic-sections/hyperbola-chords": [
-"4633db6bc8d2",
+"85a3a9c0c039",
 "2026-12-30"
 ],
 "learn/jee/conic-sections/hyperbola-eccentricity-and-foci": [
-"599c9c816b3e",
+"c17e35a915ad",
 "2026-12-30"
 ],
 "learn/jee/conic-sections/hyperbola-tangents-and-asymptotes": [
-"f058cbfe27da",
+"370033aca4c1",
 "2026-12-30"
 ],
 "learn/jee/conic-sections/locus-problems-on-conics": [
-"9a900fa67aad",
+"179298fbd8ad",
 "2026-12-30"
 ],
 "learn/jee/conic-sections/parabola-chords": [
-"5c5ab7376dd2",
+"12b489839908",
 "2026-12-30"
 ],
 "learn/jee/conic-sections/parabola-focal-chord": [
-"1819572a2739",
+"05601c3c30d9",
 "2026-12-30"
 ],
 "learn/jee/conic-sections/parabola-normals": [
-"00c935fa02c6",
+"0d6edd94fa63",
 "2026-12-30"
 ],
 "learn/jee/conic-sections/parabola-tangents": [
-"f6d4237d4222",
+"853bb35c5e1a",
+"2026-12-30"
+],
+"learn/jee/conic-sections/parabola-vertex-focus-and-directrix": [
+"bfc1260090e8",
 "2026-12-30"
 ],
 "learn/jee/conic-sections/two-conics-together": [
-"76aa2a09cdd8",
+"1b9d3c90f3bd",
 "2026-12-30"
 ],
 "learn/jee/straight-lines": [
-"9cb61fbc17b3",
+"966b5674a506",
 "2026-12-30"
 ],
 "learn/jee/straight-lines/angle-between-lines": [
-"ba3fc87c34a6",
+"3176bdd96e6c",
 "2026-12-30"
 ],
 "learn/jee/straight-lines/centres-of-a-triangle": [
-"a4949d777552",
+"96c93e435075",
 "2026-12-30"
 ],
 "learn/jee/straight-lines/concurrent-lines-and-angle-bisectors": [
-"1814040a13d1",
+"deee619e7bda",
 "2026-12-30"
 ],
 "learn/jee/straight-lines/distance-from-a-line": [
-"6b582ce3dec1",
+"6221e7a866d6",
+"2026-12-30"
+],
+"learn/jee/straight-lines/distance-section-formula-and-area": [
+"0028905abe11",
 "2026-12-30"
 ],
 "learn/jee/straight-lines/foot-image-and-reflection": [
-"8f8a434c69f3",
+"e3f204aac1d3",
 "2026-12-30"
 ],
 "learn/jee/straight-lines/forms-of-a-line": [
-"7390d1384561",
+"c8153dd3d828",
 "2026-12-30"
 ],
 "learn/jee/straight-lines/locus-of-a-point": [
-"247169dc71f9",
+"44b3ac12b108",
 "2026-12-30"
 ],
 "learn/jee/straight-lines/parallel-and-perpendicular-lines": [
-"f46924d6e718",
+"34ce6de3f8bb",
 "2026-12-30"
 ],
 "marking-scheme": [

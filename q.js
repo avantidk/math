@@ -143,7 +143,7 @@
   function go() {
     if (document.querySelector('.pq-sheet')) { if (!PQ) { PQ = 1; paper(); } return; }
     widget(); brk(document);
-    if (window.renderMathInElement) document.querySelectorAll('.qp-q,.qp-s,.qp-opt,.qp-ans,.qp-wl li,.qp-simg li,.ch-top li,.ln-aim,.ln-toc,.ln-art>h2,.ln-art>p,.ln-art>ul,.ln-art>ol,.ln-eq,.ln-b,.ln-fig figcaption').forEach(function (e) {
+    if (window.renderMathInElement) document.querySelectorAll('.qp-q,.qp-s,.qp-opt,.qp-ans,.qp-wl li,.qp-simg li,.ch-top li,.ln-toc,.ln-art>h2,.ln-art>p,.ln-lc li,.ln-part>p,.ln-art>ul,.ln-art>ol,.ln-eq,.ln-b,.ln-fig figcaption').forEach(function (e) {
       try { window.renderMathInElement(e, { delimiters: [{ left: '\\[', right: '\\]', display: true }, { left: '\\(', right: '\\)', display: false }], throwOnError: false, strict: 'ignore', trust: false }); } catch (x) { /* the TeX text stays readable */ }
     });
     if (window.AvantiOpts) window.AvantiOpts.layoutAll(document);
