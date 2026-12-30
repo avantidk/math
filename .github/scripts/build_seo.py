@@ -356,7 +356,7 @@ def header(depth, up=None):
                  + '</div></div>')
     dash = f'<a class="sh-dash" href="{up}dashboard">{grid_ico}<span>Dashboard</span></a>'   # on the right, beside Login / the round profile icon (owner's order, 27 Dec 2026)
     nav = (dd('Exams', f'{up}exams/', exams_panel) + dd('Resources', '', res_panel, 'rel')
-           + f'<a href="{up}games/">Games</a><a href="/#plans">Plans</a><a href="{up}contact/">Help</a>')
+           + f'<a href="{up}learn">Learn</a><a href="{up}games/">Games</a><a href="/#plans">Plans</a><a href="{up}contact/">Help</a>')
     login = f'<a class="sb sb-pri when-out" data-login href="#login" rel="nofollow">Login</a>'
     user = (f'<div class="sh-user when-in"><div class="sh-pf"><a class="sh-av" data-av data-profile href="{up}dashboard#/profile" aria-label="Your account" aria-haspopup="true" aria-expanded="false">&nbsp;</a><div class="pfm" role="menu"></div></div></div>')
     burger = svg('<path d="M4 7h16M4 12h16M4 17h16"/>', 22)
@@ -375,7 +375,7 @@ def footer(depth, up=None, share=False):
     return f"""<footer class="sf"><div class="swrap">
 <div class="sf-grid">
 <div><img src="{up}img/ankit-logo-dark-sm.png?v={VER}" alt="अंक-IT Mathematics Dashboard logo" width="139" height="52"><p>Maths practice for Class 11 and 12 and for JEE, CBSE, ISC, CUET-UG, KCET, NDA and IAT: a {BANK_N} question bank with full solutions, past papers from 2000, DPPs, handwritten handouts and NTA-style online tests.</p><p class="sf-h sf-fh">Follow us</p>{social_row('soc soc-foot')}{SHARE_FOOT if share else ''}</div>
-<div><p class="sf-h">Explore</p><ul><li><a href="{up}maths-pyqs">Chapterwise previous year questions (PYQs)</a></li><li><a href="{up}maths-pyps">Previous year papers (PYPs)</a></li><li><a href="{up}syllabus/">Maths syllabus</a></li><li><a href="{up}marking-scheme/">Marking scheme</a></li><li><a href="{up}maths">Chapterwise analysis</a></li><li><a href="{up}exams/">All exams</a></li><li><a href="{up}games/">Maths games</a></li><li><a href="{up}resources/important-exams/">Important exams after Class 12</a></li><li><a href="{a("#features")}">Feature overview</a></li><li><a href="{a("#plans")}">Plans and pricing</a></li><li><a href="{a("#faq")}">Common questions</a></li></ul></div>
+<div><p class="sf-h">Explore</p><ul><li><a href="{up}learn">Learn: lecture-wise notes</a></li><li><a href="{up}maths-pyqs">Chapterwise previous year questions (PYQs)</a></li><li><a href="{up}maths-pyps">Previous year papers (PYPs)</a></li><li><a href="{up}syllabus/">Maths syllabus</a></li><li><a href="{up}marking-scheme/">Marking scheme</a></li><li><a href="{up}maths">Chapterwise analysis</a></li><li><a href="{up}exams/">All exams</a></li><li><a href="{up}games/">Maths games</a></li><li><a href="{up}resources/important-exams/">Important exams after Class 12</a></li><li><a href="{a("#features")}">Feature overview</a></li><li><a href="{a("#plans")}">Plans and pricing</a></li><li><a href="{a("#faq")}">Common questions</a></li></ul></div>
 <div><p class="sf-h">Company</p><ul><li><a href="{up}about/">About us</a></li><li><a href="{up}contact/">Contact us</a></li><li><a href="{up}privacy/">Privacy policy</a></li><li><a href="{up}terms/">Terms of use</a></li><li><a href="{up}refund-policy/">Refund policy</a></li></ul></div>
 </div>
 <div class="sf-base"><span>&copy; 2026 अंक-IT Mathematics Dashboard</span><span>JEE Main · JEE Advanced · CBSE · ISC · CUET-UG · KCET · NDA · IAT</span></div>
@@ -508,12 +508,29 @@ def snippet(q, limit=230):
     return ''.join(out).strip()
 def maths_shell(h):
     """A page with formulas (the first lines of the 10 questions): KaTeX and q.js, and the style permission KaTeX needs (the same as the /q/ pages)."""
-    if 'class="qp-hubl ch-top' not in h and 'class="cq"' not in h: return h
+    if 'class="qp-hubl ch-top' not in h and 'class="cq"' not in h and 'class="ln-art"' not in h: return h
     v = f'?v={VER}'
-    return h.replace("style-src 'self';", "style-src 'self' 'unsafe-inline';").replace('connect-src ', "connect-src 'self' ").replace('</head>', f'<link rel="stylesheet" href="/katex-q.css{v}">\n' + ''.join(f'<script src="/{x}" defer></script>\n' for x in ('vendor/katex-0.16.22.min.js', 'vendor/katex-auto-render-0.16.22.min.js', f'mathfit.js{v}', f'opts.js{v}', f'q.js{v}', f'chq.js{v}')) + '</head>', 1)
+    return h.replace("style-src 'self';", "style-src 'self' 'unsafe-inline';").replace('connect-src ', "connect-src 'self' ").replace('</head>', f'<link rel="stylesheet" href="/katex-q.css{v}">\n' + ''.join(f'<script src="/{x}" defer></script>\n' for x in ('vendor/katex-0.16.22.min.js', 'vendor/katex-auto-render-0.16.22.min.js', f'mathfit.js{v}', f'opts.js{v}', f'q.js{v}', f'learn.js{v}' if 'class="ln-art"' in h else f'chq.js{v}')) + '</head>', 1)
 def know_box(title, text, href, btn, attr=''):
     """The green box that leads from the questions to the analysis and back (owner's order, 29 Dec 2026, v1277)."""
     return f'<div class="know"{attr}><div><b>{E(title)}</b><span>{E(text)}</span></div><a class="know-btn" href="{href}">{BOOK}{E(btn)}{ARROW}</a></div>'
+LEARN_URLS = []   # filled by build_learn.py
+def subtopics(code):
+    """[(code, name)] of a chapter, from jee-subtopics.json."""
+    return [(x['topic_code'], x['topic']) for x in json.load(open('.github/scripts/jee-subtopics.json', encoding='utf-8'))[code]]
+def topic_slug(t): return re.sub(r'[^a-z0-9]+', '-', t.lower()).strip('-')   # ?topic= of a question list: the same rule in chq.js
+LEARN_DIR = '.github/scripts/learn'
+LEARN = {f[:-3].split('-', 1)[0]: f[:-3].split('-', 1)[1] for f in sorted(os.listdir(LEARN_DIR)) if re.fullmatch(r'1[12]M[0-9]+-[a-z-]+[.]md', f)} if os.path.isdir(LEARN_DIR) else {}   # chapters whose class notes are written: {'11M10': 'circle'}
+def more_box(e, code, ch, topic, paper='', head='Want more questions like this?', store=None, name=None, study=True):
+    """The box with six buttons, three in a row, under every question and every lesson (owner's order, 30 Dec 2026, v1291): exam PYQs, chapter PYQs, topic PYQs, handouts (only in the dashboard), Learn, the whole paper.
+    e = the exam's row in ALL_EXAMS; code / ch = the chapter as this exam names it; store = the storage chapter (handouts and Learn), name = its name; paper = address of the whole paper."""
+    store = store or code; nm = name or CH_NAME.get(store, ch); u = pyqs_url(e, code); has = store in CH_SLUG
+    b = [(f'/{pyqs_url(e)}', f'{e[1]} PYQs', ''), (f'/{u}', f'{ch} PYQs', '')]
+    if topic: b.append((f'/{u}&amp;topic={topic_slug(topic)}', f'{topic} PYQs', ''))
+    b.append((f'/dashboard#d/handouts{"/" + store if has else ""}', f'{nm} Handouts' if has else 'All Handouts', ''))
+    if study: b.append((f'/learn/jee/{LEARN[store]}', f'Study {nm}', '') if store in LEARN else ('/learn', f'Study {nm}', '<small>Notes coming soon</small>'))
+    if paper: b.append((f'/{paper}', 'See the Whole Paper', ''))
+    return f'<section class="qp-cta mbox"><h2>{E(head)}</h2><p class="mbox-g">' + ''.join(f'<a href="{h}"><b>{E(t)}</b>{s}</a>' for h, t, s in b) + '</p></section>'
 def pdf_box(e):
     """The golden card under the green one (owner's order, 29 Dec 2026, v1285): chapterwise and topicwise PDFs of past questions (with the answer key) are free for every account; after the login the dashboard opens this exam."""
     nx = '#d/pyq/' + {'cbse': 'cbse-12', 'isc': 'isc-12'}.get(e[2], e[2]); btn = lambda c, a, t: f'<a class="know-btn {c}" {a}>{t}{ARROW}</a>'
@@ -1740,7 +1757,7 @@ def papers_hub_page():
 
 def sitemap():
     one = lambda p, w: (f'{SITE}/{p}', w); EX = [e for e in ALL_EXAMS if e not in CH_EXAMS] + CH_EXAMS
-    urls = [(SITE + '/', '1.0'), one('exams', '0.9'), one('maths', '0.9'), one('maths-pyqs', '0.9'), one('maths-pyps', '0.9'), one('syllabus', '0.8'), one('marking-scheme', '0.8'), one('free-paper', '0.8'), one('games', '0.8'), one('resources/important-exams', '0.8')]
+    urls = [(SITE + '/', '1.0'), one('exams', '0.9'), one('maths', '0.9'), one('maths-pyqs', '0.9'), one('maths-pyps', '0.9'), *(one(u, '0.8') for u in LEARN_URLS), one('syllabus', '0.8'), one('marking-scheme', '0.8'), one('free-paper', '0.8'), one('games', '0.8'), one('resources/important-exams', '0.8')]
     urls += [one(f'games/{g["slug"]}', '0.8') for g in GAMES] + [one(f'free-paper/{f["slug"]}', '0.8') for f in FREE] + [(url(c), '0.8') for c in CH]
     for e in EX + [JAM]:   # the five pages of each exam (its maths-pyps page stands in the sitemap of its papers), then its chapters
         if e in ALL_EXAMS: urls.append((exam_url(e), '0.9'))
@@ -1879,6 +1896,8 @@ def main():
     write('games.html', games_page())
     for g in GAMES: write(f'games/{g["slug"]}.html', g['page'](g))
     for f in FREE: write(f'free-paper/{f["slug"]}/index.html', free_exam_page(f))
+    import build_learn, types
+    LEARN_URLS[:] = build_learn.build(types.SimpleNamespace(**globals()))
     write('sitemap.xml', sitemap())
     write('robots.txt', f'User-agent: *\nAllow: /\nDisallow: /qb/\nDisallow: /bank/\nDisallow: /qbank\n\nSitemap: {SITE}/sitemap.xml\nSitemap: {SITE}/sitemap-q.xml\n')
     write('index.html', page('JEE Maths PYQs with Solutions, Mock Tests & DPPs | अंक-IT', 'Free maths practice for Class 11 and 12: question bank with solutions, PYQs, DPPs, handouts and online tests for JEE, boards, CUET-UG, KCET, NDA and IAT.', SITE + '/', home_block(), 0,

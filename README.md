@@ -11,6 +11,7 @@ Previous year questions and papers with full solutions, practice questions, DPPs
 
 | Feature | What it gives you |
 |---|---|
+| **Learn** | Lecture-wise class notes with figures, solved examples and real JEE questions. First chapter: Circle |
 | **PYQs** | 13,600+ previous year questions of 10 exams, 2000 to 2026, chapterwise and topicwise, each with its answer and full solution |
 | **Past papers** | 373 whole papers with answer keys and free PDFs: JEE Main, JEE Advanced, IIT-JEE, AIEEE, CBSE Class 12, ISC Class 12, CUET-UG, KCET, NDA, IAT and IIT JAM |
 | **Non-PYQs** | 10,000+ practice questions from books and sheets, by chapter, subtopic and level (L1 easy, L2 medium, L3 hard) |
@@ -24,6 +25,7 @@ Previous year questions and papers with full solutions, practice questions, DPPs
 
 ## Open to everyone, no login needed
 
+- [Learn](https://unkganit.com/learn): lecture-wise notes for JEE Main and JEE Advanced
 - [Maths chapterwise analysis](https://unkganit.com/maths): every chapter and exam in numbers
 - [Chapterwise questions (PYQs)](https://unkganit.com/maths-pyqs): for example [JEE Main](https://unkganit.com/exams/jee-main/maths-pyqs). Click the paper name or any option to open the question with its solution
 - [Previous year papers (PYPs)](https://unkganit.com/maths-pyps): whole papers with answer key and PDF
@@ -72,7 +74,7 @@ This repository is the public website. Hosting is **GitHub Pages** (behind Cloud
 
 | Path | What it is |
 |---|---|
-| `index.html`, `maths*`, `exams/`, `q/`, `games/` ... | Public pages. Most are generated: never edit them by hand |
+| `index.html`, `maths*`, `exams/`, `q/`, `learn/`, `games/` ... | Public pages. Most are generated: never edit them by hand |
 | `dashboard.html`, `dash.js`, `dash-list.js`, `dash.css` | The dashboard (`/dashboard`) |
 | `portal.js`, `portal.css` | Profile, membership, tests, reports, students, approvals, help |
 | `boot.js`, `auth.js`, `login.js` | Content loader, sign-in and plan permissions, Login pop-up |

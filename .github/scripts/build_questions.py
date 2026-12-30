@@ -477,10 +477,10 @@ def build(work, qid, man=None):
     canon_u = f"{B.SITE}/q/{make_slug(*canon)}/" if canon and canon[0] != qid else cu   # a copy points to the oldest copy's page
     pp = B.paper_path(r) if is_pyq else ''
     where_h = f'<a href="/{pp}">{E(paper_name(r))}</a>, Q{E(str(r["qno"]) + isc_part(qid))}' if pp else E(where)   # the paper's own page
-    paper_btn = f'<a class="sb sb-pri sb-lg qp-alt" href="/{pp}">See the whole paper</a>' if pp else ''
     crumbs = f'<a href="../../">Home</a> &rsaquo; <a href="/maths">Maths chapters</a> &rsaquo; <a href="/{ch_path}">{E(c["name"])}</a>'
     ex_dir = B.SLUG_OF.get(LPP_EXAMS.get(r.get('exam'), 'jee-main'), LPP_EXAMS.get(r.get('exam'), 'jee-main'))
-    pyqs = f'exams/{ex_dir}/maths-pyqs?chapter={B.ANY_SLUG[c["code"]]}'   # the questions of this chapter in this exam (owner's order, 29 Dec 2026, v1286)
+    ex_row = next(x for x in B.ALL_EXAMS if x[2] == LPP_EXAMS.get(r.get('exam'), 'jee-main'))
+    more = B.more_box(ex_row, c['code'], c['name'], topic, pp, store=r['chapter_code'], name=chapter_of(r['chapter_code'])['name'])   # six buttons (owner's order, 30 Dec 2026, v1291)
     man = man or {}
     rep = repeat_index(work).get(qid, []) if is_pyq else []
     rep_html = ''
@@ -511,8 +511,7 @@ def build(work, qid, man=None):
 <article class="qp-card qp-qc"><h2 class="qp-h">Question</h2>{rep_html}<div class="qp-q">{qh}</div>
 {f'<div class="qp-opts {opt_mode(opts)}" data-opts style="--opts-n:{len(opts)}">{opt_html}</div>' if opts else ''}</article>
 <article class="qp-card qp-sol"><h2 class="qp-h">{"Answer and solution" if ans else "Solution"}</h2>{f'''<p class="qp-ans">{"Correct answer" if opts else "Answer"}: {f'<b>{ah}</b>' if len(ans) <= 60 and '\n' not in ans else f'<span class="qp-av">{ah}</span>'}</p>''' if ans else ''}<div class="qp-s">{sh}</div></article>
-<section class="qp-cta"><h2>Want more questions like this?</h2><p>Practise this chapter with full solutions, DPPs and online tests. Your progress is saved when you sign in.</p>
-<p class="qp-btns"><a class="sb sb-gold sb-lg" href="/{pyqs}">{E(c["name"])} PYQs</a>{paper_btn}</p></section>
+{more}
 {pn_html}{sim_html}
 </main>{side}</div>'''
     ld = [{'@context': 'https://schema.org', '@type': 'WebPage', 'name': title, 'url': cu, 'description': desc, 'inLanguage': B.LANG, 'isPartOf': {'@type': 'WebSite', 'name': 'अंक-IT Mathematics Dashboard', 'url': B.SITE + '/'}},

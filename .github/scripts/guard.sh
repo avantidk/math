@@ -104,6 +104,19 @@ no += [f + ' is missing' for f in known if not os.path.exists(f)]
 print('\n'.join(no)); sys.exit(1 if no else 0)
 PY
 
+# Learn (/learn/jee/<chapter>/..., build_learn.py; owner's order, 30 Dec 2026): a lecture shows 2 to 4 real past-paper questions with their solutions, never practice questions or handouts.
+python3 - <<'PY' || fail=1
+import glob, json, os, re
+man = json.load(open('.github/scripts/q-manifest.json')); bad = []
+for f in glob.glob('learn/**/*.html', recursive=True):
+    t = open(f, encoding='utf-8').read(); q = set(re.findall(r'href="/q/([^"#]*)"', t))
+    if len(q) > 4: bad.append(f'{f} shows more than 4 past-paper questions.')
+    if [x for x in q if x not in man or not os.path.exists(f'q/{x}.html')]: bad.append(f'{f} links to a question page that does not exist.')
+    if re.search(r'\b(CG|BB|AL)-\d|nonpyq|sol-np|"/np/', t): bad.append(f'{f} names practice content.')
+for b in bad: print('GUARD:', b)
+raise SystemExit(1 if bad else 0)
+PY
+
 # Single-question pages (/q/<slug>/): one question only. Owner's order (29 Nov 2026): the ONLY links to other questions are the "Similar questions" block
 # (at most 4 links, class qp-sim) and the sidebar widget heading (a link to /most-important/<exam>/); a page never lists questions otherwise.
 # Since 26 Dec 2026 also one "previous / next question of this paper" block (class qp-pn, at most 2 links). One Python pass: a loop of greps over 10,000 pages took minutes.

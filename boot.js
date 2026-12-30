@@ -33,7 +33,7 @@ function h(tag, props, ...kids) {
 }
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 window.AvantiUtil = Object.freeze({ h, esc });
-const BUILD = '1290';
+const BUILD = '1291';
 const RELEASED = '30 Dec 2026';   /* date of this release, shown in the footer */
 const SB_URL = 'https://usehxhvzhdbcmnmqaxoo.supabase.co';
 const SB_KEY = 'sb_publishable_QQ_N_B6kl416kbGMF0DQtw_9Jg58PoN';
@@ -205,7 +205,10 @@ function keyOk(r) {
 /* owner's rule (26 Dec 2026, CBSE and ISC too): a written question is shown exactly as it is (no made-up options, no letter answer) and is never part of a test. */
 /* A question whose stored type is wrong in the question bank (fix the file in the bucket too, then remove the line). JM20260405126 (JEE Main 5 Apr 2026 Shift 1, Q25) is a fill-in-the-blank number question: its key is the text "Any Non-Negative Integer", which made it look Subjective. */
 const TYPE_FIX = { 'JM20260405126': 'Numerical' };
-const asIs = r => { if (r && TYPE_FIX[r.id]) r.type = TYPE_FIX[r.id]; if (r && r.type === 'Subjective') { if (r.answer) r.written = String(r.answer); r.options = []; r.answer = ''; } return r; };   /* written = the final answer in words, only for the answer key of a download */
+/* merged subtopics (owner, 30 Dec 2026): {code: [code of today, name of today]}, sent with the past-paper index; practice files may still carry the old codes */
+let topicOf = {};
+const today = r => { const m = r && topicOf[r.topic_code]; if (m) { r.topic_code = m[0]; r.topic = m[1]; } return r; };
+const asIs = r => { today(r); if (r && TYPE_FIX[r.id]) r.type = TYPE_FIX[r.id]; if (r && r.type === 'Subjective') { if (r.answer) r.written = String(r.answer); r.options = []; r.answer = ''; } return r; };   /* written = the final answer in words, only for the answer key of a download */
 const isParaRec = r => r.type === 'Comprehension' || (r.type === 'Numerical' && /^\s*Para:/i.test(r.question || ''));
 const paraKey = r => { const t = String(r.question == null ? '' : r.question); return t.slice(0, Math.max(0, t.lastIndexOf('\n'))) || t; };
 /* "mix-breed" PYQs: concepts of 3 or more of these families in the question and its options */
@@ -222,15 +225,15 @@ function light(r, P) {
 function expand(j) {
   const ix = {}, D = j.dict || {}; (j.cols || []).forEach((k, n) => { ix[k] = n; });
   return (j.rows || []).map(a => {
-    const v = k => (ix[k] == null ? undefined : a[ix[k]]), f = v('f') || 0, P = !(f & 1), tt = (D.tt || [])[v('tt') || 0] || ['', ''], pp = (D.pp || [])[v('k') || 0] || ['', 0, '', ''], code = String(tt[0] || '');
-    return { i: String(a[0]), s: P ? 'P' : 'N', cc: (D.c || [])[v('c') || 0] || '', tc: code[0] === '=' ? code.slice(1) : 'JM-' + code, tp: tt[1] || '', ex: pp[0] || '', y: P && pp[1] ? Number(pp[1]) : null, p: pp[2] || '', ps: pp[3] || '', n: v('n') == null ? '' : String(v('n')),
+    const v = k => (ix[k] == null ? undefined : a[ix[k]]), f = v('f') || 0, P = !(f & 1), tt = (D.tt || [])[v('tt') || 0] || ['', ''], pp = (D.pp || [])[v('k') || 0] || ['', 0, '', ''], code = String(tt[0] || ''), tc = code[0] === '=' ? code.slice(1) : 'JM-' + code, now = topicOf[tc];
+    return { i: String(a[0]), s: P ? 'P' : 'N', cc: (D.c || [])[v('c') || 0] || '', tc: now ? now[0] : tc, tp: now ? now[1] : tt[1] || '', ex: pp[0] || '', y: P && pp[1] ? Number(pp[1]) : null, p: pp[2] || '', ps: pp[3] || '', n: v('n') == null ? '' : String(v('n')),
       t: (D.t || [])[v('t') || 0] || '', d: (D.d || [])[v('d') || 0] || '', g: !!(f & 2) && (D.t || [])[v('t') || 0] !== 'Subjective', oo: !!(f & 4), pa: !!(f & 8), mx: !!(f & 16), bk: P ? '' : (D.b || [])[v('b') || 0] || '', sec: (D.sec || [])[v('sec') || 0] || '', pg: v('pg') || '', pq: v('pq') || '', rp: v('rp') || 0, bt: (D.bt || [])[v('bt') || 0] || '' };
   });
 }
 function fullFiles() {
   if (!fullP) {
     const np = isPaid() ? (data.nonpyq || getJson('qb/data/nonpyq.json')).catch(e => { if (REFUSED(e)) return []; throw e; }) : Promise.resolve([]);   /* Free accounts never ask for practice files */
-    fullP = Promise.all([data.pyq || getJson('qb/data/pyq.json'), np]).then(([a, b]) => { a = a || []; b = b || []; a.concat(b).forEach(r => { if (r && r.id != null) recs.set(String(r.id), asIs(r)); }); return [a, b]; })
+    fullP = Promise.all([data.pyq || getJson('qb/data/pyq.json'), np, getJson('index/pyq.json').catch(() => null)]).then(([a, b, j]) => { if (j && j.mg) topicOf = j.mg; a = a || []; b = b || []; a.concat(b).forEach(r => { if (r && r.id != null) recs.set(String(r.id), asIs(r)); }); return [a, b]; })
       .catch(e => { fullP = null; throw e; });
   }
   return fullP;
@@ -241,7 +244,7 @@ function index() {
   if (!idxP) {
     /* a refused practice index = a test of this account is running (or the login ended): the question bank stays closed, as before. Any other trouble of the server leaves the past papers open. */
     const split = () => Promise.all([getJson('index/pyq.json'), getJson('index/np.json').catch(e => { if (REFUSED(e)) throw e; return null; })])
-      .then(([j, n]) => { bankMode = 'split'; board = j.board || []; return expand(j).concat(n ? expand(n) : []); });
+      .then(([j, n]) => { bankMode = 'split'; board = j.board || []; topicOf = j.mg || {}; return expand(j).concat(n ? expand(n) : []); });
     const full = () => fullFiles().then(([a, b]) => { bankMode = 'full'; return a.map(r => light(r, true)).concat(b.map(r => light(r, false))); });
     const [first, second] = isAdmin() && onQbank() ? [full, split] : [split, full];   /* the whole files (about 45 MB with the figures) only for the admin's Question Bank page; the dashboard always starts from the small index */
     idxP = first().catch(e => { if (!REFUSED(e) || !isAdmin()) throw e; return second(); }).then(rows => { rows.forEach(r => { if (TYPE_FIX[r.i]) { r.t = TYPE_FIX[r.i]; } }); return { rows, board, byId: new Map(rows.map(r => [r.i, r])) }; }).catch(e => { idxP = null; throw e; });
@@ -350,6 +353,6 @@ async function start() {
   });
 }
 window.AvantiContent = Object.freeze({ get: getJson, fetch: p => window.fetch(p), sols, figures, adminScript, clearCaches,
-  index, records, fill, record: id => recs.get(String(id)), mode: () => bankMode });
+  index, records, fill, today, record: id => recs.get(String(id)), mode: () => bankMode });
 window.AvantiBoot = Object.freeze({ start, loadScript, katex, build: BUILD, released: RELEASED });
 })();

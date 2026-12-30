@@ -2,90 +2,40 @@
  "11M1": [
   {
    "chapter_code": "11M1",
-   "topic_code": "JEE-11M1.1",
-   "topic": "Linear, Polynomial and Rational Inequalities (Wavy Curve Method)"
-  },
-  {
-   "chapter_code": "11M1",
-   "topic_code": "JEE-11M1.2",
-   "topic": "Irrational Equations and Inequalities"
-  },
-  {
-   "chapter_code": "11M1",
    "topic_code": "JEE-11M1.3",
-   "topic": "Modulus Equations and Inequalities"
-  },
-  {
-   "chapter_code": "11M1",
-   "topic_code": "JEE-11M1.4",
-   "topic": "Laws of Logarithms and Change of Base"
+   "topic": "Modulus and Inequalities"
   },
   {
    "chapter_code": "11M1",
    "topic_code": "JEE-11M1.5",
-   "topic": "Exponential and Logarithmic Equations"
-  },
-  {
-   "chapter_code": "11M1",
-   "topic_code": "JEE-11M1.6",
-   "topic": "Exponential and Logarithmic Inequalities"
+   "topic": "Logarithms and Exponential Equations"
   },
   {
    "chapter_code": "11M1",
    "topic_code": "JEE-11M1.7",
-   "topic": "Divisibility, HCF, LCM and Number Systems"
-  },
-  {
-   "chapter_code": "11M1",
-   "topic_code": "JEE-11M1.8",
-   "topic": "Indices, Surds and Algebraic Identities"
-  },
-  {
-   "chapter_code": "11M1",
-   "topic_code": "JEE-11M1.9",
-   "topic": "Polynomials: Factorisation, Remainder Theorem and Higher Degree Equations"
-  },
-  {
-   "chapter_code": "11M1",
-   "topic_code": "JEE-11M1.10",
-   "topic": "Simultaneous Equations, Ratio and Proportion"
-  },
-  {
-   "chapter_code": "11M1",
-   "topic_code": "JEE-11M1.11",
-   "topic": "Characteristic, Mantissa and Number of Digits"
+   "topic": "Numbers, Surds and Polynomials"
   }
  ],
  "11M2": [
   {
    "chapter_code": "11M2",
-   "topic_code": "JEE-11M2.1",
-   "topic": "Representation of Sets and Types of Sets"
-  },
-  {
-   "chapter_code": "11M2",
    "topic_code": "JEE-11M2.2",
-   "topic": "Subsets and Power Set"
+   "topic": "Sets, Subsets and Power Set"
   },
   {
    "chapter_code": "11M2",
    "topic_code": "JEE-11M2.3",
-   "topic": "Operations on Sets and Venn Diagrams"
+   "topic": "Operations on Sets"
   },
   {
    "chapter_code": "11M2",
    "topic_code": "JEE-11M2.4",
-   "topic": "Number of Elements in a Union: Word Problems on 2 and 3 Sets"
-  },
-  {
-   "chapter_code": "11M2",
-   "topic_code": "JEE-11M2.5",
-   "topic": "Cartesian Product of Sets"
+   "topic": "Number of Elements in a Union"
   },
   {
    "chapter_code": "11M2",
    "topic_code": "JEE-11M2.6",
-   "topic": "Domain, Range, Number and Inverse of a Relation"
+   "topic": "Domain and Range of a Relation"
   },
   {
    "chapter_code": "11M2",
@@ -95,34 +45,19 @@
   {
    "chapter_code": "11M2",
    "topic_code": "JEE-11M2.8",
-   "topic": "Equivalence Relations and Equivalence Classes"
+   "topic": "Equivalence Relations"
   },
   {
    "chapter_code": "11M2",
    "topic_code": "JEE-11M2.9",
-   "topic": "Counting Relations of a Given Type and Smallest Relation Containing R"
+   "topic": "Counting Relations"
   }
  ],
  "11M3": [
   {
    "chapter_code": "11M3",
-   "topic_code": "JEE-11M3.1",
-   "topic": "Degree and Radian Measure, Arc Length and Sector"
-  },
-  {
-   "chapter_code": "11M3",
-   "topic_code": "JEE-11M3.2",
-   "topic": "Signs, Values and Graphs of Trigonometric Functions"
-  },
-  {
-   "chapter_code": "11M3",
-   "topic_code": "JEE-11M3.3",
-   "topic": "Allied Angles"
-  },
-  {
-   "chapter_code": "11M3",
    "topic_code": "JEE-11M3.4",
-   "topic": "Identities Between sin, cos, tan and Finding One Ratio From Another"
+   "topic": "Basic Identities and Ratios"
   },
   {
    "chapter_code": "11M3",
@@ -132,64 +67,49 @@
   {
    "chapter_code": "11M3",
    "topic_code": "JEE-11M3.6",
-   "topic": "Sum to Product and Product to Sum Formulae"
+   "topic": "Sum and Product Formulae"
   },
   {
    "chapter_code": "11M3",
    "topic_code": "JEE-11M3.7",
-   "topic": "Double, Triple and Half Angles"
+   "topic": "Multiple and Half Angles"
   },
   {
    "chapter_code": "11M3",
    "topic_code": "JEE-11M3.8",
-   "topic": "Product and Sum Series of Sines and Cosines (Angles in A.P. or G.P.)"
-  },
-  {
-   "chapter_code": "11M3",
-   "topic_code": "JEE-11M3.9",
-   "topic": "Conditional Identities (A + B + C = π)"
+   "topic": "Trigonometric Series"
   },
   {
    "chapter_code": "11M3",
    "topic_code": "JEE-11M3.10",
-   "topic": "Greatest and Least Values of Trigonometric Expressions"
-  },
-  {
-   "chapter_code": "11M3",
-   "topic_code": "JEE-11M3.11",
-   "topic": "General Solution of Trigonometric Equations"
+   "topic": "Greatest and Least Values"
   },
   {
    "chapter_code": "11M3",
    "topic_code": "JEE-11M3.12",
-   "topic": "Number and Sum of Solutions in a Given Interval"
+   "topic": "Trigonometric Equations"
   },
   {
    "chapter_code": "11M3",
    "topic_code": "JEE-11M3.13",
-   "topic": "Equations Solved by Boundedness or by Graphs"
-  },
-  {
-   "chapter_code": "11M3",
-   "topic_code": "JEE-11M3.14",
-   "topic": "Trigonometric Inequalities"
+   "topic": "Equations Solved by Graphs"
   }
  ],
  "11M4": [
   {
    "chapter_code": "11M4",
    "topic_code": "JEE-11M4.1",
-   "topic": "Solving Equations Reducible to Quadratic Form"
+   "topic": "Equations Reducible to Quadratic"
   },
   {
    "chapter_code": "11M4",
    "topic_code": "JEE-11M4.2",
-   "topic": "Equations With Modulus, Greatest Integer or Exponentials"
+   "topic": "Modulus and Exponential Equations"
   },
   {
    "chapter_code": "11M4",
    "topic_code": "JEE-11M4.3",
-   "topic": "Nature of Roots and Discriminant"
+   "topic": "Nature of Roots"
   },
   {
    "chapter_code": "11M4",
@@ -199,17 +119,17 @@
   {
    "chapter_code": "11M4",
    "topic_code": "JEE-11M4.5",
-   "topic": "Symmetric Functions of the Roots"
+   "topic": "Symmetric Functions of Roots"
   },
   {
    "chapter_code": "11M4",
    "topic_code": "JEE-11M4.6",
-   "topic": "Forming a Quadratic From Given Roots or Conditions"
+   "topic": "Forming a Quadratic"
   },
   {
    "chapter_code": "11M4",
    "topic_code": "JEE-11M4.7",
-   "topic": "Newton's Relation: Sums of Powers αⁿ + βⁿ"
+   "topic": "Newton's Relation"
   },
   {
    "chapter_code": "11M4",
@@ -219,74 +139,44 @@
   {
    "chapter_code": "11M4",
    "topic_code": "JEE-11M4.9",
-   "topic": "Cubic and Higher Degree Equations: Roots and Coefficients"
+   "topic": "Cubic and Higher Degree Equations"
   },
   {
    "chapter_code": "11M4",
    "topic_code": "JEE-11M4.10",
-   "topic": "Graph and Range of Rational Expression"
+   "topic": "Graph, Range and Inequalities"
   },
   {
    "chapter_code": "11M4",
    "topic_code": "JEE-11M4.11",
    "topic": "Location of Roots"
-  },
-  {
-   "chapter_code": "11M4",
-   "topic_code": "JEE-11M4.12",
-   "topic": "Quadratic Expression in Two Variables"
-  },
-  {
-   "chapter_code": "11M4",
-   "topic_code": "JEE-11M4.13",
-   "topic": "Quadratic, Rational, Irrational and Modulus Inequalities"
-  },
-  {
-   "chapter_code": "11M4",
-   "topic_code": "JEE-11M4.14",
-   "topic": "Remainder and Factor Theorem, Finding a Polynomial"
   }
  ],
  "11M5": [
   {
    "chapter_code": "11M5",
-   "topic_code": "JEE-11M5.1",
-   "topic": "Powers of i"
-  },
-  {
-   "chapter_code": "11M5",
    "topic_code": "JEE-11M5.2",
-   "topic": "Algebra of Complex Numbers: Real and Imaginary Parts"
+   "topic": "Algebra of Complex Numbers"
   },
   {
    "chapter_code": "11M5",
    "topic_code": "JEE-11M5.3",
-   "topic": "Purely Real and Purely Imaginary Conditions"
-  },
-  {
-   "chapter_code": "11M5",
-   "topic_code": "JEE-11M5.4",
-   "topic": "Square Root of a Complex Number"
-  },
-  {
-   "chapter_code": "11M5",
-   "topic_code": "JEE-11M5.5",
-   "topic": "Conjugate and Its Properties"
+   "topic": "Purely Real and Imaginary Numbers"
   },
   {
    "chapter_code": "11M5",
    "topic_code": "JEE-11M5.6",
-   "topic": "Modulus and Its Properties"
+   "topic": "Modulus and Conjugate"
   },
   {
    "chapter_code": "11M5",
    "topic_code": "JEE-11M5.7",
-   "topic": "Greatest and Least Value of |z| (Triangle Inequality)"
+   "topic": "Greatest and Least Value of |z|"
   },
   {
    "chapter_code": "11M5",
    "topic_code": "JEE-11M5.8",
-   "topic": "Argument and Its Properties"
+   "topic": "Argument"
   },
   {
    "chapter_code": "11M5",
@@ -301,7 +191,7 @@
   {
    "chapter_code": "11M5",
    "topic_code": "JEE-11M5.11",
-   "topic": "Quadratic Equations With Complex Coefficients or Roots"
+   "topic": "Quadratics With Complex Roots"
   },
   {
    "chapter_code": "11M5",
@@ -311,27 +201,22 @@
   {
    "chapter_code": "11M5",
    "topic_code": "JEE-11M5.13",
-   "topic": "Cube Roots of Unity"
-  },
-  {
-   "chapter_code": "11M5",
-   "topic_code": "JEE-11M5.14",
-   "topic": "nth Roots of Unity"
+   "topic": "Roots of Unity"
   },
   {
    "chapter_code": "11M5",
    "topic_code": "JEE-11M5.15",
-   "topic": "Rotation and Triangles, Squares in the Argand Plane"
+   "topic": "Rotation and Geometry"
   },
   {
    "chapter_code": "11M5",
    "topic_code": "JEE-11M5.16",
-   "topic": "Locus: Straight Line and Circle"
+   "topic": "Locus: Line and Circle"
   },
   {
    "chapter_code": "11M5",
    "topic_code": "JEE-11M5.17",
-   "topic": "Locus: Ellipse, Hyperbola, Arcs and Regions"
+   "topic": "Locus: Conics and Regions"
   }
  ],
  "11M6": [
@@ -343,17 +228,17 @@
   {
    "chapter_code": "11M6",
    "topic_code": "JEE-11M6.2",
-   "topic": "Properties of an A.P. and Choosing Terms"
+   "topic": "Properties of an A.P."
   },
   {
    "chapter_code": "11M6",
    "topic_code": "JEE-11M6.3",
-   "topic": "Common Terms of Two A.P.s and Sums of Selected Integers"
+   "topic": "Common Terms of A.P.s"
   },
   {
    "chapter_code": "11M6",
    "topic_code": "JEE-11M6.4",
-   "topic": "nth Term and Finite Sum of a G.P."
+   "topic": "nth Term and Sum of a G.P."
   },
   {
    "chapter_code": "11M6",
@@ -363,22 +248,17 @@
   {
    "chapter_code": "11M6",
    "topic_code": "JEE-11M6.6",
-   "topic": "Problems Joining A.P. and G.P."
-  },
-  {
-   "chapter_code": "11M6",
-   "topic_code": "JEE-11M6.7",
-   "topic": "Harmonic Progression"
+   "topic": "A.P. and G.P. Together"
   },
   {
    "chapter_code": "11M6",
    "topic_code": "JEE-11M6.8",
-   "topic": "Inserting Arithmetic, Geometric and Harmonic Means"
+   "topic": "Harmonic Progression and Means"
   },
   {
    "chapter_code": "11M6",
    "topic_code": "JEE-11M6.9",
-   "topic": "A.M. ≥ G.M. Inequality and Its Use for Maximum and Minimum"
+   "topic": "A.M. ≥ G.M. Inequality"
   },
   {
    "chapter_code": "11M6",
@@ -393,7 +273,7 @@
   {
    "chapter_code": "11M6",
    "topic_code": "JEE-11M6.12",
-   "topic": "Telescoping Series (Method of Differences, Partial Fractions)"
+   "topic": "Telescoping Series"
   },
   {
    "chapter_code": "11M6",
@@ -415,7 +295,7 @@
   {
    "chapter_code": "11M7",
    "topic_code": "JEE-11M7.2",
-   "topic": "Factorials and Highest Power of a Prime in n!"
+   "topic": "Factorials and Powers of a Prime"
   },
   {
    "chapter_code": "11M7",
@@ -425,12 +305,12 @@
   {
    "chapter_code": "11M7",
    "topic_code": "JEE-11M7.4",
-   "topic": "Forming Numbers With Given Digits"
+   "topic": "Forming Numbers"
   },
   {
    "chapter_code": "11M7",
    "topic_code": "JEE-11M7.5",
-   "topic": "Sum and Divisibility of the Numbers Formed"
+   "topic": "Sum and Divisibility of Numbers"
   },
   {
    "chapter_code": "11M7",
@@ -440,17 +320,12 @@
   {
    "chapter_code": "11M7",
    "topic_code": "JEE-11M7.7",
-   "topic": "Rank of a Word in Dictionary Order"
+   "topic": "Rank of a Word"
   },
   {
    "chapter_code": "11M7",
    "topic_code": "JEE-11M7.8",
-   "topic": "Arrangements With Conditions: Together, Separate, Alternate"
-  },
-  {
-   "chapter_code": "11M7",
-   "topic_code": "JEE-11M7.9",
-   "topic": "Circular Permutations"
+   "topic": "Linear and Circular Arrangements"
   },
   {
    "chapter_code": "11M7",
@@ -460,39 +335,39 @@
   {
    "chapter_code": "11M7",
    "topic_code": "JEE-11M7.11",
-   "topic": "Selecting With Repeated or Identical Objects; Number of Divisors"
+   "topic": "Selecting Identical Objects"
   },
   {
    "chapter_code": "11M7",
    "topic_code": "JEE-11M7.12",
-   "topic": "Counting Points, Lines, Triangles and Diagonals"
+   "topic": "Counting Lines and Triangles"
   },
   {
    "chapter_code": "11M7",
    "topic_code": "JEE-11M7.13",
-   "topic": "Division Into Groups and Distribution of Distinct Objects"
+   "topic": "Division Into Groups"
   },
   {
    "chapter_code": "11M7",
    "topic_code": "JEE-11M7.14",
-   "topic": "Distribution of Identical Objects and Integral Solutions"
+   "topic": "Distribution of Identical Objects"
   },
   {
    "chapter_code": "11M7",
    "topic_code": "JEE-11M7.15",
-   "topic": "Derangements and Inclusion-Exclusion"
+   "topic": "Derangements"
   },
   {
    "chapter_code": "11M7",
    "topic_code": "JEE-11M7.16",
-   "topic": "Counting Functions, Subsets, Matrices and Grid Paths"
+   "topic": "Counting Functions, Matrices and Paths"
   }
  ],
  "11M8": [
   {
    "chapter_code": "11M8",
    "topic_code": "JEE-11M8.1",
-   "topic": "General Term (Also From the End) and Coefficient of a Given Power"
+   "topic": "General Term"
   },
   {
    "chapter_code": "11M8",
@@ -501,33 +376,23 @@
   },
   {
    "chapter_code": "11M8",
-   "topic_code": "JEE-11M8.3",
-   "topic": "Middle Term"
-  },
-  {
-   "chapter_code": "11M8",
-   "topic_code": "JEE-11M8.4",
-   "topic": "Numerically Greatest Term and Greatest Coefficient"
-  },
-  {
-   "chapter_code": "11M8",
    "topic_code": "JEE-11M8.5",
-   "topic": "Rational, Irrational and Integral Terms"
+   "topic": "Rational and Integral Terms"
   },
   {
    "chapter_code": "11M8",
    "topic_code": "JEE-11M8.6",
-   "topic": "Consecutive Terms or Coefficients in a Given Ratio, A.P. or G.P."
+   "topic": "Ratio of Consecutive Terms"
   },
   {
    "chapter_code": "11M8",
    "topic_code": "JEE-11M8.7",
-   "topic": "Coefficient in a Product or Sum of Expansions"
+   "topic": "Coefficient in a Product"
   },
   {
    "chapter_code": "11M8",
    "topic_code": "JEE-11M8.8",
-   "topic": "Multinomial Expansion and Number of Terms"
+   "topic": "Multinomial Expansion"
   },
   {
    "chapter_code": "11M8",
@@ -537,49 +402,29 @@
   {
    "chapter_code": "11M8",
    "topic_code": "JEE-11M8.10",
-   "topic": "Sums of Series of Binomial Coefficients (Including Differentiation and Integration)"
+   "topic": "Sums of Binomial Coefficients"
   },
   {
    "chapter_code": "11M8",
    "topic_code": "JEE-11M8.11",
-   "topic": "Sums of Products of Binomial Coefficients (Vandermonde)"
+   "topic": "Products of Binomial Coefficients"
   },
   {
    "chapter_code": "11M8",
    "topic_code": "JEE-11M8.12",
-   "topic": "Remainder, Divisibility and Last Digits"
-  },
-  {
-   "chapter_code": "11M8",
-   "topic_code": "JEE-11M8.13",
-   "topic": "Integral and Fractional Part of (a + √b)ⁿ"
-  },
-  {
-   "chapter_code": "11M8",
-   "topic_code": "JEE-11M8.14",
-   "topic": "Binomial Theorem for Any Index and Approximation"
-  },
-  {
-   "chapter_code": "11M8",
-   "topic_code": "JEE-11M8.15",
-   "topic": "Mathematical Induction"
+   "topic": "Remainder and Last Digits"
   }
  ],
  "11M9": [
   {
    "chapter_code": "11M9",
-   "topic_code": "JEE-11M9.1",
-   "topic": "Distance and Section Formula"
-  },
-  {
-   "chapter_code": "11M9",
    "topic_code": "JEE-11M9.2",
-   "topic": "Area of a Triangle or Polygon and Collinear Points"
+   "topic": "Distance, Section Formula and Area"
   },
   {
    "chapter_code": "11M9",
    "topic_code": "JEE-11M9.3",
-   "topic": "Centroid, Incentre, Circumcentre and Orthocentre"
+   "topic": "Centres of a Triangle"
   },
   {
    "chapter_code": "11M9",
@@ -589,109 +434,69 @@
   {
    "chapter_code": "11M9",
    "topic_code": "JEE-11M9.5",
-   "topic": "Slope and Angle Between Two Lines"
+   "topic": "Angle Between Lines"
   },
   {
    "chapter_code": "11M9",
    "topic_code": "JEE-11M9.6",
-   "topic": "Parallel and Perpendicular Lines; Special Triangles and Quadrilaterals"
+   "topic": "Parallel and Perpendicular Lines"
   },
   {
    "chapter_code": "11M9",
    "topic_code": "JEE-11M9.7",
-   "topic": "Slope, Intercept, Two-Point and Normal Forms of a Line"
-  },
-  {
-   "chapter_code": "11M9",
-   "topic_code": "JEE-11M9.8",
-   "topic": "Parametric (Distance) Form of a Line"
+   "topic": "Forms of a Line"
   },
   {
    "chapter_code": "11M9",
    "topic_code": "JEE-11M9.9",
-   "topic": "Distance of a Point From a Line and Between Parallel Lines"
+   "topic": "Distance From a Line"
   },
   {
    "chapter_code": "11M9",
    "topic_code": "JEE-11M9.10",
-   "topic": "Foot of Perpendicular, Image and Reflection of Light"
-  },
-  {
-   "chapter_code": "11M9",
-   "topic_code": "JEE-11M9.11",
-   "topic": "Position of a Point With Respect to a Line or Triangle"
-  },
-  {
-   "chapter_code": "11M9",
-   "topic_code": "JEE-11M9.12",
-   "topic": "Concurrent Lines and Family of Lines"
+   "topic": "Foot, Image and Reflection"
   },
   {
    "chapter_code": "11M9",
    "topic_code": "JEE-11M9.13",
-   "topic": "Angle Bisectors"
-  },
-  {
-   "chapter_code": "11M9",
-   "topic_code": "JEE-11M9.14",
-   "topic": "Shortest Path and Maximum-Minimum Problems"
-  },
-  {
-   "chapter_code": "11M9",
-   "topic_code": "JEE-11M9.15",
-   "topic": "Shifting of Origin and Rotation of Axes"
-  },
-  {
-   "chapter_code": "11M9",
-   "topic_code": "JEE-11M9.16",
-   "topic": "Pair of Straight Lines and Homogenisation"
-  },
-  {
-   "chapter_code": "11M9",
-   "topic_code": "JEE-11M9.17",
-   "topic": "Plane Geometry Revision: Triangles and Circles"
+   "topic": "Concurrent Lines and Angle Bisectors"
   }
  ],
  "11M10": [
   {
    "chapter_code": "11M10",
    "topic_code": "JEE-11M10.1",
-   "topic": "Centre and Radius, General and Diameter Form"
+   "topic": "Centre and Radius"
   },
   {
    "chapter_code": "11M10",
    "topic_code": "JEE-11M10.2",
-   "topic": "Circle Through Given Points; Concyclic Points"
+   "topic": "Circle Through Given Points"
   },
   {
    "chapter_code": "11M10",
    "topic_code": "JEE-11M10.3",
-   "topic": "Intercepts on the Axes and Circles Touching the Axes"
+   "topic": "Circles Touching the Axes"
   },
   {
    "chapter_code": "11M10",
    "topic_code": "JEE-11M10.4",
-   "topic": "Circle Touching Given Lines or With Centre on a Line"
+   "topic": "Circle Touching Given Lines"
   },
   {
    "chapter_code": "11M10",
    "topic_code": "JEE-11M10.5",
-   "topic": "Position of a Point; Greatest and Least Distance From a Circle"
+   "topic": "Position of a Point"
   },
   {
    "chapter_code": "11M10",
    "topic_code": "JEE-11M10.6",
-   "topic": "Line and Circle: Chord Length and Condition of Tangency"
+   "topic": "Line and Circle"
   },
   {
    "chapter_code": "11M10",
    "topic_code": "JEE-11M10.7",
-   "topic": "Equation of Tangent and Normal"
-  },
-  {
-   "chapter_code": "11M10",
-   "topic_code": "JEE-11M10.8",
-   "topic": "Length of Tangent, Pair of Tangents and Director Circle"
+   "topic": "Tangents and Normals"
   },
   {
    "chapter_code": "11M10",
@@ -701,22 +506,17 @@
   {
    "chapter_code": "11M10",
    "topic_code": "JEE-11M10.10",
-   "topic": "Chord With a Given Midpoint and Locus of Midpoints"
+   "topic": "Chord With a Given Midpoint"
   },
   {
    "chapter_code": "11M10",
    "topic_code": "JEE-11M10.11",
-   "topic": "Relative Position of Two Circles and Number of Common Tangents"
+   "topic": "Two Circles and Common Tangents"
   },
   {
    "chapter_code": "11M10",
    "topic_code": "JEE-11M10.12",
-   "topic": "Common Chord, Radical Axis and Orthogonal Circles"
-  },
-  {
-   "chapter_code": "11M10",
-   "topic_code": "JEE-11M10.13",
-   "topic": "Family of Circles"
+   "topic": "Common Chord and Family of Circles"
   },
   {
    "chapter_code": "11M10",
@@ -727,23 +527,18 @@
  "11M11": [
   {
    "chapter_code": "11M11",
-   "topic_code": "JEE-11M11.1",
-   "topic": "Conic From Focus, Directrix and Eccentricity"
-  },
-  {
-   "chapter_code": "11M11",
    "topic_code": "JEE-11M11.2",
-   "topic": "Parabola: Vertex, Focus, Directrix and Latus Rectum"
+   "topic": "Parabola: Vertex, Focus and Directrix"
   },
   {
    "chapter_code": "11M11",
    "topic_code": "JEE-11M11.3",
-   "topic": "Parabola: Parametric Points and Focal Chord"
+   "topic": "Parabola: Focal Chord"
   },
   {
    "chapter_code": "11M11",
    "topic_code": "JEE-11M11.4",
-   "topic": "Parabola: Chords, Chord of Contact and Midpoint Chord"
+   "topic": "Parabola: Chords"
   },
   {
    "chapter_code": "11M11",
@@ -758,17 +553,17 @@
   {
    "chapter_code": "11M11",
    "topic_code": "JEE-11M11.7",
-   "topic": "Ellipse: Equation, Eccentricity, Foci and Latus Rectum"
+   "topic": "Ellipse: Eccentricity and Foci"
   },
   {
    "chapter_code": "11M11",
    "topic_code": "JEE-11M11.8",
-   "topic": "Ellipse: Focal Distances, Auxiliary Circle and Eccentric Angle"
+   "topic": "Ellipse: Focal Distances"
   },
   {
    "chapter_code": "11M11",
    "topic_code": "JEE-11M11.9",
-   "topic": "Ellipse: Chords and Midpoint Chord"
+   "topic": "Ellipse: Chords"
   },
   {
    "chapter_code": "11M11",
@@ -778,37 +573,32 @@
   {
    "chapter_code": "11M11",
    "topic_code": "JEE-11M11.11",
-   "topic": "Hyperbola: Equation, Eccentricity, Foci and Latus Rectum"
+   "topic": "Hyperbola: Eccentricity and Foci"
   },
   {
    "chapter_code": "11M11",
    "topic_code": "JEE-11M11.12",
-   "topic": "Hyperbola: Chords, Focal Distances and Midpoint Chord"
+   "topic": "Hyperbola: Chords"
   },
   {
    "chapter_code": "11M11",
    "topic_code": "JEE-11M11.13",
-   "topic": "Hyperbola: Tangents, Normals and Asymptotes"
-  },
-  {
-   "chapter_code": "11M11",
-   "topic_code": "JEE-11M11.14",
-   "topic": "Rectangular Hyperbola"
+   "topic": "Hyperbola: Tangents and Asymptotes"
   },
   {
    "chapter_code": "11M11",
    "topic_code": "JEE-11M11.15",
-   "topic": "Common Tangents of Two Curves"
+   "topic": "Common Tangents"
   },
   {
    "chapter_code": "11M11",
    "topic_code": "JEE-11M11.16",
-   "topic": "Problems Joining Two Conics (Confocal, Intersecting, Shared Foci)"
+   "topic": "Two Conics Together"
   },
   {
    "chapter_code": "11M11",
    "topic_code": "JEE-11M11.17",
-   "topic": "Area and Maximum-Minimum Problems on Conics"
+   "topic": "Area and Maximum-Minimum"
   },
   {
    "chapter_code": "11M11",
@@ -820,22 +610,12 @@
   {
    "chapter_code": "11M12",
    "topic_code": "JEE-11M12.1",
-   "topic": "Mean"
-  },
-  {
-   "chapter_code": "11M12",
-   "topic_code": "JEE-11M12.2",
-   "topic": "Combined Mean and Corrected Mean"
+   "topic": "Mean and Combined Mean"
   },
   {
    "chapter_code": "11M12",
    "topic_code": "JEE-11M12.3",
-   "topic": "Median"
-  },
-  {
-   "chapter_code": "11M12",
-   "topic_code": "JEE-11M12.4",
-   "topic": "Mode and the Relation Between Mean, Median and Mode"
+   "topic": "Median and Mode"
   },
   {
    "chapter_code": "11M12",
@@ -845,47 +625,42 @@
   {
    "chapter_code": "11M12",
    "topic_code": "JEE-11M12.6",
-   "topic": "Variance, Standard Deviation and Coefficient of Variation"
+   "topic": "Variance and Standard Deviation"
   },
   {
    "chapter_code": "11M12",
    "topic_code": "JEE-11M12.7",
-   "topic": "Finding Missing Observations From Mean and Variance"
+   "topic": "Missing Observations"
   },
   {
    "chapter_code": "11M12",
    "topic_code": "JEE-11M12.8",
-   "topic": "Correcting, Adding or Removing an Observation"
+   "topic": "Correcting an Observation"
   },
   {
    "chapter_code": "11M12",
    "topic_code": "JEE-11M12.9",
-   "topic": "Effect of Change of Origin and Scale"
+   "topic": "Change of Origin and Scale"
   },
   {
    "chapter_code": "11M12",
    "topic_code": "JEE-11M12.10",
-   "topic": "Mean and Variance of a Frequency Distribution"
+   "topic": "Frequency Distributions and Graphs"
   },
   {
    "chapter_code": "11M12",
    "topic_code": "JEE-11M12.11",
-   "topic": "Combined Variance of Two Groups"
+   "topic": "Combined Variance"
   },
   {
    "chapter_code": "11M12",
    "topic_code": "JEE-11M12.12",
-   "topic": "Variance of Special Series (First n Numbers, A.P.)"
+   "topic": "Variance of Special Series"
   },
   {
    "chapter_code": "11M12",
    "topic_code": "JEE-11M12.13",
    "topic": "Correlation and Regression"
-  },
-  {
-   "chapter_code": "11M12",
-   "topic_code": "JEE-11M12.14",
-   "topic": "Pie Charts, Histograms and Other Graphs"
   }
  ],
  "12M13": [
@@ -902,47 +677,27 @@
   {
    "chapter_code": "12M13",
    "topic_code": "JEE-12M13.3",
-   "topic": "Value of a Function and Equal Functions"
-  },
-  {
-   "chapter_code": "12M13",
-   "topic_code": "JEE-12M13.4",
-   "topic": "Standard Functions, Their Graphs and Number of Solutions"
+   "topic": "Basic Functions and Graphs"
   },
   {
    "chapter_code": "12M13",
    "topic_code": "JEE-12M13.5",
-   "topic": "Greatest Integer and Fractional Part Functions"
+   "topic": "Greatest Integer and Fractional Part"
   },
   {
    "chapter_code": "12M13",
    "topic_code": "JEE-12M13.6",
-   "topic": "One-One, Many-One, Onto and Into Functions"
+   "topic": "One-One and Onto Functions"
   },
   {
    "chapter_code": "12M13",
    "topic_code": "JEE-12M13.7",
-   "topic": "Number of Functions Between Finite Sets"
-  },
-  {
-   "chapter_code": "12M13",
-   "topic_code": "JEE-12M13.8",
-   "topic": "Even and Odd Functions"
-  },
-  {
-   "chapter_code": "12M13",
-   "topic_code": "JEE-12M13.9",
-   "topic": "Periodic Functions"
+   "topic": "Number of Functions"
   },
   {
    "chapter_code": "12M13",
    "topic_code": "JEE-12M13.10",
    "topic": "Composition of Functions"
-  },
-  {
-   "chapter_code": "12M13",
-   "topic_code": "JEE-12M13.11",
-   "topic": "Repeated Composition (f of f of f ...)"
   },
   {
    "chapter_code": "12M13",
@@ -953,16 +708,6 @@
    "chapter_code": "12M13",
    "topic_code": "JEE-12M13.13",
    "topic": "Functional Equations"
-  },
-  {
-   "chapter_code": "12M13",
-   "topic_code": "JEE-12M13.14",
-   "topic": "Sums Using f(x) + f(1 − x) = Constant"
-  },
-  {
-   "chapter_code": "12M13",
-   "topic_code": "JEE-12M13.15",
-   "topic": "Binary Operations"
   }
  ],
  "12M14": [
@@ -974,27 +719,22 @@
   {
    "chapter_code": "12M14",
    "topic_code": "JEE-12M14.2",
-   "topic": "Domain and Range"
-  },
-  {
-   "chapter_code": "12M14",
-   "topic_code": "JEE-12M14.3",
-   "topic": "Graphs and Maximum-Minimum of Inverse Functions"
+   "topic": "Domain, Range and Graphs"
   },
   {
    "chapter_code": "12M14",
    "topic_code": "JEE-12M14.4",
-   "topic": "sin⁻¹(sin x) and Similar Forms Outside the Principal Range"
+   "topic": "sin⁻¹(sin x) and Similar Forms"
   },
   {
    "chapter_code": "12M14",
    "topic_code": "JEE-12M14.5",
-   "topic": "Complementary Pairs (sin⁻¹x + cos⁻¹x = π/2)"
+   "topic": "Complementary Pairs"
   },
   {
    "chapter_code": "12M14",
    "topic_code": "JEE-12M14.6",
-   "topic": "Changing One Inverse Function Into Another"
+   "topic": "Conversion and Substitution"
   },
   {
    "chapter_code": "12M14",
@@ -1003,40 +743,20 @@
   },
   {
    "chapter_code": "12M14",
-   "topic_code": "JEE-12M14.8",
-   "topic": "Double and Triple Angle Forms (2tan⁻¹x, 3sin⁻¹x)"
-  },
-  {
-   "chapter_code": "12M14",
-   "topic_code": "JEE-12M14.9",
-   "topic": "Simplification by Substitution"
-  },
-  {
-   "chapter_code": "12M14",
    "topic_code": "JEE-12M14.10",
-   "topic": "Sum of a Series of Inverse Functions (Telescoping)"
+   "topic": "Sum of a Series"
   },
   {
    "chapter_code": "12M14",
    "topic_code": "JEE-12M14.11",
-   "topic": "Equations and Number of Solutions"
-  },
-  {
-   "chapter_code": "12M14",
-   "topic_code": "JEE-12M14.12",
-   "topic": "Inequalities"
+   "topic": "Equations and Inequalities"
   }
  ],
  "12M15": [
   {
    "chapter_code": "12M15",
-   "topic_code": "JEE-12M15.1",
-   "topic": "Order, Types, Equality and Trace of Matrices"
-  },
-  {
-   "chapter_code": "12M15",
    "topic_code": "JEE-12M15.2",
-   "topic": "Addition, Multiplication and Polynomial Matrix Equations"
+   "topic": "Algebra of Matrices"
   },
   {
    "chapter_code": "12M15",
@@ -1046,99 +766,69 @@
   {
    "chapter_code": "12M15",
    "topic_code": "JEE-12M15.4",
-   "topic": "Counting Matrices With Given Entries"
+   "topic": "Counting Matrices"
   },
   {
    "chapter_code": "12M15",
    "topic_code": "JEE-12M15.5",
-   "topic": "Transpose, Symmetric and Skew-Symmetric Matrices"
+   "topic": "Symmetric and Skew-Symmetric Matrices"
   },
   {
    "chapter_code": "12M15",
    "topic_code": "JEE-12M15.6",
-   "topic": "Orthogonal, Idempotent, Involutory and Nilpotent Matrices"
-  },
-  {
-   "chapter_code": "12M15",
-   "topic_code": "JEE-12M15.7",
-   "topic": "Value of a Determinant, Minors and Cofactors"
+   "topic": "Special Types of Matrices"
   },
   {
    "chapter_code": "12M15",
    "topic_code": "JEE-12M15.8",
-   "topic": "Properties of Determinants"
+   "topic": "Determinants and Their Properties"
   },
   {
    "chapter_code": "12M15",
    "topic_code": "JEE-12M15.9",
-   "topic": "Determinant of a Product, Power or Multiple of a Matrix"
+   "topic": "Determinant of a Product or Power"
   },
   {
    "chapter_code": "12M15",
    "topic_code": "JEE-12M15.10",
-   "topic": "Determinants as Functions: Equations, Maximum, Derivative"
-  },
-  {
-   "chapter_code": "12M15",
-   "topic_code": "JEE-12M15.11",
-   "topic": "Area of a Triangle by Determinants"
+   "topic": "Determinants as Functions"
   },
   {
    "chapter_code": "12M15",
    "topic_code": "JEE-12M15.12",
-   "topic": "Adjoint and Its Properties"
+   "topic": "Adjoint of a Matrix"
   },
   {
    "chapter_code": "12M15",
    "topic_code": "JEE-12M15.13",
-   "topic": "Inverse of a Matrix"
+   "topic": "Inverse and Matrix Equations"
   },
   {
    "chapter_code": "12M15",
    "topic_code": "JEE-12M15.14",
-   "topic": "Cayley-Hamilton Type Relations (A² + aA + bI = O)"
-  },
-  {
-   "chapter_code": "12M15",
-   "topic_code": "JEE-12M15.15",
-   "topic": "Row and Column Operations"
-  },
-  {
-   "chapter_code": "12M15",
-   "topic_code": "JEE-12M15.16",
-   "topic": "Matrix Equations AX = B"
+   "topic": "Cayley-Hamilton Theorem"
   },
   {
    "chapter_code": "12M15",
    "topic_code": "JEE-12M15.17",
-   "topic": "System of Equations: Unique, No or Infinitely Many Solutions"
+   "topic": "System of Linear Equations"
   },
   {
    "chapter_code": "12M15",
    "topic_code": "JEE-12M15.18",
-   "topic": "Homogeneous Systems and Non-Trivial Solutions"
+   "topic": "Homogeneous Systems"
   }
  ],
  "12M16": [
   {
    "chapter_code": "12M16",
-   "topic_code": "JEE-12M16.1",
-   "topic": "Existence of a Limit, Left and Right Hand Limits"
-  },
-  {
-   "chapter_code": "12M16",
    "topic_code": "JEE-12M16.2",
-   "topic": "Limits With Greatest Integer, Modulus or Fractional Part"
+   "topic": "One-Sided Limits and [x]"
   },
   {
    "chapter_code": "12M16",
    "topic_code": "JEE-12M16.3",
-   "topic": "Algebraic Limits: Factorising and Rationalising"
-  },
-  {
-   "chapter_code": "12M16",
-   "topic_code": "JEE-12M16.4",
-   "topic": "Limits at Infinity"
+   "topic": "Algebraic Limits"
   },
   {
    "chapter_code": "12M16",
@@ -1153,54 +843,39 @@
   {
    "chapter_code": "12M16",
    "topic_code": "JEE-12M16.7",
-   "topic": "Limits of the Form 1^∞, 0⁰ and ∞⁰"
+   "topic": "1^∞, 0⁰ and ∞⁰ Forms"
   },
   {
    "chapter_code": "12M16",
    "topic_code": "JEE-12M16.8",
-   "topic": "Limits by Series Expansion"
-  },
-  {
-   "chapter_code": "12M16",
-   "topic_code": "JEE-12M16.9",
-   "topic": "L'Hospital's Rule"
+   "topic": "Series Expansion and L'Hospital's Rule"
   },
   {
    "chapter_code": "12M16",
    "topic_code": "JEE-12M16.10",
-   "topic": "Finding Unknown Constants From a Given Limit"
+   "topic": "Finding Unknown Constants"
   },
   {
    "chapter_code": "12M16",
    "topic_code": "JEE-12M16.11",
-   "topic": "Sandwich Theorem and Limits of Sums"
+   "topic": "Sandwich Theorem and Sums"
   },
   {
    "chapter_code": "12M16",
    "topic_code": "JEE-12M16.12",
-   "topic": "Limits Given Through f(x) or f'(x)"
+   "topic": "Limits Involving f(x) and f'(x)"
   }
  ],
  "12M17": [
   {
    "chapter_code": "12M17",
-   "topic_code": "JEE-12M17.1",
+   "topic_code": "JEE-12M17.2",
    "topic": "Continuity at a Point"
   },
   {
    "chapter_code": "12M17",
-   "topic_code": "JEE-12M17.2",
-   "topic": "Finding Constants for Continuity"
-  },
-  {
-   "chapter_code": "12M17",
    "topic_code": "JEE-12M17.3",
-   "topic": "Points and Types of Discontinuity"
-  },
-  {
-   "chapter_code": "12M17",
-   "topic_code": "JEE-12M17.4",
-   "topic": "Continuity on an Interval and Intermediate Value Theorem"
+   "topic": "Types of Discontinuity"
   },
   {
    "chapter_code": "12M17",
@@ -1210,17 +885,17 @@
   {
    "chapter_code": "12M17",
    "topic_code": "JEE-12M17.6",
-   "topic": "Finding Constants for Differentiability"
+   "topic": "Constants for Differentiability"
   },
   {
    "chapter_code": "12M17",
    "topic_code": "JEE-12M17.7",
-   "topic": "Number of Points of Non-Differentiability (Modulus, [x], max-min)"
+   "topic": "Points of Non-Differentiability"
   },
   {
    "chapter_code": "12M17",
    "topic_code": "JEE-12M17.8",
-   "topic": "Differentiable Functions Satisfying a Functional Equation"
+   "topic": "Functional Equations"
   },
   {
    "chapter_code": "12M17",
@@ -1230,49 +905,24 @@
   {
    "chapter_code": "12M17",
    "topic_code": "JEE-12M17.10",
-   "topic": "Derivative of Inverse Trigonometric Functions by Substitution"
+   "topic": "Derivatives of Inverse Functions"
   },
   {
    "chapter_code": "12M17",
    "topic_code": "JEE-12M17.11",
-   "topic": "Implicit Differentiation"
-  },
-  {
-   "chapter_code": "12M17",
-   "topic_code": "JEE-12M17.12",
-   "topic": "Parametric Differentiation; One Function With Respect to Another"
-  },
-  {
-   "chapter_code": "12M17",
-   "topic_code": "JEE-12M17.13",
-   "topic": "Logarithmic Differentiation"
-  },
-  {
-   "chapter_code": "12M17",
-   "topic_code": "JEE-12M17.14",
-   "topic": "Derivative of an Inverse Function"
-  },
-  {
-   "chapter_code": "12M17",
-   "topic_code": "JEE-12M17.15",
-   "topic": "Derivative of a Determinant"
+   "topic": "Implicit, Parametric and Log Differentiation"
   },
   {
    "chapter_code": "12M17",
    "topic_code": "JEE-12M17.16",
-   "topic": "Second Order Derivatives and Proving a Differential Relation"
+   "topic": "Second Order Derivatives"
   }
  ],
  "12M18": [
   {
    "chapter_code": "12M18",
    "topic_code": "JEE-12M18.1",
-   "topic": "Rate of Change"
-  },
-  {
-   "chapter_code": "12M18",
-   "topic_code": "JEE-12M18.2",
-   "topic": "Approximations and Errors"
+   "topic": "Rate of Change and Approximation"
   },
   {
    "chapter_code": "12M18",
@@ -1281,18 +931,13 @@
   },
   {
    "chapter_code": "12M18",
-   "topic_code": "JEE-12M18.4",
-   "topic": "Angle Between Curves and Orthogonal Curves"
-  },
-  {
-   "chapter_code": "12M18",
    "topic_code": "JEE-12M18.5",
-   "topic": "Intervals of Increase and Decrease"
+   "topic": "Increasing and Decreasing Functions"
   },
   {
    "chapter_code": "12M18",
    "topic_code": "JEE-12M18.6",
-   "topic": "Finding Parameters for a Monotonic Function"
+   "topic": "Parameters of a Monotonic Function"
   },
   {
    "chapter_code": "12M18",
@@ -1302,74 +947,49 @@
   {
    "chapter_code": "12M18",
    "topic_code": "JEE-12M18.8",
-   "topic": "Finding a Polynomial or Constants From Its Extrema"
+   "topic": "Constants From Extrema"
   },
   {
    "chapter_code": "12M18",
    "topic_code": "JEE-12M18.9",
-   "topic": "Absolute Maximum and Minimum on an Interval"
+   "topic": "Absolute Maximum and Minimum"
   },
   {
    "chapter_code": "12M18",
    "topic_code": "JEE-12M18.10",
-   "topic": "Word Problems: Geometry (Area, Volume, Distance)"
-  },
-  {
-   "chapter_code": "12M18",
-   "topic_code": "JEE-12M18.11",
-   "topic": "Word Problems: Cost, Profit and Numbers"
-  },
-  {
-   "chapter_code": "12M18",
-   "topic_code": "JEE-12M18.12",
-   "topic": "Concavity and Points of Inflection"
+   "topic": "Word Problems on Maxima and Minima"
   },
   {
    "chapter_code": "12M18",
    "topic_code": "JEE-12M18.13",
-   "topic": "Rolle's Theorem and Lagrange's Mean Value Theorem"
+   "topic": "Rolle's and Lagrange's Theorems"
   },
   {
    "chapter_code": "12M18",
    "topic_code": "JEE-12M18.14",
-   "topic": "Number of Real Roots by Calculus"
-  },
-  {
-   "chapter_code": "12M18",
-   "topic_code": "JEE-12M18.15",
-   "topic": "Proving Inequalities by Monotonicity"
+   "topic": "Number of Real Roots"
   }
  ],
  "12M19": [
   {
    "chapter_code": "12M19",
-   "topic_code": "JEE-12M19.1",
-   "topic": "Integrals by Standard Formulae and Algebraic Simplification"
-  },
-  {
-   "chapter_code": "12M19",
    "topic_code": "JEE-12M19.2",
-   "topic": "Substitution: Algebraic Functions"
+   "topic": "Standard Integrals and Substitution"
   },
   {
    "chapter_code": "12M19",
    "topic_code": "JEE-12M19.3",
-   "topic": "Substitution: Trigonometric, Exponential and Logarithmic Functions"
+   "topic": "Trigonometric and Exponential Substitution"
   },
   {
    "chapter_code": "12M19",
    "topic_code": "JEE-12M19.4",
-   "topic": "Powers and Products of Trigonometric Functions"
-  },
-  {
-   "chapter_code": "12M19",
-   "topic_code": "JEE-12M19.5",
-   "topic": "Integrals of 1/(a + b sin x + c cos x) Type"
+   "topic": "Trigonometric Integrals"
   },
   {
    "chapter_code": "12M19",
    "topic_code": "JEE-12M19.6",
-   "topic": "Quadratic in the Denominator or Under a Root"
+   "topic": "Quadratic in the Denominator"
   },
   {
    "chapter_code": "12M19",
@@ -1389,39 +1009,29 @@
   {
    "chapter_code": "12M19",
    "topic_code": "JEE-12M19.10",
-   "topic": "Irrational Functions and Taking a Power of x Common"
-  },
-  {
-   "chapter_code": "12M19",
-   "topic_code": "JEE-12M19.11",
-   "topic": "Reduction Formulae"
-  },
-  {
-   "chapter_code": "12M19",
-   "topic_code": "JEE-12M19.12",
-   "topic": "Finding f(x) or Constants From a Given Integral"
+   "topic": "Irrational Functions"
   }
  ],
  "12M20": [
   {
    "chapter_code": "12M20",
    "topic_code": "JEE-12M20.1",
-   "topic": "Evaluation by the Fundamental Theorem and Substitution"
+   "topic": "Fundamental Theorem and Substitution"
   },
   {
    "chapter_code": "12M20",
    "topic_code": "JEE-12M20.2",
-   "topic": "Evaluation by Parts and Partial Fractions"
+   "topic": "By Parts and Partial Fractions"
   },
   {
    "chapter_code": "12M20",
    "topic_code": "JEE-12M20.3",
-   "topic": "Integrals With Modulus, Max-Min and Piecewise Functions"
+   "topic": "Modulus and Piecewise Functions"
   },
   {
    "chapter_code": "12M20",
    "topic_code": "JEE-12M20.4",
-   "topic": "Integrals With Greatest Integer or Fractional Part"
+   "topic": "Greatest Integer and Fractional Part"
   },
   {
    "chapter_code": "12M20",
@@ -1441,32 +1051,32 @@
   {
    "chapter_code": "12M20",
    "topic_code": "JEE-12M20.8",
-   "topic": "Reduction Formulae, Beta Type and Relations Between Integrals"
+   "topic": "Reduction Formulae"
   },
   {
    "chapter_code": "12M20",
    "topic_code": "JEE-12M20.9",
-   "topic": "Differentiation Under the Integral Sign (Leibnitz Rule)"
+   "topic": "Leibnitz Rule"
   },
   {
    "chapter_code": "12M20",
    "topic_code": "JEE-12M20.10",
-   "topic": "Integral Equations: Finding f(x)"
+   "topic": "Integral Equations"
   },
   {
    "chapter_code": "12M20",
    "topic_code": "JEE-12M20.11",
-   "topic": "Definite Integral as the Limit of a Sum"
+   "topic": "Limit of a Sum"
   },
   {
    "chapter_code": "12M20",
    "topic_code": "JEE-12M20.12",
-   "topic": "Inequalities and Estimation of Integrals"
+   "topic": "Inequalities of Integrals"
   },
   {
    "chapter_code": "12M20",
    "topic_code": "JEE-12M20.13",
-   "topic": "Area Between a Curve and the Axes"
+   "topic": "Area Under a Curve"
   },
   {
    "chapter_code": "12M20",
@@ -1481,29 +1091,19 @@
   {
    "chapter_code": "12M20",
    "topic_code": "JEE-12M20.16",
-   "topic": "Area of Regions With Modulus, Max-Min or Inequalities"
+   "topic": "Area of Regions With Inequalities"
   },
   {
    "chapter_code": "12M20",
    "topic_code": "JEE-12M20.17",
-   "topic": "Area Involving Tangents, Unknown Parameters or Ratios"
-  },
-  {
-   "chapter_code": "12M20",
-   "topic_code": "JEE-12M20.18",
-   "topic": "Consumer Surplus and Producer Surplus"
+   "topic": "Area With Tangents or Parameters"
   }
  ],
  "12M21": [
   {
    "chapter_code": "12M21",
-   "topic_code": "JEE-12M21.1",
-   "topic": "Order and Degree"
-  },
-  {
-   "chapter_code": "12M21",
    "topic_code": "JEE-12M21.2",
-   "topic": "Forming a Differential Equation"
+   "topic": "Order, Degree and Formation"
   },
   {
    "chapter_code": "12M21",
@@ -1513,7 +1113,7 @@
   {
    "chapter_code": "12M21",
    "topic_code": "JEE-12M21.4",
-   "topic": "Equations Reducible to Variables Separable (dy/dx = f(ax + by + c))"
+   "topic": "Reducible to Variables Separable"
   },
   {
    "chapter_code": "12M21",
@@ -1523,7 +1123,7 @@
   {
    "chapter_code": "12M21",
    "topic_code": "JEE-12M21.6",
-   "topic": "Equations Reducible to Homogeneous Form"
+   "topic": "Reducible to Homogeneous Form"
   },
   {
    "chapter_code": "12M21",
@@ -1533,64 +1133,44 @@
   {
    "chapter_code": "12M21",
    "topic_code": "JEE-12M21.8",
-   "topic": "Linear Equations in x (dx/dy + Px = Q)"
+   "topic": "Linear Equations in x"
   },
   {
    "chapter_code": "12M21",
    "topic_code": "JEE-12M21.9",
-   "topic": "Bernoulli's Equation and Reducible to Linear Form"
+   "topic": "Bernoulli's Equation"
   },
   {
    "chapter_code": "12M21",
    "topic_code": "JEE-12M21.10",
-   "topic": "Exact Differentials (Solving by Inspection)"
+   "topic": "Exact Differentials"
   },
   {
    "chapter_code": "12M21",
    "topic_code": "JEE-12M21.11",
-   "topic": "Finding a Curve From Its Slope or Tangent"
-  },
-  {
-   "chapter_code": "12M21",
-   "topic_code": "JEE-12M21.12",
-   "topic": "Growth, Decay, Cooling and Mixing Problems"
+   "topic": "Curves, Growth and Decay"
   },
   {
    "chapter_code": "12M21",
    "topic_code": "JEE-12M21.13",
-   "topic": "Integral Equations and Differential Inequalities"
-  },
-  {
-   "chapter_code": "12M21",
-   "topic_code": "JEE-12M21.14",
-   "topic": "Orthogonal Trajectories"
+   "topic": "Integral Equations"
   }
  ],
  "12M22": [
   {
    "chapter_code": "12M22",
    "topic_code": "JEE-12M22.1",
-   "topic": "Magnitude, Unit Vector and Position Vector"
-  },
-  {
-   "chapter_code": "12M22",
-   "topic_code": "JEE-12M22.2",
-   "topic": "Addition of Vectors; Polygon Law"
-  },
-  {
-   "chapter_code": "12M22",
-   "topic_code": "JEE-12M22.3",
-   "topic": "Direction Cosines and Angles With the Axes"
+   "topic": "Magnitude and Direction"
   },
   {
    "chapter_code": "12M22",
    "topic_code": "JEE-12M22.4",
-   "topic": "Section Formula, Centroid and Collinear Points"
+   "topic": "Section Formula and Collinear Points"
   },
   {
    "chapter_code": "12M22",
    "topic_code": "JEE-12M22.5",
-   "topic": "Vector Along the Angle Bisector"
+   "topic": "Angle Bisector"
   },
   {
    "chapter_code": "12M22",
@@ -1600,69 +1180,64 @@
   {
    "chapter_code": "12M22",
    "topic_code": "JEE-12M22.7",
-   "topic": "Dot Product and Angle Between Two Vectors"
+   "topic": "Dot Product"
   },
   {
    "chapter_code": "12M22",
    "topic_code": "JEE-12M22.8",
-   "topic": "Projection and Components of a Vector"
+   "topic": "Projection of a Vector"
   },
   {
    "chapter_code": "12M22",
    "topic_code": "JEE-12M22.9",
-   "topic": "Magnitude of Sums: |a + b|, |a + b + c|"
+   "topic": "Magnitude of a Sum of Vectors"
   },
   {
    "chapter_code": "12M22",
    "topic_code": "JEE-12M22.10",
-   "topic": "Cross Product and Unit Vector Perpendicular to Two Vectors"
+   "topic": "Cross Product"
   },
   {
    "chapter_code": "12M22",
    "topic_code": "JEE-12M22.11",
-   "topic": "Area of a Triangle and Parallelogram"
+   "topic": "Area of Triangle and Parallelogram"
   },
   {
    "chapter_code": "12M22",
    "topic_code": "JEE-12M22.12",
-   "topic": "Finding an Unknown Vector From Dot and Cross Conditions"
+   "topic": "Finding an Unknown Vector"
   },
   {
    "chapter_code": "12M22",
    "topic_code": "JEE-12M22.13",
-   "topic": "Scalar Triple Product and Volume"
+   "topic": "Scalar Triple Product"
   },
   {
    "chapter_code": "12M22",
    "topic_code": "JEE-12M22.14",
-   "topic": "Vector Triple Product and Products of Four Vectors"
+   "topic": "Vector Triple Product"
   },
   {
    "chapter_code": "12M22",
    "topic_code": "JEE-12M22.15",
-   "topic": "Lines and Geometry by Vectors"
+   "topic": "Geometry by Vectors"
   },
   {
    "chapter_code": "12M22",
    "topic_code": "JEE-12M22.16",
-   "topic": "Forces, Velocity and Projectiles (AIEEE Mechanics)"
+   "topic": "Forces and Motion (AIEEE)"
   }
  ],
  "12M23": [
   {
    "chapter_code": "12M23",
    "topic_code": "JEE-12M23.1",
-   "topic": "Distance, Section Formula and Centroid in Space"
-  },
-  {
-   "chapter_code": "12M23",
-   "topic_code": "JEE-12M23.2",
-   "topic": "Direction Cosines and Direction Ratios"
+   "topic": "Distance and Section Formula"
   },
   {
    "chapter_code": "12M23",
    "topic_code": "JEE-12M23.3",
-   "topic": "Angle Between Two Lines"
+   "topic": "Direction Cosines and Angle Between Lines"
   },
   {
    "chapter_code": "12M23",
@@ -1672,32 +1247,27 @@
   {
    "chapter_code": "12M23",
    "topic_code": "JEE-12M23.5",
-   "topic": "Intersection of Two Lines; Coplanar Lines"
+   "topic": "Intersecting and Coplanar Lines"
   },
   {
    "chapter_code": "12M23",
    "topic_code": "JEE-12M23.6",
-   "topic": "Shortest Distance Between Skew and Parallel Lines"
-  },
-  {
-   "chapter_code": "12M23",
-   "topic_code": "JEE-12M23.7",
-   "topic": "Line of Shortest Distance and Its End Points"
+   "topic": "Shortest Distance Between Lines"
   },
   {
    "chapter_code": "12M23",
    "topic_code": "JEE-12M23.8",
-   "topic": "Distance of a Point From a Line (Perpendicular or Along a Direction)"
+   "topic": "Distance of a Point From a Line"
   },
   {
    "chapter_code": "12M23",
    "topic_code": "JEE-12M23.9",
-   "topic": "Foot of Perpendicular and Image in a Line"
+   "topic": "Foot and Image in a Line"
   },
   {
    "chapter_code": "12M23",
    "topic_code": "JEE-12M23.10",
-   "topic": "Area of Triangles and Quadrilaterals in Space"
+   "topic": "Area in Space"
   },
   {
    "chapter_code": "12M23",
@@ -1712,59 +1282,49 @@
   {
    "chapter_code": "12M23",
    "topic_code": "JEE-12M23.13",
-   "topic": "Foot of Perpendicular, Image and Projection in a Plane"
+   "topic": "Foot and Image in a Plane"
   },
   {
    "chapter_code": "12M23",
    "topic_code": "JEE-12M23.14",
-   "topic": "Angle Between Planes, Family of Planes and Line of Intersection"
+   "topic": "Angle Between and Family of Planes"
   },
   {
    "chapter_code": "12M23",
    "topic_code": "JEE-12M23.15",
-   "topic": "Line and Plane: Intersection, Angle and Line in a Plane"
+   "topic": "Line and Plane"
   },
   {
    "chapter_code": "12M23",
    "topic_code": "JEE-12M23.16",
-   "topic": "Tetrahedron, Cube and Locus in Space"
-  },
-  {
-   "chapter_code": "12M23",
-   "topic_code": "JEE-12M23.17",
-   "topic": "Sphere"
+   "topic": "Tetrahedron, Cube and Sphere"
   }
  ],
  "12M24": [
   {
    "chapter_code": "12M24",
    "topic_code": "JEE-12M24.1",
-   "topic": "Events and Laws of Probability (Union, Intersection, Complement)"
+   "topic": "Laws of Probability"
   },
   {
    "chapter_code": "12M24",
    "topic_code": "JEE-12M24.2",
-   "topic": "Classical Probability: Coins, Dice and Cards"
+   "topic": "Coins, Dice and Cards"
   },
   {
    "chapter_code": "12M24",
    "topic_code": "JEE-12M24.3",
-   "topic": "Classical Probability by Counting: Numbers, Words, Selections"
+   "topic": "Probability by Counting"
   },
   {
    "chapter_code": "12M24",
    "topic_code": "JEE-12M24.4",
-   "topic": "Probability in Geometry, Matrices, Equations and Sets"
+   "topic": "Probability in Geometry and Algebra"
   },
   {
    "chapter_code": "12M24",
    "topic_code": "JEE-12M24.5",
    "topic": "Conditional Probability"
-  },
-  {
-   "chapter_code": "12M24",
-   "topic_code": "JEE-12M24.6",
-   "topic": "Multiplication Theorem and Drawing Without Replacement"
   },
   {
    "chapter_code": "12M24",
@@ -1774,7 +1334,7 @@
   {
    "chapter_code": "12M24",
    "topic_code": "JEE-12M24.8",
-   "topic": "Repeated Trials Until a Success; Games Between Players"
+   "topic": "Repeated Trials and Games"
   },
   {
    "chapter_code": "12M24",
@@ -1789,22 +1349,17 @@
   {
    "chapter_code": "12M24",
    "topic_code": "JEE-12M24.11",
-   "topic": "Probability Distribution of a Random Variable"
+   "topic": "Probability Distributions"
   },
   {
    "chapter_code": "12M24",
    "topic_code": "JEE-12M24.12",
-   "topic": "Mean and Variance of a Random Variable"
+   "topic": "Mean and Variance"
   },
   {
    "chapter_code": "12M24",
    "topic_code": "JEE-12M24.13",
    "topic": "Binomial Distribution"
-  },
-  {
-   "chapter_code": "12M24",
-   "topic_code": "JEE-12M24.14",
-   "topic": "Poisson and Normal Distribution"
   }
  ],
  "12M25": [
@@ -1821,24 +1376,24 @@
   {
    "chapter_code": "12M25",
    "topic_code": "JEE-12M25.3",
-   "topic": "Corner Point Method: Maximum and Minimum"
+   "topic": "Corner Point Method"
   },
   {
    "chapter_code": "12M25",
    "topic_code": "JEE-12M25.4",
-   "topic": "Unbounded Region, No Solution and Many Optimal Solutions"
+   "topic": "Unbounded Region and Special Cases"
   }
  ],
  "12M26": [
   {
    "chapter_code": "12M26",
    "topic_code": "JEE-12M26.1",
-   "topic": "Truth Value of a Compound Statement"
+   "topic": "Truth Value of Statements"
   },
   {
    "chapter_code": "12M26",
    "topic_code": "JEE-12M26.2",
-   "topic": "Logical Equivalence and Simplifying Statements"
+   "topic": "Logical Equivalence"
   },
   {
    "chapter_code": "12M26",
@@ -1848,66 +1403,41 @@
   {
    "chapter_code": "12M26",
    "topic_code": "JEE-12M26.4",
-   "topic": "Converse, Inverse and Contrapositive"
+   "topic": "Converse and Contrapositive"
   },
   {
    "chapter_code": "12M26",
    "topic_code": "JEE-12M26.5",
-   "topic": "Negation of Statements and Quantifiers"
+   "topic": "Negation of Statements"
   }
  ],
  "12M27": [
   {
    "chapter_code": "12M27",
    "topic_code": "JEE-12M27.1",
-   "topic": "Sine Rule, Cosine Rule and Projection Formula"
-  },
-  {
-   "chapter_code": "12M27",
-   "topic_code": "JEE-12M27.2",
-   "topic": "Half Angle Formulae and Napier's Analogy"
+   "topic": "Sine and Cosine Rules"
   },
   {
    "chapter_code": "12M27",
    "topic_code": "JEE-12M27.3",
-   "topic": "Area of a Triangle"
-  },
-  {
-   "chapter_code": "12M27",
-   "topic_code": "JEE-12M27.4",
-   "topic": "Medians, Altitudes and Angle Bisectors"
+   "topic": "Area, Medians and Inequalities"
   },
   {
    "chapter_code": "12M27",
    "topic_code": "JEE-12M27.5",
-   "topic": "Circumradius, Inradius and Exradii"
-  },
-  {
-   "chapter_code": "12M27",
-   "topic_code": "JEE-12M27.6",
-   "topic": "Solving a Triangle and the Ambiguous Case"
-  },
-  {
-   "chapter_code": "12M27",
-   "topic_code": "JEE-12M27.7",
-   "topic": "Maximum-Minimum and Inequalities in a Triangle"
-  },
-  {
-   "chapter_code": "12M27",
-   "topic_code": "JEE-12M27.8",
-   "topic": "Regular Polygons and Cyclic Quadrilaterals"
+   "topic": "Circumradius and Inradius"
   }
  ],
  "12M28": [
   {
    "chapter_code": "12M28",
    "topic_code": "JEE-12M28.1",
-   "topic": "Single Tower or Pole Seen From One Point"
+   "topic": "Single Tower or Pole"
   },
   {
    "chapter_code": "12M28",
    "topic_code": "JEE-12M28.2",
-   "topic": "Two Observation Points in One Line; Moving Object"
+   "topic": "Two Observation Points"
   },
   {
    "chapter_code": "12M28",
@@ -1917,12 +1447,7 @@
   {
    "chapter_code": "12M28",
    "topic_code": "JEE-12M28.4",
-   "topic": "Observation Points in Different Directions (Three-Dimensional Figures)"
-  },
-  {
-   "chapter_code": "12M28",
-   "topic_code": "JEE-12M28.5",
-   "topic": "Inclined Planes and Leaning Objects"
+   "topic": "Three-Dimensional Problems"
   }
  ]
 }

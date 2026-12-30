@@ -1,5 +1,5 @@
 /* The top bar and the footer of the two apps (/dashboard and /qbank) come from here, so they are always the same.
-   Menu: Dashboard, DPPs, PYPs, Tests/Exams, Handouts, Games (the public page /games). Question Bank lives in the profile menu (the round icon on the right). */
+   Menu: Dashboard, DPPs, PYPs, Tests/Exams, Handouts, Learn (/learn), Games (the public page /games). Question Bank lives in the profile menu (the round icon on the right). */
 (function () {
 'use strict';
 const { h } = window.AvantiUtil;
@@ -9,7 +9,7 @@ const ICON = {
   moon: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>'
 };
 /* [key, label, link]. Every item opens a dashboard page, on /dashboard and on /qbank alike; /qbank itself is only the Question Bank (profile menu). */
-const NAV = [['dash', 'Dashboard', 'dashboard#d/'], ['pyq', 'PYQs', 'dashboard#d/pyq'], ['lib', 'DPPs/Exercises', 'dashboard#d/dpp'], ['tests', 'Tests/Exams', 'dashboard#/modes'], ['ho', 'Handouts', 'dashboard#d/handouts'], ['games', 'Games', '/games']];
+const NAV = [['dash', 'Dashboard', 'dashboard#d/'], ['pyq', 'PYQs', 'dashboard#d/pyq'], ['lib', 'DPPs/Exercises', 'dashboard#d/dpp'], ['tests', 'Tests/Exams', 'dashboard#/modes'], ['ho', 'Handouts', 'dashboard#d/handouts'], ['learn', 'Learn', '/learn'], ['games', 'Games', '/games']];
 /* the Guide and Question Bank overview buttons, in the top bar of both apps */
 const QB_ITEMS = [['heroov', 'Mathematics Bank: Question Counts'], ['overview', 'Chapter-wise Count'], ['syl', 'Syllabus Priority'], ['wchart', 'Chapter Weightage']];
 /* on /dashboard (dash = true) the chart button opens the public page /maths; the menu of four panels is only for the Question Bank (/qbank) */

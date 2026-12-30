@@ -216,6 +216,7 @@ const homeItems = active => [
   { label: 'DPPs/Exercises', icon: IC.test, hash: 'd/dpp', active: active === 'dpp' },
   { label: 'Tests/Exams', icon: IC.grid, hash: '/modes', active: active === 'tests' },
   { label: 'Handouts', icon: IC.list, hash: 'd/handouts', active: active === 'ho' },
+  { label: 'Learn', icon: IC.list, href: '/learn' },
   { label: 'Games', icon: IC.game, href: '/games' },
   { label: 'Bookmarked Qs', icon: IC.mark, hash: 'd/bookmarks', active: active === 'bookmarks' },
   { label: 'Test History', icon: IC.test, hash: 'd/history', active: active === 'history' }
@@ -472,7 +473,7 @@ function viewPortalPage(hs, r) {
 }
 /* ---------- Handouts ---------- */
 let HOLIST = null;
-async function viewHandouts() {
+async function viewHandouts(code) {   /* code: #d/handouts/11M10, only that chapter (links of the public question and Learn pages) */
   side({ back: '', title: 'Handouts', sub: 'Handwritten revision notes', items: homeItems('ho') });
   main(loadingBox('Loading the handouts…'));
   const tok = NAV;
@@ -484,7 +485,7 @@ async function viewHandouts() {
   const get = async (x, bw) => { const r = await fetch(path(x, bw)); if (!r.ok) throw new Error(r.status === 400 || r.status === 403 ? 'Handouts are part of the Premium membership.' : 'Could not open the handout. Try again.'); return r.blob(); };
   const view = async x => { try { toast('Opening ' + x.code + '…'); const t = await realTE(); await t.viewHandout(x, path(x, false)); } catch (e) { toast((e && e.message) || 'Could not open the handout. Try again.'); } };
   const save = async (x, bw) => { try { toast('Preparing the download…'); const b = await get(x, bw), a = h('a', { href: URL.createObjectURL(b), download: base(x) + (bw ? '_BW' : '') + '.pdf' }); document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); } catch (e) { toast(e.message); } };
-  const q = { cls: '11', t: '' };
+  const one = HOLIST.find(x => x.code === code), q = { cls: one ? code.slice(0, 2) : '11', t: one ? code.toLowerCase() : '' };
   const grid = h('div', { class: 'ho-grid' }), count = h('small', { class: 'ho-count' });
   const draw = () => {
     const L = HOLIST.filter(x => x.code.startsWith(q.cls) && (!q.t || (x.code + ' ' + x.title).toLowerCase().includes(q.t)));
@@ -502,7 +503,7 @@ async function viewHandouts() {
     });
   };
   const seg = h('div', { class: 'ho-seg', role: 'tablist' }, [['11', 'Class 11'], ['12', 'Class 12']].map(([c, t]) => h('button', { type: 'button', role: 'tab', 'aria-selected': String(c === q.cls), text: t + ' (' + HOLIST.filter(x => x.code.startsWith(c)).length + ')', onclick: e => { q.cls = c; seg.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', String(b === e.currentTarget))); draw(); } })));
-  const search = h('input', { type: 'search', class: 'd-sel ho-search', placeholder: 'Search a chapter or code', 'aria-label': 'Search handouts', oninput: e => { q.t = e.target.value.trim().toLowerCase(); draw(); } });
+  const search = h('input', { type: 'search', class: 'd-sel ho-search', placeholder: 'Search a chapter or code', 'aria-label': 'Search handouts', value: q.t.toUpperCase(), oninput: e => { q.t = e.target.value.trim().toLowerCase(); draw(); } });
   draw();
   main(h('div', { class: 'd-head' }, crumb('Handouts'), h('h2', { text: 'Handouts' }), h('p', { text: canPdf ? 'Handwritten revision notes for every chapter: view them here or download as PDF.' : 'Handwritten revision notes. The first handout of Class 11 and of Class 12 is free to view; the rest are part of Premium.' })),
     h('div', { class: 'ho-bar' }, seg, search, count), grid);
@@ -814,7 +815,7 @@ async function route() {
   if (a === 'np') return viewChapters('np', null);
   if (a === 'ch' && b !== 'pyq' && b !== 'np') return go('d/');   /* only the two banks exist (an odd address never opens the practice list without its Premium check) */
   if (a === 'ch') return viewChapter(b, c === '-' ? null : c, d, e || 'overview', f);
-  if (a === 'handouts') return viewHandouts();
+  if (a === 'handouts') return viewHandouts(b);
   if (a === 'q') return viewQuestion(b);
   if (a === 'pick') return viewPick(b);
   if (a === 'dpp') return b === 'maker' ? viewDppMaker(c) : b ? viewDppSrc(b, c, d) : viewDpp();

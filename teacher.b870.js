@@ -1263,8 +1263,8 @@ window.__getFigs = function () {   /* PYQ figures, plus practice figures (figure
 let bankP = null;
 function loadBank() {
   if (window.__BANK) return Promise.resolve(window.__BANK);
-  if (!bankP) bankP = Promise.all([fetch('bank-meta.json').then(r => { if (!r.ok) throw new Error('bank-meta'); return r.json(); }), qbJson('pyq'), qbJson('nonpyq'), window.__getFigs().catch(() => ({}))]).then(([meta, py, np, figs]) => {
-    const qs = []; py.concat(np).forEach(r => { if (figs && figs[r.id] && !r.figure) r.figure = figs[r.id]; const q = qbCompact(r); if (q) qs.push(q); });
+  if (!bankP) bankP = (window.AvantiContent && window.AvantiContent.index ? window.AvantiContent.index().catch(() => null) : Promise.resolve()).then(() => Promise.all([fetch('bank-meta.json').then(r => { if (!r.ok) throw new Error('bank-meta'); return r.json(); }), qbJson('pyq'), qbJson('nonpyq'), window.__getFigs().catch(() => ({}))])).then(([meta, py, np, figs]) => {
+    const qs = []; const today = window.AvantiContent && window.AvantiContent.today; py.concat(np).forEach(r => { if (today) today(r); if (figs && figs[r.id] && !r.figure) r.figure = figs[r.id]; const q = qbCompact(r); if (q) qs.push(q); });
     return { chapters: meta.chapters, syl: meta.syl, qs };
   }).catch(e => { bankP = null; throw e; });
   return bankP;

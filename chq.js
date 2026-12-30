@@ -3,12 +3,13 @@
 (function () {
   'use strict';
   var STEP = 10;
+  function slug(t) { return t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); }   /* topic_slug() in build_seo.py */
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function start() {
     var box = document.querySelector('.cq'); if (!box || !window.AvantiQ) return;
     var list = box.querySelector('.cq-l'), more = box.querySelector('.cq-more'), info = box.querySelector('.cq-n'), bar = box.querySelector('.cq-f');
     var D = null, sel = [], shown = 0, run = 0, F = { c: '', y: '', t: '', l: '' }, pick = {}, an = document.querySelector('[data-an]');
-    var wantCh = new URLSearchParams(location.search).get('chapter'), name = box.getAttribute('data-name'), h1 = document.querySelector('.pg-hero h1'), here = document.querySelector('.pg-crumbs [aria-current]');
+    var ask = new URLSearchParams(location.search), wantCh = ask.get('chapter'), wantTp = ask.get('topic'), name = box.getAttribute('data-name'), h1 = document.querySelector('.pg-hero h1'), here = document.querySelector('.pg-crumbs [aria-current]');
     var plain = { title: document.title, h1: h1.lastChild.textContent, here: here.cloneNode(true), nav: here.parentNode };
     function heading() {   /* the page is named after the chosen chapter */
       var ch = F.c === '' ? '' : D.c[F.c][0], text = name + ': ' + ch + ' Previous Year Questions (PYQs)', nav = plain.nav;
@@ -87,14 +88,15 @@
       fetch(box.getAttribute('data-list'), { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
         D = d;
         D.c.forEach(function (c, i) { if (c[1] === wantCh) F.c = String(i); });
+        if (F.c !== '' && wantTp) D.t.forEach(function (t, i) { if (slug(t) === wantTp && D.r.some(function (r) { return r[1] === +F.c && r[5] === i; })) F.t = String(i); });   /* ?chapter=circle&topic=chord-of-contact */
         [['c', 'Chapter'], ['y', 'Year'], ['t', 'Topic'], ['l', 'Level']].forEach(function (k) {
           var lb = el('label', 'cq-f' + k[0], k[1]), v = el('span', 'cq-x'), t = el('span', 'cq-v'), s = el('select'); pick[k[0]] = s; t.setAttribute('aria-hidden', 'true'); v.appendChild(t); v.appendChild(s); lb.appendChild(v); bar.appendChild(lb);
-          s.addEventListener('change', function () { F[k[0]] = s.value; if (k[0] === 'c') { F.t = ''; address(); } draw(); });
+          s.addEventListener('change', function () { F[k[0]] = s.value; if (k[0] === 'c') F.t = ''; draw(); if (k[0] === 'c' || k[0] === 't') address(); });
         });
         bar.hidden = false; draw();
       }).catch(function () { run = 0; D = null; bar.textContent = ''; info.textContent = 'Could not load the questions. Check your connection and open the page again.'; });
     }
-    function address() { try { history.replaceState(null, '', location.pathname + (F.c !== '' ? '?chapter=' + D.c[F.c][1] : '')); } catch (e) { /* only the address */ } }
+    function address() { try { history.replaceState(null, '', location.pathname + (F.c !== '' ? '?chapter=' + D.c[F.c][1] + (F.t !== '' ? '&topic=' + slug(D.t[F.t]) : '') : '')); } catch (e) { /* only the address */ } }
     more.addEventListener('click', function () { var c = next(); if (c) { c.tabIndex = -1; c.focus({ preventScroll: true }); } });
     /* nothing is fetched until the reader comes near this part of the page */
     if (wantCh || location.hash === '#questions' || !window.IntersectionObserver) open();

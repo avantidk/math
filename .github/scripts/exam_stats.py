@@ -12,7 +12,9 @@ _ny = [r for r in rows if not re.fullmatch(r'\d{4}', str(r.get('year') or '').st
 if _ny: print(f'warning: {len(_ny)} PYQ(s) without a year are left out of the counts, e.g. {[r.get("id") for r in _ny[:5]]}', file=sys.stderr)
 rows = [r for r in rows if r not in _ny]
 rows = [r for r in rows if r.get('exam') != 'IIT JAM']   # IIT JAM has its own syllabus (chapters JAM1 to JAM9): never in the public JEE / school counts
-nonpyq = json.load(open(root + '/qb/data/nonpyq.json', encoding='utf-8'))
+HAS_NP = os.path.exists(root + '/qb/data/nonpyq.json')   # without the practice file (a change of past papers only) the practice counts of the last run are kept
+nonpyq = json.load(open(root + '/qb/data/nonpyq.json', encoding='utf-8')) if HAS_NP else []
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'exam-stats.json')
 LV = ('L1', 'L2', 'L3')
 def ylv(rows):   # per year: questions and L1/L2/L3
     ys = collections.defaultdict(list)
@@ -79,5 +81,10 @@ out['_all']['chapter_table'] = {c: {'exams': cnt([r for r in rows if r.get('chap
                                     'oos': sum(1 for r in rows if r.get('chapter_code') == c and r.get('oos'))} for c in codes}
 GRP = {'JEE Main': 'main', 'AIEEE': 'main', 'JEE Advanced': 'adv', 'IIT': 'adv'}
 out['_all']['wchart'] = {c: {g: cnt([r for r in rows if r.get('chapter_code') == c and GRP.get(r['exam']) == g and r.get('year')], lambda r: str(r['year'])) for g in ('main', 'adv')} for c in codes}
-json.dump(out, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'exam-stats.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False, sort_keys=True)
+if not HAS_NP:
+    was = json.load(open(OUT, encoding='utf-8'))['_all']
+    out['_all'].update({k: was[k] for k in ('nonpyq_questions', 'by_source')})
+    for c, t in was['chapter_table'].items():
+        out['_all']['chapter_table'].setdefault(c, {'exams': {}, 'oos': 0})['src'] = t['src']
+json.dump(out, open(OUT, 'w', encoding='utf-8'), indent=1, ensure_ascii=False, sort_keys=True)
 print({k: (v['questions'], v['first'], v['last'], v['papers']) for k, v in out.items() if k != '_all'})

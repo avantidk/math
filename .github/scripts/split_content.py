@@ -238,9 +238,18 @@ def make_index(recs, P, slugs, rp):
             row.pop()
         rows.append(row)
     index = {'v': 1, 'cols': COLS, 'dict': dicts, 'rows': rows,
+             **({'mg': topic_table()} if P else {}),
              'board': [] if not P else [{'c': c['code'], 'no': c['no'], 'cl': c['cls'], 'n': board_syllabus.label(c['code']), 'b': c['book'], 't': c['topics']} for c in board_syllabus.CHAPTERS],
              'note': 'Question ids and metadata only (no text, options, answers or solutions). Made by .github/scripts/split_content.py.'}
     return index
+
+
+def topic_table():
+    """{subtopic code: [code of today, name of today]}: boot.js translates practice rows that still carry a merged subtopic (merge_topics.py)."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    with open(os.path.join(here, 'jee-subtopics.json'), encoding='utf-8') as f, open(os.path.join(here, 'topic-merge.json'), encoding='utf-8') as g:
+        name = {t['topic_code']: t['topic'] for v in json.load(f).values() for t in v}
+        return {**{c: [c, n] for c, n in name.items()}, **{a: [b, name[b]] for a, b in json.load(g).items()}}
 
 
 def dump(obj):

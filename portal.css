@@ -663,9 +663,9 @@ html:not(.is-admin) .qb-sstat-link, html:not(.is-admin) #appFootLink, html:not(.
   html body .tb-sub { margin-top: 3px; font-size: 9px; letter-spacing: .12em; }
   html body .tb-sub::after { display: none; }
   html body .tb-menu { margin: 10px auto 12px !important; padding: 4px !important; }
-  html body .tb-menu { grid-template-columns: repeat(12, 1fr); }   /* 3 + 4: Games is the sixth item, the profile icon the seventh */
-  html body .tb-menu > :nth-child(-n+3) { grid-column: span 4; }
-  html body .tb-menu > :nth-child(n+4) { grid-column: span 3; }
+  html body .tb-menu { grid-template-columns: repeat(24, 1fr); }   /* 4 + 4: Learn is the sixth item, Games the seventh, the profile icon the eighth */
+  html body .tb-menu > :nth-child(1), html body .tb-menu > :nth-child(4) { grid-column: span 6; } html body .tb-menu > :nth-child(2) { grid-column: span 4; } html body .tb-menu > :nth-child(3) { grid-column: span 8; }
+  html body .tb-menu > :nth-child(n+5) { grid-column: span 6; } html body .tb-menu > a.tb { padding-inline: 2px; letter-spacing: -.01em; }
   html body .tb-menu .tb { padding: 9px 6px; }
   html body .tb-menu .tb-prof { justify-self: center; }
   html body .tb-pop { top: 52px; }
@@ -1388,3 +1388,4 @@ a, a:hover, a:focus, button, [role=button] { text-decoration: none !important; }
 /* why we ask for the details, on the first form (v1289) */
 .pt-why { display: flex; flex-direction: column; gap: 3px; margin: 0 0 14px; font-size: 14px; line-height: 1.5; }
 .pt-morerow { justify-content: center; margin-top: 12px; }
+@media (max-width: 370px) { html body .tb-menu > a.tb { font-size: 11.5px !important; } }
