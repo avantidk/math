@@ -115,6 +115,12 @@ for f in glob.glob('learn/**/*.html', recursive=True):
     if re.search(r'\b(CG|BB|AL)-\d|nonpyq|sol-np|"/np/', t): bad.append(f'{f} names practice content.')
 pdfs = set(json.load(open('.github/scripts/learn/pdf.json'))); have = {f for f in glob.glob('**/*.pdf', recursive=True)}
 if pdfs != have: bad.append(f'PDFs that are missing or do not belong here (run learn_pdf.py): {sorted(pdfs ^ have)[:5]}')
+np = set(json.load(open('.github/scripts/learn/np.json', encoding='utf-8'))); named = []   # practice questions shown as solved examples (owner, 30 Dec 2026): only the ones a lecture names, at most 8 in a lecture
+for f in glob.glob('.github/scripts/learn/*.md'):
+    for sec in re.split(r'(?m)^(?=# )', open(f, encoding='utf-8').read()):
+        x = re.findall(r'(?m)^exn: (\S+)', sec); named += x
+        if len(x) > 8: bad.append(f'{f}: more than 8 practice questions in one lecture.')
+if set(named) != np: bad.append(f'learn/np.json and the exn: lines differ (run learn_np.py): {sorted(set(named) ^ np)[:5]}')
 used = [z[1] for c in json.load(open('.github/scripts/learn/dpp.json', encoding='utf-8')).values() for l in c.values() for z in l if z[1] != 'own']
 if len(used) != len(set(used)) or [x for x in used if re.match(r'(CG|BB|AL)-', x)]: bad.append('learn/dpp.json repeats a question or names practice content.')
 for b in bad: print('GUARD:', b)

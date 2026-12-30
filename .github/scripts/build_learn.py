@@ -6,7 +6,7 @@
 Source of a chapter: learn/<code>-<slug>.md (text), learn/figs_<code>.py (its figures, drawn with geo.py from exact coordinates) and learn/dpp.json (the 20 questions of every DPP, chosen by learn_dpp.py).
 Before the first lecture: "about:" / "need:" ... end and "part: <from>-<to> | <title> | <text>" (lecture numbers) for the contents page.
 One lecture = "# <number of the subtopic in jee-subtopics.json> | <name>". Inside it: "tag: adv" or "tag: star" (see TAG; a heading takes it as "## heading {adv}"), "> aim" (contents page only), "## heading", "- item", "1. item", \\[ formula \\],
-**bold**, and the blocks def: / thm: / note: / trick: <title> ... end;  exq: <question id> | <title> (a solved example that is a real past-paper question; owner: examples come from PYQs);  ex: <title> / question / sol: / steps ... end (our own, only where no
+**bold**, and the blocks def: / thm: / note: / trick: <title> ... end;  exq: <question id> | <title> (a solved example that is a real past-paper question; owner: examples come from PYQs);  exn: <id> | <title> (the same with a practice question, see learn_np.py);  ex: <title> / question / sol: / steps ... end (our own, only where no
 past question fits);  sum: ... end;  fig: <name> | caption;  pyq: <question ids>;  try: and own: question || answer ... end (our own questions for the DPP);  dppx: <ids> (past questions of a neighbouring topic for the DPP).
 The past-paper questions are read from their own /q/ pages, so run build_questions.py first. Solutions are always closed until the reader opens them. The PDFs are made by learn_pdf.py after this script."""
 import os, re, json, importlib, sys, html
@@ -53,6 +53,17 @@ def flow(src):
     para(); close()
     return ''.join(o)
 
+NP = {}
+def practice(B, i):
+    """A practice (Non-PYQ) question as a solved example: from learn/np.json (learn_np.py), drawn like a question page."""
+    from build_questions import raw_html, opt_mode
+    if not NP: NP.update(json.load(open(HERE + '/learn/np.json', encoding='utf-8')))
+    if i not in NP: raise SystemExit(f'build_learn: {i} is not in learn/np.json (run learn_np.py)')
+    r = NP[i]; im = lambda f, alt: f'<img class="qp-fig" src="/img/learn/np/{f[0]}" width="{f[1]}" height="{f[2]}" alt="{alt}" loading="lazy">' if f else ''
+    q, s, a, *o = raw_html([r['q'], r['s'], r['a']] + r['o']); f, g = im(r['f'], 'Figure for this question'), im(r['g'], 'Figure for the solution')
+    q = q.replace('{{figure}}', f) if '{{figure}}' in q else q + f; s = s.replace('{{figure}}', '{{solfig}}'); s = s.replace('{{solfig}}', g) if '{{solfig}}' in s else s + g
+    op = f'<div class="qp-opts {opt_mode(r["o"])}" data-opts style="--opts-n:{len(o)}">' + ''.join(f'<div class="qp-opt"><b>{"ABCDE"[k]}</b><span>{x}</span></div>' for k, x in enumerate(o)) + '</div>' if o else ''
+    return f'<div class="qp-q">{q}</div>{op}', f'<p class="qp-ans">{"Correct answer" if o else "Answer"}: <b>{a}</b></p><div class="qp-s">{s}</div>'
 def pyq(B, i, slug_of, parts=False):
     sl = slug_of.get(i)
     if not sl or not os.path.exists(f'q/{sl}.html'): raise SystemExit(f'build_learn: {i} has no question page (run build_questions.py first)')
@@ -68,7 +79,7 @@ def lesson(B, src, figs, slug_of, sl):
         buf.clear()
     LABEL = {'def': 'Definition', 'thm': 'Result', 'note': 'Take care', 'trick': 'Trick'}
     while i < len(lines):
-        s = lines[i]; m = re.match(r'(def|thm|note|trick|exq|ex|sum|try|own|dppx|tag|fig|pyq):\s*(.*)', s)
+        s = lines[i]; m = re.match(r'(def|thm|note|trick|exq|exn|ex|sum|try|own|dppx|tag|fig|pyq):\s*(.*)', s)
         if s.startswith('> '): aims.append(text(s[2:]))
         elif s.startswith('## '): put(); t, g = re.fullmatch(r'(.*?)(?: \{(\w+)\})?', s[3:].strip()).groups(); o.append(f'<h2 id="{B.slugify(t)}">{text(t)}{tag(g) if g else ""}</h2>')
         elif m and m[1] == 'fig':
@@ -80,6 +91,9 @@ def lesson(B, src, figs, slug_of, sl):
         elif m and m[1] == 'exq':
             put(); k, title = m[2].split(' | '); q, a, qs = pyq(B, k, slug_of, True); n['ex'] += 1
             o.append(f'<section class="ln-b ln-ex"><h3><span>Example {n["ex"]}</span>{text(title)}</h3><p class="ln-src"><a href="/q/{qs}">{B.E(slug_of["label", k])}</a></p>{q}<details class="ln-a"><summary>Show solution</summary><div>{a}</div></details></section>')
+        elif m and m[1] == 'exn':
+            put(); k, title = m[2].split(' | '); q, a = practice(B, k); n['ex'] += 1
+            o.append(f'<section class="ln-b ln-ex"><h3><span>Example {n["ex"]}</span>{text(title)}</h3><p class="ln-src">Practice question</p>{q}<details class="ln-a"><summary>Show solution</summary><div>{a}</div></details></section>')
         elif m and m[1] == 'pyq':
             put(); ids = m[2].split(); n['pyq'] += len(ids)
             o.append('<h2 id="jee-questions">Questions asked in JEE</h2><p>Try each question first. Then open the solution and compare your steps.</p>' + ''.join(pyq(B, x, slug_of) for x in ids))

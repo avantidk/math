@@ -471,7 +471,7 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:76px}
 
 .splash-box{text-align:center;max-width:340px;padding:0 20px}.splash-box p{margin:0 0 6px;font-size:17px;color:#fff}.splash-box .splash-sub{color:#c9d4ee;font-size:14.5px;margin-bottom:16px}.splash-box .sb{margin:4px}
 
-.lm-hint{margin:-4px 0 14px;line-height:1.45;color:#7a5200;font-size:13.5px;font-weight:600}.lm-hint[hidden]{display:none}.lm-google.lm-need{opacity:.55}
+.lm-hint{margin:0 0 16px!important;line-height:1.45;color:#7a5200;font-size:13.5px;font-weight:600}.lm-hint[hidden]{display:none}.lm-google.lm-need{opacity:.55}
 
 /* ---------- carousel fixes: pause button, loading skeleton ---------- */
 .car-dots .car-pause{width:32px;height:32px;margin-right:12px;border:1px solid var(--line);background:#fff;border-radius:50%;display:grid;place-items:center}

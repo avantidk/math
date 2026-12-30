@@ -193,12 +193,7 @@ end
 
 fig: l2b | The angle at \(O\) is a right angle, so \(AB\) is a diameter.
 
-ex: A right angle saves time
-Find the circle through \((0,0)\), \((6,0)\) and \((0,-8)\), and its radius.
-sol:
-The first point is the origin and the other two are on the axes, so \(a=6\) and \(b=-8\).
-The circle is \(x^2+y^2-6x+8y=0\) and its radius is \(\frac12\sqrt{36+64}=5\).
-end
+exn: BB-18-1-025 | A right angle saves time
 
 exq: JM201804151P73 | Two points and a line for the centre
 
@@ -448,13 +443,7 @@ The reason is simple. On the line, \(L=0\), so the common points satisfy \((x-x_
 
 fig: l4d | Some circles that touch \(L=0\) at \(P\). Their centres are on the normal at \(P\).
 
-ex: One member of the family
-Find the circle that touches \(2x+3y+1=0\) at \((1,-1)\) and passes through \((2,3)\).
-sol:
-Family: \((x-1)^2+(y+1)^2+\lambda(2x+3y+1)=0\).
-Put \((2,3)\): \(1+16+14\lambda=0\), so \(\lambda=-\frac{17}{14}\).
-The circle is \(14(x-1)^2+14(y+1)^2-17(2x+3y+1)=0\), that is, \(14x^2+14y^2-62x-23y+11=0\).
-end
+exn: AL-11M10-O1-27 | One member of the family
 
 You can solve the same question without the family. The centre is on the normal at \(P\) and on the perpendicular bisector of the chord joining \(P\) to the second point. Choose the way that needs less work.
 
@@ -516,20 +505,9 @@ note: Check the coefficient first
 \(S_1=CP^2-r^2\) needs the coefficients of \(x^2\) and \(y^2\) to be 1. A positive common factor does not change the sign of \(S_1\), but it changes its value.
 end
 
-ex: Three points
-Where are \((1,2)\), \((3,-1)\) and \((6,4)\) with respect to \(x^2+y^2-4x-2y-11=0\)?
-sol:
-At \((1,2)\): \(1+4-4-4-11=-14<0\), inside.
-At \((3,-1)\): \(9+1-12+2-11=-11<0\), inside.
-At \((6,4)\): \(36+16-24-8-11=9>0\), outside.
-end
+exn: AL-11M10-O1-17 | Three points
 
-ex: A range for a parameter
-For which values of \(a\) does \((a,a+1)\) lie inside \(x^2+y^2=25\)?
-sol:
-\(a^2+(a+1)^2-25<0\) gives \(2a^2+2a-24<0\), that is, \(a^2+a-12<0\).
-\((a+4)(a-3)<0\), so \(-4<a<3\).
-end
+exn: AL-11M10-O4-2 | A range for a parameter
 
 ## The nearest and the farthest point
 Let the line through \(P\) and the centre \(C\) meet the circle at \(A\) and \(B\). One of these is the nearest point of the circle to \(P\) and the other is the farthest. The triangle inequality proves it: for any point \(Q\) of the circle, \(|CP-r|\le PQ\le CP+r\).
@@ -548,12 +526,7 @@ end
 
 exq: AIEEE200205190Q56 | Greatest distance from a circle
 
-ex: The nearest point itself
-Find the point of \(x^2+y^2=25\) that is nearest to \((9,12)\).
-sol:
-\(OP=15\) and \(r=5\). The nearest point \(A\) is on \(OP\) with \(OA:OP=5:15=1:3\).
-So \(A=\left(\frac93,\frac{12}3\right)=(3,4)\).
-end
+exn: BB-18-5-011 | The nearest point itself
 
 An expression such as \((x-a)^2+(y-b)^2\) is only the square of the distance from \((a,b)\). When you see it with a circle, use this result and not calculus.
 
@@ -665,14 +638,7 @@ From \(AB=2\sqrt{r^2-d^2}\) we can read more:
 - A chord nearer to the centre is longer. The longest chord is a diameter.
 - Of all chords through a point \(P\) inside the circle, the shortest one is perpendicular to \(CP\), because then \(d\) has its greatest value \(CP\).
 
-ex: The shortest chord through a point
-Find the shortest chord of \(x^2+y^2-2x-24=0\) that passes through \((3,1)\).
-sol:
-The centre is \((1,0)\) and \(r=5\).
-\(CP^2=4+1=5\).
-The least length is \(2\sqrt{25-5}=4\sqrt5\).
-Its slope is \(-2\), as the slope of \(CP\) is \(\frac12\). So its equation is \(2x+y=7\).
-end
+exn: BB-18-1-044 | The shortest chord through a point
 
 ## The angle that a chord subtends
 Let the chord \(AB\) subtend an angle \(2\alpha\) at the centre. In the right triangle \(CMA\),
@@ -855,12 +821,7 @@ note: The same expression, two meanings
 \(T=0\) is the **tangent** when the point is on the circle, and the **chord of contact** when the point is outside it. First test the point with \(S_1\).
 end
 
-ex: Writing the chord of contact
-Find the chord of contact of \((4,3)\) with respect to \(x^2+y^2-2x-4=0\).
-sol:
-\(S_1=16+9-8-4=13>0\), so the point is outside.
-\(T=0\): \(4x+3y-(x+4)-4=0\), so \(3x+3y=8\).
-end
+exn: AL-11M10-DY5-1 | Writing the chord of contact
 
 exq: JM202301292100 | Going backwards
 
@@ -904,14 +865,7 @@ The combined equation of the tangents from \((x_1,y_1)\) to \(S=0\) is
 \[S\,S_1=T^2.\]
 end
 
-ex: Pair of tangents
-Find the combined equation of the tangents from \((0,4)\) to \(x^2+y^2=8\), and the angle between them.
-sol:
-\(S_1=16-8=8\) and \(T=4y-8\).
-\(8(x^2+y^2-8)=16(y-2)^2\), so \(x^2+y^2-8=2y^2-8y+8\).
-This is \(x^2-y^2+8y-16=0\), that is, \(x^2=(y-4)^2\).
-The tangents are \(y-4=\pm x\), and they are perpendicular.
-end
+exn: AL-11M10-O1-26 | Pair of tangents
 
 ## The director circle
 From where do we see a circle at a right angle? If the tangents from \(P\) are perpendicular, \(PACB\) is a square of side \(r\) and \(CP=r\sqrt2\). So \(P\) moves on a circle.
@@ -996,13 +950,7 @@ thm: Midpoints of the chords through \(P\)
 The locus of the midpoints of all chords through a fixed point \(P\) is the circle on \(CP\) as diameter. If \(P\) is outside the given circle, take only the part inside it.
 end
 
-ex: Chords through a fixed point
-Find the locus of the midpoints of the chords of \(x^2+y^2=16\) that pass through \((2,-2)\).
-sol:
-The midpoint \((h,k)\) satisfies \(T=S_1\): \(hx+ky=h^2+k^2\).
-The chord passes through \((2,-2)\): \(2h-2k=h^2+k^2\).
-The locus is \(x^2+y^2-2x+2y=0\), the circle on the segment from \((0,0)\) to \((2,-2)\) as diameter.
-end
+exn: AL-11M10-O1-23 | Chords through a fixed point
 
 **Condition 2: the chord has a fixed length, or subtends a fixed angle at the centre.** Then its distance from the centre is fixed, so \(M\) moves on a **concentric** circle.
 
@@ -1016,14 +964,7 @@ exq: AIEEE200604300P93 | Chords with a given angle at the centre
 
 **A harder condition: the chord subtends a right angle at a point \(A\) that is not the centre.** The midpoint of the hypotenuse of a right triangle is equidistant from its three vertices. So \(MA\) is half the chord, and \(MA^2=r^2-CM^2\).
 
-ex: Right angle at another point
-Chords of \(x^2+y^2=10\) subtend a right angle at \((2,0)\). Find the locus of their midpoints.
-sol:
-Let \(M=(h,k)\). Then \(MA^2=r^2-OM^2\):
-\((h-2)^2+k^2=10-h^2-k^2\).
-\(2h^2+2k^2-4h-6=0\).
-The locus is \(x^2+y^2-2x-3=0\), a circle with centre \((1,0)\) and radius 2.
-end
+exn: BB-18-5-012 | Right angle at another point
 
 ## Two chords from one point bisected by a line
 Take a point \(P\) **on** the circle and a line. How many chords through \(P\) have their midpoint on the line? By Condition 1, the midpoints of the chords through \(P\) are on the circle with \(CP\) as diameter. So the question is only this: in how many points does the line cut that smaller circle? The point \(P\) itself must not be counted.
@@ -1135,12 +1076,7 @@ thm: Lengths
 \[\text{direct}=\sqrt{d^2-(r_1-r_2)^2},\qquad\text{transverse}=\sqrt{d^2-(r_1+r_2)^2}.\]
 end
 
-ex: Both lengths
-Two circles of radii 11 and 4 have centres 25 units apart. Find the lengths of the direct and the transverse common tangents.
-sol:
-Direct: \(\sqrt{25^2-7^2}=\sqrt{576}=24\).
-Transverse: \(\sqrt{25^2-15^2}=\sqrt{400}=20\).
-end
+exn: BB-18-1-002 | Both lengths
 
 If the circles touch externally, \(d=r_1+r_2\) and the direct tangent has length \(2\sqrt{r_1r_2}\). This small result solves many questions on circles that rest on a line.
 
@@ -1344,14 +1280,7 @@ exq: JM202304102100 | Dividing a segment
 ## Removing a parameter
 When the moving point is given through an angle \(\theta\), get \(\cos\theta\) and \(\sin\theta\) alone and use \(\cos^2\theta+\sin^2\theta=1\).
 
-ex: Intercepts of a tangent
-A tangent to \(x^2+y^2=4\) meets the axes at \(A\) and \(B\). The rectangle \(OAPB\) is completed. Find the locus of \(P\).
-sol:
-The tangent is \(x\cos\theta+y\sin\theta=2\), so \(A\left(\frac{2}{\cos\theta},0\right)\) and \(B\left(0,\frac{2}{\sin\theta}\right)\).
-\(P=(h,k)\) with \(\cos\theta=\frac2h\) and \(\sin\theta=\frac2k\).
-Square and add: \(\frac4{h^2}+\frac4{k^2}=1\).
-The locus is \(4(x^2+y^2)=x^2y^2\).
-end
+exn: AL-11M10-DY3-6 | Midpoint of the part between the axes
 
 exq: JM201404091P16 | Foot of a perpendicular
 

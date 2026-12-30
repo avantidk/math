@@ -85,13 +85,7 @@ end
 
 exq: IIT200104111Q14 | Completing the square
 
-ex: A quadratic graph
-Find the focus and the directrix of \(y=x^2-6x+11\).
-sol:
-\(y=(x-3)^2+2\), so \((x-3)^2=y-2\).
-\(4a=1\), so \(a=\frac14\). The vertex is \((3,2)\) and the curve opens upwards.
-Focus \(\left(3,\frac94\right)\), directrix \(y=\frac74\).
-end
+exn: AL-11M11-DY1-8 | A parabola that opens downwards
 
 ## A parabola in any position
 Look at \(y^2=4ax\) again. Here \(|y|\) is the distance of \(P\) from the axis, and \(x\) is its distance from the tangent at the vertex. These two distances do not depend on the coordinate axes. So the rule is true in every position.
@@ -106,14 +100,7 @@ exq: IIT200604090Q10 | Vertex and focus are given
 
 fig: l2d | The parabola \((x-y)^2=16(x+y-2)\) with its axis and directrix. \(V\) is midway between \(S\) and the directrix.
 
-ex: Reading a turned parabola
-Find the axis, the vertex and the latus rectum of \((4x-3y)^2=50(3x+4y-10)\).
-sol:
-The lines \(4x-3y=0\) and \(3x+4y-10=0\) are perpendicular. So they are the axis and the tangent at the vertex.
-Divide by 25 to get distances: \(\left(\frac{4x-3y}{5}\right)^2=10\cdot\frac{3x+4y-10}{5}\).
-The latus rectum is 10.
-The two lines meet at the vertex \(\left(\frac65,\frac85\right)\).
-end
+exn: AL-11M11-O4-6 | A turned parabola
 
 note: The two lines must be perpendicular
 You can read the axis and the tangent at the vertex only when the line inside the square and the line on the right side are perpendicular. If they are not, add a constant \(\lambda\) inside the square, and choose \(\lambda\) so that they become perpendicular.
@@ -124,12 +111,7 @@ Let \(S_1=y_1^2-4ax_1\). The point \((x_1,y_1)\) is outside the parabola \(y^2=4
 
 Every point of \(y^2=4ax\) can be written as \((at^2,\ 2at)\) with one real number \(t\), because \((2at)^2=4a\cdot at^2\). We call it "the point \(t\)". One letter instead of two makes most proofs short. The focal distance of the point \(t\) is \(a(1+t^2)\).
 
-ex: A point inside
-For which values of \(k\) is the point \((k,2k)\) inside the parabola \(y^2=8x\)?
-sol:
-\(S_1=4k^2-8k<0\).
-\(4k(k-2)<0\), so \(0<k<2\).
-end
+exn: AL-11M11-DY2-1 | A point inside
 
 sum:
 - Conic: \(SP=e\cdot PM\). Parabola \(e=1\), ellipse \(e<1\), hyperbola \(e>1\).
@@ -183,12 +165,7 @@ thm: Length of a focal chord
 where \(\theta\) is the angle with the axis and \(p\) is the distance from the vertex. The shortest focal chord is the latus rectum, with the length \(4a\).
 end
 
-ex: The angle is given
-A focal chord of \(y^2=12x\) makes the angle \(30^\circ\) with the axis. Find its length.
-sol:
-\(4a=12\) and \(\operatorname{cosec}^230^\circ=4\).
-Length \(=12\cdot4=48\).
-end
+exn: BB-19-1-016 | The angle is given
 
 exq: JM20240404171 | The length is given
 
@@ -475,13 +452,7 @@ fig: l5c | \(ST=SP\), and the foot \(Y\) of the perpendicular from \(S\) is on t
 
 fig: l5d | Rays parallel to the axis are reflected to the focus.
 
-ex: The tangent at the vertex is given
-The tangent \(y=x+3\) touches the parabola \(y^2=4ax\). Find the focus with the foot of the perpendicular, not with the formula.
-sol:
-The tangent meets the tangent at the vertex, \(x=0\), at \(Y(0,3)\).
-\(SY\) is perpendicular to \(y=x+3\), so \(SY\) is \(y=-x+3\). It meets the axis at \(S(3,0)\).
-The parabola is \(y^2=12x\). Check: \(\frac am=\frac31=3\).
-end
+exn: AL-11M11-DY7-7 | Two tangents and the focus
 
 For three tangents of a parabola these two facts are also asked: the circle through the three corners of the triangle they form passes through the **focus**, and its orthocentre is on the **directrix**. The area of this triangle is half the area of the triangle formed by the three points of contact.
 
@@ -1000,12 +971,7 @@ end
 
 fig: l10a | Perpendicular tangents meet on the director circle \(x^2+y^2=a^2+b^2\).
 
-ex: Angle between tangents without the slopes
-Find the angle between the tangents from \((2\sqrt3,\sqrt{13})\) to \(\frac{x^2}{16}+\frac{y^2}9=1\).
-sol:
-\(h^2+k^2=12+13=25=16+9\).
-The point is on the director circle, so the angle is \(90^\circ\).
-end
+exn: BB-20-1-010 | Angle between two tangents
 
 ## The normal
 The normal at \((x_1,y_1)\) is perpendicular to the tangent, whose slope is \(-\frac{b^2x_1}{a^2y_1}\).
@@ -1217,12 +1183,7 @@ thm: Chord with the midpoint \((h,k)\)
 So (slope of the chord) \(\times\) (slope of \(OM\)) \(=\frac{b^2}{a^2}\).
 end
 
-ex: Chord from its midpoint
-Find the chord of \(4x^2-9y^2=36\) with the midpoint \((6,2)\).
-sol:
-\(4\cdot6x-9\cdot2y=4\cdot36-9\cdot4\), so \(24x-18y=108\).
-\(4x-3y=18\).
-end
+exn: AL-11M11-DY20-1 | Chord from its midpoint
 
 ## Special chords
 **A double ordinate** is a chord perpendicular to the transverse axis. If its upper end is \((x,y)\), its length is \(2y\).
@@ -1235,12 +1196,7 @@ fig: l12c | The triangle \(OPQ\) exists only if the hyperbola opens wide enough.
 \[\frac1{OP^2}+\frac1{OQ^2}=\frac1{a^2}-\frac1{b^2}=\frac1{d^2},\]
 where \(d\) is the distance of \(PQ\) from the centre. Such chords exist only if \(b>a\).
 
-ex: Perpendicular lines from the centre
-\(P,Q\) are points of \(\frac{x^2}4-\frac{y^2}9=1\) with \(OP\perp OQ\). Find the distance of \(PQ\) from \(O\).
-sol:
-\(\frac1{d^2}=\frac14-\frac19=\frac5{36}\).
-\(d=\frac6{\sqrt5}\).
-end
+exn: BB-21-1-008 | A right angle at the centre
 
 note: The signs for the left branch
 \(SP=ex-a\) is only for the right branch. On the left branch \(x\) is negative, and \(SP=a-ex\), \(S'P=-(a+ex)\). It is safest to use \(e|x|\pm a\).
@@ -1324,21 +1280,9 @@ end
 
 The product follows at once: \(\frac{|bx-ay|}{\sqrt{a^2+b^2}}\cdot\frac{|bx+ay|}{\sqrt{a^2+b^2}}=\frac{|b^2x^2-a^2y^2|}{a^2+b^2}\), and \(b^2x^2-a^2y^2=a^2b^2\) on the curve.
 
-ex: Angle and eccentricity
-Find the angle between the asymptotes of \(\frac{x^2}3-y^2=1\) that holds the curve, and \(e\).
-sol:
-\(\tan\frac\varphi2=\frac ba=\frac1{\sqrt3}\), so \(\varphi=60^\circ\).
-\(e=\sec30^\circ=\frac2{\sqrt3}\).
-end
+exn: AL-11M11-O2-51 | Eccentricity from the asymptotes
 
-ex: Asymptotes of a general hyperbola
-Find the asymptotes of \(2x^2+5xy+2y^2+4x+5y=0\).
-sol:
-The pair of asymptotes is \(2x^2+5xy+2y^2+4x+5y+\lambda=0\), with \(\Delta=0\).
-\(\Delta=4\lambda+25-\frac{25}2-8-\frac{25}4\lambda=\frac92-\frac94\lambda=0\), so \(\lambda=2\).
-\((2x+y+2)(x+2y+1)=0\).
-The asymptotes are \(2x+y+2=0\) and \(x+2y+1=0\). The conjugate hyperbola has the constant \(4\).
-end
+exn: AL-11M11-DY20-4 | Hyperbola from its asymptotes
 
 ## A tangent between the asymptotes
 Let the tangent at \(P\) meet the asymptotes at \(A\) and \(B\).

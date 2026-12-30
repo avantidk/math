@@ -109,12 +109,7 @@ exq: KCET20220616089 | Area from three vertices
 
 For a polygon, take the vertices in order around the figure and add \(x_iy_{i+1}-x_{i+1}y_i\) for every side, coming back to the first vertex at the end. Half of the modulus of the sum is the area.
 
-ex: Area of a quadrilateral
-Find the area of the quadrilateral with vertices \((1,1)\), \((5,2)\), \((4,6)\), \((0,3)\), in order.
-sol:
-\((1\cdot2-5\cdot1)+(5\cdot6-4\cdot2)+(4\cdot3-0\cdot6)+(0\cdot1-1\cdot3)=-3+22+12-3=28\).
-The area is \(\frac12\times28=14\) square units.
-end
+exn: AL-11M9-DY7-2 | Area of a quadrilateral
 
 ## Three points in one line
 Three points are **collinear** exactly when the triangle they form has no area. In practice it is quicker to compare two slopes: \(A,B,C\) are collinear when the slope of \(AB\) equals the slope of \(BC\).
@@ -489,25 +484,12 @@ thm: Condition for a pair of lines
 The terms of degree 2 give the two directions. So the angle between the lines is the same as for \(ax^2+2hxy+by^2=0\).
 end
 
-ex: Finding a constant
-Find \(k\) if \(2x^2+5xy+3y^2+5x+7y+k=0\) represents a pair of lines. Find the lines.
-sol:
-The part of degree 2 is \((2x+3y)(x+y)\). So let the lines be \(2x+3y+p=0\) and \(x+y+q=0\).
-Compare the coefficients of \(x\) and \(y\): \(p+2q=5\) and \(p+3q=7\). So \(q=2,\ p=1\).
-\(k=pq=2\). The lines are \(2x+3y+1=0\) and \(x+y+2=0\).
-end
+exn: AL-11M9-DY16-3 | Separating the two lines
 
 ## Joining the origin to the points where a line cuts a curve {adv}
 Let the line \(\ell x+my=1\) cut a curve of the second degree at \(A\) and \(B\). We want the pair of lines \(OA,OB\). Its equation must be homogeneous. Since \(\ell x+my=1\) at \(A\) and at \(B\), multiply every term of degree 1 by \((\ell x+my)\) and every constant by \((\ell x+my)^2\). The new equation is homogeneous and is still true at \(A\) and \(B\). So it is the pair \(OA,OB\). This is called **homogenisation**.
 
-ex: A chord that subtends a right angle
-The line \(x+y=k\) cuts the circle \(x^2+y^2=4\) at \(A\) and \(B\), and \(\angle AOB=90^\circ\). Find \(k\).
-sol:
-Write the line as \(\frac{x+y}{k}=1\).
-The pair \(OA,OB\) is \(x^2+y^2-4\left(\frac{x+y}{k}\right)^2=0\).
-For perpendicular lines the sum of the coefficients of \(x^2\) and \(y^2\) is zero: \(2-\frac{8}{k^2}=0\).
-So \(k^2=4\) and \(k=\pm2\).
-end
+exn: BB-17-1-063 | Chords that subtend a right angle
 
 sum:
 - Slope: \(m=\tan\theta=\frac{y_2-y_1}{x_2-x_1}\). For \(ax+by+c=0\) it is \(-\frac ab\).
@@ -802,20 +784,9 @@ thm: The farthest line through a point
 Among all lines through \(P\), the one farthest from \(O\) is perpendicular to \(OP\), and its distance is \(OP\). So the number of lines through \(P\) at a distance \(d>0\) from \(O\) is two if \(d<OP\), one if \(d=OP\) and none if \(d>OP\).
 end
 
-ex: The farthest line
-Find the line through \((3,4)\) that is farthest from the origin.
-sol:
-The slope of \(OP\) is \(\frac43\), so the line has slope \(-\frac34\).
-\(y-4=-\frac34(x-3)\), that is, \(3x+4y=25\). Its distance from the origin is 5.
-end
+exn: BB-17-1-009 | How many lines of a family?
 
-ex: Two lines at a given distance
-Find the lines through \((4,0)\) at a distance 2 from the origin.
-sol:
-Let the line be \(y=m(x-4)\), or \(mx-y-4m=0\).
-\(\frac{4|m|}{\sqrt{1+m^2}}=2\), so \(4m^2=1+m^2\) and \(m=\pm\frac{1}{\sqrt3}\).
-The lines are \(x-\sqrt3y=4\) and \(x+\sqrt3y=4\).
-end
+exn: BB-17-1-060 | Two lines at a given distance
 
 ## On which side of a line is a point?
 Put the point in the left side of \(L\equiv ax+by+c=0\) and call the result \(L_1\). The line divides the plane into two halves. The value of \(L\) is positive in one half and negative in the other, because it can change sign only by passing through zero, that is, on the line.
@@ -838,13 +809,7 @@ exq: JM20210804112 | A point inside a triangle
 ## Points of a line at a given distance from another line
 Take a general point of the first line with one parameter. The modulus gives two answers.
 
-ex: Two points on a line
-Find the points of \(x+y=4\) that are at a distance 1 from \(4x+3y=10\).
-sol:
-A point of the first line is \((t,4-t)\).
-\(\frac{|4t+3(4-t)-10|}{5}=1\), so \(|t+2|=5\) and \(t=3\) or \(t=-7\).
-The points are \((3,1)\) and \((-7,11)\).
-end
+exn: BB-17-1-039 | Two points on a line
 
 ## Equilateral triangles
 In an equilateral triangle of side \(s\) the height is \(\frac{\sqrt3}{2}s\). So if a vertex and the opposite side are given, the distance \(d\) between them is the height, and
@@ -1080,16 +1045,7 @@ Now we must know which sign gives which bisector. First write both equations wit
 
 The reason for the second rule is this. With \(c_1,c_2>0\), the directions \((a_1,b_1)\) and \((a_2,b_2)\) both point from the lines towards the side of the origin. The angle between these two perpendiculars and the angle of the lines that contains the origin add up to \(180^\circ\). So a positive product means an acute angle between the perpendiculars and an obtuse angle around the origin.
 
-ex: Naming the two bisectors
-Find the bisectors of the angles between \(3x-4y+7=0\) and \(12x+5y-2=0\). Which one bisects the acute angle? Which one bisects the angle that contains the origin?
-sol:
-Make the constants positive: \(3x-4y+7=0\) and \(-12x-5y+2=0\).
-\(\frac{3x-4y+7}{5}=\pm\frac{-12x-5y+2}{13}\).
-With \(+\): \(39x-52y+91=-60x-25y+10\), so \(11x-3y+9=0\).
-With \(-\): \(39x-52y+91=60x+25y-10\), so \(21x+77y-101=0\).
-\(a_1a_2+b_1b_2=(3)(-12)+(-4)(-5)=-16<0\), so the \(+\) sign gives the acute bisector.
-So \(11x-3y+9=0\) bisects the acute angle, and it also bisects the angle that contains the origin.
-end
+exn: AL-11M9-DY15-1 | Naming the two bisectors
 
 ## The bisector of an angle of a triangle {star}
 The internal bisector of angle \(A\) meets \(BC\) at a point \(D\) with \(BD:DC=AB:AC\). Find \(D\) by the section formula and join it to \(A\).
