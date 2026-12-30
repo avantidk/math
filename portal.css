@@ -1385,3 +1385,6 @@ a, a:hover, a:focus, button, [role=button] { text-decoration: none !important; }
 .pp-row.pp-want{border-color:#f0a500;box-shadow:0 0 0 3px rgba(240,165,0,.28)}
 /* a small graph inside an option (CBSE linear programming) */
 .opt-fig { display: block; width: 230px; max-width: 100%; height: auto; margin: 6px 0 2px; border-radius: 6px; background: #fff; }
+/* why we ask for the details, on the first form (v1289) */
+.pt-why { display: flex; flex-direction: column; gap: 3px; margin: 0 0 14px; font-size: 14px; line-height: 1.5; }
+.pt-morerow { justify-content: center; margin-top: 12px; }

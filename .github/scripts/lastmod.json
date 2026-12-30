@@ -1,15 +1,15 @@
 {
 "about": [
-"7be47405885d",
-"2026-12-29"
+"79777b744856",
+"2026-12-30"
 ],
 "contact": [
-"d65de2ff197b",
-"2026-12-29"
+"e747e11751d5",
+"2026-12-30"
 ],
 "exams": [
-"3dc231840c37",
-"2026-12-29"
+"f2d9498531d0",
+"2026-12-30"
 ],
 "exams/aieee": [
 "7cfeb6b97ad5",
@@ -476,8 +476,8 @@
 "2026-12-29"
 ],
 "exams/iit-jam/marking-scheme": [
-"9ea7ab0900a1",
-"2026-12-29"
+"aa1d7da917b5",
+"2026-12-30"
 ],
 "exams/iit-jam/maths-pyps": [
 "e17f6b683263",
@@ -512,8 +512,8 @@
 "2026-12-29"
 ],
 "exams/iit-jam/syllabus": [
-"5a970a9f7b1b",
-"2026-12-29"
+"f6661d219ac6",
+"2026-12-30"
 ],
 "exams/iit-jee": [
 "4455bc76d3bd",
@@ -1812,12 +1812,12 @@
 "2026-12-28"
 ],
 "index": [
-"dc017f4806c4",
-"2026-12-29"
+"7c387b47df97",
+"2026-12-30"
 ],
 "marking-scheme": [
-"502379d78449",
-"2026-12-29"
+"ae9ce3211dce",
+"2026-12-30"
 ],
 "maths": [
 "3e9b66d9f98b",
@@ -1832,100 +1832,100 @@
 "2026-12-29"
 ],
 "maths/application-of-derivatives": [
-"95ee3fe3c97a",
-"2026-12-29"
+"b33b00e4528d",
+"2026-12-30"
 ],
 "maths/binomial-theorem": [
-"25620b2abd2f",
-"2026-12-29"
+"6c1eb0299f8b",
+"2026-12-30"
 ],
 "maths/circle": [
-"a162dec6ca5b",
-"2026-12-29"
+"9f17c24b4e1f",
+"2026-12-30"
 ],
 "maths/complex-numbers": [
-"970767742c6f",
-"2026-12-29"
+"a8e0c565b01b",
+"2026-12-30"
 ],
 "maths/conic-sections": [
-"9aedb2b4f4d9",
-"2026-12-29"
+"a686c3b669c8",
+"2026-12-30"
 ],
 "maths/continuity-and-differentiability": [
-"699793f13767",
-"2026-12-29"
+"2eb4d20ee2c5",
+"2026-12-30"
 ],
 "maths/definite-integration": [
-"5baa4efcf7ae",
-"2026-12-29"
+"37c0b44f56c5",
+"2026-12-30"
 ],
 "maths/differential-equations": [
-"5be320a3f58c",
-"2026-12-29"
+"4179f9cc5da3",
+"2026-12-30"
 ],
 "maths/functions": [
-"321138a30120",
-"2026-12-29"
+"b8aae22131bb",
+"2026-12-30"
 ],
 "maths/fundamentals-of-mathematics": [
-"c470f3fd8ab5",
-"2026-12-29"
+"fceb09ecaffe",
+"2026-12-30"
 ],
 "maths/indefinite-integration": [
-"0ce0b6fef072",
-"2026-12-29"
+"14e700fb6e60",
+"2026-12-30"
 ],
 "maths/inverse-trigonometric-functions": [
-"f64057a95611",
-"2026-12-29"
+"f3ddd9891974",
+"2026-12-30"
 ],
 "maths/limits": [
-"9a47e2b2d021",
-"2026-12-29"
+"a7d5948278a9",
+"2026-12-30"
 ],
 "maths/matrices-and-determinants": [
-"e96c170d5b00",
-"2026-12-29"
+"23f01db2f50c",
+"2026-12-30"
 ],
 "maths/permutations-and-combinations": [
-"49c69a1dbc55",
-"2026-12-29"
+"567a22c8afdf",
+"2026-12-30"
 ],
 "maths/probability": [
-"8c1e78a38faa",
-"2026-12-29"
+"f66d1c4de792",
+"2026-12-30"
 ],
 "maths/quadratic-equations": [
-"9e1a8f7bd8a3",
-"2026-12-29"
+"7b06b88eeb3e",
+"2026-12-30"
 ],
 "maths/sequences-and-series": [
-"d8d9bd663891",
-"2026-12-29"
+"94d489cd443b",
+"2026-12-30"
 ],
 "maths/sets-relations-and-functions": [
-"9c022795f7d0",
-"2026-12-29"
+"21455b97b7a6",
+"2026-12-30"
 ],
 "maths/statistics": [
-"fb070fb87edf",
-"2026-12-29"
+"46fe85bf2de5",
+"2026-12-30"
 ],
 "maths/straight-lines": [
-"73fc7db2d933",
-"2026-12-29"
+"389d1a53ddc6",
+"2026-12-30"
 ],
 "maths/three-dimensional-geometry": [
-"09934ead4014",
-"2026-12-29"
+"d2b8b4d1f855",
+"2026-12-30"
 ],
 "maths/trigonometry": [
-"468f783298bd",
-"2026-12-29"
+"ff8c8ea7fc74",
+"2026-12-30"
 ],
 "maths/vectors": [
-"8118562f124e",
-"2026-12-29"
+"cb76a3b495f6",
+"2026-12-30"
 ],
 "most-important/aieee": [
 "97f05b39b9e5",
@@ -1944,8 +1944,8 @@
 "2026-12-29"
 ],
 "privacy": [
-"fed547fbdfb3",
-"2026-12-29"
+"e7cc02f3f540",
+"2026-12-30"
 ],
 "q/16-sin-20-sin-40-sin-80-is-equal-to-4ea19d": [
 "c43de62ebc5a",
@@ -13728,19 +13728,19 @@
 "2026-12-29"
 ],
 "refund-policy": [
-"94a984ec361a",
-"2026-12-29"
+"28de4a14b0bf",
+"2026-12-30"
 ],
 "resources/important-exams": [
-"fcb16f6a7f60",
-"2026-12-29"
+"da102a1297de",
+"2026-12-30"
 ],
 "syllabus": [
-"8e4ee235ca1a",
-"2026-12-29"
+"ecb41e9d9ec3",
+"2026-12-30"
 ],
 "terms": [
-"44430ff5af3e",
-"2026-12-29"
+"95da60b0f142",
+"2026-12-30"
 ]
 }

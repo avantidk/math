@@ -2,7 +2,7 @@
   "id": "/",
   "name": "अंक-IT Mathematics",
   "short_name": "अंक-IT",
-  "description": "Chapter-wise PYQs, DPPs, Must Solve and tests for JEE, KCET, NDA and IAT mathematics.",
+  "description": "Chapter-wise PYQs, DPPs, Must Solve and tests for JEE, CBSE, ISC, CUET-UG, KCET, NDA and IAT mathematics.",
   "start_url": "/dashboard?source=pwa",
   "scope": "/",
   "display": "standalone",

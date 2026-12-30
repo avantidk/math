@@ -2017,7 +2017,7 @@ const THEME_ICONS = {
 function themeInit() { let m = null; try { m = localStorage.getItem(THEME_KEY); } catch (e) { m = null; } if (m === 'dark' || m === 'light') document.documentElement.setAttribute('data-theme', m); themeApply(themeNow()); }
 function themeToggle() { const m = themeNow() === 'dark' ? 'light' : 'dark'; themeApply(m); try { localStorage.setItem(THEME_KEY, m); } catch (e) { /* optional */ } }
 const GUIDE_HTML = () => `
-<p class="gd-lead">The Mathematics Dashboard is अंक-IT's one place for JEE Maths practice: previous year questions (PYQs) with solutions, practice questions, DPPs, handwritten handouts and online tests with reports. It also covers KCET, NDA and IAT papers.</p>
+<p class="gd-lead">The Mathematics Dashboard is अंक-IT's one place for JEE Maths practice: previous year questions (PYQs) with solutions, practice questions, DPPs, handwritten handouts and online tests with reports. It also covers CBSE and ISC Class 12, CUET-UG, KCET, NDA, IAT and IIT JAM papers.</p>
 <nav class="gd-toc" aria-label="Guide sections"><a href="#gd-start">Getting started</a><a href="#gd-plans">Free and Premium</a><a href="#gd-home">Dashboard</a><a href="#gd-pyq">PYQs</a><a href="#gd-np">Non-PYQs</a><a href="#gd-dpp">DPPs</a><a href="#gd-games">Games</a><a href="#gd-test">Tests/Exams</a><a href="#gd-take">Taking a test</a><a href="#gd-rep">Reports and answers</a><a href="#gd-ho">Handouts</a><a href="#gd-dates">Exam dates</a><a href="#gd-exp">Downloads</a><a href="#gd-tips">Tips</a></nav>
 <h3 id="gd-start">Getting started</h3>
 <ul>
@@ -2029,7 +2029,7 @@ const GUIDE_HTML = () => `
 <h3 id="gd-plans">Free, Premium and Avanti</h3>
 <p>Free is open to every account that signs in. Premium is a one-year plan (₹299 for students, ₹599 for teachers, no auto-renewal). Avanti students and teachers get Premium without paying. A payment is not refunded once made, so try Free first.</p>
 <div class="gd-tw"><table class="gd-t"><thead><tr><th>What you get</th><th>Free</th><th>Premium / Avanti</th></tr></thead><tbody>
-<tr><td>All PYQs (JEE Main, JEE Advanced, KCET, NDA, IAT) with answers and solutions</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>All PYQs of every exam (JEE, CBSE, ISC, CUET-UG, KCET, NDA, IAT, IIT JAM) with answers and solutions</td><td>Yes</td><td>Yes</td></tr>
 <tr><td>Every kind of test: past papers, chapter-wise and full-length mocks, must-solve tests, your own tests (from PYQs)</td><td>Yes</td><td>Yes</td></tr>
 <tr><td>Report with topic analysis and rank in your school</td><td>Yes</td><td>Yes</td></tr>
 <tr><td>PDF download of PYQs</td><td>Yes</td><td>Yes</td></tr>
@@ -2052,7 +2052,7 @@ const GUIDE_HTML = () => `
 <li><b>Levels:</b> Confidence Booster (Level 1, easy), Balanced (Level 2) and Rank Booster (Level 3, tough).</li>
 <li><b>Each question row:</b> tap it to open. Tap an option to check it; for numerical questions type the answer and press Check. Open <b>Full explanation</b>, <b>Others' solutions</b> and <b>Comments</b> under the question. The three-lines menu on the right bookmarks the question or reports a mistake. The arrows go to the previous or next question.</li>
 <li><b>Filters:</b> years, attempt status, difficulty and type, in the order MCQ, MSQ, Numerical, Matching, Para, Subjective. "Hide attempted" hides what you already did. Sort by year. Match the following questions show List-I and List-II as a table.</li>
-<li><b>Subjective questions</b> of the old IIT-JEE papers have 4 options with the final answer and say (Subjective) in the question.</li>
+<li><b>Written questions</b> (CBSE and ISC papers, old IIT-JEE Mains papers) are shown as printed, without options: open the full explanation to check your work. They are not part of any online test.</li>
 <li><b>Export:</b> the panel on top downloads exactly the questions in your list (after filters) as a PDF, with an answer key and explanations if you switch them on. PYQ PDFs are free for every account.</li>
 </ul>
 <h3 id="gd-np">Non-PYQs (Premium)</h3>
@@ -2063,14 +2063,14 @@ const GUIDE_HTML = () => `
 <li><b>Own DPP Maker:</b> pick chapters and subtopics, choose the sources (books and PYQs), set the toughness (easy, mixed, tough) and the mix of practice and PYQs. The sheet is made as A4 pages with live preview; turn on Answer Key and Explanation, shuffle, then download, print or share.</li>
 </ul>
 <h3 id="gd-games">Games</h3>
-<p>Games are free for everybody, also without a login: <b>Tug of War</b> for two teams on one screen (made for the classroom smart board) or for one player against the computer, with easy (L1) questions of CBSE, ISC, KCET and NDA papers. Log in to save your scores.</p>
+<p>Games are free for everybody, also without a login: <b>Tug of War</b> and <b>Cricket Run Chase</b> for two teams, and <b>Relay Race</b> for four houses, on one screen (made for the classroom smart board), or alone against the computer, with easy (L1) questions of CBSE, ISC, KCET and NDA papers. Log in to save your scores.</p>
 <h3 id="gd-test">Tests/Exams</h3>
 <p>Open Tests/Exams. Every test has marks and instructions shown before you start, and your result stays in your own account.</p>
 <ul>
-<li><b>Previous Year Papers:</b> sit a real paper, shift by shift (JEE Main, JEE Advanced, KCET, NDA, IAT), with the real time and real marking.</li>
+<li><b>Previous Year Papers:</b> sit a real paper, shift by shift (JEE Main, JEE Advanced, IIT-JEE, AIEEE, KCET, NDA, IAT, CBSE, ISC, CUET-UG, IIT JAM), with the real time and real marking.</li>
 <li><b>Chapter Wise Mock:</b> pick a chapter for a mixed test.</li>
 <li><b>Must Solve / Similar Questions:</b> only the high-yield similar questions.</li>
-<li><b>Full Length Mock:</b> a whole exam with its official duration, question count and marking, chapters mixed. <b>JEE Advanced</b> has Paper 1 (Sections 1 to 4: MCQ, MSQ, Numerical, Matching; Match the following is +4 for correct and −1 for incorrect) and Paper 2 (MCQ, MSQ, Numerical and Section 4 with 2 Para questions of 2 parts each), 65 minutes each. <b>NDA</b> questions come chapter by chapter (4 to 5 of a chapter in a row). Sections stay in order and questions are shuffled only inside a section. <b>CBSE Class 12</b> (the 2026 board paper): the 20 MCQs of Section A, 30 minutes, 20 marks, no negative marking. Sections B to E are written answers: they are not part of any online test. Download the whole paper under Previous Year Papers. The same holds for ISC Class 12.</li>
+<li><b>Full Length Mock:</b> a whole exam with its official duration, question count and marking, chapters mixed. <b>JEE Advanced</b> has Paper 1 (Sections 1 to 4: MCQ, MSQ, Numerical, Matching; Match the following is +4 for correct and −1 for incorrect) and Paper 2 (MCQ, MSQ, Numerical and Section 4 with 2 Para questions of 2 parts each), 65 minutes each. <b>NDA</b> questions come chapter by chapter (4 to 5 of a chapter in a row). Sections stay in order and questions are shuffled only inside a section. <b>CBSE Class 12</b> (board papers of 2024 to 2026): the 20 MCQs of Section A, 30 minutes, 20 marks, no negative marking. Sections B to E are written answers: they are not part of any online test. Download the whole paper under Previous Year Papers. The same holds for ISC Class 12.</li>
 <li><b>Create Your Practice Test:</b> choose the source (PYQ, Non-PYQ or Mix), exam, years, chapters, difficulty slider, question types, number of questions and your own time in minutes, and the marking scheme (also JEE Advanced Paper 1 or 2).</li>
 <li><b>Source and difficulty:</b> at the top of the mocks, PYQ / Non-PYQ / Mix and a difficulty slider from Easy to Tough. Free accounts can use PYQ only.</li>
 </ul>
@@ -2078,7 +2078,7 @@ const GUIDE_HTML = () => `
 <ul>
 <li><b>Timer:</b> it counts only while the test page is open and online. If your internet or power goes it pauses by itself, and when you open the test again it carries on from where it stopped. Answers are saved while you write.</li>
 <li><b>Screen:</b> question palette (answered, not answered, not visited, marked for review), Save &amp; next, Mark for review &amp; next, Clear response. Sections are shown on each question and above the palette. Answers are saved while you write; the test submits itself when the time ends.</li>
-<li><b>Question types:</b> single correct, one or more correct, numerical (type the value), matching and Para questions. A question tagged Subjective gives 4 options for the final answer.</li>
+<li><b>Question types:</b> single correct, one or more correct, numerical (type the value), matching and Para questions.</li>
 <li><b>Warnings:</b> switching to another tab or app, or leaving full screen, gives a warning. At 5 warnings the test is submitted automatically.</li>
 </ul>
 <h3 id="gd-rep">Reports and answers</h3>
@@ -2091,7 +2091,7 @@ const GUIDE_HTML = () => `
 <h3 id="gd-ho">Handouts</h3>
 <p>Handwritten revision notes chapter by chapter, grouped by Class 11 and Class 12. The first handout of each class is free to view; all others are part of Premium. Each handout has buttons to view it, to download the PDF and to save a black-and-white version for printing. On a PC or a tablet held sideways the viewer opens with the contents list on the left.</p>
 <h3 id="gd-dates">Exam dates</h3>
-<p>Dates of every exam whose papers are in the bank. The exam pages of the website also show the countdown, the safe scores and the exam pattern.</p>
+<p>Dates of the past papers in the bank (board papers of CBSE and ISC are listed by year only). The exam pages of the website also show the countdown, the safe scores and the exam pattern.</p>
 <div id="gd-dates-box" style="max-height:340px;overflow:auto;border:1px solid var(--color-border-line,#ccc);border-radius:8px">Loading…</div>
 <h3 id="gd-exp">Downloads</h3>
 <ul>

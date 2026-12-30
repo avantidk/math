@@ -247,7 +247,7 @@ function viewDpp() {
     quick('np', '#d9961a', IC.list, 'Create Non-PYQs DPPs chapterwise', 'Practice questions from books and sheets', free));
   const maker = h('a', { class: 'dpp-mk', href: free ? '#/membership' : '#d/dpp/maker' },
     h('span', { class: 'dpp-mk-ic', html: penIc }),
-    h('span', { class: 'dpp-mk-t' }, h('b', { text: 'Own DPP Maker' }), h('small', { text: 'Build a practice sheet of your own: pick chapters and subtopics, choose BB Ex, Ln DY, Ln Ex and PYQs, set the toughness, and get a ready A4 sheet with a live preview.' }), h('small', { text: 'Download it as a PDF or print it, with the answer key and explanations if you want them.' })),
+    h('span', { class: 'dpp-mk-t' }, h('b', { text: 'Own DPP Maker' }), h('small', { text: 'Build a practice sheet of your own: pick chapters and subtopics, choose the books (Cg, BB, Ln) and PYQs, set the toughness, and get a ready A4 sheet with a live preview.' }), h('small', { text: 'Download it as a PDF or print it, with the answer key and explanations if you want them.' })),
     free ? h('span', { class: 'dpp-lock', html: lockIc + ' Premium' }) : h('span', { class: 'dpp-mk-go' }, 'Open the maker ', h('i', { html: IC.chev })));
   main(h('div', { class: 'dpp-head' }, h('h2', { text: 'DPPs/Exercises' }), h('p', { text: 'Pick a source, then the chapter and the exercise, and practise its questions.' })), quick2, maker,
     h('h3', { class: 'dpp-h' }, 'Source Wise DPPs/Exercises ', h('small', { text: '(Exercises, Do Yourself, Practice Problems)' })), h('div', { class: 'dpp-grid' }, cards));

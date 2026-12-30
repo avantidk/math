@@ -60,6 +60,12 @@
       function load() {
         window.AvantiQ.get(r[0]).then(function (q) {
           b.textContent = ''; q.q.forEach(function (n) { b.appendChild(n); });
+          /* a click on an option opens the page of the question with its answer and solution, like the paper name above it (owner's order, 30 Dec 2026, v1289) */
+          b.querySelectorAll('.qp-opt').forEach(function (o) {
+            o.classList.add('cq-go'); o.tabIndex = 0; o.setAttribute('role', 'link'); o.title = 'Open this question with its answer and solution';
+            o.addEventListener('click', function () { if (!String(window.getSelection && window.getSelection())) p.click(); });   /* marking text is not a click */
+            o.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); p.click(); } });
+          });
           if (li.isConnected) window.AvantiQ.draw(b);
         }).catch(function () {
           b.textContent = ''; var p = el('p', 'cq-w', 'Could not load this question. '), again = el('button', null, 'Try again'); again.type = 'button';

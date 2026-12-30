@@ -20,6 +20,7 @@ for c in D['chapters']:
         s['m'], s['a'] = tm[s['code']], ta[s['code']]
         s['mt'], s['at'] = tier(s['m'], D['tiers']['m']), tier(s['a'], D['tiers']['a'])
         cnt['m|' + s['mt']] += 1; cnt['a|' + s['at']] += 1
+D['tot_sub'] = sum(len(c['subs']) for c in D['chapters'])   # subtopics of the 24 chapters (290 stood here long after our own subtopics had replaced the old ones)
 D['cnt'] = dict(cnt); D['tm'], D['ta'] = sum(c['m'] for c in D['chapters']), sum(c['a'] for c in D['chapters'])
 json.dump(D, open(F, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':') if '": ' not in raw[:300] else None)
 print('JEE Main', D['tm'], 'JEE Advanced', D['ta'], D['cnt'])

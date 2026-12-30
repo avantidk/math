@@ -437,6 +437,9 @@ function onboard(root, done) {
     h('header', { class: 'lg-head' }, h('img', { src: 'img/ankit-logo-dark-sm.png?v=920', alt: 'अंक-IT', width: 139, height: 52 }), h('h1', { text: 'Welcome' + (p.full_name ? ', ' + p.full_name.split(' ')[0] : '') }),
       h('p', { text: p.role === 'student' ? 'Tell us about yourself to continue. All details are required.' : 'Tell us your school to continue.' })),
     h('main', { class: 'lg-main lg-wide' }, h('section', { class: 'lg-card pt-onb' }, h('h2', { text: 'Complete your profile' }),
+      /* why we ask (owner's order, 30 Dec 2026, v1289) */
+      h('div', { class: 'pt-note pt-why', role: 'note' }, h('b', { text: 'Why do we ask for these details?' }),
+        h('span', { text: p.role === 'student' ? 'So that you can take tests, and your performance can be tracked and compared with students all over India.' : 'So that you can make tests for your students, and their performance can be tracked and compared with students all over India.' })),
       p.school_note && !p.school ? h('p', { class: 'pt-note pt-warnnote', text: p.school_note }) : null,
       profileForm(p, { big: true, submitText: 'Continue', onSaved: () => { if (!profileMissing(P()).length) done(); } }),
       h('button', { type: 'button', class: 'lg-btn lg-ghost', text: 'Sign out', onclick: () => AU().signOut() })))));
@@ -1499,8 +1502,8 @@ const TXI = {
   custom: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3"/><path d="M1.5 14h5M9.5 8h5M17.5 16h5"/></svg>',
   full: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4.5l3 1.8M9.5 2.5h5"/></svg>' };
 const MODES = [
-  { k: 'pyq', t: 'Previous Year Papers', d: 'Sit a real paper, shift by shift: every question in its real order, the real time and the real marking.', tags: ['JEE · KCET · NDA · IAT · CBSE', 'Real marking'], tone: 'blue' },
-  { k: 'chapter', t: 'Chapter Wise Mock', d: 'Pick one chapter and get a timed test of its questions, sized for the exam you aim at.', tags: ['JEE · CBSE · KCET · NDA · IAT', 'Any chapter'], tone: 'green' },
+  { k: 'pyq', t: 'Previous Year Papers', d: 'Sit a real paper, shift by shift: every question in its real order, the real time and the real marking.', tags: ['JEE · CBSE · ISC · CUET-UG', 'KCET · NDA · IAT · JAM', 'Real marking'], tone: 'blue' },
+  { k: 'chapter', t: 'Chapter Wise Mock', d: 'Pick one chapter and get a timed test of its questions, sized for the exam you aim at.', tags: ['JEE · CBSE · CUET-UG · KCET · NDA · IAT', 'Any chapter'], tone: 'green' },
   { k: 'sure', t: 'Must Solve / Similar Questions', d: 'Only the questions that came again and again in JEE, plus the sure-shot ones.', tags: ['High yield', 'All chapters or one'], tone: 'gold' },
   { k: 'custom', t: 'Create Your Practice Test', d: 'You decide the chapters, the source, the difficulty, the number of questions and the time.', tags: ['Your own mix', 'Any chapter'], tone: 'violet' },
   { k: 'full', t: 'Full Length Mock', d: 'A whole exam: chapters mixed, with the official duration, question count and marking.', tags: ['Official timing', 'All chapters'], tone: 'rose' }];
@@ -1610,7 +1613,7 @@ async function modeCustom() {
   const nIn = h('input', { type: 'number', class: 'pt-in', min: 5, max: 100, value: S.n, 'aria-label': 'Number of questions', oninput: e => { S.n = Math.max(5, Math.min(100, +e.target.value || 5)); if (S.auto) { S.mins = S.n * S.per; minIn.value = S.mins; } draw(true); } });
   const minIn = h('input', { type: 'number', class: 'pt-in', min: 5, max: 360, value: S.mins, 'aria-label': 'Time in minutes', oninput: e => { S.auto = false; S.mins = Math.max(5, Math.min(360, +e.target.value || 5)); draw(true); } });
   const fixNote = h('p', { class: 'pt-hint cp-fix', role: 'status', hidden: true });
-  const scOpts = schemeNames.map(k => [k, k + ' (' + markText(SC[k]) + ')']).concat(Object.entries(STRUCTS).map(([k, x]) => ['#' + k, x.label + ' (marks differ by question type)']));
+  const scOpts = schemeNames.map(k => [k, (k === 'CUET' ? 'CUET-UG' : k) + ' (' + markText(SC[k]) + ')']).concat(Object.entries(STRUCTS).map(([k, x]) => ['#' + k, x.label + ' (marks differ by question type)']));
   const scSel = h('select', { class: 'pt-in', 'aria-label': 'Marking scheme', onchange: e => {
     const v = e.target.value, was = S.st; S.st = v[0] === '#' ? v.slice(1) : ''; const x = struct();
     if (x) { S.scheme = x.exam; S.n = Object.values(x.mix).reduce((a, n) => a + n, 0); const sc = SC[x.exam] || {}; S.mins = sc.duration_min || (x.exam === 'CBSE 12' ? 30 : 65); S.auto = false; nIn.value = S.n; minIn.value = S.mins;
@@ -3175,9 +3178,13 @@ async function pageApprovals() {
       t.is_admin || !t.school ? null : t.approved ? h('button', { type: 'button', class: 'btn pt-danger', text: 'Remove approval', onclick: () => act(t, 'revoke') })
       : [h('button', { type: 'button', class: 'btn pri', text: 'Approve', onclick: () => act(t, 'approve') }), h('button', { type: 'button', class: 'btn pt-danger', text: 'Not approve', onclick: () => act(t, 'reject') })])));
   const table = rows => h('div', { class: 'pt-tw' }, h('table', { class: 'pt-t' }, h('thead', {}, h('tr', {}, ['Teacher', 'School', 'Date of Registration', 'Heard from', 'Plan', 'Date of Premium purchase', 'Tests', 'Status', ''].map(x => h('th', { text: x })))), h('tbody', {}, rows.map(row))));
+  /* long lists start short (owner's order, 30 Dec 2026, v1289): 5 schools and 10 teachers, a button shows the rest; a search always looks through all of them */
+  const FIRST_SCH = 5, FIRST_TEA = 10; let schAll = false, teaAll = false, schQ = '', teaQ = '';
+  const moreBtn = (n, first, all, what, flip) => (n > first ? h('div', { class: 'pt-actions pt-morerow' }, h('button', { type: 'button', class: 'btn', 'aria-expanded': String(all), text: all ? 'Show only ' + first : 'Show all ' + n + ' ' + what, onclick: flip })) : null);
   const allBody = h('div', {}), allCount = h('span', { class: 'pt-meta' });
-  const drawAll = q => { q = (q || '').toLowerCase(); const rows = list.filter(t => !q || [t.full_name, t.email, t.school].some(v => String(v || '').toLowerCase().includes(q)));
-    allCount.textContent = rows.length + ' of ' + list.length + ' teachers'; allBody.textContent = ''; allBody.append(rows.length ? table(rows) : empty('No teachers match', 'Change the search.')); };
+  const drawAll = q => { teaQ = q = (q || '').toLowerCase(); const rows = list.filter(t => !q || [t.full_name, t.email, t.school].some(v => String(v || '').toLowerCase().includes(q))), part = q || teaAll ? rows : rows.slice(0, FIRST_TEA);
+    allCount.textContent = part.length + ' of ' + list.length + ' teachers'; allBody.textContent = '';
+    allBody.append(...(rows.length ? [table(part), q ? null : moreBtn(rows.length, FIRST_TEA, teaAll, 'teachers', () => { teaAll = !teaAll; drawAll(teaQ); })].filter(Boolean) : [empty('No teachers match', 'Change the search.')])); };
   drawAll('');
   const reqAct = async (r, action) => {
     let school = null, note = null;
@@ -3236,12 +3243,13 @@ async function pageApprovals() {
     try { await rpc('admin_delete_school', { p_school: s.school }); toast('School deleted'); schools(true); await AU().refresh(); pageApprovals(); } catch (e) { toast(e.message); }
   };
   const schBody = h('div', {});
-  const drawSch = q => { q = (q || '').toLowerCase(); const rows = sch.filter(s => !q || s.school.toLowerCase().includes(q)); schBody.textContent = '';
+  const drawSch = q => { schQ = q = (q || '').toLowerCase(); const rows = sch.filter(s => !q || s.school.toLowerCase().includes(q)), part = q || schAll ? rows : rows.slice(0, FIRST_SCH); schBody.textContent = '';
     schBody.append(rows.length ? h('div', { class: 'pt-tw' }, h('table', { class: 'pt-t' }, h('thead', {}, h('tr', {}, ['School', 'Students (list)', 'Google students', 'Teachers', 'Tests', ''].map(x => h('th', { text: x })))),
-      h('tbody', {}, rows.map(s => h('tr', {}, h('td', {}, h('b', { text: s.school })), h('td', { class: 'pt-num', text: s.list_students }), h('td', { class: 'pt-num', text: s.google_students }),
+      h('tbody', {}, part.map(s => h('tr', {}, h('td', {}, h('b', { text: s.school })), h('td', { class: 'pt-num', text: s.list_students }), h('td', { class: 'pt-num', text: s.google_students }),
         h('td', { class: 'pt-num', text: s.teachers }), h('td', { class: 'pt-num', text: s.tests }),
         h('td', {}, h('div', { class: 'pt-actions pt-nowrap' }, h('button', { type: 'button', class: 'btn', text: 'Edit', onclick: () => editSchool(s) }),
-          h('button', { type: 'button', class: 'btn pt-danger', text: 'Delete', onclick: () => delSchool(s) })))))))) : empty('No schools match', 'Change the search.')); };
+          h('button', { type: 'button', class: 'btn pt-danger', text: 'Delete', onclick: () => delSchool(s) })))))))) : empty('No schools match', 'Change the search.'));
+    const mb = q ? null : moreBtn(rows.length, FIRST_SCH, schAll, 'schools', () => { schAll = !schAll; drawSch(schQ); }); if (mb) schBody.append(mb); };
   drawSch('');
   const stuTable = rows => h('div', { class: 'pt-tw' }, h('table', { class: 'pt-t' }, h('thead', {}, h('tr', {}, ['Student', 'School', 'Class', 'Date of Registration', 'Date of birth', ''].map(x => h('th', { text: x })))),
     h('tbody', {}, rows.map(s => h('tr', {},
@@ -3264,12 +3272,12 @@ async function pageApprovals() {
     h('p', { class: 'pt-hint', text: 'Every school choice needs your approval: teachers, Avanti staff and students. Until then a teacher cannot see or add students or make tests, and a student cannot see or take tests. Not approving asks them to choose the school again.' }),
     card(h('h2', { text: 'Teachers waiting for approval' }), pend.length ? table(pend) : empty('Nothing waiting', 'New teachers appear here after they choose their school.')),
     card(h('h2', { text: 'Students waiting for approval (' + pstu.length + ')' }), pstu.length ? stuTable(pstu) : empty('Nothing waiting', 'Students who sign up with Google and choose their school appear here. Students you or their teacher added are approved already.')),
-    blockedCard,
     card(h('div', { class: 'pt-ct' }, h('h2', { text: 'Schools (' + sch.length + ')' })),
       h('p', { class: 'pt-hint', text: 'Edit renames a school everywhere (students, teachers, tests, results); typing the name of another school merges the two. Delete works when no student on the student list belongs to the school.' }),
       h('div', { class: 'pt-frow' }, h('input', { type: 'search', class: 'pt-in', placeholder: 'Search schools', 'aria-label': 'Search schools', oninput: e => drawSch(e.target.value.trim()) })), schBody),
     card(h('div', { class: 'pt-ct' }, h('h2', { text: 'All teachers' }), allCount),
-      h('div', { class: 'pt-frow' }, h('input', { type: 'search', class: 'pt-in', placeholder: 'Search name, email or school', 'aria-label': 'Search teachers', oninput: e => drawAll(e.target.value.trim()) })), allBody));
+      h('div', { class: 'pt-frow' }, h('input', { type: 'search', class: 'pt-in', placeholder: 'Search name, email or school', 'aria-label': 'Search teachers', oninput: e => drawAll(e.target.value.trim()) })), allBody),
+    blockedCard);
 }
 
 /* Admin, Approvals page: Avanti IDs that cannot sign in with ID + date of birth right now (too many wrong tries), with Unblock */

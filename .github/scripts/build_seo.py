@@ -374,11 +374,11 @@ def footer(depth, up=None, share=False):
     ex = ''.join(f'<li><a href="{up}{info_url(e)}">{E(e[1])}</a></li>' for e in EXAMS[:4])
     return f"""<footer class="sf"><div class="swrap">
 <div class="sf-grid">
-<div><img src="{up}img/ankit-logo-dark-sm.png?v={VER}" alt="अंक-IT Mathematics Dashboard logo" width="139" height="52"><p>Maths practice for Class 11 and 12 and for JEE, KCET, NDA and IAT: a {BANK_N} question bank with full solutions, past papers from 2000, DPPs, handwritten handouts and NTA-style online tests.</p><p class="sf-h sf-fh">Follow us</p>{social_row('soc soc-foot')}{SHARE_FOOT if share else ''}</div>
+<div><img src="{up}img/ankit-logo-dark-sm.png?v={VER}" alt="अंक-IT Mathematics Dashboard logo" width="139" height="52"><p>Maths practice for Class 11 and 12 and for JEE, CBSE, ISC, CUET-UG, KCET, NDA and IAT: a {BANK_N} question bank with full solutions, past papers from 2000, DPPs, handwritten handouts and NTA-style online tests.</p><p class="sf-h sf-fh">Follow us</p>{social_row('soc soc-foot')}{SHARE_FOOT if share else ''}</div>
 <div><p class="sf-h">Explore</p><ul><li><a href="{up}maths-pyqs">Chapterwise previous year questions (PYQs)</a></li><li><a href="{up}maths-pyps">Previous year papers (PYPs)</a></li><li><a href="{up}syllabus/">Maths syllabus</a></li><li><a href="{up}marking-scheme/">Marking scheme</a></li><li><a href="{up}maths">Chapterwise analysis</a></li><li><a href="{up}exams/">All exams</a></li><li><a href="{up}games/">Maths games</a></li><li><a href="{up}resources/important-exams/">Important exams after Class 12</a></li><li><a href="{a("#features")}">Feature overview</a></li><li><a href="{a("#plans")}">Plans and pricing</a></li><li><a href="{a("#faq")}">Common questions</a></li></ul></div>
 <div><p class="sf-h">Company</p><ul><li><a href="{up}about/">About us</a></li><li><a href="{up}contact/">Contact us</a></li><li><a href="{up}privacy/">Privacy policy</a></li><li><a href="{up}terms/">Terms of use</a></li><li><a href="{up}refund-policy/">Refund policy</a></li></ul></div>
 </div>
-<div class="sf-base"><span>&copy; 2026 अंक-IT Mathematics Dashboard</span><span>JEE Main · JEE Advanced · KCET · NDA · IAT · CUET-UG</span></div>
+<div class="sf-base"><span>&copy; 2026 अंक-IT Mathematics Dashboard</span><span>JEE Main · JEE Advanced · CBSE · ISC · CUET-UG · KCET · NDA · IAT</span></div>
 </div></footer>"""
 
 def aside(depth, current=None, up=None):
@@ -459,7 +459,7 @@ def cta(depth, text, cur=None, exam=None):
         if papers_of(exam[0]): pool.append((papers_url(exam), f'{exam[1]}: previous year papers (PYPs)', 'Every paper with its levels, toughness and answer key.', 'list'))
         pool.append((f'{xdir(exam)}/marking-scheme', f'{exam[1]}: marking scheme', 'Marks, negative marking and sections, year by year.', 'cap'))
     pool += [('maths-pyqs', 'Maths chapterwise previous year questions (PYQs)', 'Choose an exam, then a chapter, a year or a topic.', 'list'), ('maths', 'Maths analysis: chapters and exams', f'{len(CH)} chapters and {D["tot_sub"]} subtopics, with question counts.', 'chart'),
-             ('exams/', 'All exams we cover', 'JEE Main, JEE Advanced, KCET, NDA, IAT and more.', 'cap'),
+             ('exams/', 'All exams we cover', 'JEE, CBSE, ISC, CUET-UG, KCET, NDA, IAT and more.', 'cap'),
              ('exams/jee-main/', 'JEE Main: Basic Info', 'Dates, safe scores, pattern, fees, seats and colleges.', 'book'),
              ('exams/kcet/', 'KCET: Basic Info', 'Dates, safe scores, pattern, seat matrix and colleges.', 'book'),
              ('exams/nda/', 'NDA: Basic Info', 'Written paper, SSB interview, vacancies and salary.', 'book'),
@@ -1327,7 +1327,7 @@ def contact_page():
 
 def not_found_page():
     I = '/'
-    cards = [('Exams', 'JEE Main, JEE Advanced, KCET, NDA, IAT and more', I + 'exams/'), ('Chapterwise analysis', 'Every chapter and exam in numbers', I + 'maths'),
+    cards = [('Exams', 'JEE, CBSE, ISC, CUET-UG, KCET, NDA, IAT and more', I + 'exams/'), ('Chapterwise analysis', 'Every chapter and exam in numbers', I + 'maths'),
              ('Most important questions', 'Similar and sure-shot JEE Main questions', I + 'most-important/jee-main/'), ('Previous year papers', 'Every paper with its answer key', I + 'maths-pyps'),
              ('Plans', 'Free, Premium and Avanti plans', I + '#plans'), ('Contact us', 'Tell us what you were looking for', I + 'contact/')]
     items = ''.join(f'<a class="nf-card" href="{h}"><b>{E(t)}</b><span>{E(d)}</span></a>' for t, d, h in cards)
@@ -1425,11 +1425,12 @@ def refund_page():
     return info_page('refund-policy', 'Refund Policy | अंक-IT', 'Refund Policy', 'Refund policy of अंक-IT Mathematics Dashboard: once a Premium payment goes through it is not refunded, so try the free plan first. Help if a payment fails.', inner, sub=f'A Premium payment is final. Please try the Free plan before you pay.<small>Last updated: {UPDATED}</small>')
 
 FAQ = [
+ ('Do I need to sign up?', 'Not for reading: every past paper and every previous year question with its answer and solution is open without a login, and so are the free tests of the latest papers and the games. Sign up (free) to save your scores and track your performance, and to open the dashboard with its mock tests, practice questions (Non-PYQs), DPPs and handouts.'),
  ('Is the Mathematics Dashboard free?', 'Yes, you can start free. Sign in with Google to practise every previous year question with its answer and solution, sit past papers and mock tests, and see your reports. PDFs of past papers with the answer key are free too. Premium adds the practice questions from books and sheets, DPPs and the Own DPP Maker, all handouts, PDFs with worked solutions, and your rank among all students.'),
- ('Who is it for?', 'Students of Class 11, Class 12 and droppers preparing for maths in JEE Main, JEE Advanced, KCET, NDA, IAT and similar exams. Teachers can use it to make tests and track their students.'),
+ ('Who is it for?', 'Students of Class 11, Class 12 and droppers preparing for maths in JEE Main, JEE Advanced, the CBSE and ISC Class 12 boards, CUET-UG, KCET, NDA, IAT and IIT JAM. Teachers can use it to make tests and track their students.'),
  ('What is in the Free plan and what is in Premium?', 'Free: all previous year questions with solutions, every past paper with a free PDF and answer key, chapter-wise and full-length mocks made from PYQs, your own tests, reports with your school rank, and the first Class 11 and Class 12 handouts. Premium adds practice questions from books and sheets, DPPs, the Own DPP Maker, all handouts, PDFs with worked solutions, mocks with a PYQ, practice or mixed source, and all-India ranks.'),
  ('How much does Premium cost?', 'Premium is ₹299 a year for students and ₹599 a year for teachers. Avanti students get Premium free. A payment is not refunded once made, so try the Free plan first.'),
- ('What tests can I take?', 'Previous year papers shift by shift, chapter-wise mocks, must-solve similar questions, full-length mocks with the official duration and marking (JEE Main, JEE Advanced Paper 1 and Paper 2, KCET, NDA, IAT), and your own tests with the chapters, difficulty and time you choose.'),
+ ('What tests can I take?', 'Previous year papers of every exam, shift by shift, chapter-wise mocks, must-solve similar questions, full-length mocks with the official duration and marking, and your own tests with the chapters, difficulty and time you choose.'),
  ('When do I see the correct answers after a test?', 'You see your score, ranks, right and wrong answers, marks and topic analysis as soon as you submit. The correct answers open when the time of the paper is over, for example 3 hours after you started a 3-hour paper, even if you submitted early, so answers cannot be passed on while others are still writing.'),
  ('What if my internet or power goes during a test?', 'The timer pauses by itself while your internet or power is gone and carries on from where it stopped when you open the test again. Your saved answers stay in your account. Switching tabs or apps is different: it is a warning, and the fifth warning submits the test.'),
  ('How do I sign in?', 'Use your Google account: pick it in the small Google box at the top of the page, or click Login. Avanti students can sign in with their Student ID instead. You choose Student or Teacher the first time, and your account can be open on one computer, one phone and one tablet at the same time.'),
@@ -1591,9 +1592,12 @@ def home_block():
      ('i-blue', svg('<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M7 9h4M7 12h7"/>'), 'NTA-style online tests', 'A full-screen test with timer, question palette, mark for review and auto-submit. Past papers, chapter-wise and full-length mocks, or a test of your own. The timer pauses if your internet or power goes.'),
      ('i-gold', svg('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'), 'Instant reports and ranks', 'Score, accuracy, rank in your school and among all students, topic-wise analysis and time per question. Correct answers open when the paper time is over.'),
      ('i-green', svg('<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>'), f'{BANK_N} question bank', 'Filter by chapter, topic, level, exam and year. Every question comes with its answer and a full solution.'),
-     ('i-purple', svg('<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M8 7h8M8 11h6"/>'), 'Past papers 2000–2026', 'JEE Main, JEE Advanced and more, paper by paper and chapter by chapter, with answer keys.'),
+     ('i-purple', svg('<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M8 7h8M8 11h6"/>'), f'{len(PAPERS)} past papers, 2000–2026', 'JEE, CBSE, ISC, CUET-UG, KCET, NDA, IAT and more, paper by paper and chapter by chapter, with answer keys and free PDFs.'),
      ('i-rose', svg('<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>'), 'DPPs and handouts', 'Daily practice sheets and handwritten revision notes for every chapter.'),
-     ('i-teal', svg('<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18 19a5 5 0 0 0-2.5-4.3"/>'), 'Built for teachers', 'Make a test in minutes, share one link with your class and see every student\'s result.')]
+     ('i-teal', svg('<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18 19a5 5 0 0 0-2.5-4.3"/>'), 'Built for teachers', 'Make a test in minutes, share one link with your class and see every student\'s result.'),
+     ('i-blue', svg('<path d="M3 17l6-6 4 4 8-9M15 6h6v6"/>'), 'Chapterwise analysis', 'How often each exam asks every chapter and topic, year by year and level by level, counted from real papers. No login needed.'),
+     ('i-green', svg('<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 12v6M9 15l3 3 3-3"/>'), 'Free papers and tests', 'Read any past paper, save it as a PDF, and take the latest paper of every exam as a timed test without a login.'),
+     ('i-gold', svg('<path d="M7.5 7h9a5 5 0 0 1 5 5.4l-.4 3.3a2.6 2.6 0 0 1-4.7 1.1L15 15H9l-1.4 1.8a2.6 2.6 0 0 1-4.7-1.1l-.4-3.3A5 5 0 0 1 7.5 7z"/><path d="M8 9.6v3M6.5 11.1h3"/>'), 'Maths games for the class', f'{", ".join(g["name"] for g in GAMES)}: free games with real exam questions, made for the smart board and for one player.')]
     feat_html = ''.join(f'<article class="fcard"><span class="ico {c}">{i}</span><p class="hd">{E(t)}</p><p>{E(d)}</p></article>' for c, i, t, d in feats)
     def frame(src, alt, first=False):
         load = 'fetchpriority="high"' if first else 'loading="lazy"'
@@ -1601,11 +1605,11 @@ def home_block():
                 f'<img src="img/shots/{src}.webp" width="1366" height="800" alt="{E(alt)}" {load} decoding="async"></div>')
     hero_shot = (f'<div class="hero-shot">{frame("dashboard-home", "The अंक-IT dashboard: exam countdowns, practice cards for PYQs, DPPs and tests, and your progress", True)}'
                  f'<div class="mock-float"><span class="ic">{svg("<circle cx=\'11\' cy=\'11\' r=\'7\'/><path d=\'M21 21l-4.3-4.3\'/>", 22)}</span><div><small>Dashboard</small><b>{BANK_N} questions</b><em>with full solutions</em></div></div></div>')
-    pts = ''.join(f'<li>{CHECK}{t}</li>' for t in ['Free to start', 'Questions with full solutions', 'Made for JEE Main and Advanced', 'Works on phone and laptop'])
+    pts = ''.join(f'<li>{CHECK}{t}</li>' for t in ['Free to start', 'Questions with full solutions', 'Made for JEE, boards and CUET-UG', 'Works on phone and laptop'])
     # ----- real dashboard screens in a swipeable carousel (script adds the arrows, tabs and dots; without it the slides still swipe/scroll) -----
-    shots = [('dashboard-home', 'Dashboard', 'Everything you practise, in one place', 'Your home screen: PYQs, practice questions, DPPs, tests and handouts, the countdown to JEE Main and JEE Advanced, and your own progress.', 'The अंक-IT dashboard home with the exam countdowns, practice cards and a progress panel'),
-             ('pyq-overview', 'PYQs', 'Every chapter, understood at a glance', 'See how many questions each chapter had, which subtopics matter most in the last 5 years, the year-wise graph and your own progress, then practise by level, topic or year.', 'A chapter overview with progress, difficulty split, year-wise graph and the 5 most important subtopics'),
-             ('mock-tests', 'Mock Tests', 'Five ways to be tested', 'Past papers shift by shift, chapter-wise mocks, must-solve similar questions, full-length mocks with the official timing and marking, and tests you design yourself.', 'The Tests page with previous year papers, chapter wise mock, full length mock and a practice test builder'),
+    shots = [('dashboard-home', 'Dashboard', 'Everything you practise, in one place', 'Your home screen: PYQs, practice questions, DPPs, tests, handouts and games, the countdown to JEE Main and JEE Advanced, and your own progress.', 'The अंक-IT dashboard home with the exam countdowns, practice cards and a progress panel'),
+             ('pyq-overview', 'PYQs', 'Every chapter, understood at a glance', 'See how many questions each chapter had, how many came in the last 5 years, which subtopics matter most, the year-wise graph and your own progress, then practise by level, topic or year.', 'The overview of the chapter Application of Derivative in JEE Main: 239 questions, 13 topics and your progress'),
+             ('mock-tests', 'Tests/Exams', 'Five ways to be tested', 'Past papers shift by shift, chapter-wise mocks, must-solve similar questions, full-length mocks with the official timing and marking, and tests you design yourself.', 'The Tests page with previous year papers, chapter wise mock, full length mock and a practice test builder'),
              ('own-test', 'Your Own Test', 'Design the exact test you need', 'Choose PYQ, practice or a mix, the chapters, a difficulty slider, the number of questions and the time. JEE Advanced Paper 1 and Paper 2 patterns are built in.', 'The practice test builder with source, chapters, difficulty and time'),
              ('dpp-maker', 'Own DPP Maker', 'A ready-to-print DPP in one click', 'Pick chapters and subtopics, set the toughness and the mix of previous-year and practice questions, and get a clean practice sheet with answer key and explanations.', 'The Own DPP Maker with toughness and source sliders'),
              ('handouts', 'Handouts', 'Handwritten revision notes for every chapter', 'Neatly handwritten notes for all chapters of Class 11 and 12. Read them in the built-in viewer, or download them to revise offline.', 'The Handouts page with a note for every chapter'),
@@ -1627,7 +1631,7 @@ def home_block():
     c11 = ''.join(chcard(c) for c in CH if cls(c) == '11'); c12 = ''.join(chcard(c) for c in CH if cls(c) == '12')
     oos = ''.join(f'<div class="chc chc-oos"><span class="chc-code">{code}</span><p class="chc-name">{E(n)}</p><p class="chc-sub">Out of syllabus</p></div>' for code, n in OOS)
     # ----- exams -----
-    exam_cards = ''.join(f'<div class="exc"><div class="exc-top">{exlogo(e, "", 52)}<p class="exc-name"><a class="stretch" href="{info_url(e)}">{E(e[1])} papers</a></p></div><p>{E(e[3])}</p><dl class="exc-facts"><div><dt>Conducted by</dt><dd>{E(SHORT[e[0]][0])}</dd></div><div><dt>Mode</dt><dd>{E(SHORT[e[0]][2])}</dd></div></dl><div class="exc-st"><span><b>{STATS[e[0]]["questions"]:,}</b> questions</span><span><b>{STATS[e[0]]["first"]}–{STATS[e[0]]["last"]}</b></span><span><b>{STATS[e[0]]["papers"]}</b> papers</span></div></div>' for e in EXAMS)
+    exam_cards = ''.join(f'<div class="exc"><div class="exc-top">{exlogo(e, "", 52)}<p class="exc-name"><a class="stretch" href="{info_url(e)}">{E(e[1])} papers</a></p></div><p>{E(e[3])}</p><dl class="exc-facts"><div><dt>Conducted by</dt><dd>{E(SHORT[e[0]][0])}</dd></div><div><dt>Mode</dt><dd>{E(SHORT[e[0]][2])}</dd></div></dl><div class="exc-st"><span><b>{STATS[e[0]]["questions"]:,}</b> questions</span><span><b>{STATS[e[0]]["first"]}–{STATS[e[0]]["last"]}</b></span><span><b>{STATS[e[0]]["papers"]}</b> papers</span></div></div>' for e in CH_EXAMS)
     tick = lambda items: ''.join(f'<li>{CHECK}<span>{E(t)}</span></li>' for t in items)
     def plan_set(cls_, free, prem, av):
         def card(p, hot=False):
@@ -1637,7 +1641,7 @@ def home_block():
                     f'<ul>{tick(p["items"])}</ul><a class="{btn_cls}" data-login href="#login" rel="nofollow">{E(p["cta"])}</a></div>')
         return f'<div class="plans {cls_}">{card(free)}{card(prem, True)}{card(av)}</div>'
     stu = plan_set('plans-s',
-        {'name': 'Free', 'price': '&#8377;0', 'for': 'For every student', 'cta': 'Start free as a student', 'items': ['All previous year questions (JEE Main, JEE Advanced, KCET, NDA, IAT) with answers and solutions', 'Past papers, chapter-wise and full-length mocks from PYQs, and your own tests', 'Reports with your school rank and topic analysis', 'PDFs of past papers and previous year questions, with answer key', 'First Class 11 and Class 12 handouts to view']},
+        {'name': 'Free', 'price': '&#8377;0', 'for': 'For every student', 'cta': 'Start free as a student', 'items': ['All previous year questions of every exam, with answers and solutions', 'Past papers, chapter-wise and full-length mocks from PYQs, and your own tests', 'Reports with your school rank and topic analysis', 'PDFs of past papers and previous year questions, with answer key', 'First Class 11 and Class 12 handouts to view']},
         {'name': 'Premium', 'price': '&#8377;299 <small>a year</small>', 'for': 'For students who want it all', 'cta': 'Get Premium for students', 'items': ['Everything in Free', 'All practice questions from books and sheets, with solutions', 'DPPs and the Own DPP Maker, with PDFs', 'All handouts to view and download', 'PDFs with worked solutions', 'Mocks and own tests with PYQ, practice or a mix, and a difficulty slider', 'Rank among all students and the all-India average and top score']},
         {'name': 'Avanti', 'price': 'Free <small>with Avanti</small>', 'for': 'For Avanti students', 'cta': 'Login with Student ID', 'items': ['Premium included at no cost', 'Sign in with your Student ID', 'School tests from your teacher', 'Rank in school and among all students']})
     tea = plan_set('plans-t',
@@ -1653,16 +1657,16 @@ def home_block():
 <main id="main">
 {clock_strip()}
 <section class="hero"><div class="swrap hero-in">
-<div><span class="eyebrow"><i></i>JEE · KCET · NDA · IAT Mathematics</span>
+<div><span class="eyebrow"><i></i>JEE · CBSE · ISC · CUET-UG · KCET · NDA · IAT</span>
 <h1>Maths question bank, PYQs and DPPs <em>with full solutions</em></h1>
-<p class="lead">Practise maths with a question bank, PYQs (previous-year papers), DPPs, handouts and NTA-style online tests, all with full solutions, for Class 11 and 12 and for exams such as JEE, KCET, NDA and IAT.</p>
+<p class="lead">Practise maths with a question bank, PYQs (previous-year papers), DPPs, handouts and NTA-style online tests, all with full solutions, for Class 11 and 12 and for JEE, CBSE, ISC, CUET-UG, KCET, NDA and IAT.</p>
 <div class="hero-cta"><a class="sb sb-gold sb-lg when-out" data-login href="#login" rel="nofollow">Start practising free</a><a class="sb sb-gold sb-lg when-in" href="dashboard">Open your dashboard</a><a class="sb sb-white-line sb-lg" href="#dashboard">See the dashboard</a></div>
 <ul class="hero-pts">{pts}</ul></div>
 {hero_shot}
 </div></section>
 <section class="stats" aria-label="At a glance"><div class="swrap stats-in">
 <div class="stat"><b>{BANK_N}</b><span>Questions in the bank</span></div><div class="stat"><b>{STATS["_all"]["nonpyq_questions"]:,}</b><span>Non-PYQ practice questions</span></div>
-<div class="stat"><b>{len(CH)}</b><span>Chapters, {D["tot_sub"]} subtopics</span></div><div class="stat"><b>2000–2026</b><span>Past papers</span></div></div></section>
+<div class="stat"><b>{len(CH)}</b><span>Chapters, {D["tot_sub"]} subtopics</span></div><div class="stat"><b>{len(PAPERS)}</b><span>Past papers, 2000–2026</span></div></div></section>
 <section class="sec sec-alt sec-free" id="free-papers"><div class="swrap"><div class="sec-head"><span class="kick">Free &middot; No login</span><h2>Previous year papers of every exam</h2><p>Open any paper with its answer key. The latest one of each exam is also a free timed test, with your score and full solutions at once.</p></div>{paper_tiles()}</div></section>
 <section class="sec" id="dashboard"><div class="swrap"><div class="sec-head"><span class="kick">Inside the dashboard</span><h2>See what you get after you log in</h2><p>Real screens from the dashboard: question bank, DPP builder, past papers, handouts and the online test window.</p></div>{showcase}</div></section>
 <section class="sec sec-alt" id="features"><div class="swrap"><div class="sec-head"><span class="kick">Everything in one place</span><h2>Everything you need to practise maths</h2><p>Practise, test yourself and track your progress without juggling PDFs, apps and notebooks.</p></div>
@@ -1710,11 +1714,12 @@ def papers_box(e):
             f'<a class="know-btn" href="/exams/{ps[0]["dir"]}/maths-pyps">{BOOK}{E(e[1])} question papers{ARROW}</a></div>')
 
 def paper_tiles():
-    """Home page: every card opens the list of all papers of its exam; the free test of the latest paper is the first button there (owner's order, 26 Dec 2026, v1226)."""
-    out = ''
+    """Home page: every card has two buttons, both to pages of this site (owner's order, 30 Dec 2026, v1289): all papers of the exam (its first button there is the free test of the latest paper, v1226) and its chapterwise PYQs. IIT JAM has no chapterwise page."""
+    out = ''; ch = {rslug(e): e for e in CH_EXAMS}
     for f in FREE:
         ps = [x for x in PAPERS if x['dir'] == f['slug']]
-        out += f'<a class="fpt" data-p="{f["slug"]}" href="/exams/{f["slug"]}/maths-pyps"><img class="exlogo" src="/img/exams/{f["slug"]}.webp?v={VER}" alt="" width="52" height="52" loading="lazy"><b>{E(f["exam"])}</b><span>{len(ps)} papers</span><small>{papers_span(ps)}</small><i>See all papers &rarr;</i></a>'
+        nm = E(f["exam"]); two = f'<a class="fpt-b" href="/{pyqs_url(ch[f["slug"]])}" aria-label="{nm}: chapterwise PYQs">Chapterwise PYQs</a>' if f['slug'] in ch else ''
+        out += f'<div class="fpt" data-p="{f["slug"]}"><img class="exlogo" src="/img/exams/{f["slug"]}.webp?v={VER}" alt="" width="52" height="52" loading="lazy"><b>{E(f["exam"])}</b><span>{len(ps)} papers</span><small>{papers_span(ps)}</small><div class="fpt-bs"><a class="fpt-b fpt-b1" href="/exams/{f["slug"]}/maths-pyps" aria-label="{nm}: all papers">See all papers</a>{two}</div></div>'
     return f'<div class="fpt-grid">{out}</div>'
 
 def papers_hub_page():
@@ -1877,7 +1882,7 @@ def main():
     for f in FREE: write(f'free-paper/{f["slug"]}/index.html', free_exam_page(f))
     write('sitemap.xml', sitemap())
     write('robots.txt', f'User-agent: *\nAllow: /\nDisallow: /qb/\nDisallow: /bank/\nDisallow: /qbank\n\nSitemap: {SITE}/sitemap.xml\nSitemap: {SITE}/sitemap-q.xml\n')
-    write('index.html', page('JEE Maths PYQs with Solutions, Mock Tests & DPPs | अंक-IT', 'Free maths practice for Class 11 and 12: question bank with solutions, PYQs, DPPs, handouts and online tests for JEE, KCET, NDA and IAT.', SITE + '/', home_block(), 0,
+    write('index.html', page('JEE Maths PYQs with Solutions, Mock Tests & DPPs | अंक-IT', 'Free maths practice for Class 11 and 12: question bank with solutions, PYQs, DPPs, handouts and online tests for JEE, boards, CUET-UG, KCET, NDA and IAT.', SITE + '/', home_block(), 0,
         jsonld=[{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": SITE + "/#site", "url": SITE + "/", "name": "अंक-IT Mathematics Dashboard", "inLanguage": LANG},
         {"@type": "FAQPage", "@id": SITE + "/#faq", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}} for q, ans in FAQ]},
         {"@type": "EducationalOrganization", "@id": SITE + "/#org", "name": "अंक-IT Mathematics", "url": SITE + "/", "logo": SITE + "/img/icon/icon-180.png", "description": "Maths question bank, previous-year papers, DPPs, handouts and online tests for Class 11 and 12.", "email": CONTACT_EMAIL, "telephone": PHONE, "sameAs": SAME_AS}]}], raw=True))
