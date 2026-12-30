@@ -127,7 +127,8 @@ def blocks(src, k):
     m = re.search(rf'(?ms)^{k}:\s*\n(.*?)^end$', src); return m[1] if m else ''
 DL = '<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>'; SH = '<circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.4 10.8l7.2-4.4M8.4 13.2l7.2 4.4"/>'
 def pdf_url(sl, x, kind): return f'learn/pdf/{sl}/{x["slug"]}-{kind}.pdf'
-def dbtn(B, href, words, cls='', name=''): return f'<a class="ln-btn {cls}" href="/{href}?v={B.VER}" download="{B.E(name)}">{B.svg(DL, 18)}{words}</a>'
+# the PDF opens in a new tab, where the reader looks at it first and saves it there (owner's order, 30 Dec 2026, v1298): never a download attribute
+def dbtn(B, href, words, cls='', name=''): return f'<a class="ln-btn {cls}" href="/{href}?v={B.VER}" target="_blank" rel="noopener" title="{B.E(name)}">{B.svg(DL, 18)}{words}</a>'
 def sbtn(B, words, kind, title, pdf='', name=''): return f'<button type="button" class="ln-btn" data-lshare="{kind}" data-title="{B.E(title)}"{f" data-pdf=\"/{pdf}?v={B.VER}\" data-name=\"{B.E(name)}\"" if pdf else ""}>{B.svg(SH, 18)}<span>{words}</span></button>'
 
 def chapter(B, code, sl, slug_of, dpp, prints):

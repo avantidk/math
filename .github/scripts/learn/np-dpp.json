@@ -238,7 +238,7 @@
    "\\(2x - 5y + 11 = 0\\)",
    "\\(2x + 5y - 11 = 0\\)",
    "\\(2x + 5y + 11 = 0\\)",
-   "none"
+   "None of these"
   ],
   "a": "A",
   "f": ""
@@ -370,7 +370,7 @@
    "\\(2\\left( x^{2} + y^{2} \\right) = x + y\\)",
    "\\(2\\left( x^{2} + y^{2} \\right) = x + 2y\\)",
    "\\(4\\left( x^{2} + y^{2} \\right) = 2x + y\\)",
-   "none"
+   "None of these"
   ],
   "a": "C",
   "f": ""
@@ -430,7 +430,7 @@
    "\\(\\frac{3\\sqrt{3}}{4}\\)",
    "\\(\\frac{3\\sqrt{3}}{2}\\)",
    "\\(\\frac{3\\sqrt{3}}{8}\\)",
-   "none"
+   "None of these"
   ],
   "a": "A",
   "f": ""
@@ -2193,15 +2193,15 @@
   "f": ""
  },
  "AL-11M11-O3-5": {
-  "t": "MSQ",
+  "t": "MCQ",
   "q": "Para: Consider the three lines: the \\(y\\)-axis, \\(y=2\\) and \\(\\ell x+my=1\\), where \\((\\ell,m)\\) lies on \\(y^{2}=4x\\). The locus of the circumcentre of the triangle formed by these lines is a parabola.\nThe area (in square units) of the triangle formed by the vertex and the end points of the latus rectum of this parabola is:",
   "o": [
    "\\(\\frac{1}{2^{8}}\\)",
    "\\(\\frac{1}{2^{9}}\\)",
    "\\(\\frac{1}{2^{10}}\\)",
-   "the reciprocal of the total number of subsets of a set containing \\(9\\) elements"
+   "\\(\\frac{1}{2^{11}}\\)"
   ],
-  "a": "B,D",
+  "a": "B",
   "f": ""
  },
  "AL-11M11-O3-7": {
@@ -2621,7 +2621,7 @@
    "\\(x^{2} + y^{2} = 2.5\\)",
    "\\(x^{2} + y^{2} = 25\\)",
    "\\(x^{2} + y^{2} = 100\\)",
-   "none"
+   "None of these"
   ],
   "a": "B",
   "f": ""

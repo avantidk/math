@@ -9,14 +9,14 @@ CSS = r'''
 @page{size:A4;margin:21mm 12mm 16mm}
 html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:#fff;margin:0;font-size:11.5pt;line-height:1.55;color:#14213d}
 .pg .ln-art{border:0;box-shadow:none;padding:0;font-size:11.5pt;line-height:1.55;background:#fff}
-.tt{margin:0 0 14px;padding:14px 20px;border-radius:12px;background:#0c1a3d;color:#fff}.tt small{display:block;font-size:10.5pt;color:#ffd05c;font-weight:600}.tt h1{margin:2px 0 0;color:#fff;font-size:20pt;line-height:1.25}.tt p{margin:4px 0 0;font-size:10.5pt;color:#dbe4ff}
+.tt{margin:0 0 14px;padding:12.5px 18.5px;border:1.5px solid #000;border-radius:12px;background:#fff;color:#000}.tt small{display:block;font-size:10.5pt;color:#000;font-weight:600}.tt h1{margin:2px 0 0;color:#000;font-size:20pt;line-height:1.25}.tt p{margin:4px 0 0;font-size:10.5pt;color:#1f2937}
 .ln-art>h2{margin:20px 0 8px;font-size:15pt;break-after:avoid}.ln-art p{margin:0 0 8px;orphans:3;widows:3}.ln-b h3,.ln-src{break-after:avoid}
 .ln-b,.ln-q{margin:12px 0;padding:11px 16px 5px;break-inside:auto}.ln-def,.ln-thm,.ln-note,.ln-trick,.ln-fig,.ln-eq,.qp-opts{break-inside:avoid}.ln-b,.ln-q{-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .ln-a{margin:0 0 8px}.ln-a>summary{display:block;border:0!important;background:none!important;padding:0;color:#5b21b6;font-weight:700}.ln-a>div{margin-top:4px;padding:9px 14px;background:#f8f7fd}
 .ln-fig{margin:10px auto 14px}.ln-fig img{max-height:230px;width:auto}.qp-fig{max-width:240px;max-height:210px;width:auto;height:auto;display:block;margin:6px auto}.ln-tag{font-size:9pt}
 .ln-why{font-size:10.5pt}a{color:#1d4ed8;text-decoration:none}
 .dp{font-size:10.5pt;line-height:1.45}.pgx{height:257mm;display:flex;flex-direction:column;justify-content:space-between;break-after:page;overflow:hidden}.pgx:last-child{break-after:auto}
-.dp-l{margin:0 0 2.5mm;padding:2px 12px;border-radius:7px;font-size:11pt;background:#e8f7ee;color:#14532d;break-after:avoid;break-inside:avoid}.dp-l.L2{background:#fff0d6;color:#7a3e00}.dp-l.L3{background:#fde8e8;color:#8f1d1d}
+.dp-l{margin:0 0 2.5mm;padding:1px 11px;border:1px solid #14532d;border-radius:7px;font-size:11pt;background:#fff;color:#14532d;break-after:avoid;break-inside:avoid}.dp-l.L2{border-color:#7a3e00;color:#7a3e00}.dp-l.L3{border-color:#8f1d1d;color:#8f1d1d}
 .dp-q{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px;margin:0;break-inside:avoid}.dp-n{color:#0c1a3d}.dp-q .qp-q{margin:0;font-size:10.5pt;line-height:1.45;padding:0}.dp-m{color:#5b21b6;font-style:normal;font-weight:600}.dp-q .qp-opts{margin:4px 0 0;gap:2px 10px}.dp-q .qp-opt{padding:0;border:0;background:none;font-size:10.5pt;line-height:1.4;min-height:0;gap:6px;display:flex;align-items:baseline}.dp-q .qp-opt b{background:none;color:#0c1a3d;width:auto;height:auto;min-width:0;padding:0;border:0;font-size:11pt}.dp-q .qp-opt b{white-space:nowrap;display:block;flex:none}.dp-q .qp-opt b:after{content:")"}
 .ln-art .qp-q,.ln-art .qp-s,.ln-art .qp-opt{font-size:11.5pt;line-height:1.55}.ln-art .qp-opt{padding:4px 10px;min-height:0}
 .dp-src{display:block;margin-top:2px;line-height:1.3;font-size:8.5pt;color:#64748b!important}.dp-q .qp-fig{max-width:190px;max-height:150px;margin:4px auto}
@@ -51,7 +51,7 @@ const logo = 'data:image/png;base64,' + fs.readFileSync('img/ankit-logo-light.pn
       const st = 'font-family:Arial,sans-serif;font-size:8.5px;color:#475569;width:100%;margin:0 12mm;display:flex;justify-content:space-between;align-items:center;';
       fs.mkdirSync(j.pdf.replace(/\/[^/]*$/, ''), { recursive: true });
       const out = await p.pdf({ path: j.pdf, format: 'A4', printBackground: true, preferCSSPageSize: true, displayHeaderFooter: true,
-        headerTemplate: `<div style="${st}border-bottom:1px solid #cbd5e1;padding-bottom:5px"><img src="${logo}" style="height:26px;background:#0c1a3d;border-radius:5px;padding:2px 7px"><span>${esc(j.head)}</span></div>`,
+        headerTemplate: `<div style="${st}border-bottom:1px solid #cbd5e1;padding-bottom:5px"><img src="${logo}" style="height:26px"><span>${esc(j.head)}</span></div>`,
         footerTemplate: `<div style="${st}"><span>unkganit.com/${esc(j.url)}</span><span>Page <span class="pageNumber"></span> of <span class="totalPages"></span></span></div>` });
       const n = (out.toString('latin1').match(/\/Type\s*\/Page\b/g) || []).length; if (j.pages && n !== j.pages) { bad++; console.log('CHECK', j.pdf, 'has', n, 'pages, not', j.pages); }
     }
