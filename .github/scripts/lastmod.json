@@ -1816,8 +1816,8 @@
 "2026-12-30"
 ],
 "learn": [
-"521087a36189",
-"2026-12-30"
+"3aee0d3a4090",
+"2027-01-01"
 ],
 "learn/jee-advanced": [
 "315ffa2a4bb0",
@@ -1828,224 +1828,224 @@
 "2026-12-30"
 ],
 "learn/jee/circle": [
-"61ebcabdcfe1",
-"2026-12-30"
+"938e562a61fa",
+"2027-01-01"
 ],
 "learn/jee/circle/centre-and-radius": [
-"f80948c77b46",
-"2026-12-30"
+"87e4a6761475",
+"2027-01-01"
 ],
 "learn/jee/circle/chord-of-contact": [
-"a37cedb2b2ec",
-"2026-12-30"
+"cc1491bdcbc7",
+"2027-01-01"
 ],
 "learn/jee/circle/chord-with-a-given-midpoint": [
-"93eca8c67cd7",
-"2026-12-30"
+"8c8825e6f4ee",
+"2027-01-01"
 ],
 "learn/jee/circle/circle-through-given-points": [
-"f000146fbdd6",
-"2026-12-30"
+"a9cf10571fd5",
+"2027-01-01"
 ],
 "learn/jee/circle/circle-touching-given-lines": [
-"3393032a42fc",
-"2026-12-30"
+"41ae08ee678a",
+"2027-01-01"
 ],
 "learn/jee/circle/circles-touching-the-axes": [
-"6dd3742c1f87",
-"2026-12-30"
+"b4118855bd09",
+"2027-01-01"
 ],
 "learn/jee/circle/common-chord-and-family-of-circles": [
-"99dd4575fe03",
-"2026-12-30"
+"b7c0ecb02768",
+"2027-01-01"
 ],
 "learn/jee/circle/line-and-circle": [
-"d00d20b8897c",
-"2026-12-30"
+"fa97340bdf83",
+"2027-01-01"
 ],
 "learn/jee/circle/locus-problems-on-circles": [
-"668e289c16eb",
-"2026-12-30"
+"9d965cab5c97",
+"2027-01-01"
 ],
 "learn/jee/circle/position-of-a-point": [
-"c0cf3f1055a5",
-"2026-12-30"
+"9c68034a66f3",
+"2027-01-01"
 ],
 "learn/jee/circle/tangents-and-normals": [
-"35485e4585a2",
-"2026-12-30"
+"6c9eb504a0d8",
+"2027-01-01"
 ],
 "learn/jee/circle/two-circles-and-common-tangents": [
-"0ca926b2a2ef",
-"2026-12-30"
+"912b6d00f470",
+"2027-01-01"
 ],
 "learn/jee/conic-sections": [
-"06f2f8a74183",
-"2026-12-30"
+"e78886b739d0",
+"2027-01-01"
 ],
 "learn/jee/conic-sections/area-and-maximum-minimum": [
-"57b6a82db007",
-"2026-12-30"
+"cb389d44908f",
+"2027-01-01"
 ],
 "learn/jee/conic-sections/common-tangents": [
-"4dc98bffe1a6",
-"2026-12-30"
+"92af2a4690ba",
+"2027-01-01"
 ],
 "learn/jee/conic-sections/ellipse-chords": [
-"35f2b6a604ff",
-"2026-12-30"
+"e2e4075390cb",
+"2027-01-01"
 ],
 "learn/jee/conic-sections/ellipse-eccentricity-and-foci": [
-"5d67e61784dc",
-"2026-12-30"
+"02d6a722b3ad",
+"2027-01-01"
 ],
 "learn/jee/conic-sections/ellipse-focal-distances": [
-"bae0d93ec833",
-"2026-12-30"
+"e1108d1258eb",
+"2027-01-01"
 ],
 "learn/jee/conic-sections/ellipse-tangents-and-normals": [
-"224eb978e382",
-"2026-12-30"
+"8d64372944f1",
+"2027-01-01"
 ],
 "learn/jee/conic-sections/hyperbola-chords": [
-"111337956b5b",
-"2026-12-30"
+"7a0032c42c39",
+"2027-01-01"
 ],
 "learn/jee/conic-sections/hyperbola-eccentricity-and-foci": [
-"f6354a988dce",
-"2026-12-30"
+"9812365b6843",
+"2027-01-01"
 ],
 "learn/jee/conic-sections/hyperbola-tangents-and-asymptotes": [
-"e76ed31e4865",
-"2026-12-30"
+"f9640628a7b7",
+"2027-01-01"
 ],
 "learn/jee/conic-sections/locus-problems-on-conics": [
-"7ec6736d68dd",
-"2026-12-30"
+"8f5761899108",
+"2027-01-01"
 ],
 "learn/jee/conic-sections/parabola-chords": [
-"591d3f6a4829",
-"2026-12-30"
+"3c6cc8a9dabd",
+"2027-01-01"
 ],
 "learn/jee/conic-sections/parabola-focal-chord": [
-"9559232b06a8",
-"2026-12-30"
+"e112ce5b3831",
+"2027-01-01"
 ],
 "learn/jee/conic-sections/parabola-normals": [
-"bf93faed6fb2",
-"2026-12-30"
+"b7ff31d6b28f",
+"2027-01-01"
 ],
 "learn/jee/conic-sections/parabola-tangents": [
-"1f06c18e2296",
-"2026-12-30"
+"f7a69279e72b",
+"2027-01-01"
 ],
 "learn/jee/conic-sections/parabola-vertex-focus-and-directrix": [
-"50bcf22c4943",
-"2026-12-30"
+"7f81554f653c",
+"2027-01-01"
 ],
 "learn/jee/conic-sections/two-conics-together": [
-"a569573cc0e1",
-"2026-12-30"
+"af65a50e7c1c",
+"2027-01-01"
 ],
 "learn/jee/straight-lines": [
-"de3408662ba7",
-"2026-12-30"
+"94b1591610f5",
+"2027-01-01"
 ],
 "learn/jee/straight-lines/angle-between-lines": [
-"8ab715bd609a",
-"2026-12-30"
+"076bcb039e64",
+"2027-01-01"
 ],
 "learn/jee/straight-lines/centres-of-a-triangle": [
-"81eee1cf374c",
-"2026-12-30"
+"f74330bc7281",
+"2027-01-01"
 ],
 "learn/jee/straight-lines/concurrent-lines-and-angle-bisectors": [
-"d02eea8a4ee0",
-"2026-12-30"
+"150eda938439",
+"2027-01-01"
 ],
 "learn/jee/straight-lines/distance-from-a-line": [
-"bd198f8e4249",
-"2026-12-30"
+"f914f7bb6ac0",
+"2027-01-01"
 ],
 "learn/jee/straight-lines/distance-section-formula-and-area": [
-"9d386252d69a",
-"2026-12-30"
+"cc07d7bd5faf",
+"2027-01-01"
 ],
 "learn/jee/straight-lines/foot-image-and-reflection": [
-"386c0652073d",
-"2026-12-30"
+"6935143d5b21",
+"2027-01-01"
 ],
 "learn/jee/straight-lines/forms-of-a-line": [
-"c887f7014086",
-"2026-12-30"
+"e81ce7b37893",
+"2027-01-01"
 ],
 "learn/jee/straight-lines/locus-of-a-point": [
-"0a6fae03a938",
-"2026-12-30"
+"ae829a2e5e6a",
+"2027-01-01"
 ],
 "learn/jee/straight-lines/parallel-and-perpendicular-lines": [
-"f4f3ae3a4ec9",
-"2026-12-30"
+"533894c4644d",
+"2027-01-01"
 ],
 "learn/jee/three-dimensional-geometry": [
-"c9b0d961481a",
-"2026-12-30"
+"0d4e927d9123",
+"2027-01-01"
 ],
 "learn/jee/three-dimensional-geometry/angle-between-and-family-of-planes": [
-"aff45710ce38",
-"2026-12-30"
+"ec303637dd04",
+"2027-01-01"
 ],
 "learn/jee/three-dimensional-geometry/area-in-space": [
-"392bd72c5522",
-"2026-12-30"
+"6f8dee83dd74",
+"2027-01-01"
 ],
 "learn/jee/three-dimensional-geometry/direction-cosines-and-angle-between-lines": [
-"ae8d3f425c8f",
-"2026-12-30"
+"61fa583a28cd",
+"2027-01-01"
 ],
 "learn/jee/three-dimensional-geometry/distance-and-section-formula": [
-"d068744410fb",
-"2026-12-30"
+"a01733fa022b",
+"2027-01-01"
 ],
 "learn/jee/three-dimensional-geometry/distance-of-a-point-from-a-line": [
-"e97479baca7a",
-"2026-12-30"
+"8683b668a0c3",
+"2027-01-01"
 ],
 "learn/jee/three-dimensional-geometry/distance-of-a-point-from-a-plane": [
-"e932e25e35b3",
-"2026-12-30"
+"bc2045a62abd",
+"2027-01-01"
 ],
 "learn/jee/three-dimensional-geometry/equation-of-a-line": [
-"a4905070bf5c",
-"2026-12-30"
+"08fd996e9899",
+"2027-01-01"
 ],
 "learn/jee/three-dimensional-geometry/equation-of-a-plane": [
-"5da1a6d59fa8",
-"2026-12-30"
+"8db2244ede0e",
+"2027-01-01"
 ],
 "learn/jee/three-dimensional-geometry/foot-and-image-in-a-line": [
-"3efc24a7d165",
-"2026-12-30"
+"f95a99d0396d",
+"2027-01-01"
 ],
 "learn/jee/three-dimensional-geometry/foot-and-image-in-a-plane": [
-"12c9611df1e6",
-"2026-12-30"
+"e9fd1a3720ca",
+"2027-01-01"
 ],
 "learn/jee/three-dimensional-geometry/intersecting-and-coplanar-lines": [
-"7e9b7d64c09f",
-"2026-12-30"
+"7676e5a4cb06",
+"2027-01-01"
 ],
 "learn/jee/three-dimensional-geometry/line-and-plane": [
-"9c9b5a330f82",
-"2026-12-30"
+"36ddd6656dbe",
+"2027-01-01"
 ],
 "learn/jee/three-dimensional-geometry/shortest-distance-between-lines": [
-"bd47301e5eb8",
-"2026-12-30"
+"8c5e467eef92",
+"2027-01-01"
 ],
 "learn/jee/three-dimensional-geometry/tetrahedron-cube-and-sphere": [
-"b0491ce9cec0",
-"2026-12-30"
+"ddd99c1e06fa",
+"2027-01-01"
 ],
 "marking-scheme": [
 "881d17d15f95",

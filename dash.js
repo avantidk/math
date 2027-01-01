@@ -216,7 +216,8 @@ const homeItems = active => [
   { label: 'DPPs/Exercises', icon: IC.test, hash: 'd/dpp', active: active === 'dpp' },
   { label: 'Tests/Exams', icon: IC.grid, hash: '/modes', active: active === 'tests' },
   { label: 'Handouts', icon: IC.list, hash: 'd/handouts', active: active === 'ho' },
-  { label: 'Learn', icon: IC.list, href: '/learn' },
+  { label: 'Learn (Tutorials)', icon: IC.list, href: '/learn' },
+  { label: 'Textbook Solutions', icon: IC.list, href: '/textbook-solutions' },
   { label: 'Games', icon: IC.game, href: '/games' },
   { label: 'Bookmarked Qs', icon: IC.mark, hash: 'd/bookmarks', active: active === 'bookmarks' },
   { label: 'Test History', icon: IC.test, hash: 'd/history', active: active === 'history' }
@@ -466,7 +467,7 @@ function viewPortalPage(hs, r) {
     { label: 'Edit profile', icon: IC.grid, hash: '/profile', active: on('#/profile') },
     { label: 'Membership', icon: IC.mark, hash: '/membership', active: on('#/membership') },
     staffish() ? { label: 'My Performance', icon: IC.list, hash: '/personal' } : null,   /* students: My Reports is their results page */
-    { label: 'Help & Support', icon: IC.test, hash: '/help', active: on('#/help') }].filter(Boolean) });
+    { label: 'Contact Us', icon: IC.test, hash: '/help', active: on('#/help') }].filter(Boolean) });
   MAIN.textContent = ''; MAIN.append(h('div', { id: 'viewPortal', class: 'pt-wrap' }));
   window.scrollTo(0, 0);
   window.AvantiPortal.route(true);

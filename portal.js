@@ -568,7 +568,7 @@ async function pageMembership() {
     .map(([n, t, d]) => h('div', { class: 'mb-step' }, h('span', { class: 'mb-n', text: n }), h('div', {}, h('h3', { text: t }), h('p', { text: d })))));
   const faq = h('section', { class: 'mb-sec' }, h('h2', { class: 'mb-h2', text: 'Questions' }), h('div', { class: 'pt-faq' },
     C.faq.concat([['Will it renew automatically?', 'No. Premium lasts one year from the day you pay. Renew whenever you want; extra time is added on top.'],
-      ['Money was taken but I am still on Free.', 'Wait two minutes and refresh the page. If it is still Free, write to us from Help & Support with the payment ID shown below in Payment history.']])
+      ['Money was taken but I am still on Free.', 'Wait two minutes and refresh the page. If it is still Free, write to us from Contact Us with the payment ID shown below in Payment history.']])
       .map(([q, a]) => h('details', {}, h('summary', { text: q }), h('p', { text: a })))));
   const band = included || active ? null : h('section', { class: 'mb-band' }, h('div', {}, h('h2', { text: teacher ? 'Ready for a better teaching year?' : 'Ready to practise smarter?' }), h('p', { text: '₹' + price + ' for a full year · about ₹' + perDay + ' a day' })), payBtn());
   const hist = (pays || []).length ? h('section', { class: 'mb-sec' }, h('h2', { class: 'mb-h2', text: 'Payment history' }), h('div', { class: 'pt-tw' }, h('table', { class: 'pt-t' }, h('thead', {}, h('tr', {}, ['Date', 'Amount', 'Status', 'Payment ID'].map(t => h('th', { text: t })))),
@@ -2702,7 +2702,7 @@ function pageAddStudent() {
   if (!can('isAdmin')) {
     if (P().role === 'teacher' && !can('manageStudents')) return premiumTeacherPage();
     return show(head('Add a student', ''), card(empty('Students register by themselves', 'Students sign in with Google (Avanti students with their Avanti ID) and choose their school. Only the admin adds students. ' + (can('manageStudents') ? 'You see them in Students/Teachers once your school is approved.' : ''),
-      can('manageStudents') ? link('#/students', 'Students/Teachers', 'btn pri') : link('#/help', 'Help & Support', 'btn'))));
+      can('manageStudents') ? link('#/students', 'Students/Teachers', 'btn pri') : link('#/help', 'Contact Us', 'btn'))));
   }
   if (can('manageStudents')) { location.replace('#/students'); return; }
   let f = studentForm(); const holder = h('div', {}, f), msg = h('p', { class: 'pt-msg', role: 'status' }), done = h('div', { class: 'pt-plist' });
@@ -3080,8 +3080,8 @@ async function pageStudent(uid) {
 }
 const R_SCHOOL = st => st.school || STU_NAME;
 
-/* ---------- Help & Support ---------- */
-/* Help & Support: Free and Premium side by side for everyone (same rows as the Membership page, so they never disagree) */
+/* ---------- Contact Us ---------- */
+/* Contact Us: Free and Premium side by side for everyone (same rows as the Membership page, so they never disagree) */
 function planCompareCard() {
   const p = P(); let teacher = p.role !== 'student';
   const body = h('div', {}), tabs = h('div', { class: 'pt-seg pt-seg-help', role: 'group', 'aria-label': 'Show plans for' });
@@ -3101,7 +3101,7 @@ function planCompareCard() {
     tabs, body);
 }
 async function pageHelp() {
-  show(head('Help & Support', ''), loading());
+  show(head('Contact Us', ''), loading());
   const c = (await rpc('support_contact')) || { email: 'unkganit@gmail.com', phone: '' };
   const p = P(), perm = AU().perm;
   const who = [p.full_name, p.email || (p.avanti_id ? 'ID ' + p.avanti_id : ''), p.role, perm.plan, p.school].filter(Boolean).join(' · ');
@@ -3118,7 +3118,7 @@ async function pageHelp() {
     ['A question, answer or figure is wrong.', 'Email the question ID (shown in the question menu) and what should be corrected.'],
     ['When do I see the correct answers of a test?', 'Your score, ranks and analysis show as soon as you submit. The correct answers open when the full exam time is over (3 hours after you started a 3-hour paper), even if you submitted early.'],
     ['My internet or power went during a test.', 'The timer pauses by itself and carries on from where it stopped when you open the test again. Your saved answers are kept. Switching tabs or apps is not a pause: it is a warning, and the fifth warning submits the test.']];
-  show(head('Help & Support', 'Found a problem or have a question? Write to us and we will get back to you.'),
+  show(head('Contact Us', 'Found a problem or have a question? Write to us and we will get back to you.'),
     h('div', { class: 'pt-grid2 pt-helpgrid' },
       h('div', { class: 'pt-hstack' },
       card(h('h2', { text: 'Contact' }),

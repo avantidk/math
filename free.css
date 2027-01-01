@@ -75,3 +75,84 @@
 .fp-dlg-b{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin-top:20px}
 @media (max-width:860px){.fp-body{grid-template-columns:minmax(0,1fr)}.fp-palb{display:inline-flex}.fp-side{display:none}.pal .fp-side{display:block;position:absolute;right:0;top:60px;bottom:0;width:min(320px,88vw);z-index:5;box-shadow:-10px 0 30px rgba(0,0,0,.25)}}
 @media (max-width:560px){.fp-rv summary{grid-template-columns:38px repeat(3,minmax(0,1fr)) 18px;gap:8px;padding:8px 10px}.fp-rvt{display:none}.fp-rvo{font-size:0}.fp-rvo::after{margin-left:2px}.fp-rvb{padding:12px 10px}.fp-o em{display:none}.fp-sol{padding:12px 10px}.fp-tiles b{font-size:21px}.fp-t{font-size:13px}.fp-t th,.fp-t td{padding:8px 4px}.fp-t thead th{font-size:12px}.fp-t4{grid-template-columns:repeat(2,1fr)}.fp-top{gap:6px}.fp-top strong{font-size:13.5px}.fp-top .sb{padding:8px 10px;font-size:13.5px}.fp-timer{font-size:15px;padding:9px 8px}.fp-nav .sb{flex:1 1 44%;padding:9px 8px;font-size:14px}.fp-nav .sb-pri{margin-left:0}}
+/* ===== DARK, made by .github/scripts/dark_css.py: never edit below this line ===== */
+@media screen{
+html[data-theme="dark"] .fp-lead{color:#bfc6d4}
+html[data-theme="dark"] .fp-card{background-color:#151d31;border-color:#2f3e5b}
+html[data-theme="dark"] .fp-wait{color:#bfc6d4}
+html[data-theme="dark"] .fp-hd p{color:#bfc6d4}
+html[data-theme="dark"] .fp-tiles div{background-color:#172137}
+html[data-theme="dark"] .fp-tiles b{color:#d0d9ed}
+html[data-theme="dark"] .fp-tiles span{color:#bfc6d4}
+html[data-theme="dark"] .fp-t th,html[data-theme="dark"] .fp-t td{border-bottom-color:#2f3e5b}
+html[data-theme="dark"] .fp-t thead th{color:#bfc6d4}
+html[data-theme="dark"] .fp-pick{border-color:#2f3e5b}
+html[data-theme="dark"] .fp-note{background-color:#3a3118;color:#f7e1b6}
+html[data-theme="dark"] .fp-score b{color:#d0d9ed}
+html[data-theme="dark"] .fp-score span{color:#bfc6d4}
+html[data-theme="dark"] .fp-took{color:#bfc6d4}
+html[data-theme="dark"] .fp-key{color:#bfc6d4}
+html[data-theme="dark"] .r-ok{background-color:#17794a !important;color:#ffffff !important}
+html[data-theme="dark"] .r-bad{background-color:#b4471d !important;color:#ffffff !important}
+html[data-theme="dark"] .r-part{background-color:#8a6200 !important;color:#ffffff !important}
+html[data-theme="dark"] .r-skip{background-color:#1f2b48 !important;color:#cfd8ed !important}
+html[data-theme="dark"] .fp-up{background-image:linear-gradient(150deg,#0c1a3d,#1a3277);color:#dbe4fb}
+html[data-theme="dark"] .fp-up h2{color:#ffffff}
+html[data-theme="dark"] .fp-up li::before{border-color:#f5b63a}
+html[data-theme="dark"] .fp-go small{color:#b9c7ec}
+html[data-theme="dark"] .fp-hint{color:#bfc6d4}
+html[data-theme="dark"] .fp-rvh{color:#d0d9ed}
+html[data-theme="dark"] .fp-rv{border-color:#2f3e5b;background-color:#151d31}
+html[data-theme="dark"] .fp-rv[open]{border-color:#2f3c5b}
+html[data-theme="dark"] .fp-rv summary:hover{background-color:#172137}
+html[data-theme="dark"] .fp-rv summary:focus-visible{outline-color:#2f3c5b}
+html[data-theme="dark"] .fp-rv summary small{color:#bfc6d4}
+html[data-theme="dark"] .fp-rvo{color:#99afed}
+html[data-theme="dark"] .fp-rvb{border-top-color:#2f3e5b}
+html[data-theme="dark"] .fp-rv .fp-o:hover{border-color:#2f3e5b}
+html[data-theme="dark"] .fp-rv .fp-o.good,html[data-theme="dark"] .fp-rv .fp-o.good:hover{border-color:#6ecfa0;background-color:#153322}
+html[data-theme="dark"] .fp-rv .fp-o.wrong,html[data-theme="dark"] .fp-rv .fp-o.wrong:hover{border-color:#b4471d;background-color:#362016}
+html[data-theme="dark"] .good em{color:#baf2d7}
+html[data-theme="dark"] .wrong em{color:#f1baa5}
+html[data-theme="dark"] .fp-sol{background-color:#172137}
+html[data-theme="dark"] .fp-sol h4{color:#99afed}
+html[data-theme="dark"] .fp-ex{background-color:#172137}
+html[data-theme="dark"] .fp-top{background-image:linear-gradient(170deg,#0c1a3d,#14295c);color:#ffffff}
+html[data-theme="dark"] .fp-timer{background-color:rgba(255,255,255,.12)}
+html[data-theme="dark"] .fp-timer.low{background-color:#b4471d}
+html[data-theme="dark"] .fp-sub{background-color:#c62828;color:#ffffff}
+html[data-theme="dark"] .fp-palb{background-color:rgba(255,255,255,.14);color:#ffffff}
+html[data-theme="dark"] .fp-sec{background-color:#1a243c;border-left-color:#2450c8}
+html[data-theme="dark"] .fp-sec b{color:#99afed}
+html[data-theme="dark"] .fp-sec p{color:#bfc6d4}
+html[data-theme="dark"] .fp-qh{border-bottom-color:#2f3e5b}
+html[data-theme="dark"] .fp-kind{color:#99afed;background-color:#1a243c}
+html[data-theme="dark"] .fp-mk{color:#bfc6d4}
+html[data-theme="dark"] .mt{background-color:#151d31}
+html[data-theme="dark"] .mt th,html[data-theme="dark"] .mt td{border-color:#2f3e5b}
+html[data-theme="dark"] .mt th{background-color:#1a243c}
+html[data-theme="dark"] .fp-o{border-color:#2f3e5b;background-color:#151d31}
+html[data-theme="dark"] .fp-o:hover{border-color:#2f3c5b}
+html[data-theme="dark"] .fp-o.on{border-color:#2450c8;background-color:#1a243c}
+html[data-theme="dark"] .fp-o b{color:#99afed}
+html[data-theme="dark"] .fp-o:has(input:focus-visible),html[data-theme="dark"] .fp-p:focus-visible{outline-color:#2f3c5b}
+html[data-theme="dark"] .fp-num input{border-color:#2f3c5b;background-color:#151d31;color:#cfd8ed}
+html[data-theme="dark"] .fp-half{color:#99afed}
+html[data-theme="dark"] .fp-or{border-color:#2f3d5b;background-color:#151d31;color:#bfc6d4}
+html[data-theme="dark"] .fp-or b{color:#99afed}
+html[data-theme="dark"] .fp-nav{border-top-color:#2f3e5b;background-color:#172137}
+html[data-theme="dark"] .fp-rev{color:#af8ce3 !important;border-color:#7a3fd1}
+html[data-theme="dark"] .fp-side{background-color:#151d31;border-left-color:#2f3e5b}
+html[data-theme="dark"] .fp-ps{color:#bfc6d4}
+html[data-theme="dark"] .fp-p{border-color:#2f3e5b;background-color:#172137;color:#cfd8ed}
+html[data-theme="dark"] .fp-p.cur{outline-color:#2450c8}
+html[data-theme="dark"] .fp-p.ans{background-color:#17794a;color:#ffffff}
+html[data-theme="dark"] .fp-p.na{background-color:#b4471d;color:#ffffff}
+html[data-theme="dark"] .fp-p.mk,html[data-theme="dark"] .fp-p.am{background-color:#7a3fd1;color:#ffffff}
+html[data-theme="dark"] .fp-p.am::after{background-color:#3fd18a;border-color:#454545}
+html[data-theme="dark"] .fp-leg{color:#bfc6d4}
+html[data-theme="dark"] .fp-dlg{color:#cfd8ed}
+html[data-theme="dark"] .fp-dlg::backdrop{background-color:rgba(8,16,40,.55)}
+html[data-theme="dark"] .fp-warn{border-top-color:#c62828}
+html[data-theme="dark"] .fp-warn h2{color:#ea9999}
+}
