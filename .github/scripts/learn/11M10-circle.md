@@ -18,6 +18,10 @@ part: 10-12 | Two circles, families and paths | How two circles lie, their commo
 > Use the diameter form and the parametric form.
 > Reflect a circle in a line and handle polygons drawn inside a circle.
 
+start: Why is a manhole cover round?
+Turn a square cover on its edge and it can fall through its own hole. A round one never can: every width of a circle is the same. All of this comes from one sentence, "the same distance from one point". Let us turn this sentence into an equation.
+end
+
 ## The definition and the first equation
 A circle is a set of points, not a curve that we happen to draw with a compass. The compass only keeps one length fixed, and that is the whole idea.
 
@@ -25,14 +29,18 @@ def: Circle
 A **circle** is the set of all points of a plane that are at a fixed distance from a fixed point of that plane. The fixed point is the **centre** and the fixed distance is the **radius**.
 end
 
-Let the centre be \(C(h,k)\) and the radius \(r\). A point \(P(x,y)\) lies on the circle exactly when \(CP=r\). The distance formula gives \(\sqrt{(x-h)^2+(y-k)^2}=r\). Both sides are non-negative, so we lose nothing by squaring.
-
-fig: l1a | Every point \(P\) of the circle satisfies \(CP=r\). The dashed right triangle has legs \(x-h\) and \(y-k\).
-
 thm: Centre-radius form
 The circle with centre \((h,k)\) and radius \(r\) is
 \[(x-h)^2+(y-k)^2=r^2.\]
 If the centre is the origin, this becomes \(x^2+y^2=r^2\).
+end
+
+proof: \((x-h)^2+(y-k)^2=r^2\)
+fig: l1a | The centre \(C\), the radius \(r\) and a point \(P\)
+Let \(P(x,y)\) be any point. It lies on the circle exactly when \(CP=r\).
+The dashed right triangle has the legs \(|x-h|\) and \(|y-k|\), so \(CP=\sqrt{(x-h)^2+(y-k)^2}\).
+So \(\sqrt{(x-h)^2+(y-k)^2}=r\). Both sides are non-negative, so squaring loses nothing and adds nothing: \((x-h)^2+(y-k)^2=r^2\).
+For \(h=k=0\) this is \(x^2+y^2=r^2\).
 end
 
 exq: NDA20250413086 | Two diameters and the radius
@@ -40,14 +48,20 @@ exq: NDA20250413086 | Two diameters and the radius
 ## The general form
 Expand the centre-radius form: \(x^2+y^2-2hx-2ky+(h^2+k^2-r^2)=0\). The second-degree part is always \(x^2+y^2\), followed by terms in \(x\) and \(y\) and a constant. It is usual to name the coefficients so that no fractions appear:
 \[x^2+y^2+2gx+2fy+c=0.\]
-Now travel backwards. Add \(g^2+f^2\) to both sides to complete the squares:
-\[(x+g)^2+(y+f)^2=g^2+f^2-c.\]
-Comparing this with the centre-radius form gives the most used result of the chapter.
+
+Can we go back from this equation to the centre and the radius? Yes, by completing the squares.
 
 thm: Centre and radius from the general form
 For \(x^2+y^2+2gx+2fy+c=0\),
 \[\text{centre}=(-g,-f),\qquad r=\sqrt{g^2+f^2-c}.\]
 The centre is found by halving the coefficients of \(x\) and \(y\) and changing the signs.
+end
+
+proof: the centre and the radius
+Start with \(x^2+2gx+y^2+2fy=-c\).
+Add \(g^2+f^2\) to both sides: \((x^2+2gx+g^2)+(y^2+2fy+f^2)=g^2+f^2-c\).
+So \((x+g)^2+(y+f)^2=g^2+f^2-c\).
+Compare with \((x-h)^2+(y-k)^2=r^2\): \(h=-g,\ k=-f\) and \(r^2=g^2+f^2-c\).
 end
 
 The number \(g^2+f^2-c\) decides what the equation represents.
@@ -95,14 +109,18 @@ exq: JM20220627191 | A diameter and a rectangle
 ## The diameter form
 Suppose we know the ends \(A(x_1,y_1)\) and \(B(x_2,y_2)\) of a diameter. The angle in a semicircle is a right angle, so for any other point \(P(x,y)\) of the circle, \(PA\perp PB\).
 
-fig: l1b | \(AB\) is a diameter, so \(\angle APB=90^\circ\) for every other point \(P\) of the circle.
-
-The product of the slopes of \(PA\) and \(PB\) is \(-1\):
-\[\frac{y-y_1}{x-x_1}\cdot\frac{y-y_2}{x-x_2}=-1.\]
-
 thm: Diameter form
 The circle on the segment joining \((x_1,y_1)\) and \((x_2,y_2)\) as diameter is
 \[(x-x_1)(x-x_2)+(y-y_1)(y-y_2)=0.\]
+end
+
+proof: the diameter form
+fig: l1b | \(AB\) is a diameter
+Let \(P(x,y)\) be a point of the circle other than \(A\) and \(B\). The angle in a semicircle is a right angle, so \(PA\perp PB\).
+If neither line is vertical, the product of the slopes is \(-1\): \(\dfrac{y-y_1}{x-x_1}\cdot\dfrac{y-y_2}{x-x_2}=-1\).
+Clear the fractions: \((y-y_1)(y-y_2)=-(x-x_1)(x-x_2)\), which is the result.
+If one of the lines is vertical, the other is horizontal, and both products are zero. So the equation is still true. It is also true at \(A\) and at \(B\).
+Conversely, a point that satisfies the equation sees \(AB\) at a right angle, so it lies on the circle.
 end
 
 This form is very helpful when only the **equations** of the coordinates are known. If \(x_1,x_2\) are the roots of \(x^2+ax+b=0\) and \(y_1,y_2\) are the roots of \(y^2+py+q=0\), then the two products are exactly those quadratics, and the circle is \(x^2+ax+b+y^2+py+q=0\). No root has to be found.
@@ -126,7 +144,7 @@ end
 A mirror keeps all lengths. So the image of a circle is a circle with the **same radius**, and its centre is the **image of the old centre**. The image \((x',y')\) of \((x_1,y_1)\) in \(ax+by+c=0\) is given by
 \[\frac{x'-x_1}{a}=\frac{y'-y_1}{b}=-\frac{2(ax_1+by_1+c)}{a^2+b^2}.\]
 
-fig: l1c | The mirror changes the centre, not the radius.
+fig: l1c | A circle and its image in a line
 
 exq: JM20220729178 | Image of a circle
 
@@ -165,12 +183,16 @@ end
 > Test whether four points lie on one circle.
 > Write all circles that pass through two given points.
 
+start: The broken plate
+An archaeologist finds one piece of an old round plate. Only a part of the rim is left. She marks three points on it and finds the full size of the plate. Why are three points enough, and why are two not?
+end
+
 ## Three conditions fix a circle
 The general equation \(x^2+y^2+2gx+2fy+c=0\) has three unknowns \(g,f,c\). So **three independent conditions** are needed to fix a circle. Three points that are not in a line give exactly three conditions, and so exactly one circle passes through them. It is the **circumcircle** of the triangle they form.
 
 If the three points are in a line, no circle passes through them, because a line cuts a circle in at most two points.
 
-fig: l2a | The perpendicular bisectors of two chords meet at the centre of the circle through \(A,B\) and \(C\).
+fig: l2a | The circle through \(A,B,C\)
 
 ## Method 1: put the points in the general equation
 Put each point in the general equation. This gives three linear equations in \(g,f,c\). Subtract them in pairs to remove \(c\).
@@ -191,7 +213,13 @@ If a circle passes through \(O(0,0)\), \(A(a,0)\) and \(B(0,b)\), then \(\angle 
 Its centre is \(\left(\frac a2,\frac b2\right)\) and its radius is \(\frac12\sqrt{a^2+b^2}\).
 end
 
-fig: l2b | The angle at \(O\) is a right angle, so \(AB\) is a diameter.
+proof: \(AB\) is a diameter
+fig: l2b | The circle through \(O\), \(A\) and \(B\)
+The axes are perpendicular, so \(\angle AOB=90^\circ\).
+A chord that is seen at a right angle from a point of the circle is a diameter. So \(AB\) is a diameter.
+Diameter form with \(A(a,0)\) and \(B(0,b)\): \((x-a)(x-0)+(y-0)(y-b)=0\), that is, \(x^2+y^2-ax-by=0\).
+The centre is the midpoint of \(AB\), and the radius is half of \(AB=\sqrt{a^2+b^2}\).
+end
 
 exn: BB-18-1-025 | A right angle saves time
 
@@ -213,14 +241,22 @@ Check: the first line meets the axes at \((3,0),(0,2)\) and the second at \(\lef
 end
 
 ## All circles through two points
-Only two points are not enough to fix a circle. Infinitely many circles pass through \(A(x_1,y_1)\) and \(B(x_2,y_2)\). All of them are contained in one equation. Let \(D=0\) be the circle on \(AB\) as diameter and \(L=0\) the line \(AB\). Both \(D\) and \(L\) vanish at \(A\) and at \(B\), so \(D+\lambda L\) also vanishes there.
+
+Only two points are not enough to fix a circle. Infinitely many circles pass through \(A(x_1,y_1)\) and \(B(x_2,y_2)\), and one equation contains them all.
 
 thm: Family of circles through two points
 \[(x-x_1)(x-x_2)+(y-y_1)(y-y_2)+\lambda\,L=0,\]
 where \(L=0\) is the equation of the line \(AB\). Each value of \(\lambda\) gives one circle.
 end
 
-fig: l2c | Three members of the family through \(A\) and \(B\). Their centres are on the perpendicular bisector of \(AB\).
+proof: every such circle has this equation
+Let \(D=0\) be the circle on \(AB\) as diameter and \(L=0\) the line \(AB\). At \(A\) and at \(B\) both \(D\) and \(L\) are zero.
+So \(D+\lambda L=0\) is true at \(A\) and at \(B\) for every \(\lambda\). Its square terms are those of \(D\), so it is a circle through \(A\) and \(B\).
+Conversely, take a circle through \(A,B\) and a third point \(Q\) of it. \(Q\) is not on the line \(AB\), so \(L(Q)\neq0\), and \(\lambda=-\dfrac{D(Q)}{L(Q)}\) gives a member of the family through \(Q\).
+Only one circle passes through \(A,B,Q\). So the two circles are the same.
+end
+
+fig: l2c | Three circles of the family
 
 exq: IAT20190606035 | The smallest circle through two points
 
@@ -269,33 +305,33 @@ dppx: IAT20200918041 NDA20220904059 JM20240409174 JM20260124118 JM20210727147 JM
 > Write the equation of a circle that touches one axis or both.
 > Count the points that a circle has in common with the axes.
 
+start: A ball in the corner of a room
+Push a football into the corner of a room. It touches both walls. How far is its centre from each wall? You know the answer without measuring. Here the walls are the axes.
+end
+
 ## Intercepts on the axes
 A circle can cut the \(x\)-axis at two points \(A\) and \(B\). The part \(AB\) of the axis is inside the circle. Its length is the **intercept on the \(x\)-axis**. In the same way, if the circle cuts the \(y\)-axis at \(D\) and \(E\), the length \(DE\) is the **intercept on the \(y\)-axis**. So an intercept of a circle is the length of a chord that lies on an axis.
 
-fig: l3int | The red chord \(AB\) is the intercept on the \(x\)-axis, and the green chord \(DE\) is the intercept on the \(y\)-axis.
+The red chord \(AB\) is the intercept on the \(x\)-axis, and the green chord \(DE\) is the intercept on the \(y\)-axis.
 
-Now let the circle be \(x^2+y^2+2gx+2fy+c=0\).
-
-**On the \(x\)-axis** every point has \(y=0\).
-
-Put \(y=0\): \(\ x^2+2gx+c=0\).
-
-Its roots \(x_1,x_2\) are the \(x\)-coordinates of \(A\) and \(B\), with \(x_1+x_2=-2g\) and \(x_1x_2=c\). So
-\[AB=|x_1-x_2|=\sqrt{(x_1+x_2)^2-4x_1x_2}=\sqrt{4g^2-4c}=2\sqrt{g^2-c}.\]
-
-**On the \(y\)-axis** every point has \(x=0\).
-
-Put \(x=0\): \(\ y^2+2fy+c=0\).
-
-In the same way, \(DE=2\sqrt{f^2-c}\).
+fig: l3int | The two intercepts
 
 thm: Lengths of the intercepts
 \[\text{on the }x\text{-axis}=2\sqrt{g^2-c},\qquad \text{on the }y\text{-axis}=2\sqrt{f^2-c}.\]
 end
 
+proof: the two lengths
+Let the circle be \(x^2+y^2+2gx+2fy+c=0\). Every point of the \(x\)-axis has \(y=0\).
+Put \(y=0\): \(x^2+2gx+c=0\). Its roots \(x_1,x_2\) are the \(x\)-coordinates of \(A\) and \(B\), so \(x_1+x_2=-2g\) and \(x_1x_2=c\).
+\(AB=|x_1-x_2|=\sqrt{(x_1+x_2)^2-4x_1x_2}=\sqrt{4g^2-4c}=2\sqrt{g^2-c}\).
+Every point of the \(y\)-axis has \(x=0\). Put \(x=0\): \(y^2+2fy+c=0\). In the same way \(DE=2\sqrt{f^2-c}\).
+end
+
 The same result can be seen in a picture. The distance of the centre from the \(x\)-axis is \(|k|\). Half the chord, this distance and the radius make a right triangle, so half the intercept is \(\sqrt{r^2-k^2}\). You need not remember a formula if you can draw this triangle.
 
-fig: l3a | Half the intercept on the \(x\)-axis is \(\sqrt{r^2-k^2}\), and half the intercept on the \(y\)-axis is \(\sqrt{r^2-h^2}\).
+Half the intercept on the \(x\)-axis is \(\sqrt{r^2-k^2}\), and half the intercept on the \(y\)-axis is \(\sqrt{r^2-h^2}\).
+
+fig: l3a | Half a chord, its distance and the radius
 
 The sign of \(g^2-c\) shows how the circle meets the \(x\)-axis:
 
@@ -314,14 +350,20 @@ On the \(y\)-axis: \(2\sqrt{9-9}=0\). The circle touches the \(y\)-axis.
 end
 
 ## Touching one axis
-If a circle touches the \(x\)-axis, the distance of its centre from the \(x\)-axis is the radius: \(r=|k|\). If it touches the \(y\)-axis, \(r=|h|\).
+
+Here the circle meets an axis in one point only. Then the radius can be read from the centre.
 
 thm: Circles that touch an axis
 - Touching the \(x\)-axis: \((x-h)^2+(y-k)^2=k^2\). It touches at \((h,0)\).
 - Touching the \(y\)-axis: \((x-h)^2+(y-k)^2=h^2\). It touches at \((0,k)\).
 end
 
-fig: l3b | Left: the circle touches the \(x\)-axis at \((h,0)\) and \(r=k\). Right: it touches the \(y\)-axis at \((0,k)\) and \(r=h\).
+proof: the radius is the distance from the axis
+fig: l3b | Circles that touch one axis
+The radius to the point of contact is perpendicular to the tangent. So \(r\) is the distance of the centre \((h,k)\) from the axis.
+The distance from the \(x\)-axis is \(|k|\), so \(r=|k|\) and \(r^2=k^2\). The foot of the perpendicular is \((h,0)\): this is the point of contact.
+The distance from the \(y\)-axis is \(|h|\), so \(r^2=h^2\), and the point of contact is \((0,k)\).
+end
 
 exq: JM20260406210 | Touching the \(x\)-axis with a given intercept
 
@@ -332,14 +374,21 @@ end
 exq: JM20210804113 | Touching an axis and passing through a point
 
 ## Touching both axes
-If a circle touches both axes, \(|h|=|k|=r\). So the centre is on \(y=x\) or on \(y=-x\).
+
+A circle in a corner touches both walls. So its centre is equally far from both axes: it is on \(y=x\) or on \(y=-x\).
 
 thm: Circles that touch both axes
 \[(x\mp a)^2+(y\mp a)^2=a^2\qquad(a>0).\]
 There is one circle of radius \(a\) in each quadrant. In the first quadrant, it is \(x^2+y^2-2ax-2ay+a^2=0\).
 end
 
-fig: l3c | The four circles of radius \(a\) that touch both axes.
+proof: the four equations
+fig: l3c | The four circles of radius \(a\)
+The circle touches the \(x\)-axis, so \(r=|k|\). It touches the \(y\)-axis, so \(r=|h|\).
+So \(|h|=|k|=r\). Write \(r=a\). Then \(h=\pm a\) and \(k=\pm a\): four choices, one centre in each quadrant.
+Put the centre \((\pm a,\pm a)\) and \(r=a\) in the centre-radius form.
+In the first quadrant: \((x-a)^2+(y-a)^2=a^2\), that is, \(x^2+y^2-2ax-2ay+a^2=0\).
+end
 
 trick: Through a point and touching both axes
 Let a circle touch both axes and pass through \((p,q)\) with \(p,q>0\). Its radius \(a\) satisfies
@@ -355,7 +404,7 @@ A favourite question asks when a circle and the two axes have **exactly three** 
 - The circle touches one axis and cuts the other axis at two points.
 - The circle passes through the origin and cuts each axis at one more point. The origin is counted only once.
 
-fig: l3d | Two different ways to have exactly three points in common with the axes.
+fig: l3d | Exactly three common points
 
 exq: JA20170000111M10Q11 | Exactly three common points
 
@@ -400,22 +449,33 @@ end
 > Find circles that touch two or three given lines.
 > Write all circles that touch a line at a given point.
 
+start: How wide is the tunnel?
+A round pipe just fits between two straight walls. The pipe decides the distance between the walls, and the walls decide the line on which the centre of the pipe must lie. In this lecture lines give us the circle.
+end
+
 ## The one idea: distance equals radius
-The radius to the point of contact is perpendicular to the tangent. So the perpendicular distance from the centre to a tangent is the radius. Almost every question of this lecture is solved by writing this fact once, twice or three times.
+
+The perpendicular distance from the centre to a tangent is the radius. Almost every question of this lecture is solved by writing this fact once, twice or three times.
 
 thm: Condition of tangency
 The circle with centre \((h,k)\) and radius \(r\) touches \(ax+by+c=0\) exactly when
 \[\frac{|ah+bk+c|}{\sqrt{a^2+b^2}}=r.\]
 end
 
-fig: l4a | The perpendicular from the centre to a tangent meets it at the point of contact and has length \(r\).
+proof: touching means \(d=r\)
+fig: l4a | A tangent and the radius
+Let \(M\) be the foot of the perpendicular from the centre \(C\) to the line, and \(d=CM\). Every other point \(Q\) of the line has \(CQ>CM\), because \(CQ\) is the hypotenuse of the right triangle \(CMQ\).
+If \(d=r\), then \(M\) is on the circle and all other points of the line are outside. The line meets the circle only at \(M\): it is a tangent.
+If \(d<r\), the line has the two points at the distance \(\sqrt{r^2-d^2}\) from \(M\) in common with the circle. If \(d>r\), it has none.
+So the line is a tangent exactly when \(d=r\). The distance formula gives the condition.
+end
 
 exq: JM20240127287 | Touching a line at a known distance from the origin
 
 ## Touching two intersecting lines
 A point at equal distances from two lines lies on one of the two **bisectors** of the angles between them. So the centre of a circle that touches both lines is on a bisector.
 
-fig: l4b | The centres of the circles that touch two lines are on the angle bisectors.
+fig: l4b | Circles that touch two lines
 
 For the lines \(a_1x+b_1y+c_1=0\) and \(a_2x+b_2y+c_2=0\) the centres satisfy
 \[\frac{a_1x+b_1y+c_1}{\sqrt{a_1^2+b_1^2}}=\pm\frac{a_2x+b_2y+c_2}{\sqrt{a_2^2+b_2^2}}.\]
@@ -423,13 +483,19 @@ For the lines \(a_1x+b_1y+c_1=0\) and \(a_2x+b_2y+c_2=0\) the centres satisfy
 exq: JM20240405180 | Two tangents parallel to the axes
 
 ## Touching two parallel lines
-If a circle touches two parallel lines, the distance between the lines is the **diameter**, and the centre is on the line midway between them.
 
-fig: l4c | The distance between parallel tangents is \(2r\).
+Two walls that face each other are touched by many circles, all of the same size. Their centres are on the line midway between the walls.
 
 thm: Radius from two parallel tangents
 If \(ax+by+c_1=0\) and \(ax+by+c_2=0\) both touch a circle, then
 \[2r=\frac{|c_1-c_2|}{\sqrt{a^2+b^2}}.\]
+end
+
+proof: the distance between the lines is \(2r\)
+fig: l4c | Two parallel tangents
+The radii to the two points of contact are perpendicular to the parallel lines. So they lie on one line through the centre.
+The distance between the tangents is therefore \(r+r=2r\): the segment between the points of contact is a diameter.
+The distance between the parallel lines is \(\dfrac{|c_1-c_2|}{\sqrt{a^2+b^2}}\).
 end
 
 exq: JM20220625198 | Parallel tangents
@@ -457,9 +523,13 @@ thm: Family of circles that touch \(L=0\) at \((x_1,y_1)\)
 \[(x-x_1)^2+(y-y_1)^2+\lambda L=0.\]
 end
 
-The reason is simple. On the line, \(L=0\), so the common points satisfy \((x-x_1)^2+(y-y_1)^2=0\). That gives only the point \(P\). A line that meets a circle at one point only is a tangent. One more condition gives \(\lambda\).
-
-fig: l4d | Some circles that touch \(L=0\) at \(P\). Their centres are on the normal at \(P\).
+proof: each of these circles touches \(L=0\) at \(P\)
+fig: l4d | Circles that touch \(L=0\) at \(P\)
+\((x-x_1)^2+(y-y_1)^2+\lambda L=0\) has equal square terms and no \(xy\) term, so it is a circle. At \(P\) both parts are zero, so it passes through \(P\).
+Look for common points with the line. On the line \(L=0\), so a common point satisfies \((x-x_1)^2+(y-y_1)^2=0\).
+This gives only \(x=x_1,\ y=y_1\). The line meets the circle at \(P\) alone, so it is the tangent at \(P\).
+One more condition (a point, the radius, another line) gives \(\lambda\).
+end
 
 exn: AL-11M10-O1-27 | One member of the family
 
@@ -502,13 +572,15 @@ end
 > Find the greatest and least distances from a point to a circle.
 > Use the power of a point.
 
+start: Inside the network or outside?
+A mobile tower covers every place up to 5 km around it. Your phone has to know only one thing: is it inside the circle, on its edge or outside? One number answers this, without any square root.
+end
+
 ## One number tells the position
 A point is inside, on or outside a circle when its distance from the centre is less than, equal to or greater than the radius. We can test this without a square root. For
 \[S\equiv x^2+y^2+2gx+2fy+c,\]
 let \(S_1\) be the value of \(S\) at \(P(x_1,y_1)\):
 \[S_1=x_1^2+y_1^2+2gx_1+2fy_1+c.\]
-Complete the squares:
-\[S_1=(x_1+g)^2+(y_1+f)^2-(g^2+f^2-c)=CP^2-r^2.\]
 
 thm: Position of a point
 The point \((x_1,y_1)\) is
@@ -517,7 +589,16 @@ The point \((x_1,y_1)\) is
 - **inside** the circle if \(S_1<0\).
 end
 
-fig: l5a | \(S_1=CP^2-r^2\) is negative inside the circle, zero on it and positive outside it.
+proof: \(S_1=CP^2-r^2\)
+The centre is \(C(-g,-f)\) and \(r^2=g^2+f^2-c\).
+\(CP^2=(x_1+g)^2+(y_1+f)^2=x_1^2+y_1^2+2gx_1+2fy_1+g^2+f^2\).
+Subtract \(r^2\): \(CP^2-r^2=x_1^2+y_1^2+2gx_1+2fy_1+c=S_1\).
+So \(S_1>0\) means \(CP>r\) (outside), \(S_1=0\) means \(CP=r\) (on the circle), and \(S_1<0\) means \(CP<r\) (inside).
+end
+
+\(S_1=CP^2-r^2\) is negative inside the circle, zero on it and positive outside it.
+
+fig: l5a | The sign of \(S_1\)
 
 note: Check the coefficient first
 \(S_1=CP^2-r^2\) needs the coefficients of \(x^2\) and \(y^2\) to be 1. A positive common factor does not change the sign of \(S_1\), but it changes its value.
@@ -528,12 +609,18 @@ exn: AL-11M10-O1-17 | Three points
 exn: AL-11M10-O4-2 | A range for a parameter
 
 ## The nearest and the farthest point
-Let the line through \(P\) and the centre \(C\) meet the circle at \(A\) and \(B\). One of these is the nearest point of the circle to \(P\) and the other is the farthest. The triangle inequality proves it: for any point \(Q\) of the circle, \(|CP-r|\le PQ\le CP+r\).
 
-fig: l5b | From \(P\), the nearest point is \(A\) and the farthest point is \(B\). Both are on the line \(PC\).
+You stand near a round lake. Which point of its edge is nearest to you, and which is farthest? Both are on the line from you through the centre.
 
 thm: Greatest and least distance from a point to a circle
 \[PQ_{\max}=CP+r,\qquad PQ_{\min}=|CP-r|.\]
+end
+
+proof: the greatest and the least distance
+fig: l5b | The nearest point \(A\) and the farthest point \(B\)
+Let the line \(PC\) meet the circle at \(A\) and \(B\), and let \(Q\) be any point of the circle. So \(CQ=r\).
+In triangle \(PCQ\): \(PQ\le CP+CQ=CP+r\). Equality holds when \(C\) is between \(P\) and \(Q\), that is, at \(B\).
+Also \(PQ\ge|CP-CQ|=|CP-r|\). Equality holds at \(A\), the point of the circle on the ray \(CP\).
 end
 
 The formula works inside and outside. From a point inside the circle, the least distance is \(r-CP\).
@@ -563,7 +650,7 @@ The number \(S_1=CP^2-r^2\) is the **power** of \(P\) with respect to the circle
 For every line through \(P\) that cuts the circle at \(A\) and \(B\), \(PA\cdot PB=|S_1|\).
 end
 
-fig: l5c | \(PA\cdot PB=PC\cdot PD=PT^2=S_1\) for a point outside the circle.
+fig: l5c | Lines through \(P\) that meet the circle
 
 ex: Power of a point
 A line through \(P(5,3)\) cuts \(x^2+y^2=9\) at \(A\) and \(B\). If \(PA=4\), where \(A\) is nearer to \(P\), find the length of the chord \(AB\).
@@ -611,10 +698,12 @@ dppx: JM20210317163 JM20240405180 JM20260405211 JM20200904293
 > Find the length of a chord.
 > Use the perpendicular from the centre to the chord.
 
+start: The sun and the horizon
+Watch the sun set over the sea. First it stands above the line of the horizon, then it just touches it, then the line cuts it. These are the only three positions of a line and a circle. What decides which one we see?
+end
+
 ## Three possible positions
 Let \(d\) be the perpendicular distance from the centre to the line. Compare \(d\) with \(r\).
-
-fig: l6a | \(d<r\): a secant. \(d=r\): a tangent. \(d>r\): no common point.
 
 thm: Line and circle
 - \(d<r\): the line cuts the circle at two points and is a **secant**.
@@ -622,17 +711,30 @@ thm: Line and circle
 - \(d>r\): the line does not meet the circle.
 end
 
+proof: the three cases
+fig: l6a | Secant, tangent, no common point
+Let \(M\) be the foot of the perpendicular from \(C\) to the line, so \(CM=d\). A point \(Q\) of the line with \(MQ=t\) has \(CQ^2=d^2+t^2\).
+\(Q\) is on the circle when \(d^2+t^2=r^2\), that is, \(t^2=r^2-d^2\).
+\(d<r\): \(t=\pm\sqrt{r^2-d^2}\), two points. \(d=r\): \(t=0\), only \(M\). \(d>r\): \(t^2\) would be negative, so there is no point.
+end
+
 There is an algebraic way as well. Put \(y=mx+c\) in the equation of the circle. A quadratic in \(x\) results, and its discriminant is positive, zero or negative in the three cases. For most questions the distance is much quicker. Use the quadratic when you need the points themselves, or the sum or product of their coordinates.
 
 exq: JM20200902197 | Counting integers
 
 ## The length of a chord
-The perpendicular from the centre bisects the chord. This gives a right triangle with sides \(d\), half the chord and \(r\).
 
-fig: l6b | \(M\) is the midpoint of the chord \(AB\) and \(CM\perp AB\), so \(AM^2=r^2-d^2\).
+Half a chord, its distance from the centre and the radius always form a right triangle.
 
 thm: Length of a chord
 \[AB=2\sqrt{r^2-d^2}.\]
+end
+
+proof: \(AB=2\sqrt{r^2-d^2}\)
+fig: l6b | A chord and its midpoint \(M\)
+Draw \(CM\perp AB\). The right triangles \(CMA\) and \(CMB\) have the same hypotenuse \(r\) and the common side \(CM\), so they are congruent and \(AM=MB\).
+Pythagoras in triangle \(CMA\): \(AM^2=CA^2-CM^2=r^2-d^2\).
+So \(AB=2AM=2\sqrt{r^2-d^2}\).
 end
 
 trick: Shortest and longest chord through a point
@@ -672,7 +774,7 @@ exq: IIT201004112Q26 | Angles of two parallel chords
 ## A diameter of one circle as a chord of another
 Suppose a diameter of a circle with centre \(C_1\) and radius \(r_1\) is a chord of a bigger circle with centre \(C_2\) and radius \(r_2\). Then \(C_1\) is the midpoint of that chord, so \(C_1C_2\) is perpendicular to it.
 
-fig: l6c | \(AB\) is a diameter of the small circle and a chord of the large one.
+fig: l6c | A diameter as a chord of another circle
 
 \[r_2^2=r_1^2+C_1C_2^2.\]
 
@@ -705,10 +807,13 @@ tag: adv
 > Find the tangents from an outside point and their length.
 > Write the normal and use the fact that it passes through the centre.
 
+start: Which way does the stone fly?
+Whirl a stone on a string and let it go. It does not fly away from the centre, and it does not go on along the circle. It leaves along the **tangent**, at a right angle to the string.
+end
+
 ## The tangent at a point
-Let \(P(x_1,y_1)\) be on \(x^2+y^2+2gx+2fy+c=0\). The centre is \(C(-g,-f)\), so the slope of \(CP\) is \(\frac{y_1+f}{x_1+g}\). The tangent is perpendicular to \(CP\):
-\[y-y_1=-\frac{x_1+g}{y_1+f}(x-x_1).\]
-Clear the fraction and use the fact that \(P\) is on the circle. The result is easy to remember.
+
+Let \(P(x_1,y_1)\) be on \(x^2+y^2+2gx+2fy+c=0\). The tangent at \(P\) is the line through \(P\) at a right angle to the radius.
 
 thm: Tangent at \((x_1,y_1)\)
 \[xx_1+yy_1+g(x+x_1)+f(y+y_1)+c=0.\]
@@ -720,7 +825,14 @@ To get \(T\), replace:
 - \(2x\) by \(x+x_1\) and \(2y\) by \(y+y_1\).
 end
 
-fig: l7a | The tangent at \(P\) is perpendicular to the radius \(CP\). The normal at \(P\) passes through \(C\).
+proof: the equation of the tangent
+fig: l7a | The tangent and the normal at \(P\)
+The centre is \(C(-g,-f)\), so the slope of \(CP\) is \(\dfrac{y_1+f}{x_1+g}\). The tangent at \(P\) is perpendicular to \(CP\).
+So it is \(y-y_1=-\dfrac{x_1+g}{y_1+f}(x-x_1)\), that is, \((x-x_1)(x_1+g)+(y-y_1)(y_1+f)=0\).
+Multiply out: \(xx_1+yy_1+gx+fy=x_1^2+y_1^2+gx_1+fy_1\).
+Add \(gx_1+fy_1+c\) to both sides. The right side becomes \(x_1^2+y_1^2+2gx_1+2fy_1+c\), which is 0 because \(P\) is on the circle.
+So \(xx_1+yy_1+g(x+x_1)+f(y+y_1)+c=0\).
+end
 
 exq: JM201604101P77 | Tangent at a point
 
@@ -729,12 +841,20 @@ On \(x^2+y^2=a^2\), the tangent at the point \((a\cos\theta,a\sin\theta)\) is \(
 exq: JM201504101P26 | Least area with an axis
 
 ## Tangents with a given slope
-Take \(y=mx+k\) and the circle \(x^2+y^2=a^2\). Tangency needs \(\frac{|k|}{\sqrt{1+m^2}}=a\).
+
+Only the direction is given here. The position follows from \(d=r\).
 
 thm: Slope form
 The tangents of slope \(m\) to \(x^2+y^2=a^2\) are
 \[y=mx\pm a\sqrt{1+m^2}.\]
 For \((x-h)^2+(y-k)^2=a^2\), they are \(y-k=m(x-h)\pm a\sqrt{1+m^2}\).
+end
+
+proof: \(k=\pm a\sqrt{1+m^2}\)
+Write the line as \(mx-y+k=0\). Its distance from the centre \((0,0)\) is \(\dfrac{|k|}{\sqrt{1+m^2}}\).
+It is a tangent exactly when this distance is \(a\): \(|k|=a\sqrt{1+m^2}\).
+So \(k=\pm a\sqrt{1+m^2}\).
+For the centre \((h,k)\) shift the origin: put \(x-h\) for \(x\) and \(y-k\) for \(y\).
 end
 
 For each slope there are **two** parallel tangents, one on each side of the centre.
@@ -753,13 +873,19 @@ The tangents are \(3x-4y=15\) and \(3x+4y=15\).
 end
 
 ## The length of a tangent
-Let \(PT\) be a tangent from \(P(x_1,y_1)\) that touches the circle at \(T\). The angle \(CTP\) is \(90^\circ\), so \(PT^2=CP^2-r^2\). This is the number \(S_1\) of the last lectures.
+
+The length of a tangent needs neither the point of contact nor the equation of the tangent.
 
 thm: Length of the tangent
 \[PT=\sqrt{S_1}=\sqrt{x_1^2+y_1^2+2gx_1+2fy_1+c}.\]
 end
 
-fig: l7b | \(PA=PB=\sqrt{S_1}\), and \(PC\) bisects the angle between the tangents.
+proof: \(PT=\sqrt{S_1}\)
+fig: l7b | The two tangents from \(P\)
+Let the tangent from \(P\) touch the circle at \(T\) (in the figure at \(A\) and at \(B\)). The radius \(CT\) is perpendicular to \(PT\).
+Pythagoras in triangle \(CTP\): \(PT^2=CP^2-CT^2=CP^2-r^2\).
+We know from the lecture Position of a Point that \(CP^2-r^2=S_1\). So \(PT=\sqrt{S_1}\).
+end
 
 The figure shows more. The right triangles \(PAC\) and \(PBC\) are congruent, so the two tangents are equal and \(PC\) bisects the angle between them. If the angle between the tangents is \(2\theta\),
 \[\sin\theta=\frac{r}{CP},\qquad\tan\theta=\frac{r}{\sqrt{S_1}}.\]
@@ -827,20 +953,31 @@ tag: adv
 > Find its length and the area of the triangle that it forms with the tangents.
 > Write the pair of tangents and the director circle.
 
+start: How much of the Earth can an astronaut see?
+From a spaceship the lines of sight touch the Earth. The points where they touch form the horizon. In the plane, the two lines of sight from \(P\) touch the circle at two points, and the line that joins them is the topic of this lecture.
+end
+
 ## What it is
 Two tangents from an outside point \(P\) touch the circle at \(A\) and \(B\). The line \(AB\) is called the chord of contact of \(P\).
+
+Can we write the equation of \(AB\) without finding \(A\) and \(B\)?
 
 def: Chord of contact
 The **chord of contact** of an outside point \(P\) is the chord that joins the points of contact of the two tangents from \(P\).
 end
 
-fig: l9a | \(AB\) is the chord of contact of \(P\). It is perpendicular to \(CP\).
-
-We need not find \(A\) and \(B\). Let \(P=(x_1,y_1)\) and the circle be \(x^2+y^2=a^2\). The tangent at \(A(x',y')\) is \(xx'+yy'=a^2\) and it passes through \(P\), so \(x_1x'+y_1y'=a^2\). In the same way \(x_1x''+y_1y''=a^2\) for \(B(x'',y'')\). So both \(A\) and \(B\) are on the line \(xx_1+yy_1=a^2\). There is only one line through \(A\) and \(B\), and this is it.
-
 thm: Equation of the chord of contact
 For the point \((x_1,y_1)\) **outside** the circle, the chord of contact is
 \[T=0,\quad\text{that is,}\quad xx_1+yy_1+g(x+x_1)+f(y+y_1)+c=0.\]
+end
+
+proof: the line \(AB\) is \(T=0\)
+fig: l9a | The chord of contact of \(P\)
+Take the circle \(x^2+y^2=a^2\) and let the points of contact be \(A(x',y')\) and \(B(x'',y'')\).
+The tangent at \(A\) is \(xx'+yy'=a^2\). It passes through \(P(x_1,y_1)\), so \(x_1x'+y_1y'=a^2\).
+In the same way \(x_1x''+y_1y''=a^2\).
+Read these two lines again: both \(A\) and \(B\) satisfy the equation \(xx_1+yy_1=a^2\). It is a line, and only one line passes through \(A\) and \(B\). So this is the line \(AB\).
+For the general circle use its tangent equation in the same way. The result is \(T=0\).
 end
 
 note: The same expression, two meanings
@@ -852,16 +989,20 @@ exn: AL-11M10-DY5-1 | Writing the chord of contact
 exq: JM202301292100 | Going backwards
 
 ## Lengths and areas
-Let \(L=\sqrt{S_1}\) be the length of the tangent and \(r\) the radius. In the right triangle \(CAP\), \(AM\) is the altitude to the hypotenuse \(CP\), and \(CP=\sqrt{L^2+r^2}\). The area of the triangle written in two ways gives \(AM\cdot CP=L\cdot r\).
-
-fig: l9b | \(AM\) is the altitude of the right triangle \(CAP\), and \(AB=2AM\).
 
 thm: Results for the tangents from \(P\)
 \[AB=\frac{2Lr}{\sqrt{L^2+r^2}},\qquad \text{area of }PAB=\frac{rL^3}{L^2+r^2},\qquad \tan\theta=\frac rL,\]
 where \(2\theta\) is the angle between the tangents. The area of the quadrilateral \(PACB\) is \(rL\).
 end
 
-The area follows from \(PM=\frac{L^2}{\sqrt{L^2+r^2}}\) and area \(=\frac12\cdot AB\cdot PM\).
+proof: the three results
+fig: l9b | Half the chord is an altitude
+Let \(L=PA=\sqrt{S_1}\). Triangle \(CAP\) has a right angle at \(A\), so \(CP=\sqrt{L^2+r^2}\).
+\(AM\) is the altitude to the hypotenuse. The area in two ways: \(\frac12AM\cdot CP=\frac12L\,r\), so \(AM=\dfrac{Lr}{\sqrt{L^2+r^2}}\) and \(AB=2AM\).
+In triangle \(AMP\): \(PM=\sqrt{L^2-AM^2}=\dfrac{L^2}{\sqrt{L^2+r^2}}\).
+Area of \(PAB=\frac12\,AB\cdot PM=\dfrac{Lr}{\sqrt{L^2+r^2}}\cdot\dfrac{L^2}{\sqrt{L^2+r^2}}=\dfrac{rL^3}{L^2+r^2}\).
+\(\angle APC=\theta\), so \(\tan\theta=\dfrac{CA}{PA}=\dfrac rL\). The quadrilateral \(PACB\) is two triangles of area \(\frac12rL\).
+end
 
 trick: Two angles to know by heart
 - The tangents from \(P\) are at \(90^\circ\): \(CAPB\) is a square and \(CP=r\sqrt2\).
@@ -871,15 +1012,20 @@ end
 exq: JM202001072101 | Length of the chord of contact
 exq: JM202304062102 | Area of the triangle
 
-
 ## The circle through \(P,A,B\)
-The angles \(CAP\) and \(CBP\) are right angles. So \(A\) and \(B\) are on the circle with \(CP\) as diameter.
+
+Draw the circle through \(P\) and the two points of contact. It always passes through one more special point.
 
 thm: Circumcircle of triangle \(PAB\)
 The circle through \(P\) and the two points of contact has \(CP\) as a diameter, so it passes through the centre \(C\) as well. Its radius is \(\frac{CP}{2}\).
 end
 
-fig: l9c | The circle through \(P,A,B\) has \(CP\) as diameter.
+proof: \(CP\) is a diameter of this circle
+fig: l9c | The circle on \(CP\) as diameter
+A radius is perpendicular to the tangent at its end. So \(\angle CAP=90^\circ\) and \(\angle CBP=90^\circ\).
+All points that see the segment \(CP\) at a right angle lie on the circle with \(CP\) as diameter. So \(A\) and \(B\) are on it, and \(C\) and \(P\) are its ends.
+Only one circle passes through \(P,A,B\). So it is the circumcircle, and its radius is \(\dfrac{CP}{2}\).
+end
 
 exq: IIT200904121Q22 | Circumcircle of the triangle
 
@@ -891,16 +1037,31 @@ The combined equation of the tangents from \((x_1,y_1)\) to \(S=0\) is
 \[S\,S_1=T^2.\]
 end
 
+proof: \(S\,S_1=T^2\)
+Take \(S\equiv x^2+y^2-a^2\) and let \(Q(x,y)\) be any point of a tangent from \(P(x_1,y_1)\). The line \(PQ\) touches the circle.
+The point that divides \(PQ\) in the ratio \(k:1\) is \(\left(\dfrac{kx+x_1}{k+1},\dfrac{ky+y_1}{k+1}\right)\). It is on the circle when \((kx+x_1)^2+(ky+y_1)^2=a^2(k+1)^2\).
+Collect powers of \(k\): \(k^2(x^2+y^2-a^2)+2k(xx_1+yy_1-a^2)+(x_1^2+y_1^2-a^2)=0\), that is, \(S\,k^2+2T\,k+S_1=0\).
+The line touches the circle, so the two values of \(k\) are equal: \((2T)^2=4\,S\,S_1\). So \(T^2=S\,S_1\).
+Every circle can be moved to the origin, so the result holds in general.
+end
+
 exn: AL-11M10-O1-26 | Pair of tangents
 
 ## The director circle
-From where do we see a circle at a right angle? If the tangents from \(P\) are perpendicular, \(PACB\) is a square of side \(r\) and \(CP=r\sqrt2\). So \(P\) moves on a circle.
+
+From where do we see a circle at a right angle? Walk around it and keep the two tangents perpendicular.
 
 thm: Director circle
 The locus of the points from which the two tangents to a circle are perpendicular is a circle with the same centre and radius \(r\sqrt2\). For \(x^2+y^2=a^2\), it is \(x^2+y^2=2a^2\).
 end
 
-fig: l9d | Tangents from any point of the dashed director circle are at right angles.
+proof: the locus is a circle of radius \(r\sqrt2\)
+fig: l9d | The director circle
+Let the tangents from \(P\) touch the circle at \(A\) and \(B\) with \(\angle APB=90^\circ\). The angles at \(A\) and \(B\) are right angles too.
+So \(PACB\) is a rectangle, and \(CA=CB=r\) makes it a square of side \(r\).
+Its diagonal is \(CP=r\sqrt2\). This is constant, so \(P\) is on the circle with centre \(C\) and radius \(r\sqrt2\).
+Conversely, if \(CP=r\sqrt2\), then \(\sin\angle APC=\dfrac{r}{r\sqrt2}=\dfrac{1}{\sqrt2}\). So \(\angle APC=45^\circ\) and \(\angle APB=90^\circ\).
+end
 
 ex: Points on a line
 Find the points of \(y=x+2\) from which perpendicular tangents can be drawn to \(x^2+y^2=5\).
@@ -950,17 +1111,27 @@ tag: star
 > Find the locus of the midpoints of a set of chords.
 > Decide when two chords from a point can be bisected by a line.
 
+start: Cut a round cake through a given point
+You must cut a round cake by one straight cut so that a cherry is exactly in the middle of the cut. In how many directions can you hold the knife? Only in one, unless the cherry is at the centre.
+end
+
 ## The equation of the chord
-Let \(M(x_1,y_1)\) be the midpoint of a chord. The line \(CM\) is perpendicular to the chord. For \(x^2+y^2=a^2\), the slope of \(CM\) is \(\frac{y_1}{x_1}\), so the chord is
-\[y-y_1=-\frac{x_1}{y_1}(x-x_1)\ \Rightarrow\ xx_1+yy_1=x_1^2+y_1^2.\]
-Subtract \(a^2\) from both sides: the left side becomes \(T\) and the right side becomes \(S_1\).
+
+Let \(M(x_1,y_1)\) be the midpoint of a chord. One point and one direction fix the chord.
 
 thm: Chord with midpoint \((x_1,y_1)\)
 \[T=S_1.\]
 That is, \(xx_1+yy_1+g(x+x_1)+f(y+y_1)+c=x_1^2+y_1^2+2gx_1+2fy_1+c\).
 end
 
-fig: l10a | A chord is perpendicular to the line that joins its midpoint \(M\) to the centre.
+proof: the chord is \(T=S_1\)
+fig: l10a | A chord and its midpoint \(M\)
+The line from the centre \(C(-g,-f)\) to the midpoint \(M(x_1,y_1)\) is perpendicular to the chord. Its direction is \((x_1+g,\ y_1+f)\).
+So the chord is \((x-x_1)(x_1+g)+(y-y_1)(y_1+f)=0\).
+Multiply out: \(xx_1+yy_1+gx+fy=x_1^2+y_1^2+gx_1+fy_1\).
+Add \(gx_1+fy_1+c\) to both sides: \(xx_1+yy_1+g(x+x_1)+f(y+y_1)+c=x_1^2+y_1^2+2gx_1+2fy_1+c\).
+The left side is \(T\) and the right side is \(S_1\).
+end
 
 trick: Three uses of \(T\)
 - Point **on** the circle: \(T=0\) is the tangent at that point.
@@ -975,22 +1146,36 @@ Let the midpoint be \((h,k)\). Write the chord as \(T=S_1\), use the condition t
 
 There are two common conditions.
 
-**Condition 1: the chord passes through a fixed point \(P\).** Then \(\angle CMP=90^\circ\), so \(M\) is on the circle with \(CP\) as diameter.
-
-fig: l10b | Midpoints of the chords through \(P\) lie on the circle on \(CP\) as diameter.
+**Condition 1: the chord passes through a fixed point \(P\).**
 
 thm: Midpoints of the chords through \(P\)
 The locus of the midpoints of all chords through a fixed point \(P\) is the circle on \(CP\) as diameter. If \(P\) is outside the given circle, take only the part inside it.
+end
+
+proof: the locus is the circle on \(CP\)
+fig: l10b | Midpoints of the chords through \(P\)
+Let \(M\) be the midpoint of a chord through \(P\). Then \(CM\) is perpendicular to the chord, and \(P\) is on the chord.
+So \(\angle CMP=90^\circ\) (or \(M\) is \(C\) or \(P\) itself). Therefore \(M\) is on the circle with \(CP\) as diameter.
+Conversely, let \(M\) be a point of that circle inside the given circle. The line \(PM\) is perpendicular to \(CM\), so \(M\) is the midpoint of the chord along \(PM\).
 end
 
 exn: AL-11M10-O1-23 | Chords through a fixed point
 
 **Condition 2: the chord has a fixed length, or subtends a fixed angle at the centre.** Then its distance from the centre is fixed, so \(M\) moves on a **concentric** circle.
 
-fig: l10c | Chords that subtend the same angle \(2\alpha\) at the centre touch a concentric circle at their midpoints.
+Chords that subtend the same angle \(2\alpha\) at the centre touch a concentric circle at their midpoints.
+
+fig: l10c | Chords with the same angle at the centre
 
 thm: Midpoints of chords of a fixed length or angle
 If the chord has length \(2l\), the locus of its midpoint is the concentric circle of radius \(\sqrt{r^2-l^2}\). If the chord subtends the angle \(2\alpha\) at the centre, the radius is \(r\cos\alpha\).
+end
+
+proof: the locus is a concentric circle
+Let \(M\) be the midpoint and \(A\) one end of the chord. Triangle \(CMA\) has a right angle at \(M\) and \(CA=r\).
+If the chord has the length \(2l\), then \(AM=l\) and \(CM=\sqrt{r^2-l^2}\), which is constant.
+If the chord subtends \(2\alpha\) at the centre, \(\angle ACM=\alpha\) and \(CM=r\cos\alpha\), which is constant.
+So \(M\) stays at a fixed distance from \(C\): its locus is a circle with the centre \(C\).
 end
 
 exq: AIEEE200604300P93 | Chords with a given angle at the centre
@@ -1002,7 +1187,9 @@ exn: BB-18-5-012 | Right angle at another point
 ## Two chords from one point bisected by a line
 Take a point \(P\) **on** the circle and a line. How many chords through \(P\) have their midpoint on the line? By Condition 1, the midpoints of the chords through \(P\) are on the circle with \(CP\) as diameter. So the question is only this: in how many points does the line cut that smaller circle? The point \(P\) itself must not be counted.
 
-fig: l10d | The midpoints of the chords from \(P\) are on the smaller circle. The line cuts it twice, so two chords are bisected.
+The midpoints of the chords from \(P\) are on the smaller circle. The line cuts it twice, so two chords are bisected.
+
+fig: l10d | Chords from \(P\) bisected by a line
 
 exq: JM20260404113 | Two chords bisected by an axis
 
@@ -1054,10 +1241,12 @@ tag: star
 > Count the common tangents.
 > Find the equations and the lengths of the common tangents.
 
+start: Belts and wheels
+The chain of a bicycle runs along two wheels of different size. The straight parts of the chain are common tangents. If the chain is crossed like the figure 8, it runs along the other two. How long is such a chain?
+end
+
 ## Compare the distance with the radii
 Two numbers decide everything: the distance \(d=C_1C_2\) between the centres, and the radii \(r_1,r_2\) through \(r_1+r_2\) and \(|r_1-r_2|\).
-
-fig: l11a | The five positions of two circles, from separate to one inside the other.
 
 thm: Position of two circles and number of common tangents
 - \(d>r_1+r_2\): separate, **4** common tangents.
@@ -1065,6 +1254,15 @@ thm: Position of two circles and number of common tangents
 - \(|r_1-r_2|<d<r_1+r_2\): they cut at two points, **2** common tangents.
 - \(d=|r_1-r_2|\neq0\): they touch internally, **1** common tangent.
 - \(d<|r_1-r_2|\): one is inside the other, **no** common tangent.
+end
+
+proof: the number of common tangents
+fig: l11a | The five positions of two circles
+Let \(r_1\ge r_2\). A common point \(P\) of the circles gives a triangle \(C_1PC_2\) with sides \(r_1,r_2,d\). It exists exactly when \(r_1-r_2<d<r_1+r_2\). Then there are two common points, \(P\) and its image in \(C_1C_2\).
+A line that touches both circles has both on the same side (direct) or on different sides (transverse).
+Direct: draw through \(C_2\) the parallel to the tangent. It is at the distance \(r_1-r_2\) from \(C_1\). Through \(C_2\) there are two such lines if \(d>r_1-r_2\), one if \(d=r_1-r_2\neq0\), none if \(d<r_1-r_2\).
+Transverse: here the parallel is at the distance \(r_1+r_2\) from \(C_1\). There are two such lines if \(d>r_1+r_2\), one if \(d=r_1+r_2\), none if \(d<r_1+r_2\).
+Add the two numbers: \(2+2=4,\ 2+1=3,\ 2+0=2,\ 1+0=1,\ 0\).
 end
 
 Do not learn this as a list. Draw the picture and count the lines. Two circles cut at two points exactly when \(r_1,r_2,d\) are the sides of a triangle, and that is the triangle inequality.
@@ -1090,7 +1288,7 @@ def: Two kinds of common tangents
 A **direct** common tangent has both circles on the same side. A **transverse** common tangent passes between them, so the circles are on opposite sides.
 end
 
-fig: l11b | The direct tangents meet at \(D\) and the transverse tangents meet at \(I\). Both points are on the line of centres.
+fig: l11b | The points \(D\) and \(I\) on the line of centres
 
 Similar triangles show where they meet:
 
@@ -1112,12 +1310,19 @@ The direct tangents are \(y=\pm1\), as the radii are equal.
 end
 
 ## Lengths of the common tangents
-Draw through one centre a parallel to the tangent. A right triangle with hypotenuse \(d\) appears.
 
-fig: l11c | \(C_1N\) is parallel to the direct tangent \(AB\), so \(AB^2=d^2-(r_1-r_2)^2\).
+We measure a common tangent between its two points of contact.
 
 thm: Lengths
 \[\text{direct}=\sqrt{d^2-(r_1-r_2)^2},\qquad\text{transverse}=\sqrt{d^2-(r_1+r_2)^2}.\]
+end
+
+proof: the two lengths
+fig: l11c | The length of a direct tangent
+Let the direct tangent touch the circles at \(A\) and \(B\). \(C_1A\) and \(C_2B\) are both perpendicular to it, so they are parallel.
+Draw \(C_1N\) parallel to \(AB\), with \(N\) on the line \(C_2B\). Then \(C_1N=AB\) and \(C_2N=|r_1-r_2|\).
+Triangle \(C_1NC_2\) has a right angle at \(N\) and the hypotenuse \(d\): \(AB^2=d^2-(r_1-r_2)^2\).
+For a transverse tangent the radii point to opposite sides, so \(C_2N=r_1+r_2\) and \(AB^2=d^2-(r_1+r_2)^2\).
 end
 
 exn: BB-18-1-002 | Both lengths
@@ -1126,7 +1331,9 @@ If the circles touch externally, \(d=r_1+r_2\) and the direct tangent has length
 
 exq: JM201901091P27 | Three circles on a line
 
-fig: l11d | \(AN+NB=AB\) for three circles that rest on one line.
+\(AN+NB=AB\) for three circles that rest on one line.
+
+fig: l11d | Three circles on one line
 
 ## Distance between two circles
 If the circles are separate, the least distance between a point of one and a point of the other is \(d-r_1-r_2\) and the greatest is \(d+r_1+r_2\). If one circle is inside the other, the least distance is \(|r_1-r_2|-d\).
@@ -1159,17 +1366,26 @@ tag: star
 > Write all circles through the common points of two circles, or of a circle and a line.
 > Use the radical axis and the condition for circles to cut at right angles.
 
+start: Two circles of light
+Two lamps throw circles of light on a wall, and the circles overlap. The two crossing points fix a line. The surprise: you get its equation by one subtraction, without finding the points.
+end
+
 ## The common chord
 Let two circles, with the coefficients of \(x^2\) equal to 1, be
 \[S\equiv x^2+y^2+2g_1x+2f_1y+c_1=0,\qquad S'\equiv x^2+y^2+2g_2x+2f_2y+c_2=0.\]
-A common point satisfies both equations, so it satisfies \(S-S'=0\) as well. The square terms cancel, and what is left is a line. It passes through both common points, so it is the common chord.
 
 thm: Common chord
 \[S-S'=2(g_1-g_2)x+2(f_1-f_2)y+c_1-c_2=0.\]
 It is perpendicular to the line of centres. If the circles touch, the same equation is their common tangent at the point of contact.
 end
 
-fig: l12a | The line of centres bisects the common chord \(PQ\) at right angles.
+proof: \(S-S'=0\) is the common chord
+fig: l12a | The common chord \(PQ\)
+Let \(P\) and \(Q\) be the common points. At each of them \(S=0\) and \(S'=0\), so \(S-S'=0\).
+In \(S-S'\) the terms \(x^2+y^2\) cancel. What is left is of the first degree, so it is a line.
+This line passes through \(P\) and \(Q\), and only one line does. So it is the common chord.
+Its normal has the direction \((g_1-g_2,\ f_1-f_2)\), which is the direction of \(C_1C_2\). So the chord is perpendicular to the line of centres.
+end
 
 The length comes from the chord formula: \(PQ=2\sqrt{r_1^2-d_1^2}\), where \(d_1\) is the distance of \(C_1\) from the chord.
 
@@ -1188,7 +1404,7 @@ end
 
 **Two circles.** The circles through the common points of \(S=0\) and \(S'=0\) are \(S+\lambda S'=0\), \(\lambda\neq-1\). For \(\lambda=-1\) the equation is the common chord. It is often easier to use \(S+\lambda(S-S')=0\), because the coefficient of \(x^2\) stays 1.
 
-fig: l12b | All circles \(S+\lambda L=0\) pass through the same two points \(P\) and \(Q\).
+fig: l12b | Circles through two fixed points
 
 The reason is the one used before. At a common point, both expressions are zero, so the sum is zero for every \(\lambda\). One more condition gives \(\lambda\), and we never need the common points.
 
@@ -1216,7 +1432,7 @@ def: Radical axis
 The **radical axis** of two circles is the locus of the points that have equal powers with respect to both. Its equation is \(S-S'=0\). From every point of it outside the circles, the tangents to the two circles are equal.
 end
 
-fig: l12c | Tangents from a point of the radical axis to the two circles are equal.
+fig: l12c | The radical axis
 
 - It is perpendicular to the line of centres.
 - If the circles cut, it is the common chord. If they touch, it is the common tangent at the point of contact.
@@ -1231,12 +1447,16 @@ exq: IIT200505220Q03 | Radical centre of three touching circles
 The angle between two circles is the angle between their tangents at a common point. If it is \(90^\circ\), the circles are **orthogonal**. Each tangent then passes through the centre of the other circle, so \(C_1P\perp C_2P\) and
 \[C_1C_2^2=r_1^2+r_2^2.\]
 
-fig: l12d | Orthogonal circles: the radii to a common point are perpendicular.
-
-Put the centres and radii in this equation: \((g_1-g_2)^2+(f_1-f_2)^2=g_1^2+f_1^2-c_1+g_2^2+f_2^2-c_2\).
-
 thm: Condition for orthogonal circles
 \[2g_1g_2+2f_1f_2=c_1+c_2.\]
+end
+
+proof: \(2g_1g_2+2f_1f_2=c_1+c_2\)
+fig: l12d | Orthogonal circles
+Let \(P\) be a common point. The angle between the circles is the angle between the tangents at \(P\). It is \(90^\circ\) exactly when the radii \(C_1P\) and \(C_2P\) are perpendicular.
+So \(C_1C_2^2=r_1^2+r_2^2\).
+Put in the centres and radii: \((g_1-g_2)^2+(f_1-f_2)^2=(g_1^2+f_1^2-c_1)+(g_2^2+f_2^2-c_2)\).
+The squares cancel: \(-2g_1g_2-2f_1f_2=-c_1-c_2\).
 end
 
 exq: IIT200004111Q24 | Orthogonal circles
@@ -1274,6 +1494,10 @@ end
 > Recognise when a locus is a circle.
 > Find the locus of the centre of a circle that touches given circles and lines.
 
+start: A goat on a rope
+A goat is tied to a post. The edge of the grass that it eats is a circle. Now tie the rope to the middle of a moving stick, or let the goat keep twice as far from one tree as from another. What is the edge now?
+end
+
 ## What a locus question asks
 def: Locus
 The **locus** of a point is the set of all positions that the point can take while it satisfies a given condition.
@@ -1302,17 +1526,33 @@ thm: Circle of Apollonius
 If \(PA:PB=n:1\) with \(n\neq1\), the locus of \(P\) is a circle. A diameter of it joins the points that divide \(AB\) internally and externally in the ratio \(n:1\). If \(n=1\), the locus is the perpendicular bisector of \(AB\).
 end
 
-fig: l14a | \(PA=2PB\) for every point \(P\) of the circle. \(D\) and \(E\) divide \(AB\) internally and externally in the ratio \(2:1\).
+proof: the locus is a circle
+Choose the axes so that \(A=(0,0)\) and \(B=(b,0)\). Let \(P=(x,y)\) with \(PA^2=n^2PB^2\).
+\(x^2+y^2=n^2(x^2+y^2-2bx+b^2)\), so \((n^2-1)(x^2+y^2)-2n^2bx+n^2b^2=0\).
+For \(n\neq1\) divide by \(n^2-1\). The square terms are equal and there is no \(xy\) term: it is a circle with its centre on \(AB\).
+It meets the line \(AB\) where \(PA=n\,PB\) on that line, that is, at the points \(D\) and \(E\) that divide \(AB\) internally and externally in the ratio \(n:1\). The centre is on \(AB\), so \(DE\) is a diameter.
+For \(n=1\) the square terms cancel and \(x=\frac b2\): the perpendicular bisector.
+end
+
+\(PA=2PB\) for every point \(P\) of the circle. \(D\) and \(E\) divide \(AB\) internally and externally in the ratio \(2:1\).
+
+fig: l14a | The circle of Apollonius for \(PA=2PB\)
 
 exq: JM20210224288 | A fixed ratio of distances
 
 ## A point that depends on a point of a circle
 Suppose \(Q\) moves on a circle and \(P\) divides \(AQ\) in a fixed ratio, where \(A\) is fixed. Write \(Q\) in terms of \(P\) and put it in the circle. The locus is always a circle: the first circle, made smaller or larger from \(A\).
 
-fig: l14b | \(P\) is the midpoint of \(AQ\). The locus of \(P\) is a circle of half the radius.
-
 thm: Shrinking a circle towards a point
 If \(AP:AQ=t:1\) and \(Q\) moves on a circle with centre \(C\) and radius \(r\), then \(P\) moves on a circle of radius \(t\,r\). Its centre \(C'\) divides \(AC\) so that \(AC':AC=t:1\).
+end
+
+proof: the locus of \(P\)
+fig: l14b | The midpoint of \(AQ\)
+Let \(C'\) be the point of \(AC\) with \(AC':AC=t:1\). It does not move.
+The triangles \(AC'P\) and \(ACQ\) have the angle at \(A\) in common and the sides in the same ratio \(t:1\). So they are similar.
+Therefore \(C'P=t\cdot CQ=t\,r\), which is constant.
+So \(P\) is on the circle with centre \(C'\) and radius \(t\,r\).
 end
 
 trick: Shrink the circle
@@ -1337,7 +1577,9 @@ Let a moving circle have centre \(P(h,k)\) and radius \(\rho\). Write each conta
 
 Then remove \(\rho\).
 
-fig: l14c | The centres of the circles that touch the \(x\)-axis and the given circle externally are on a parabola.
+The centres of the circles that touch the \(x\)-axis and the given circle externally are on a parabola.
+
+fig: l14c | The path of the centre
 
 exq: JM20220625296 | Touching a line and an axis
 

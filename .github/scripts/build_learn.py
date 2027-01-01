@@ -6,7 +6,7 @@
 Source of a chapter: learn/<code>-<slug>.md (text), learn/figs_<code>.py (its figures, drawn with geo.py from exact coordinates) and learn/dpp.json (the questions of the two DPPs, chosen by learn_dpp.py; learn/hints.json holds the hints).
 Before the first lecture: "about:" / "need:" ... end and "part: <from>-<to> | <title> | <text>" (lecture numbers) for the contents page.
 One lecture = "# <number of the subtopic in jee-subtopics.json> | <name>". Inside it: "tag: adv" or "tag: star" (see TAG; a heading takes it as "## heading {adv}"), "> aim" (contents page only), "## heading", "- item", "1. item", \\[ formula \\],
-**bold**, and the blocks def: / thm: / note: / trick: <title> ... end;  exq: <question id> | <title> (a solved example that is a real past-paper question; owner: examples come from PYQs);  exn: <id> | <title> (the same with a practice question, see learn_np.py);  ex: <title> / question / sol: / steps ... end (our own, only where no
+**bold**, and the blocks def: / thm: / note: / trick: <title> ... end;  start: <title> (a real-life start, first thing of a lecture) ... end;  proof: <what is proved> ... end (after its thm:, one line = one step, may hold its fig:);  exq: <question id> | <title> (a solved example that is a real past-paper question; owner: examples come from PYQs);  exn: <id> | <title> (the same with a practice question, see learn_np.py);  ex: <title> / question / sol: / steps ... end (our own, only where no
 past question fits);  sum: ... end;  fig: <name> | caption;  pyq: <question ids>;  try: and own: question || answer ... end (our own questions for the DPP);  npown: own questions for the Non-PYQ DPP;  dppx: <ids> (past questions of a neighbouring topic for the DPP).
 The past-paper questions are read from their own /q/ pages, so run build_questions.py first. Solutions are always closed until the reader opens them. The PDFs are made by learn_pdf.py after this script."""
 import os, re, json, importlib, sys, html, hashlib
@@ -82,22 +82,34 @@ def pyq(B, i, slug_of, parts=False):
     if parts: return q, a, sl
     return (f'<article class="ln-q"><p class="ln-src"><a href="/q/{sl}">{B.E(slug_of["label", i])}</a></p>{q}<details class="ln-a"><summary>Show answer and solution</summary><div>{a}</div></details></article>')
 
+def proof(lines, fig):
+    """A proof: one line of the source = one numbered step; \\[ formula \\] lines belong to the step before; "fig: name | caption" stands first."""
+    st, f = [], ''
+    for x in lines:
+        x = x.strip()
+        if x.startswith('fig:'): f += fig(x[4:].strip())
+        elif x.startswith('\\['): st[-1] += f'<div class="ln-eq">{text(x)}</div>'
+        elif x: st.append(text(x))
+    return f'{f}<ol class="ln-pf">{"".join(f"<li>{x}</li>" for x in st)}</ol>'
+
 def lesson(B, src, figs, slug_of, sl):
     """The notes of one lecture and what it holds: (html, aims, figures, examples, questions)."""
     o, aims, n = [], [], {'fig': 0, 'ex': 0, 'pyq': 0}; lines = src.split('\n'); i = 0; buf = []
     def put():
         if any(x.strip() for x in buf): o.append(flow('\n'.join(buf)))
         buf.clear()
+    def fig(spec):
+        k, cap = [x.strip() for x in spec.split('|', 1)]; svg = figs[k].svg(); n['fig'] += 1; f = f'img/learn/{sl}/{k}.svg'
+        if not os.path.exists(f) or open(f, encoding='utf-8').read() != svg: os.makedirs(os.path.dirname(f), exist_ok=True); open(f, 'w', encoding='utf-8').write(svg)
+        w, h = re.search(r'viewBox="[-\d.]+ [-\d.]+ ([\d.]+) ([\d.]+)"', svg).groups(); alt = re.sub(r'\s+', ' ', re.sub(r'\\\(|\\\)|\\[a-z]+|[{}$]', ' ', cap)).strip()
+        return f'<figure class="ln-fig"><img src="/{f}?v={B.VER}" width="{round(float(w))}" height="{round(float(h))}" alt="{B.E(alt)}" loading="lazy"><figcaption>{text(cap)}</figcaption></figure>'
     LABEL = {'def': 'Definition', 'thm': 'Result', 'note': 'Take care', 'trick': 'Trick'}
     while i < len(lines):
-        s = lines[i]; m = re.match(r'(def|thm|note|trick|exq|exn|ex|sum|try|own|npown|dppx|tag|fig|pyq):\s*(.*)', s)
+        s = lines[i]; m = re.match(r'(def|thm|proof|start|note|trick|exq|exn|ex|sum|try|own|npown|dppx|tag|fig|pyq):\s*(.*)', s)
         if s.startswith('> '): aims.append(text(s[2:]))
         elif s.startswith('## '): put(); t, g = re.fullmatch(r'(.*?)(?: \{(\w+)\})?', s[3:].strip()).groups(); o.append(f'<h2 id="{B.slugify(t)}">{text(t)}{tag(g) if g else ""}</h2>')
         elif m and m[1] == 'fig':
-            put(); k, cap = [x.strip() for x in m[2].split('|', 1)]; svg = figs[k].svg(); n['fig'] += 1; f = f'img/learn/{sl}/{k}.svg'
-            if not os.path.exists(f) or open(f, encoding='utf-8').read() != svg: os.makedirs(os.path.dirname(f), exist_ok=True); open(f, 'w', encoding='utf-8').write(svg)
-            w, h = re.search(r'viewBox="[-\d.]+ [-\d.]+ ([\d.]+) ([\d.]+)"', svg).groups(); alt = re.sub(r'\s+', ' ', re.sub(r'\\\(|\\\)|\\[a-z]+|[{}$]', ' ', cap)).strip()
-            o.append(f'<figure class="ln-fig"><img src="/{f}?v={B.VER}" width="{round(float(w))}" height="{round(float(h))}" alt="{B.E(alt)}" loading="lazy"><figcaption>{text(cap)}</figcaption></figure>')
+            put(); o.append(fig(m[2]))
         elif m and m[1] in ('tag', 'dppx'): pass
         elif m and m[1] == 'exq':
             put(); k, title = m[2].split(' | '); q, a, qs = pyq(B, k, slug_of, True); n['ex'] += 1
@@ -116,6 +128,8 @@ def lesson(B, src, figs, slug_of, sl):
                 sol = ''.join(paras(x) if not x.startswith('\\[') else f'<div class="ln-eq">{text(x)}</div>' for x in body[k + 1:] if x.strip())
                 o.append(f'<section class="ln-b ln-ex"><h3><span>Example {n["ex"]}</span>Practice question</h3>{flow(chr(10).join(body[:k]))}<details class="ln-a"><summary>Show solution</summary><div>{sol}</div></details></section>')
             elif kind == 'sum': o.append(f'<h2 id="summary">Summary</h2><section class="ln-b ln-sum">{flow(chr(10).join(body))}</section>')
+            elif kind == 'start': o.append(f'<section class="ln-b ln-start"><h3>{text(title)}</h3>{flow(chr(10).join(body))}</section>')
+            elif kind == 'proof': o.append(f'<section class="ln-b ln-proof"><h3><span>Proof</span>To prove: {text(title)}</h3>{proof(body, fig)}</section>')
             elif kind in ('try', 'own', 'npown'): pass   # for the DPP (learn_dpp.py)
             else: o.append(f'<section class="ln-b ln-{kind}"><h3><span>{LABEL[kind]}</span>{text(title)}</h3>{flow(chr(10).join(body))}</section>')
         else: buf.append(s)

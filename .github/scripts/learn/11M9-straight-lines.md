@@ -18,16 +18,24 @@ part: 7-9 | Distance, reflection and families | At last the ideas that decide mo
 > Find areas, and test whether three points are in one line.
 > Compare areas without finding any coordinates.
 
+start: How does a delivery app know your distance?
+The app knows two pairs of numbers: where the rider is and where you are. From only these four numbers it finds the distance, the point halfway, and even the area of the zone the rider covers. In this lecture you learn to do the same.
+end
+
 ## The distance between two points
 Coordinates turn geometry into algebra. A point becomes a pair of numbers, and the first thing we need is the length between two such pairs.
-
-Let \(A(x_1,y_1)\) and \(B(x_2,y_2)\) be two points. Draw a line through \(A\) parallel to the \(x\)-axis and a line through \(B\) parallel to the \(y\)-axis. They meet at \(N(x_2,y_1)\), and the angle at \(N\) is a right angle. The legs are \(AN=|x_2-x_1|\) and \(NB=|y_2-y_1|\). The theorem of Pythagoras gives the length of \(AB\).
-
-fig: l2a | The legs of the right triangle \(ANB\) are \(|x_2-x_1|\) and \(|y_2-y_1|\).
 
 thm: Distance formula
 \[AB=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}.\]
 The distance of \((x,y)\) from the origin is \(\sqrt{x^2+y^2}\).
+end
+
+proof: \(AB=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}\)
+fig: l2a | Distance between two points
+Draw a line through \(A\) parallel to the \(x\)-axis and a line through \(B\) parallel to the \(y\)-axis. They meet at \(N(x_2,y_1)\), and \(\angle ANB=90^\circ\).
+\(AN\) is horizontal and \(NB\) is vertical, so \(AN=|x_2-x_1|\) and \(NB=|y_2-y_1|\).
+By the theorem of Pythagoras, \(AB^2=AN^2+NB^2=(x_2-x_1)^2+(y_2-y_1)^2\).
+\(AB\) is a length, so we take the positive root.
 end
 
 The order of the points does not matter, because both differences are squared.
@@ -51,16 +59,20 @@ end
 ## The section formula
 Suppose \(P(x,y)\) lies on the segment \(AB\) and \(AP:PB=m:n\). How do we find \(P\)?
 
-fig: l2b | Triangles \(AMP\) and \(PNB\) are similar, so the horizontal legs are in the ratio \(m:n\).
-
-The right triangles \(AMP\) and \(PNB\) in the figure have equal angles, so they are similar. Therefore
-\[\frac{x-x_1}{x_2-x}=\frac{AP}{PB}=\frac mn\ \Rightarrow\ nx-nx_1=mx_2-mx\ \Rightarrow\ x=\frac{mx_2+nx_1}{m+n}.\]
-The vertical legs give \(y\) in the same way.
-
 thm: Section formula
 The point that divides the join of \(A(x_1,y_1)\) and \(B(x_2,y_2)\) in the ratio \(m:n\) is
 \[\left(\frac{mx_2+nx_1}{m+n},\ \frac{my_2+ny_1}{m+n}\right)\ \text{internally},\qquad \left(\frac{mx_2-nx_1}{m-n},\ \frac{my_2-ny_1}{m-n}\right)\ \text{externally}.\]
 The midpoint is \(\left(\frac{x_1+x_2}{2},\frac{y_1+y_2}{2}\right)\).
+end
+
+proof: the coordinates of \(P\)
+fig: l2b | \(P\) divides \(AB\) in the ratio \(m:n\)
+Draw \(AM\) and \(PN\) parallel to the \(x\)-axis, \(MP\) and \(NB\) parallel to the \(y\)-axis.
+The right triangles \(AMP\) and \(PNB\) have equal angles at \(A\) and \(P\), so they are similar.
+Therefore \(\dfrac{AM}{PN}=\dfrac{AP}{PB}\), that is, \(\dfrac{x-x_1}{x_2-x}=\dfrac mn\).
+Cross-multiply: \(nx-nx_1=mx_2-mx\), so \(x=\dfrac{mx_2+nx_1}{m+n}\). The vertical legs give \(y\) in the same way.
+If \(P\) is outside the segment, \(PB\) is measured in the opposite direction. Then \(n\) changes to \(-n\), which gives the external formula.
+For \(m=n\) the formula gives the midpoint.
 end
 
 Notice that \(m\), the part next to \(A\), multiplies the coordinates of \(B\). If the ratio is not known, take it as \(k:1\). There is then only one unknown. A negative value of \(k\) means that the division is external.
@@ -68,13 +80,18 @@ Notice that \(m\), the part next to \(A\), multiplies the coordinates of \(B\). 
 exq: JM202304061102 | Lines through the points of trisection
 
 ## The ratio in which a line cuts a segment
-Let the line \(L\equiv ax+by+c=0\) cut the join of \(A(x_1,y_1)\) and \(B(x_2,y_2)\) in the ratio \(k:1\). The point of division is \(\left(\frac{kx_2+x_1}{k+1},\frac{ky_2+y_1}{k+1}\right)\). It lies on the line, so
-\[a(kx_2+x_1)+b(ky_2+y_1)+c(k+1)=0\ \Rightarrow\ k\,(ax_2+by_2+c)+(ax_1+by_1+c)=0.\]
 
 thm: Ratio of division by a line
 Write \(L_1=ax_1+by_1+c\) and \(L_2=ax_2+by_2+c\). The line divides \(AB\) in the ratio \(-L_1:L_2\).
 - If \(L_1\) and \(L_2\) have opposite signs, the division is internal.
 - If they have the same sign, the division is external.
+end
+
+proof: the ratio is \(-L_1:L_2\)
+Let the line cut \(AB\) at \(P\) in the ratio \(k:1\). Then \(P=\left(\dfrac{kx_2+x_1}{k+1},\dfrac{ky_2+y_1}{k+1}\right)\).
+\(P\) is on the line. Put it in the equation and multiply by \(k+1\): \(a(kx_2+x_1)+b(ky_2+y_1)+c(k+1)=0\).
+Collect the terms with \(k\): \(k\,(ax_2+by_2+c)+(ax_1+by_1+c)=0\), that is, \(kL_2+L_1=0\).
+So \(k=-\dfrac{L_1}{L_2}\). It is positive (internal division) exactly when \(L_1\) and \(L_2\) have opposite signs.
 end
 
 exq: NDA20230903089 | A line cutting a segment
@@ -90,15 +107,20 @@ If a question only says that three points are vertices of a parallelogram, the f
 end
 
 ## The area of a triangle
-First take a triangle with one vertex at the origin. Let the others be \(P(X_1,Y_1)\) and \(Q(X_2,Y_2)\), with \(OP=r_1\), \(OQ=r_2\), and let these sides make angles \(\alpha\) and \(\beta\) with the \(x\)-axis. Then
-\[\text{area}=\tfrac12r_1r_2|\sin(\beta-\alpha)|=\tfrac12|r_1\cos\alpha\cdot r_2\sin\beta-r_1\sin\alpha\cdot r_2\cos\beta|=\tfrac12|X_1Y_2-X_2Y_1|.\]
 
-fig: l2c | One vertex is at the origin, so the area is \(\frac12|X_1Y_2-X_2Y_1|\).
-
-For any triangle, subtract the coordinates of one vertex from the other two. This moves the triangle without changing its size. Putting \(X_1=x_2-x_1\) and so on gives the usual formula.
+Three pairs of coordinates fix a triangle, so they must also fix its area. No height has to be found.
 
 thm: Area of a triangle
 \[\Delta=\frac12\left|x_1(y_2-y_3)+x_2(y_3-y_1)+x_3(y_1-y_2)\right|.\]
+end
+
+proof: the area formula
+fig: l2c | A triangle with one vertex at the origin
+**One vertex at the origin.** Let the others be \(P(X_1,Y_1)\), \(Q(X_2,Y_2)\) with \(OP=r_1\), \(OQ=r_2\), and let \(OP,OQ\) make the angles \(\alpha,\beta\) with the \(x\)-axis.
+The area is \(\frac12r_1r_2|\sin(\beta-\alpha)|=\frac12|r_1\cos\alpha\cdot r_2\sin\beta-r_1\sin\alpha\cdot r_2\cos\beta|=\frac12|X_1Y_2-X_2Y_1|\).
+**Any triangle.** Move the triangle so that the third vertex comes to the origin. Nothing changes in size, and \(X_1=x_1-x_3,\ Y_1=y_1-y_3,\ X_2=x_2-x_3,\ Y_2=y_2-y_3\).
+So \(\Delta=\frac12|(x_1-x_3)(y_2-y_3)-(x_2-x_3)(y_1-y_3)|\).
+Multiply out. The two terms \(x_3y_3\) cancel, and the rest is \(\frac12|x_1(y_2-y_3)+x_2(y_3-y_1)+x_3(y_1-y_2)|\).
 end
 
 trick: Look for a side parallel to an axis
@@ -120,7 +142,7 @@ exq: NDA20220410081 | Collinear points with parameters
 Two triangles with the same height have areas in the ratio of their bases. This one fact answers many questions without coordinates. If \(D\) is on \(BC\), then
 \[\frac{\text{area }ABD}{\text{area }ADC}=\frac{BD}{DC}.\]
 
-fig: l2d | Triangles \(ABD\) and \(ADC\) have the same height from \(A\), so their areas are as \(BD:DC\).
+fig: l2d | Two triangles with the same height
 
 exq: JM202103162100 | A line that cuts a triangle in a given ratio of areas
 
@@ -153,18 +175,24 @@ end
 > Use the Euler line to get one centre from two others.
 > Recognise the special triangles that give a centre at once.
 
+start: Balance a triangle on one finger
+Cut any triangle out of cardboard. There is exactly one point where it balances on your fingertip. A triangle has three more points like this one: for the biggest circle inside it, for the circle through its corners, and for its heights. Can we calculate all four from the corners?
+end
+
 ## The centroid
 A **median** joins a vertex to the midpoint of the opposite side. The three medians meet at one point, the **centroid** \(G\), and it divides every median in the ratio \(2:1\) from the vertex.
-
-fig: l3a | The medians meet at \(G\), and \(AG:GD=2:1\).
-
-Take \(D\), the midpoint of \(BC\). Then \(D=\left(\frac{x_2+x_3}{2},\frac{y_2+y_3}{2}\right)\). The point that divides \(AD\) in the ratio \(2:1\) has
-\[x=\frac{2\cdot\frac{x_2+x_3}{2}+x_1}{3}=\frac{x_1+x_2+x_3}{3}.\]
-This does not change if we exchange the vertices, so the same point lies on the other two medians as well.
 
 thm: Centroid
 \[G=\left(\frac{x_1+x_2+x_3}{3},\ \frac{y_1+y_2+y_3}{3}\right).\]
 The triangles \(GAB\), \(GBC\), \(GCA\) have equal areas, each one third of the area of \(ABC\). The triangle formed by the midpoints of the sides has the same centroid.
+end
+
+proof: the medians meet at \(G\)
+fig: l3a | The centroid \(G\)
+\(D\) is the midpoint of \(BC\): \(D=\left(\dfrac{x_2+x_3}{2},\dfrac{y_2+y_3}{2}\right)\).
+Take the point of \(AD\) that divides it in the ratio \(2:1\). Its \(x\)-coordinate is \(\dfrac{2\cdot\frac{x_2+x_3}{2}+x_1}{2+1}=\dfrac{x_1+x_2+x_3}{3}\), and \(y\) is found in the same way.
+This result does not change when the vertices are exchanged. So the same point lies on the other two medians, and it divides them in the ratio \(2:1\) too.
+**Equal areas.** \(GD=\frac13AD\), so the height of \(GBC\) on \(BC\) is one third of the height of \(ABC\). So area \(GBC=\frac13\) area \(ABC\), and the same is true for the other two.
 end
 
 exq: AIEEE200505080P95 | Centroid from one vertex and two midpoints
@@ -172,13 +200,17 @@ exq: AIEEE200505080P95 | Centroid from one vertex and two midpoints
 ## The incentre {star}
 The bisectors of the three angles meet at the **incentre** \(I\). It is at the same distance from all three sides, and so it is the centre of the circle that touches them from inside. Let \(a=BC\), \(b=CA\), \(c=AB\) be the lengths of the sides.
 
-fig: l3b | The angle bisectors meet at \(I\), the centre of the inscribed circle.
-
-The bisector of \(A\) meets \(BC\) at \(D\), and \(BD:DC=AB:AC=c:b\). So \(D=\frac{bB+cC}{b+c}\). In triangle \(ABD\), the line \(BI\) bisects the angle \(B\), so \(AI:ID=AB:BD\). Here \(BD=\frac{ac}{b+c}\), so \(AI:ID=(b+c):a\). The section formula then gives the incentre.
-
 thm: Incentre
 \[I=\left(\frac{ax_1+bx_2+cx_3}{a+b+c},\ \frac{ay_1+by_2+cy_3}{a+b+c}\right).\]
 The coordinates of a vertex are multiplied by the length of the side **opposite** to it.
+end
+
+proof: the coordinates of \(I\)
+fig: l3b | The incentre \(I\)
+Let the bisector of \(A\) meet \(BC\) at \(D\). By the angle bisector theorem \(BD:DC=AB:AC=c:b\), so \(D=\dfrac{bB+cC}{b+c}\) and \(BD=\dfrac{ac}{b+c}\).
+In triangle \(ABD\) the line \(BI\) bisects the angle \(B\). So \(AI:ID=AB:BD=c:\dfrac{ac}{b+c}=(b+c):a\).
+The section formula on \(AD\) gives \(I=\dfrac{(b+c)D+aA}{a+b+c}=\dfrac{aA+bB+cC}{a+b+c}\).
+The result is the same for each vertex, so the third bisector passes through \(I\) as well.
 end
 
 The point where the bisector of angle \(A\) meets the bisectors of the exterior angles at \(B\) and \(C\) is the **excentre** opposite to \(A\). Its formula is the same with \(-a\) in place of \(a\).
@@ -190,14 +222,14 @@ For a right triangle with the right angle at the origin and legs \(p,q\) along t
 ## The circumcentre
 The perpendicular bisectors of the sides meet at the **circumcentre** \(O\). It is at the same distance \(R\) from all three vertices. There is no short formula. Write \(OA^2=OB^2\) and \(OB^2=OC^2\). The square terms cancel, and two linear equations remain.
 
-fig: l3c | The perpendicular bisectors of the sides meet at \(O\), and \(OA=OB=OC=R\).
+fig: l3c | The circumcentre \(O\)
 
 exq: JM20230408198 | Circumcentre from the three sides
 
 ## The orthocentre
 An **altitude** is the perpendicular from a vertex to the opposite side. The three altitudes meet at the **orthocentre** \(H\). Two altitudes are enough to find it.
 
-fig: l3d | Two altitudes are enough to find the orthocentre \(H\).
+fig: l3d | The orthocentre \(H\)
 
 trick: Look for a right angle first
 Check the slopes of the sides before you start. In a right triangle nothing has to be calculated: the **orthocentre** is the vertex with the right angle, and the **circumcentre** is the midpoint of the hypotenuse.
@@ -210,9 +242,8 @@ The four points \(A,B,C,H\) are equal partners. In triangle \(HBC\), the altitud
 exq: JM20240406276 | Third vertex from the orthocentre
 
 ## The Euler line
-Put the origin at the circumcentre. Then \(A,B,C\) are at the same distance \(R\) from the origin. Consider the point \(S(x_1+x_2+x_3,\ y_1+y_2+y_3)\). The direction of \(AS\) is \((x_2+x_3,\ y_2+y_3)\) and the direction of \(BC\) is \((x_3-x_2,\ y_3-y_2)\). Multiply them:
-\[(x_3+x_2)(x_3-x_2)+(y_3+y_2)(y_3-y_2)=(x_3^2+y_3^2)-(x_2^2+y_2^2)=R^2-R^2=0.\]
-So \(AS\perp BC\), and in the same way \(BS\perp CA\). The point \(S\) is the orthocentre. Its coordinates are three times those of the centroid. Therefore \(O,G,H\) are in one line and \(OH=3\,OG\).
+
+The orthocentre, the centroid and the circumcentre look independent. Euler found in 1765 that they always stand in one line.
 
 thm: Euler line
 In every triangle that is not equilateral, the orthocentre \(H\), the centroid \(G\) and the circumcentre \(O\) lie on one line, and \(G\) divides \(HO\) in the ratio \(2:1\):
@@ -220,7 +251,14 @@ In every triangle that is not equilateral, the orthocentre \(H\), the centroid \
 If the circumcentre is the origin, the orthocentre is \((x_1+x_2+x_3,\ y_1+y_2+y_3)\).
 end
 
-fig: l3e | \(G\) lies between \(H\) and \(O\), and \(HG=2\,GO\).
+proof: \(H,G,O\) are in one line and \(HG=2\,GO\)
+fig: l3e | The Euler line
+Put the origin at the circumcentre \(O\). Then \(x_1^2+y_1^2=x_2^2+y_2^2=x_3^2+y_3^2=R^2\).
+Take the point \(S(x_1+x_2+x_3,\ y_1+y_2+y_3)\). The line \(AS\) has the direction \((x_2+x_3,\ y_2+y_3)\), and \(BC\) has the direction \((x_3-x_2,\ y_3-y_2)\).
+Multiply and add: \((x_3+x_2)(x_3-x_2)+(y_3+y_2)(y_3-y_2)=(x_3^2+y_3^2)-(x_2^2+y_2^2)=R^2-R^2=0\). So \(AS\perp BC\).
+In the same way \(BS\perp CA\). So \(S\) lies on two altitudes: \(S\) is the orthocentre \(H\).
+The coordinates of \(H\) are three times those of \(G\). So \(O,G,H\) are in one line and \(OH=3\,OG\), which means \(HG=2\,GO\).
+end
 
 exq: JM20240408163 | Using the Euler line
 
@@ -271,6 +309,10 @@ end
 > Handle rods, variable lines and moving vertices.
 > Shift the origin to make an equation simpler.
 
+start: The path of a sliding ladder
+A ladder slips down a wall. A cat sits exactly in the middle of it. What curve does the cat travel on? Most people guess that the curve bends the other way. Here you learn to find such a path with certainty.
+end
+
 ## What a locus is
 A point that moves under a condition does not go everywhere. It stays on some path.
 
@@ -295,14 +337,16 @@ exq: NDA20250914058 | Equal distances from two points
 
 This line is the **perpendicular bisector** of \(AB\).
 
-fig: l4a | Every point \(P\) of the perpendicular bisector satisfies \(PA=PB\).
+fig: l4a | The perpendicular bisector of \(AB\)
 
 ## Conditions on distances
 If the ratio \(PA:PB\) is a constant different from 1, the square terms do not cancel, and the locus is a circle.
 
 exq: JM20240406274 | A fixed ratio of distances
 
-fig: l4b | The point \(P\) with \(PA=2\,PB\) moves on a circle. It cuts the line \(AB\) at \((1,0)\) and \((9,0)\).
+The point \(P\) with \(PA=2\,PB\) moves on a circle. It cuts the line \(AB\) at \((1,0)\) and \((9,0)\).
+
+fig: l4b | The locus \(PA=2\,PB\)
 
 If \(\angle APB=90^\circ\), then \(P\) moves on the circle with \(AB\) as diameter, without the points \(A\) and \(B\).
 
@@ -319,7 +363,7 @@ exq: JM201901101P64 | Centroid with one moving vertex
 ## Rods and ladders
 A rod \(AB\) of fixed length slides with \(A\) on the \(x\)-axis and \(B\) on the \(y\)-axis. Take \(A(a,0)\) and \(B(0,b)\). There are two unknowns, \(a\) and \(b\), tied by \(a^2+b^2=(\text{length})^2\).
 
-fig: l4c | The midpoint \(M\) of a sliding rod stays at a distance of half the rod from \(O\).
+fig: l4c | A sliding rod and its midpoint
 
 If \(M(h,k)\) is the midpoint, then \(a=2h\) and \(b=2k\). For a rod of length \(\ell\), \(4h^2+4k^2=\ell^2\). So the midpoint moves on the circle \(x^2+y^2=\frac{\ell^2}{4}\).
 
@@ -328,7 +372,9 @@ exq: JM20230412194 | Midpoints of the segments between the axes
 ## A variable line through a fixed point
 Let a variable line through a fixed point meet the axes at \(A(a,0)\) and \(B(0,b)\). Its equation is \(\frac xa+\frac yb=1\). The fixed point gives one relation between \(a\) and \(b\). Write \(a\) and \(b\) in terms of \(h,k\) and use that relation.
 
-fig: l4d | \(A\) and \(B\) move as the line turns about \(F\). \(P\) is the fourth vertex of the rectangle \(OAPB\).
+\(A\) and \(B\) move as the line turns about \(F\). \(P\) is the fourth vertex of the rectangle \(OAPB\).
+
+fig: l4d | A line that turns about \(F\)
 
 exq: JM201804080P78 | Fourth vertex of a rectangle
 
@@ -388,6 +434,10 @@ end
 > Find angles of a triangle and lines equally inclined to two lines.
 > Work with a pair of lines given by one equation.
 
+start: How steep is the ramp?
+A road sign says "slope 10%": the road climbs 1 metre for every 10 metres forward. Engineers compare roads, roofs and ramps with this one number. Two such numbers are enough to find the angle between two roads.
+end
+
 ## The slope of a line
 The **inclination** of a line is the angle \(\theta\) that it makes with the positive direction of the \(x\)-axis, measured anticlockwise, with \(0^\circ\le\theta<180^\circ\).
 
@@ -398,16 +448,13 @@ end
 If the line passes through \((x_1,y_1)\) and \((x_2,y_2)\), the right triangle on this segment gives
 \[m=\frac{y_2-y_1}{x_2-x_1}.\]
 
-fig: l5a | The slope is the rise \(y_2-y_1\) divided by the run \(x_2-x_1\).
+fig: l5a | Rise and run
 
 A positive slope means that the line rises to the right. A negative slope means that it falls to the right. For \(ax+by+c=0\) with \(b\neq0\), the slope is \(-\frac ab\).
 
 ## The angle between two lines
-Let two lines have slopes \(m_1=\tan\theta_1\) and \(m_2=\tan\theta_2\). An angle between them is \(\varphi=\theta_1-\theta_2\).
 
-fig: l5b | The exterior angle of the triangle gives \(\theta_1=\theta_2+\varphi\).
-
-So \(\tan\varphi=\tan(\theta_1-\theta_2)=\frac{m_1-m_2}{1+m_1m_2}\). Two lines form two angles, \(\varphi\) and \(180^\circ-\varphi\), and their tangents differ only in sign. The modulus picks the acute one.
+Two lines form two angles that add up to \(180^\circ\). By the angle between two lines we mean the acute one.
 
 thm: Angle between two lines
 If \(\varphi\) is the acute angle between lines of slopes \(m_1\) and \(m_2\), then
@@ -416,13 +463,21 @@ If \(\varphi\) is the acute angle between lines of slopes \(m_1\) and \(m_2\), t
 - The lines are perpendicular when \(m_1m_2=-1\), because then the denominator is zero.
 end
 
+proof: the formula for \(\tan\varphi\)
+fig: l5b | The angle between two lines
+Let the inclinations be \(\theta_1>\theta_2\), so \(m_1=\tan\theta_1\) and \(m_2=\tan\theta_2\).
+\(\theta_1\) is an exterior angle of the triangle formed by the two lines and the \(x\)-axis. So \(\theta_1=\theta_2+\varphi\), that is, \(\varphi=\theta_1-\theta_2\).
+\(\tan\varphi=\tan(\theta_1-\theta_2)=\dfrac{\tan\theta_1-\tan\theta_2}{1+\tan\theta_1\tan\theta_2}=\dfrac{m_1-m_2}{1+m_1m_2}\).
+The lines form two angles, \(\varphi\) and \(180^\circ-\varphi\), whose tangents differ only in sign. The modulus gives the acute one.
+end
+
 exq: KCET20240418071 | Angle between a line and a join of two points
 
 ## Lines through a point at a given angle
 Through a given point, two lines make an angle \(\alpha\) with a given line of slope \(m_1\). Their slopes come from the two signs in
 \[\frac{m-m_1}{1+mm_1}=\pm\tan\alpha\ \Rightarrow\ m=\frac{m_1\pm\tan\alpha}{1\mp m_1\tan\alpha}.\]
 
-fig: l5c | Two lines through \(P\) make the angle \(\alpha\) with the given line.
+fig: l5c | Two lines at the angle \(\alpha\)
 
 exq: JM20210318198 | Lines at a given angle to a line
 
@@ -458,9 +513,8 @@ exq: JM20250128206 | Third side of an isosceles triangle
 ## A pair of lines through the origin {adv}
 Multiply the equations \(y-m_1x=0\) and \(y-m_2x=0\). One equation of the second degree now stands for both lines. The general form is
 \[ax^2+2hxy+by^2=0.\]
-All its terms have degree 2, so it is called **homogeneous**. Divide by \(x^2\) and put \(m=\frac yx\): \(bm^2+2hm+a=0\). The slopes of the lines are the roots of this quadratic, so
-\[m_1+m_2=-\frac{2h}{b},\qquad m_1m_2=\frac ab.\]
-Then \((m_1-m_2)^2=\frac{4h^2-4ab}{b^2}\). Put this in the angle formula.
+
+Every term has degree 2, so the equation is called **homogeneous**.
 
 thm: Pair of lines through the origin
 For \(ax^2+2hxy+by^2=0\):
@@ -470,11 +524,15 @@ For \(ax^2+2hxy+by^2=0\):
 - their angle bisectors are \(\frac{x^2-y^2}{a-b}=\frac{xy}{h}\).
 end
 
-The equation of the bisectors comes from a double angle. If a bisector has the inclination \(\theta\) and the lines have inclinations \(\theta_1,\theta_2\), then \(2\theta=\theta_1+\theta_2\), or it differs from this by \(180^\circ\). So
-\[\tan2\theta=\tan(\theta_1+\theta_2)=\frac{m_1+m_2}{1-m_1m_2}=\frac{-2h/b}{1-a/b}=\frac{2h}{a-b}.\]
-A point \((x,y)\) of the bisector has \(\tan\theta=\frac yx\), so \(\tan2\theta=\frac{2xy}{x^2-y^2}\). Equating the two gives the result.
-
-fig: l5d | The lines \(x^2-5xy+6y^2=0\) and their two bisectors (dashed), which are perpendicular.
+proof: the angle and the bisectors
+fig: l5d | A pair of lines and its bisectors
+All terms have degree 2. Divide by \(x^2\) and put \(m=\dfrac yx\): \(bm^2+2hm+a=0\). Its roots are the slopes \(m_1,m_2\) of the lines.
+So \(m_1+m_2=-\dfrac{2h}{b}\), \(m_1m_2=\dfrac ab\), and the roots are real and different when \(4h^2-4ab>0\), that is, \(h^2>ab\).
+\((m_1-m_2)^2=\dfrac{4h^2}{b^2}-\dfrac{4a}{b}=\dfrac{4(h^2-ab)}{b^2}\).
+\(\tan\varphi=\left|\dfrac{m_1-m_2}{1+m_1m_2}\right|=\left|\dfrac{2\sqrt{h^2-ab}/b}{(a+b)/b}\right|=\left|\dfrac{2\sqrt{h^2-ab}}{a+b}\right|\). For \(a+b=0\) the lines are perpendicular.
+**Bisectors.** A bisector of inclination \(\theta\) has \(2\theta=\theta_1+\theta_2\) (or this \(\pm180^\circ\)). So \(\tan2\theta=\dfrac{m_1+m_2}{1-m_1m_2}=\dfrac{-2h/b}{1-a/b}=\dfrac{2h}{a-b}\).
+A point \((x,y)\) of the bisector has \(\tan\theta=\dfrac yx\), so \(\tan2\theta=\dfrac{2xy}{x^2-y^2}\). Equate the two values: \(\dfrac{x^2-y^2}{a-b}=\dfrac{xy}{h}\).
+end
 
 trick: Do not separate the lines
 Read what you need from \(ax^2+2hxy+by^2=0\):
@@ -492,6 +550,15 @@ thm: Condition for a pair of lines
 \(ax^2+2hxy+by^2+2gx+2fy+c=0\) represents a pair of lines (real or imaginary) exactly when
 \[abc+2fgh-af^2-bg^2-ch^2=0.\]
 The terms of degree 2 give the two directions. So the angle between the lines is the same as for \(ax^2+2hxy+by^2=0\).
+end
+
+proof: the condition \(abc+2fgh-af^2-bg^2-ch^2=0\)
+Take \(a\neq0\) and read the equation as a quadratic in \(x\): \(ax^2+2(hy+g)x+(by^2+2fy+c)=0\).
+\(ax=-(hy+g)\pm\sqrt{(hy+g)^2-a(by^2+2fy+c)}\). This gives two equations of the first degree exactly when the expression under the root is a perfect square in \(y\).
+That expression is \((h^2-ab)y^2+2(gh-af)y+(g^2-ac)\). It is a perfect square when its discriminant is zero: \((gh-af)^2=(h^2-ab)(g^2-ac)\).
+Multiply out and cancel \(g^2h^2\): \(-2afgh+a^2f^2=-ach^2-abg^2+a^2bc\).
+Divide by \(a\) and collect: \(abc+2fgh-af^2-bg^2-ch^2=0\).
+If \(a=0\) and \(b\neq0\), do the same with a quadratic in \(y\). If \(a=b=0\), the equation \(2hxy+2gx+2fy+c=0\) factorises exactly when \(ch=2fg\), which is the same condition.
 end
 
 exn: AL-11M9-DY16-3 | Separating the two lines
@@ -534,10 +601,13 @@ end
 > Complete parallelograms, rhombuses and squares.
 > Find the area between two pairs of parallel lines.
 
-## Two conditions
-Parallel lines have the same inclination, so they have the same slope. If two lines are perpendicular, their inclinations differ by \(90^\circ\), and \(\tan(\theta+90^\circ)=-\frac{1}{\tan\theta}\).
+start: Railway tracks and window frames
+The two rails of a track never meet, and the sides of a window frame meet at a right angle. On paper you can measure this. In an equation you can see it at once, if you know where to look.
+end
 
-fig: l6a | Parallel lines have equal slopes. The slopes of perpendicular lines have the product \(-1\).
+## Two conditions
+
+Two lines given by their equations may be parallel, perpendicular or neither. The coefficients tell it without a drawing.
 
 thm: Parallel and perpendicular lines
 For lines with slopes \(m_1,m_2\): parallel when \(m_1=m_2\), perpendicular when \(m_1m_2=-1\).
@@ -545,6 +615,14 @@ For \(a_1x+b_1y+c_1=0\) and \(a_2x+b_2y+c_2=0\):
 - parallel when \(\frac{a_1}{a_2}=\frac{b_1}{b_2}\neq\frac{c_1}{c_2}\);
 - the same line when \(\frac{a_1}{a_2}=\frac{b_1}{b_2}=\frac{c_1}{c_2}\);
 - perpendicular when \(a_1a_2+b_1b_2=0\).
+end
+
+proof: the two conditions
+fig: l6a | Parallel and perpendicular lines
+**Parallel.** Parallel lines make the same angle with the \(x\)-axis (corresponding angles). So \(\tan\theta_1=\tan\theta_2\), that is, \(m_1=m_2\).
+**Perpendicular.** The exterior angle gives \(\theta_1=90^\circ+\theta_2\). So \(m_1=\tan(90^\circ+\theta_2)=-\cot\theta_2=-\dfrac{1}{m_2}\), that is, \(m_1m_2=-1\).
+**With coefficients.** The slopes are \(-\dfrac{a_1}{b_1}\) and \(-\dfrac{a_2}{b_2}\). Equal slopes mean \(\dfrac{a_1}{a_2}=\dfrac{b_1}{b_2}\).
+The product \(-1\) means \(\dfrac{a_1a_2}{b_1b_2}=-1\), that is, \(a_1a_2+b_1b_2=0\).
 end
 
 The last form is safer than \(m_1m_2=-1\), because it is also true for horizontal and vertical lines.
@@ -569,16 +647,24 @@ exq: JM20200904291 | Perpendicular bisector
 ## Parallelograms
 Opposite sides of a parallelogram are parallel, and the diagonals bisect each other. So if two sides and the centre are known, everything is known: each vertex goes to the opposite vertex through the centre.
 
-fig: l6b | The centre \(M\) is the midpoint of both diagonals.
+The coefficients of the four sides also give the area at once.
+fig: l6b | A parallelogram and its centre
 
 exq: JM202107272106 | Two sides and one diagonal
-
-Now find the area of a parallelogram from its sides. Let \(p_1,p_2\) be the distances between the pairs of opposite sides and \(\varphi\) the angle between adjacent sides. One side is \(\frac{p_1}{\sin\varphi}\), so the area is \(\frac{p_1p_2}{\sin\varphi}\). Put in the values of \(p_1,p_2\) and \(\sin\varphi\).
 
 thm: Area of a parallelogram from its sides
 The parallelogram with sides \(a_1x+b_1y+c_1=0\), \(a_1x+b_1y+d_1=0\), \(a_2x+b_2y+c_2=0\), \(a_2x+b_2y+d_2=0\) has the area
 \[\left|\frac{(c_1-d_1)(c_2-d_2)}{a_1b_2-a_2b_1}\right|.\]
 It is a rhombus when the two distances are equal, \(p_1=p_2\).
+end
+
+proof: the area
+Let \(p_1,p_2\) be the distances between the pairs of opposite sides and \(\varphi\) the angle between adjacent sides.
+The side that lies between the first pair of parallel lines has the length \(\dfrac{p_1}{\sin\varphi}\), and its height is \(p_2\). So the area is \(\dfrac{p_1p_2}{\sin\varphi}\).
+\(p_1=\dfrac{|c_1-d_1|}{\sqrt{a_1^2+b_1^2}}\) and \(p_2=\dfrac{|c_2-d_2|}{\sqrt{a_2^2+b_2^2}}\).
+The angle between the perpendicular directions \((a_1,b_1)\) and \((a_2,b_2)\) has \(\sin\varphi=\dfrac{|a_1b_2-a_2b_1|}{\sqrt{a_1^2+b_1^2}\sqrt{a_2^2+b_2^2}}\).
+Divide: the roots cancel, and the area is \(\left|\dfrac{(c_1-d_1)(c_2-d_2)}{a_1b_2-a_2b_1}\right|\).
+The two sides are \(\dfrac{p_1}{\sin\varphi}\) and \(\dfrac{p_2}{\sin\varphi}\). They are equal when \(p_1=p_2\).
 end
 
 exq: IIT200104111Q30 | Area from four sides
@@ -592,7 +678,7 @@ In a rhombus the diagonals are perpendicular bisectors of each other. In a squar
 
 A useful tool for squares is a turn through \(90^\circ\). If the segment from \(A\) to \(B\) moves \(p\) to the right and \(q\) up, then the segment turned through \(90^\circ\) anticlockwise moves \(-q\) to the right and \(p\) up. In short, \((p,q)\to(-q,p)\). A clockwise turn gives \((q,-p)\).
 
-fig: l6c | Turning \((p,q)\) through \(90^\circ\) gives \((-q,p)\), so the next side of the square is known.
+fig: l6c | A turn through \(90^\circ\)
 
 exq: JM20210804229 | Square on a given side
 
@@ -601,7 +687,7 @@ exq: JM201604030P71 | A rhombus and its diagonals
 ## Regions bounded by moduli
 The equation \(|x|+|y|=a\) (with \(a>0\)) is one line in each quadrant: \(x+y=a\) in the first, \(-x+y=a\) in the second, and so on. Together they form a square with diagonals \(2a\), so its area is \(\frac12(2a)(2a)=2a^2\).
 
-fig: l6d | \(|x|+|y|\le a\) is a square with vertices \((\pm a,0)\) and \((0,\pm a)\).
+fig: l6d | The square \(|x|+|y|\le a\)
 
 exq: JM201904101P54 | A region bounded by moduli
 
@@ -634,13 +720,18 @@ end
 > Use intercepts, the normal form and the distance form.
 > Measure a distance along a given direction.
 
+start: One line, many descriptions
+You can tell a friend how to draw a line in several ways: "through these two points", "start here and climb at this angle", "cut the walls at these heights". Each description gives its own form of the same equation. Choosing the right one saves half of the work.
+end
+
 ## One line, many forms
 A line is fixed by two facts: two points, or a point and a direction, or two intercepts. Each pair of facts has its own form of the equation. All of them give the same line in the end.
 
 Every line has an equation of the first degree, \(ax+by+c=0\), and every such equation (with \(a,b\) not both zero) is a line. This is the **general form**.
 
 ## Point, slope and two points
-Let a line of slope \(m\) pass through \((x_1,y_1)\). For any other point \((x,y)\) of the line, the slope of the join is again \(m\): \(\frac{y-y_1}{x-x_1}=m\).
+
+The slope between any two points of a line is the same. This one fact gives all forms of this section.
 
 thm: Point-slope, two-point and slope-intercept forms
 - Point-slope: \(y-y_1=m(x-x_1)\).
@@ -649,17 +740,31 @@ thm: Point-slope, two-point and slope-intercept forms
 - Vertical line: \(x=x_1\). Horizontal line: \(y=y_1\).
 end
 
+proof: the three forms
+Let \((x,y)\) be any other point of the line. The slope of the join of \((x_1,y_1)\) and \((x,y)\) is again \(m\): \(\dfrac{y-y_1}{x-x_1}=m\).
+Multiply by \(x-x_1\): \(y-y_1=m(x-x_1)\). This also holds at \((x_1,y_1)\) itself.
+If two points are given, \(m=\dfrac{y_2-y_1}{x_2-x_1}\). Put it in the first form.
+If the line cuts the \(y\)-axis at \((0,c)\), the first form gives \(y-c=m(x-0)\), that is, \(y=mx+c\).
+end
+
 exq: JM201404060P74 | Slope from a median
 
 ## The intercept form
-Let the line meet the axes at \(A(a,0)\) and \(B(0,b)\), with \(a,b\neq0\). The two-point form becomes the following.
+
+Here the line is given by the two points where it meets the axes.
 
 thm: Intercept form
 \[\frac xa+\frac yb=1.\]
 Here \(a\) and \(b\) may be negative. The triangle that the line forms with the axes has the area \(\frac12|ab|\). For the line \(px+qy+r=0\), this area is \(\frac{r^2}{2|pq|}\).
 end
 
-fig: l7a | The line cuts the axes at \((a,0)\) and \((0,b)\).
+proof: \(\dfrac xa+\dfrac yb=1\)
+fig: l7a | The intercepts \(a\) and \(b\)
+The line passes through \(A(a,0)\) and \(B(0,b)\) with \(a,b\neq0\). Its slope is \(\dfrac{b-0}{0-a}=-\dfrac ba\).
+Point-slope form at \(A\): \(y=-\dfrac ba(x-a)\).
+Divide by \(b\): \(\dfrac yb=-\dfrac xa+1\), that is, \(\dfrac xa+\dfrac yb=1\).
+\(OAB\) is a right triangle with legs \(|a|,|b|\), so its area is \(\frac12|ab|\). For \(px+qy+r=0\), \(a=-\dfrac rp\) and \(b=-\dfrac rq\), so the area is \(\dfrac{r^2}{2|pq|}\).
+end
 
 If \(P(h,k)\) is the midpoint of the part of the line between the axes, then \(a=2h\) and \(b=2k\), and the line is
 \[\frac xh+\frac yk=2.\]
@@ -682,13 +787,21 @@ A line through the origin has both intercepts zero, and it must be checked separ
 end
 
 ## The normal form
-Draw the perpendicular \(ON\) from the origin to the line. Let its length be \(p>0\) and let it make the angle \(\alpha\) with the positive \(x\)-axis, \(0\le\alpha<360^\circ\). In the right triangles \(ONA\) and \(ONB\), \(OA=\frac{p}{\cos\alpha}\) and \(OB=\frac{p}{\sin\alpha}\). Put these in the intercept form.
 
-fig: l7b | \(ON=p\) is perpendicular to the line and makes the angle \(\alpha\) with the \(x\)-axis.
+Here the line is fixed by its perpendicular from the origin: its length \(p\) and its angle \(\alpha\) with the positive \(x\)-axis, \(0\le\alpha<360^\circ\).
 
 thm: Normal form
 \[x\cos\alpha+y\sin\alpha=p,\qquad p>0.\]
 To change \(ax+by+c=0\) to this form, take the constant to the right side, make it positive, and divide by \(\sqrt{a^2+b^2}\).
+end
+
+proof: \(x\cos\alpha+y\sin\alpha=p\)
+fig: l7b | The normal form
+Draw \(ON\) perpendicular to the line, with \(ON=p>0\), and let \(ON\) make the angle \(\alpha\) with the positive \(x\)-axis.
+In the right triangle \(ONA\), \(OA\cos\alpha=p\), so \(OA=\dfrac{p}{\cos\alpha}\).
+In the right triangle \(ONB\), the angle at \(O\) is \(90^\circ-\alpha\), so \(OB=\dfrac{p}{\sin\alpha}\).
+Intercept form: \(\dfrac{x\cos\alpha}{p}+\dfrac{y\sin\alpha}{p}=1\), that is, \(x\cos\alpha+y\sin\alpha=p\).
+If \(\cos\alpha\) or \(\sin\alpha\) is zero, the line is vertical or horizontal, and the formula gives \(x=\pm p\) or \(y=\pm p\), which is right.
 end
 
 exq: NDA20250914061 | Writing the normal form
@@ -696,13 +809,20 @@ exq: NDA20250914061 | Writing the normal form
 exq: JM20230130120 | From the perpendicular and an area
 
 ## The distance form
-Let a line through \(P(x_1,y_1)\) have the inclination \(\theta\). Move along it through a distance \(r\). The horizontal part of this move is \(r\cos\theta\) and the vertical part is \(r\sin\theta\).
 
-fig: l7c | A move of length \(r\) along the line changes \(x\) by \(r\cos\theta\) and \(y\) by \(r\sin\theta\).
+Start at a point of the line and walk along it. Where are you after \(r\) units?
 
 thm: Distance form (parametric form)
 \[\frac{x-x_1}{\cos\theta}=\frac{y-y_1}{\sin\theta}=r,\qquad\text{so}\quad (x,y)=(x_1+r\cos\theta,\ y_1+r\sin\theta).\]
 \(|r|\) is the distance of \((x,y)\) from \(P\). Points on opposite sides of \(P\) have values of \(r\) with opposite signs.
+end
+
+proof: the point at distance \(r\)
+fig: l7c | A move of length \(r\) along a line
+Let \(Q(x,y)\) be the point of the line at distance \(r\) from \(P(x_1,y_1)\), in the direction of the angle \(\theta\).
+In the right triangle with hypotenuse \(PQ=r\), the horizontal leg is \(x-x_1=r\cos\theta\) and the vertical leg is \(y-y_1=r\sin\theta\).
+Divide: \(\dfrac{x-x_1}{\cos\theta}=\dfrac{y-y_1}{\sin\theta}=r\).
+For a point on the other side of \(P\) both differences change sign, so \(r\) becomes negative.
 end
 
 Use this form whenever a question speaks of a distance **measured along a line** or "parallel to a line". It gives the distance without finding the point of intersection.
@@ -747,18 +867,25 @@ end
 > Decide on which side of a line a point lies.
 > Find lines and points that are at a given distance.
 
+start: The shortest way to the road
+You stand in a field and want to reach a straight road with the fewest steps. You walk straight towards it, at a right angle. How many steps are they? The equation of the road and your position are enough to tell.
+end
+
 ## The distance of a point from a line
 The distance of a point \(P\) from a line is the length of the perpendicular \(PN\). It is the shortest of all distances from \(P\) to points of the line.
-
-Take the line \(ax+by+c=0\) and the point \(P(x_1,y_1)\). The perpendicular has the direction of \((a,b)\). By the distance form, the point at distance \(r\) from \(P\) in this direction is
-\[\left(x_1+\frac{ar}{\sqrt{a^2+b^2}},\ y_1+\frac{br}{\sqrt{a^2+b^2}}\right).\]
-It is on the line when \(ax_1+by_1+c+r\,\frac{a^2+b^2}{\sqrt{a^2+b^2}}=0\), that is, \(r=-\frac{ax_1+by_1+c}{\sqrt{a^2+b^2}}\).
-
-fig: l9a | \(PN\) is perpendicular to the line, and \(PN\) is the shortest distance.
 
 thm: Distance of a point from a line
 \[d=\frac{|ax_1+by_1+c|}{\sqrt{a^2+b^2}}.\]
 The distance of the origin is \(\frac{|c|}{\sqrt{a^2+b^2}}\).
+end
+
+proof: the distance formula
+fig: l9a | The perpendicular \(PN\)
+The perpendicular to \(ax+by+c=0\) has the direction \((a,b)\), because the slopes \(-\dfrac ab\) and \(\dfrac ba\) have the product \(-1\).
+By the distance form, the point at distance \(r\) from \(P\) in this direction is \(\left(x_1+\dfrac{ar}{\sqrt{a^2+b^2}},\ y_1+\dfrac{br}{\sqrt{a^2+b^2}}\right)\).
+This point is the foot \(N\) when it lies on the line: \(ax_1+by_1+c+r\,\dfrac{a^2+b^2}{\sqrt{a^2+b^2}}=0\).
+So \(r=-\dfrac{ax_1+by_1+c}{\sqrt{a^2+b^2}}\), and the distance is \(d=|r|\).
+**Why it is the shortest:** for any other point \(Q\) of the line, \(PQ\) is the hypotenuse of the right triangle \(PNQ\), so \(PQ>PN\).
 end
 
 trick: Know these numbers
@@ -771,11 +898,16 @@ Let a line have intercepts \(a\) and \(b\). Its distance \(p\) from the origin s
 \[\frac{1}{p^2}=\frac1{a^2}+\frac1{b^2}.\]
 
 ## The distance between parallel lines
-Take any point of the first line and find its distance from the second.
 
 thm: Distance between parallel lines
 The distance between \(ax+by+c_1=0\) and \(ax+by+c_2=0\) is
 \[d=\frac{|c_1-c_2|}{\sqrt{a^2+b^2}}.\]
+end
+
+proof: the distance between parallel lines
+Take any point \((x_1,y_1)\) of the first line. Then \(ax_1+by_1=-c_1\).
+Its distance from the second line is \(\dfrac{|ax_1+by_1+c_2|}{\sqrt{a^2+b^2}}=\dfrac{|c_2-c_1|}{\sqrt{a^2+b^2}}\).
+This does not depend on the point that we chose, as it should be for parallel lines.
 end
 
 note: Make the coefficients equal first
@@ -791,10 +923,16 @@ exq: JM201904102P103 | Lines at a given distance from the origin
 ## Lines through a point at a given distance from another point
 Let a line through \(P\) turn about \(P\). How far can it be from a point \(O\)? In the figure, \(OPN\) is a right triangle with hypotenuse \(OP\), so \(ON\le OP\).
 
-fig: l9b | The distance \(ON\) is never more than \(OP\). It equals \(OP\) for the line perpendicular to \(OP\).
-
 thm: The farthest line through a point
 Among all lines through \(P\), the one farthest from \(O\) is perpendicular to \(OP\), and its distance is \(OP\). So the number of lines through \(P\) at a distance \(d>0\) from \(O\) is two if \(d<OP\), one if \(d=OP\) and none if \(d>OP\).
+end
+
+proof: the farthest line
+fig: l9b | A line that turns about \(P\)
+Let a line through \(P\) be given and let \(N\) be the foot of the perpendicular from \(O\) to it.
+If \(N\neq P\), triangle \(ONP\) has a right angle at \(N\), and \(OP\) is its hypotenuse. So \(ON<OP\).
+If \(N=P\), then \(ON=OP\). This is the line perpendicular to \(OP\), and there is only one.
+For \(d<OP\), the circle with centre \(O\) and radius \(d\) has two tangents through \(P\): these are the two lines. For \(d>OP\) there is none.
 end
 
 exn: BB-17-1-009 | How many lines of a family?
@@ -802,20 +940,29 @@ exn: BB-17-1-009 | How many lines of a family?
 exn: BB-17-1-060 | Two lines at a given distance
 
 ## On which side of a line is a point?
-Put the point in the left side of \(L\equiv ax+by+c=0\) and call the result \(L_1\). The line divides the plane into two halves. The value of \(L\) is positive in one half and negative in the other, because it can change sign only by passing through zero, that is, on the line.
 
-fig: l9c | \(L\) has one sign on each side of the line.
+Put the point in the left side of \(L\equiv ax+by+c=0\) and call the result \(L_P\). It is zero only for points of the line. Its sign tells the side.
 
 thm: Position of two points
 \(P\) and \(Q\) are on the same side of the line \(L=0\) when \(L_P\) and \(L_Q\) have the same sign, and on opposite sides when the signs are opposite. In particular, \(P\) is on the origin side when \(L_P\) has the same sign as \(c\).
 If \(b>0\), then \(L_P>0\) means that \(P\) is **above** the line.
 end
 
+proof: the sign of \(L\)
+fig: l9c | The sign of \(L\) on each side
+Let \(L_P=ax_1+by_1+c\) and \(L_Q=ax_2+by_2+c\). The line divides \(PQ\) in the ratio \(-L_P:L_Q\) (lecture 1).
+If the signs are opposite, the ratio is positive: the line cuts the segment \(PQ\) between \(P\) and \(Q\), so the points are on opposite sides.
+If the signs are the same, the line does not cut the segment, so they are on the same side.
+At the origin \(L=c\). So \(P\) is on the origin side when \(L_P\) and \(c\) have the same sign.
+For \(b>0\), \(L_P>0\) means \(y_1>-\dfrac{ax_1+c}{b}\): \(P\) is higher than the point of the line with the same \(x\).
+end
 
 A point is **inside a triangle** when, for each side, it lies on the same side of it as the opposite vertex. A sketch often decides the signs at once.
 exq: JM20250124215 | A point inside a triangle
 
-fig: l9d | Points \((a,2)\) move on the line \(y=2\). They are inside the triangle between \(Q\) and \(R\).
+Points \((a,2)\) move on the line \(y=2\). They are inside the triangle between \(Q\) and \(R\).
+
+fig: l9d | Points of the line \(y=2\) and the triangle
 
 exq: JM20210804112 | A point inside a triangle
 
@@ -860,18 +1007,25 @@ end
 > Find the least area or intercept sum of a line through a fixed point.
 > Follow a point through reflections, shifts and turns.
 
+start: Where does the ball hit the cushion?
+On a carrom board you want to hit a coin after one bounce from the wall. The trick of good players: aim at the **mirror image** of the coin behind the wall. The same idea explains mirrors, echoes and the shortest path that touches a river.
+end
+
 ## The foot of the perpendicular
-Let \(N(h,k)\) be the foot of the perpendicular from \(P(x_1,y_1)\) to \(ax+by+c=0\). The perpendicular has the direction \((a,b)\), so
-\[\frac{h-x_1}{a}=\frac{k-y_1}{b}=\lambda\ \Rightarrow\ h=x_1+a\lambda,\quad k=y_1+b\lambda.\]
-\(N\) is on the line, so \(a(x_1+a\lambda)+b(y_1+b\lambda)+c=0\). This gives \(\lambda=-\frac{ax_1+by_1+c}{a^2+b^2}\).
 
 The **image** \(P'\) of \(P\) is as far behind the mirror as \(P\) is in front of it. So \(N\) is the midpoint of \(PP'\), and the move from \(P\) to \(P'\) is twice the move from \(P\) to \(N\).
-
-fig: l10a | \(N\) is the foot of the perpendicular and the midpoint of \(PP'\).
 
 thm: Foot and image
 \[\text{Foot: }\ \frac{h-x_1}{a}=\frac{k-y_1}{b}=-\frac{ax_1+by_1+c}{a^2+b^2},\]
 \[\text{Image: }\ \frac{h-x_1}{a}=\frac{k-y_1}{b}=-\frac{2(ax_1+by_1+c)}{a^2+b^2}.\]
+end
+
+proof: the foot and the image
+fig: l10a | The foot \(N\) and the image \(P'\)
+Let \(N(h,k)\) be the foot. \(PN\) has the direction \((a,b)\), so \(h=x_1+a\lambda\) and \(k=y_1+b\lambda\) for some number \(\lambda\).
+\(N\) is on the line: \(a(x_1+a\lambda)+b(y_1+b\lambda)+c=0\), so \(\lambda=-\dfrac{ax_1+by_1+c}{a^2+b^2}\).
+So \(\dfrac{h-x_1}{a}=\dfrac{k-y_1}{b}=\lambda\), which is the first formula.
+The mirror is the perpendicular bisector of \(PP'\), so \(PP'=2\,PN\) in the same direction. Take \(2\lambda\) in place of \(\lambda\) for the image.
 end
 
 trick: One formula for the foot and for the image
@@ -901,18 +1055,18 @@ end
 ## Rays of light
 When light is reflected, the angle of incidence equals the angle of reflection. This means that the reflected ray, produced backwards, passes through the **image** of the starting point.
 
-fig: l10b | The reflected ray \(AQ\) seems to come from \(P'\), the image of \(P\).
+fig: l10b | Reflection of a ray
 
 So join the image \(P'\) to the point \(Q\) that the reflected ray reaches. The line \(P'Q\) cuts the mirror at the point of reflection \(A\).
 
 exq: JM20240409172 | Reflection at the \(x\)-axis
 exq: JM202301291100 | A reflected ray
 
-
 For a ray that meets the \(x\)-axis, the reflected ray has the opposite slope and passes through the same point of the axis. So for the \(x\)-axis simply change \(y\) to \(-y\) in the equation.
 
 ## Shortest path and greatest difference
-Let \(P\) and \(Q\) be on the same side of a line, and let \(A\) be a point of the line. For every \(A\), \(PA+AQ=P'A+AQ\ge P'Q\). Equality holds when \(A\) is on the segment \(P'Q\).
+
+Two villages lie on the same side of a river. Where should one pump stand so that the two pipes together are as short as possible? In mathematics: \(P\) and \(Q\) are on the same side of a line, and \(A\) moves on the line.
 
 thm: Least sum and greatest difference
 For two points \(P,Q\) on the **same side** of a line and \(A\) on the line:
@@ -921,22 +1075,30 @@ For two points \(P,Q\) on the **same side** of a line and \(A\) on the line:
 If the points are on opposite sides, the two methods change places.
 end
 
-fig: l10c | \(PA+AQ=P'A+AQ\), so the path is shortest when \(P',A,Q\) are in one line.
+proof: the least sum and the greatest difference
+fig: l10c | The shortest path by a mirror
+**Least sum.** Let \(P'\) be the image of \(P\) in the line. Every point \(A\) of the line has \(PA=P'A\).
+So \(PA+AQ=P'A+AQ\ge P'Q\), because the straight way is the shortest. Equality holds when \(A\) is on the segment \(P'Q\).
+**Greatest difference.** In triangle \(PAQ\) the difference of two sides is less than the third: \(|PA-AQ|<PQ\).
+Equality holds only when \(P,Q,A\) are in one line with \(A\) outside the segment \(PQ\). This is the point where the line \(PQ\) meets the given line.
+end
 
 exq: JM20210901274 | Shortest path that touches the \(x\)-axis
 
 ## A line through a fixed point: least area and least sum
 Let a line through a fixed point \(F(h,k)\), \(h,k>0\), cut the positive axes at \(A(a,0)\) and \(B(0,b)\). Then \(\frac ha+\frac kb=1\).
 
-**Least area.** The two positive numbers \(\frac ha\) and \(\frac kb\) have the sum 1. By AM \(\ge\) GM, \(\frac12\ge\sqrt{\frac{hk}{ab}}\), so \(ab\ge4hk\) and the area \(\frac12ab\ge2hk\). Equality holds when \(\frac ha=\frac kb=\frac12\), that is, when \(F\) is the midpoint of \(AB\).
-
-**Least sum of intercepts.** \(a+b=(a+b)\left(\frac ha+\frac kb\right)=h+k+\frac{hb}{a}+\frac{ka}{b}\ge h+k+2\sqrt{hk}\).
-
-fig: l10d | The triangle \(OAB\) is smallest when \(F\) is the midpoint of \(AB\).
-
 thm: Line through \((h,k)\) that cuts the positive axes
 - Least area of triangle \(OAB\): \(2hk\), for the line \(\frac xh+\frac yk=2\).
 - Least value of \(OA+OB\): \(\left(\sqrt h+\sqrt k\right)^2\), with \(a=h+\sqrt{hk}\) and \(b=k+\sqrt{hk}\).
+end
+
+proof: the two least values
+fig: l10d | The smallest triangle \(OAB\)
+**Area.** The positive numbers \(\dfrac ha\) and \(\dfrac kb\) have the sum 1. By AM \(\ge\) GM, \(\dfrac12\ge\sqrt{\dfrac{hk}{ab}}\).
+So \(ab\ge4hk\) and the area \(\frac12ab\ge2hk\). Equality holds when \(\dfrac ha=\dfrac kb=\dfrac12\), that is, \(a=2h,\ b=2k\): \(F\) is the midpoint of \(AB\).
+**Sum.** \(a+b=(a+b)\left(\dfrac ha+\dfrac kb\right)=h+k+\dfrac{hb}{a}+\dfrac{ka}{b}\ge h+k+2\sqrt{hk}=\left(\sqrt h+\sqrt k\right)^2\).
+Equality holds when \(\dfrac{hb}{a}=\dfrac{ka}{b}\), that is, \(\dfrac ba=\sqrt{\dfrac kh}\). Then \(a=h+\dfrac{ka}{b}=h+\sqrt{hk}\) and \(b=k+\sqrt{hk}\).
 end
 
 exq: JM20240409171 | Least area with the axes
@@ -983,15 +1145,26 @@ end
 > Write both angle bisectors, and choose the acute one or the one that contains the origin.
 > Use a bisector to find a side of a triangle.
 
-## All lines through the intersection of two lines {star}
-Let \(L_1=0\) and \(L_2=0\) be two lines that meet at \(P\). Look at the equation \(L_1+\lambda L_2=0\). It is of the first degree, so it is a line. At \(P\) both \(L_1\) and \(L_2\) are zero, so \(P\) satisfies it for every \(\lambda\).
+start: Three roads, one junction
+Town planners like three roads to meet in one junction. If the roads are given by equations, how do you check this without a map? And how do you describe all roads through a junction you have not even located?
+end
 
-fig: l13a | Each value of \(\lambda\) gives one line through \(P\).
+## All lines through the intersection of two lines {star}
+
+Two lines fix a point \(P\). Infinitely many other lines pass through \(P\), and one short equation describes them all.
 
 thm: Family of lines
 Every line through the intersection of \(L_1=0\) and \(L_2=0\), except \(L_2=0\) itself, is
 \[L_1+\lambda L_2=0\]
 for one value of \(\lambda\). One more condition fixes \(\lambda\).
+end
+
+proof: \(L_1+\lambda L_2=0\) gives these lines
+fig: l13a | A family of lines through \(P\)
+Let \(L_1=0\) and \(L_2=0\) meet at \(P\). The equation \(L_1+\lambda L_2=0\) is of the first degree, so it is a line.
+At \(P\) both \(L_1\) and \(L_2\) are zero. So \(P\) lies on this line for every \(\lambda\).
+Conversely, take a line through \(P\) other than \(L_2=0\), and a second point \(Q\) on it. Then \(L_2(Q)\neq0\), and \(\lambda=-\dfrac{L_1(Q)}{L_2(Q)}\) makes the equation true at \(Q\) as well.
+The two lines share \(P\) and \(Q\), so they are the same line.
 end
 
 The advantage is that you do not have to find \(P\).
@@ -1004,6 +1177,12 @@ Three lines are **concurrent** if they pass through one point. Find the intersec
 thm: Condition for concurrency
 If the lines \(a_ix+b_iy+c_i=0\) \((i=1,2,3)\) are concurrent, then
 \[\begin{vmatrix}a_1&b_1&c_1\\a_2&b_2&c_2\\a_3&b_3&c_3\end{vmatrix}=0.\]
+end
+
+proof: the determinant is zero
+Let \((p,q)\) be the common point. Then \(a_ip+b_iq+c_i=0\) for \(i=1,2,3\).
+Change the third column: add \(p\) times the first column and \(q\) times the second column. The determinant does not change.
+The third column becomes \(a_ip+b_iq+c_i=0\) in every row. A determinant with a zero column is zero.
 end
 
 note: The determinant can be zero without a common point
@@ -1041,7 +1220,8 @@ exq: NDA20210418059 | Coefficients in A.P.
 exq: JM20210224188 | A condition on the intercepts gives a fixed point
 
 ## The bisectors of the angles between two lines {star}
-A point is on a bisector of the angle between two lines exactly when it is at **equal distances** from both lines. This gives both bisectors at once.
+
+Two roads cross. All points that are equally far from both roads form two new lines.
 
 thm: Angle bisectors
 The bisectors of the angles between \(a_1x+b_1y+c_1=0\) and \(a_2x+b_2y+c_2=0\) are
@@ -1049,7 +1229,13 @@ The bisectors of the angles between \(a_1x+b_1y+c_1=0\) and \(a_2x+b_2y+c_2=0\) 
 They are perpendicular to each other.
 end
 
-fig: l13b | The two bisectors are perpendicular. A point of a bisector is at equal distances from both lines.
+proof: the two bisectors
+fig: l13b | The two angle bisectors
+A point \(P(x,y)\) is on a bisector exactly when its distances from the two lines are equal: if \(M,N\) are the feet of the perpendiculars and \(O\) is the intersection, the right triangles \(OMP\) and \(ONP\) have the same hypotenuse and \(PM=PN\), so their angles at \(O\) are equal.
+Write the distances: \(\dfrac{|a_1x+b_1y+c_1|}{\sqrt{a_1^2+b_1^2}}=\dfrac{|a_2x+b_2y+c_2|}{\sqrt{a_2^2+b_2^2}}\).
+\(|u|=|v|\) means \(u=\pm v\). The two signs give the two bisectors.
+**Perpendicular:** the two angles at \(O\) add up to \(180^\circ\), so their halves add up to \(90^\circ\).
+end
 
 Now we must know which sign gives which bisector. First write both equations with **positive constants** \(c_1,c_2\).
 
@@ -1072,7 +1258,9 @@ end
 ## A bisector is a mirror
 The two sides of an angle are images of each other in its bisector. So if a bisector through \(B\) is known, the image of \(A\) in it lies on the line \(BC\). This is the key to questions that give bisectors and ask for a side.
 
-fig: l13c | The image of \(A\) in the bisector of \(B\), and its image in the bisector of \(C\), both lie on \(BC\).
+The image of \(A\) in the bisector of \(B\), and its image in the bisector of \(C\), both lie on \(BC\).
+
+fig: l13c | Images of \(A\) in two bisectors
 
 exq: JM20240129183 | A bisector as a mirror
 

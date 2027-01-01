@@ -20,12 +20,14 @@ part: 14-14 | Solids | Tetrahedron, cube and sphere. Here lines and planes come 
 > Divide a segment in a given ratio and find the ratio.
 > Use the centroid and the angle bisector in a triangle.
 
+start: How does a drone find its place?
+On a map two numbers are enough. A drone also needs its height. So three numbers fix its place: how far east, how far north, how high. With three numbers for each of two drones we can find the distance between them.
+end
+
 ## Coordinates in space
 Take three lines \(OX,OY,OZ\) through one point \(O\), each at right angles to the other two. They are the coordinate axes. Two axes together give a coordinate plane: the \(xy\)-plane, the \(yz\)-plane and the \(zx\)-plane.
 
 A point \(P(x,y,z)\) is reached from \(O\) in three steps: \(x\) along the \(x\)-axis, \(y\) parallel to the \(y\)-axis, \(z\) parallel to the \(z\)-axis.
-
-fig: l1a | The point \(P(3,4,5)\). Its foot in the \(xy\)-plane is \((3,4,0)\).
 
 The three coordinate planes cut the space into 8 parts, the **octants**. In the first octant all three coordinates are positive.
 
@@ -38,16 +40,32 @@ thm: Distances of \(P(x,y,z)\) from the planes and the axes
 - From the \(x\)-, \(y\)- and \(z\)-axes: \(\sqrt{y^2+z^2}\), \(\sqrt{z^2+x^2}\) and \(\sqrt{x^2+y^2}\).
 end
 
+proof: the six distances
+fig: l1a | The point \(P(3,4,5)\)
+The foot of the perpendicular from \(P(x,y,z)\) to the \(xy\)-plane is \((x,y,0)\). So the distance is the length of the last step, \(|z|\). The other two planes work in the same way.
+The foot of the perpendicular to the \(x\)-axis is \(A(x,0,0)\).
+From \(A\) go \(|y|\) parallel to the \(y\)-axis and then \(|z|\) parallel to the \(z\)-axis to reach \(P\). These two steps are perpendicular.
+By Pythagoras \(AP=\sqrt{y^2+z^2}\). In the same way for the other axes.
+end
+
 note: A common mistake
 The distance from the \(x\)-axis is not \(|x|\). The number \(|x|\) is the distance from the \(yz\)-plane. For the distance from an axis leave out the coordinate of that axis.
 end
 
 ## The distance formula
-Take \(P(x_1,y_1,z_1)\) and \(Q(x_2,y_2,z_2)\). They are opposite corners of a box with the edges \(|x_2-x_1|\), \(|y_2-y_1|\), \(|z_2-z_1|\) parallel to the axes. Use Pythagoras first in the base of the box, then with the height.
+
+In a plane we used one right triangle. In space we need two of them, one after the other.
 
 thm: Distance between two points
 \[PQ=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2+(z_2-z_1)^2}\]
 The distance of \((x,y,z)\) from the origin is \(\sqrt{x^2+y^2+z^2}\).
+end
+
+proof: the distance formula
+\(P\) and \(Q\) are opposite corners of a box whose edges are parallel to the axes. The edges are \(|x_2-x_1|\), \(|y_2-y_1|\), \(|z_2-z_1|\).
+The diagonal \(d_1\) of the base: \(d_1^2=(x_2-x_1)^2+(y_2-y_1)^2\).
+The height of the box is perpendicular to the base, so \(d_1\), the height and \(PQ\) form a right triangle: \(PQ^2=d_1^2+(z_2-z_1)^2\).
+Put in \(d_1^2\) and take the positive root.
 end
 
 When a point is equally far from two others, write the **squares** of the distances. The terms \(x^2,y^2,z^2\) cancel and only a linear equation is left.
@@ -57,7 +75,8 @@ exq: JM20250128101 | A point equally far from three points
 exq: JA202400001TG041 | Differences of squares of distances
 
 ## The section formula
-Let \(R\) divide the segment from \(P(x_1,y_1,z_1)\) to \(Q(x_2,y_2,z_2)\) in the ratio \(m:n\). Then \(n\,\overrightarrow{PR}=m\,\overrightarrow{RQ}\). Solve this for the position vector of \(R\).
+
+Let \(R\) divide the segment from \(P(x_1,y_1,z_1)\) to \(Q(x_2,y_2,z_2)\) in the ratio \(m:n\).
 
 thm: Section formula
 - Internal division: \(R=\left(\dfrac{mx_2+nx_1}{m+n},\dfrac{my_2+ny_1}{m+n},\dfrac{mz_2+nz_1}{m+n}\right)\).
@@ -65,7 +84,14 @@ thm: Section formula
 - Midpoint: \(\left(\dfrac{x_1+x_2}2,\dfrac{y_1+y_2}2,\dfrac{z_1+z_2}2\right)\).
 end
 
-fig: l1b | \(R\) divides \(PQ\) in the ratio \(m:n\). The number \(m\) belongs to the side of \(P\), but it multiplies the coordinates of \(Q\).
+proof: the position vector of \(R\)
+fig: l1b | \(R\) divides \(PQ\) in the ratio \(m:n\)
+Let \(\vec p,\vec q,\vec r\) be the position vectors of \(P,Q,R\). \(PR:RQ=m:n\) means \(n\,\overrightarrow{PR}=m\,\overrightarrow{RQ}\).
+So \(n(\vec r-\vec p)=m(\vec q-\vec r)\), that is, \((m+n)\vec r=m\vec q+n\vec p\).
+\(\vec r=\dfrac{m\vec q+n\vec p}{m+n}\). Write this for each of the three coordinates.
+Notice: \(m\) belongs to the side of \(P\), but it multiplies the coordinates of \(Q\).
+For external division \(\overrightarrow{RQ}\) has the opposite direction, so \(n\) changes its sign. For \(m=n\) we get the midpoint.
+end
 
 If the ratio is not known, call it \(\lambda:1\). One coordinate of \(R\) is enough to find \(\lambda\). A positive \(\lambda\) means internal division, a negative one external division.
 
@@ -88,7 +114,13 @@ thm: Centroid and angle bisector
 - Four points \(A,B,C,D\) in this order are the corners of a parallelogram when \(\vec a+\vec c=\vec b+\vec d\).
 end
 
-fig: l1c | The bisector of the angle at \(O\) divides the opposite side in the ratio of the two other sides.
+proof: the three facts
+fig: l1c | The bisector of the angle at \(O\)
+**Centroid.** The midpoint of \(BC\) is \(\dfrac{\vec b+\vec c}2\). The point that divides the median in the ratio \(2:1\) is \(\dfrac{2\cdot\frac{\vec b+\vec c}2+\vec a}{3}=\dfrac{\vec a+\vec b+\vec c}3\). It is the same for all three medians.
+**Bisector.** Let \(AD\) bisect the angle \(A\). The triangles \(ABD\) and \(ACD\) have the same height from \(A\), so their areas are in the ratio \(BD:DC\).
+The areas are also \(\frac12AB\cdot AD\sin\frac A2\) and \(\frac12AC\cdot AD\sin\frac A2\), in the ratio \(AB:AC\). So \(BD:DC=AB:AC\).
+**Parallelogram.** \(\overrightarrow{AB}=\overrightarrow{DC}\) means \(\vec b-\vec a=\vec c-\vec d\), that is, \(\vec a+\vec c=\vec b+\vec d\).
+end
 
 So for a bisector first find the two lengths, then use the section formula.
 
@@ -148,6 +180,10 @@ end
 > Find a direction at right angles to two given ones.
 > Work with direction cosines that are given by two equations.
 
+start: Point at a star
+Stretch your arm towards a star. How can you tell a friend the direction in numbers? Give the three angles that your arm makes with three perpendicular lines. But be careful: you cannot choose all three angles freely.
+end
+
 ## Direction cosines
 Let a line make the angles \(\alpha,\beta,\gamma\) with the positive directions of the \(x\)-, \(y\)- and \(z\)-axis. A line that does not pass through the origin is first moved parallel to itself.
 
@@ -155,13 +191,17 @@ def: Direction cosines
 The numbers \(l=\cos\alpha,\ m=\cos\beta,\ n=\cos\gamma\) are the **direction cosines** of the line. A line has two directions, so \(-l,-m,-n\) are also direction cosines of it.
 end
 
-fig: l3a | The angles of a direction with the three axes.
-
-Take the point \(P\) of the line through \(O\) with \(OP=1\). Then \(P\) is \((\cos\alpha,\cos\beta,\cos\gamma)\), and \(OP^2=1\).
+fig: l3a | The three angles of a direction
 
 thm: The basic relation
 \[l^2+m^2+n^2=1,\qquad \cos^2\alpha+\cos^2\beta+\cos^2\gamma=1,\qquad \sin^2\alpha+\sin^2\beta+\sin^2\gamma=2.\]
 So \(l\hat i+m\hat j+n\hat k\) is the unit vector along the line.
+end
+
+proof: \(l^2+m^2+n^2=1\)
+Take the point \(P\) of the line through \(O\) with \(OP=1\). The projection of \(OP\) on the \(x\)-axis is \(1\cdot\cos\alpha\). So \(P\) is \((\cos\alpha,\cos\beta,\cos\gamma)\).
+\(OP^2=1\) gives \(\cos^2\alpha+\cos^2\beta+\cos^2\gamma=1\).
+Put \(\cos^2=1-\sin^2\): \(3-(\sin^2\alpha+\sin^2\beta+\sin^2\gamma)=1\). So the sum of the squares of the sines is 2.
 end
 
 The three angles are not free. For example, no line makes \(30^\circ\) with two axes, because \(\frac34+\frac34>1\).
@@ -174,6 +214,12 @@ Any three numbers \(a,b,c\) that are proportional to \(l,m,n\) are **direction r
 thm: From ratios to cosines
 \[l=\pm\frac a{\sqrt{a^2+b^2+c^2}},\quad m=\pm\frac b{\sqrt{a^2+b^2+c^2}},\quad n=\pm\frac c{\sqrt{a^2+b^2+c^2}}\]
 with the same sign everywhere.
+end
+
+proof: dividing by the length
+\(a=kl,\ b=km,\ c=kn\) for some number \(k\neq0\).
+So \(a^2+b^2+c^2=k^2(l^2+m^2+n^2)=k^2\), and \(k=\pm\sqrt{a^2+b^2+c^2}\).
+\(l=\dfrac ak\), \(m=\dfrac bk\), \(n=\dfrac ck\) with the same \(k\). The two signs belong to the two directions of the line.
 end
 
 - Direction cosines are fixed except for the sign. Direction ratios may be multiplied by any number that is not zero.
@@ -193,6 +239,13 @@ thm: Angle between lines with the directions \((a_1,b_1,c_1)\) and \((a_2,b_2,c_
 - Parallel: \(\dfrac{a_1}{a_2}=\dfrac{b_1}{b_2}=\dfrac{c_1}{c_2}\).
 end
 
+proof: the formula for \(\cos\theta\)
+Let \(\vec b_1=(a_1,b_1,c_1)\) and \(\vec b_2=(a_2,b_2,c_2)\). Their dot product is \(\vec b_1\cdot\vec b_2=|\vec b_1||\vec b_2|\cos\varphi\), where \(\varphi\) is the angle between the vectors.
+So \(\cos\varphi=\dfrac{a_1a_2+b_1b_2+c_1c_2}{|\vec b_1||\vec b_2|}\).
+Lines have no arrow. Their acute angle is \(\varphi\) or \(180^\circ-\varphi\), and the cosines differ only in sign. So we take the absolute value.
+\(\cos\theta=0\) gives the condition for perpendicular lines. Parallel lines have proportional directions.
+end
+
 exq: JM20240405175 | Standard form first, then the right angle
 
 For the angle of a triangle take the two vectors that start at that corner. Then do not use the absolute value, because the angle can be obtuse.
@@ -200,7 +253,7 @@ For the angle of a triangle take the two vectors that start at that corner. Then
 ## A direction at right angles to two lines
 The cross product \(\vec b_1\times\vec b_2\) is at right angles to both \(\vec b_1\) and \(\vec b_2\). This is the most useful step of the whole chapter.
 
-fig: l3b | \(\vec b_1\times\vec b_2\) is perpendicular to both directions.
+fig: l3b | The direction \(\vec b_1\times\vec b_2\)
 
 \[\vec b_1\times\vec b_2=\begin{vmatrix}\hat i&\hat j&\hat k\\a_1&b_1&c_1\\a_2&b_2&c_2\end{vmatrix}\]
 
@@ -215,7 +268,15 @@ thm: Projections on the axes
 If the projections of a segment on the axes are \(p,q,r\), then its length is \(\sqrt{p^2+q^2+r^2}\), and its direction ratios are \(\pm p,\pm q,\pm r\).
 end
 
-fig: l3c | The projection \(P'Q'\) of a segment \(PQ\) on a line.
+proof: the length from the projections
+Let \(\overrightarrow{PQ}=u\hat i+v\hat j+w\hat k\). Its projections on the axes are \(|u|=p,\ |v|=q,\ |w|=r\).
+So \(PQ=\sqrt{u^2+v^2+w^2}=\sqrt{p^2+q^2+r^2}\).
+The direction ratios are \(u,v,w\), that is, \(\pm p,\pm q,\pm r\). The projections alone do not tell the signs.
+end
+
+The projection \(P'Q'\) of a segment \(PQ\) on a line.
+
+fig: l3c | The projection \(P'Q'\)
 
 exn: AL-12M23-DY2-2 | Projections on the axes
 
@@ -238,7 +299,9 @@ end
 ## The bisector of the angle between two lines
 Let \(\hat u\) and \(\hat v\) be **unit** vectors along two lines that meet. Then \(\hat u+\hat v\) and \(\hat u-\hat v\) are along the two bisectors, and they are at right angles to each other. If \(\hat u\cdot\hat v>0\), then \(\hat u+\hat v\) bisects the acute angle.
 
-fig: l3d | Unit vectors make a rhombus. Its diagonals are the two bisectors.
+Unit vectors make a rhombus. Its diagonals are the two bisectors.
+
+fig: l3d | Unit vectors make a rhombus
 
 exq: JA202000001TG045 | The line that bisects the acute angle
 
@@ -273,15 +336,27 @@ end
 > Find points of a line at a given distance.
 > Find a line that is perpendicular to two given lines.
 
-## A point and a direction
-A line is fixed by one point \(A\) and one direction \(\vec b\). A point \(R\) is on the line when \(\overrightarrow{AR}\) is a multiple of \(\vec b\), that is, \(\vec r-\vec a=\lambda\vec b\).
+start: A laser beam
+A laser pointer sends light from one point in one direction. These two facts fix the whole beam. Where is the light after 1 unit, after 2 units, after \(\lambda\) units? That question is already the equation of a line.
+end
 
-fig: l4a | Every value of \(\lambda\) gives one point of the line.
+## A point and a direction
+
+A line is fixed by one point \(A\) and one direction \(\vec b\).
 
 thm: Equation of a line through \(A(x_1,y_1,z_1)\) with the direction \((a,b,c)\)
 - Vector form: \(\vec r=\vec a+\lambda\vec b\).
 - Symmetric form: \(\dfrac{x-x_1}a=\dfrac{y-y_1}b=\dfrac{z-z_1}c\).
 - Through two points \(A\) and \(B\): \(\vec r=\vec a+\lambda(\vec b-\vec a)\), so the direction is \((x_2-x_1,y_2-y_1,z_2-z_1)\).
+end
+
+proof: the three forms
+fig: l4a | A point and a direction
+Let \(R\) be any point of the line, with the position vector \(\vec r\). \(\overrightarrow{AR}=\vec r-\vec a\) is parallel to \(\vec b\).
+So \(\vec r-\vec a=\lambda\vec b\) for some number \(\lambda\), that is, \(\vec r=\vec a+\lambda\vec b\). Conversely, every \(\lambda\) gives a point of the line.
+Compare the coordinates: \(x=x_1+a\lambda,\ y=y_1+b\lambda,\ z=z_1+c\lambda\).
+Solve each for \(\lambda\) and put the three values equal: this is the symmetric form.
+If two points \(A,B\) are given, \(\overrightarrow{AB}=\vec b-\vec a\) is a direction of the line.
 end
 
 - One line has many equations. You may take any other point of the line and any multiple of the direction.
@@ -304,7 +379,9 @@ The distance from \(A\) to the point with the parameter \(\lambda\) is \(|\lambd
 Look at the length of the direction first. For \((6,2,3)\) it is 7, and a distance of 21 is just three steps.
 end
 
-fig: l4b | The two points of a line at the distance \(d\) from \(A\).
+The two points of a line at the distance \(d\) from \(A\).
+
+fig: l4b | Two points at the distance \(d\)
 
 exq: JM20240131274 | A point 21 units away
 
@@ -319,7 +396,7 @@ end
 ## A line perpendicular to two lines
 If a line is perpendicular to the directions \(\vec b_1\) and \(\vec b_2\), its direction is \(\vec b_1\times\vec b_2\). With a point of the line the equation is complete.
 
-fig: l4c | The line through \(P\) with the direction \(\vec b_1\times\vec b_2\).
+fig: l4c | A line perpendicular to two directions
 
 exq: JM20250407210 | Compare the direction and one point
 
@@ -384,10 +461,14 @@ end
 > Use the determinant condition for coplanar lines.
 > Find a line that meets two given lines.
 
+start: A flyover and the road below
+Two roads cross on the map, but cars never crash, because one road is a flyover. In a plane two lines meet or are parallel. In space there is a third case. How do you see it from the equations?
+end
+
 ## Three positions of two lines
 In a plane two different lines are parallel or they meet. In space there is a third case.
 
-fig: l5a | Parallel, intersecting and skew lines. Skew lines do not lie in one plane.
+fig: l5a | Parallel, intersecting and skew lines
 
 def: Skew lines
 Two lines that are not parallel and do not meet are **skew**. No plane contains both of them.
@@ -412,10 +493,18 @@ end
 exq: JM20260124113 | The point of intersection, then lengths
 
 ## The condition for coplanar lines
-Two lines that are not parallel lie in one plane exactly when the vector from a point of the first to a point of the second lies in the plane of the two directions. So the box on these three vectors has no volume.
+
+Two lines that are not parallel lie in one plane exactly when they meet. We can test this without finding the meeting point.
 
 thm: Coplanar lines
 \[\begin{vmatrix}x_2-x_1&y_2-y_1&z_2-z_1\\a_1&b_1&c_1\\a_2&b_2&c_2\end{vmatrix}=0\]
+end
+
+proof: the determinant is zero
+Let \(A_1\) and \(A_2\) be points of the two lines, and \(\vec b_1,\vec b_2\) their directions (not parallel).
+Both lines lie in one plane exactly when \(\overrightarrow{A_1A_2}\) lies in the plane of \(\vec b_1\) and \(\vec b_2\).
+Three vectors lie in one plane exactly when the box on them has no volume: \(\overrightarrow{A_1A_2}\cdot(\vec b_1\times\vec b_2)=0\).
+Written with coordinates, this scalar triple product is the determinant.
 end
 
 - If a constant is missing in the equations, this determinant gives an equation for it.
@@ -432,7 +521,7 @@ Let \(P\) be the general point of the first line and \(Q\) the general point of 
 - **It passes through a given point \(A\).** Then \(\overrightarrow{AP}\) and \(\overrightarrow{AQ}\) are proportional.
 - **It is perpendicular to both lines.** This is the line of the shortest distance, see the next lecture.
 
-fig: l5b | The line \(PQ\) meets both given lines.
+fig: l5b | A line that meets two lines
 
 exq: JM20260121212 | The direction is given
 
@@ -480,16 +569,26 @@ end
 > Find the line of the shortest distance and its two end points.
 > Use the shortest distance in a cube and in a box.
 
+start: The shortest pipe between two pipes
+Two straight pipes run through a factory in different directions. A plumber wants to join them with the shortest piece of pipe. How long is it, and at which angle does it meet the two pipes?
+end
+
 ## The common perpendicular
-Take two skew lines. Move a point \(P\) on the first one and a point \(Q\) on the second one. \(PQ\) is as short as possible when it is perpendicular to **both** lines. If it were not perpendicular to one of them, moving the end point on that line would make it shorter.
 
-fig: l6a | The common perpendicular \(PQ\) of two skew lines.
-
-So \(PQ\) has the direction \(\vec b_1\times\vec b_2\). Its length is the projection of any segment \(AB\) from one line to the other on this direction.
+Take two skew lines. Move a point \(P\) on the first and a point \(Q\) on the second. When is \(PQ\) shortest?
 
 thm: Shortest distance between \(\vec r=\vec a_1+\lambda\vec b_1\) and \(\vec r=\vec a_2+\mu\vec b_2\)
 \[d=\frac{\left|(\vec a_2-\vec a_1)\cdot(\vec b_1\times\vec b_2)\right|}{|\vec b_1\times\vec b_2|}\]
 The lines meet exactly when \(d=0\).
+end
+
+proof: the formula for \(d\)
+fig: l6a | The common perpendicular \(PQ\)
+Move \(P\) on the first line and \(Q\) on the second one until \(PQ\) is as short as possible. If \(PQ\) were not perpendicular to one of the lines, moving its end on that line would make it shorter.
+So \(PQ\) is perpendicular to both lines, and its direction is \(\vec b_1\times\vec b_2\). Let \(\hat n\) be the unit vector of this direction.
+Let \(A\) and \(B\) be the points \(\vec a_1\) and \(\vec a_2\). Then \(\overrightarrow{AB}=\overrightarrow{AP}+\overrightarrow{PQ}+\overrightarrow{QB}\).
+Take the dot product with \(\hat n\). \(\overrightarrow{AP}\) and \(\overrightarrow{QB}\) lie along the lines, so they give 0: \(\overrightarrow{AB}\cdot\hat n=\overrightarrow{PQ}\cdot\hat n=\pm PQ\).
+So \(d=|(\vec a_2-\vec a_1)\cdot\hat n|\) with \(\hat n=\dfrac{\vec b_1\times\vec b_2}{|\vec b_1\times\vec b_2|}\).
 end
 
 Work in this order: read \(\vec a_1,\vec b_1,\vec a_2,\vec b_2\) from the standard form, find \(\vec b_1\times\vec b_2\), its length, then the dot product.
@@ -506,12 +605,18 @@ If \(d\) is given, the formula has an absolute value. So there are usually **two
 exq: JM20240127184 | Two values of \(\lambda\)
 
 ## Parallel lines
-If \(\vec b_1\) and \(\vec b_2\) are parallel, then \(\vec b_1\times\vec b_2=\vec 0\) and the formula above cannot be used. The distance is the height of the triangle with the base along \(\vec b\).
 
-fig: l6b | Two parallel lines. The height is \(|\overrightarrow{AB}|\sin\theta\).
+If \(\vec b_1\) and \(\vec b_2\) are parallel, then \(\vec b_1\times\vec b_2=\vec 0\) and the formula above cannot be used. We need another one.
 
 thm: Distance between parallel lines
 \[d=\frac{\left|(\vec a_2-\vec a_1)\times\vec b\right|}{|\vec b|}\]
+end
+
+proof: the distance between parallel lines
+fig: l6b | Two parallel lines
+Let \(A\) and \(B\) be the points \(\vec a_1\) and \(\vec a_2\), and \(\theta\) the angle between \(\overrightarrow{AB}\) and \(\vec b\).
+The distance is the height \(d=AB\sin\theta\).
+\(|\overrightarrow{AB}\times\vec b|=AB\,|\vec b|\sin\theta=d\,|\vec b|\). Divide by \(|\vec b|\).
 end
 
 exq: JM20240408289 | First look at the directions
@@ -534,7 +639,9 @@ end
 ## Cube and box
 Put one corner at the origin and the edges along the axes. Then every edge, face diagonal and body diagonal has a simple direction.
 
-fig: l6c | A unit cube: a face diagonal and a body diagonal that do not meet.
+A unit cube: a face diagonal and a body diagonal that do not meet.
+
+fig: l6c | Two diagonals of a cube
 
 exq: JA202300001AOD006 | Diagonals of a cube
 
@@ -578,18 +685,25 @@ end
 > Tell the perpendicular distance from the distance along a given direction.
 > Work backwards from a given distance.
 
+start: How far is the kite from the wire?
+A kite flies near a straight electric wire. What counts for safety is the shortest distance between the kite and the wire. We know the position of the kite, one pole and the direction of the wire.
+end
+
 ## The formula
-Let the line pass through \(A\) with the direction \(\vec b\), and let \(P\) be a point outside. Let \(\theta\) be the angle between \(\overrightarrow{AP}\) and the line. The perpendicular distance is \(AP\sin\theta\).
 
-fig: l8a | The distance \(PM=AP\sin\theta\).
-
-Now \(|\overrightarrow{AP}\times\vec b|=AP\cdot|\vec b|\sin\theta\). Divide by \(|\vec b|\).
+Let the line pass through \(A\) with the direction \(\vec b\), and let \(P\) be a point outside.
 
 thm: Distance of a point \(P\) from the line through \(A\) with the direction \(\vec b\)
 \[d=\frac{|\overrightarrow{AP}\times\vec b|}{|\vec b|},\qquad d^2=AP^2-\left(\frac{\overrightarrow{AP}\cdot\vec b}{|\vec b|}\right)^2.\]
 end
 
-The second form is Pythagoras in the triangle \(AMP\): \(AM\) is the projection of \(AP\) on the line. It needs only one dot product, so it is often faster.
+proof: both forms
+fig: l8a | The distance \(PM\)
+Let \(M\) be the foot of the perpendicular from \(P\), and \(\theta\) the angle between \(\overrightarrow{AP}\) and the line. In the right triangle \(AMP\), \(d=PM=AP\sin\theta\).
+\(|\overrightarrow{AP}\times\vec b|=AP\,|\vec b|\sin\theta=d\,|\vec b|\). Divide by \(|\vec b|\): the first form.
+\(AM\) is the projection of \(\overrightarrow{AP}\) on the line: \(AM=\dfrac{|\overrightarrow{AP}\cdot\vec b|}{|\vec b|}\).
+Pythagoras: \(d^2=AP^2-AM^2\): the second form. It needs only one dot product, so it is often faster.
+end
 
 exq: JM20260405113 | The basic question
 
@@ -605,7 +719,9 @@ exq: JM20240129182 | First the line, then the distance
 ## Distance along a given direction
 "The distance of \(P\) from the line \(L\) **along** the line \(M\)" is not the perpendicular distance. Go from \(P\) in the direction of \(M\) until you reach \(L\) in a point \(Q\). The answer is \(PQ\).
 
-fig: l8b | \(PQ\) is measured in the direction of \(M\). It is longer than the perpendicular \(PN\).
+\(PQ\) is measured in the direction of \(M\). It is longer than the perpendicular \(PN\).
+
+fig: l8b | A distance in a given direction
 
 1. Take the line through \(P\) with the direction \(\vec m\): \(Q=\vec p+r\,\vec m\).
 2. Put \(Q\) into the equation of \(L\) and find \(r\).
@@ -671,10 +787,14 @@ end
 > Use foot and image to find missing constants.
 > Combine the foot with lengths on the line.
 
+start: The shadow on a pole
+Light falls on a pole at a right angle and shows the point of the pole that is nearest to you. This point is the foot. Go the same distance again behind the pole, and you are at your image.
+end
+
 ## The foot of the perpendicular
 Let the line pass through \(A\) with the direction \(\vec b\). The foot \(M\) from \(P\) is the point of the line with \(\overrightarrow{PM}\perp\vec b\).
 
-fig: l9a | The foot \(M\) and the image \(Q\) of \(P\).
+fig: l9a | The foot \(M\) and the image \(Q\)
 
 1. Write the general point \(M=\vec a+\lambda\vec b\).
 2. Find \(\overrightarrow{PM}\) and put \(\overrightarrow{PM}\cdot\vec b=0\). This is one linear equation for \(\lambda\).
@@ -684,15 +804,27 @@ thm: The parameter of the foot
 \[\lambda=\frac{\overrightarrow{AP}\cdot\vec b}{|\vec b|^2},\qquad M=\vec a+\lambda\vec b.\]
 end
 
+proof: \(\lambda=\dfrac{\overrightarrow{AP}\cdot\vec b}{|\vec b|^2}\)
+\(M=\vec a+\lambda\vec b\), so \(\overrightarrow{AM}=\lambda\vec b\) and \(\overrightarrow{PM}=\overrightarrow{AM}-\overrightarrow{AP}=\lambda\vec b-\overrightarrow{AP}\).
+\(\overrightarrow{PM}\cdot\vec b=0\) gives \(\lambda|\vec b|^2-\overrightarrow{AP}\cdot\vec b=0\).
+Solve for \(\lambda\).
+end
+
 This is the projection of \(\overrightarrow{AP}\) on the line. If you remember it, step 2 takes one line.
 
 exq: JM20260121114 | The foot, then a projection
 
 ## The image
-The image \(Q\) of \(P\) in the line lies on the ray \(PM\), as far behind the line as \(P\) is in front of it. So \(M\) is the midpoint of \(PQ\).
+
+A mirror keeps distances. Once the foot is known, the image is one step away.
 
 thm: Image of \(P\) in a line
 \[Q=2M-P.\]
+end
+
+proof: \(Q=2M-P\)
+The image \(Q\) is as far behind the line as \(P\) is in front of it, on the line \(PM\). So \(M\) is the midpoint of \(PQ\).
+\(M=\dfrac{P+Q}2\), so \(Q=2M-P\).
 end
 
 - \(PQ\) is perpendicular to the line, and the midpoint of \(PQ\) lies on the line. **These two facts** solve every question with an unknown constant.
@@ -710,7 +842,7 @@ end
 Lengths on the line are easy to measure from \(M\). If \(R\) is a point of the line, then
 \[PR^2=PM^2+MR^2,\qquad MR=|\lambda_R-\lambda_M|\,|\vec b|.\]
 
-fig: l9b | The right-angled triangle \(PMR\).
+fig: l9b | The right triangle \(PMR\)
 
 exq: JA20260517207 | A ratio on the line
 
@@ -761,10 +893,13 @@ end
 > Find the area of a triangle whose sides lie on three lines.
 > Split a quadrilateral or use its diagonals.
 
-## The cross product gives the area
-Two sides \(\vec u,\vec v\) that start at one corner make a parallelogram with the area \(|\vec u||\vec v|\sin\theta=|\vec u\times\vec v|\). The triangle is half of it.
+start: How much cloth for a tent?
+The side of a tent is a triangle that stands slanting in space. No side of it is horizontal. You know the three corners. How much cloth do you need? One cross product gives the answer.
+end
 
-fig: l10a | The parallelogram on \(\vec u\) and \(\vec v\), and half of it.
+## The cross product gives the area
+
+Two sides \(\vec u,\vec v\) that start at one corner make a parallelogram, and half of it is a triangle.
 
 thm: Areas
 - Triangle \(ABC\): \(\frac12|\overrightarrow{AB}\times\overrightarrow{AC}|\).
@@ -772,12 +907,20 @@ thm: Areas
 - Any plane quadrilateral with the diagonals \(\vec d_1,\vec d_2\): \(\frac12|\vec d_1\times\vec d_2|\).
 end
 
+proof: the three areas
+fig: l10a | A parallelogram and half of it
+Let \(\theta\) be the angle between the sides \(\vec u\) and \(\vec v\). The height of the parallelogram on \(\vec u\) is \(|\vec v|\sin\theta\). Its area is \(|\vec u||\vec v|\sin\theta=|\vec u\times\vec v|\).
+A diagonal divides the parallelogram into two equal triangles. So the triangle \(ABC\) has half of this area.
+**Diagonals.** Let the diagonals \(AC=\vec d_1\) and \(BD=\vec d_2\) meet at the angle \(\varphi\). The triangles \(ABC\) and \(ADC\) have the base \(AC\), and their heights together are \(BD\sin\varphi\).
+So the area is \(\frac12\,AC\cdot BD\sin\varphi=\frac12|\vec d_1\times\vec d_2|\).
+end
+
 exn: AL-12M23-DY10-2 | Three given corners
 
 ## Base on a line
 Often two corners \(B,C\) lie on a given line and only the length \(BC\) is known. You need not find \(B\) and \(C\). The height is the distance of \(A\) from the line.
 
-fig: l10b | Height \(=\) distance of \(A\) from the line.
+fig: l10b | A triangle with its base on a line
 
 \[\text{Area}=\frac12\cdot BC\cdot h,\qquad h=\frac{|\overrightarrow{DA}\times\vec b|}{|\vec b|}\]
 with any point \(D\) of the line.
@@ -857,16 +1000,27 @@ tag: adv
 > Use the intercept form and the vector form.
 > Test whether four points or two lines lie in one plane.
 
-## A point and the normal
-A plane is fixed by one point \(A\) and a direction \(\vec n\) at right angles to it, the **normal**. A point \(R\) is in the plane when \(\overrightarrow{AR}\perp\vec n\).
+start: A table with three legs never shakes
+A chair with four legs may shake, a stool with three legs never does. Three points that are not in a line always fix exactly one plane. What is the equation of this plane?
+end
 
-fig: l11a | A plane with its normal \(\vec n\) at \(A\).
+## A point and the normal
+
+A plane is fixed by one point \(A\) and a direction \(\vec n\) at right angles to it, the **normal**.
 
 thm: Equation of a plane with the normal \((a,b,c)\)
 - Through \(A(x_1,y_1,z_1)\): \(a(x-x_1)+b(y-y_1)+c(z-z_1)=0\), or \((\vec r-\vec a)\cdot\vec n=0\).
 - General form: \(ax+by+cz=d\), or \(\vec r\cdot\vec n=d\). The coefficients are the components of the normal.
 - Normal form: \(lx+my+nz=p\) with \(l^2+m^2+n^2=1\) and \(p\ge0\). Here \(p\) is the distance from the origin.
 - Intercept form: \(\dfrac xa+\dfrac yb+\dfrac zc=1\). The plane meets the axes in \((a,0,0)\), \((0,b,0)\), \((0,0,c)\).
+end
+
+proof: the four forms
+fig: l11a | A plane and its normal
+Let \(R(x,y,z)\) be a point of the plane. \(\overrightarrow{AR}\) lies in the plane, so \(\overrightarrow{AR}\cdot\vec n=0\): \((\vec r-\vec a)\cdot\vec n=0\). In coordinates: \(a(x-x_1)+b(y-y_1)+c(z-z_1)=0\).
+Put \(d=ax_1+by_1+cz_1\): \(ax+by+cz=d\).
+Divide by \(\pm|\vec n|\) so that the normal becomes a unit vector and the right side is not negative: \(lx+my+nz=p\). The foot of the perpendicular from \(O\) is \(p(l,m,n)\), at the distance \(p\).
+Let the plane meet the axes at \(a',b',c'\) (not 0). Put \((a',0,0)\) in \(ax+by+cz=d\): \(a=\dfrac d{a'}\), and in the same way \(b=\dfrac d{b'},\ c=\dfrac d{c'}\). Divide by \(d\): \(\dfrac x{a'}+\dfrac y{b'}+\dfrac z{c'}=1\).
 end
 
 - A missing letter means "parallel to that axis": \(2x+3y=6\) is parallel to the \(z\)-axis.
@@ -886,11 +1040,16 @@ If two directions \(\vec u\) and \(\vec v\) are parallel to the plane, then \(\v
 - the plane contains one line and is parallel to another: take both directions;
 - the plane contains two points and is perpendicular to a plane: take \(\overrightarrow{AB}\) and the normal of the given plane.
 
-fig: l11b | \(\vec n=\vec u\times\vec v\).
-
 thm: Plane through \(A\) parallel to \(\vec u\) and \(\vec v\)
 \[(\vec r-\vec a)\cdot(\vec u\times\vec v)=0,\qquad\begin{vmatrix}x-x_1&y-y_1&z-z_1\\u_1&u_2&u_3\\v_1&v_2&v_3\end{vmatrix}=0.\]
 The form \(\vec r=\vec a+\lambda\vec u+\mu\vec v\) is the same plane.
+end
+
+proof: the normal is \(\vec u\times\vec v\)
+fig: l11b | The normal \(\vec u\times\vec v\)
+\(\vec u\) and \(\vec v\) are parallel to the plane and not parallel to each other. So the normal is perpendicular to both: \(\vec n=\vec u\times\vec v\).
+Put this in \((\vec r-\vec a)\cdot\vec n=0\). This is a scalar triple product, so it can be written as the determinant.
+Every vector of the plane is a combination \(\lambda\vec u+\mu\vec v\). So the points of the plane are \(\vec r=\vec a+\lambda\vec u+\mu\vec v\).
 end
 
 exn: AL-12M23-O1-12 | From two parameters to one equation
@@ -904,14 +1063,19 @@ exq: IIT201004111Q30 | A plane that contains a line
 ## The intercept form
 The plane \(\frac xa+\frac yb+\frac zc=1\) cuts the axes in \(A,B,C\).
 
-fig: l11c | The triangle \(ABC\) that a plane cuts from the axes.
-
 thm: The triangle \(ABC\) on the axes
 - The centroid is \(\left(\frac a3,\frac b3,\frac c3\right)\). So a plane with the centroid \((\alpha,\beta,\gamma)\) is \(\frac x\alpha+\frac y\beta+\frac z\gamma=3\).
 - The orthocentre is the foot of the perpendicular from the origin to the plane.
 end
 
-Why the second one is true: let \(H\) be this foot. \(OA\) is at right angles to \(OB\) and \(OC\), so \(OA\perp BC\). Also \(OH\perp BC\), because \(OH\) is a normal. So \(BC\) is at right angles to the plane \(OAH\), and therefore \(AH\perp BC\).
+proof: the centroid and the orthocentre
+fig: l11c | The triangle \(ABC\) on the axes
+The corners are \((a,0,0),(0,b,0),(0,0,c)\). Their mean is \(\left(\dfrac a3,\dfrac b3,\dfrac c3\right)\).
+If this is \((\alpha,\beta,\gamma)\), then \(a=3\alpha,\ b=3\beta,\ c=3\gamma\), and the plane is \(\dfrac x{3\alpha}+\dfrac y{3\beta}+\dfrac z{3\gamma}=1\).
+**Orthocentre.** Let \(H\) be the foot of the perpendicular from \(O\) to the plane. \(OA\) is perpendicular to \(OB\) and \(OC\), so \(OA\perp BC\).
+\(OH\) is a normal of the plane, so \(OH\perp BC\). So \(BC\) is perpendicular to the plane \(OAH\), and therefore \(AH\perp BC\).
+In the same way \(BH\perp CA\). So \(H\) lies on two altitudes.
+end
 
 exq: JM20230412193 | The orthocentre
 
@@ -921,6 +1085,12 @@ exn: AL-12M23-O1-4 | A plane through the feet of perpendiculars
 thm: Coplanar points and lines
 - \(A,B,C,D\) lie in one plane when \(\overrightarrow{AB}\cdot(\overrightarrow{AC}\times\overrightarrow{AD})=0\).
 - Two lines that meet or are parallel lie in one plane. If they meet, the normal is \(\vec b_1\times\vec b_2\).
+end
+
+proof: the two conditions
+\(A,B,C,D\) lie in one plane exactly when \(\overrightarrow{AB},\overrightarrow{AC},\overrightarrow{AD}\) lie in one plane, that is, when the box on them has no volume.
+If two lines meet, their common point and one more point of each line fix a plane that contains both. Its normal is perpendicular to both directions, so it is \(\vec b_1\times\vec b_2\).
+If they are parallel, take \(\vec b\) and the vector from a point of one line to a point of the other.
 end
 
 The plane through a given point \(M\) that is farthest from the origin is at right angles to \(OM\), because the distance of any plane through \(M\) is at most \(OM\).
@@ -961,14 +1131,25 @@ tag: adv
 > Find the distance between two parallel planes.
 > Find a plane at a given distance.
 
-## The formula
-Let \(A\) be any point of the plane \(\vec r\cdot\vec n=d\). The distance of \(P\) is the projection of \(\overrightarrow{AP}\) on the normal: \(\frac{|(\vec p-\vec a)\cdot\vec n|}{|\vec n|}\). And \(\vec a\cdot\vec n=d\).
+start: The lamp and the ceiling
+A lamp hangs in a room with a slanting ceiling. The shortest wire meets the ceiling at a right angle. Its length follows from one point and one equation.
+end
 
-fig: l12a | The distance \(PM\) is the projection of \(AP\) on the normal.
+## The formula
+
+The shortest way from a point to a plane is perpendicular to the plane. So it runs along the normal.
 
 thm: Distance of \(P(x_1,y_1,z_1)\) from \(ax+by+cz+d=0\)
 \[p=\frac{|ax_1+by_1+cz_1+d|}{\sqrt{a^2+b^2+c^2}}\]
 From the origin: \(\dfrac{|d|}{\sqrt{a^2+b^2+c^2}}\).
+end
+
+proof: the distance formula
+fig: l12a | The distance \(PM\) from a plane
+Let \(A\) be any point of the plane and \(\vec n=(a,b,c)\). The perpendicular \(PM\) has the direction \(\vec n\).
+So \(PM\) is the length of the projection of \(\overrightarrow{AP}\) on the normal: \(PM=\dfrac{|(\vec p-\vec a)\cdot\vec n|}{|\vec n|}\).
+\(\vec p\cdot\vec n=ax_1+by_1+cz_1\). \(A\) is on the plane, so \(\vec a\cdot\vec n=-d\).
+So \(PM=\dfrac{|ax_1+by_1+cz_1+d|}{\sqrt{a^2+b^2+c^2}}\).
 end
 
 If the plane is not given directly, find its equation first. The distance is then one line.
@@ -986,15 +1167,26 @@ thm: Two points and a plane
 The points \(P\) and \(Q\) are on the same side when the values at \(P\) and \(Q\) have the same sign. The plane divides \(PQ\) in the ratio \(-\dfrac{\text{value at }P}{\text{value at }Q}\).
 end
 
+proof: the ratio and the sides
+Write \(E(P)=ax_1+by_1+cz_1+d\) for the value at \(P\). Let the plane cut \(PQ\) in the ratio \(k:1\).
+The point of division is \(\dfrac{kQ+P}{k+1}\). It lies on the plane: \(k\,E(Q)+E(P)=0\).
+So \(k=-\dfrac{E(P)}{E(Q)}\).
+\(k\) is positive when the signs are opposite. Then the plane cuts the segment between \(P\) and \(Q\), so they are on opposite sides. For equal signs it does not.
+end
+
 exn: AL-12M23-DY7-1 | Which points are on the same side?
 
 ## Parallel planes
 Write both planes with the **same** left side. Then only the constants are different.
 
-fig: l12b | The distance between two parallel planes.
-
 thm: Distance between \(ax+by+cz+d_1=0\) and \(ax+by+cz+d_2=0\)
 \[\frac{|d_1-d_2|}{\sqrt{a^2+b^2+c^2}}\]
+end
+
+proof: the difference of the constants
+fig: l12b | Two parallel planes
+Take a point \((x_1,y_1,z_1)\) of the first plane: \(ax_1+by_1+cz_1=-d_1\).
+Its distance from the second plane is \(\dfrac{|ax_1+by_1+cz_1+d_2|}{\sqrt{a^2+b^2+c^2}}=\dfrac{|d_2-d_1|}{\sqrt{a^2+b^2+c^2}}\).
 end
 
 note: Same coefficients first
@@ -1053,16 +1245,23 @@ tag: adv
 > Project a segment and a line on a plane.
 > Find the image of a line in a plane.
 
-## Foot and image of a point
-From \(P(x_1,y_1,z_1)\) go along the normal. The points of this line are \((x_1+a\lambda,y_1+b\lambda,z_1+c\lambda)\). Put them into \(ax+by+cz+d=0\):
-\[\lambda(a^2+b^2+c^2)=-(ax_1+by_1+cz_1+d).\]
-This \(\lambda\) gives the foot. Twice this \(\lambda\) gives the image.
+start: Look into a still lake
+A mountain and its image in a still lake are equally far from the surface. The lake is a plane and the line from the peak to its image is perpendicular to it. This is all we need to calculate an image.
+end
 
-fig: l13a | The foot \(M\) and the image \(Q\) of \(P\) in a plane.
+## Foot and image of a point
 
 thm: Foot and image of \(P(x_1,y_1,z_1)\) in \(ax+by+cz+d=0\)
 \[\frac{x-x_1}a=\frac{y-y_1}b=\frac{z-z_1}c=-\,k\,\frac{ax_1+by_1+cz_1+d}{a^2+b^2+c^2}\]
 with \(k=1\) for the foot and \(k=2\) for the image.
+end
+
+proof: one formula for the foot and the image
+fig: l13a | The foot \(M\) and the image \(Q\)
+From \(P\) go along the normal. The points of this line are \((x_1+a\lambda,\ y_1+b\lambda,\ z_1+c\lambda)\).
+Put them into the plane: \(\lambda(a^2+b^2+c^2)=-(ax_1+by_1+cz_1+d)\). This \(\lambda\) gives the foot \(M\).
+So \(\dfrac{x-x_1}a=\dfrac{y-y_1}b=\dfrac{z-z_1}c=\lambda\).
+\(M\) is the midpoint of \(PQ\), so the way from \(P\) to \(Q\) is twice as long: take \(2\lambda\).
 end
 
 exn: AL-12M23-DY9-1 | Foot and image
@@ -1083,13 +1282,20 @@ note: Do not forget either fact
 end
 
 ## Projection of a segment
-Let \(A',B'\) be the feet from \(A,B\) to the plane. \(\overrightarrow{AB}\) has a part along the normal and a part in the plane. Take away the part along the normal:
+
+Let \(A',B'\) be the feet of \(A,B\) on the plane. The segment \(A'B'\) is the shadow of \(AB\) in light that falls at a right angle.
 
 thm: Length of the projection of \(AB\) on a plane with the normal \(\vec n\)
 \[A'B'=\frac{|\overrightarrow{AB}\times\vec n|}{|\vec n|},\qquad A'B'^2=AB^2-\left(\frac{\overrightarrow{AB}\cdot\vec n}{|\vec n|}\right)^2.\]
 end
 
-fig: l13b | The projection \(A'B'\) of a segment on a plane.
+proof: the length \(A'B'\)
+fig: l13b | The projection \(A'B'\)
+Let \(\varphi\) be the angle between \(\overrightarrow{AB}\) and the normal \(\vec n\).
+\(\overrightarrow{AB}\) has a part along the normal, of the length \(AB|\cos\varphi|\), and a part in the plane, of the length \(AB\sin\varphi\). The second part is the projection \(A'B'\).
+\(|\overrightarrow{AB}\times\vec n|=AB\,|\vec n|\sin\varphi\). Divide by \(|\vec n|\): the first form.
+Pythagoras with the two parts gives the second form.
+end
 
 The constant of the plane does not matter here: parallel planes give the same length.
 
@@ -1099,7 +1305,9 @@ Take a line \(L\) and a plane.
 - If \(L\) meets the plane in \(R\), then \(R\) is its own foot and its own image. Take one more point \(A\) of \(L\). The projection is the line through \(R\) and the foot of \(A\). The image is the line through \(R\) and the image of \(A\).
 - If \(L\) is parallel to the plane, the image is parallel to \(L\). One image point is enough.
 
-fig: l13c | \(L\), its projection \(L_1\) and its image \(L_2\) meet in \(R\).
+\(L\), its projection \(L_1\) and its image \(L_2\) meet in \(R\).
+
+fig: l13c | A line, its projection and its image
 
 exq: JA201300001TG007 | The feet of all points of a line
 
@@ -1151,15 +1359,25 @@ tag: adv
 > Find the planes that bisect the angles between two planes.
 > Decide how three planes lie to each other.
 
+start: Open a book
+Stand a book on the table and open it. All its pages are planes through one line, the spine. The angle between two pages can have any value. One short equation describes all these pages.
+end
+
 ## The angle between two planes
 The angle between two planes is the angle between their normals (the acute one).
-
-fig: l14a | Two planes, their line of intersection \(L\) and the angle \(\theta\).
 
 thm: Two planes with the normals \(\vec n_1,\vec n_2\)
 - \(\cos\theta=\dfrac{|\vec n_1\cdot\vec n_2|}{|\vec n_1||\vec n_2|}\).
 - Perpendicular: \(\vec n_1\cdot\vec n_2=0\).
 - Parallel: \(\vec n_1\) and \(\vec n_2\) are proportional. If the constants have the same ratio too, it is one and the same plane.
+end
+
+proof: the angle between the normals
+fig: l14a | The angle between two planes
+Cut both planes with a plane perpendicular to their common line \(L\). In this section the planes appear as two lines at the angle \(\theta\).
+The normals lie in the section and are perpendicular to these two lines. Turning two lines through \(90^\circ\) does not change the angle between them.
+So \(\theta\) is the angle between the normals, and the formula for \(\cos\theta\) follows from the dot product.
+\(\theta=90^\circ\) gives \(\vec n_1\cdot\vec n_2=0\), and parallel planes have parallel normals.
 end
 
 exn: AL-12M23-O1-10 | Parallel or the same plane?
@@ -1170,12 +1388,18 @@ If the planes are not parallel, they meet in a line with the direction \(\vec n_
 exq: JA201800001TG048 | Two planes and their line
 
 ## The family of planes through a line
-Let \(P_1=0\) and \(P_2=0\) be two planes that meet in \(L\). Every point of \(L\) makes both zero. So it also satisfies \(P_1+\lambda P_2=0\), which is an equation of degree 1, that is, a plane through \(L\).
 
-fig: l14b | All planes \(P_1+\lambda P_2=0\) pass through \(L\).
+Let \(P_1=0\) and \(P_2=0\) be two planes that meet in the line \(L\).
 
 thm: Family of planes
 Every plane through the line \(P_1=0=P_2\) is \(P_1+\lambda P_2=0\), except the plane \(P_2=0\) itself.
+end
+
+proof: the family contains all planes through \(L\)
+fig: l14b | Planes through one line
+\(P_1+\lambda P_2=0\) is of the first degree, so it is a plane. At every point of \(L\) both \(P_1\) and \(P_2\) are zero. So \(L\) lies in this plane for every \(\lambda\).
+Conversely, take a plane through \(L\) other than \(P_2=0\), and a point \(Q\) of it that is not on \(L\). Then \(P_2(Q)\ne0\), and \(\lambda=-\dfrac{P_1(Q)}{P_2(Q)}\) gives a member through \(Q\).
+\(L\) and \(Q\) fix one plane. So the two planes are the same.
 end
 
 One more condition gives \(\lambda\): a point of the plane, a right angle with another plane, a line parallel to it, or a distance.
@@ -1200,6 +1424,13 @@ thm: Planes that bisect the angles between \(P_1\) and \(P_2\)
 Write both planes with \(d_1,d_2>0\) first. Then the sign \(+\) gives the bisector of the angle that contains the origin. This is the **acute** angle when \(a_1a_2+b_1b_2+c_1c_2<0\), and the **obtuse** angle when it is \(>0\).
 end
 
+proof: the two bisecting planes
+A point of a bisecting plane is equally far from both planes. So the two distance expressions have the same absolute value: \(u=\pm v\).
+Let \(d_1,d_2>0\). At the origin both expressions are positive. In the angle that contains the origin they keep their signs, so \(u=v\) gives the bisector there.
+With \(d_1,d_2>0\) the two normals point from the planes to the side of the origin. The angle between these normals and the angle that contains the origin add up to \(180^\circ\).
+So \(\vec n_1\cdot\vec n_2>0\) means: acute angle between the normals, obtuse angle around the origin. For \(\vec n_1\cdot\vec n_2<0\) it is the other way round.
+end
+
 The two bisecting planes are perpendicular to each other.
 
 exq: JM20220730228 | The bisector of the acute angle
@@ -1210,7 +1441,9 @@ Three equations \(\vec n_i\cdot\vec r=d_i\) are a system in \(x,y,z\). Let \(D=[
 - \(D\ne0\): the planes meet in exactly one point.
 - \(D=0\), no two of them parallel: either they have a common line (infinitely many solutions), or they form a prism (no common point).
 
-fig: l14c | \(D=0\): a common line (left) or a prism (right), seen along the lines.
+\(D=0\): a common line (left) or a prism (right), seen along the lines.
+
+fig: l14c | Three planes with \(D=0\)
 
 exn: BB-26-3-010 | One common point
 
@@ -1245,6 +1478,10 @@ tag: adv
 > Know when a line is parallel to a plane or lies in it.
 > Measure a distance from a plane along a given direction.
 
+start: The sun and the flat ground
+At noon the sunlight meets the ground steeply, in the evening almost flat. The angle between a ray and the ground decides the length of every shadow. How do we find it when the ground is a plane and the ray is a line?
+end
+
 ## The point of intersection
 Put the general point \((x_1+a\lambda,y_1+b\lambda,z_1+c\lambda)\) of the line into the equation of the plane. You get one linear equation for \(\lambda\).
 
@@ -1253,8 +1490,6 @@ exq: JA202400002TG040 | One line after another
 ## Three positions
 Take the line \(\vec r=\vec a+\lambda\vec b\) and the plane \(\vec r\cdot\vec n=d\).
 
-fig: l15a | The angle \(\theta\) is measured from the line to its projection. The normal makes \(90^\circ-\theta\) with the line.
-
 thm: Line and plane
 - They meet in one point when \(\vec b\cdot\vec n\ne0\).
 - The line is **parallel** to the plane when \(\vec b\cdot\vec n=0\) and \(\vec a\cdot\vec n\ne d\). Then the distance is \(\dfrac{|\vec a\cdot\vec n-d|}{|\vec n|}\).
@@ -1262,8 +1497,22 @@ thm: Line and plane
 - The line is **perpendicular** to the plane when \(\vec b\) is parallel to \(\vec n\).
 end
 
+proof: the four positions
+Put \(\vec r=\vec a+\lambda\vec b\) in \(\vec r\cdot\vec n=d\): \(\lambda(\vec b\cdot\vec n)=d-\vec a\cdot\vec n\).
+If \(\vec b\cdot\vec n\ne0\), there is exactly one \(\lambda\): one common point.
+If \(\vec b\cdot\vec n=0\), the left side is always 0. For \(\vec a\cdot\vec n\ne d\) there is no common point, and all points of the line have the distance of \(\vec a\). For \(\vec a\cdot\vec n=d\) every \(\lambda\) fits: the line lies in the plane.
+The line is perpendicular to the plane when its direction is the direction of the normal.
+end
+
 thm: Angle between a line and a plane
 \[\sin\theta=\frac{|\vec b\cdot\vec n|}{|\vec b||\vec n|}\]
+end
+
+proof: \(\sin\theta\), not \(\cos\theta\)
+fig: l15a | The angle between a line and a plane
+The angle \(\theta\) between a line and a plane is measured between the line and its projection on the plane.
+The line, its projection and the normal lie in one plane, and the normal is perpendicular to the projection. So the acute angle between the line and the normal is \(90^\circ-\theta\).
+\(\cos(90^\circ-\theta)=\dfrac{|\vec b\cdot\vec n|}{|\vec b||\vec n|}\), and \(\cos(90^\circ-\theta)=\sin\theta\).
 end
 
 note: Sine, not cosine
@@ -1277,7 +1526,9 @@ exq: AIEEE200505080P93 | Is the line parallel?
 ## Distance along a given direction
 The distance of a point \(P\) from a plane measured **parallel to a line** with the direction \(\vec m\) is \(PQ\), where \(Q=\vec p+r\vec m\) lies in the plane.
 
-fig: l15b | \(PQ\) is measured in the direction of the line. \(PM\) is the perpendicular.
+\(PQ\) is measured in the direction of the line. \(PM\) is the perpendicular.
+
+fig: l15b | A distance measured along a line
 
 exq: JM20230124172 | Parallel to a given line
 
@@ -1329,16 +1580,28 @@ tag: adv
 > Use coordinates for cubes and pyramids.
 > Use the equation of a sphere and its circle in a plane.
 
-## The volume of a tetrahedron
-A tetrahedron has 4 corners, 6 edges and 4 faces that are triangles. Its volume is \(\frac13\cdot\text{base}\cdot\text{height}\). The box on three edges from one corner has 6 times this volume.
+start: Cut the corner of a box
+Cut one corner from a cardboard box with a straight cut. The small piece is a tetrahedron. Its volume is always one sixth of a certain box. Which one?
+end
 
-fig: l16a | The tetrahedron \(OABC\).
+## The volume of a tetrahedron
+
+A tetrahedron has 4 corners, 6 edges and 4 faces that are triangles. The box on three edges from one corner has 6 times its volume. Let us see why.
 
 thm: Volume of the tetrahedron \(ABCD\)
 \[V=\frac16\left|\overrightarrow{AB}\cdot(\overrightarrow{AC}\times\overrightarrow{AD})\right|\]
 - With the corners \(O,(a,0,0),(0,b,0),(0,0,c)\): \(V=\frac{|abc|}6\).
 - Centroid: the mean of the four corners.
 - Height on a face: \(h=\dfrac{3V}{\text{area of the face}}\).
+end
+
+proof: the volume
+fig: l16a | The tetrahedron \(OABC\)
+The volume of a pyramid is \(\frac13\cdot\)base\(\,\cdot\,\)height. Take the triangle \(ACD\) as the base: its area is \(\frac12|\overrightarrow{AC}\times\overrightarrow{AD}|\).
+The height from \(B\) is the projection of \(\overrightarrow{AB}\) on the normal \(\overrightarrow{AC}\times\overrightarrow{AD}\): \(h=\dfrac{|\overrightarrow{AB}\cdot(\overrightarrow{AC}\times\overrightarrow{AD})|}{|\overrightarrow{AC}\times\overrightarrow{AD}|}\).
+Multiply: \(V=\frac13\cdot\frac12\,|\overrightarrow{AB}\cdot(\overrightarrow{AC}\times\overrightarrow{AD})|\).
+For the corners on the axes the determinant has \(a,b,c\) on its diagonal and 0 elsewhere, so \(V=\dfrac{|abc|}6\).
+**Centroid.** The point that divides the join of a corner to the centroid of the opposite face in the ratio \(3:1\) is \(\dfrac{\vec a+\vec b+\vec c+\vec d}4\), the same for all four corners.
 end
 
 If three edges at one corner are perpendicular to each other, the four areas satisfy a rule like Pythagoras.
@@ -1368,7 +1631,7 @@ Put the figure on the axes. For a cube with the edge \(a\) and one corner at \(O
 
 For a pyramid with a square base put the base in the \(xy\)-plane.
 
-fig: l16b | A pyramid with the base \(OPQR\) in the \(xy\)-plane.
+fig: l16b | A pyramid on the \(xy\)-plane
 
 exq: JA201600001TG049 | A pyramid on a square
 
@@ -1387,7 +1650,14 @@ thm: Facts about spheres
 - The plane touches the sphere when \(p=r\).
 end
 
-fig: l16c | A plane cuts a sphere in a circle with the radius \(\sqrt{r^2-p^2}\).
+proof: the four facts
+fig: l16c | A plane cuts a sphere
+**Centre.** Complete the squares: \((x+u)^2+(y+v)^2+(z+w)^2=u^2+v^2+w^2-d\). Compare with \(CP^2=r^2\).
+**Diameter.** For a point \(P\) of the sphere with the diameter \(AB\), the plane \(PAB\) cuts the sphere in a circle with the same diameter. So \(\angle APB=90^\circ\), and \(\overrightarrow{AP}\cdot\overrightarrow{BP}=0\) is the equation.
+**Plane section.** Let \(M\) be the foot of the perpendicular from \(C\) to the plane, \(CM=p\). A common point \(P\) has \(MP^2=CP^2-CM^2=r^2-p^2\).
+So all common points have the same distance from \(M\): they form a circle with the centre \(M\).
+For \(p=r\) this radius is 0: only the point \(M\) is left, and the plane touches the sphere.
+end
 
 exq: AIEEE200505080P91 | The circle in a plane
 
