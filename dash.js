@@ -245,13 +245,14 @@ function viewDpp() {
     h('span', { class: 'dpp-q-ic', html: icon }), h('span', { class: 'dpp-q-t' }, h('b', { text: title }), h('small', { text: sub })),
     lock ? h('span', { class: 'dpp-lock', html: lockIc + ' Premium' }) : h('span', { class: 'dpp-q-go', html: IC.chev }));
   const quick2 = h('div', { class: 'dpp-qs' },
-    quick('pyq', '#2450c8', IC.clock, 'Create PYQs DPPs chapterwise', 'Previous year questions only', false),
-    quick('np', '#d9961a', IC.list, 'Create Non-PYQs DPPs chapterwise', 'Practice questions from books and sheets', free));
+    quick('pyq', '#2450c8', IC.clock, 'Create PYQs DPPs', 'Previous year questions only', false),
+    quick('np', '#d9961a', IC.list, 'Create Non-PYQs DPPs', 'Practice questions from books and sheets', free));
   const maker = h('a', { class: 'dpp-mk', href: free ? '#/membership' : '#d/dpp/maker' },
     h('span', { class: 'dpp-mk-ic', html: penIc }),
-    h('span', { class: 'dpp-mk-t' }, h('b', { text: 'Own DPP Maker' }), h('small', { text: 'Build a practice sheet of your own: pick chapters and subtopics, choose the books (Cg, BB, Ln) and PYQs, set the toughness, and get a ready A4 sheet with a live preview.' }), h('small', { text: 'Download it as a PDF or print it, with the answer key and explanations if you want them.' })),
+    h('span', { class: 'dpp-mk-t' }, h('b', { text: 'Mix DPP Maker' }), h('small', { text: 'Build a practice sheet of your own: pick chapters and subtopics, choose the books (Cg, BB, Ln) and PYQs, set the toughness, and get a ready A4 sheet with a live preview.' }), h('small', { text: 'Download it as a PDF or print it, with the answer key and explanations if you want them.' })),
     free ? h('span', { class: 'dpp-lock', html: lockIc + ' Premium' }) : h('span', { class: 'dpp-mk-go' }, 'Open the maker ', h('i', { html: IC.chev })));
-  main(h('div', { class: 'dpp-head' }, h('h2', { text: 'DPPs/Exercises' }), h('p', { text: 'Pick a source, then the chapter and the exercise, and practise its questions.' })), quick2, maker,
+  const saved = free ? null : h('a', { class: 'dpp-q', href: '#d/dpp/maker/saved', style: '--tone:#16a06a' }, h('span', { class: 'dpp-q-ic', html: IC.mark }), h('span', { class: 'dpp-q-t' }, h('b', { text: 'Saved' }), h('small', { text: 'The sheets and question lists you kept' })), h('span', { class: 'dpp-q-go', html: IC.chev }));
+  main(h('div', { class: 'dpp-head' }, h('h2', { text: 'DPPs/Exercises' }), h('p', { text: 'Pick a source, then the chapter and the exercise, and practise its questions.' })), quick2, maker, saved,
     h('h3', { class: 'dpp-h' }, 'Source Wise DPPs/Exercises ', h('small', { text: '(Exercises, Do Yourself, Practice Problems)' })), h('div', { class: 'dpp-grid' }, cards));
 }
 /* A source (BB Ex, Ln DY, ...) is drilled down in the left menu: source -> chapters -> exercises -> questions */
@@ -271,8 +272,8 @@ function viewDppSrc(k, ch, ex) {
   if (!rows.length) {   /* a source with no questions yet */
     side({ back: 'd/dpp', title: src.name, sub: 'Coming soon', items: homeItems('dpp') });
     main(h('div', { class: 'd-head' }, crumb('DPPs/Exercises', src.name), h('h2', { text: src.name })),
-      h('div', { class: 'pt-state' }, h('p', { class: 'pt-st-t', text: src.name + ' questions are coming soon' }), h('p', { text: 'There are no questions in ' + src.name + ' yet. Try another source, or make a sheet of your own with the Own DPP Maker.' }),
-        h('div', { class: 'pt-actions' }, h('a', { class: 'btn pri', href: '#d/dpp', text: '‹ All DPP sources' }), h('a', { class: 'btn', href: '#d/dpp/maker', text: 'Own DPP Maker' }))));
+      h('div', { class: 'pt-state' }, h('p', { class: 'pt-st-t', text: src.name + ' questions are coming soon' }), h('p', { text: 'There are no questions in ' + src.name + ' yet. Try another source, or make a sheet of your own with the Mix DPP Maker.' }),
+        h('div', { class: 'pt-actions' }, h('a', { class: 'btn pri', href: '#d/dpp', text: '‹ All DPP sources' }), h('a', { class: 'btn', href: '#d/dpp/maker', text: 'Mix DPP Maker' }))));
     return;
   }
   if (!ch) {   /* level 1: the chapters of the source */
@@ -311,17 +312,25 @@ function viewDppSrc(k, ch, ex) {
     emptyText: title + ' questions are coming soon.', startTest: list => launchTestFrom(list, { chapter: title + ' DPP', chapter_code: 'dpp' }, 'np', null, 20, 'DPP test') });
 }
 
-/* ---------- Own DPP Maker: the DPP builder (chapters, subtopics, sources, toughness, preview, downloads), inside the dashboard ---------- */
+/* ---------- Mix DPP Maker: the DPP builder (chapters, subtopics, sources, toughness, preview, downloads), inside the dashboard ----------
+   ONE maker, four addresses: #d/dpp/maker (everything), .../pyq (only the exams), .../np (only the books), .../saved (the sheets kept earlier) */
 async function viewDppMaker(preset) {
-  preset = preset === 'pyq' || preset === 'np' ? preset : '';
+  preset = ['pyq', 'np', 'saved'].includes(preset) ? preset : '';
   if (locked() && preset !== 'pyq') return dppLocked();   /* Free accounts: the PYQ maker only (the practice questions are Premium on the server too) */
-  side({ back: 'd/dpp', title: 'Own DPP Maker', sub: preset === 'pyq' ? 'PYQs DPPs chapterwise' : preset === 'np' ? 'Non-PYQs DPPs chapterwise' : 'Build a sheet of your own', items: homeItems('dpp') });
+  const NAMES = { '': 'Mix DPP Maker', pyq: 'Create PYQs DPPs', np: 'Create Non-PYQs DPPs', saved: 'Saved' };
+  side({ back: 'd/dpp', title: 'Mix DPP Maker', sub: NAMES[preset] === 'Mix DPP Maker' ? 'PYQs and practice questions together' : NAMES[preset], items: homeItems('dpp') });
+  const tabs = h('nav', { class: 'dmk-tabs', 'aria-label': 'DPP maker' }, [['', 'Mix'], ['pyq', 'Only PYQs'], ['np', 'Only Non-PYQs'], ['saved', 'Saved']].map(([k, t]) => h('a', { href: '#d/dpp/maker' + (k ? '/' + k : ''), 'aria-current': k === preset ? 'page' : null, class: locked() && k !== 'pyq' ? 'off' : '', text: t })));
+  if (preset === 'saved') {
+    main(h('div', { class: 'd-head' }, crumb('DPPs/Exercises', 'Mix DPP Maker', 'Saved')), tabs, h('div', { id: 'viewPortal', class: 'pt-wrap' }));
+    try { await window.AvantiPortal.saved(); } catch (e) { const v = document.getElementById('viewPortal'); if (v) v.textContent = e.message || 'The saved sheets did not load.'; }
+    return;
+  }
   const host = h('div', { class: 'dmk' }), tok = NAV;
-  main(h('div', { class: 'd-head' }, crumb('DPPs/Exercises', 'Own DPP Maker'), h('h2', { text: preset === 'pyq' ? 'Create PYQs DPPs chapterwise' : preset === 'np' ? 'Create Non-PYQs DPPs chapterwise' : 'Own DPP Maker' }), h('p', { text: 'Choose chapters, subtopics and sources, then set the toughness. Your sheet is made below: download it as a PDF or print it.' })),
+  main(h('div', { class: 'd-head' }, crumb('DPPs/Exercises', 'Mix DPP Maker'), h('h2', { text: NAMES[preset] }), h('p', { text: 'Choose chapters, subtopics and sources, then set the toughness. Your sheet is made below: download it as a PDF or print it.' })), tabs,
     h('div', { class: 'dmk-note', role: 'note' }, h('span', { class: 'dmk-note-ic', html: svg('<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4"/>') }), h('div', {}, h('b', { text: 'Your DPP is 2 pages (A4 size)' }), h('small', { text: 'The maker fits as many questions as will go on 2 A4 pages, at a readable 11 to 12 pt, in topic order. A short list stays on 1 page. Every question shows its level (L1, L2 or L3).' }))), loadingBox('Loading the question bank…'));
   try {
     const t = await realTE(true); if (tok !== NAV) return;
-    await t.mountMaker(host); if (tok !== NAV) return;
+    await t.mountMaker(host, preset === 'pyq' ? 'P' : preset === 'np' ? 'N' : ''); if (tok !== NAV) return;
     const P = window.AvantiPortal;
     const ic = { docx: P.icons.docx, pdf: P.icons.pdf, pptx: P.icons.pptx };
     host.querySelectorAll('.ibtn[data-act="lexp"]').forEach(b => { if (ic[b.dataset.k]) b.innerHTML = ic[b.dataset.k]; });
@@ -334,18 +343,11 @@ async function viewDppMaker(preset) {
       row.append(h('label', { class: 'pick1 tgl tgl-hl dmk-oos', title: tip }, cb, h('span', { class: 'tgl-track', 'aria-hidden': 'true' }), h('span', { text: 'Out-of-syllabus questions' })));
     }
     const ld = MAIN.querySelector('.pt-state'); if (ld) ld.replaceWith(host); else MAIN.append(host);
-    if (preset) presetSources(host, preset);   /* after the maker is on the page (it looks its boxes up by id) */
+    if (preset !== 'pyq') host.querySelectorAll('.statbar').forEach(b => { const o = host.querySelector('.np-left'); if (!o && b.querySelector('#libMsg')) b.after(window.AvantiPortal.npNote()); });
     setTimeout(() => window.dispatchEvent(new Event('resize')), 80);
   } catch (e) { if (tok === NAV) MAIN.append(h('div', { class: 'pt-state' }, h('p', { class: 'pt-st-t', text: 'The maker did not load' }), h('p', { text: (e && e.message) || 'Check your connection and try again.' }), h('button', { type: 'button', class: 'btn', text: 'Try again', onclick: () => route() }))); }
 }
 
-/* the maker's Sources list, ticked for PYQs only (the exams) or Non-PYQs only (the books) */
-const MK_EXAMS = ['JEE Main', 'JEE Advanced', 'AIEEE', 'IIT', 'KCET', 'IAT', 'NDA'];
-function presetSources(host, preset) {
-  const ins = [...host.querySelectorAll('#libSrc .ml input[type=checkbox]')]; if (!ins.length) return;
-  ins.forEach(i => { const ex = MK_EXAMS.includes(i.value); i.checked = preset === 'pyq' ? ex : !ex; });
-  ins[ins.length - 1].dispatchEvent(new Event('change', { bubbles: true }));
-}
 /* ---------- Step 1: source ---------- */
 /* a page of the site shown in a pop-up (cross at the top right), so nobody leaves the dashboard */
 function popPage(title, path) {
@@ -439,7 +441,11 @@ function viewHome() {
     ['Download PDF of JEE Main Previous Year Questions', 'Every JEE Main paper as a clean PDF with the answer key.', '#d/pyq/jee-main'],
     ['Download chapterwise, topicwise, yearwise PDF of any question paper', 'Pick an exam, then a chapter, a topic or a year, and download it in one click.', '#d/pyq']];
   const promo = h('section', { class: 'dh-promo', 'aria-label': 'Downloads' }, PROMO.map(([t, x, href]) => h('a', { class: 'dh-pr', href }, h('span', { class: 'dh-pr-ic', html: IC.down || IC.list }), h('b', { text: t }), h('small', { text: x }), h('span', { class: 'dh-pr-go', text: 'Open ›' }))));
-  main(hero, strip, h('h3', { class: 'dh-h', text: 'Special picks' }), car, h('h3', { class: 'dh-h', text: 'Practise' }), cards, h('h3', { class: 'dh-h', text: 'Downloads' }), promo, h('div', { class: 'dh-two' }, prog, rec));
+  /* the admin's tests for everybody: highlighted, at the top (nothing when there are none) */
+  const made = h('div'); A().rpc('admin_tests').then(l => { const b = window.AvantiPortal.adminTests(l); if (b) made.replaceChildren(b); }).catch(() => {});
+  const week = A().dayOf && p.plan_label === 'trial' ? h('a', { class: 'dh-week', href: '#/membership' }, h('b', { text: 'Your free week' }), ' All Premium features are open until ' + A().dayOf(p.trial_until) + '.') : null;
+  const care = h('a', { class: 'dh-care', href: '#/care' }, h('span', {}, h('b', { text: 'I am with you' }), h('small', { text: A().careNew ? (A().perm.isAdmin ? A().careNew + ' waiting for your answer' : 'You have a new answer') : 'Studies, stress, career, or a hard day: write to Ankit' })), A().careNew ? h('i', { class: 'pf-new', text: String(A().careNew) }) : h('i', { html: IC.chev }));
+  main(hero, week, made, strip, h('h3', { class: 'dh-h', text: 'Special picks' }), car, h('h3', { class: 'dh-h', text: 'Practise' }), cards, h('h3', { class: 'dh-h', text: 'Downloads' }), promo, care, h('div', { class: 'dh-two' }, prog, rec));
 }
 
 /* ---------- Step 2: exams (PYQ path) ---------- */
@@ -456,17 +462,19 @@ function viewExams() {
     h('section', { class: 'd-expick' }, h('div', { class: 'pp-exgrid' }, tiles)));
 }
 /* ---------- Tests: the pages of portal.js, drawn inside the dashboard ---------- */
-const staffish = () => { const p = A().perm || {}, pr = A().profile || {}; return !!(p.isAdmin || p.staff || p.plan === 'staff' || p.role === 'teacher' || pr.role === 'teacher'); };
 function viewPortalPage(hs, r) {
   const sub = ['t', 'report', 'reports', 'result', 'results'].includes(r);   /* a test or a report: Back goes to the Tests section, not the dashboard home */
-  const tests = r === 'modes' || r === 'personal' || sub;
+  if (r === 'worksheets') { location.replace('#d/dpp/maker/saved'); return; }   /* the saved sheets are a tab of the Mix DPP Maker */
+  const adm = ['my-tests', 'create', 'edit'].includes(r), tests = r === 'modes' || sub || adm;
   document.querySelectorAll('.tb-menu .tb').forEach(x => x.setAttribute('aria-pressed', String(tests && x.dataset.k === 'tests')));
   const on = p => hs === p || hs.startsWith(p + '/');
-  if (tests) side({ back: sub || r === 'personal' || /^#\/modes\/./.test(hs) ? '/modes' : '', title: 'Tests/Exams', sub: 'Mock tests and your results', items: homeItems('tests') });
-  else side({ back: '', title: 'My account', sub: 'Profile, plan and results', items: [
-    { label: 'Edit profile', icon: IC.grid, hash: '/profile', active: on('#/profile') },
-    { label: 'Membership', icon: IC.mark, hash: '/membership', active: on('#/membership') },
-    staffish() ? { label: 'My Performance', icon: IC.list, hash: '/personal' } : null,   /* students: My Reports is their results page */
+  if (tests) side({ back: sub || adm || /^#\/modes\/./.test(hs) ? '/modes' : '', title: 'Tests/Exams', sub: 'Mock tests and your results', items: homeItems('tests') });
+  else side({ back: '', title: 'My account', sub: A().perm.isAdmin ? 'Your admin pages' : 'Profile, results and help', items: [
+    { label: 'Edit Profile', icon: IC.grid, hash: '/profile', active: on('#/profile') },
+    { label: 'My Performance', icon: IC.list, hash: '/personal', active: on('#/personal') },
+    A().perm.isAdmin ? { label: 'Other Tests Results', icon: IC.test, hash: '/others', active: on('#/others') } : null,
+    A().perm.isAdmin ? { label: 'All Users', icon: IC.all, hash: '/users', active: on('#/users') } : { label: 'Membership', icon: IC.mark, hash: '/membership', active: on('#/membership') },
+    { label: 'I am with you', icon: IC.mark, hash: '/care', active: on('#/care'), badge: A().careNew ? String(A().careNew) : null },
     { label: 'Contact Us', icon: IC.test, hash: '/help', active: on('#/help') }].filter(Boolean) });
   MAIN.textContent = ''; MAIN.append(h('div', { id: 'viewPortal', class: 'pt-wrap' }));
   window.scrollTo(0, 0);
@@ -806,7 +814,7 @@ async function route() {
     if (/\(40[03]\)/.test(e.message || '')) {   /* the server closes the question bank while a test of this account is running (also on another device): say so and lead back to the test */
       let run = null; try { const r = await A().sb.rpc('my_attempts'); run = (r.data || []).find(x => x.status === 'in_progress') || null; } catch (e2) { /* the usual message below */ }
       if (tok !== NAV) return;
-      if (run) { main(h('div', { class: 'pt-state' }, h('p', { class: 'pt-st-t', text: 'You have a test running' }), h('p', { text: (run.title ? run.title + '. ' : '') + 'The question bank opens again when you submit it or its time is over.' }), h('a', { class: 'btn pri', href: run.code ? '#/t/' + run.code : '#/tests', text: 'Go to my test' }))); return; }
+      if (run) { main(h('div', { class: 'pt-state' }, h('p', { class: 'pt-st-t', text: 'You have a test running' }), h('p', { text: (run.title ? run.title + '. ' : '') + 'The question bank opens again when you submit it or its time is over.' }), h('a', { class: 'btn pri', href: run.code ? '#/t/' + run.code : '#/modes', text: 'Go to my test' }))); return; }
     }
     main(h('div', { class: 'pt-state' }, h('p', { class: 'pt-st-t', text: 'Could not load the questions' }), h('p', { text: e.message || 'Check your connection and try again.' }), h('button', { type: 'button', class: 'btn', text: 'Try again', onclick: () => { D.ready = null; route(); } }))); return; }
   if (tok !== NAV) return;

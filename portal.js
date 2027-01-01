@@ -307,7 +307,7 @@ const PLAN = {
     ],
     rows: [['All previous year questions with answers and solutions', 1, 1], ['Every test: past papers, mocks and your own tests (from PYQs)', 1, 1], ['Question-wise review and topic analysis', 1, 1], ['PDFs of past papers and previous year questions, with answer key', 1, 1], ['First Class 11 and Class 12 handouts to view', 1, 1], ['Learn, Textbook Solutions and Games', 1, 1],
       ['I am with you: questions you can ask', '3', 'No limit'],
-      ['Practice questions (Non-PYQs) from books and sheets, with solutions', 0, 1], ['DPPs and the Mix DPP Maker with practice questions', 0, 1], ['PDFs of practice questions', 0, '50 questions a day'], ['PDFs with worked solutions (papers, chapters, DPPs)', 0, 1], ['Other learners’ solutions and comments under each question', 0, 1], ['Practice or mixed questions in any test (Free: PYQs only)', 0, 1], ['All handouts to view and download', 0, 1], ['Saved worksheets', 0, 1], ['Rank, average and top score', 0, 1]],
+      ['Practice questions (Non-PYQs) from books and sheets, with solutions', 0, 1], ['DPPs and the Mix DPP Maker with practice questions', 0, 1], ['PDFs of practice questions', 0, '50 questions a day'], ['PDFs with worked solutions (papers, chapters, DPPs)', 0, 1], ['Other learners’ solutions and comments under each question', 0, 1], ['Practice or mixed questions in any test (Free: PYQs only)', 0, 1], ['All handouts to view and download', 0, 1], ['Saved sheets', 0, 1], ['Rank, average and top score', 0, 1]],
     faq: [['How does the free week work?', 'Every new account can use all Premium features free for 7 days. No payment details are asked, and nothing is charged by itself: after the week your account is simply Free.'],
       ['Which PDFs are free?', 'Past papers and previous year questions, with the answer key. PDFs with worked solutions, practice questions, DPPs and handouts are part of Premium.'],
       ['Why is there a limit of 50 practice questions a day in PDFs?', 'So that you stay focused on solving and do not spend your time collecting PDFs. On the website you can practise as many questions as you like.'],
@@ -397,7 +397,7 @@ async function waitPremium(sure, before) {
   throw new Error('the server has not confirmed it yet');
 }
 
-/* ---------- Saved worksheets ---------- */
+/* ---------- Saved sheets ---------- */
 async function myWorksheets() {
   const { data, error } = await fresh(sb().from('worksheets').select('id,title,question_ids,updated_at').order('updated_at', { ascending: false }));
   if (error) throw new Error(error.message);
@@ -456,7 +456,7 @@ function shareReady(blob, fileName, title) {
 }
 async function pageWorksheets() {
   if (!can('worksheets')) return nope('Saved sheets are part of Premium', 'Keep question lists and sheets here and download them whenever you need them.');
-  show(head('Saved worksheets', 'Question lists you kept from the Question Bank or the test maker.'), loading());
+  show(head('Saved sheets', 'The sheets and question lists you kept.'), loading());
   const list = await myWorksheets();
   const rename = async w => { const t = await promptBox('Rename worksheet', 'Title', w.title); if (!t) return; const { error } = await sb().from('worksheets').update({ title: t, updated_at: new Date().toISOString() }).eq('id', w.id); if (error) toast('Could not rename: ' + error.message); else pageWorksheets(); };
   const del = async w => { if (!await confirmBox('Delete worksheet?', '"' + w.title + '" will be deleted. Tests made from it are not affected.', 'Delete', true)) return; const { error } = await sb().from('worksheets').delete().eq('id', w.id); if (error) toast('Could not delete: ' + error.message); else { toast('Worksheet deleted'); pageWorksheets(); AU().renderMenu(); } };
@@ -475,8 +475,8 @@ async function pageWorksheets() {
     h('div', { class: 'pt-actions pt-wsact' },
       h('button', { type: 'button', class: 'btn', text: 'View questions', onclick: () => previewIds(w.title, w.question_ids) }),
       exportBtn(w))))) :
-    empty('No saved worksheets yet', 'In the Question Bank, tick questions and press "Save as worksheet". You can also save the questions of a test while creating it.', h('button', { type: 'button', class: 'btn pri', text: 'Open Question Bank', onclick: () => { leave(); TE().setTab('qb'); } }));
-  show(head('Saved worksheets', list.length + ' worksheet' + (list.length === 1 ? '' : 's') + ' · question lists you kept from the Question Bank or the test maker'), body);
+    empty('Nothing saved yet', 'Make a sheet in the Mix DPP Maker, or open a question list, and press "Save".', link('#d/dpp/maker', 'Open the Mix DPP Maker', 'btn pri'));
+  show(head('Saved sheets', list.length + ' worksheet' + (list.length === 1 ? '' : 's') + ' · the sheets and question lists you kept'), body);
 }
 async function saveWorksheet(ids, name) {
   if (!can('worksheets')) { toast('Saved sheets are part of Premium.'); return; }
@@ -487,7 +487,7 @@ async function saveWorksheet(ids, name) {
   pick.addEventListener('change', () => { tf.hidden = !!pick.value; });
   const body = h('div', { class: 'pt-form' }, list.length ? h('label', { class: 'pt-fld' }, h('span', { text: 'Save in' }), pick) : null, tf,
     h('p', { class: 'pt-hint', text: ids.length + ' question' + (ids.length === 1 ? '' : 's') + ' ticked. A worksheet can hold up to 300 questions.' }));
-  modal('Save as worksheet', body, [{ text: 'Cancel', onclick: () => {} }, { text: 'Save', pri: true, onclick: () => {
+  modal('Save', body, [{ text: 'Cancel', onclick: () => {} }, { text: 'Save', pri: true, onclick: () => {
     if (pick.value) {
       const w = list.find(x => x.id === pick.value); if (!w) return false;
       const merged = w.question_ids.concat(ids.filter(i => !w.question_ids.includes(i)));
@@ -498,7 +498,7 @@ async function saveWorksheet(ids, name) {
     }
     const t = title.value.trim(); if (!t) { title.focus(); return false; }
     sb().from('worksheets').insert({ title: t, question_ids: ids.slice(0, 300) }).then(({ error }) => {
-      if (error) toast('Could not save the worksheet: ' + error.message); else { toast('Saved "' + t + '" (' + Math.min(ids.length, 300) + ' questions' + (ids.length > 300 ? ', the first 300 of ' + ids.length : '') + ') in Saved worksheets.'); AU().renderMenu(); }
+      if (error) toast('Could not save the worksheet: ' + error.message); else { toast('Saved "' + t + '" (' + Math.min(ids.length, 300) + ' questions' + (ids.length > 300 ? ', the first 300 of ' + ids.length : '') + ') in Saved sheets.'); AU().renderMenu(); }
     });
   } }]);
 }
@@ -508,7 +508,7 @@ async function pageWsEdit(id) {
   show(head('Edit worksheet', ''), loading());
   const { data: w, error } = await fresh(sb().from('worksheets').select('id,title,question_ids,updated_at').eq('id', id).maybeSingle());
   if (error) throw new Error(error.message);
-  if (!w) return show(head('Edit worksheet', ''), empty('Worksheet not found', 'It may have been deleted.', h('button', { type: 'button', class: 'btn pri', text: 'Back to Saved worksheets', onclick: () => { location.hash = '#/worksheets'; } })));
+  if (!w) return show(head('Edit worksheet', ''), empty('Worksheet not found', 'It may have been deleted.', h('button', { type: 'button', class: 'btn pri', text: 'Back to Saved sheets', onclick: () => { location.hash = '#/worksheets'; } })));
   const B = await fresh(TE().bank());
   await fresh(fillQs(w.question_ids.map(i => B.byId.get(i))));
   let ids = w.question_ids.slice(), dirty = false;
@@ -546,7 +546,7 @@ async function pageWsEdit(id) {
   addIn.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); add(); } });
   const save = async btn => {
     const t = title.value.trim(); if (!t) { title.focus(); toast('Give the worksheet a title'); return; }
-    if (!ids.length) { toast('A worksheet needs at least one question. Delete it from Saved worksheets instead.'); return; }
+    if (!ids.length) { toast('A worksheet needs at least one question. Delete it from Saved sheets instead.'); return; }
     btn.disabled = true;
     const { error: e } = await sb().from('worksheets').update({ title: t, question_ids: ids, updated_at: new Date().toISOString() }).eq('id', w.id);
     btn.disabled = false;
@@ -557,12 +557,21 @@ async function pageWsEdit(id) {
   show(head('Edit worksheet', 'Change the title, reorder or remove questions, or add more.'),
     card(h('label', { class: 'pt-fld' }, h('span', { text: 'Title' }), title),
       h('div', { class: 'pt-fld' }, h('span', { text: 'Add questions by ID' }), h('div', { class: 'pt-wse-add' }, addIn, h('button', { type: 'button', class: 'btn', text: 'Add', onclick: add })), addMsg),
-      h('p', { class: 'pt-hint', text: 'To add questions from the Question Bank, tick them there and press "Save as worksheet", then choose this worksheet.' })),
+      h('p', { class: 'pt-hint', text: 'To add questions from the Question Bank, tick them there and press "Save", then choose this worksheet.' })),
     h('div', { class: 'pt-wse-head' }, h('h3', { text: 'Questions' }), count), list,
     h('div', { class: 'pt-wse-bar' }, h('button', { type: 'button', class: 'btn', text: 'Cancel', onclick: cancel }), h('button', { type: 'button', class: 'btn pri', text: 'Save changes', onclick: e => save(e.currentTarget) })));
   draw();
 }
 let PREFILL = null;
+/* why there is a limit for practice questions in files, and how many are left today; stands beside the download buttons */
+function npNote() {
+  const n = h('b', { text: '' }), el = h('p', { class: 'np-left' }, n, 'Files hold up to 50 practice questions a day. This keeps you focused: solve first, collect less. Practising here has no limit.');
+  const put = v => { n.textContent = v == null ? '' : v + ' of 50 left today. '; };
+  if (can('isAdmin')) { el.textContent = ''; return el; }
+  if (can('pdf')) rpc('np_pdf_left').then(put).catch(() => {});
+  const on = e => { if (!el.isConnected) { window.removeEventListener('avanti-np-left', on); return; } put(e.detail); }; window.addEventListener('avanti-np-left', on);
+  return el;
+}
 function createTestFrom(ids, name) {
   if (!can('isAdmin')) { toast('Only the admin makes tests for everybody. Use Tests/Exams to make a test for yourself.'); return; }
   PREFILL = { ids: ids.slice(), title: name || '' };
@@ -695,7 +704,7 @@ async function pageCreate(arg, r) {
   }
   function drawFilters() {
     filt.textContent = '';
-    const seg = h('div', { class: 'seg pt-seg' }, [['all', 'Question Bank'], ['dpp', 'DPPs (practice)'], ['pyq', 'PYQs'], ['ws', 'Saved worksheet']].map(([k, t]) =>
+    const seg = h('div', { class: 'seg pt-seg' }, [['all', 'Question Bank'], ['dpp', 'DPPs (practice)'], ['pyq', 'PYQs'], ['ws', 'Saved sheet']].map(([k, t]) =>
       h('button', { type: 'button', 'aria-pressed': String(F.src === k), text: t, onclick: async () => { const was = fx(); F.src = k; if (fx() !== was) { F.chs.clear(); F.tp = ''; } F.page = 0; F.paper = ''; if (k === 'ws' && !wsList) { wsList = await myWorksheets().catch(() => []); } drawFilters(); drawResults(); } })));
     filt.append(seg);
     if (F.src === 'ws') {
@@ -827,7 +836,7 @@ async function pageCreate(arg, r) {
   const reviewCard = card(h('h2', { text: 'Review' }), h('div', { class: 'pt-sum', id: 'ctSum' }));
   const sec3 = h('div', { class: 'pt-step pt-s3' }, reviewCard,
     card(selHead, selBox, h('div', { class: 'pt-actions' },
-      h('button', { type: 'button', class: 'btn', text: 'Save as worksheet', onclick: () => { if (!S.sel.length) { toast('Add questions first'); return; } saveWorksheet(S.sel.map(x => x.id), fTitle.value.trim() || 'Worksheet'); } }),
+      h('button', { type: 'button', class: 'btn', text: 'Save', onclick: () => { if (!S.sel.length) { toast('Add questions first'); return; } saveWorksheet(S.sel.map(x => x.id), fTitle.value.trim() || 'Worksheet'); } }),
       S.sel.length && !S.locked ? h('button', { type: 'button', class: 'btn', text: 'Clear all', onclick: async () => { if (await confirmBox('Remove all questions?', 'The selected list will be emptied.', 'Clear', true)) { S.sel = []; drawSel(); drawResults(); drawFoot(); } } }) : null), msg));
   const stepper = h('ol', { class: 'pt-steps', 'aria-label': 'Steps' }), foot = h('div', { class: 'pt-foot' });
   const secs = [sec1, sec2, sec3], NAMES = ['Details', 'Questions', 'Review and save'];
@@ -882,7 +891,7 @@ async function pageMyTests() {
   };
   const preview = async t => { const { data, error } = await sb().from('tests').select('title,questions').eq('id', t.id).single(); if (error) { toast(error.message); return; } previewQs(data.title, data.questions, true); };
   const rename = async t => { const nt = await promptBox('Rename test', 'Title', t.title); if (!nt || nt === t.title) return; const { error } = await sb().from('tests').update({ title: nt }).eq('id', t.id); if (error) toast('Could not rename: ' + error.message); else { toast('Test renamed'); pageMyTests(); } };
-  /* the question IDs of a test: the same export / share menu as Saved worksheets */
+  /* the question IDs of a test: the same export / share menu as Saved sheets */
   const idsOf = async t => { const { data, error } = await sb().from('tests').select('questions').eq('id', t.id).single(); if (error) { toast(error.message); return null; } const qs = data.questions || [], pos = +t.marks_correct || 0; const nSec = {}; t._max = qs.reduce((a, q) => { const m = q.m || {}, c = q.mc != null && q.mc !== '' ? +q.mc : m.c != null ? +m.c : pos, k = q.sec || ''; if (+m.max) { nSec[k] = (nSec[k] || 0) + 1; if (nSec[k] > +m.max) return a; } return a + c; }, 0); /* the real maximum: every question's own marks; "any 5 of 10" counts 5 */ return qs.map(q => q.id).filter(Boolean); };
   /* the line under the title of an exported test: questions, time, marks, +/- marking and the date it was created */
   const infoOf = t => { const n = +t.n_questions || 0, pos = +t.marks_correct || 0, neg = +t.marks_wrong || 0, mx = t._max != null ? t._max : n * pos; /* the test's own maximum (every question's own marks, set by idsOf), not questions x the default marks */ return ['Questions: ' + n, 'Time: ' + t.duration_min + ' min', 'Maximum marks: ' + num(mx, 2), 'Marking: +' + num(pos, 2) + ' / \u2212' + num(neg, 2), 'Date: ' + day(t.created_at)]; };
@@ -1247,7 +1256,7 @@ function adminTests(list) {
     h('ul', { class: 'at-l' }, list.map(t => { const done = t.attempt_status === 'submitted', on = t.attempt_status === 'in_progress';
       return h('li', {}, h('div', {}, h('b', { text: t.title }), h('small', { text: [t.n_questions + ' questions', t.duration_min + ' min', num(t.max_marks, 2) + ' marks', day(t.created_at)].join(' · ') })),
         done ? h('span', { class: 'at-s', text: num(t.score, 2) + ' / ' + num(t.max_score, 2) }) : null,
-        link(done ? '#/report/' + t.attempt_id : '#/t/' + t.code, done ? 'Result' : on ? 'Resume' : 'Start', 'btn ' + (done ? '' : 'pri'))); })));
+        can('isAdmin') ? link('#/my-tests', 'Manage', 'btn') : link(done ? '#/report/' + t.attempt_id : '#/t/' + t.code, done ? 'Result' : on ? 'Resume' : 'Start', 'btn ' + (done ? '' : 'pri'))); })));
 }
 async function pageModes(arg) {
   if (/^pyq(\/|$)/.test(arg)) return paperPicker(arg);
@@ -2380,6 +2389,6 @@ async function testRule(examName) {
 }
 /* what the pages in files of their own (care.js, admin.js) use from here */
 const KIT = { h, $, rpc, fresh, sb, AU, P, can, TE, toast, show, head, card, empty, link, badge, stat, modal, confirmBox, loading, errorBox, num, pct, mmss, when, day, pagerNav, saveXlsx, loadXlsx, shareReady, mathIn, STALE };
-window.AvantiPortal = { exitExam, testRule, guardExam, dropMenu, icons: IC, showChangelog, shareReady, route, leave: () => leave(false), saveWorksheet, createTestFrom, onboard, newAccount, adminTests, show, loadOnce, kit: () => KIT };
+window.AvantiPortal = { exitExam, testRule, guardExam, dropMenu, icons: IC, showChangelog, shareReady, route, leave: () => leave(false), saveWorksheet, createTestFrom, onboard, newAccount, adminTests, saved: pageWorksheets, npNote, show, loadOnce, kit: () => KIT };
 if (AU() && AU().profile && TE()) route();
 })();

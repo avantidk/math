@@ -8,8 +8,8 @@ module.exports = function (db) {
   let types = null;
   function psql(sql) { return new Promise((res, rej) => { const p = spawn('sudo', ['-u', 'postgres', 'psql', '-X', '-q', '-At', '-v', 'ON_ERROR_STOP=1', '-d', db]); let o = '', e = ''; p.stdout.on('data', d => o += d); p.stderr.on('data', d => e += d); p.on('close', c => c ? rej(new Error((/ERROR:\s*(.*)/.exec(e) || [, e])[1])) : res(o)); p.stdin.end(sql); }); }
   const uidOf = n => '00000000-0000-0000-0000-0000000000' + String(n).padStart(2, '0');
-  const sess = '11111111-1111-1111-1111-111111111111';
-  const wrap = (uid, sql) => `begin; select set_config('request.jwt.claims', ${lit(uid ? { sub: uid, role: 'authenticated', session_id: sess } : { role: 'anon' })}, true) \\g /dev/null\nset local role ${uid ? 'authenticated' : 'anon'};\n${sql};\ncommit;`;
+  const sessOf = uid => '11111111-1111-1111-1111-1111111111' + uid.slice(-2);   /* one login per account, so several accounts can be tested at once */
+  const wrap = (uid, sql, sess = uid && sessOf(uid)) => `begin; select set_config('request.jwt.claims', ${lit(uid ? { sub: uid, role: 'authenticated', session_id: sess } : { role: 'anon' })}, true) \\g /dev/null\nset local role ${uid ? 'authenticated' : 'anon'};\n${sql};\ncommit;`;
   async function typeOf(fn, a) { if (!types) types = (await psql("select proname || '|' || unnest(proargnames) || '|' || format_type(unnest(proargtypes::oid[]), null) from pg_proc where pronamespace='public'::regnamespace and pronargs>0 and array_length(proargnames,1)=pronargs")).split('\n'); const r = types.find(x => x.startsWith(fn + '|' + a + '|')); return r ? r.split('|')[2] : 'text'; }
   async function rest(uid, method, path, q, body, hdr) {
     const J = s => ({ status: 200, body: s.trim() || 'null' });
@@ -29,7 +29,7 @@ module.exports = function (db) {
   }
   const log = [];
   async function as(browser, n, o) {
-    o = o || {}; const uid = n ? uidOf(n) : null; const b64 = x => Buffer.from(JSON.stringify(x)).toString('base64url'); const exp = Math.floor(Date.now() / 1000) + 86400;
+    o = o || {}; const uid = n ? uidOf(n) : null, sess = uid && sessOf(uid); const b64 = x => Buffer.from(JSON.stringify(x)).toString('base64url'); const exp = Math.floor(Date.now() / 1000) + 86400;
     let u = null; if (uid) { const r = (await psql(`select json_build_object('id',id,'email',email,'user_metadata',raw_user_meta_data,'app_metadata',raw_app_meta_data) from auth.users where id='${uid}'`)).trim(); u = JSON.parse(r); u.aud = 'authenticated'; await psql(`insert into auth.sessions values('${sess}','${uid}') on conflict (id) do update set user_id=excluded.user_id`); }
     const c = await browser.newContext(Object.assign({ viewport: { width: 1280, height: 900 }, serviceWorkers: 'block', acceptDownloads: true }, o.ctx || {}, o.viewport ? { viewport: o.viewport } : {}));
     const ses = u && { access_token: b64({ alg: 'HS256' }) + '.' + b64({ sub: uid, role: 'authenticated', session_id: sess, exp }) + '.x', refresh_token: 'r', token_type: 'bearer', expires_in: 86400, expires_at: exp, user: u };

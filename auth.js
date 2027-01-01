@@ -1,6 +1,6 @@
 /* अंक-IT · Mathematics Dashboard · sign-in, plans and the profile menu.
    Supabase Auth (Google) for everyone, plus "Login with Avanti ID" for students the admin marked as Avanti students.
-   The plan (Free / Premium / Staff) and the role (Teacher / Student) are read from the database
+   One kind of account, the learner. The plan (Free, free week, Premium, Avanti, Staff) is read from the database
    (function my_profile); the page never decides them. Only the public "publishable" key is here. */
 (function () {
 'use strict';
@@ -254,7 +254,7 @@ async function start() {
   if (!PERM.isAdmin && /\/qbank(\.html)?\/?$/.test(location.pathname)) { location.replace('dashboard' + location.hash); return; }
   if (!(await sess)) return;
   /* right after the sign-up: one short form, every field may be left blank */
-  if (window.AvantiPortal && window.AvantiPortal.profileMissing(p).length) {
+  if (window.AvantiPortal && !p.profile_done) {
     const root = $('#auth'); root.hidden = false; $('#app').hidden = true;
     window.AvantiPortal.onboard(root, () => start());
     return;

@@ -26,7 +26,7 @@ window.AvantiAdmin = (() => {
       ths.forEach((t, i) => { const on = o.cols[i].k === S.by; t.setAttribute('aria-sort', on ? (S.dir > 0 ? 'ascending' : 'descending') : 'none'); t.querySelector('i').textContent = on ? (S.dir > 0 ? '▲' : '▼') : '↕'; });
       tbody.replaceChildren(...(l.length ? l.slice(S.page * PAGE, S.page * PAGE + PAGE).map(x => h('tr', o.open ? { class: 'pt-click', tabindex: '0', onclick: () => o.open(x), onkeydown: e => { if (e.key === 'Enter' && e.target === e.currentTarget) o.open(x); } } : {}, o.cols.map(c => h('td', { class: c.num ? 'pt-num' : null }, c.show ? c.show(x) : c.date ? dt(val(c, x)) : val(c, x) == null || val(c, x) === '' ? '—' : String(val(c, x)))), o.act ? h('td', {}, o.act(x)) : null))
         : [h('tr', {}, h('td', { colspan: String(o.cols.length + 1) }, K.empty('Nothing found', 'Change the search or the filters.')))]));
-      count.textContent = (l.length === list.length ? list.length : l.length + ' of ' + list.length) + ' rows';
+      count.textContent = (l.length === list.length ? list.length : l.length + ' of ' + list.length) + (list.length === 1 ? ' row' : ' rows');
       K.pagerNav(nav, S.page, pages, p => { S.page = p; draw(); });
     };
     const fs = (o.filters || []).map(f => { const vals = [...new Set(list.map(x => String(f.get ? f.get(x) : x[f.k] || '')).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'en', { numeric: true })); if (vals.length < 2) return null;
@@ -94,7 +94,7 @@ window.AvantiAdmin = (() => {
     const save = h('button', { type: 'button', class: 'btn pri', text: 'Save plan', onclick: async () => { save.disabled = true; try { await K.rpc('admin_set_plan', { p_user: x.id, p_plan: sel.value, p_until: sel.value === 'premium' ? until.value : null }); delete cache.accounts; K.toast('Saved.'); const r = (await rows('accounts')).find(y => y.id === x.id); await person(r || x); } catch (e) { K.toast(e.message); save.disabled = false; } } });
     const kv = [['Phone', x.mobile], ['Mail', MAIL(x)], ['What they do', x.occupation], ['School / College', x.institute], ['Class', x.class], ['Joined', dd(x.registered_at)], ['Last seen', dt(x.last_seen)], ['Practised questions', x.practice], ['Downloads', x.downloads], ['Games', x.games], ['Paid', x.paid ? 'Rs. ' + K.num(x.paid, 0) : '']];
     K.show(h('div', { class: 'pt-rep-top' }, h('a', { class: 'pt-back', href: '#/users', text: '‹ All Users', onclick: e => { e.preventDefault(); if (location.hash === '#/users' || location.hash === '#/users/accounts') users('accounts'); else location.hash = '#/users'; } }), K.head(x.full_name || MAIL(x), 'Plan: ' + (PLAN[x.plan] || x.plan) + (x.plan_until ? ' until ' + dd(x.plan_until) : ''), l.length ? shareBtn(x, true) : null)),
-      h('div', { class: 'pt-grid2' }, K.card(h('h2', { text: 'Details' }), h('dl', { class: 'ad-kv' }, kv.map(([a, b]) => [h('dt', { text: a }), h('dd', { text: b == null || b === '' ? '—' : String(b) })]))),
+      h('div', { class: 'pt-grid2' }, K.card(h('h2', { text: 'Details' }), h('dl', { class: 'ad-kv' }, kv.flatMap(([a, b]) => [h('dt', { text: a }), h('dd', { text: b == null || b === '' ? '—' : String(b) })]))),
         x.plan === 'staff' ? K.card(h('h2', { text: 'Plan' }), h('p', { class: 'pt-hint', text: 'Avanti staff: Premium is included.' })) : K.card(h('h2', { text: 'Give or end Premium' }), sel, until, h('div', { class: 'pt-actions' }, save))),
       K.card(h('h2', { text: 'Tests' }), tests(l)));
   }

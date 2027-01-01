@@ -45,11 +45,11 @@ const mathReady = async () => { await KATEX_P; if (!KFONTS) KFONTS = Promise.rac
 let BANK = null, BYID = new Map(), CHMAP = new Map(), downloads = { save: o => new Promise(res => { const blob = o.data instanceof Blob ? o.data : new Blob([o.data]); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = o.filename || 'download'; document.body.appendChild(a); a.click(); setTimeout(() => { a.remove(); res(true); }, 1500); setTimeout(() => { URL.revokeObjectURL(a.href); }, 120000); }) };   /* the address stays alive for two minutes: a big file must not be cut off while the browser is still saving it */ /* plain browser download until (and unless) the Claude runtime offers its own */
 
 /* ---------- permissions ----------
-   The plan (Free, Premium, Staff) and role come from the user's Supabase profile, read by auth.js.
+   The plan (Free, free week, Premium, Avanti, Staff) comes from the user's Supabase profile, read by auth.js.
    Owner's rule, 26 Dec 2026. Every account: PDF and print of PYQs, with the answer key. Premium: also PDFs with worked solutions, practice questions, DPPs and handouts.
-   Word / PowerPoint: Avanti teachers and the admin only, never Premium. The admin: everything, including
+   Word / PowerPoint: Avanti staff and the admin only, never Premium. The admin: everything, including
    share and copy. Every download, print, share and copy path below checks G() / need() as well as hiding its button, and the
-   Word / PowerPoint code itself (admin/ in the bucket) is sent by the server only to the admin and Avanti staff teachers (content_allowed). */
+   Word / PowerPoint code itself (admin/ in the bucket) is sent by the server only to the admin and Avanti staff (content_allowed). */
 const PERM = () => (window.AvantiAuth && window.AvantiAuth.perm) || {};
 function G(what) { return PERM()[what] === true || (what === 'pdf' && PYQ_PDF_OK); }
 /* Free accounts may download PDFs of past-year questions (PYQs) only, without the worked solutions: allowed while an export made of PYQs alone is running. */
@@ -57,7 +57,7 @@ let PYQ_PDF_OK = false;
 const pyqOnly = pages => !!pages.length && pages.every(pg => (pg.qs || []).length && pg.qs.every(x => x && x.s === 'P'));
 function need(what) {
   if (G(what)) return true;
-  toast(what === 'docx' || what === 'pptx' ? 'Word and PowerPoint files are only for Avanti teachers.' : ['share', 'copy'].includes(what) && G('pdf') ? 'Your plan includes PDF downloads and printing only.' : 'This needs a Premium membership. Open the profile menu and choose Purchase membership.');
+  toast(what === 'docx' || what === 'pptx' ? 'Word and PowerPoint files are only for Avanti staff.' : ['share', 'copy'].includes(what) && G('pdf') ? 'Your plan includes PDF downloads and printing only.' : 'This needs a Premium membership. Open the profile menu and choose Membership.');
   return false;
 }
 const extPerm = f => { const e = String(f || '').split('.').pop().toLowerCase(); return e === 'pdf' ? 'pdf' : e === 'pptx' ? 'pptx' : 'docx'; };
@@ -1004,7 +1004,8 @@ function renderLib() {
   const multiCh = LS.chs.length > 1;
   /* sources: PYQ plus every practice source, all listed */
   const cnt = {}; BANK.qs.forEach(q => { if (LS.chs.includes(q.cc)) cnt[srcOf(q)] = (cnt[srcOf(q)] || 0) + 1; });
-  const srcItems = EXAMS.concat(PUBS).map(x => [x, x + ' (' + (cnt[x] || 0) + ')']);
+  if (LS.only) LS.srcs = LS.srcs.filter(x => EXAMS.includes(x) === (LS.only === 'P'));
+  const srcItems = (LS.only === 'P' ? EXAMS : LS.only === 'N' ? PUBS : EXAMS.concat(PUBS)).map(x => [x, x + ' (' + (cnt[x] || 0) + ')']);
   LS.srcs = mfill('libSrc', srcItems, LS.srcs, v => { LS.srcs = v; renderLib(); }, 'sources', { none: 'No source picked' });
   const hasP = LS.srcs.some(x => EXAMS.includes(x)), hasN = LS.srcs.some(x => !EXAMS.includes(x));
   $('#fldYear').hidden = !hasP;
@@ -1103,7 +1104,7 @@ function shareFrom(btn, title, get) {
   closeShare(); toast('Preparing the PDF\u2026');
   if (btn) btn.disabled = true;
   Promise.resolve().then(get).then(r => sendPdf('', r.blob, r.file, title))
-    .catch(e => toast('Could not prepare the PDF' + (e && e.message ? ': ' + e.message : '')))
+    .catch(e => { if (!e || e.code !== 'limit') toast('Could not prepare the PDF' + (e && e.message ? ': ' + e.message : '')); })
     .then(() => { if (btn) btn.disabled = false; });
 }
 function printFrom(get) {
@@ -1112,21 +1113,21 @@ function printFrom(get) {
   if (!w) { toast('This view does not allow a print window. Use Download PDF, then print the file.'); return; }
   try { w.document.write('<!doctype html><title>Preparing…</title><body style="font-family:sans-serif;padding:24px">Preparing the PDF for printing…</body>'); } catch (e) { /* ignore */ }
   Promise.resolve().then(get).then(r => { const u = URL.createObjectURL(r.blob); w.location.href = u; setTimeout(() => URL.revokeObjectURL(u), 120000);   /* the PDF stays open in its window; the memory is given back after two minutes */ setTimeout(() => { try { w.focus(); w.print(); } catch (e) { /* the PDF is open: print from there */ } }, 1000); })
-    .catch(e => { try { w.close(); } catch (x) { /* ignore */ } toast('Could not prepare the PDF' + (e && e.message ? ': ' + e.message : '')); });
+    .catch(e => { try { w.close(); } catch (x) { /* ignore */ } if (!e || e.code !== 'limit') toast('Could not prepare the PDF' + (e && e.message ? ': ' + e.message : '')); });
 }
 window.__pdfPrint = printFrom; window.__pdfShare = shareFrom;
 const prtBtn = src => h('button', { type: 'button', class: 'btn ibtn', 'data-act': 'xprint', 'data-src': src, title: 'Print', 'aria-label': 'Print', html: ICO.print });
 const shrBtn = src => h('button', { type: 'button', class: 'btn ibtn', 'data-act': 'xshare', 'data-src': src, title: 'Share the PDF (WhatsApp, Discord, email)', 'aria-label': 'Share the PDF', html: ICO.share });
-/* "Save as worksheet" and "Create test" for Premium and Staff teachers, under the downloads of DPPs and PYPs */
+/* "Save" (Premium) and "Create test" (admin), under the downloads of DPPs and PYPs */
 const WS_ICO = {
   save: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>',
   test: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>'
 };
 function wsRow(src) {
-  if (!G('createTests')) return null;
+  if (!G('worksheets') && !G('isAdmin')) return null;
   return h('div', { class: 'wsrow' },
-    G('worksheets') ? h('button', { type: 'button', class: 'btn wsbtn', 'data-act': 'wssave', 'data-src': src, title: 'Keep these questions in Saved worksheets', html: WS_ICO.save + '<span>Save as worksheet</span>' }) : null,
-    h('button', { type: 'button', class: 'btn pri wsbtn', 'data-act': 'wstest', 'data-src': src, title: 'Make an online test from these questions', html: WS_ICO.test + '<span>Create test</span>' }));
+    G('worksheets') ? h('button', { type: 'button', class: 'btn wsbtn', 'data-act': 'wssave', 'data-src': src, title: 'Keep these questions in Saved (Mix DPP Maker)', html: WS_ICO.save + '<span>Save</span>' }) : null,
+    !G('isAdmin') ? null : h('button', { type: 'button', class: 'btn pri wsbtn', 'data-act': 'wstest', 'data-src': src, title: 'Make an online test from these questions', html: WS_ICO.test + '<span>Create test</span>' }));
 }
 function wsSource(src) {
   let pages = null, title = '';
@@ -1774,6 +1775,19 @@ function toggleMax(btn) {
   setTimeout(rescale, 0); setTimeout(rescale, 150);
 }
 function closeMax() { const st = document.querySelector('.stage.maxed'); if (!st) return; const b = st.querySelector('[data-act="max"]'); if (b) toggleMax(b); }
+/* Every file made from questions is counted by the database: at most 50 practice questions (Non-PYQs) a day in the files of one account, India time
+   (owner's order, 1 Jan 2027). The same question in a second file of the day is not counted again. Past-paper questions have no limit. */
+async function claimFile(pages, kind) {
+  const np = new Set(), pyq = new Set(); pages.forEach(p => (p.qs || []).forEach(q => { if (q && q.i) (q.s === 'P' ? pyq : np).add(q.i); }));
+  let r; try { r = await window.AvantiAuth.rpc('claim_download', { p_np: [...np], p_pyq: pyq.size, p_kind: kind }); } catch (e) { toast(e.message || 'Check your internet connection and try again.'); return false; }
+  if (np.size) window.dispatchEvent(new CustomEvent('avanti-np-left', { detail: r.left }));
+  if (r.ok) return true;
+  if (r.reason === 'premium') { toast('PDFs of practice questions are part of Premium.'); return false; }
+  const K = window.AvantiPortal && window.AvantiPortal.kit();
+  const text = (r.left ? 'You have ' + r.left + ' of ' + r.limit + ' practice questions left for PDFs today, and this file needs ' + r.need + '. Choose fewer questions, or come back tomorrow.' : 'You have used the ' + r.limit + ' practice questions for PDFs of today. New ones are there tomorrow.') + ' The limit is there to keep you focused: solve what you have before you collect more. On the website you can practise as many as you like.';
+  if (K) K.modal('Enough for today', K.h('p', { text }), [{ text: 'OK', pri: true, onclick: () => {} }]); else toast(text);
+  return false;
+}
 /* a Free account's PYQ-only PDF opens the PDF check (G('pdf')) for that one export only, never for other downloads */
 async function doExport(kind, p0) { try { return await doExport1(kind, p0); } finally { PYQ_PDF_OK = false; } }
 async function doExport1(kind, p0) {
@@ -1786,6 +1800,7 @@ async function doExport1(kind, p0) {
   if (freePyq) PYQ_PDF_OK = true;
   if (!pages.length || !pages[0].qs.length) { toast('Add some questions first'); return; }
   if (!downloads) { toast('Downloads are not available in this view'); return; }
+  if (!await claimFile(pages, kind)) { if (pk.onFail) pk.onFail(Object.assign(new Error('the limit of today'), { code: 'limit' })); return; }
   const btns = document.querySelectorAll('[data-act="exp"],[data-act="lexp"],[data-act="lexpall"],[data-act="pdfdl"],[data-act="xprint"],[data-act="xshare"]'); btns.forEach(b => { b.disabled = true; });
   const multi = pages.length > 1, file = fname(pk, '.' + kind);
   toast('Preparing ' + kind.toUpperCase() + '\u2026');
@@ -2021,29 +2036,29 @@ const GUIDE_HTML = () => `
 <nav class="gd-toc" aria-label="Guide sections"><a href="#gd-start">Getting started</a><a href="#gd-plans">Free and Premium</a><a href="#gd-home">Dashboard</a><a href="#gd-pyq">PYQs</a><a href="#gd-np">Non-PYQs</a><a href="#gd-dpp">DPPs</a><a href="#gd-games">Games</a><a href="#gd-test">Tests/Exams</a><a href="#gd-take">Taking a test</a><a href="#gd-rep">Reports and answers</a><a href="#gd-ho">Handouts</a><a href="#gd-dates">Exam dates</a><a href="#gd-exp">Downloads</a><a href="#gd-tips">Tips</a></nav>
 <h3 id="gd-start">Getting started</h3>
 <ul>
-<li><b>Sign in</b> with Google, or with your Student ID if you are an Avanti student. Your choice of Student or Teacher is saved the first time you sign in.</li>
-<li><b>One computer, one phone and one tablet at a time.</b> Your account can be open on one of each at the same time. If you sign in on another device of the same kind (for example a second phone), the older one is signed out. Teachers' schools are approved by अंक-IT before students and tests become visible.</li>
-<li><b>Top bar:</b> Dashboard, PYQs, DPPs, Tests/Exams, Handouts and Games. The round icon on the right is your profile menu (profile, membership, My Performance, tests, students, help and logout). The home icon opens the public home page, the question mark opens this guide, and the moon/sun switches light and dark.</li>
+<li><b>Sign in</b> with Google, or with your Avanti ID if you are on the Avanti list. Signing up is free. The form after it is optional and can be changed later in Edit Profile.</li>
+<li><b>One computer, one phone and one tablet at a time.</b> Your account can be open on one of each at the same time. If you sign in on another device of the same kind (for example a second phone), the older one is signed out.</li>
+<li><b>Top bar:</b> Dashboard, PYQs, DPPs, Tests/Exams, Handouts and Games. The round icon on the right is your profile menu (Edit Profile, My Performance, Membership, I am with you, Contact Us and Logout). The home icon opens the public home page, the question mark opens this guide, and the moon/sun switches light and dark.</li>
 <li><b>Exam countdown:</b> the days left for JEE Main and JEE Advanced are on your dashboard and at the top of the home page.</li>
 </ul>
 <h3 id="gd-plans">Free, Premium and Avanti</h3>
-<p>Free is open to every account that signs in. Premium is a one-year plan (₹299 for students, ₹599 for teachers, no auto-renewal). Avanti students and teachers get Premium without paying. A payment is not refunded once made, so try Free first.</p>
+<p>Free is open to every account that signs in. <b>Every new account can use all Premium features free for 7 days.</b> If you like it, buy Premium: one plan for everybody, Rs. 365 a year, no auto-renewal. Nothing is charged by itself. Students on the Avanti list and Avanti staff have Premium without paying. A payment is not refunded once made, so try the free week first.</p>
 <div class="gd-tw"><table class="gd-t"><thead><tr><th>What you get</th><th>Free</th><th>Premium / Avanti</th></tr></thead><tbody>
 <tr><td>All PYQs of every exam (JEE, CBSE, ISC, CUET-UG, KCET, NDA, IAT, IIT JAM) with answers and solutions</td><td>Yes</td><td>Yes</td></tr>
 <tr><td>Every kind of test: past papers, chapter-wise and full-length mocks, must-solve tests, your own tests (from PYQs)</td><td>Yes</td><td>Yes</td></tr>
-<tr><td>Report with topic analysis and rank in your school</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Report with topic analysis</td><td>Yes</td><td>Yes</td></tr>
 <tr><td>PDF download of PYQs</td><td>Yes</td><td>Yes</td></tr>
 <tr><td>First Class 11 and Class 12 handouts to view</td><td>Yes</td><td>Yes</td></tr>
 <tr><td>Non-PYQ practice questions (books and sheets)</td><td>Locked</td><td>Yes</td></tr>
-<tr><td>DPPs and the Own DPP Maker</td><td>Locked</td><td>Yes</td></tr>
+<tr><td>DPPs and the Mix DPP Maker</td><td>Locked</td><td>Yes</td></tr>
 <tr><td>Choosing Non-PYQ or Mix questions in a test (Free: PYQ only)</td><td>Locked</td><td>Yes</td></tr>
 <tr><td>All handouts (view and PDF)</td><td>Locked</td><td>Yes</td></tr>
-<tr><td>PDF download and printing of DPPs, papers and handouts</td><td>PYQs only</td><td>Yes</td></tr>
-<tr><td>Rank among all students, average and top score</td><td>School only</td><td>Yes</td></tr>
-<tr><td>Take tests made by your teacher (students)</td><td>Locked</td><td>Yes</td></tr>
-<tr><td>Teachers: unlimited test links, My Students, saved worksheets, CSV export</td><td>One trial link</td><td>Yes</td></tr>
+<tr><td>PDF download and printing of DPPs, papers and handouts</td><td>PYQs only</td><td>Yes (practice questions: up to 50 a day)</td></tr>
+<tr><td>Your rank, the average and the top score</td><td>Locked</td><td>Yes</td></tr>
+<tr><td>I am with you: questions to Ankit about studies, stress, career or anything else</td><td>3</td><td>No limit</td></tr>
+<tr><td>Saved sheets in the Mix DPP Maker</td><td>Locked</td><td>Yes</td></tr>
 </tbody></table></div>
-<p>Upgrade from the profile menu &rarr; Membership. The Help &amp; Support page compares the plans for you.</p>
+<p>Upgrade from the profile menu &rarr; Membership. The Contact Us page compares the plans for you.</p>
 <h3 id="gd-home">Dashboard</h3>
 <p>Your home screen: a greeting with your numbers, the exam countdowns, <b>Special picks</b> (similar questions, sure-shot questions, mix-breed questions), cards for PYQs, Non-PYQs, DPPs, Tests/Exams, Handouts and Bookmarks, <b>Your progress</b> (PYQs and Non-PYQs attempted, correct answers) and your recent tests. The left menu always takes you to the same places, plus Bookmarked Qs and Test History.</p>
 <h3 id="gd-pyq">PYQs</h3>
@@ -2060,13 +2075,16 @@ const GUIDE_HTML = () => `
 <h3 id="gd-dpp">DPPs (Premium)</h3>
 <ul>
 <li><b>Chapterwise DPPs</b> from BB Ex, Ln DY, Ln Ex and more, for PYQs and for Non-PYQs.</li>
-<li><b>Own DPP Maker:</b> pick chapters and subtopics, choose the sources (books and PYQs), set the toughness (easy, mixed, tough) and the mix of practice and PYQs. The sheet is made as A4 pages with live preview; turn on Answer Key and Explanation, shuffle, then download, print or share.</li>
+<li><b>Create PYQs DPPs</b> and <b>Create Non-PYQs DPPs</b> open the same maker with only the exams or only the books.</li>
+<li><b>Mix DPP Maker:</b> pick chapters and subtopics, choose the sources (books and PYQs), set the toughness (easy, mixed, tough) and the mix of practice and PYQs. The sheet is made as A4 pages with live preview; turn on Answer Key and Explanation, shuffle, then download or print it. <b>Saved</b> keeps your sheets for later.</li>
+<li><b>50 practice questions a day in files:</b> this keeps you focused on solving instead of collecting PDFs. On the website there is no limit, and past-paper questions have none.</li>
 </ul>
 <h3 id="gd-games">Games</h3>
 <p>Games are free for everybody, also without a login: <b>Tug of War</b> and <b>Cricket Run Chase</b> for two teams, and <b>Relay Race</b> for four houses, on one screen (made for the classroom smart board), or alone against the computer, with easy (L1) questions of CBSE, ISC, KCET and NDA papers. Log in to save your scores.</p>
 <h3 id="gd-test">Tests/Exams</h3>
 <p>Open Tests/Exams. Every test has marks and instructions shown before you start, and your result stays in your own account.</p>
 <ul>
+<li><b>Tests by अंक-IT:</b> when a test is made for everybody, it stands in a highlighted box at the top of Tests/Exams and on your dashboard.</li>
 <li><b>Previous Year Papers:</b> sit a real paper, shift by shift (JEE Main, JEE Advanced, IIT-JEE, AIEEE, KCET, NDA, IAT, CBSE, ISC, CUET-UG, IIT JAM), with the real time and real marking.</li>
 <li><b>Chapter Wise Mock:</b> pick a chapter for a mixed test.</li>
 <li><b>Must Solve / Similar Questions:</b> only the high-yield similar questions.</li>
@@ -2083,11 +2101,12 @@ const GUIDE_HTML = () => `
 </ul>
 <h3 id="gd-rep">Reports and answers</h3>
 <ul>
-<li>After you submit you see your score, accuracy, time, rank in your school (Premium: rank among all students, average and top), topic-wise analysis and a question-wise review with right or wrong, marks and time.</li>
+<li>After you submit you see your score, accuracy, time, topic-wise analysis (Premium: also your rank, the average and the top score) and a question-wise review with right or wrong, marks and time.</li>
 <li><b>Correct answers open when the full exam time is over</b> (for a 3-hour paper, 3 hours after you started), also if you submitted early, so that nobody can pass the answers on while others are still writing. The answer-key PDFs open at the same time; the question paper PDF is available at once.</li>
 <li><b>My Performance</b> (profile menu) lists all your tests, results and reports. The dashboard also shows your overall progress.</li>
-<li>Teachers see the results of their tests, each student's report, and can export results to CSV.</li>
 </ul>
+<h3 id="gd-care">I am with you</h3>
+<p>Write about studies, exam stress, feeling low, family, career or anything else. Ankit reads it himself and answers in the same conversation. Three questions are free, then Premium; "Feeling low" is always free. Only you and Ankit can read a conversation, and you can delete it. In a difficult moment call 14416 (Tele-MANAS), 1098 (Childline, under 18) or 112 (emergency).</p>
 <h3 id="gd-ho">Handouts</h3>
 <p>Handwritten revision notes chapter by chapter, grouped by Class 11 and Class 12. The first handout of each class is free to view; all others are part of Premium. Each handout has buttons to view it, to download the PDF and to save a black-and-white version for printing. On a PC or a tablet held sideways the viewer opens with the contents list on the left.</p>
 <h3 id="gd-dates">Exam dates</h3>
@@ -2095,14 +2114,14 @@ const GUIDE_HTML = () => `
 <div id="gd-dates-box" style="max-height:340px;overflow:auto;border:1px solid var(--color-border-line,#ccc);border-radius:8px">Loading…</div>
 <h3 id="gd-exp">Downloads</h3>
 <ul>
-<li>PDFs of previous year questions and whole past papers, with the answer key: every account, free. PDFs with worked solutions, practice questions, DPPs and handouts: Premium. Sharing files and editable Word or PowerPoint files: Avanti teachers only.</li>
+<li>PDFs of previous year questions and whole past papers, with the answer key: every account, free. PDFs with worked solutions, practice questions, DPPs and handouts: Premium. Editable Word or PowerPoint files: Avanti staff only.</li>
 <li>Question papers use two columns; equations are drawn as proper maths.</li>
 <li>If your browser blocks a download, allow downloads for this page and try again.</li>
 </ul>
 <h3 id="gd-tips">Tips</h3>
 <ul>
 <li>On a phone everything works too; options go two per row or one per row so they stay readable.</li>
-<li>Seen a wrong question, answer or figure? Use the three-lines menu on the question to report it, or write to us from Help &amp; Support.</li>
+<li>Seen a wrong question, answer or figure? Use the three-lines menu on the question to report it, or write to us from Contact Us.</li>
 <li>If a formula looks broken, refresh the page once. If you paid but are still on Free, wait two minutes and refresh, then write to us with the payment ID.</li>
 </ul>
 `;
@@ -2256,13 +2275,14 @@ async function qbInit() {
     } catch (e) { /* optional */ }
   } catch (e) { qbLoaded = false; host.textContent = 'The question bank did not load. Refresh the page.'; }
 }
-/* the Own DPP Maker of the dashboard: the same builder as the DPPs tab here, mounted inside the dashboard page */
+/* the Mix DPP Maker of the dashboard: the same builder as the DPPs tab here, mounted inside the dashboard page */
 let MK_INIT = false, MK_NODE = null;
-async function mountMaker(host) {
+/* only: 'P' the exams only (Create PYQs DPPs), 'N' the books only (Create Non-PYQs DPPs), '' everything (Mix DPP Maker) */
+async function mountMaker(host, only) {
   if (!MK_INIT) { MK_INIT = true; const guard = e => { if (e.target.closest && e.target.closest('#guideBtn, #qbInfoBtn, #qbPop')) return; onAct(e); };   /* the dashboard handles its own top-bar buttons */
     document.addEventListener('click', guard); document.addEventListener('change', onAct); downloads = gatedDownloads(downloads); window.addEventListener('resize', rescale); }
   await ensureDpp(); await mathReady();
-  const v = MK_NODE || (MK_NODE = $('#viewLib')); host.append(v); v.hidden = false; renderLib(); setTimeout(rescale, 60); setTimeout(rescale, 400);
+  const v = MK_NODE || (MK_NODE = $('#viewLib')); host.append(v); v.hidden = false; if (LS.only !== only) { LS.srcs = only === 'P' ? EXAMS.slice() : only === 'N' ? PUBS.slice() : EXAMS.concat(PUBS); LS.yrs = []; } LS.only = only || ''; renderLib(); setTimeout(rescale, 60); setTimeout(rescale, 400);
 }
 const keyExp = o => { const exp = !!(o.exp || o.explain); return { key: !!o.key || exp, exp }; };
 window.AvantiTeacher = {
@@ -2278,7 +2298,7 @@ window.AvantiTeacher = {
   shareIds: async (btn, ids, title) => { await ensureDpp(); await mathReady(); await fillT(ids.map(i => BYID.get(i))); await figDims(ids.map(i => BYID.get(i))); const pages = idPages(ids, title); if (!pages.length) { toast('None of these questions is in the question bank now'); return; } shareFrom(btn, title, () => pdfBlobOf({ pages, file: title })); },
   math: node => math(node),
   viewHandout: (x, url) => viewHandout(x, url),
-  mountMaker: host => mountMaker(host)
+  mountMaker: (host, only) => mountMaker(host, only)
 };
 
 
