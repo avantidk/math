@@ -532,6 +532,13 @@ def subtopics(code):
 def topic_slug(t): return re.sub(r'[^a-z0-9]+', '-', t.lower()).strip('-')   # ?topic= of a question list: the same rule in chq.js
 LEARN_DIR = '.github/scripts/learn'
 LEARN = {f[:-3].split('-', 1)[0]: f[:-3].split('-', 1)[1] for f in sorted(os.listdir(LEARN_DIR)) if re.fullmatch(r'1[12]M[0-9]+-[a-z-]+[.]md', f)} if os.path.isdir(LEARN_DIR) else {}   # chapters whose class notes are written: {'11M10': 'circle'}
+LEARN_B = {}   # the same for the exams of the NCERT books and for ISC (owner's order, 1 Jan 2027): {'12N10': ('learn/ncert/vector-algebra', 'Vector Algebra'), '12I21': ('learn/isc/vectors', 'Vectors')}
+for _f in sorted(os.listdir(LEARN_DIR)) if os.path.isdir(LEARN_DIR) else []:
+    _m = re.fullmatch(r'(1[12]N[0-9]+)-([a-z-]+)[.]md', _f)
+    if _m:
+        import board_syllabus as _BS
+        LEARN_B[_m[1]] = (f'learn/ncert/{_m[2]}', _BS.NAME[_m[1]])
+        for _k in re.findall(r'(?m)^isc (\w+):', open(f'{LEARN_DIR}/{_f}', encoding='utf-8').read()): LEARN_B[_k] = (f'learn/isc/{slugify(_BS.NAME[_k])}', _BS.NAME[_k])
 def more_box(e, code, ch, topic, paper='', head='Want more questions like this?', store=None, name=None, study=True):
     """The box with six buttons, three in a row, under every question and every lesson (owner's order, 30 Dec 2026, v1291): exam PYQs, chapter PYQs, topic PYQs, handouts (only in the dashboard), Learn, the whole paper.
     e = the exam's row in ALL_EXAMS; code / ch = the chapter as this exam names it; store = the storage chapter (handouts and Learn), name = its name; paper = address of the whole paper."""
@@ -539,7 +546,8 @@ def more_box(e, code, ch, topic, paper='', head='Want more questions like this?'
     b = [(f'/{pyqs_url(e)}', f'{e[1]} PYQs', ''), (f'/{u}', f'{ch} PYQs', '')]
     if topic: b.append((f'/{u}&amp;topic={topic_slug(topic)}', f'{topic} PYQs', ''))
     b.append((f'/dashboard#d/handouts{"/" + store if has else ""}', f'{nm} Handouts' if has else 'All Handouts', ''))
-    if study: b.append((f'/learn/jee/{LEARN[store]}', f'Study {nm}', '') if store in LEARN else ('/learn', f'Study {nm}', '<small>Notes coming soon</small>'))
+    if study and code in LEARN_B: b.append((f'/{LEARN_B[code][0]}', f'Study {LEARN_B[code][1]}', ''))
+    elif study: b.append((f'/learn/jee/{LEARN[store]}', f'Study {nm}', '') if store in LEARN else ('/learn', f'Study {nm}', '<small>Notes coming soon</small>'))
     if paper: b.append((f'/{paper}', 'See the Whole Paper', ''))
     return f'<section class="qp-cta mbox"><h2>{E(head)}</h2><p class="mbox-g">' + ''.join(f'<a href="{h}"><b>{E(t)}</b>{s}</a>' for h, t, s in b) + '</p></section>'
 def pdf_box(e):

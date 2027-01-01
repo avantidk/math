@@ -32,7 +32,7 @@ def breaks(rows, caps):
     """The best page breaks: [(first, last+1)...] with every page filled about equally, or None when the rows do not fit."""
     H = [r['h'] + GAP + (HEAD if k == 0 or rows[k - 1]['l'] != r['l'] else 0) for k, r in enumerate(rows)]; n = len(rows); best = None
     def slack(a, b, c): s = c - sum(H[a:b]); return None if s < 0 or b <= a else s
-    cuts = [(a,) for a in range(1, n)] if len(caps) == 2 else [(a, b) for a in range(1, n) for b in range(a + 1, n)]
+    cuts = [()] if len(caps) == 1 else [(a,) for a in range(1, n)] if len(caps) == 2 else [(a, b) for a in range(1, n) for b in range(a + 1, n)]
     for c in cuts:
         e = [0, *c, n]; s = [slack(e[k], e[k + 1], caps[k]) for k in range(len(caps))]
         if None in s: continue

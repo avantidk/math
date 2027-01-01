@@ -1,7 +1,7 @@
 """Textbook Solutions (owner's orders, 1 Jan 2027; v1303). Called by build_seo.py main(); B = the names of build_seo.py.
   /textbook-solutions                                    the books and their chapters
   /textbook-solutions/<book>/class-<n>/<chapter>         one chapter: the book's own numbering and wording of the questions, with OUR OWN solutions and figures
-Source of a chapter: textbook/<book>-<code>.txt and textbook/figs_<code>.py (chapters without these files say "coming later").
+Source of a chapter: textbook/<book>-<code>.txt and textbook/tbfigs_<code>.py (chapters without these files say "coming later").
 Format:  "== section | address | small words", then the questions:  "Ex 5 | 2 L1" or "Q 5 | 2 L1" (subtopic number of board_syllabus.py, level); the question; options as lines "(A) ..."; qfig: figure of the question; note: our remark
 about a misprint; "S:" and the solution, one step per line; sfig: figure of the solution; ans: the answer; chk: a sum in Python that must be true (python3 build_textbook.py check; needs sympy).
 Shorthand: $..$ = formula, @a = vector a, @AB = vector AB, #i = unit vector i, <2,-1,1> = 2i - j + k, [[a,b,c;d,e,f]] = determinant with the first row i, j, k.
@@ -41,7 +41,7 @@ def every(code): return {z['id']: {**z, 'book': b[0], 'sec': s[0], 'at': f'textb
 def anchor(i): return i.split('-', 1)[1].replace('.', '-').lower() if i[2:3] == 'E' else 'q-' + i.split('-', 1)[1].replace('.', '-').lower()
 bold = lambda s: re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', html.escape(s, quote=False))
 def figure(name, code, alt, ver, cls='qp-fig'):
-    sys.path[:0] = [p for p in (HERE, HERE + '/textbook') if p not in sys.path]; svg = importlib.import_module('figs_' + code).F[name].svg(); f = f'img/textbook/{code.lower()}/{name}.svg'
+    sys.path[:0] = [p for p in (HERE, HERE + '/textbook') if p not in sys.path]; svg = importlib.import_module('tbfigs_' + code).F[name].svg(); f = f'img/textbook/{code.lower()}/{name}.svg'
     if not os.path.exists(f) or open(f, encoding='utf-8').read() != svg: os.makedirs(os.path.dirname(f), exist_ok=True); open(f, 'w', encoding='utf-8').write(svg)
     w, h = re.search(r'viewBox="[-\d.]+ [-\d.]+ ([\d.]+) ([\d.]+)"', svg).groups(); return f'<img class="{cls}" src="/{f}?v={ver}" width="{round(float(w))}" height="{round(float(h))}" alt="{html.escape(alt)}" loading="lazy">'
 def parts(z, code, ver):
@@ -76,13 +76,13 @@ def chapter(B, book, name, code, cl, i, nm, learn):
 def build(B):
     import board_syllabus as BS
     urls = ['textbook-solutions']; crumbs, ld = B.trail(('Textbook Solutions', 'textbook-solutions')); desc = 'NCERT and NCERT Exemplar maths solutions for Class 11 and 12, question by question in the numbering of the book, with every step and our own figures.'
-    learn = getattr(B, 'NCERT_TOPICS', {}); sec = ''; total = 0
+    import build_learn; BL = build_learn.BOARD; sec = ''; total = 0
     for key, name, what, _ in BOOKS:
         for cl, n in ((12, 13), (11, 14)):
             li = ''
             for i in range(1, n + 1):
                 code = f'{cl}N{i}'; nm = BS.NAME[code]; done = os.path.exists(f'{HERE}/textbook/{key}-{code}.txt')
-                if done: u, k = chapter(B, key, name, code, cl, i, nm, learn.get(code)); urls.append(u); total += k
+                if done: u, k = chapter(B, key, name, code, cl, i, nm, (lambda n, c=code: BL.get((c, n))) if (code, 1) in BL else None); urls.append(u); total += k
                 a = f'<span class="ln-no">{i}</span><span class="ln-cn"><b>{B.E(nm)}</b><small>{f"{k} examples and questions solved" if done else "Coming later"}</small></span>'
                 li += f'<li><a href="/{u}">{a}<em>Open</em></a></li>' if done else f'<li><div class="off">{a}</div></li>'
             sec += B.an_sec(f'{key}-class-{cl}', f'{name} Class {cl}', what + '.', f'<ol class="ln-chs">{li}</ol>')

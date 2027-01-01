@@ -38,3 +38,12 @@ intercepts | l11c | A plane and its intercepts | Change the intercepts and watch
 pages | l14b | The planes through one line | The green plane turns about the line L like a page of a book. | Turn it until the planes are perpendicular. | Compare the angle of the planes and the angle of the normals. | Which two positions give one and the same plane?
 lineplane | l15a | The angle between a line and a plane | The blue segment is the projection of the line. | Add θ and the angle with the normal. | For which θ is the projection half as long as the segment? | Why does the formula have sin θ and not cos θ?
 spherecut | l16c | Cut a sphere with a plane | The plane moves away from the centre. | When is the circle largest? | For which p is its radius 2? | What is left when p = r?
+
+@ 12N10
+dircos | l1c | The three angles of a vector | Turn the arrow. The three squares always add up to 1. | Find a direction that makes equal angles with the axes. | Make γ = 90°. Where does the arrow lie? | Can α and β both be 30°? Try it.
+boat | l2a | A boat on a river | The blue and the brown arrow add up to the red one. | Set the water to 3 km/h and read the real speed. | For which current does the boat drift at 45°? | Does a faster current change the time of the crossing?
+sumdiff | l2c | Sum, difference and multiple | Drag the ends of a and b. | Make a and b perpendicular and compare the diagonals. | Put λ = −1. What becomes of the sum? | When is |a + b| equal to |a| + |b|?
+section | l3a | The point R on the line PQ | The number t decides where R is. | Find the midpoint. | For which t does R divide PQ externally in the ratio 2 : 1? | What happens to r when t = 0 and t = 1?
+dotproj | l4b | Dot product and projection | Turn a and watch its shadow on the line of b. | For which angle is the dot product 0? | When is the projection negative? | Is the projection of a on b changed when b becomes longer?
+cross3 | l5a | The cross product and its area | Turn b around. The red arrow is a × b. | For which angle is the area greatest? | When does a × b point down? | When is it the zero vector?
+boxvol | l6a | The volume of a leaning box | Push c to the side: the height stays the same. | Lean the box. What happens to the volume? | Make the three vectors coplanar. | Look from the side at the dashed height.
