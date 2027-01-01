@@ -61,7 +61,7 @@ end $$;
 create table if not exists public.profiles (
   id            uuid primary key references auth.users(id) on delete cascade,
   email         text,
-  role          text check (role in ('teacher', 'student')),
+  role          text not null default 'learner',   -- since v1300 one kind of account for everybody
   plan          text not null default 'free' check (plan in ('free', 'premium', 'staff')),
   premium_until timestamptz,
   is_staff      boolean not null default false,
@@ -81,30 +81,45 @@ alter table public.profiles add column if not exists category text check (char_l
 alter table public.profiles add column if not exists gender text check (char_length(gender) <= 30);
 alter table public.profiles add column if not exists batch text check (char_length(batch) <= 60);
 alter table public.profiles add column if not exists is_avanti boolean not null default false;  -- on the Avanti list: Premium included
--- A teacher's school must be approved by an Avanti admin before the teacher can edit student details
+-- Old columns of the time with schools (kept, not used since v1300)
 alter table public.profiles add column if not exists school_approved boolean not null default false;
 alter table public.profiles add column if not exists school_approved_at timestamptz;
 alter table public.profiles add column if not exists school_approved_by text;
 alter table public.profiles add column if not exists school_note text;
 alter table public.profiles add column if not exists school_request text;      -- school the user asked to move to (admin approves)
-alter table public.profiles add column if not exists school_request_at timestamptz;   -- why a school was not approved (shown to the teacher)
+alter table public.profiles add column if not exists school_request_at timestamptz;
 
 alter table public.profiles add column if not exists session text check (char_length(session) <= 20);
 -- v1100. Students/Teachers list: "Date of Premium purchase" (start of the current Premium: set by the trigger profiles_premium_since
--- whenever an account becomes Premium, by payment (grant_premium), admin_set_plan / admin_set_account / admin_add_teacher, an invite
+-- whenever an account becomes Premium, by payment (grant_premium), by the admin (admin_set_plan)
 -- or the Avanti list) and an optional date of birth for Google students (ID students' date of birth is on student_allowlist).
 -- "Date of Registration" is created_at (returned as registered_at).
 alter table public.profiles add column if not exists premium_since timestamptz;
 alter table public.profiles add column if not exists dob date;
 
--- Admins approve teachers' schools. Only verified @avantifellows.org Google accounts listed here count as admins.
+-- The admin. Only verified @avantifellows.org Google accounts listed here count as admins.
+-- v1300 (owner's order, 1 Jan 2027): ONE kind of account, "learner". No teacher / student roles, no schools, no approvals.
+--   occupation / institute  what the person is doing and their school or college: plain information, it changes no right
+--   profile_done            the form after the sign-up was shown (every field may be left blank)
+--   trial_until             one week of Premium, once per account; it ends by itself and is never charged
+--   role_before, school...  the old values: kept, hidden and not used any more, until the owner says they may be deleted
+alter table public.profiles add column if not exists role_before text;
+alter table public.profiles add column if not exists occupation text;
+alter table public.profiles drop constraint if exists profiles_occupation_check;
+alter table public.profiles add constraint profiles_occupation_check check (occupation in ('Student', 'Teacher', 'Working', 'Other'));
+alter table public.profiles add column if not exists institute text check (char_length(institute) <= 160);
+alter table public.profiles add column if not exists profile_done boolean not null default false;
+alter table public.profiles add column if not exists trial_until timestamptz;
+alter table public.profiles add column if not exists last_seen timestamptz;
+alter table public.profiles add column if not exists care_used integer not null default 0;   -- free questions used in "I am with you"
+
 create table if not exists public.app_admins (email text primary key);
 insert into public.app_admins (email) values ('ankitkamboj@avantifellows.org') on conflict do nothing;
 alter table public.app_admins enable row level security;
 revoke all on public.app_admins from anon, authenticated;
 
 
--- The plan that applies right now: Staff (Avanti teachers), Premium (Avanti students, or a paid year), otherwise Free.
+-- The plan that applies right now: Staff (@avantifellows.org accounts), Premium (Avanti students, a paid or given year, the free week), otherwise Free.
 -- Years of Premium the admin gives a new student: 2 for Class 11, 1 for Class 12 and Dropper.
 create or replace function public.premium_years(p_class text) returns integer
 language plpgsql immutable as $$ begin return case when public.norm_class(p_class) = '11' then 2 else 1 end; end $$;
@@ -114,8 +129,28 @@ language sql stable set search_path = public as $$
   select case when p.is_staff then 'staff'
               when p.is_avanti then 'premium'
               when p.premium_until is not null and p.premium_until > now() then 'premium'
+              when p.trial_until is not null and p.trial_until > now() then 'premium'   -- the free week
               else 'free' end
 $$;
+
+-- The change to one learner account: runs once. Nothing is deleted; Premium already given or paid stays until its end date.
+drop trigger if exists profiles_email_events on public.profiles;
+alter table public.profiles drop constraint if exists profiles_role_check;
+do $$
+begin
+  if not exists (select 1 from public.app_settings where key = 'learners_v1300') then
+    update public.profiles p set role_before = p.role,
+      occupation = coalesce(p.occupation, case p.role when 'teacher' then 'Teacher' when 'student' then 'Student' end),
+      institute = coalesce(p.institute, case when lower(regexp_replace(coalesce(p.school, ''), '[^A-Za-z]', '', 'g')) not in ('', 'notinschool', 'notworking', 'noschool') then p.school end),
+      profile_done = p.role is not null,
+      trial_until = case when public.plan_of(p) = 'free' then now() + interval '7 days' end;   -- accounts that are Free today get the free week once
+    update public.profiles set role = 'learner';
+    insert into public.app_settings (key, value) values ('learners_v1300', now()::text);
+  end if;
+end $$;
+alter table public.profiles alter column role set default 'learner';
+alter table public.profiles alter column role set not null;
+alter table public.profiles add constraint profiles_role_check check (role = 'learner');
 
 -- Records when an account becomes Premium (paid, given by the admin, invite or Avanti list). Avanti staff are not counted.
 -- Only the change from not-Premium to Premium sets it: an extension of a running Premium keeps the old date, and a value set
@@ -148,8 +183,8 @@ language sql stable security definer set search_path = public as $$
   select coalesce((select p.is_staff from public.profiles p where p.id = auth.uid()), false)
 $$;
 
--- The admin (a verified @avantifellows.org account listed in app_admins) has full access: every school's students,
--- tests and reports, and teacher approvals. Other Avanti teachers have every feature but see only their own school.
+-- The admin (a verified @avantifellows.org account listed in app_admins) sees every learner, test, report and payment.
+-- The other Avanti staff accounts are learners with free Premium and Word / PowerPoint downloads: they see nobody else.
 create or replace function public.admin_of(p public.profiles) returns boolean
 language sql stable security definer set search_path = public as $$
   select coalesce(p.is_staff, false) and exists (select 1 from public.app_admins a where lower(a.email) = lower(coalesce(p.email, '')))
@@ -213,25 +248,12 @@ language sql stable as $$
   from (select extract(year from (p_at - interval '3 months'))::int as y) z
 $$;
 
--- The school a person may act for. Every school (teachers, students, Avanti staff) must be approved by the admin
--- before it counts; until then this is null and nothing that belongs to a school is shown or allowed.
-create or replace function public.approved_school(p public.profiles) returns text
-language sql stable set search_path = public as $$
-  select case when p.school_approved and nullif(trim(p.school), '') is not null then p.school end
-$$;
 
--- Teachers and Staff whose school the admin approved (and the admin) can create tests and add students.
-create or replace function public.can_create_tests() returns boolean
-language sql stable security definer set search_path = public as $$
-  select coalesce((select public.admin_of(p) or ((p.is_staff or p.role = 'teacher') and public.approved_school(p) is not null)
-                     from public.profiles p where p.id = auth.uid()), false)
-$$;
 
--- Premium teachers and Staff: saved worksheets, the student list with performance, bulk upload and editing students.
-create or replace function public.is_premium_teacher() returns boolean
+-- Premium, the free week, Avanti students, Avanti staff and the admin.
+create or replace function public.has_premium() returns boolean
 language sql stable security definer set search_path = public as $$
-  select coalesce((select p.is_staff or (p.role = 'teacher' and public.plan_of(p) = 'premium')
-                   from public.profiles p where p.id = auth.uid()), false)
+  select coalesce((select public.plan_of(p) in ('premium', 'staff') from public.profiles p where p.id = auth.uid()), false)
 $$;
 
 -- True while the signed-in person is writing a test (the question bank is closed to them until they submit).
@@ -271,9 +293,10 @@ begin
   end if;
 end $$;
 
--- Yearly price in paise: students Rs. 299, teachers Rs. 599 (the razorpay Edge Function uses the same numbers).
-create or replace function public.price_paise(p_role text) returns integer
-language sql immutable as $$ select case when p_role = 'teacher' then 59900 else 29900 end $$;
+-- Yearly price of Premium in paise: Rs. 365, the same for everybody (the razorpay Edge Function uses the same number).
+drop function if exists public.price_paise(text);
+create or replace function public.price_paise() returns integer
+language sql immutable as $$ select 36500 $$;
 
 -- -------------------------------------------------------------------------------------
 -- 2. Student list (student_allowlist): students added by the admin (Avanti list) or by a school teacher.
@@ -375,16 +398,13 @@ begin
   return v;
 end $$;
 
--- A student's account always follows their row in the student list (name, school, class, ...). One place for it.
--- p_id null = every linked student (used when this file is run).
+-- An Avanti ID account takes the details of its row in the list where the learner has not typed an own value.
 create or replace function public.sync_student_profile(p_id text default null) returns void
 language sql security definer set search_path = public as $$
-  update public.profiles p set full_name = coalesce(al.full_name, p.full_name), school = coalesce(al.school, p.school),
-         school_approved = case when al.school is not null then true else p.school_approved end,
-         class = coalesce(al.class, p.class), stream = coalesce(al.stream, p.stream),
-         category = coalesce(al.category, p.category), gender = coalesce(al.gender, p.gender),
-         batch = coalesce(al.batch, p.batch), session = coalesce(al.session, p.session), is_avanti = (al.source = 'avanti'),
-         premium_until = greatest(p.premium_until, al.premium_until), updated_at = now()
+  update public.profiles p set full_name = coalesce(p.full_name, al.full_name), institute = coalesce(p.institute, al.school),
+         class = coalesce(p.class, al.class), stream = coalesce(p.stream, al.stream), category = coalesce(p.category, al.category),
+         gender = coalesce(p.gender, al.gender), batch = coalesce(al.batch, p.batch), session = coalesce(al.session, p.session),
+         is_avanti = (al.source = 'avanti'), premium_until = greatest(p.premium_until, al.premium_until), updated_at = now()
     from public.student_allowlist al
    where p.avanti_id = al.avanti_id and (p_id is null or al.avanti_id = p_id);
 $$;
@@ -406,7 +426,7 @@ begin
     update public.profiles set avanti_id = null, is_avanti = false, updated_at = now() where id = old.id;
     update public.profiles set premium_until = greatest(premium_until, old.premium_until) where id = p_user;
   end if;
-  update public.profiles set avanti_id = p_id, role = 'student', updated_at = now() where id = p_user;
+  update public.profiles set avanti_id = p_id, updated_at = now() where id = p_user;
   perform public.sync_student_profile(p_id);
 end $$;
 
@@ -466,7 +486,7 @@ end $$;
 -- Limits (counted for every ID typed, known or not, so the answers never reveal which IDs exist):
 --   5 wrong tries for one ID in 15 minutes, or 10 in 24 hours, block that ID for a while;
 --   10 wrong tries from one network in 15 minutes block that network.
--- The admin (or the student's teacher) clears the block by saving the student.
+-- The admin clears the block (admin_unlock_avanti) or by saving the ID again.
 create or replace function public.avanti_verify(p_avanti_id text, p_dob text, p_ip text) returns json
 language plpgsql security definer set search_path = public, extensions as $$
 declare
@@ -524,27 +544,12 @@ end $$;
 --      (email/password and other sign-ups are refused).
 --    * Staff: a Google identity whose verified email ends with @avantifellows.org.
 -- -------------------------------------------------------------------------------------
--- Teachers the admin added before they ever signed in (Teacher approvals -> Add a teacher). When that Google account
--- signs in for the first time it becomes a teacher with this school (approved) and plan.
-create table if not exists public.teacher_invites (
-  email         text primary key,
-  full_name     text,
-  school        text,
-  plan          text not null default 'free' check (plan in ('free', 'premium', 'avanti')),
-  premium_until timestamptz,
-  invited_by    text,
-  created_at    timestamptz not null default now()
-);
-alter table public.teacher_invites enable row level security;
-revoke all on public.teacher_invites from anon, authenticated;
-
 create or replace function public.handle_new_user() returns trigger
 language plpgsql security definer set search_path = public as $$
 declare
   v_provider text := coalesce(new.raw_app_meta_data->>'provider', '');
   v_av text;
   a public.student_allowlist;
-  inv public.teacher_invites;
 begin
   select avanti_id into v_av from public.pending_avanti where email = lower(new.email) and created_at > now() - interval '5 minutes';
   -- Google and Discord (owner's order, 5 Dec 2026) sign in with OAuth; Telegram accounts are made only by the Edge Function telegram-login
@@ -553,41 +558,26 @@ begin
     raise exception 'Please sign in with Google, Discord or Telegram';
   end if;
   if v_provider = 'telegram' then
-    insert into public.profiles (id, email, full_name, telegram_id)
-    values (new.id, null, left(nullif(trim(new.raw_user_meta_data->>'full_name'), ''), 120), (new.raw_app_meta_data->>'telegram_id')::bigint)
+    insert into public.profiles (id, trial_until, email, full_name, telegram_id)
+    values (new.id, now() + interval '7 days', null, left(nullif(trim(new.raw_user_meta_data->>'full_name'), ''), 120), (new.raw_app_meta_data->>'telegram_id')::bigint)
     on conflict (id) do nothing;
     return new;
   end if;
   if v_av is not null then
     select * into a from public.student_allowlist where avanti_id = v_av and source = 'avanti';
-    if a.avanti_id is null then raise exception 'Only Avanti students can sign in with a Student ID'; end if;
-    insert into public.profiles (id, email, role, full_name, school, school_approved, school_approved_at, class, stream, category, gender, batch, session, avanti_id, is_avanti, premium_until)
-    values (new.id, null, 'student', a.full_name, a.school, a.school is not null, now(), a.class, a.stream, a.category, a.gender, a.batch, a.session, v_av, true, a.premium_until)
+    if a.avanti_id is null then raise exception 'Only Avanti students can sign in with an Avanti ID'; end if;
+    insert into public.profiles (id, email, full_name, institute, class, stream, category, gender, batch, session, avanti_id, is_avanti, premium_until)
+    values (new.id, null, a.full_name, a.school, a.class, a.stream, a.category, a.gender, a.batch, a.session, v_av, true, a.premium_until)
     on conflict (id) do nothing;
     delete from public.pending_avanti where email = lower(new.email);
   else
-    insert into public.profiles (id, email, full_name)
-    values (new.id, lower(new.email), left(coalesce(new.raw_user_meta_data->>'full_name', new.raw_user_meta_data->>'name'), 120))
+    insert into public.profiles (id, trial_until, email, full_name)   -- every new account gets one week of Premium, once
+    values (new.id, now() + interval '7 days', lower(new.email), left(coalesce(new.raw_user_meta_data->>'full_name', new.raw_user_meta_data->>'name'), 120))
     on conflict (id) do nothing;
-    -- an address the provider has not verified (Discord can report one) never claims a teacher invite or a student's row
+    -- an address the provider has not verified (Discord can report one) never claims a row of the Avanti list
     if v_provider = 'discord' and new.email_confirmed_at is null then return new; end if;
-    -- a student whose teacher (or the admin) added them with this Google email: linked to that row, school already approved
     select * into a from public.student_allowlist where email is not null and lower(email) = lower(new.email);
-    if a.avanti_id is not null and not exists (select 1 from public.teacher_invites where email = lower(new.email)) then
-      perform public.link_student_account(new.id, a.avanti_id);
-      return new;
-    end if;
-    select * into inv from public.teacher_invites where email = lower(new.email);
-    if inv.email is not null then   -- added by the admin beforehand: teacher with the chosen school and plan
-      update public.profiles set role = 'teacher', full_name = coalesce(inv.full_name, full_name), school = inv.school,
-             school_approved = inv.school is not null, school_approved_at = case when inv.school is not null then now() end,
-             school_approved_by = case when inv.school is not null then inv.invited_by end,
-             is_avanti = (inv.plan = 'avanti'),
-             premium_until = case when inv.plan = 'premium' then coalesce(inv.premium_until, now() + interval '1 year') end,
-             plan = case when inv.plan = 'free' then 'free' else 'premium' end, updated_at = now()
-       where id = new.id;
-      delete from public.teacher_invites where email = lower(new.email);
-    end if;
+    if a.avanti_id is not null then perform public.link_student_account(new.id, a.avanti_id); end if;
   end if;
   return new;
 end $$;
@@ -632,101 +622,37 @@ begin
   if auth.uid() is null then return null; end if;
   select * into p from public.profiles where id = auth.uid();
   if p.id is null then return null; end if;
-  if p.plan <> public.plan_of(p) then   -- a paid year ended: drop to Free
-    update public.profiles set plan = public.plan_of(p), updated_at = now() where id = p.id returning * into p;
+  if p.plan <> public.plan_of(p) or p.last_seen is null or p.last_seen < now() - interval '10 minutes' then   -- a paid year or the free week ended: Free
+    update public.profiles set plan = public.plan_of(p), last_seen = now() where id = p.id returning * into p;
   end if;
-  return json_build_object('id', p.id, 'email', p.email, 'role', p.role, 'plan', public.plan_of(p),
-    'premium_until', p.premium_until, 'is_staff', p.is_staff, 'full_name', p.full_name, 'school', p.school,
-    'class', p.class, 'stream', p.stream, 'category', p.category, 'gender', p.gender, 'batch', p.batch, 'session', p.session,
-    'avanti_id', p.avanti_id, 'is_avanti', p.is_avanti, 'heard_from', p.heard_from, 'heard_other', p.heard_other,
-    'dob', p.dob, 'registered_at', p.created_at, 'premium_since', p.premium_since,
-    'mobile', p.mobile, 'telegram', p.telegram_id is not null,
-    'can_create_tests', public.admin_of(p) or ((p.is_staff or p.role = 'teacher') and public.approved_school(p) is not null),
-    'can_manage_students', p.is_staff or (p.role = 'teacher' and public.plan_of(p) = 'premium'),
-    'price_paise', public.price_paise(p.role),
-    'school_approved', public.admin_of(p) or public.approved_school(p) is not null, 'school_note', p.school_note,
-    'school_request', p.school_request, 'school_request_at', p.school_request_at,
-    'is_admin', public.is_admin(),
-    'pending_approvals', case when public.is_admin() then (select count(*) from public.profiles t
-        where t.role is not null and not t.school_approved and t.school is not null and not public.admin_of(t)) end);
+  return json_build_object('id', p.id, 'email', p.email, 'role', p.role, 'plan', public.plan_of(p), 'plan_label', public.plan_label(p),
+    'premium_until', p.premium_until, 'trial_until', p.trial_until, 'is_staff', p.is_staff, 'is_avanti', p.is_avanti, 'avanti_id', p.avanti_id,
+    'full_name', p.full_name, 'occupation', p.occupation, 'institute', p.institute, 'class', p.class, 'mobile', p.mobile,
+    'heard_from', p.heard_from, 'heard_other', p.heard_other, 'profile_done', p.profile_done,
+    'registered_at', p.created_at, 'premium_since', p.premium_since, 'telegram', p.telegram_id is not null,
+    'price_paise', public.price_paise(), 'is_admin', public.is_admin());
 end $$;
 
--- The Teacher / Student choice is saved once, on the first sign-in. After that only the database owner can change it.
-create or replace function public.set_my_role(p_role text) returns json
-language plpgsql security definer set search_path = public as $$
-begin
-  if p_role not in ('teacher', 'student') then raise exception 'Choose Teacher or Student'; end if;
-  if p_role = 'teacher' and exists (select 1 from public.payments where user_id = auth.uid() and status = 'paid' and amount_paise < public.price_paise('teacher')) then
-    raise exception 'This account bought the student plan, so it can only be a student account';
-  end if;
-  update public.profiles set role = p_role, updated_at = now() where id = auth.uid() and role is null;
-  -- "Not Working" is for teachers only: a student account never keeps it (the student chooses a school again)
-  update public.profiles set school = null, school_approved = false, school_approved_at = null, updated_at = now()
-   where id = auth.uid() and role = 'student' and public.is_not_working(school);
-  return public.my_profile();
-end $$;
 
-drop function if exists public.update_my_profile(text, text, text, text);
-drop function if exists public.update_my_profile(text, text, text, text, text, text);
-drop function if exists public.update_my_profile(text, text, text, text, text, text, text, text);   -- before p_dob (v1100)
--- Saves the signed-in user's details. Every field is required (teachers: name and school).
--- The school is chosen once and waits for the admin's approval; after that it changes only through
--- request_school_change (approved by the admin). Only the admin sets their own school freely.
--- Students fill each detail once; after that only the admin can correct it (teachers can view their students).
--- p_dob (optional, Google students only, set once): date of birth, age 8 to 80. Student-ID accounts keep theirs on the ID list.
-create or replace function public.update_my_profile(p_full_name text, p_school text, p_class text, p_stream text,
-  p_category text default null, p_gender text default null, p_heard_from text default null, p_heard_other text default null,
-  p_dob date default null) returns json
+-- Saves the learner's own details. Every field may be left blank, and everything can be changed at any time; nothing here changes a right.
+create or replace function public.save_my_profile(p jsonb) returns json
 language plpgsql security definer set search_path = public as $$
-declare me public.profiles; v_av boolean; v_admin boolean;
+declare v_mob text := regexp_replace(coalesce(p ->> 'mobile', ''), '[\s()-]', '', 'g'); v_class text := public.norm_class(left(p ->> 'class', 20));
 begin
   if auth.uid() is null then raise exception 'Please sign in again'; end if;
-  select * into me from public.profiles where id = auth.uid();
-  if me.role is null and not me.is_staff then raise exception 'Choose Teacher or Student first'; end if;
-  v_av := me.role = 'student';   -- students: a detail, once filled, stays
-  v_admin := public.admin_of(me);
-  if p_dob is not null and me.role = 'student' and me.avanti_id is null and me.dob is null
-     and (p_dob > current_date - interval '8 years' or p_dob < current_date - interval '80 years') then
-    raise exception 'Please enter a correct date of birth.';
+  if v_mob <> '' then
+    v_mob := regexp_replace(v_mob, '^(\+91|91|0)(?=[6-9][0-9]{9}$)', '');
+    if v_mob !~ '^[6-9][0-9]{9}$' then raise exception 'Please enter a 10-digit Indian mobile number, or leave the field blank.'; end if;
   end if;
   update public.profiles set
-    full_name = case when not v_admin and full_name is not null then full_name else left(nullif(trim(p_full_name), ''), 120) end,
-    school    = case when school is not null and not v_admin then school else left(nullif(trim(p_school), ''), 160) end,
-    school_approved = case when v_admin then nullif(trim(p_school), '') is not null
-                           when school is null then (case when role = 'student' then public.is_no_school(p_school) else public.is_not_working(p_school) end) else school_approved end,
-    school_approved_at = case when v_admin or (school is null and (case when role = 'student' then public.is_no_school(p_school) else public.is_not_working(p_school) end)) then now()
-                              when school is null then null else school_approved_at end,
-    school_note = case when school is null then null else school_note end,
-    class     = case when v_av and class     is not null then class     else public.norm_class(left(p_class, 20)) end,
-    stream    = case when v_av and stream    is not null then stream    else public.norm_stream(left(p_stream, 40)) end,
-    category  = case when v_av and category  is not null then category  else public.norm_category(left(p_category, 30)) end,
-    gender    = case when v_av and gender    is not null then gender    else public.norm_gender(left(p_gender, 30)) end,
-    heard_from  = case when heard_from is not null then heard_from
-                       when p_heard_from in ('Discord/Reddit', 'Friend/Teacher', 'Google/Bing', 'Other') then p_heard_from else null end,
-    heard_other = case when heard_from is not null then heard_other
-                       when p_heard_from = 'Other' then left(nullif(trim(p_heard_other), ''), 120) else null end,
-    dob = case when dob is not null or role is distinct from 'student' or avanti_id is not null then dob else p_dob end,
-    updated_at = now()
-  where id = auth.uid() returning * into me;
-  if me.role = 'student' and public.is_not_working(me.school) then
-    raise exception '"Not Working" is only for teachers. Please choose your school, or "Not in School".';
-  end if;
-  if me.role is distinct from 'student' and public.is_no_school(me.school) then
-    raise exception '"Not in School" is only for students. Please choose your school, or "Not Working".';
-  end if;
-  if me.role = 'student' and me.session is null and me.class is not null then
-    update public.profiles set session = public.session_for(class) where id = me.id returning * into me;
-  end if;
-  if me.role = 'student' and ((me.class is not null and me.class not in ('11', '12', 'Dropper'))
-     or (me.stream is not null and me.stream not in ('JEE', 'NEET', 'KCET (PCM)', 'KCET (PCB)'))
-     or (me.category is not null and me.category not in ('General', 'Gen-EWS', 'OBC-NCL', 'SC', 'ST'))
-     or (me.gender is not null and me.gender not in ('Male', 'Female', 'Other'))) then
-    raise exception 'Choose class, stream, category and gender from the lists.';
-  end if;
-  if me.full_name is null or me.school is null
-     or (me.role = 'student' and (me.class is null or me.stream is null or me.category is null or me.gender is null)) then
-    raise exception 'Please fill in every field. All details are required.';
-  end if;
+    full_name = left(nullif(trim(p ->> 'full_name'), ''), 120),
+    mobile = case when v_mob = '' then null else '+91' || v_mob end,
+    occupation = case when p ->> 'occupation' in ('Student', 'Teacher', 'Working', 'Other') then p ->> 'occupation' end,
+    institute = left(nullif(trim(p ->> 'institute'), ''), 160),
+    class = case when v_class in ('11', '12', 'Dropper') then v_class end,
+    heard_from = case when p ->> 'heard_from' in ('Discord/Reddit', 'Friend/Teacher', 'Google/Bing', 'Other') then p ->> 'heard_from' else heard_from end,
+    profile_done = true, updated_at = now()
+   where id = auth.uid();
   return public.my_profile();
 end $$;
 
@@ -780,7 +706,7 @@ begin
   update public.payments set status = 'paid', payment_id = p_payment_id, error = null, paid_at = now(), updated_at = now()
    where order_id = p_order_id;
   update public.profiles
-     set premium_until = greatest(coalesce(premium_until, now()), now()) + interval '1 year',
+     set premium_until = greatest(coalesce(premium_until, now()), coalesce(trial_until, now()), now()) + interval '1 year',   -- the days left of Premium or of the free week are not lost
          premium_since = case when not is_staff and (is_avanti or premium_until > now()) then coalesce(premium_since, now()) else now() end,
          plan = case when is_staff then 'staff' else 'premium' end, updated_at = now()
    where id = v_uid;
@@ -797,7 +723,7 @@ language sql security definer set search_path = public as $$
 $$;
 
 -- -------------------------------------------------------------------------------------
--- 6. Saved worksheets (Premium and Staff teachers): a named list of question IDs
+-- 6. Saved worksheets (Premium): a named list of question IDs
 -- -------------------------------------------------------------------------------------
 create table if not exists public.worksheets (
   id           uuid primary key default gen_random_uuid(),
@@ -839,29 +765,23 @@ create table if not exists public.tests (
 );
 -- Extra schools for one test (admin only): the test is for `school` and for every school listed here.
 alter table public.tests add column if not exists schools text[];
-create or replace function public.test_for_school(t public.tests, s text) returns boolean
-language sql stable as $$
-  select t.school is null or lower(t.school) = lower(coalesce(s, ''))
-      or exists (select 1 from unnest(coalesce(t.schools, '{}'::text[])) x where lower(x) = lower(coalesce(s, '')))
-$$;
 create index if not exists tests_owner on public.tests (owner_id, created_at desc);
 alter table public.tests add column if not exists target_classes text[];
 alter table public.tests add column if not exists target_streams text[];
--- tests of "Not Working" teachers: open to any (approved) student who has the link, not shown in Available tests
+-- old column, not used any more
 alter table public.tests add column if not exists link_only boolean not null default false;
 -- reading time (CBSE: 5 minutes to read the paper before writing; no answer can be given in it): counted on top of duration_min
 alter table public.tests add column if not exists reading_min integer not null default 0;
--- v970. Who a test is for: 'school' (made by a teacher for a class and batch of their school), 'self' (a personal test: only its owner),
--- 'teachers_link' (a Premium teacher's personal test shared by link with other Premium teachers), 'all_teachers' / 'all_students' (admin).
-alter table public.tests add column if not exists audience text not null default 'school';
+alter table public.tests add column if not exists audience text not null default 'self';
 alter table public.tests add column if not exists personal boolean not null default false;
 alter table public.tests add column if not exists paper_key text;
-do $$ begin
-  if not exists (select 1 from pg_constraint where conname = 'tests_audience_check') then
-    alter table public.tests add constraint tests_audience_check check (audience in ('school', 'self', 'teachers_link', 'all_teachers', 'all_students'));
-  end if;
-end $$;
--- A free teacher may make one test link as a trial (counted for the whole life of the account, even if the test is deleted).
+-- v1300. Who a test is for: 'self' (only its owner) or 'all' (made by the admin, for every learner). No other kind and no sharing by link.
+alter table public.tests drop constraint if exists tests_audience_check;
+drop trigger if exists tests_guard on public.tests;
+drop trigger if exists tests_school on public.tests;
+update public.tests set audience = case when audience in ('all_students', 'all_teachers') then 'all' else 'self' end where audience not in ('self', 'all');
+alter table public.tests alter column audience set default 'self';
+alter table public.tests add constraint tests_audience_check check (audience in ('self', 'all'));
 alter table public.profiles add column if not exists links_made integer not null default 0;
 
 -- Once a student has submitted, the questions and marking of a test are frozen (title, dates and on/off can still change).
@@ -872,13 +792,12 @@ begin
   if (new.questions is distinct from old.questions or new.marks_correct is distinct from old.marks_correct
       or new.marks_wrong is distinct from old.marks_wrong)
      and exists (select 1 from public.attempts a where a.test_id = old.id and a.status = 'submitted') then
-    raise exception 'Students have already submitted this test, so its questions and marks cannot change. Make a copy instead.';
+    raise exception 'This test has already been submitted by learners, so its questions and marks cannot change. Make a copy instead.';
   end if;
   return new;
 end $$;
 
--- A teacher's test is always for the teacher's own APPROVED school (only the admin can choose any school, or all schools),
--- and it is open only to the classes and streams the teacher chose.
+-- Limits for every test, and who it is for: only the admin makes tests for everybody.
 create or replace function public.tests_school() returns trigger
 language plpgsql security definer set search_path = public as $$
 declare o public.profiles;
@@ -892,35 +811,8 @@ begin
      and (select count(*) from public.tests x where x.owner_id = o.id and x.created_at > now() - interval '1 day') >= 100 then
     raise exception 'You made 100 tests in the last 24 hours. Please try again tomorrow.';
   end if;
-  if new.audience in ('self', 'teachers_link', 'all_teachers', 'all_students') then
-    -- personal and admin tests are made by create_personal_test(); they belong to no school
-    new.school := null; new.schools := null; new.link_only := false;
-    if new.audience = 'all_students' then
-      new.target_classes := coalesce(nullif(new.target_classes, '{}'::text[]), array['11', '12', 'Dropper']);
-      new.target_streams := coalesce(nullif(new.target_streams, '{}'::text[]), array['JEE', 'NEET', 'KCET (PCM)', 'KCET (PCB)']);
-    end if;
-    return new;
-  end if;
-  if tg_op = 'INSERT' and not public.admin_of(o) and not o.is_staff and public.plan_of(o) = 'free' and coalesce(o.links_made, 0) >= 1 then
-    raise exception 'A free account can make one test link as a trial. Premium is needed for more.';
-  end if;
-  if tg_op = 'INSERT' and not public.admin_of(o) then
-    update public.profiles set links_made = coalesce(links_made, 0) + 1 where id = o.id;
-  end if;
-  if not public.admin_of(o) then   -- only the admin can choose another school or all schools
-    if public.approved_school(o) is null then
-      raise exception 'Tests can be made after the admin approves your school (Edit profile shows the status).';
-    end if;
-    if public.is_not_working(o.school) then new.school := null; new.link_only := true;   -- any student with the link
-    else new.school := o.school; new.link_only := false; end if;
-    new.schools := null;   -- several schools: admin only
-  else
-    new.link_only := false;
-  end if;
-  new.target_classes := (select array_agg(distinct public.norm_class(c)) from unnest(new.target_classes) c where nullif(trim(c), '') is not null);
-  new.target_streams := (select array_agg(distinct public.norm_stream(c)) from unnest(new.target_streams) c where nullif(trim(c), '') is not null);
-  if coalesce(cardinality(new.target_classes), 0) = 0 then raise exception 'Choose at least one class for the test.'; end if;
-  if coalesce(cardinality(new.target_streams), 0) = 0 then raise exception 'Choose at least one stream for the test.'; end if;
+  if not public.admin_of(o) then new.audience := 'self'; end if;
+  new.school := null; new.schools := null; new.link_only := false;
   return new;
 end $$;
 
@@ -1008,8 +900,8 @@ revoke all on public.worksheets, public.tests from anon, authenticated;
 grant select on public.payments to authenticated;
 grant select, delete on public.worksheets, public.tests to authenticated;
 grant insert (title, question_ids), update (title, question_ids, updated_at) on public.worksheets to authenticated;
-grant insert (title, duration_min, marks_correct, marks_wrong, target_classes, target_streams, school, questions, is_active),
-      update (title, duration_min, marks_correct, marks_wrong, target_classes, target_streams, school, questions, is_active)
+grant insert (title, duration_min, marks_correct, marks_wrong, questions, is_active, audience),
+      update (title, duration_min, marks_correct, marks_wrong, questions, is_active)
    on public.tests to authenticated;
 
 drop policy if exists profiles_own on public.profiles;
@@ -1030,8 +922,8 @@ drop policy if exists worksheets_insert on public.worksheets;
 drop policy if exists worksheets_update on public.worksheets;
 drop policy if exists worksheets_delete on public.worksheets;
 create policy worksheets_select on public.worksheets for select to authenticated using (owner_id = auth.uid());
-create policy worksheets_insert on public.worksheets for insert to authenticated with check (owner_id = auth.uid() and public.is_premium_teacher());
-create policy worksheets_update on public.worksheets for update to authenticated using (owner_id = auth.uid()) with check (owner_id = auth.uid() and public.is_premium_teacher());
+create policy worksheets_insert on public.worksheets for insert to authenticated with check (owner_id = auth.uid() and public.has_premium());
+create policy worksheets_update on public.worksheets for update to authenticated using (owner_id = auth.uid()) with check (owner_id = auth.uid() and public.has_premium());
 create policy worksheets_delete on public.worksheets for delete to authenticated using (owner_id = auth.uid());
 
 drop policy if exists tests_select on public.tests;
@@ -1039,61 +931,31 @@ drop policy if exists tests_insert on public.tests;
 drop policy if exists tests_update on public.tests;
 drop policy if exists tests_delete on public.tests;
 create policy tests_select on public.tests for select to authenticated using (owner_id = auth.uid() or (select public.is_admin()));
-create policy tests_insert on public.tests for insert to authenticated with check (owner_id = auth.uid() and public.can_create_tests());
-create policy tests_update on public.tests for update to authenticated using (owner_id = auth.uid()) with check (owner_id = auth.uid() and public.can_create_tests());
+create policy tests_insert on public.tests for insert to authenticated with check (owner_id = auth.uid() and public.is_admin());
+create policy tests_update on public.tests for update to authenticated using (owner_id = auth.uid()) with check (owner_id = auth.uid() and public.is_admin());
 create policy tests_delete on public.tests for delete to authenticated using (owner_id = auth.uid());
 
 -- -------------------------------------------------------------------------------------
 -- 10. Taking a test
 -- -------------------------------------------------------------------------------------
 
--- Why this account may not take this test (null = may take it). One place for every rule, used by the start screen, the list and start_attempt.
 create or replace function public.test_block_reason(t public.tests, me public.profiles) returns text
 language plpgsql stable set search_path = public as $$
-declare pl text := public.plan_of(me);
 begin
-  if public.admin_of(me) then return null; end if;
-  if t.audience = 'self' then
-    if t.owner_id <> me.id then return 'This is a personal test.'; end if;
-  elsif t.audience = 'teachers_link' then
-    if t.owner_id <> me.id and not (me.is_staff or (me.role = 'teacher' and pl = 'premium')) then return 'This test is for Premium teachers who have the link.'; end if;
-  elsif t.audience = 'all_teachers' then
-    if not (me.is_staff or me.role = 'teacher') then return 'This test is for teachers.'; end if;
-  elsif t.audience = 'all_students' then
-    if me.role is distinct from 'student' then return 'This test is for students.'; end if;
-  else
-    if me.role is distinct from 'student' then return 'Tests made by teachers are for their students.'; end if;
-    if pl <> 'premium' then return 'Tests made by teachers are for Premium students. Get Premium to take this test.'; end if;
-    if public.approved_school(me) is null then return 'Your school is waiting for approval by the admin. Tests open after it is approved.'; end if;
-    if not public.test_for_school(t, me.school) then
-      return 'This test is only for students of ' || array_to_string(array[t.school] || coalesce(t.schools, '{}'::text[]), ', ') || '.';
-    end if;
-    if not (me.class = any(t.target_classes) and me.stream = any(t.target_streams)) then
-      return 'This test is only for Class ' || array_to_string(t.target_classes, ', ') || ' · ' || array_to_string(t.target_streams, ', ') || '.';
-    end if;
-  end if;
-  return null;
+  if public.admin_of(me) or t.audience = 'all' or t.owner_id = me.id then return null; end if;
+  return 'This is a personal test of another learner.';
 end $$;
 
--- Tests a student can see in "Available tests": active, matching their class and stream, and only once the admin has
--- approved the student's school (so a new account cannot claim a school and see its tests).
-create or replace function public.list_available_tests() returns json
+-- The admin's tests, for every learner: shown in a highlighted box on the dashboard and in Tests/Exams.
+create or replace function public.admin_tests() returns json
 language sql stable security definer set search_path = public as $$
   select coalesce(json_agg(x order by x.created_at desc), '[]'::json) from (
-    select t.code, t.title, t.duration_min, t.n_questions, t.marks_correct, t.marks_wrong, t.target_classes, t.target_streams,
-           t.school, t.created_at, coalesce(o.full_name, 'Teacher') as teacher,
-           a.id as attempt_id, a.status as attempt_status, a.score, a.max_score
-      from public.tests t
-      join public.profiles me on me.id = auth.uid()
-      left join public.profiles o on o.id = t.owner_id
-      left join public.attempts a on a.test_id = t.id and a.user_id = me.id
-     where t.is_active and t.owner_id <> me.id
-       and (t.audience = 'all_students' and me.role = 'student'
-            or (t.audience = 'school' and me.role = 'student' and public.plan_of(me) = 'premium'
-                and me.class = any(t.target_classes) and me.stream = any(t.target_streams)
-                and public.approved_school(me) is not null and not t.link_only
-                and public.test_for_school(t, me.school)))
-     order by t.created_at desc limit 200) x
+    select t.code, t.title, t.duration_min, t.reading_min, t.n_questions, t.created_at,
+           (select coalesce(sum(coalesce((e -> 'm' ->> 'c')::numeric, t.marks_correct)), 0) from jsonb_array_elements(t.questions) e) as max_marks,
+           a.id as attempt_id, a.status as attempt_status, a.score, a.max_score, a.submitted_at
+      from public.tests t left join public.attempts a on a.test_id = t.id and a.user_id = auth.uid()
+     where auth.uid() is not null and t.audience = 'all' and t.is_active
+     order by t.created_at desc limit 30) x
 $$;
 
 -- What the start screen of a test link shows. No questions or answers.
@@ -1101,11 +963,9 @@ create or replace function public.test_info(p_code text) returns json
 language sql stable security definer set search_path = public as $$
   select json_build_object('title', t.title, 'duration_min', t.duration_min, 'reading_min', t.reading_min, 'n_questions', t.n_questions,
            'marks_correct', t.marks_correct, 'marks_wrong', t.marks_wrong, 'is_active', t.is_active,
-           'is_owner', t.owner_id = auth.uid(), 'teacher', coalesce(o.full_name, 'Teacher'),
-           'attempt_id', a.id, 'attempt_status', a.status, 'school', t.school,
-           'target_classes', t.target_classes, 'target_streams', t.target_streams,
+           'is_owner', t.owner_id = auth.uid(), 'by_admin', t.audience = 'all',
+           'attempt_id', a.id, 'attempt_status', a.status,
            'for_me', public.test_block_reason(t, me) is null, 'blocked', public.test_block_reason(t, me), 'audience', t.audience,
-           'school_pending', public.approved_school(me) is null and not public.admin_of(me),
            -- a section with a choice ("attempt any 5 of 10", m.max) counts only that many questions
            'max_marks', (select coalesce(sum(g.c * case when g.mx is null then g.n else least(g.n, g.mx) end), 0) from (
                select e ->> 'sec' as sec, coalesce((e -> 'm' ->> 'c')::numeric, t.marks_correct) as c, (e -> 'm' ->> 'max')::integer as mx, count(*) as n
@@ -1116,7 +976,6 @@ language sql stable security definer set search_path = public as $$
                  from jsonb_array_elements(t.questions) with ordinality z(e, o) group by 1, 2, 4, 5, 6, 7, 8) k))
     from public.tests t
     join public.profiles me on me.id = auth.uid()
-    left join public.profiles o on o.id = t.owner_id
     left join public.attempts a on a.test_id = t.id and a.user_id = auth.uid()
    where t.code = lower(trim(p_code)) and auth.uid() is not null
 $$;
@@ -1297,15 +1156,14 @@ begin
   if public.session_revoked() then raise exception 'This login was signed out on this device. Sign in again to carry on.'; end if;
   perform public.sweep_attempts(auth.uid());   -- a test whose time is over is submitted with the saved answers
   select * into t from public.tests where code = lower(trim(p_code));
-  if t.id is null then raise exception 'This test link is not valid. Ask your teacher for the link again.'; end if;
-  if t.owner_id = auth.uid() and t.audience not in ('self', 'teachers_link') then raise exception 'This is your own test. Open it from My Tests to preview it.'; end if;
+  if t.id is null then raise exception 'This test was not found.'; end if;
   select * into me from public.profiles where id = auth.uid();
   select * into a from public.attempts where test_id = t.id and user_id = me.id;
   if a.id is null then
     if not t.is_active then raise exception 'This test is not open right now.'; end if;
     if public.test_block_reason(t, me) is not null then raise exception '%', public.test_block_reason(t, me); end if;
     insert into public.attempts (test_id, user_id, student_name, school, class, stream, category, gender, session, last_beat, elapsed_sec)
-    values (t.id, me.id, me.full_name, me.school, me.class, me.stream, me.category, me.gender, me.session, now(), 0)
+    values (t.id, me.id, me.full_name, me.institute, me.class, me.stream, me.category, me.gender, me.session, now(), 0)
     on conflict (test_id, user_id) do nothing;
     select * into a from public.attempts where test_id = t.id and user_id = me.id;
   end if;
@@ -1401,28 +1259,18 @@ begin
   if a.id is null then raise exception 'Report not found'; end if;
   select * into t from public.tests where id = a.test_id;
   select * into me from public.profiles where id = auth.uid();
-  if not (a.user_id = me.id or public.admin_of(me)
-          or (t.audience = 'school' and public.approved_school(me) is not null and public.is_premium_teacher()
-              and (t.owner_id = me.id or lower(me.school) = lower(coalesce(a.school, ''))))) then
-    raise exception 'Report not found';
-  end if;
+  if a.id is null or not (a.user_id = me.id or public.admin_of(me)) then raise exception 'Report not found'; end if;
     v_mine := a.user_id = me.id;
   -- the correct answers open when the time of the paper is over (the duration of the paper, counted from the student's start, plus any time the clock was paused),
   -- also when the student submitted early; the rest of the report (score, ranks, right or wrong, marks, topic analysis) is shown at once
   v_keys := not v_mine or now() >= a.started_at + make_interval(mins => coalesce(t.duration_min, 180) + t.reading_min);
-  -- another teacher of the same school does not see the answers of a colleague's test before that attempt's time is over (the test's owner and the admin do)
-  if not v_mine and not public.admin_of(me) and t.owner_id is distinct from me.id then
-    v_keys := now() >= a.started_at + make_interval(mins => coalesce(t.duration_min, 180) + t.reading_min);
-  end if;
-  -- Free students see their school only; Premium students, teachers and Staff also see the comparison with all students
+  -- Premium: also the comparison with everybody who took the test
   v_full := a.user_id <> me.id or public.plan_of(me) in ('premium', 'staff');
   if a.status <> 'submitted' then raise exception 'This test has not been submitted yet'; end if;
   with ranked as (
     select x.id, x.score,
            rank() over (order by x.score desc, x.time_taken_sec asc) as r_all,
-           count(*) over () as n_all,
-           rank() over (partition by lower(coalesce(x.school, '')) order by x.score desc, x.time_taken_sec asc) as r_school,
-           count(*) over (partition by lower(coalesce(x.school, ''))) as n_school
+           count(*) over () as n_all
       from public.attempts x where x.test_id = t.id and x.status = 'submitted')
   select json_build_object(
     'attempt', json_build_object('id', a.id, 'score', a.score, 'max_score', a.max_score, 'correct', a.correct, 'wrong', a.wrong,
@@ -1432,11 +1280,8 @@ begin
                  'marks_correct', t.marks_correct, 'marks_wrong', t.marks_wrong),
     'full', v_full,
     'answers_at', case when not v_keys then a.started_at + make_interval(mins => coalesce(t.duration_min, 180) + t.reading_min) end,
-    'rank', (select json_build_object('overall', case when v_full then r.r_all end, 'overall_of', case when v_full then r.n_all end,
-                    'school', r.r_school, 'school_of', r.n_school) from ranked r where r.id = a.id),
+    'rank', (select json_build_object('overall', case when v_full then r.r_all end, 'overall_of', case when v_full then r.n_all end) from ranked r where r.id = a.id),
     'stats', case when v_full then (select json_build_object('average', round(avg(score), 2), 'top', max(score)) from public.attempts where test_id = t.id and status = 'submitted') end,
-    'school_stats', (select json_build_object('average', round(avg(score), 2), 'top', max(score)) from public.attempts
-                      where test_id = t.id and status = 'submitted' and lower(coalesce(school, '')) = lower(coalesce(a.school, ''))),
     -- before the answers open, nothing per question can give an answer away: no bank id (it leads to the answer in the bank), no right/wrong, no marks
     'items', (select json_agg(json_build_object('pos', it.pos, 'qid', case when v_keys then it.qid end, 'max', coalesce((q.e->'m'->>'c')::numeric, t.marks_correct), 'sec', q.e->>'sec', 'sj', q.e->>'sj', 'type', it.qtype, 'response', it.response,
                  'correct_answer', case when v_keys then it.correct_answer end,
@@ -1457,32 +1302,28 @@ begin
   return res;
 end $$;
 
--- The teacher's own tests (the admin: every test) with how many students have submitted or are still writing.
+-- The admin's own tests for everybody, with how many learners have submitted or are still writing.
 create or replace function public.my_tests() returns json
 language sql stable security definer set search_path = public as $$
   select coalesce(json_agg(x order by x.created_at desc), '[]'::json) from (
-    select t.id, t.code, t.title, t.duration_min, t.n_questions, t.marks_correct, t.marks_wrong, t.target_classes, t.target_streams,
-           t.school, t.schools, t.is_active, t.created_at, t.updated_at,
+    select t.id, t.code, t.title, t.duration_min, t.n_questions, t.marks_correct, t.marks_wrong, t.is_active, t.created_at, t.updated_at,
            (select count(*) from public.attempts a where a.test_id = t.id and a.status = 'submitted') as submitted,
-           (select count(*) from public.attempts a where a.test_id = t.id and a.status = 'in_progress') as in_progress,
-           t.owner_id = auth.uid() as mine, o.full_name as owner_name
-      from public.tests t left join public.profiles o on o.id = t.owner_id
-     where (t.owner_id = auth.uid() and t.audience = 'school') or (public.is_admin() and t.audience <> 'self')) x
+           (select count(*) from public.attempts a where a.test_id = t.id and a.status = 'in_progress') as in_progress
+      from public.tests t where public.is_admin() and t.audience = 'all') x
 $$;
 
--- Everything the teacher's results page shows, for one of their own tests.
+-- Admin: everything the results page of one test shows.
 create or replace function public.test_results(p_test uuid) returns json
 language plpgsql stable security definer set search_path = public as $$
 declare t public.tests; res json;
 begin
   select * into t from public.tests where id = p_test;
-  if t.id is null or not ((t.owner_id = auth.uid() and public.can_create_tests() and t.audience = 'school' and public.is_premium_teacher()) or public.is_admin()) then
-    raise exception 'Reports of your students are for Premium teachers';
+  if t.id is null or not public.is_admin() then
+    raise exception 'Test not found';
   end if;
   with sub as (
     select a.*, p.avanti_id,
-           rank() over (order by a.score desc, a.time_taken_sec asc) as r_all,
-           rank() over (partition by lower(coalesce(a.school, '')) order by a.score desc, a.time_taken_sec asc) as r_school
+           rank() over (order by a.score desc, a.time_taken_sec asc) as r_all
       from public.attempts a join public.profiles p on p.id = a.user_id
      where a.test_id = t.id and a.status = 'submitted'),
   items as (select it.* from public.attempt_items it join sub on sub.id = it.attempt_id)
@@ -1498,7 +1339,7 @@ begin
     'distribution', (select json_agg(json_build_object('from', b * 10, 'to', b * 10 + 10, 'count',
               (select count(*) from sub where least(greatest(floor(100.0 * greatest(score, 0) / nullif(max_score, 0) / 10), 0), 9) = b)) order by b)
               from generate_series(0, 9) b),
-    'students', (select coalesce(json_agg(json_build_object('rank', r_all, 'school_rank', r_school, 'attempt_id', id, 'name', student_name,
+    'students', (select coalesce(json_agg(json_build_object('rank', r_all, 'attempt_id', id, 'name', student_name,
               'avanti_id', avanti_id, 'school', school, 'class', class, 'stream', stream, 'category', category, 'gender', gender, 'score', score, 'max_score', max_score,
               'correct', correct, 'wrong', wrong, 'skipped', skipped,
               'accuracy', round(100.0 * correct / nullif(correct + wrong, 0), 1), 'time_taken_sec', time_taken_sec,
@@ -1512,336 +1353,33 @@ begin
               'accuracy', round(100.0 * c / nullif(c + w, 0), 1), 'correct_pct', round(100.0 * c / nullif(n, 0), 1)) order by round(100.0 * c / nullif(n, 0), 1) nulls first, topic), '[]'::json)
               from (select chapter, coalesce(topic, 'Other') topic, count(*) n, count(*) filter (where status = 'correct') c,
                            count(*) filter (where status = 'wrong') w, count(*) filter (where status = 'skipped') s
-                      from items group by 1, 2) tp),
-    'schools', (select coalesce(json_agg(json_build_object('school', school, 'students', n, 'average', av, 'top', tp, 'accuracy', acc) order by av desc nulls last), '[]'::json)
-              from (select coalesce(nullif(school, ''), 'No school given') school, count(*) n, round(avg(score), 2) av, max(score) tp,
-                           round(100.0 * sum(correct) / nullif(sum(correct + wrong), 0), 1) acc from sub group by 1) sc)
+                      from items group by 1, 2) tp)
   ) into res;
   return res;
 end $$;
 
--- School names for the dropdowns: every school on the Avanti list, plus schools teachers added with "Other".
-create or replace function public.list_schools() returns json
-language sql stable security definer set search_path = public as $$
-  select coalesce(json_agg(s order by lower(s) in ('not working', 'not in school'), s), '[]'::json)
-    from (select trim(school) as s from public.student_allowlist where nullif(trim(school), '') is not null
-          union
-          select trim(school) from public.profiles where role = 'teacher' and nullif(trim(school), '') is not null
-          union
-          select 'Not Working'
-          union
-          select 'Not in School') x
-$$;
 
--- "Not Working": the built-in school for teachers who are at no school now. Students can never be in it.
-create or replace function public.is_not_working(p text) returns boolean
-language sql immutable as $$ select lower(trim(coalesce(p, ''))) = 'not working' $$;
 
--- "Not in School": the built-in school for students who are at no school. Teachers can never be in it. It needs no approval.
-create or replace function public.is_no_school(p text) returns boolean
-language sql immutable as $$ select lower(trim(coalesce(p, ''))) = 'not in school' $$;
 
--- Admin: every school with how many students, teachers and tests use it (Approvals → Schools).
-create or replace function public.admin_schools() returns json
-language plpgsql stable security definer set search_path = public as $$
-begin
-  if not public.is_admin() then raise exception 'Only Avanti admins can see this'; end if;
-  return (select coalesce(json_agg(json_build_object('school', n,
-            'list_students', (select count(*) from public.student_allowlist a where lower(trim(a.school)) = lower(n)),
-            'google_students', (select count(*) from public.profiles p where p.role = 'student' and p.avanti_id is null and lower(trim(p.school)) = lower(n)),
-            'teachers', (select count(*) from public.profiles p where p.role = 'teacher' and lower(trim(p.school)) = lower(n)),
-            'tests', (select count(*) from public.tests t where lower(trim(t.school)) = lower(n))) order by n), '[]'::json)
-     from (select distinct on (lower(trim(x))) trim(x) as n from (
-             select school as x from public.student_allowlist union all select school from public.profiles
-             union all select school from public.tests union all select school from public.teacher_invites) z
-           where nullif(trim(x), '') is not null order by lower(trim(x)), trim(x)) s);
-end $$;
 
--- Admin: rename a school everywhere (students, teachers, tests, results, invites, change requests). Renaming it to the name
--- of another school merges the two. Approvals stay as they are.
-create or replace function public.admin_rename_school(p_old text, p_new text) returns json
-language plpgsql security definer set search_path = public as $$
-declare o text := trim(coalesce(p_old, '')); n text := left(trim(coalesce(p_new, '')), 160);
-begin
-  if not public.is_admin() then raise exception 'Only Avanti admins can change schools'; end if;
-  if o = '' or n = '' then raise exception 'Give the old and the new school name'; end if;
-  if public.is_not_working(o) then raise exception '"Not Working" is built in and cannot be renamed'; end if;
-  if public.is_not_working(n) and exists (select 1 from public.student_allowlist where lower(trim(school)) = lower(o))
-     or public.is_not_working(n) and exists (select 1 from public.profiles where role = 'student' and lower(trim(school)) = lower(o)) then
-    raise exception 'This school has students, so it cannot become "Not Working"';
-  end if;
-  update public.student_allowlist set school = n, updated_at = now() where lower(trim(school)) = lower(o);
-  update public.profiles set school = n, updated_at = now() where lower(trim(school)) = lower(o);
-  update public.profiles set school_request = n where lower(trim(school_request)) = lower(o);
-  update public.tests set school = n where lower(trim(school)) = lower(o);
-  update public.tests set schools = (select array_agg(case when lower(trim(x)) = lower(o) then n else x end) from unnest(schools) x) where schools is not null;
-  update public.attempts set school = n where lower(trim(school)) = lower(o);
-  update public.teacher_invites set school = n where lower(trim(school)) = lower(o);
-  return json_build_object('ok', true);
-end $$;
 
--- Admin: delete a school. Only when no student on the student list belongs to it (move or rename them first).
--- Teachers and Google students who chose it lose the school and its approval and choose again; its tests are switched off.
-create or replace function public.admin_delete_school(p_school text) returns json
-language plpgsql security definer set search_path = public as $$
-declare o text := trim(coalesce(p_school, '')); k integer;
-begin
-  if not public.is_admin() then raise exception 'Only Avanti admins can delete schools'; end if;
-  if o = '' then raise exception 'Choose a school'; end if;
-  if public.is_not_working(o) then raise exception '"Not Working" is built in and cannot be deleted'; end if;
-  select count(*) into k from public.student_allowlist where lower(trim(school)) = lower(o);
-  if k > 0 then raise exception '% students on the student list belong to this school. Move them (Edit the school → new name) before deleting it.', k; end if;
-  update public.tests set is_active = false where lower(trim(school)) = lower(o);   -- first, while the teachers still have the school
-  update public.profiles set school = null, school_approved = false, school_approved_at = null,
-         school_note = 'Your school (' || o || ') was removed. Please choose your school again.', updated_at = now()
-   where lower(trim(school)) = lower(o) and not public.admin_of(profiles);
-  update public.profiles set school_request = null, school_request_at = null where lower(trim(school_request)) = lower(o);
-  update public.teacher_invites set school = null where lower(trim(school)) = lower(o);
-  return json_build_object('ok', true);
-end $$;
-
--- Teachers in "Not Working" never wait for approval (runs every time this file is run).
-update public.profiles set school = 'Not Working', school_approved = true, school_approved_at = coalesce(school_approved_at, now()),
-       school_approved_by = coalesce(school_approved_by, 'Not Working (automatic)')
- where role is distinct from 'student' and public.is_not_working(school) and (not school_approved or school <> 'Not Working');
 
 -- Students linked to the student list: copy their details from it (runs every time this file is run).
 do $$ begin perform public.sync_student_profile(null); end $$;
 
--- -------------------------------------------------------------------------------------
--- 11b. Teachers and their students
---   Only after the admin approves a teacher's school can the teacher add students, see them or make tests, and only
---   for that one school. Premium teachers (and Staff) also see the list of students of their school with performance,
---   upload many at once and edit details. Students sign in with Google (the email the teacher typed); only students
---   the admin marks as Avanti students sign in with Student ID + date of birth.
--- -------------------------------------------------------------------------------------
-create or replace function public.save_student(r jsonb, me public.profiles, p_update boolean) returns json
-language plpgsql security definer set search_path = public, extensions as $$
-declare
-  v_admin boolean := public.admin_of(me);
-  v_id text := public.norm_avanti_id(r->>'student_id');
-  v_dob date := public.norm_dob(r->>'dob');
-  v_mail text := nullif(lower(trim(coalesce(r->>'email', ''))), '');
-  v_plan text := lower(coalesce(r->>'plan', ''));
-  v_school text := case when v_admin and nullif(trim(r->>'school'), '') is not null then left(trim(r->>'school'), 160) else public.approved_school(me) end;
-  f jsonb := jsonb_build_object('full_name', left(nullif(trim(r->>'full_name'), ''), 120), 'class', public.norm_class(left(r->>'class', 20)),
-               'stream', public.norm_stream(left(r->>'stream', 40)), 'category',
-                 -- a file with the Category and Gender columns swapped is read the right way round
-                 case when public.norm_category(r->>'category') not in ('General', 'Gen-EWS', 'OBC-NCL', 'SC', 'ST') and public.norm_gender(r->>'category') in ('Male', 'Female', 'Other')
-                      then public.norm_category(left(r->>'gender', 30)) else public.norm_category(left(r->>'category', 30)) end,
-               'session', case when coalesce(r->>'session', '') ~ '^\d{4}-\d{2}$' then r->>'session' end,
-               'gender',
-                 case when public.norm_category(r->>'category') not in ('General', 'Gen-EWS', 'OBC-NCL', 'SC', 'ST') and public.norm_gender(r->>'category') in ('Male', 'Female', 'Other')
-                      then public.norm_gender(left(r->>'category', 30)) else public.norm_gender(left(r->>'gender', 30)) end, 'batch', left(nullif(trim(r->>'batch'), ''), 60));
-  a public.student_allowlist; v_miss text; acct public.profiles; v_avanti boolean;
-begin
-  if v_plan in ('premium', 'avanti') and not v_admin then
-    return json_build_object('ok', false, 'error', 'Only the admin can add Premium or Avanti students. Students you add are Free.');
-  end if;
-  if v_school is null then return json_build_object('ok', false, 'error', 'Students can be added after the admin approves your school.'); end if;
-  if public.is_not_working(v_school) then return json_build_object('ok', false, 'error', 'Students cannot be added to "Not Working". Choose a real school.'); end if;
-  -- only Avanti students bring their own ID (their Avanti ID); every other new student gets one made by the site
-  if not p_update and not (v_admin and v_plan = 'avanti') then v_id := public.new_student_id(); end if;
-  if v_id is null then return json_build_object('ok', false, 'error', 'Avanti ID is missing'); end if;
-  if v_id !~ '^[A-Za-z0-9._/-]{3,40}$' then return json_build_object('ok', false, 'error', 'Student ID can use letters, numbers, . _ / - (3 to 40)'); end if;
-  if nullif(trim(r->>'dob'), '') is not null and v_dob is null then return json_build_object('ok', false, 'error', 'Date of birth is not a date (use YYYY-MM-DD or DD-MM-YYYY)'); end if;
-  if v_mail is not null and (v_mail !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$' or length(v_mail) > 200) then return json_build_object('ok', false, 'error', 'Email "' || v_mail || '" is not a valid email address'); end if;
-  if f->>'class' is not null and f->>'class' not in ('11', '12', 'Dropper') then return json_build_object('ok', false, 'error', 'Class must be 11, 12 or Dropper (you wrote "' || (r->>'class') || '")'); end if;
-  if f->>'stream' is not null and f->>'stream' not in ('JEE', 'NEET', 'KCET (PCM)', 'KCET (PCB)') then return json_build_object('ok', false, 'error', 'Stream must be JEE, NEET, KCET (PCM) or KCET (PCB) (you wrote "' || (r->>'stream') || '")'); end if;
-  if nullif(trim(r->>'session'), '') is not null and f->>'session' is null then return json_build_object('ok', false, 'error', 'Session must look like 2026-27'); end if;
-  if f->>'category' is not null and f->>'category' not in ('General', 'Gen-EWS', 'OBC-NCL', 'SC', 'ST') then return json_build_object('ok', false, 'error', 'Category must be General, Gen-EWS, OBC-NCL, SC or ST'); end if;
-  if f->>'gender' is not null and f->>'gender' not in ('Male', 'Female', 'Other') then return json_build_object('ok', false, 'error', 'Gender must be Male, Female or Other'); end if;
-  select * into a from public.student_allowlist where avanti_id = v_id for update;
-  if a.avanti_id is null and exists (select 1 from public.student_allowlist x
-       where lower(regexp_replace(x.avanti_id, '[^A-Za-z0-9]', '', 'g')) = lower(regexp_replace(v_id, '[^A-Za-z0-9]', '', 'g'))) then
-    return json_build_object('ok', false, 'error', 'Student ID ' || v_id || ' is too similar to an existing ID. IDs must differ in letters or numbers, not only in . _ / -');
-  end if;
-  if v_mail is not null and exists (select 1 from public.student_allowlist x where lower(x.email) = v_mail and x.avanti_id <> v_id) then
-    return json_build_object('ok', false, 'error', 'The email ' || v_mail || ' is already used by another student');
-  end if;
-  if a.avanti_id is null then
-    v_avanti := v_admin and v_plan = 'avanti';   -- the "Avanti student" tick: only these sign in with Student ID + date of birth
-    select string_agg(k, ', ') into v_miss from unnest(array['full_name', 'class', 'stream', 'category', 'gender']) k where f->>k is null;
-    if v_avanti and v_dob is null then v_miss := concat_ws(', ', 'dob', v_miss); end if;
-    if not v_avanti and v_mail is null then v_miss := concat_ws(', ', 'email (the student signs in with this Google account)', v_miss); end if;
-    if v_miss is not null then return json_build_object('ok', false, 'error', 'Missing: ' || v_miss); end if;
-    insert into public.student_allowlist (avanti_id, dob, email, full_name, school, class, stream, category, gender, batch, source, added_by, session, premium_until)
-    values (v_id, v_dob, v_mail, f->>'full_name', v_school,
-            f->>'class', f->>'stream', f->>'category', f->>'gender', f->>'batch',
-            case when v_avanti then 'avanti' else 'teacher' end, me.id,
-            coalesce(f->>'session', public.session_for(f->>'class')),
-            case when v_admin and v_plan = 'premium'
-                 then now() + make_interval(years => public.premium_years(f->>'class')) end);   -- 2 years for Class 11, 1 year for Class 12 / Dropper
-  else
-    if not p_update then return json_build_object('ok', false, 'error', 'Student ID ' || v_id || ' is already registered'); end if;
-    if not v_admin and lower(coalesce(a.school, '')) <> lower(v_school) then return json_build_object('ok', false, 'error', 'Student ID ' || v_id || ' belongs to another school'); end if;
-    if not v_admin and a.source = 'avanti' and (v_dob is not null or v_mail is not null) then
-      return json_build_object('ok', false, 'error', 'Only the admin can change an Avanti student''s date of birth or email');
-    end if;
-    if not v_admin and v_mail is not null and v_mail is distinct from lower(a.email)
-       and exists (select 1 from public.profiles where avanti_id = v_id) then
-      return json_build_object('ok', false, 'error', 'This student has already signed in, so only the admin can change their email');
-    end if;
-    update public.student_allowlist set
-      dob = coalesce(v_dob, dob),
-      dob_hash = case when v_dob is not null then null else dob_hash end,
-      email = coalesce(v_mail, email),
-      full_name = coalesce(f->>'full_name', full_name), class = coalesce(f->>'class', class), stream = coalesce(f->>'stream', stream),
-      category = coalesce(f->>'category', category), gender = coalesce(f->>'gender', gender), batch = coalesce(f->>'batch', batch),
-      school = case when v_admin then v_school else school end,
-      session = coalesce(f->>'session', case when f->>'class' is not null and f->>'class' is distinct from class then public.session_for(f->>'class') end, session),
-      failed_attempts = 0, locked_until = null, updated_at = now()
-    where avanti_id = v_id;
-    delete from public.login_attempts where avanti_id = v_id and not ok;
-  end if;
-  -- a Google account with this email that already exists is linked now (only a student account of no school or this school)
-  if v_mail is not null and not exists (select 1 from public.profiles where avanti_id = v_id) then
-    select * into acct from public.profiles where lower(email) = v_mail;
-    if acct.id is not null then
-      if acct.is_staff or acct.role = 'teacher' then
-        return json_build_object('ok', false, 'error', 'The email ' || v_mail || ' belongs to a teacher account');
-      end if;
-      if acct.role = 'student' and acct.avanti_id is null and (acct.school is null or lower(acct.school) = lower(v_school)) then
-        perform public.link_student_account(acct.id, v_id);
-      end if;
-    end if;
-  end if;
-  perform public.sync_student_profile(v_id);
-  return json_build_object('ok', true, 'student_id', v_id, 'action', case when a.avanti_id is null then 'added' else 'updated' end);
-end $$;
 
--- Any teacher: add one student.
-create or replace function public.teacher_add_student(p jsonb) returns json
-language plpgsql security definer set search_path = public as $$
-declare me public.profiles; r json;
-begin
-  select * into me from public.profiles where id = auth.uid();
-  if not public.admin_of(me) then raise exception 'Only the admin adds students. Students register by themselves and choose their school.'; end if;
-  r := public.save_student(p, me, false);
-  if not (r->>'ok')::boolean then raise exception '%', r->>'error'; end if;
-  return r;
-end $$;
 
--- Premium teachers: add many students at once (CSV / Excel upload). IDs already in the database are skipped. One result per row.
-create or replace function public.teacher_add_students(p_rows jsonb) returns json
-language plpgsql security definer set search_path = public as $$
-declare me public.profiles; v_out jsonb := '[]'::jsonb; r jsonb; i integer := 0; v_set boolean; v_sid text;
-begin
-  select * into me from public.profiles where id = auth.uid();
-  if not public.admin_of(me) then raise exception 'Only the admin adds students. Students register by themselves and choose their school.'; end if;
-  if jsonb_typeof(p_rows) <> 'array' or jsonb_array_length(p_rows) > 2000 then raise exception 'Upload up to 2000 students at a time'; end if;
-  for r in select * from jsonb_array_elements(p_rows) loop
-    i := i + 1;
-    begin
-      -- an Avanti student is found by the Avanti ID; any other student by their Google email
-      v_sid := case when public.admin_of(me) and lower(coalesce(r->>'plan', '')) = 'avanti' then public.norm_avanti_id(r->>'student_id')
-                    else (select x.avanti_id from public.student_allowlist x where x.email is not null and lower(x.email) = lower(trim(coalesce(r->>'email', '')))) end;
-      if v_sid is not null and exists (select 1 from public.student_allowlist where avanti_id = v_sid) then
-        -- a student already in the list: the file sets the readable date of birth (own school only; the admin: any school)
-        v_set := false;
-        -- (a teacher may set it only for their own school's students who are not Avanti students; the admin: anyone)
-        if public.norm_dob(r->>'dob') is not null then
-          update public.student_allowlist set dob = public.norm_dob(r->>'dob'), dob_hash = null, failed_attempts = 0, locked_until = null, updated_at = now()
-           where avanti_id = v_sid
-             and (public.admin_of(me) or (source = 'teacher' and lower(coalesce(school, '')) = lower(public.approved_school(me))));
-          v_set := found;
-        end if;
-        v_out := v_out || jsonb_build_array(jsonb_build_object('row', i, 'ok', true, 'action', case when v_set then 'dob' else 'exists' end, 'student_id', v_sid));
-      else
-        v_out := v_out || jsonb_build_array(jsonb_build_object('row', i) || public.save_student(r, me, false)::jsonb);
-      end if;
-    exception when others then
-      v_out := v_out || jsonb_build_array(jsonb_build_object('row', i, 'ok', false, 'error', sqlerrm));
-    end;
-  end loop;
-  return v_out::json;
-end $$;
 
--- Premium teachers: edit a student of their school (by Student ID, or a Google-sign-in student by account).
-create or replace function public.teacher_update_student(p_user uuid, p_student_id text, p jsonb) returns json
-language plpgsql security definer set search_path = public as $$
-declare me public.profiles; r json; v_school text;
-begin
-  select * into me from public.profiles where id = auth.uid();
-  -- Teachers can only view the students of their school. Only the admin changes a student's details, including the school.
-  if not public.admin_of(me) then raise exception 'Only the admin can change student details. Teachers can view the students of their school.'; end if;
-  if coalesce(public.norm_class(p->>'class'), '11') not in ('11', '12', 'Dropper') then raise exception 'Class must be 11, 12 or Dropper'; end if;
-  if coalesce(public.norm_stream(p->>'stream'), 'JEE') not in ('JEE', 'NEET', 'KCET (PCM)', 'KCET (PCB)') then raise exception 'Stream must be JEE, NEET, KCET (PCM) or KCET (PCB)'; end if;
-  if coalesce(public.norm_category(p->>'category'), 'General') not in ('General', 'Gen-EWS', 'OBC-NCL', 'SC', 'ST') then raise exception 'Category must be General, Gen-EWS, OBC-NCL, SC or ST'; end if;
-  if coalesce(public.norm_gender(p->>'gender'), 'Male') not in ('Male', 'Female', 'Other') then raise exception 'Gender must be Male, Female or Other'; end if;
-  if nullif(trim(p_student_id), '') is not null then
-    r := public.save_student(p || jsonb_build_object('student_id', p_student_id), me, true);
-    if not (r->>'ok')::boolean then raise exception '%', r->>'error'; end if;
-    return r;
-  end if;
-  v_school := left(nullif(trim(p->>'school'), ''), 160);
-  update public.profiles set
-    full_name = coalesce(left(nullif(trim(p->>'full_name'), ''), 120), full_name), class = coalesce(public.norm_class(left(p->>'class', 20)), class),
-    stream = coalesce(public.norm_stream(left(p->>'stream', 40)), stream), category = coalesce(public.norm_category(left(p->>'category', 30)), category),
-    gender = coalesce(public.norm_gender(left(p->>'gender', 30)), gender),
-    session = coalesce(case when coalesce(p->>'session', '') ~ '^\d{4}-\d{2}$' then p->>'session' end, session),
-    school = coalesce(v_school, school), school_approved = case when v_school is not null then true else school_approved end, updated_at = now()
-  where id = p_user and role = 'student' and avanti_id is null;
-  if not found then raise exception 'Student not found'; end if;
-  return json_build_object('ok', true, 'action', 'updated');
-end $$;
 
--- Premium teachers: every student of their school (the admin: any school) with test performance.
-create or replace function public.school_students(p_school text default null) returns json
+
+-- Admin: every submitted test of one learner (Other Tests Results).
+create or replace function public.learner_attempts(p_user uuid) returns json
 language plpgsql stable security definer set search_path = public as $$
-declare me public.profiles; v_school text; res json;
 begin
-  select * into me from public.profiles where id = auth.uid();
-  if not public.is_premium_teacher() then raise exception 'The student list is for Premium teachers'; end if;
-  v_school := case when public.admin_of(me) and nullif(trim(p_school), '') is not null then trim(p_school) else public.approved_school(me) end;
-  if v_school is null then raise exception 'You can see your students after the admin approves your school.'; end if;
-  with st as (
-    select a.avanti_id as student_id, coalesce(p.full_name, a.full_name) as full_name, a.class, a.stream, a.category, a.gender, a.session,
-           a.source, p.id as user_id, a.email,
-           -- an Avanti student's date of birth is their password: only the admin sees it
-           case when public.admin_of(me) or a.source = 'teacher' then coalesce(a.dob, p.dob) end as dob,
-           case when p.id is not null then public.plan_label(p) when a.source = 'avanti' then 'avanti' when a.premium_until > now() then 'premium' else 'free' end as plan_label, coalesce(p.premium_until, a.premium_until) as premium_until,
-           coalesce(p.created_at, a.created_at) as registered_at, p.premium_since
-      from public.student_allowlist a left join public.profiles p on p.avanti_id = a.avanti_id
-     where lower(a.school) = lower(v_school)
-    union all
-    select null, p.full_name, p.class, p.stream, p.category, p.gender, p.session, 'google', p.id, p.email, p.dob,
-           public.plan_label(p), p.premium_until, p.created_at, p.premium_since
-      from public.profiles p where p.role = 'student' and p.avanti_id is null and p.school_approved and lower(p.school) = lower(v_school)),
-  perf as (
-    select user_id, count(*) as tests, round(avg(100.0 * score / nullif(max_score, 0)), 1) as avg_pct,
-           round(max(100.0 * score / nullif(max_score, 0)), 1) as best_pct,
-           round(100.0 * sum(correct) / nullif(sum(correct + wrong), 0), 1) as accuracy, max(submitted_at) as last_at
-      from public.attempts where status = 'submitted' and user_id in (select user_id from st where user_id is not null) group by user_id)
-  select json_build_object('school', v_school, 'dob_visible', true, 'students', coalesce(json_agg(json_build_object(
-           'student_id', st.student_id, 'full_name', st.full_name, 'class', st.class, 'stream', st.stream, 'category', st.category,
-           'gender', st.gender, 'session', st.session, 'source', st.source, 'avanti', st.source = 'avanti', 'school', v_school, 'school_status', 'approved',
-           'dob', st.dob, 'user_id', st.user_id, 'email', st.email,
-           'plan_label', st.plan_label, 'premium_until', st.premium_until, 'registered_at', st.registered_at, 'premium_since', st.premium_since,
-           'signed_in', st.user_id is not null, 'tests', coalesce(pf.tests, 0), 'avg_pct', pf.avg_pct, 'best_pct', pf.best_pct,
-           'accuracy', pf.accuracy, 'last_at', pf.last_at) order by st.class, st.session, st.full_name), '[]'::json))
-    into res from st left join perf pf on pf.user_id = st.user_id;
-  return res;
-end $$;
-
--- Premium teachers: the tests one student of their school has taken.
-create or replace function public.student_attempts(p_user uuid) returns json
-language plpgsql stable security definer set search_path = public as $$
-declare me public.profiles; s public.profiles;
-begin
-  select * into me from public.profiles where id = auth.uid();
-  select * into s from public.profiles where id = p_user;
-  if not public.is_premium_teacher() or s.id is null or not (public.admin_of(me)
-     or (public.approved_school(me) is not null and s.school_approved and lower(coalesce(s.school, '')) = lower(me.school))) then
-    raise exception 'Student not found in your school';
-  end if;
+  if not public.is_admin() then raise exception 'Only the admin can see this'; end if;
   return (select coalesce(json_agg(json_build_object('id', a.id, 'title', t.title, 'submitted_at', a.submitted_at, 'score', a.score,
             'max_score', a.max_score, 'correct', a.correct, 'wrong', a.wrong, 'skipped', a.skipped, 'time_taken_sec', a.time_taken_sec,
-            'audience', t.audience,
-            -- can this viewer open the report? The same rule as attempt_report (a teacher opens only school tests; the student's own papers and mocks are private)
-            'can_open', coalesce(public.admin_of(me) or (t.audience = 'school' and public.approved_school(me) is not null and public.is_premium_teacher()
-                          and (t.owner_id = me.id or lower(me.school) = lower(coalesce(a.school, '')))), false))
-            order by a.submitted_at desc), '[]'::json)
+            'n_questions', t.n_questions, 'by_admin', t.audience = 'all') order by a.submitted_at desc), '[]'::json)
             from public.attempts a join public.tests t on t.id = a.test_id where a.user_id = p_user and a.status = 'submitted');
 end $$;
 
@@ -1892,86 +1430,33 @@ begin
   insert into public.app_settings (key, value) values ('datafix_v1', now()::text);
 end $datafix$;
 
--- -------------------------------------------------------------------------------------
--- 11c. Admin: approve teachers' schools
--- -------------------------------------------------------------------------------------
-create or replace function public.admin_teachers() returns json
-language plpgsql stable security definer set search_path = public as $$
-begin
-  if not public.is_admin() then raise exception 'Only Avanti admins can see this'; end if;
-  return (select coalesce(json_agg(json_build_object('id', p.id, 'full_name', p.full_name, 'email', p.email, 'school', p.school,
-            'approved', public.admin_of(p) or p.school_approved, 'is_staff', p.is_staff, 'is_admin', public.admin_of(p), 'approved_at', p.school_approved_at, 'approved_by', p.school_approved_by, 'note', p.school_note,
-            'plan', public.plan_of(p), 'plan_label', public.plan_label(p), 'premium_until', p.premium_until, 'created_at', p.created_at,
-            'registered_at', p.created_at, 'premium_since', p.premium_since, 'mobile', p.mobile,
-            'heard_from', case when p.heard_from = 'Other' then 'Other: ' || coalesce(p.heard_other, '') else p.heard_from end,
-            'school_known', exists (select 1 from public.student_allowlist a where lower(a.school) = lower(p.school)),
-            'students', (select count(*) from public.student_allowlist a where lower(a.school) = lower(p.school)),
-            'tests', (select count(*) from public.tests t where t.owner_id = p.id))
-          order by p.school_approved, p.created_at desc), '[]'::json)
-     from public.profiles p where p.role = 'teacher' or (p.is_staff and p.role is distinct from 'student'));
-end $$;
 
--- Admin: edit a teacher's name and school (Teacher approvals -> All teachers -> Edit). Approval status is kept;
--- clearing the school also removes the approval, because there is no school left to approve.
-create or replace function public.admin_update_teacher(p_user uuid, p_full_name text, p_school text default null) returns json
-language plpgsql security definer set search_path = public as $$
-begin
-  if not public.is_admin() then raise exception 'Only Avanti admins can edit teachers'; end if;
-  if nullif(trim(p_full_name), '') is null then raise exception 'The name cannot be empty'; end if;
-  update public.profiles set full_name = left(trim(p_full_name), 120), school = left(nullif(trim(p_school), ''), 160),
-         school_approved = case when nullif(trim(p_school), '') is null then false else school_approved end, updated_at = now()
-   where id = p_user and role = 'teacher';
-  if not found then raise exception 'Teacher not found'; end if;
-  return json_build_object('ok', true);
-end $$;
 
--- The plan as the admin sees and edits it: 'staff' (Avanti @avantifellows.org account), 'avanti' (Avanti list, Premium included),
--- 'premium' (a paid year, or one given by the admin) or 'free'.
+-- The plan as the admin sees it: 'staff' (Avanti @avantifellows.org account), 'avanti' (Avanti list, Premium included), 'premium' (paid or given), 'trial' (the free week), 'free'.
 create or replace function public.plan_label(p public.profiles) returns text
 language sql stable set search_path = public as $$
-  select case when p.is_staff then 'staff'
-              when p.is_avanti then 'avanti'
+  select case when p.is_staff then 'staff' when p.is_avanti then 'avanti'
               when p.premium_until is not null and p.premium_until > now() then 'premium'
-              else 'free' end
+              when p.trial_until is not null and p.trial_until > now() then 'trial' else 'free' end
 $$;
 
--- Admin only: change the plan of a teacher or a student (Teacher approvals -> Edit, My Students -> Edit plan).
---   p_plan 'free'    : no Premium (Premium date and Avanti flag removed)
---   p_plan 'premium' : Premium until p_until (default: one year from today); the Avanti flag is removed
---   p_plan 'avanti'  : on the Avanti list, Premium included (no end date)
--- Pass p_user (the account) or p_student_id (a student on the Avanti ID list who has not signed in yet; only Free and Avanti
--- can be set then, because Premium with a date needs the account). Avanti staff accounts always keep full access.
-create or replace function public.admin_set_plan(p_user uuid, p_student_id text, p_plan text, p_until date default null) returns json
+-- Admin: give Premium until a date (default one year), put an account on the Avanti list (Premium without an end date) or make it Free.
+create or replace function public.admin_set_plan(p_user uuid, p_plan text, p_until date default null) returns json
 language plpgsql security definer set search_path = public as $$
-declare t public.profiles; v_id text := public.norm_avanti_id(p_student_id); v_until timestamptz;
+declare t public.profiles; v_until timestamptz;
 begin
-  if not public.is_admin() then raise exception 'Only Avanti admins can change plans'; end if;
+  if not public.is_admin() then raise exception 'Only the admin can change plans'; end if;
   if p_plan not in ('free', 'premium', 'avanti') then raise exception 'Plan must be Free, Premium or Avanti'; end if;
-  if p_user is not null then select * into t from public.profiles where id = p_user;
-  elsif v_id is not null then select * into t from public.profiles where avanti_id = v_id;
-  end if;
-  if t.id is null then
-    if v_id is null or not exists (select 1 from public.student_allowlist where avanti_id = v_id) then raise exception 'Person not found'; end if;
-    if p_plan = 'premium' then
-      v_until := coalesce(p_until::timestamptz, now() + make_interval(years => public.premium_years((select class from public.student_allowlist where avanti_id = v_id))));
-      if v_until <= now() then raise exception 'The Premium end date must be in the future'; end if;
-    end if;
-    update public.student_allowlist set source = case when p_plan = 'avanti' then 'avanti' else 'teacher' end,
-           premium_until = case when p_plan = 'premium' then v_until end, updated_at = now() where avanti_id = v_id;
-    return json_build_object('ok', true, 'plan', p_plan);
-  end if;
-  if t.is_staff then raise exception 'Avanti staff always have full access. Their plan cannot be changed here.'; end if;
-  if t.role is null then raise exception 'This person has not chosen Teacher or Student yet'; end if;
+  select * into t from public.profiles where id = p_user;
+  if t.id is null then raise exception 'Person not found'; end if;
+  if t.is_staff then raise exception 'Avanti staff always have Premium. Their plan cannot be changed here.'; end if;
   if p_plan = 'premium' then
-    v_until := coalesce(p_until::timestamptz, now() + make_interval(years => case when t.role = 'student' then public.premium_years(t.class) else 1 end));
+    v_until := coalesce(p_until::timestamptz + interval '18 hours 29 minutes', now() + interval '1 year');   -- to the end of that day in India
     if v_until <= now() then raise exception 'The Premium end date must be in the future'; end if;
   end if;
-  update public.profiles set
-    is_avanti = (p_plan = 'avanti'),
-    premium_until = case p_plan when 'premium' then v_until when 'free' then null else premium_until end,
-    plan = case when p_plan = 'free' then 'free' else 'premium' end,
-    updated_at = now()
-   where id = t.id;
+  update public.profiles set is_avanti = (p_plan = 'avanti'), premium_until = case when p_plan = 'premium' then v_until end,
+    trial_until = case when p_plan = 'free' and trial_until > now() then now() else trial_until end,
+    plan = case when p_plan = 'free' then 'free' else 'premium' end, updated_at = now() where id = t.id;
   if t.avanti_id is not null then   -- keep the Avanti ID list in step, so a later sync does not undo the change
     update public.student_allowlist set source = case when p_plan = 'avanti' then 'avanti' else 'teacher' end,
            premium_until = case when p_plan = 'premium' then v_until end, updated_at = now() where avanti_id = t.avanti_id;
@@ -1979,247 +1464,30 @@ begin
   return json_build_object('ok', true, 'plan', p_plan);
 end $$;
 
--- Admin only: set the account type of a teacher or a student in one step (Edit teacher / Edit student). Six types:
---   free_student, free_teacher          : no Premium
---   premium_student, premium_teacher    : Premium until p_until (default: one year from today)
---   avanti_student                      : on the Avanti list, Premium included
---   avanti_teacher                      : Avanti staff, every teacher feature (limited to their own school)
--- It also changes the role, so a student who chose Teacher by mistake (or the other way round) can be put right.
--- A student on the Avanti ID list who has not signed in yet can only get the student types.
-create or replace function public.admin_set_account(p_user uuid, p_student_id text, p_kind text, p_until date default null) returns json
-language plpgsql security definer set search_path = public as $$
-declare t public.profiles; v_role text; v_plan text; v_until timestamptz;
-begin
-  if not public.is_admin() then raise exception 'Only Avanti admins can change accounts'; end if;
-  if p_kind not in ('free_student', 'free_teacher', 'premium_student', 'premium_teacher', 'avanti_student', 'avanti_teacher') then
-    raise exception 'Choose one of the six account types';
-  end if;
-  v_role := case when p_kind like '%\_teacher' then 'teacher' else 'student' end;
-  v_plan := split_part(p_kind, '_', 1);
-  if p_user is null then
-    if v_role = 'teacher' then raise exception 'This student has not signed in yet, so the account type cannot be Teacher.'; end if;
-    return public.admin_set_plan(null, p_student_id, v_plan, p_until);
-  end if;
-  select * into t from public.profiles where id = p_user;
-  if t.id is null then raise exception 'Person not found'; end if;
-  if t.is_staff and lower(coalesce(t.email, '')) like '%@avantifellows.org' and p_kind <> 'avanti_teacher' then
-    raise exception 'Avanti staff (@avantifellows.org) always have full access. Their account type cannot be changed here.';
-  end if;
-  if v_role = 'teacher' and t.avanti_id is not null then
-    raise exception 'This student signs in with an Avanti ID, so the account cannot be a teacher.';
-  end if;
-  if v_plan = 'premium' then
-    v_until := coalesce(p_until::timestamptz, now() + interval '1 year');
-    if v_until <= now() then raise exception 'The Premium end date must be in the future'; end if;
-  end if;
-  update public.profiles set
-    role = v_role,
-    is_staff = (p_kind = 'avanti_teacher'),
-    is_avanti = (p_kind = 'avanti_student'),
-    premium_until = case when v_plan = 'premium' then v_until end,
-    plan = case when p_kind = 'avanti_teacher' then 'staff' when v_plan = 'free' then 'free' else 'premium' end,
-    school_approved = case when v_role = 'teacher' and role is distinct from 'teacher' and school is not null then true else school_approved end,
-    updated_at = now()
-   where id = t.id;
-  if t.avanti_id is not null then   -- keep the Avanti ID list in step, so a later sync does not undo the change
-    update public.student_allowlist set source = case when v_plan = 'avanti' then 'avanti' else 'teacher' end,
-           premium_until = case when v_plan = 'premium' then v_until end, updated_at = now() where avanti_id = t.avanti_id;
-  end if;
-  return json_build_object('ok', true, 'kind', p_kind);
-end $$;
 
--- Admin only: add a teacher with a school and plan. If the person already has an account (not a student) it is updated now;
--- otherwise they are saved as an invite and get the school and plan when they first sign in with that Google account.
-create or replace function public.admin_add_teacher(p_email text, p_full_name text, p_school text, p_plan text, p_until date default null) returns json
-language plpgsql security definer set search_path = public as $$
-declare v_mail text := lower(trim(coalesce(p_email, ''))); v_school text := left(nullif(trim(p_school), ''), 160); t public.profiles; me public.profiles;
-        v_until timestamptz;
-begin
-  if not public.is_admin() then raise exception 'Only Avanti admins can add teachers'; end if;
-  if v_mail !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$' then raise exception 'Enter the teacher''s Google email address'; end if;
-  if nullif(trim(p_full_name), '') is null then raise exception 'Enter the teacher''s name'; end if;
-  if p_plan not in ('free', 'premium', 'avanti') then raise exception 'Plan must be Free, Premium or Avanti'; end if;
-  if p_plan = 'premium' then
-    v_until := coalesce(p_until::timestamptz, now() + interval '1 year');
-    if v_until <= now() then raise exception 'The Premium end date must be in the future'; end if;
-  end if;
-  select * into me from public.profiles where id = auth.uid();
-  select * into t from public.profiles where lower(email) = v_mail;
-  if t.id is not null then
-    if t.role = 'student' then raise exception 'This email already has a student account'; end if;
-    if t.is_staff then raise exception 'This is an Avanti staff account. It already has full access.'; end if;
-    update public.profiles set role = 'teacher', full_name = left(trim(p_full_name), 120), school = v_school,
-           school_approved = v_school is not null, school_approved_at = case when v_school is not null then now() end,
-           school_approved_by = case when v_school is not null then me.email end,
-           is_avanti = (p_plan = 'avanti'), premium_until = case when p_plan = 'premium' then v_until end,
-           plan = case when p_plan = 'free' then 'free' else 'premium' end, updated_at = now()
-     where id = t.id;
-    return json_build_object('ok', true, 'status', 'updated');
-  end if;
-  insert into public.teacher_invites (email, full_name, school, plan, premium_until, invited_by)
-  values (v_mail, left(trim(p_full_name), 120), v_school, p_plan, v_until, me.email)
-  on conflict (email) do update set full_name = excluded.full_name, school = excluded.school, plan = excluded.plan,
-    premium_until = excluded.premium_until, invited_by = excluded.invited_by, created_at = now();
-  return json_build_object('ok', true, 'status', 'invited');
-end $$;
 
-create or replace function public.admin_teacher_invites() returns json
-language plpgsql stable security definer set search_path = public as $$
-begin
-  if not public.is_admin() then raise exception 'Only Avanti admins can see this'; end if;
-  return (select coalesce(json_agg(json_build_object('email', i.email, 'full_name', i.full_name, 'school', i.school, 'plan', i.plan,
-            'premium_until', i.premium_until, 'created_at', i.created_at) order by i.created_at desc), '[]'::json) from public.teacher_invites i);
-end $$;
 
-create or replace function public.admin_cancel_teacher_invite(p_email text) returns json
-language plpgsql security definer set search_path = public as $$
-begin
-  if not public.is_admin() then raise exception 'Only Avanti admins can do this'; end if;
-  delete from public.teacher_invites where email = lower(trim(p_email));
-  return json_build_object('ok', true);
-end $$;
 
--- Premium teachers: the teachers of their own school (the admin: any school). Shown at the top of My Students.
-create or replace function public.school_teachers(p_school text default null) returns json
-language plpgsql stable security definer set search_path = public as $$
-declare me public.profiles; v_school text;
-begin
-  select * into me from public.profiles where id = auth.uid();
-  if not public.is_premium_teacher() then raise exception 'The teacher list is for Premium teachers'; end if;
-  v_school := case when public.admin_of(me) and nullif(trim(p_school), '') is not null then trim(p_school) else public.approved_school(me) end;
-  if v_school is null then raise exception 'You can see your school after the admin approves it.'; end if;
-  -- "Not Working" is not a school and needs no approval: its teachers never see each other's names and emails (only the admin does)
-  if public.is_not_working(v_school) and not public.admin_of(me) then return '[]'::json; end if;
-  return (select coalesce(json_agg(json_build_object('id', p.id, 'full_name', p.full_name, 'email', p.email, 'plan', public.plan_of(p), 'plan_label', public.plan_label(p),
-            'approved', p.school_approved, 'is_staff', p.is_staff, 'created_at', p.created_at,
-            'registered_at', p.created_at, 'premium_since', p.premium_since,
-            'tests', (select count(*) from public.tests t where t.owner_id = p.id))
-          order by p.full_name nulls last), '[]'::json)
-     from public.profiles p where p.role = 'teacher' and p.school_approved and lower(p.school) = lower(v_school));
-end $$;
 
--- Approve the school of any account (teacher, student or Avanti staff).
--- p_action: 'approve' (optionally correcting the school name), 'reject' (the person chooses the school again), 'revoke'
-create or replace function public.admin_set_teacher_school(p_user uuid, p_action text, p_school text default null, p_note text default null) returns json
-language plpgsql security definer set search_path = public as $$
-declare me public.profiles;
-begin
-  if not public.is_admin() then raise exception 'Only Avanti admins can approve schools'; end if;
-  select * into me from public.profiles where id = auth.uid();
-  if p_action = 'approve' then
-    update public.profiles set school = coalesce(left(nullif(trim(p_school), ''), 160), school), school_approved = true,
-           school_approved_at = now(), school_approved_by = me.email, school_note = null, updated_at = now()
-     where id = p_user and avanti_id is null;
-  elsif p_action = 'reject' then
-    update public.profiles set school = null, school_approved = false, school_approved_at = null, school_approved_by = me.email,
-           school_note = coalesce(nullif(trim(p_note), ''), 'Your school was not approved. Please choose your school again.'), updated_at = now()
-     where id = p_user and avanti_id is null;
-  elsif p_action = 'revoke' then
-    update public.profiles set school_approved = false, school_approved_at = null, school_approved_by = me.email, updated_at = now()
-     where id = p_user and avanti_id is null;
-  else raise exception 'Unknown action'; end if;
-  if not found then raise exception 'Person not found (students on the student list change school through their row)'; end if;
-  return json_build_object('ok', true);
-end $$;
 
--- Admin: students whose school (chosen by themselves when they signed up with Google) waits for approval.
-create or replace function public.admin_pending_students() returns json
-language plpgsql stable security definer set search_path = public as $$
-begin
-  if not public.is_admin() then raise exception 'Only Avanti admins can see this'; end if;
-  return (select coalesce(json_agg(json_build_object('id', p.id, 'full_name', p.full_name, 'email', p.email, 'school', p.school,
-            'class', p.class, 'stream', p.stream, 'plan_label', public.plan_label(p), 'note', p.school_note, 'created_at', p.created_at,
-            'registered_at', p.created_at, 'premium_since', p.premium_since, 'dob', p.dob,
-            'school_known', exists (select 1 from public.student_allowlist a where lower(a.school) = lower(p.school)))
-          order by p.created_at desc), '[]'::json)
-     from public.profiles p where p.role = 'student' and not p.school_approved and p.school is not null and p.avanti_id is null);
-end $$;
 
--- School changes. Everyone (teachers, students and Avanti staff) asks here; only the admin changes their own school
--- directly. The admin approves or rejects the request in Teacher approvals.
-create or replace function public.request_school_change(p_school text) returns json
-language plpgsql security definer set search_path = public as $$
-declare me public.profiles; v text := left(nullif(trim(p_school), ''), 160);
-begin
-  select * into me from public.profiles where id = auth.uid();
-  if me.id is null then raise exception 'Please sign in again'; end if;
-  if public.admin_of(me) then raise exception 'As the admin you can change your school in Edit profile'; end if;
-  if me.school is null then raise exception 'Choose your school in Edit profile first'; end if;
-  if v is not null and lower(v) = lower(me.school) then raise exception 'That is already your school'; end if;
-  if me.role = 'student' and public.is_not_working(v) then raise exception '"Not Working" is only for teachers. Please choose your school, or "Not in School".'; end if;
-  if me.role is distinct from 'student' and public.is_no_school(v) then raise exception '"Not in School" is only for students.'; end if;
-  if me.role = 'student' and public.is_no_school(v) then   -- moving to "Not in School" needs no approval
-    update public.profiles set school = 'Not in School', school_approved = true, school_approved_at = now(), school_approved_by = 'Not in School (automatic)',
-           school_request = null, school_request_at = null, school_note = null, updated_at = now() where id = me.id;
-    return public.my_profile();
-  end if;
-  if me.role is distinct from 'student' and public.is_not_working(v) then   -- moving to "Not Working" needs no approval
-    update public.profiles set school = 'Not Working', school_approved = true, school_approved_at = now(), school_approved_by = 'Not Working (automatic)',
-           school_request = null, school_request_at = null, school_note = null, updated_at = now() where id = me.id;
-    return public.my_profile();
-  end if;
-  update public.profiles set school_request = v, school_request_at = case when v is null then null else now() end, updated_at = now() where id = me.id;
-  return public.my_profile();
-end $$;
 
-create or replace function public.admin_school_requests() returns json
-language plpgsql stable security definer set search_path = public as $$
-begin
-  if not public.is_admin() then raise exception 'Only Avanti admins can see this'; end if;
-  return (select coalesce(json_agg(json_build_object('id', p.id, 'full_name', p.full_name, 'email', p.email, 'avanti_id', p.avanti_id,
-            'role', p.role, 'school', p.school, 'request', p.school_request, 'requested_at', p.school_request_at, 'plan', public.plan_of(p),
-            'school_known', exists (select 1 from public.student_allowlist a where lower(a.school) = lower(p.school_request)))
-          order by p.school_request_at), '[]'::json)
-     from public.profiles p where p.school_request is not null);
-end $$;
 
--- p_action: 'approve' (optionally correcting the new school name) or 'reject'
-create or replace function public.admin_school_request(p_user uuid, p_action text, p_school text default null, p_note text default null) returns json
-language plpgsql security definer set search_path = public as $$
-declare me public.profiles; u public.profiles; v text;
-begin
-  if not public.is_admin() then raise exception 'Only Avanti admins can approve school changes'; end if;
-  select * into me from public.profiles where id = auth.uid();
-  select * into u from public.profiles where id = p_user for update;
-  if u.id is null or u.school_request is null then raise exception 'Request not found'; end if;
-  if p_action = 'approve' then
-    v := coalesce(left(nullif(trim(p_school), ''), 160), u.school_request);
-    update public.profiles set school = v, school_request = null, school_request_at = null, school_note = null,
-           school_approved = true, school_approved_at = now(), school_approved_by = me.email, updated_at = now()
-     where id = u.id;
-    -- Avanti ID students: their school comes from the Avanti list, so change it there too
-    if u.avanti_id is not null then update public.student_allowlist set school = v, updated_at = now() where avanti_id = u.avanti_id; end if;
-  elsif p_action = 'reject' then
-    update public.profiles set school_request = null, school_request_at = null,
-           school_note = coalesce(nullif(trim(p_note), ''), 'Your request to change your school was not approved.'), updated_at = now()
-     where id = u.id;
-  else raise exception 'Unknown action'; end if;
-  return json_build_object('ok', true);
-end $$;
 
 -- Numbers shown next to the profile-menu items.
 create or replace function public.menu_counts() returns json
 language plpgsql stable security definer set search_path = public as $$
-declare me public.profiles;
+declare me public.profiles; v_ad boolean;
 begin
   select * into me from public.profiles where id = auth.uid();
   if me.id is null then return '{}'::json; end if;
+  v_ad := public.admin_of(me);
   return json_build_object(
-    'tests', (select count(*) from public.tests t where (t.audience = 'school' and t.owner_id = me.id) or (public.admin_of(me) and t.audience <> 'self')),   -- School Tests & Results
-    'personal', (select count(*) from public.tests t join public.attempts z on z.test_id = t.id and z.user_id = me.id where t.owner_id = me.id and t.audience = 'self'),   -- My Performance: only tests that were started or submitted
-    'worksheets', (select count(*) from public.worksheets w where w.owner_id = me.id),
-    'students', case when public.admin_of(me) then (select count(*) from public.student_allowlist) + (select count(*) from public.profiles x where x.role = 'student' and x.avanti_id is null)
-                     when me.role = 'teacher' and public.approved_school(me) is not null then
-                       (select count(*) from public.student_allowlist a where lower(a.school) = lower(me.school))
-                       + (select count(*) from public.profiles x where x.role = 'student' and x.avanti_id is null and x.school_approved and lower(x.school) = lower(me.school)) end,
-    'available', case when me.role = 'student' and public.approved_school(me) is not null then (select count(*) from public.tests t
-                       where t.is_active and t.owner_id <> me.id and me.class = any(t.target_classes) and me.stream = any(t.target_streams)
-                         and public.test_for_school(t, me.school) and not t.link_only
-                         and not exists (select 1 from public.attempts a where a.test_id = t.id and a.user_id = me.id and a.status = 'submitted')) end,
-    'reports', (select count(*) from public.attempts a where a.user_id = me.id and a.status = 'submitted'),
-    'approvals', case when public.admin_of(me) then (select count(*) from public.profiles t
-                       where (t.role is not null and not t.school_approved and t.school is not null and t.avanti_id is null and not public.admin_of(t))
-                          or t.school_request is not null) end);
+    'personal', (select count(*) from public.attempts a where a.user_id = me.id and a.status = 'submitted'),
+    'others', case when v_ad then (select count(*) from public.attempts a where a.user_id <> me.id and a.status = 'submitted') end,
+    'users', case when v_ad then (select count(*) from public.profiles) end,
+    'care', case when v_ad then (select count(*) from public.care_threads c where c.last_from = 'learner')
+                 else (select count(*) from public.care_threads c where c.user_id = me.id and c.last_from = 'admin' and (c.seen_at is null or c.seen_at < c.last_at)) end);
 end $$;
 
 -- Help & Support contact (also shown on the login page, so it is readable without signing in).
@@ -2290,12 +1558,12 @@ end $$;
 
 -- -------------------------------------------------------------------------------------
 -- 11g. Paid content in Supabase Storage (private bucket "content"). Nothing is public; every file is checked here:
---   qb/..., sol/..., must.json, bank-meta.json  questions, answers, solutions: any signed-in account with a role,
+--   qb/..., sol/..., must.json, bank-meta.json  questions, answers, solutions: any signed-in account,
 --                                               but NOT while that person is writing a test
 --   qb/data/pyq.json, qb/data/nonpyq.json       the WHOLE bank in one file each: the admin only
 --   index/..., pyq/..., papers/...              the bank split by .github/scripts/split_content.py (re-run it after pyq.json or
 --                                               nonpyq.json change): the light index (no text), one chapter, one past paper:
---                                               any signed-in account with a role, not during a test
+--                                               any signed-in account, not during a test
 --   np/...                                      practice questions of one chapter: Premium (and Staff), not during a test
 --   handouts/index.json                         the list of handouts (titles only): any signed-in account
 --   handouts/...                                handout PDFs: Premium (and Avanti / Staff) only
@@ -2308,11 +1576,11 @@ declare me public.profiles; n text := coalesce(p_name, '');
 begin
   if auth.uid() is null or n like '%..%' then return false; end if;
   select * into me from public.profiles where id = auth.uid();
-  if me.id is null or me.role is null and not me.is_staff then return false; end if;
+  if me.id is null then return false; end if;
   if not public.session_ok() then return false; end if;   -- this device was signed out because the account signed in somewhere else
   if public.admin_of(me) then return true; end if;
   if n like 'admin/backup/%' then return false; end if;   -- copies of live files (may hold the whole bank): the admin only (allowed above)
-  if n like 'admin/%' then return me.is_staff and me.role = 'teacher' and n ~ '^admin/[^/]+[.]js$'; end if;   -- Word / PowerPoint export code: Avanti teachers (the admin is allowed above)
+  if n like 'admin/%' then return me.is_staff and n ~ '^admin/[^/]+[.]js$'; end if;   -- Word / PowerPoint export code: Avanti staff (the admin is allowed above)
   if n = 'handouts/index.json' then return true; end if;
   if n ~ '^handouts/(11M1|12M13)(_|/)' then return true; end if;   -- the first Class 11 and the first Class 12 handout are free for every signed-in account
   if n like 'handouts/%' then return public.plan_of(me) in ('premium', 'staff'); end if;
@@ -2351,8 +1619,7 @@ create or replace function public.ping() returns integer language sql stable as 
 -- -------------------------------------------------------------------------------------
 
 -- Makes a personal test (the questions are copied in, with their answers, like every test). Anyone may make a test for
--- themselves ('self'). Premium teachers may also share it by link with other Premium teachers ('teachers_link').
--- The admin may make a test for all teachers or for all students.
+-- themselves ('self'). The admin may also make a test for every learner ('all').
 drop function if exists public.create_personal_test(text, integer, numeric, numeric, jsonb, text, text);
 create table if not exists public.marking_schemes (
   exam           text not null,
@@ -2450,12 +1717,9 @@ declare me public.profiles; t public.tests; sc public.marking_schemes; qs jsonb 
         v_rules jsonb; v_pexam text;
 begin
   select * into me from public.profiles where id = auth.uid();
-  if me.id is null or me.role is null then raise exception 'Please finish your profile first'; end if;
-  if p_audience not in ('self', 'teachers_link', 'all_teachers', 'all_students') then raise exception 'Choose who the test is for'; end if;
-  if p_audience = 'teachers_link' and not (public.admin_of(me) or me.is_staff or (me.role = 'teacher' and public.plan_of(me) = 'premium')) then
-    raise exception 'Sharing a test link with other teachers is for Premium teachers';
-  end if;
-  if p_audience in ('all_teachers', 'all_students') and not public.admin_of(me) then raise exception 'Only the admin can make a test for everyone'; end if;
+  if me.id is null then raise exception 'Please sign in again'; end if;
+  if p_audience not in ('self', 'all') then raise exception 'Choose who the test is for'; end if;
+  if p_audience = 'all' and not public.admin_of(me) then raise exception 'Only the admin can make a test for everyone'; end if;
   if nullif(trim(p_title), '') is null then raise exception 'The test needs a title'; end if;
   -- practice questions (Non-PYQs) are part of Premium: a Free account may only make tests of previous year questions (each question carries s = 'P' or 'N')
   if not (public.admin_of(me) or me.is_staff or public.plan_of(me) in ('premium', 'staff'))
@@ -2508,144 +1772,26 @@ begin
                a.id as attempt_id, a.status as attempt_status, a.score, a.max_score, a.correct, a.wrong, a.skipped, a.time_taken_sec, a.submitted_at,
                (select count(*) from public.attempts z where z.test_id = t.id and z.status = 'submitted') as takers
           from public.tests t left join public.attempts a on a.test_id = t.id and a.user_id = me.id
-         where t.owner_id = me.id and t.audience in ('self', 'teachers_link', 'all_teachers', 'all_students')
-           and (t.audience <> 'self' or a.id is not null)   -- a personal test that was never started is not listed
+         where t.owner_id = me.id and a.id is not null   -- a test that was never started is not listed
          order by t.created_at desc limit 300) x),
     'taken', (select coalesce(json_agg(x order by x.started_at desc), '[]'::json) from (
         select t.code, t.title, t.audience, t.duration_min, t.n_questions, a.id as attempt_id, a.status as attempt_status, a.score, a.max_score,
                a.correct, a.wrong, a.skipped, a.time_taken_sec, a.submitted_at, a.started_at, t.id as test_id
           from public.attempts a join public.tests t on t.id = a.test_id
-         where a.user_id = me.id and t.owner_id <> me.id and t.audience in ('teachers_link', 'all_teachers', 'all_students')
+         where a.user_id = me.id and t.owner_id <> me.id
          order by a.started_at desc limit 300) x),
     'offered', (select coalesce(json_agg(x order by x.created_at desc), '[]'::json) from (
         select t.code, t.title, t.audience, t.duration_min, t.n_questions, t.marks_correct, t.marks_wrong, t.created_at
           from public.tests t
          where t.is_active and t.owner_id <> me.id
-           and ((t.audience = 'all_teachers' and (me.is_staff or me.role = 'teacher'))
-                or (t.audience = 'all_students' and me.role = 'student'))
+           and t.audience = 'all'
            and not exists (select 1 from public.attempts a where a.test_id = t.id and a.user_id = me.id)
          order by t.created_at desc limit 100) x));
 end $$;
 
--- A taker's own rank in a teachers-only test: rank, how many took it, own score and the top score. Never anyone else's report.
-create or replace function public.my_rank(p_test uuid) returns json
-language plpgsql stable security definer set search_path = public as $$
-declare t public.tests; a public.attempts; res json;
-begin
-  select * into t from public.tests where id = p_test;
-  select * into a from public.attempts where test_id = p_test and user_id = auth.uid() and status = 'submitted';
-  if t.id is null or a.id is null or t.audience not in ('teachers_link', 'all_teachers') then return null; end if;
-  select json_build_object('rank', r.rk, 'of', r.n, 'score', a.score, 'max_score', a.max_score, 'top', r.top) into res
-    from (select rank() over (order by x.score desc, x.time_taken_sec asc) rk, x.user_id, count(*) over () n, max(x.score) over () top
-            from public.attempts x where x.test_id = p_test and x.status = 'submitted') r
-   where r.user_id = auth.uid();
-  return res;
-end $$;
 
--- The ranking of a teachers-link test for its owner (and the admin): name, school, score, rank. No question-level reports.
-create or replace function public.link_ranking(p_test uuid) returns json
-language plpgsql stable security definer set search_path = public as $$
-declare t public.tests;
-begin
-  select * into t from public.tests where id = p_test;
-  if t.id is null or not ((t.owner_id = auth.uid() and t.audience = 'teachers_link') or public.is_admin()) then raise exception 'Test not found'; end if;
-  return (select coalesce(json_agg(json_build_object('rank', rk, 'name', student_name, 'school', school, 'score', score, 'max_score', max_score,
-            'time_taken_sec', time_taken_sec) order by rk, student_name), '[]'::json)
-     from (select a.*, rank() over (order by a.score desc, a.time_taken_sec asc) rk
-             from public.attempts a where a.test_id = t.id and a.status = 'submitted') z);
-end $$;
 
--- Premium students and Premium teachers of the same approved school see each other. Basic details only.
-create or replace function public.school_people() returns json
-language plpgsql stable security definer set search_path = public as $$
-declare me public.profiles;
-begin
-  select * into me from public.profiles where id = auth.uid();
-  if me.id is null or public.approved_school(me) is null or public.is_not_working(me.school) or public.is_no_school(me.school) then return '[]'::json; end if;
-  if not (me.is_staff or public.plan_of(me) = 'premium') then raise exception 'The list of people in your school is for Premium accounts'; end if;
-  return (select coalesce(json_agg(json_build_object('name', p.full_name, 'role', case when p.is_staff or p.role = 'teacher' then 'Teacher' else 'Student' end,
-            'class', case when p.role = 'student' then p.class end, 'stream', case when p.role = 'student' then p.stream end,
-            'batch', case when p.role = 'student' then p.batch end)
-          order by (p.is_staff or p.role = 'teacher') desc, p.class, p.full_name), '[]'::json)
-     from public.profiles p
-    where p.id <> me.id and lower(p.school) = lower(me.school) and public.approved_school(p) is not null and p.role is not null
-      and (p.is_staff or public.plan_of(p) = 'premium'));
-end $$;
 
--- Role change requests: a Free student or Free teacher who chose the wrong role at sign-in can ask the admin to switch it.
--- Premium and Avanti accounts cannot ask. The admin approves or rejects.
-create table if not exists public.role_requests (
-  id          uuid primary key default gen_random_uuid(),
-  user_id     uuid not null references public.profiles(id) on delete cascade,
-  from_role   text not null,
-  to_role     text not null check (to_role in ('teacher', 'student')),
-  note        text,
-  status      text not null default 'pending' check (status in ('pending', 'approved', 'rejected')),
-  created_at  timestamptz not null default now(),
-  decided_at  timestamptz,
-  decided_by  text
-);
-alter table public.role_requests enable row level security;
-revoke all on public.role_requests from anon, authenticated;
-create unique index if not exists role_requests_one_pending on public.role_requests (user_id) where status = 'pending';
-
-create or replace function public.request_role_change(p_note text default null) returns json
-language plpgsql security definer set search_path = public as $$
-declare me public.profiles; v_to text;
-begin
-  select * into me from public.profiles where id = auth.uid();
-  if me.id is null or me.role is null then raise exception 'Please finish your profile first'; end if;
-  if public.admin_of(me) or me.is_staff or me.is_avanti or me.avanti_id is not null then raise exception 'Avanti accounts cannot change between Teacher and Student.'; end if;
-  if public.plan_of(me) <> 'free' then raise exception 'Premium accounts cannot change between Teacher and Student.'; end if;
-  if exists (select 1 from public.payments where user_id = me.id and status = 'paid') then raise exception 'Accounts that took Premium cannot change between Teacher and Student.'; end if;
-  if exists (select 1 from public.role_requests where user_id = me.id and status = 'pending') then raise exception 'You already asked. The admin will answer soon.'; end if;
-  v_to := case when me.role = 'teacher' then 'student' else 'teacher' end;
-  insert into public.role_requests (user_id, from_role, to_role, note) values (me.id, me.role, v_to, left(nullif(trim(p_note), ''), 300));
-  return json_build_object('ok', true, 'to_role', v_to);
-end $$;
-
-create or replace function public.my_role_request() returns json
-language sql stable security definer set search_path = public as $$
-  select coalesce((select json_build_object('status', r.status, 'to_role', r.to_role, 'created_at', r.created_at)
-                     from public.role_requests r where r.user_id = auth.uid() order by r.created_at desc limit 1), 'null'::json)
-$$;
-
-create or replace function public.admin_role_requests() returns json
-language plpgsql stable security definer set search_path = public as $$
-begin
-  if not public.is_admin() then raise exception 'Only Avanti admins can see this'; end if;
-  return (select coalesce(json_agg(json_build_object('id', r.id, 'user_id', p.id, 'full_name', p.full_name, 'email', p.email, 'school', p.school,
-            'from_role', r.from_role, 'to_role', r.to_role, 'note', r.note, 'created_at', r.created_at) order by r.created_at), '[]'::json)
-     from public.role_requests r join public.profiles p on p.id = r.user_id where r.status = 'pending');
-end $$;
-
--- p_action: 'approve' (switches the role; the person fills in the new profile at the next sign-in) or 'reject'
-create or replace function public.admin_role_request(p_id uuid, p_action text) returns json
-language plpgsql security definer set search_path = public as $$
-declare me public.profiles; r public.role_requests; u public.profiles;
-begin
-  if not public.is_admin() then raise exception 'Only Avanti admins can answer role requests'; end if;
-  select * into me from public.profiles where id = auth.uid();
-  select * into r from public.role_requests where id = p_id and status = 'pending' for update;
-  if r.id is null then raise exception 'Request not found'; end if;
-  if p_action = 'approve' then
-    select * into u from public.profiles where id = r.user_id;
-    if u.is_staff or u.is_avanti or u.avanti_id is not null or public.plan_of(u) <> 'free' then
-      raise exception 'This account is Premium or Avanti now, so its role cannot be changed.';
-    end if;
-    update public.profiles set role = r.to_role,
-           class = case when r.to_role = 'teacher' then null else class end, stream = case when r.to_role = 'teacher' then null else stream end,
-           category = case when r.to_role = 'teacher' then null else category end, gender = case when r.to_role = 'teacher' then null else gender end,
-           school_approved = case when public.is_not_working(school) or public.is_no_school(school) then false else school_approved end,
-           school = case when public.is_not_working(school) or public.is_no_school(school) then null else school end,
-           updated_at = now() where id = u.id;
-    update public.role_requests set status = 'approved', decided_at = now(), decided_by = me.email where id = r.id;
-  elsif p_action = 'reject' then
-    update public.role_requests set status = 'rejected', decided_at = now(), decided_by = me.email where id = r.id;
-  else raise exception 'Unknown action';
-  end if;
-  return json_build_object('ok', true);
-end $$;
 
 -- -------------------------------------------------------------------------------------
 -- 11b. Dashboard: bookmarks ("Mark as important") and each person's progress per question
@@ -2807,13 +1953,13 @@ alter table public.qb_solutions enable row level security;
 alter table public.qb_reports enable row level security;
 revoke all on public.qb_comments, public.qb_solutions, public.qb_reports from anon, authenticated;
 
--- "First name + initial" and the role: all that other people see of an author
+-- "First name + initial": all that other people see of an author (the admin is marked)
 create or replace function public.qb_author(p_uid uuid) returns json
 language sql stable security definer set search_path = public as $$
   select json_build_object(
     'name', coalesce(nullif(concat_ws(' ', nullif(split_part(coalesce(p.full_name, ''), ' ', 1), ''),
       case when length(trim(regexp_replace(coalesce(p.full_name, ''), '^\S+\s*', ''))) > 0 then left(trim(regexp_replace(coalesce(p.full_name, ''), '^\S+\s*', '')), 1) || '.' end), ''), 'Member'),
-    'role', case when p.is_staff then 'Avanti teacher' when p.role = 'teacher' then 'Teacher' else 'Student' end)
+    'role', case when public.admin_of(p) then 'Admin' end)
   from public.profiles p where p.id = p_uid
 $$;
 
@@ -2989,9 +2135,9 @@ end $$;
 
 -- -------------------------------------------------------------------------------------
 -- 11j. Emails and the admin's full student list (version 976)
---   Emails are queued here by the database itself (so a browser cannot forge one) and sent from unkganit@gmail.com by the Edge
---   Function send-emails (see SETUP.md). Welcome: when a person has chosen a role and a school. School changed / school verified:
---   when the school or its approval changes. Membership: when a payment is recorded (grant_premium above).
+--   Emails are queued here by the database itself (so a browser cannot forge one) and sent by the Edge Function send-emails.
+--   ONLY three kinds (owner's order, 1 Jan 2027): welcome (account created), membership (Premium bought: the receipt) and
+--   premium_ending (a PAID Premium ends in 7 days). The mail service allows 100 a day: the function stops before that and goes on the next day.
 -- -------------------------------------------------------------------------------------
 create table if not exists public.email_queue (
   id         bigserial primary key,
@@ -3015,89 +2161,309 @@ revoke all on public.email_queue from anon, authenticated;
 
 create or replace function public.profiles_email_events() returns trigger
 language plpgsql security definer set search_path = public as $$
-declare v_welcomed boolean; v_real boolean;
 begin
-  -- the admin gave Premium to an existing Free account (a payment has its own receipt; an invited teacher's welcome email names the plan)
-  if tg_op = 'UPDATE' and coalesce(new.email, '') <> '' and old.role is not null and new.role is not null and not new.is_staff and not new.is_avanti
-     and public.plan_of(old) = 'free' and public.plan_of(new) = 'premium'
-     and not exists (select 1 from public.payments where user_id = new.id and paid_at = now())
-     and not exists (select 1 from public.email_queue where user_id = new.id and kind = 'premium_given' and created_at > now() - interval '1 day') then
-    insert into public.email_queue (user_id, kind, payload) values (new.id, 'premium_given', jsonb_build_object('role', new.role, 'until', new.premium_until));
-  end if;
-  if coalesce(new.email, '') = '' or new.role is null or nullif(trim(coalesce(new.school, '')), '') is null then return new; end if;   -- Avanti ID students have no email
-  v_real := lower(trim(new.school)) not in ('not in school', 'not working');
-  select exists (select 1 from public.email_queue where user_id = new.id and kind = 'welcome') into v_welcomed;
-  if not v_welcomed then
-    insert into public.email_queue (user_id, kind, payload) values (new.id, 'welcome', jsonb_build_object('role', new.role, 'school', new.school, 'pending', v_real and not coalesce(new.school_approved, false)));
-  elsif tg_op = 'UPDATE' then
-    if old.school is distinct from new.school then
-      insert into public.email_queue (user_id, kind, payload) values (new.id, 'school_changed', jsonb_build_object('role', new.role, 'old', old.school, 'new', new.school, 'pending', v_real and not coalesce(new.school_approved, false)));
-    elsif v_real and coalesce(new.school_approved, false) and not coalesce(old.school_approved, false) then
-      insert into public.email_queue (user_id, kind, payload) values (new.id, 'school_approved', jsonb_build_object('role', new.role, 'school', new.school));
-    end if;
+  if coalesce(new.email, '') <> '' then   -- Avanti ID and Telegram accounts have no email
+    insert into public.email_queue (user_id, kind, payload) values (new.id, 'welcome', jsonb_build_object('trial_until', new.trial_until));
   end if;
   return new;
 end $$;
+-- mails of the kinds that are not sent any more
+update public.email_queue set sent_at = now(), error = 'not sent any more (v1300)' where sent_at is null and kind not in ('welcome', 'membership', 'premium_ending');
 drop trigger if exists profiles_email_events on public.profiles;
-create trigger profiles_email_events after insert or update of role, school, school_approved, premium_until, is_avanti, is_staff on public.profiles for each row execute function public.profiles_email_events();
+create trigger profiles_email_events after insert on public.profiles for each row execute function public.profiles_email_events();
 -- Reminder 7 days before Premium ends: the Edge Function send-emails calls this at the start of every run (at least every 8 hours).
--- Not for a Premium that was given for less than 8 days, and once per end date.
+-- Only for a PAID Premium (never the free week, Avanti, staff or a plan given by the admin), and once per end date.
 create or replace function public.queue_premium_reminders() returns integer
 language plpgsql security definer set search_path = public as $$
 declare n integer;
 begin
   insert into public.email_queue (user_id, kind, payload)
-    select p.id, 'premium_ending', jsonb_build_object('role', p.role, 'until', p.premium_until, 'price_paise', public.price_paise(p.role)) from public.profiles p
-     where coalesce(p.email, '') <> '' and p.role is not null and not p.is_staff and not p.is_avanti
+    select p.id, 'premium_ending', jsonb_build_object('until', p.premium_until, 'price_paise', public.price_paise()) from public.profiles p
+     where coalesce(p.email, '') <> '' and not p.is_staff and not p.is_avanti
        and p.premium_until > now() and p.premium_until <= now() + interval '7 days'
-       and coalesce(p.premium_since, p.created_at) < p.premium_until - interval '8 days'
+       and exists (select 1 from public.payments y where y.user_id = p.id and y.status = 'paid')
   on conflict do nothing;
   get diagnostics n = row_count;
   return n;
 end $$;
 revoke all on function public.queue_premium_reminders() from public, anon, authenticated;
 do $$ begin if exists (select 1 from pg_roles where rolname = 'service_role') then grant execute on function public.queue_premium_reminders() to service_role; end if; end $$;
--- people who already finished their profile before this version are marked as welcomed (no old account gets a welcome email now)
-insert into public.email_queue (user_id, kind, payload, sent_at)
-  select p.id, 'welcome', '{"backfill":true}'::jsonb, now() from public.profiles p
-   where p.role is not null and nullif(trim(coalesce(p.school, '')), '') is not null
-     and not exists (select 1 from public.email_queue e where e.user_id = p.id and e.kind = 'welcome');
-
--- Admin: every student, in every school, plus Google sign-ins that never chose a school (and profiles that were never finished).
--- school_status: approved (verified school), pending (a school was chosen, not verified yet: "Not Approved"), unassigned (no school / Not in School).
-create or replace function public.admin_all_students() returns json
+-- Admin: everything about all learners, one list for each table of the page "All Users".
+--   accounts, tests (every submitted attempt), practice, downloads, games, payments, avanti (the Avanti ID list)
+create or replace function public.admin_rows(p_kind text) returns json
 language plpgsql stable security definer set search_path = public as $$
 declare res json;
 begin
   if not public.is_admin() then raise exception 'Only the admin can see this'; end if;
-  with st as (
-    select a.avanti_id as student_id, coalesce(p.full_name, a.full_name) as full_name, a.class, a.stream, a.category, a.gender, a.session,
-           a.source, p.id as user_id, a.email, coalesce(a.dob, p.dob) as dob, a.school as school, p.heard_from as hf, p.heard_other as ho,
-           case when nullif(trim(coalesce(a.school, '')), '') is null then 'unassigned' else 'approved' end as school_status,
-           case when p.id is not null then public.plan_label(p) when a.source = 'avanti' then 'avanti' when a.premium_until > now() then 'premium' else 'free' end as plan_label,
-           coalesce(p.premium_until, a.premium_until) as premium_until, a.created_at, true as complete,
-           coalesce(p.created_at, a.created_at) as registered_at, p.premium_since, p.mobile
-      from public.student_allowlist a left join public.profiles p on p.avanti_id = a.avanti_id
-    union all
-    select null, p.full_name, p.class, p.stream, p.category, p.gender, p.session, 'google', p.id, p.email, p.dob, p.school, p.heard_from, p.heard_other,
-           case when nullif(trim(coalesce(p.school, '')), '') is null or lower(trim(p.school)) in ('not in school', 'not working') then 'unassigned'
-                when p.school_approved then 'approved' else 'pending' end,
-           public.plan_label(p), p.premium_until, p.created_at, p.role is not null, p.created_at, p.premium_since, p.mobile
-      from public.profiles p where (p.role = 'student' or p.role is null) and p.avanti_id is null and not coalesce(p.is_staff, false)),
-  perf as (
-    select user_id, count(*) as tests, round(avg(100.0 * score / nullif(max_score, 0)), 1) as avg_pct, max(submitted_at) as last_at
-      from public.attempts where status = 'submitted' and user_id in (select user_id from st where user_id is not null) group by user_id)
-  select coalesce(json_agg(json_build_object(
-           'student_id', st.student_id, 'full_name', st.full_name, 'class', st.class, 'stream', st.stream, 'category', st.category,
-           'gender', st.gender, 'session', st.session, 'source', st.source, 'avanti', st.source = 'avanti', 'dob', st.dob, 'user_id', st.user_id, 'email', st.email,
-           'school', st.school, 'school_status', st.school_status, 'complete', st.complete,
-           'plan_label', st.plan_label, 'premium_until', st.premium_until, 'signed_in', st.user_id is not null, 'created_at', st.created_at,
-           'registered_at', st.registered_at, 'premium_since', st.premium_since, 'mobile', st.mobile,
-           'heard_from', case when st.hf = 'Other' then 'Other: ' || coalesce(st.ho, '') else st.hf end,
-           'tests', coalesce(pf.tests, 0), 'avg_pct', pf.avg_pct, 'last_at', pf.last_at) order by st.created_at desc), '[]'::json)
-    into res from st left join perf pf on pf.user_id = st.user_id;
+  if p_kind = 'accounts' then
+    select coalesce(json_agg(x order by x.registered_at desc), '[]'::json) into res from (
+      select p.id, p.full_name, p.email, p.mobile, p.avanti_id, p.occupation, p.institute, p.class, public.plan_label(p) as plan,
+             case public.plan_label(p) when 'premium' then p.premium_until when 'trial' then p.trial_until end as plan_until, p.premium_since,
+             p.created_at as registered_at, p.last_seen, case when p.heard_from = 'Other' then coalesce('Other: ' || p.heard_other, 'Other') else p.heard_from end as heard_from,
+             case when p.avanti_id is not null and p.email is null then 'Avanti ID' when p.telegram_id is not null then 'Telegram' else 'Google' end as login,
+             coalesce(a.n, 0) as tests, a.avg_pct, a.last_at as last_test, coalesce(q.n, 0) as practice, coalesce(d.n, 0) as downloads, coalesce(g.n, 0) as games,
+             coalesce(y.paid, 0) as paid, coalesce(c.n, 0) as asked
+        from public.profiles p
+        left join (select user_id, count(*) n, round(avg(100.0 * score / nullif(max_score, 0)), 1) avg_pct, max(submitted_at) last_at from public.attempts where status = 'submitted' group by 1) a on a.user_id = p.id
+        left join (select user_id, count(*) n from public.practice_answers group by 1) q on q.user_id = p.id
+        left join (select user_id, sum(files) n from public.downloads group by 1) d on d.user_id = p.id
+        left join (select user_id, count(*) n from public.game_scores group by 1) g on g.user_id = p.id
+        left join (select user_id, round(sum(amount_paise) / 100.0, 2) paid from public.payments where status = 'paid' group by 1) y on y.user_id = p.id
+        left join (select user_id, count(*) n from public.care_threads group by 1) c on c.user_id = p.id) x;
+  elsif p_kind = 'tests' then
+    select coalesce(json_agg(x order by x.submitted_at desc), '[]'::json) into res from (
+      select a.id, a.user_id, p.full_name, p.email, p.mobile, p.avanti_id, t.title, t.audience = 'all' as by_admin, a.score, a.max_score, round(100.0 * a.score / nullif(a.max_score, 0), 1) as pct,
+             a.correct, a.wrong, a.skipped, a.time_taken_sec, a.submitted_at
+        from public.attempts a join public.tests t on t.id = a.test_id join public.profiles p on p.id = a.user_id where a.status = 'submitted' order by a.submitted_at desc limit 20000) x;
+  elsif p_kind = 'practice' then
+    select coalesce(json_agg(x order by x.last_at desc), '[]'::json) into res from (
+      select p.id as user_id, p.full_name, p.email, p.mobile, count(*) as questions, count(*) filter (where q.correct) as correct, sum(q.tries) as tries,
+             round(100.0 * count(*) filter (where q.correct) / count(*), 1) as pct, max(q.updated_at) as last_at
+        from public.practice_answers q join public.profiles p on p.id = q.user_id group by p.id) x;
+  elsif p_kind = 'downloads' then
+    select coalesce(json_agg(x order by x.day desc), '[]'::json) into res from (
+      select d.user_id, p.full_name, p.email, p.mobile, d.day, d.kind, d.files, d.questions, d.np_questions from public.downloads d join public.profiles p on p.id = d.user_id order by d.day desc limit 20000) x;
+  elsif p_kind = 'games' then
+    select coalesce(json_agg(x order by x.created_at desc), '[]'::json) into res from (
+      select g.user_id, p.full_name, p.email, p.mobile, g.game, g.mode, g.points, g.won, g.created_at from public.game_scores g join public.profiles p on p.id = g.user_id order by g.created_at desc limit 20000) x;
+  elsif p_kind = 'payments' then
+    select coalesce(json_agg(x order by x.created_at desc), '[]'::json) into res from (
+      select y.user_id, p.full_name, p.email, p.mobile, round(y.amount_paise / 100.0, 2) as amount, y.status, y.payment_id, y.order_id, y.error, y.created_at, y.paid_at from public.payments y join public.profiles p on p.id = y.user_id) x;
+  elsif p_kind = 'avanti' then
+    select coalesce(json_agg(x order by x.created_at desc), '[]'::json) into res from (
+      select l.avanti_id, l.full_name, l.dob, l.school as institute, l.class, l.source = 'avanti' as avanti, l.created_at, p.id as user_id, p.last_seen from public.student_allowlist l left join public.profiles p on p.avanti_id = l.avanti_id) x;
+  else raise exception 'Unknown table'; end if;
   return res;
 end $$;
+
+-- Admin: add Avanti students ([{avanti_id, dob, full_name, institute, class}]). They sign in with the ID and the date of birth and have free Premium.
+-- An ID that is already on the list is updated. A row with a problem is skipped and named; the others are saved.
+create or replace function public.admin_add_avanti(p_rows jsonb) returns json
+language plpgsql security definer set search_path = public as $$
+declare r jsonb; n integer := 0; bad jsonb := '[]'::jsonb; v_id text;
+begin
+  if not public.is_admin() then raise exception 'Only the admin can add Avanti students'; end if;
+  if p_rows is null or jsonb_typeof(p_rows) <> 'array' or jsonb_array_length(p_rows) not between 1 and 1000 then raise exception 'Add 1 to 1000 students at a time'; end if;
+  for r in select * from jsonb_array_elements(p_rows) loop
+    begin
+      v_id := public.norm_avanti_id(r ->> 'avanti_id');
+      if v_id is null or v_id !~ '^[A-Za-z0-9._/-]{3,40}$' then raise exception 'The Avanti ID can use letters, numbers, . _ / - (3 to 40)'; end if;
+      perform public.allowlist_add(v_id, r ->> 'dob', left(r ->> 'full_name', 120), left(r ->> 'institute', 160), left(r ->> 'class', 20));
+      n := n + 1;
+    exception when others then bad := bad || jsonb_build_array(jsonb_build_object('avanti_id', r ->> 'avanti_id', 'error', sqlerrm));
+    end;
+  end loop;
+  return json_build_object('saved', n, 'problems', bad);
+end $$;
+
+-- -------------------------------------------------------------------------------------
+-- 11m. Downloads (version 1300). Every PDF / print / Word / PowerPoint file is counted for the admin's table, and practice
+--   (Non-PYQ) questions have a limit: 50 different questions a day (India time) for each Premium account, the free week included;
+--   Free accounts cannot export them; the admin has no limit. The same question in a second file of the same day is not counted again.
+-- -------------------------------------------------------------------------------------
+create table if not exists public.downloads (
+  user_id      uuid not null references public.profiles(id) on delete cascade,
+  day          date not null,
+  kind         text not null check (char_length(kind) <= 20),
+  files        integer not null default 0,
+  questions    integer not null default 0,
+  np_questions integer not null default 0,
+  primary key (user_id, day, kind)
+);
+create table if not exists public.np_exports (
+  user_id uuid not null references public.profiles(id) on delete cascade,
+  day     date not null,
+  qid     text not null check (char_length(qid) <= 80),
+  primary key (user_id, day, qid)
+);
+alter table public.downloads enable row level security;
+alter table public.np_exports enable row level security;
+revoke all on public.downloads, public.np_exports from anon, authenticated;
+
+create or replace function public.np_pdf_left() returns integer
+language sql stable security definer set search_path = public as $$
+  select case when public.is_admin() then 1000000 when not public.has_premium() then 0
+    else greatest(50 - (select count(*)::integer from public.np_exports e where e.user_id = auth.uid() and e.day = (now() at time zone 'Asia/Kolkata')::date), 0) end
+$$;
+
+-- p_np: ids of the practice questions in the file; p_pyq: how many past-paper questions; p_kind: pdf, print, docx, pptx, handout.
+-- Answers {ok, left, limit} ; when ok is false nothing was counted and the website does not make the file.
+create or replace function public.claim_download(p_np text[], p_pyq integer, p_kind text) returns json
+language plpgsql security definer set search_path = public as $$
+declare v_day date := (now() at time zone 'Asia/Kolkata')::date; v_ids text[]; v_new integer; v_left integer; v_ad boolean := public.is_admin();
+begin
+  if auth.uid() is null then raise exception 'Please sign in again'; end if;
+  if coalesce(cardinality(p_np), 0) > 5000 then raise exception 'Too many questions in one file'; end if;
+  select coalesce(array_agg(distinct x), '{}') into v_ids from unnest(coalesce(p_np, '{}')) x where x is not null and char_length(x) <= 80;
+  if cardinality(v_ids) > 0 and not v_ad then
+    if not public.has_premium() then return json_build_object('ok', false, 'reason', 'premium', 'left', 0, 'limit', 50); end if;
+    perform pg_advisory_xact_lock(hashtext('np:' || auth.uid()::text));   -- two files at the same moment cannot pass the limit together
+    v_left := public.np_pdf_left();
+    select count(*) into v_new from unnest(v_ids) x where not exists (select 1 from public.np_exports e where e.user_id = auth.uid() and e.day = v_day and e.qid = x);
+    if v_new > v_left then return json_build_object('ok', false, 'reason', 'limit', 'left', v_left, 'limit', 50, 'need', v_new); end if;
+    insert into public.np_exports (user_id, day, qid) select auth.uid(), v_day, x from unnest(v_ids) x on conflict do nothing;
+    delete from public.np_exports where user_id = auth.uid() and day < v_day - 7;
+  end if;
+  insert into public.downloads as d (user_id, day, kind, files, questions, np_questions)
+  values (auth.uid(), v_day, left(coalesce(p_kind, 'pdf'), 20), 1, least(greatest(coalesce(p_pyq, 0), 0), 5000) + cardinality(v_ids), cardinality(v_ids))
+  on conflict (user_id, day, kind) do update set files = d.files + 1, questions = d.questions + excluded.questions, np_questions = d.np_questions + excluded.np_questions;
+  return json_build_object('ok', true, 'left', public.np_pdf_left(), 'limit', 50);
+end $$;
+
+-- -------------------------------------------------------------------------------------
+-- 11n. "I am with you" (version 1300): mentorship, guidance and support. A learner writes, the admin answers in the same conversation.
+--   Only the learner and the admin can read a conversation. A new conversation is one question; replies inside it are never counted.
+--   A Free account has 3 questions; Premium, the free week, Avanti and staff ask without limit (and use up none of the three).
+--   SAFETY: a conversation about feeling low, or with words of hopelessness or self-harm, is NEVER stopped and never counted,
+--   and stands first in the admin's list ("needs care"). The word check can miss things: the page always shows the helplines.
+-- -------------------------------------------------------------------------------------
+create table if not exists public.care_threads (
+  id         uuid primary key default gen_random_uuid(),
+  user_id    uuid not null references public.profiles(id) on delete cascade,
+  topic      text not null check (topic in ('studies', 'stress', 'low', 'family', 'career', 'other')),
+  care       boolean not null default false,
+  created_at timestamptz not null default now(),
+  last_at    timestamptz not null default now(),
+  last_from  text not null default 'learner' check (last_from in ('learner', 'admin', 'closed')),
+  seen_at    timestamptz
+);
+create table if not exists public.care_messages (
+  id         bigserial primary key,
+  thread_id  uuid not null references public.care_threads(id) on delete cascade,
+  from_admin boolean not null default false,
+  body       text not null check (char_length(body) between 1 and 5000),
+  created_at timestamptz not null default now()
+);
+create index if not exists care_threads_user on public.care_threads (user_id, last_at desc);
+create index if not exists care_messages_thread on public.care_messages (thread_id, id);
+alter table public.care_threads enable row level security;
+alter table public.care_messages enable row level security;
+revoke all on public.care_threads, public.care_messages from anon, authenticated;   -- only through the functions below
+
+-- English, Hindi and Hinglish words of hopelessness or self-harm. Wide on purpose: a false alarm only shows the helplines.
+-- The same list is in care.js (to show the helplines at once): change both together.
+create or replace function public.care_words(p text) returns boolean
+language sql immutable as $$
+  select lower(regexp_replace(translate(coalesce(p, ''), '’‘', ''''''), '\s+', ' ', 'g')) ~
+    '(suicid|sucid|kill (my ?self|me)|end (my|this) life|ending (my life|it all)|end it all|take my (own )?life|want to die|wanna die|wish i (was|were) dead|better off dead|no reason to live|don''?t want to (live|be alive|wake up)|not want to live|can''?t go on|cannot go on|self.?harm|hurt(ing)? my ?self|harm(ing)? my ?self|cut(ting)? my ?self|overdose|hopeless|worthless|no hope|hate my ?(self|life)|give up on (life|everything)|depress|no one (cares|loves me)|nobody (cares|loves me)|abus(e|ed|ing)|molest|\mrape|mar ?(na|jana|jaana|jau|jaun|jaaun|jaunga|jaungi) ?(chaht|hai|hoon|hu|$)|\mmarna|mar jaun|mar jau|jeena nahi|jina nahi|jeene ka (man|mann)|jine ka (man|mann)|zindagi (khatam|se thak|se pareshan)|jaan de|khudkushi|khudkhushi|atmahatya|aatmahatya|आत्महत्या|खुदकुशी|ख़ुदकुशी|मरना|मर जा|जीना नहीं|जीने का मन|जान दे|ज़िंदगी खत्म|जिंदगी खत्म|निराश|डिप्रेशन)'
+$$;
+
+create or replace function public.care_home() returns json
+language sql stable security definer set search_path = public as $$
+  select json_build_object('unlimited', public.has_premium(), 'free_left', greatest(3 - p.care_used, 0),
+    'threads', (select coalesce(json_agg(json_build_object('id', c.id, 'topic', c.topic, 'created_at', c.created_at, 'last_at', c.last_at,
+        'answered', exists (select 1 from public.care_messages m where m.thread_id = c.id and m.from_admin),
+        'unread', c.last_from = 'admin' and (c.seen_at is null or c.seen_at < c.last_at),
+        'first', (select left(m.body, 160) from public.care_messages m where m.thread_id = c.id order by m.id limit 1)) order by c.last_at desc), '[]'::json)
+      from public.care_threads c where c.user_id = p.id))
+  from public.profiles p where p.id = auth.uid()
+$$;
+
+create or replace function public.care_start(p_topic text, p_body text) returns json
+language plpgsql security definer set search_path = public as $$
+declare me public.profiles; v_body text := trim(coalesce(p_body, '')); v_care boolean; v_id uuid;
+begin
+  select * into me from public.profiles where id = auth.uid() for update;
+  if me.id is null then raise exception 'Please sign in again'; end if;
+  if v_body = '' then raise exception 'Please write something first.'; end if;
+  if char_length(v_body) > 5000 then raise exception 'This is a little too long. Please send it in two messages.'; end if;
+  if p_topic not in ('studies', 'stress', 'low', 'family', 'career', 'other') then raise exception 'Please choose a topic'; end if;
+  v_care := p_topic = 'low' or public.care_words(v_body);
+  if not v_care then
+    if public.plan_of(me) = 'free' then
+      if me.care_used >= 3 then return json_build_object('ok', false, 'reason', 'premium'); end if;
+      update public.profiles set care_used = care_used + 1 where id = me.id;
+    end if;
+    if (select count(*) from public.care_threads where user_id = me.id and created_at > now() - interval '1 day') >= 20 then
+      return json_build_object('ok', false, 'reason', 'many');
+    end if;
+  end if;
+  insert into public.care_threads (user_id, topic, care) values (me.id, p_topic, v_care) returning id into v_id;
+  insert into public.care_messages (thread_id, body) values (v_id, v_body);
+  return json_build_object('ok', true, 'id', v_id, 'care', v_care);
+end $$;
+
+create or replace function public.care_thread(p_id uuid) returns json
+language plpgsql security definer set search_path = public as $$
+declare c public.care_threads; p public.profiles; v_ad boolean := public.is_admin();
+begin
+  select * into c from public.care_threads where id = p_id;
+  if c.id is null or not (c.user_id = auth.uid() or v_ad) then raise exception 'This conversation was not found.'; end if;
+  if c.user_id = auth.uid() then update public.care_threads set seen_at = now() where id = c.id; end if;
+  select * into p from public.profiles where id = c.user_id;
+  return json_build_object('id', c.id, 'topic', c.topic, 'mine', c.user_id = auth.uid(), 'last_from', c.last_from, 'created_at', c.created_at,
+    'care', case when v_ad then c.care end, 'name', case when v_ad then p.full_name end, 'email', case when v_ad then p.email end, 'mobile', case when v_ad then p.mobile end,
+    'plan', case when v_ad then public.plan_label(p) end,
+    'messages', (select coalesce(json_agg(json_build_object('from_admin', m.from_admin, 'body', m.body, 'at', m.created_at) order by m.id), '[]'::json) from public.care_messages m where m.thread_id = c.id));
+end $$;
+
+create or replace function public.care_reply(p_id uuid, p_body text) returns json
+language plpgsql security definer set search_path = public as $$
+declare c public.care_threads; v_body text := trim(coalesce(p_body, '')); v_mine boolean; v_care boolean;
+begin
+  select * into c from public.care_threads where id = p_id for update;
+  v_mine := c.user_id = auth.uid();
+  if c.id is null or not (v_mine or public.is_admin()) then raise exception 'This conversation was not found.'; end if;
+  if v_body = '' then raise exception 'Please write something first.'; end if;
+  if char_length(v_body) > 5000 then raise exception 'This is a little too long. Please send it in two messages.'; end if;
+  v_care := v_mine and public.care_words(v_body);
+  if v_mine and not v_care and not c.care and (select count(*) from public.care_messages m where m.thread_id = c.id and not m.from_admin and m.created_at > now() - interval '1 day') >= 100 then
+    return json_build_object('ok', false, 'reason', 'many');
+  end if;
+  insert into public.care_messages (thread_id, from_admin, body) values (c.id, not v_mine, v_body);
+  update public.care_threads set last_at = clock_timestamp(), last_from = case when v_mine then 'learner' else 'admin' end, care = care or v_care,
+         seen_at = case when v_mine then clock_timestamp() else seen_at end where id = c.id;
+  return json_build_object('ok', true, 'care', v_care);
+end $$;
+
+-- A learner deletes an own conversation (for both sides, at once).
+create or replace function public.care_delete(p_id uuid) returns json
+language plpgsql security definer set search_path = public as $$
+begin
+  delete from public.care_threads where id = p_id and user_id = auth.uid();
+  if not found then raise exception 'This conversation was not found.'; end if;
+  return json_build_object('ok', true);
+end $$;
+
+create or replace function public.admin_care_list() returns json
+language plpgsql stable security definer set search_path = public as $$
+begin
+  if not public.is_admin() then raise exception 'Only the admin can see this'; end if;
+  return (select coalesce(json_agg(json_build_object('id', c.id, 'topic', c.topic, 'care', c.care, 'state', case c.last_from when 'learner' then 'new' when 'admin' then 'answered' else 'closed' end,
+      'name', p.full_name, 'email', p.email, 'mobile', p.mobile, 'plan', public.plan_label(p), 'created_at', c.created_at, 'last_at', c.last_at,
+      'messages', (select count(*) from public.care_messages m where m.thread_id = c.id),
+      'last', (select left(m.body, 200) from public.care_messages m where m.thread_id = c.id order by m.id desc limit 1))
+      order by (c.care and c.last_from = 'learner') desc, (c.last_from = 'learner') desc, c.last_at desc), '[]'::json)
+    from public.care_threads c join public.profiles p on p.id = c.user_id);
+end $$;
+
+-- Admin: 'closed' (no answer needed), 'care' / 'nocare' (the mark "needs care").
+create or replace function public.admin_care_mark(p_id uuid, p_mark text) returns json
+language plpgsql security definer set search_path = public as $$
+begin
+  if not public.is_admin() then raise exception 'Only the admin can do this'; end if;
+  update public.care_threads set last_from = case when p_mark = 'closed' then 'closed' else last_from end,
+         care = case p_mark when 'care' then true when 'nocare' then false else care end where id = p_id;
+  return json_build_object('ok', true);
+end $$;
+
+-- Functions of the time with teachers, students and schools (before version 1300)
+do $$
+declare r record;
+begin
+  for r in select p.oid::regprocedure as f from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname in (
+    'set_my_role', 'update_my_profile', 'approved_school', 'can_create_tests', 'is_premium_teacher', 'test_for_school', 'list_available_tests', 'is_not_working', 'is_no_school',
+    'list_schools', 'admin_schools', 'admin_rename_school', 'admin_delete_school', 'save_student', 'teacher_add_student', 'teacher_add_students', 'teacher_update_student',
+    'school_students', 'student_attempts', 'admin_teachers', 'admin_update_teacher', 'admin_set_account', 'admin_add_teacher', 'admin_teacher_invites', 'admin_cancel_teacher_invite',
+    'school_teachers', 'admin_set_teacher_school', 'admin_pending_students', 'request_school_change', 'admin_school_requests', 'admin_school_request', 'my_rank', 'link_ranking',
+    'school_people', 'request_role_change', 'my_role_request', 'admin_role_requests', 'admin_role_request', 'admin_all_students', 'claim_pdf_quota') loop
+    execute 'drop function ' || r.f;
+  end loop;
+  for r in select p.oid::regprocedure as f from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname = 'admin_set_plan' and p.pronargs = 4 loop
+    execute 'drop function ' || r.f;
+  end loop;
+end $$;
+drop table if exists public.pdf_usage;
 
 -- -------------------------------------------------------------------------------------
 -- 11k. Devices (version 1038): an account may be signed in on ONE computer, ONE phone and ONE tablet at the same time.
@@ -3209,30 +2575,21 @@ end $$;
 -- -------------------------------------------------------------------------------------
 revoke execute on all functions in schema public from public, anon, authenticated;
 grant execute on function public.ping(), public.support_contact() to anon, authenticated;
-grant execute on function public.plan_of(public.profiles), public.my_plan(), public.is_staff(), public.can_create_tests(),
-  public.norm_class(text), public.norm_stream(text), public.norm_category(text), public.norm_gender(text), public.session_for(text, timestamptz),
-  public.my_profile(), public.set_my_role(text), public.update_my_profile(text, text, text, text, text, text, text, text, date), public.set_my_mobile(text),
-  public.list_available_tests(), public.test_info(text), public.start_attempt(text),
-  public.save_attempt(uuid, jsonb, integer), public.submit_attempt(uuid, jsonb, integer), public.skip_reading(uuid),
-  public.create_personal_test(text, integer, numeric, numeric, jsonb, text, text, text, integer), public.marking_schemes(), public.paper_scheme(text), public.admin_set_paper_scheme(text, text, integer, jsonb), public.personal_overview(), public.my_rank(uuid), public.link_ranking(uuid),
-  public.school_people(), public.request_role_change(text), public.my_role_request(), public.admin_role_requests(), public.admin_role_request(uuid, text),
+grant execute on function public.plan_of(public.profiles), public.plan_label(public.profiles), public.my_plan(), public.is_staff(), public.has_premium(), public.is_admin(),
+  public.price_paise(), public.my_profile(), public.save_my_profile(jsonb), public.set_my_mobile(text),
+  public.admin_tests(), public.test_info(text), public.start_attempt(text), public.save_attempt(uuid, jsonb, integer), public.submit_attempt(uuid, jsonb, integer), public.skip_reading(uuid),
+  public.create_personal_test(text, integer, numeric, numeric, jsonb, text, text, text, integer), public.marking_schemes(), public.paper_scheme(text), public.admin_set_paper_scheme(text, text, integer, jsonb), public.personal_overview(),
   public.toggle_bookmark(text), public.dash_summary(), public.dash_tests(), public.my_bookmarks(),
   public.qb_comments_for(text), public.add_qb_comment(text, text), public.delete_qb_comment(uuid),
   public.qb_solutions_for(text), public.add_qb_solution(text, text[], text), public.delete_qb_solution(uuid),
-  public.submit_qb_report(text, text), public.qb_reports_list(), public.qb_report_resolve(uuid),
-  public.my_attempts(), public.my_tests(), public.list_schools(), public.is_premium_teacher(), public.price_paise(text),
-  public.teacher_add_student(jsonb), public.teacher_add_students(jsonb), public.teacher_update_student(uuid, text, jsonb),
-  public.save_game_score(uuid, text, text, integer, boolean, jsonb), public.my_game_scores(text),
-  public.record_practice(text, boolean), public.claim_session(text), public.session_ok(), public.admin_locked_avanti(), public.admin_unlock_avanti(text), public.usol_uploads_today(), public.school_students(text), public.admin_all_students(), public.student_attempts(uuid), public.is_admin(), public.admin_teachers(),
-  public.request_school_change(text), public.admin_school_requests(), public.admin_school_request(uuid, text, text, text),
-  public.admin_set_teacher_school(uuid, text, text, text), public.admin_update_teacher(uuid, text, text), public.admin_pending_students(),
-  public.admin_schools(), public.admin_rename_school(text, text), public.admin_delete_school(text),
-  public.qb_flags_list(), public.qb_flag_set(text, text, jsonb),
-  public.content_allowed(text), public.in_test(), public.sees_others(), public.approved_school(public.profiles), public.admin_set_plan(uuid, text, text, date), public.admin_set_account(uuid, text, text, date), public.premium_years(text), public.admin_add_teacher(text, text, text, text, date), public.admin_teacher_invites(), public.admin_cancel_teacher_invite(text), public.plan_label(public.profiles), public.school_teachers(text), public.menu_counts(), public.attempt_report(uuid), public.test_results(uuid), public.new_test_code()
+  public.submit_qb_report(text, text), public.qb_reports_list(), public.qb_report_resolve(uuid), public.qb_flags_list(), public.qb_flag_set(text, text, jsonb),
+  public.my_attempts(), public.my_tests(), public.attempt_report(uuid), public.test_results(uuid), public.new_test_code(),
+  public.save_game_score(uuid, text, text, integer, boolean, jsonb), public.my_game_scores(text), public.record_practice(text, boolean),
+  public.claim_session(text), public.session_ok(), public.content_allowed(text), public.in_test(), public.sees_others(), public.usol_uploads_today(), public.menu_counts(),
+  public.claim_download(text[], integer, text), public.np_pdf_left(),
+  public.admin_locked_avanti(), public.admin_unlock_avanti(text), public.admin_set_plan(uuid, text, date), public.admin_rows(text), public.admin_add_avanti(jsonb), public.learner_attempts(uuid),
+  public.care_home(), public.care_start(text, text), public.care_thread(uuid), public.care_reply(uuid, text), public.care_delete(uuid), public.admin_care_list(), public.admin_care_mark(uuid, text)
   to authenticated;
--- (There are no PDF limits. An earlier test version made these two; they are removed if present.)
-drop function if exists public.claim_pdf_quota(integer);
-drop table if exists public.pdf_usage;
 -- server only (Edge Functions use the service role)
 grant execute on function public.avanti_verify(text, text, text), public.grant_premium(text, text, integer),
   public.mark_payment_failed(text, text, text) to service_role;

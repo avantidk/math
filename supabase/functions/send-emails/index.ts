@@ -1,11 +1,9 @@
 // Supabase Edge Function: send-emails
 // Sends the emails that the database has queued (table email_queue) from admin@unkganit.com through Resend (answers go to unkganit@gmail.com):
-//   welcome          after someone chooses a role and a school (asks for the school / teacher ID card while the school is pending)
-//   school_changed   when a person's school is changed (by themselves after approval, or by the admin)
-//   school_approved  when the admin verifies a school
-//   premium_given    when the admin gives Premium to a Free account
-//   premium_ending   reminder 7 days before Premium ends (queued by queue_premium_reminders(), called at the start of every run)
-//   membership       thank-you and receipt after a Premium payment
+//   welcome          the account was created (with the end date of the free week)
+//   membership       receipt after Premium was bought
+//   premium_ending   a PAID Premium ends in 7 days (queued by queue_premium_reminders(), called at the start of every run)
+// ONLY these three (owner's order, 1 Jan 2027). Resend sends at most 100 mails a day: this function stops at DAILY and the rest waits for the next day.
 // The browser cannot write to the queue: the database does it. Anybody may start a run (the website does after a sign-up, the scheduled
 // GitHub job does every 8 hours); a run only sends mail that is already waiting, so it cannot be abused to send anything else.
 //
@@ -26,6 +24,7 @@ const GMAIL_PASS = Deno.env.get('GMAIL_APP_PASSWORD') ?? '';
 const RESEND_KEY = (Deno.env.get('RESEND_API_KEY') ?? '').trim();
 const FROM = RESEND_KEY ? 'admin@unkganit.com' : GMAIL_USER;   // Resend sends only from the verified domain
 const SITE = 'https://unkganit.com';
+const DAILY = Number(Deno.env.get('MAILS_A_DAY') ?? '95') || 95;
 const admin = createClient(SUPABASE_URL, SERVICE_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
 
 const ORIGIN = Deno.env.get('ALLOWED_ORIGIN') ?? SITE;
@@ -44,62 +43,39 @@ const rupees = (paise: number) => 'Rs. ' + (paise / 100).toLocaleString('en-IN',
 const dateIn = (d: string | null) => (d ? new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' }) : '');
 
 type Mail = { subject: string; text: string; html: string };
-// Plain letters (29 Dec 2026: Gmail blocked nine of the designed ones as suspicious): short factual sentences, no banner, no button, no praise or offer words, at most one link, written as its full address.
-// The paragraphs are plain text; the HTML part is the same text, so both parts always say the same.
-const SIGN = 'अंक-IT Mathematics\nunkganit.com\nReply to this email if you need help.';
-function mail(subject: string, paras: string[]): Mail {
-  const all = [...paras, SIGN];
-  const html = all.map((p) => `<p style="margin:0 0 14px">${esc(p).replace(/https:\/\/[^\s<]+/g, (u) => `<a href="${u}" style="text-decoration:none">${u}</a>`).replace(/\n/g, '<br>')}</p>`).join('\n');
-  return { subject, text: all.join('\n\n'), html: `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55">${html}</div>` };
+// One clean, light look for all (owner, 1 Jan 2027): the site name as text, short factual sentences, a small table for the receipt, one link written as its full
+// address, a footer. No banner, no picture, no button and no offer words: Gmail blocked the designed ones of December 2026 as suspicious.
+// The text part always says the same as the HTML part.
+type Part = string | [string, string][];
+function mail(subject: string, parts: Part[]): Mail {
+  const link = (t: string) => esc(t).replace(/https:\/\/[^\s<]+/g, (u) => `<a href="${u}" style="color:#1f3f95;text-decoration:none">${u}</a>`).replace(/\n/g, '<br>');
+  const html = parts.map((p) => typeof p === 'string' ? `<p style="margin:0 0 14px">${link(p)}</p>`
+    : `<table cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:0 0 16px;width:100%">${p.map(([k, v]) => `<tr><td style="padding:8px 12px 8px 0;border-bottom:1px solid #e5e8ef;color:#5b6475">${esc(k)}</td><td style="padding:8px 0;border-bottom:1px solid #e5e8ef;text-align:right">${esc(v)}</td></tr>`).join('')}</table>`).join('\n');
+  const text = parts.map((p) => typeof p === 'string' ? p : p.map(([k, v]) => `${k}: ${v}`).join('\n'));
+  return { subject, text: [...text, 'अंक-IT Mathematics\nunkganit.com\nReply to this email if you need help.'].join('\n\n'),
+    html: `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;color:#1c2333;max-width:560px">
+<p style="margin:0 0 18px;padding:0 0 10px;border-bottom:2px solid #1f3f95;font-size:17px;font-weight:bold;color:#1f3f95">अंक-IT Mathematics</p>
+${html}
+<p style="margin:22px 0 0;padding:12px 0 0;border-top:1px solid #e5e8ef;font-size:13px;color:#5b6475">unkganit.com<br>Reply to this email if you need help.</p></div>` };
 }
-
-const ID_ASK = (role: string) => `The school is not verified yet. To verify it, the admin needs to see your ${role === 'teacher' ? 'school or teacher' : 'school'} ID card: you can send a photo of it as a reply to this email.`;
-const WHAT_PENDING = (role: string) =>
-  role === 'teacher'
-    ? 'Everything else in your plan is open already. Verification is needed only to make online tests for your school, to add your students and, with Premium, to see how they are doing.'
-    : 'Everything else in your plan is open already. Verification is needed only to join your school: your teachers can then see your results and, with Premium, you can take the tests they make.';
-// the plan as it is now (an account can be Premium or Avanti from the first day)
-const planName = (role: string, u: Who) =>
-  (u.is_staff || u.is_avanti ? 'Avanti' : u.premium_until && new Date(u.premium_until).getTime() > Date.now() ? 'Premium' : 'Free') + (role === 'teacher' ? ' Teacher' : ' Student');
 const OPEN = `Your dashboard: ${SITE}/dashboard`;
-const NO_SCHOOL = /^\s*not (in school|working)\s*$/i;
 
-type Who = { full_name: string | null; role: string | null; is_staff?: boolean; is_avanti?: boolean; premium_until?: string | null };
+type Who = { full_name: string | null; is_staff?: boolean; is_avanti?: boolean; premium_until?: string | null; trial_until?: string | null };
 export function build(kind: string, p: Record<string, any>, who: Who): Mail {
   const hi = `Hi ${first(who.full_name)},`;
-  const role = String(p.role || who.role || 'student');
   if (kind === 'welcome') {
-    const paras = [hi, `Your account on unkganit.com is ready. Your plan is ${planName(role, who)}.`];
-    if (p.pending) paras.push(`You chose the school ${p.school}. ${ID_ASK(role)}`, WHAT_PENDING(role));
-    else if (NO_SCHOOL.test(p.school)) paras.push(`You chose "${p.school}". If you join a school later, choose it in Edit profile.`);
-    else paras.push(`Your school is ${p.school}, and it is verified.`);
-    return mail('Your unkganit.com account is ready', [...paras, OPEN]);
+    const trial = who.trial_until ?? p.trial_until;
+    const plan = who.is_staff || who.is_avanti ? 'Premium is included in your account.'
+      : trial && new Date(trial).getTime() > Date.now() ? `All Premium features are open for you until ${dateIn(trial)}. After that your account becomes Free by itself. Nothing is charged.` : '';
+    return mail('Your unkganit.com account is ready', [hi, 'Your account on unkganit.com is ready.', ...(plan ? [plan] : []),
+      'Past papers, previous year questions with solutions, and tests are free at any time.', OPEN]);
   }
-  if (kind === 'school_changed') {
-    const paras = [hi, `Your school on unkganit.com was changed${p.old ? ` from ${p.old}` : ''} to ${p.new}.`];
-    if (p.pending) paras.push(ID_ASK(role), WHAT_PENDING(role));
-    paras.push('If this is not right, reply to this email and we will correct it.');
-    return mail('Your school on unkganit.com', paras);
-  }
-  if (kind === 'school_approved')
-    return mail('Your school on unkganit.com is verified', [hi, `Your school ${p.school} is now verified on unkganit.com.`,
-      role === 'teacher' ? 'You can make online tests for your school and add your students. With Premium you also see how each student is doing.'
-        : 'You have joined your school, so your teachers can see your results. With Premium you can also take the tests they make.', OPEN]);
-  if (kind === 'membership') {
-    const rows = [['Plan', role === 'teacher' ? 'Premium Teacher (1 year)' : 'Premium Student (1 year)'], ['Amount paid', rupees(Number(p.amount_paise || 0))],
-      ['Valid until', dateIn(p.until)], ['Payment ID', String(p.payment_id || '')], ['Order ID', String(p.order_id || '')]];
-    return mail('Receipt for your unkganit.com payment', [hi, 'Thank you. Your payment was received and your Premium plan is active. This email is your receipt.', rows.map(([k, v]) => `${k}: ${v}`).join('\n'), OPEN]);
-  }
-  if (kind === 'premium_given') {
-    const until = dateIn(who.premium_until ?? p.until);
-    return mail(`Your unkganit.com plan until ${until}`, [hi, `The admin of unkganit.com has changed your plan to Premium ${role === 'teacher' ? 'Teacher' : 'Student'}. It is valid until ${until}.`,
-      role === 'teacher' ? 'The plan has all practice questions, DPPs, handouts and PDF downloads, unlimited test links and the results of your students.'
-        : 'The plan has all practice questions, DPPs, handouts and PDF downloads, your own mock tests and your rank among all students.',
-      'If the website is open already, refresh the page once.', OPEN]);
-  }
+  if (kind === 'membership')
+    return mail('Receipt for your unkganit.com payment', [hi, 'Your payment was received and Premium is active. This email is your receipt.',
+      [['Plan', 'Premium, 1 year'], ['Amount paid', rupees(Number(p.amount_paise || 0))], ['Valid until', dateIn(p.until)], ['Payment ID', String(p.payment_id || '')], ['Order ID', String(p.order_id || '')]], OPEN]);
   if (kind === 'premium_ending')
     return mail(`Your unkganit.com plan ends on ${dateIn(p.until)}`, [hi, `Your Premium plan on unkganit.com ends on ${dateIn(p.until)}.`,
-      `You can renew it for one more year for ${rupees(Number(p.price_paise || (role === 'teacher' ? 59900 : 29900)))}. The year is added to the days you have left.`,
+      `You can renew it for one more year for ${rupees(Number(p.price_paise || 36500))}. The year is added to the days you have left.`,
       'If you do not renew, your account becomes Free. Your tests, results and bookmarks stay. Nothing is charged by itself.', `Renew here: ${SITE}/dashboard#/membership`]);
   throw new Error('Unknown email kind ' + kind);
 }
@@ -115,30 +91,36 @@ Deno.serve(async (req) => {
     ? { host: 'smtp.resend.com', port: 465, secure: true, auth: { user: 'resend', pass: RESEND_KEY } }
     : { host: 'smtp.gmail.com', port: 465, secure: true, auth: { user: GMAIL_USER, pass: GMAIL_PASS } });
   await admin.rpc('queue_premium_reminders');   // a missing function (schema.sql not run yet) only means no reminders
-  // the oldest first; one run stops after about 45 seconds, the next run goes on
+  // the daily limit of the mail service: what is over it waits for the next day and is never lost
+  const { count: today } = await admin.from('email_queue').select('id', { count: 'exact', head: true }).gte('sent_at', new Date(Date.now() - 86400000).toISOString()).is('error', null);
+  let room = DAILY - (today ?? 0);
+  if (room <= 0) return json({ ok: true, sent: 0, failed: 0, waiting: 'daily limit' });
+  // receipts first, then the oldest first; one run stops after about 45 seconds, the next run goes on
   const { data: rows, error } = await admin.from('email_queue').select('*').is('sent_at', null).lt('attempts', 5).order('id').limit(100);
   if (error) return json({ error: error.message }, 500);
+  (rows ?? []).sort((a, b) => Number(b.kind === 'membership') - Number(a.kind === 'membership') || a.id - b.id);
   let sent = 0, failed = 0;
   const started = Date.now();
   for (const r of rows ?? []) {
-    if (Date.now() - started > 45000) break;
+    if (Date.now() - started > 45000 || room <= 0) break;
     // claim the row first so two runs at the same time never send it twice; a row another run claimed less than 2 minutes ago is being sent right now
     const busy = /^sending since (.+)$/.exec(r.error ?? '');
     if (busy && Date.now() - new Date(busy[1]).getTime() < 120000) continue;
     const { data: claimed } = await admin.from('email_queue').update({ attempts: r.attempts + 1, error: 'sending since ' + new Date().toISOString() }).eq('id', r.id).eq('attempts', r.attempts).is('sent_at', null).select('id');
     if (!claimed || !claimed.length) continue;
     try {
-      const { data: u } = await admin.from('profiles').select('full_name, email, role, is_staff, is_avanti, premium_until').eq('id', r.user_id).maybeSingle();
+      const { data: u, error: ue } = await admin.from('profiles').select('full_name, email, is_staff, is_avanti, premium_until, trial_until').eq('id', r.user_id).maybeSingle();
+      if (ue) throw new Error(ue.message);
       if (!u || !u.email || /\.invalid$/i.test(u.email)) { await admin.from('email_queue').update({ sent_at: new Date().toISOString(), error: 'no email address' }).eq('id', r.id); continue; }
-      // no longer true: the plan was taken back, or renewed before the reminder went out
+      // no longer true: renewed before the reminder went out
       const until = u.premium_until ? new Date(u.premium_until).getTime() : 0;
-      if ((r.kind === 'premium_given' && until <= Date.now()) || (r.kind === 'premium_ending' && (u.is_staff || u.is_avanti || until !== new Date(r.payload?.until).getTime()))) {
+      if (r.kind === 'premium_ending' && (u.is_staff || u.is_avanti || until !== new Date(r.payload?.until).getTime())) {
         await admin.from('email_queue').update({ sent_at: new Date().toISOString(), error: 'not needed any more' }).eq('id', r.id); continue;
       }
       const m = build(r.kind, r.payload || {}, u);
       await transport.sendMail({ from: `"अंक-IT Mathematics" <${FROM}>`, replyTo: GMAIL_USER, to: u.email, subject: m.subject, text: m.text, html: m.html });
       await admin.from('email_queue').update({ sent_at: new Date().toISOString(), error: null }).eq('id', r.id);
-      sent++;
+      sent++; room--;
     } catch (e) {
       const why = String((e as Error).message || e).slice(0, 300);
       if (mailDown(e)) {   // give the try back and stop; the answer 500 makes the scheduled job fail, so the owner gets a message from GitHub
