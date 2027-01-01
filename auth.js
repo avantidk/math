@@ -7,7 +7,7 @@
 const h = window.AvantiUtil.h;
 const SUPABASE_URL = 'https://usehxhvzhdbcmnmqaxoo.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_QQ_N_B6kl416kbGMF0DQtw_9Jg58PoN';
-const ROLE_KEY = 'avanti-md-role', NEXT_KEY = 'avanti-md-next';
+const NEXT_KEY = 'avanti-md-next';
 
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
   auth: { flowType: 'pkce', persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
@@ -24,19 +24,16 @@ const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { 
    the accounts allowed to have them), so changing these values in the browser unlocks nothing real. */
 function permsFor(p) {
   const plan = p.plan === 'staff' ? 'staff' : p.plan === 'premium' ? 'premium' : 'free';
-  const staff = plan === 'staff', paid = staff || plan === 'premium', admin = !!p.is_admin, avTeacher = staff && p.role === 'teacher';
+  const staff = plan === 'staff', paid = staff || plan === 'premium', admin = !!p.is_admin;
   return Object.freeze({
-    plan, staff, premium: paid, role: p.role || null,
+    plan, staff, premium: paid, trial: p.plan_label === 'trial',
     pdfPyq: true,                                          // every account: PDF download and print of PYQs, with the answer key
-    pdf: paid, print: paid,                                // Premium (and Avanti teachers): every PDF (worked solutions, practice, DPPs, handouts) and print
-    share: admin || avTeacher, copy: admin, docx: admin || avTeacher, pptx: admin || avTeacher,   // sharing and editable Word / PowerPoint: the admin and Avanti teachers; copying: the admin only
+    pdf: paid, print: paid,                                // Premium (also the free week and Avanti staff): every PDF (worked solutions, practice, DPPs, handouts) and print
+    share: admin || staff, copy: admin, docx: admin || staff, pptx: admin || staff,   // sharing and editable Word / PowerPoint: the admin and Avanti staff; copying: the admin only
     attention: admin,                                      // the Attention list (error reports): the admin only
-    createTests: !!p.can_create_tests,                     // every teacher and Staff (decided by the database)
-    worksheets: !!p.can_manage_students,                   // Premium teachers and Staff
-    manageStudents: !!p.can_manage_students,               // Premium teachers and Staff: student list, bulk upload, edit
-    fullReports: paid,                                     // Premium students: comparison with all students
-    schoolApproved: !!p.school_approved,                   // teachers: editing students needs an approved school
-    isAdmin: !!p.is_admin                                  // approves teachers' schools
+    worksheets: paid,                                      // saved sheets of the Mix DPP Maker
+    fullReports: paid,                                     // comparison with everybody who took the same test
+    isAdmin: admin                                         // sees everything and makes the tests for everybody
   });
 }
 
@@ -45,8 +42,6 @@ function applyGuards(perm) {
   const root = document.documentElement;
   ['plan-free', 'plan-premium', 'plan-staff'].forEach(c => root.classList.remove(c));
   root.classList.add('plan-' + perm.plan);
-  root.classList.toggle('role-student', perm.role === 'student');
-  root.classList.toggle('role-teacher', perm.role === 'teacher');
   root.classList.toggle('is-admin', !!perm.isAdmin);
   if (GUARDS) return;   /* installed once; every check reads the CURRENT plan (PERM), so a refresh or an upgrade never piles them up */
   GUARDS = true;
@@ -155,8 +150,8 @@ A.signOut = async function () {
   if (!gone) { try { Object.keys(localStorage).filter(k => /^sb-.*-auth-token/.test(k)).forEach(k => localStorage.removeItem(k)); } catch (e) { /* storage blocked */ } }
   location.replace(ROOT);
 };
-A.signInWithGoogle = async function (role) {
-  store.set(ROLE_KEY, role); rememberNext();
+A.signInWithGoogle = async function () {
+  rememberNext();
   const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + '/',   /* only the home page is an allowed return address in Supabase; it forwards ?code= to the dashboard */ queryParams: { prompt: 'select_account' } } });
   if (error) throw error;
 };
@@ -169,9 +164,8 @@ A.signInWithAvantiId = async function (avantiId, dob) {
   if (!r.ok || !body.token_hash) throw new Error(body.error || 'Sign-in failed. Please try again.');
   const { error } = await sb.auth.verifyOtp({ token_hash: body.token_hash, type: 'magiclink' });
   if (error) throw new Error('Sign-in failed: ' + error.message);
-  store.set(ROLE_KEY, 'student');
 };
-function rememberNext() { if (/^#(\/(t\/|membership$)|d\/handouts\/1[12]M\d+$)/.test(location.hash)) store.set(NEXT_KEY, location.hash); }
+function rememberNext() { if (/^#(\/(t\/|(membership|care)$)|d\/handouts\/1[12]M\d+$)/.test(location.hash)) store.set(NEXT_KEY, location.hash); }
 
 /* ---------- login page ---------- */
 
@@ -184,16 +178,6 @@ function loginPage(msg) {   /* called when there is no sign-in */
   location.replace(ROOT + '?login=1' + (stale ? '&nofwd=1' : '') + (msg ? '&loginmsg=' + encodeURIComponent(msg) : ''));
 }
 
-/* Asked only when the role was never chosen (for example, the very first sign-in came from another tab). */
-function rolePage() {
-  const root = $('#auth'); root.hidden = false; root.textContent = ''; $('#app').hidden = true;
-  const err = h('p', { class: 'lg-err', role: 'alert', hidden: true });
-  const pick = r => async () => { try { await rpc('set_my_role', { p_role: r }); await start(); } catch (e) { err.textContent = e.message; err.hidden = false; } };
-  root.append(h('div', { class: 'lg' }, h('header', { class: 'lg-head' }, h('img', { src: 'img/ankit-logo-dark-sm.png?v=920', alt: 'अंक-IT', width: 139, height: 52 }), h('h1', { text: 'Welcome' })),
-    h('main', { class: 'lg-main' }, h('section', { class: 'lg-card' }, h('h2', { text: 'Are you a teacher or a student?' }), h('p', { class: 'lg-sub', text: 'This is saved once and decides what you see.' }),
-      h('div', { class: 'lg-two' }, h('button', { type: 'button', class: 'lg-btn', text: 'I am a Teacher', onclick: pick('teacher') }), h('button', { type: 'button', class: 'lg-btn', text: 'I am a Student', onclick: pick('student') })), err))));
-}
-
 function fatal(msg) {
   const root = $('#auth'); root.hidden = false; root.textContent = ''; $('#app').hidden = true;
   root.append(h('div', { class: 'lg' }, h('main', { class: 'lg-main' }, h('section', { class: 'lg-card' }, h('h2', { text: 'Something went wrong' }), h('p', { class: 'lg-err', text: msg }),
@@ -204,47 +188,36 @@ function fatal(msg) {
 function initials(p) { const n = (p.full_name || p.email || p.avanti_id || '?').trim(); return n.split(/[\s@._-]+/).filter(Boolean).slice(0, 2).map(x => x[0].toUpperCase()).join('') || '?'; }
 const CROWN = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 11H5L3 7zm2 13h14v2H5v-2z"/></svg>';
 const rupees = p => '₹' + Math.round((p || 0) / 100);
-/* Avatar colour: Free student green, Free teacher blue, Premium (and Staff) golden with a green ring for students and a red ring for teachers. */
-function avatarClass(p, perm) { return 'pf-btn ' + (perm.plan === 'free' ? (p.role === 'teacher' ? 'av-free-t' : 'av-free-s') : 'av-gold ' + (p.role === 'teacher' ? 'av-ring-t' : 'av-ring-s')); }
+/* Avatar colour: Free green, Premium golden. */
+function avatarClass(perm) { return 'pf-btn ' + (perm.plan === 'free' ? 'av-free-s' : 'av-gold av-ring-s'); }
+const dayOf = iso => iso ? new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' }) : '';
+A.dayOf = dayOf;
 /* the number shown after each menu item, from menu_counts() */
-const COUNT_KEY = { '#/personal': 'personal', '#/tests': 'available', '#/reports': 'reports', '#/my-tests': 'tests', '#/students': 'students', '#/worksheets': 'worksheets', '#/approvals': 'approvals' };
+const COUNT_KEY = { '#/personal': 'personal', '#/others': 'others', '#/users': 'users', '#/care': 'care' };
 function renderMenu() {
   const slot = $('#tbProfile'); const p = A.profile; if (!slot || !p) return;
   slot.textContent = '';
-  const perm = A.perm, student = p.role === 'student', teacher = p.role === 'teacher';
+  const perm = A.perm;
   const pre = 'dashboard';   /* every account page is a dashboard page; only the Question Bank is /qbank */
   /* the Question Bank (/qbank) is for the admin only; everyone else uses the dashboard */
   if (!perm.isAdmin && /\/qbank(\.html)?\/?$/.test(location.pathname)) { location.replace('dashboard' + location.hash); return; }
-  const items = [['#/profile', 'Edit profile']];
-  if (!student || perm.isAdmin) items.push(['#/personal', 'My Performance']);   /* students use My Reports */
-  if (perm.isAdmin) items.unshift(['#/qb', 'Question Bank']);
-  if (perm.plan === 'premium' && !p.is_avanti) items.push(['#/membership', 'Membership']);
-  if (student) {
-    if (perm.plan !== 'free') items.push(['#/tests', 'Available tests']);   /* tests made by teachers are for Premium students only */
-    items.push(['#/reports', 'My Reports']);
-  }
-  if (teacher || perm.staff) {
-    if (perm.createTests) items.push(['#/my-tests', 'School Tests & Results']);
-    if (perm.manageStudents || teacher) items.push(['#/students', 'Students/Teachers']);   /* Free teachers: the page explains the Premium teacher plan */
-    if (perm.worksheets) items.push(['#/worksheets', 'Saved worksheets']);
-  }
-  if (perm.plan !== 'free' && !perm.isAdmin && p.school_approved) items.push(['#/school', 'My School']);
-  if (perm.isAdmin) items.push(['#/approvals', 'Approvals']);
-  items.push(['#/help', 'Contact Us']);
-  const planLabel = perm.isAdmin ? 'Admin · Full access' : perm.plan === 'staff' ? 'Avanti teacher' : p.is_avanti ? 'Avanti · Premium' : perm.plan === 'premium' ? 'Premium' : 'Free';
-  const upgrade = perm.plan === 'free' ? h('a', { class: 'pf-up', role: 'menuitem', href: pre + '#/membership', onclick: close },
-    h('span', { class: 'pf-up-ic', html: CROWN }),
-    h('span', { class: 'pf-up-t' }, h('b', { text: 'Upgrade to Premium' }), h('small', { text: rupees(p.price_paise) + ' a year · ' + (teacher ? 'Practice questions, DPPs, solved PDFs' : 'Practice questions, DPPs, handouts') })),
-    h('span', { class: 'pf-up-go', 'aria-hidden': 'true', text: '›' })) : null;
+  /* only what is needed (owner's order, 1 Jan 2027) */
+  const items = perm.isAdmin ? [['#/qb', 'Question Bank'], ['#/profile', 'Edit Profile'], ['#/personal', 'My Performance'], ['#/others', 'Other Tests Results'], ['#/users', 'All Users'], ['#/care', 'I am with you'], ['#/help', 'Contact Us']]
+    : [['#/profile', 'Edit Profile'], ['#/personal', 'My Performance'], ['#/membership', 'Membership'], ['#/care', 'I am with you'], ['#/help', 'Contact Us']];
+  const planLabel = perm.isAdmin ? 'Admin · Full access' : perm.staff ? 'Avanti staff · Premium' : p.is_avanti ? 'Avanti · Premium' : perm.trial ? 'Premium free until ' + dayOf(p.trial_until) : perm.plan === 'premium' ? 'Premium' : 'Free';
+  const up = perm.trial ? { t: 'All Premium features are open', s: 'Free until ' + dayOf(p.trial_until) + '. Then ' + rupees(p.price_paise) + ' a year, if you like it' }
+    : perm.plan === 'free' ? { t: 'Upgrade to Premium', s: rupees(p.price_paise) + ' a year · Practice questions, DPPs, handouts' } : null;
+  const upgrade = up ? h('a', { class: 'pf-up', role: 'menuitem', href: pre + '#/membership', onclick: close },
+    h('span', { class: 'pf-up-ic', html: CROWN }), h('span', { class: 'pf-up-t' }, h('b', { text: up.t }), h('small', { text: up.s })), h('span', { class: 'pf-up-go', 'aria-hidden': 'true', text: '›' })) : null;
   const drop = h('div', { class: 'tb-drop pf-drop', id: 'pfDrop', role: 'menu', hidden: true },
     h('div', { class: 'pf-who' }, h('strong', { text: p.full_name || p.avanti_id || 'Your account' }),
       h('span', { class: 'pf-mail', title: p.email || p.avanti_id || '', text: p.email || p.avanti_id || '' }),
-      h('span', { class: 'pf-plan ' + (perm.plan === 'free' ? (teacher ? 'pf-free-t' : 'pf-free-s') : 'pf-gold'), text: perm.isAdmin || perm.plan === 'staff' ? planLabel : planLabel + ' · ' + (teacher ? 'Teacher' : 'Student') })),
+      h('span', { class: 'pf-plan ' + (perm.plan === 'free' ? 'pf-free-s' : 'pf-gold'), text: planLabel })),
     upgrade,
     items.map(([href, t]) => h('a', { class: 'tb-item pf-item', role: 'menuitem', href: (href === '#/qb' ? 'qbank' : pre) + href, 'data-count': COUNT_KEY[href] || null, onclick: close }, h('span', { text: t }), COUNT_KEY[href] ? h('span', { class: 'pf-count' }) : null)),
     h('button', { type: 'button', class: 'tb-item pf-out', role: 'menuitem', text: 'Logout', onclick: () => A.signOut() }));
   const canHover = !!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches);
-  const btn = h('button', { type: 'button', class: avatarClass(p, perm), id: 'pfBtn', 'aria-haspopup': 'true', 'aria-expanded': 'false', 'aria-label': 'Profile menu (' + planLabel + ')', title: planLabel, text: initials(p),
+  const btn = h('button', { type: 'button', class: avatarClass(perm), id: 'pfBtn', 'aria-haspopup': 'true', 'aria-expanded': 'false', 'aria-label': 'Profile menu (' + planLabel + ')', title: planLabel, text: initials(p),
     onclick: e => { e.stopPropagation(); const open = canHover ? true : drop.hidden; drop.hidden = !open; btn.setAttribute('aria-expanded', String(open)); } });
   function close() { drop.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
   slot.append(btn, drop);
@@ -255,10 +228,9 @@ function renderMenu() {
   }
   /* the public pages show the same account menu: keep a small copy (names and links only, no tokens) */
   store.set('avanti-md-menu', JSON.stringify({ n: p.full_name || p.avanti_id || 'Your account', e: p.email || p.avanti_id || '',
-    pl: perm.isAdmin || perm.plan === 'staff' ? planLabel : planLabel + ' · ' + (teacher ? 'Teacher' : 'Student'), g: perm.plan !== 'free', t: teacher ? 't' : 's',
-    up: perm.plan === 'free' ? { t: 'Upgrade to Premium', s: rupees(p.price_paise) + ' a year · ' + (teacher ? 'Practice questions, DPPs, solved PDFs' : 'Practice questions, DPPs, handouts') } : null, items }));
+    pl: planLabel, g: perm.plan !== 'free', t: 's', up, items }));
   try { window.dispatchEvent(new Event('avanti-menu')); } catch (e) { /* optional */ }
-  rpc('menu_counts').then(c => drop.querySelectorAll('[data-count]').forEach(a => { const n = c && c[a.dataset.count]; if (n != null) a.querySelector('.pf-count').textContent = '(' + n + ')'; })).catch(() => {});
+  rpc('menu_counts').then(c => drop.querySelectorAll('[data-count]').forEach(a => { const n = c && c[a.dataset.count]; if (n != null) { a.querySelector('.pf-count').textContent = a.dataset.count === 'care' ? (n ? String(n) : '') : '(' + n + ')'; if (a.dataset.count === 'care') { a.querySelector('.pf-count').classList.toggle('pf-new', !!n); btn.classList.toggle('pf-dot', !!n); A.careNew = n; window.dispatchEvent(new Event('avanti-counts')); } } })).catch(() => {});
   if (!renderMenu.bound) {
     renderMenu.bound = true;
     document.addEventListener('click', e => { const d = $('#pfDrop'); if (d && !d.hidden && !e.target.closest('#tbProfile')) { d.hidden = true; $('#pfBtn').setAttribute('aria-expanded', 'false'); } });
@@ -277,16 +249,11 @@ async function start() {
   try { p = await retry(() => rpc('my_profile')); }
   catch (e) { fatal('Could not load your profile (' + e.message + '). If this keeps happening, the database setup may not be finished.'); return; }
   if (!p) { fatal('Your account has no profile yet. Sign out and sign in again.'); return; }
-  if (!p.role) {
-    const want = store.get(ROLE_KEY);
-    if (want === 'teacher' || want === 'student') { try { p = await rpc('set_my_role', { p_role: want }); } catch (e) { /* asked below */ } }
-    if (!p || !p.role) { rolePage(); return; }
-  }
   PROFILE = p; PERM = permsFor(p); applyGuards(PERM);
   /* the Question Bank (/qbank) is the admin's: everyone else goes to the dashboard before any question file is asked for */
   if (!PERM.isAdmin && /\/qbank(\.html)?\/?$/.test(location.pathname)) { location.replace('dashboard' + location.hash); return; }
   if (!(await sess)) return;
-  /* right after sign-in: every required detail must be filled before the dashboard opens */
+  /* right after the sign-up: one short form, every field may be left blank */
   if (window.AvantiPortal && window.AvantiPortal.profileMissing(p).length) {
     const root = $('#auth'); root.hidden = false; $('#app').hidden = true;
     window.AvantiPortal.onboard(root, () => start());

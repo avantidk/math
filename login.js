@@ -6,8 +6,8 @@
   'use strict';
   var SUPABASE_URL = 'https://usehxhvzhdbcmnmqaxoo.supabase.co';
   var SUPABASE_KEY = 'sb_publishable_QQ_N_B6kl416kbGMF0DQtw_9Jg58PoN';
-  var NEXT_OK = /^#(d\/handouts\/1[12]M[0-9]+|d\/q\/[A-Za-z0-9_#-]+|d\/pyq\/[a-z0-9-]+|\/modes\/pyq\/[A-Za-z0-9-]+)$/;   /* what a public page may ask the dashboard to open after the login: one question, the questions of one exam, one past paper */
-  var ROLE_KEY = 'avanti-md-role', NEXT_KEY = 'avanti-md-next';   /* same keys as auth.js */
+  var NEXT_OK = /^#(d\/handouts\/1[12]M[0-9]+|d\/q\/[A-Za-z0-9_#-]+|d\/pyq\/[a-z0-9-]+|\/modes\/pyq\/[A-Za-z0-9-]+|\/care|\/membership)$/;   /* what a public page may ask the dashboard to open after the login: one question, the questions of one exam, one past paper */
+  var NEXT_KEY = 'avanti-md-next';   /* same key as auth.js */
   /* Telegram sign-in (owner's order, 5 Dec 2026): the NUMBER before the ":" of the login bot's token (public; the token itself is a
      Supabase secret of the Edge Function telegram-login and never goes here). Empty = the Telegram button is not shown. */
   var TELEGRAM_BOT_ID = '';
@@ -49,10 +49,9 @@
   }
   function rememberNext() { if (/^#\/t\//.test(location.hash)) store.set(NEXT_KEY, location.hash); }
 
-  var picked = '';   /* Teacher or Student as chosen in the open pop-up */
   var root = null, api = { after: null }, lastFocus = null;
   function close(signedIn) {
-    if (signedIn !== true && /^(#(d\/(q|pyq|handouts)\/|\/membership$)|\/games)/.test(store.get(NEXT_KEY) || '')) store.set(NEXT_KEY, null);   /* closed without signing in: the question link is not kept for a later sign-in */
+    if (signedIn !== true && /^(#(d\/(q|pyq|handouts)\/|\/(membership|care)$)|\/games)/.test(store.get(NEXT_KEY) || '')) store.set(NEXT_KEY, null);   /* closed without signing in: the question link is not kept for a later sign-in */
     if (root) root.hidden = true; document.body.classList.remove('lm-open'); if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) { /* the page may have changed */ } } lastFocus = null; }
   /* keep Tab inside the pop-up while it is open */
   function trap(e) {
@@ -74,33 +73,15 @@
       document.body.append(root);
     }
     var testLink = /^#\/t\//.test(location.hash) || /^#\/t\//.test(store.get(NEXT_KEY) || '');
-    /* "Student" is chosen when the box opens (owner's order, 30 Dec 2026); the role is saved once, so the line under the buttons reminds a teacher to change it */
-    var saved = store.get(ROLE_KEY), role = testLink ? 'student' : (saved === 'student' || saved === 'teacher' ? saved : 'student');
     if (!lastFocus && document.activeElement && document.activeElement !== document.body) lastFocus = document.activeElement;
     var msg = opts.msg || '';
     var err = h('p', { class: 'lm-err', role: 'alert', hidden: !msg, text: msg });
-    var seg = h('div', { class: 'lm-seg', role: 'radiogroup', 'aria-label': 'I am a' });
-    var avBox = h('section', { class: 'lm-av' });
-    var hint = h('p', { class: 'lm-hint', role: 'status' });
-    var NEED_ROLE = 'Please choose Teacher or Student first. This choice is saved once and cannot be changed later.';
-    function paint() {
-      picked = role;
-      if (role && !err.hidden && err.textContent === NEED_ROLE) { err.hidden = true; err.textContent = ''; }   /* the role is chosen now: the old warning goes */
-      Array.prototype.forEach.call(seg.querySelectorAll('button'), function (b) { b.setAttribute('aria-checked', String(b.getAttribute('data-r') === role)); });
-      avBox.hidden = role !== 'student';
-      hint.textContent = role === 'student' ? 'Are you a teacher? Choose Teacher above first: it is saved once.' : '';
-      hint.hidden = role !== 'student';
-      [gBtn, dBtn, tBtn].forEach(function (b) { if (b) b.classList.toggle('lm-need', !role); });
-    }
-    [['teacher', 'Teacher'], ['student', 'Student']].forEach(function (p) {
-      seg.append(h('button', { type: 'button', role: 'radio', 'data-r': p[0], text: p[1], onclick: function () { role = p[0]; paint(); } }));
-    });
+    var avBox = h('section', { class: 'lm-av', hidden: true });   /* opened by the small link "Avanti student? Use your ID" */
     var gBtn = null;
     gBtn = h('button', { type: 'button', class: 'lm-google', html: GOOGLE_G + '<span>Continue with Google</span>', onclick: async function () {
-      if (!role) { err.textContent = NEED_ROLE; err.hidden = false; return; }
       err.hidden = true; gBtn.disabled = true; gBtn.lastChild.textContent = 'Opening Google…';
       try {
-        store.set(ROLE_KEY, role); rememberNext();
+        rememberNext();
         var sb = await getSb();
         var r = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: base,   /* the home page forwards ?code= to /qbank (site.js); `/` is the address already allowed in Supabase */ queryParams: { prompt: 'select_account' } } });
         if (r.error) throw r.error;
@@ -108,10 +89,9 @@
     } });
     /* Discord (owner's order, 5 Dec 2026): the same OAuth way as Google; Discord gives the email */
     var dBtn = !DISCORD_ON ? null : h('button', { type: 'button', class: 'lm-google lm-discord', html: DISCORD_IC + '<span>Continue with Discord</span>', onclick: async function () {
-      if (!role) { err.textContent = NEED_ROLE; err.hidden = false; return; }
       err.hidden = true; dBtn.disabled = true; dBtn.lastChild.textContent = 'Opening Discord…';
       try {
-        store.set(ROLE_KEY, role); rememberNext();
+        rememberNext();
         var sb = await getSb();
         var r = await sb.auth.signInWithOAuth({ provider: 'discord', options: { redirectTo: base, scopes: 'identify email' } });
         if (r.error) throw r.error;
@@ -120,8 +100,7 @@
     /* Telegram: Telegram's own sign-in page (no script from another site: the pages' security rules forbid that) sends the visitor back
        here with #tgAuthResult=...; the Edge Function telegram-login checks Telegram's signature and signs the account in */
     var tBtn = TELEGRAM_BOT_ID ? h('button', { type: 'button', class: 'lm-google lm-telegram', html: TELEGRAM_IC + '<span>Continue with Telegram</span>', onclick: function () {
-      if (!role) { err.textContent = NEED_ROLE; err.hidden = false; return; }
-      store.set(ROLE_KEY, role); rememberNext();
+      rememberNext();
       location.href = 'https://oauth.telegram.org/auth?bot_id=' + encodeURIComponent(TELEGRAM_BOT_ID) + '&origin=' + encodeURIComponent(location.origin) +
         '&request_access=write&return_to=' + encodeURIComponent(location.origin + '/');
     } }) : null;
@@ -130,7 +109,7 @@
     var avErr = h('p', { class: 'lm-err', role: 'alert', hidden: true });
     var avBtn = h('button', { type: 'submit', class: 'lm-btn', text: 'Login with Avanti ID' });
     avBox.append(h('h3', { text: 'Login with Avanti ID' }),
-      h('p', { class: 'lm-sub', text: 'Only for Avanti students. Use your Avanti ID and date of birth. All other students: use Continue with Google above, with the email your teacher added.' }),
+      h('p', { class: 'lm-sub', text: 'Only for Avanti students. Use your Avanti ID and date of birth. Everybody else: use Continue with Google above.' }),
       h('form', { class: 'lm-form', onsubmit: async function (e) {
         e.preventDefault(); avErr.hidden = true;
         if (!idIn.value.trim() || !dobIn.value) { avErr.textContent = 'Enter your Avanti ID and date of birth.'; avErr.hidden = false; return; }
@@ -152,14 +131,14 @@
           }
           if (v.error && v.error.status === 429) throw new Error('Many students are signing in from this internet connection. Please try again in a few minutes.');
           if (v.error) throw new Error('Sign-in failed: ' + v.error.message);
-          store.set(ROLE_KEY, 'student');
           close(true);
           if (opts.after || api.after) await (opts.after || api.after)(); else location.href = base + 'dashboard';
         } catch (x) { avErr.textContent = x.message || String(x); avErr.hidden = false; avBtn.disabled = false; avBtn.textContent = 'Login with Avanti ID'; }
       } },
         h('label', { 'for': 'lgId', text: 'Avanti ID' }), idIn, h('label', { 'for': 'lgDob', text: 'Date of birth' }), dobIn, avErr, avBtn));
+    var avLink = h('button', { type: 'button', class: 'lm-link lm-avl', 'aria-expanded': 'false', text: 'Avanti student? Use your ID', onclick: function () { avBox.hidden = !avBox.hidden; avLink.setAttribute('aria-expanded', String(!avBox.hidden)); if (!avBox.hidden) idIn.focus(); } });
     var helpBox = h('section', { class: 'lm-help' }, h('span', { text: 'Trouble signing in?' }),
-      h('button', { type: 'button', class: 'lm-link', text: 'Help & Support', onclick: async function (ev) {
+      h('button', { type: 'button', class: 'lm-link', text: 'Contact Us', onclick: async function (ev) {
         if (helpBox.querySelector('.lm-helpbox')) return;
         var inner = h('div', { class: 'lm-helpbox' }, h('p', { class: 'lm-sub', text: 'Loading…' })); helpBox.append(inner);
         var c = null; try { var sb = await getSb(); var r = await sb.rpc('support_contact'); c = r.data; } catch (e) { c = null; }
@@ -171,20 +150,18 @@
     var dialog = h('div', { class: 'lm-dialog' },
       h('button', { type: 'button', class: 'lm-x', 'aria-label': 'Close', text: '×', onclick: close }),
       h('img', { class: 'lm-logo', src: base + 'img/ankit-logo-light.png?v=1300', alt: 'अंक-IT Mathematics', width: 220, height: 81 }),
-      h('h2', { id: 'lmTitle', text: 'Log in or register' }),
-      h('p', { class: 'lm-sub', text: 'New here? Continue with Google' + (DISCORD_ON ? ', Discord' : '') + (TELEGRAM_BOT_ID ? ' or Telegram' : '') + ' and your account is created for you.' }),
-      /* why an account is needed (owner's order, 30 Dec 2026, v1289): reading is open to everybody */
-      h('div', { class: 'lm-free', role: 'note' }, h('b', { text: 'Why sign up?' }),
-        h('ul', {}, h('li', {}, h('b', { text: 'To save your scores' }), ' and track your performance.'),
-          h('li', {}, h('b', { text: 'To open Non-PYQs (practice questions) and handouts.' }), ' They are only in the dashboard, after you sign up. Most of them are part of Premium.')),
-        h('span', { text: 'Signing up is free. Past papers and PYQs with solutions can be read without a login.' })),
+      h('h2', { id: 'lmTitle', text: 'Log in or sign up' }),
+      h('p', { class: 'lm-sub', text: 'One account for everybody, free of charge. New here? Continue with Google' + (DISCORD_ON ? ', Discord' : '') + (TELEGRAM_BOT_ID ? ' or Telegram' : '') + ' and your account is created for you.' }),
+      /* what is free, what Premium gives and the free week (owner's order, 1 Jan 2027) */
+      h('p', { class: 'lm-week' }, h('b', { text: '7 days free to use all Premium features.' }), ' If you like it, buy Premium (Rs. 365 a year). No payment details are asked now, and nothing is charged by itself.'),
+      h('div', { class: 'lm-free', role: 'note' },
+        h('ul', {}, h('li', {}, h('b', { text: 'Always free:' }), ' all past papers and PYQs with solutions, tests of PYQs, your scores and your performance.'),
+          h('li', {}, h('b', { text: 'Premium:' }), ' practice questions (Non-PYQs) and their DPPs, handouts, PDFs with worked solutions.'))),
       testLink ? h('p', { class: 'lm-note', text: 'Sign in to open your test.' }) : null,
-      h('p', { class: 'lm-sub', text: 'I am a' }), seg, hint, gBtn, dBtn, tBtn, err, avBox,
-      h('p', { class: 'lm-fine', text: 'Your choice of Teacher or Student is saved the first time you sign in and cannot be changed later, so please choose carefully.' }),
+      gBtn, dBtn, tBtn, err, avLink, avBox,
       helpBox);
     root.textContent = ''; root.append(dialog); root.hidden = false; document.body.classList.add('lm-open');
-    paint();
-    setTimeout(function () { try { (role ? gBtn : seg.querySelector('button')).focus(); } catch (e) { /* optional */ } }, 30);
+    setTimeout(function () { try { gBtn.focus(); } catch (e) { /* optional */ } }, 30);
   }
 
   /* Google's quick sign-in box (owner's order, 22 Dec 2026): "Sign in to unkganit.com with google.com", the visitor's Google accounts, one click.
@@ -217,12 +194,9 @@
     if (!tok) return open({ msg: 'Google sign-in was not completed. Please use Continue with Google.' });
     try {
       toast('Signing you in…');
-      var asked = root && !root.hidden ? picked : '';
       var sb = await getSb(), v = await sb.auth.signInWithIdToken({ provider: 'google', token: tok[0], nonce: raw });
       if (v.error) throw v.error;
-      /* Teacher or Student is saved once, for good: only the choice shown in the open pop-up counts, never one silently left in this
-         browser by an earlier visitor. With none, a new account is asked on the dashboard (auth.js, rolePage). */
-      store.set(ROLE_KEY, asked || null); rememberNext();
+      rememberNext();
       var qb = document.querySelector('.qp-btns [data-next], [data-login][data-next]'), nx = qb && qb.getAttribute('data-next');
       if (nx && (/^\/q\//.test(location.pathname) || document.querySelector('.pq-sheet')) && NEXT_OK.test(nx)) store.set(NEXT_KEY, nx);   /* a question page or a past paper: the dashboard opens it */
       location.href = base + 'dashboard';

@@ -1,8 +1,9 @@
 /* अंक-IT · Mathematics Dashboard · account pages, tests and results.
    Everything here reads and writes Supabase (tables with row-level security, and database functions).
    Routes (address bar hash):
-     #/profile  #/membership  #/tests  #/reports  #/report/<attempt>  #/t/<code> (take a test)
-     #/create  #/edit/<test>  #/my-tests  #/results/<test>  #/worksheets */
+     #/profile  #/membership  #/personal (My Performance)  #/modes (Tests/Exams)  #/report/<attempt>  #/t/<code> (take a test)  #/worksheets  #/care (care.js)
+     admin only (admin.js): #/others  #/users; here: #/create  #/edit/<test>  #/my-tests  #/results/<test>
+   One kind of account (owner's order, 1 Jan 2027): a learner. No teachers, students, schools or approvals. */
 (function () {
 'use strict';
 const h = window.AvantiUtil.h;
@@ -17,9 +18,9 @@ const sb = () => AU().sb;
 let NAV = 0, LOADING = 0;
 const STALE = new Error('stale page');
 async function fresh(p) { const tok = NAV, during = LOADING === tok; const r = await p; if (during && tok !== NAV) throw STALE; return r; }
-/* Emails (welcome, school changes, receipts) are queued by the database; right after an action that can queue one, ask the Edge Function send-emails to send it
+/* Emails (welcome, receipt, Premium ends soon) are queued by the database; right after an action that can queue one, ask the Edge Function send-emails to send it
    (a scheduled job also does this every 8 hours, so a failure here only delays the email). */
-const EMAIL_RPCS = new Set(['update_my_profile', 'request_school_change', 'teacher_update_student', 'admin_set_account', 'admin_update_teacher', 'admin_set_teacher_school', 'admin_school_request', 'admin_rename_school', 'admin_set_plan', 'admin_add_teacher']);
+const EMAIL_RPCS = new Set(['save_my_profile', 'admin_set_plan']);
 let flushT = 0;
 function flushEmails() {
   clearTimeout(flushT);
@@ -28,7 +29,7 @@ function flushEmails() {
       await fetch(a.url + '/functions/v1/send-emails', { method: 'POST', headers: { apikey: a.key, Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' }, body: '{}' }); } catch (e) { /* the scheduled job sends it */ }
   }, 2500);
 }
-/* an account that the admin or a teacher prepared gets its welcome email queued at its first sign-in, without any action here: ask once to send it */
+/* a new account has its welcome email queued at the first sign-in: ask once to send it */
 function newAccount() {
   const p = AU().profile || {}, k = 'avanti-mail-' + p.id;
   try { if (!p.id || !(Date.now() - new Date(p.registered_at) < 864e5) || localStorage.getItem(k)) return; localStorage.setItem(k, '1'); } catch (e) { return; }
@@ -43,18 +44,7 @@ const pct = v => (v == null ? '—' : num(v, 1) + '%');
 const mmss = s => (s == null ? '—' : Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStart(2, '0'));
 const when = d => (d ? new Date(d).toLocaleString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—');
 const day = d => (d ? new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '—');
-const testLink = code => location.origin + location.pathname + '#/t/' + code;
 const CLASSES = ['11', '12', 'Dropper'];
-const STREAMS = ['JEE', 'NEET', 'KCET (PCM)', 'KCET (PCB)'];
-const sessionFor = c => { const d = new Date(); d.setMonth(d.getMonth() - 3); const y = d.getFullYear(); return c === '11' ? y + '-' + String((y + 2) % 100).padStart(2, '0') : c ? y + '-' + String((y + 1) % 100).padStart(2, '0') : ''; };
-const SESSIONS = (() => { const d = new Date(); d.setMonth(d.getMonth() - 3); const y = d.getFullYear(), out = []; for (let k = y - 2; k <= y + 1; k++) { out.push(k + '-' + String((k + 1) % 100).padStart(2, '0'), k + '-' + String((k + 2) % 100).padStart(2, '0')); } return [...new Set(out)].sort().reverse(); })();
-/* common spellings in uploads: 11th, XI, Class 12, PCM, NEET ... */
-const normClass = v => { const t = String(v || '').toLowerCase().replace(/[^a-z0-9]/g, ''); return /^(11|11th|xi|class11|class11th|classxi|eleven|eleventh)$/.test(t) ? '11' : /^(12|12th|xii|class12|class12th|classxii|twelve|twelfth)$/.test(t) ? '12' : /^(dropper|drop|droppers|repeater|repeaters)$/.test(t.replace(/[0-9]/g, '')) ? 'Dropper' : String(v || '').trim(); };
-const normCategory = v => { const t = String(v || '').toLowerCase().replace(/[^a-z]/g, ''); return /^(general|gen|gn|ur|open|oc|unreserved)$/.test(t) ? 'General' : /^(ews|genews|generalews|gnews|urews|economicallyweakersection)$/.test(t) ? 'Gen-EWS' : /^(obc|obcncl|obcnoncreamylayer|bc|obcn)$/.test(t) ? 'OBC-NCL' : /^(sc|scheduledcaste)$/.test(t) ? 'SC' : /^(st|scheduledtribe)$/.test(t) ? 'ST' : String(v || '').trim(); };
-const normGender = v => { const t = String(v || '').toLowerCase().replace(/[^a-z]/g, ''); return /^(female|f|girl|woman)$/.test(t) ? 'Female' : /^(male|m|boy|man)$/.test(t) ? 'Male' : /^(other|o|transgender|thirdgender)$/.test(t) ? 'Other' : /^(prefernottosay|notsay|na|notspecified)$/.test(t) ? 'Other' : String(v || '').trim(); };
-const normStream = v => { const t = String(v || '').toLowerCase().replace(/[^a-z]/g, ''); return /^(jee|pcm|pcmb|jeemain|jeemains|jeeadvanced|engineering|iit|iitjee)$/.test(t) ? 'JEE' : /^(neet|pcb|medical|neetug)$/.test(t) ? 'NEET' : /^(kcetpcm|kcet|cetpcm|kcetengineering)$/.test(t) ? 'KCET (PCM)' : /^(kcetpcb|cetpcb|kcetmedical)$/.test(t) ? 'KCET (PCB)' : String(v || '').trim(); };
-const CATEGORIES = ['General', 'Gen-EWS', 'OBC-NCL', 'SC', 'ST'];
-const GENDERS = ['Male', 'Female', 'Other'];
 const HEARD = ['Discord/Reddit', 'Friend/Teacher', 'Google/Bing', 'Other'];   /* "From where did you get to know about us?" */
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
 
@@ -105,7 +95,7 @@ function show(...nodes) {
   if (TE()) TE().hideViews();
   document.querySelectorAll('[data-act="tab"]').forEach(b => b.setAttribute('aria-pressed', 'false'));
   v.hidden = false; v.textContent = ''; v.append(...nodes.filter(Boolean));
-  v.classList.toggle('pt-full', /^#\/students?\b/.test(location.hash));   /* Students/Teachers: wide tables use the whole width */
+  v.classList.toggle('pt-full', /^#\/(users|others|care)\b/.test(location.hash));   /* the admin's tables use the whole width */
   window.scrollTo(0, 0);
   return v;
 }
@@ -170,11 +160,18 @@ async function copy(text, okMsg) {
   try { await navigator.clipboard.writeText(text); toast(okMsg || 'Copied'); }
   catch (e) { promptBox('Copy this link', 'Select and copy', text); }
 }
-function nope(title, text) { show(card(empty(title, text, link('#/membership', 'Upgrade to Premium', 'btn pt-gold')))); }
+function nope(title, text) { show(card(empty(title, text, link('#/membership', 'See Premium', 'btn pt-gold')))); }
 const P = () => AU().profile || {};
 const can = k => !!(AU().perm && AU().perm[k]);
 
 /* ---------- router ---------- */
+/* addresses of the time with teachers, students and schools: the page that replaced each */
+const OLD_ROUTES = { tests: '#/modes', reports: '#/personal', students: '#/users', student: '#/users', approvals: '#/users', 'add-student': '#/users', school: '#/personal' };
+/* a page in a file of its own, loaded when it is opened the first time */
+const lazy = (file, name, page) => async (arg, r) => { show(loading()); await fresh(loadOnce(file)); return window[name].page(KIT, page || arg, page ? arg : r); };
+const LOADED = {};
+const loadOnce = file => LOADED[file] || (LOADED[file] = window.AvantiBoot.loadScript(file + '?v=' + window.AvantiBoot.build).catch(e => { delete LOADED[file]; throw new Error('This page did not load. Check your internet connection and try again.'); }));
+const adminPage = page => (arg, r) => { if (!can('isAdmin')) { location.replace('#/personal'); return; } return lazy('admin.js', 'AvantiAdmin', page)(arg, r); };
 let curRoute = '';
 /* #/dpps, #/pyps, #/handouts and #/qb: open that tab (links from the dashboard and the profile menu) */
 function tabRoute(k) { leave(); if (TE()) TE().setTab(k); }
@@ -187,8 +184,9 @@ function route(force) {
   if (r === 'home') return;   /* the public home page: auth.js switches the view, nothing to draw here */
   if (r !== 't') { if (guardExam()) return; exitExam(); }
   curRoute = location.hash;
-  const pages = { profile: pageProfile, membership: pageMembership, tests: pageAvailable, reports: pageReports, report: pageReport, t: pageTake,
-    create: pageCreate, edit: pageCreate, students: pageStudents, student: pageStudent, personal: pagePersonal, modes: pageModes, dpps: () => tabRoute('lib'), pyps: () => tabRoute('pyq'), handouts: () => tabRoute('ho'), qb: () => tabRoute('qb'), school: pageSchool, 'add-student': pageAddStudent, help: pageHelp, approvals: pageApprovals, 'my-tests': pageMyTests, results: pageResults, worksheets: pageWorksheets, 'ws-edit': pageWsEdit };
+  const moved = OLD_ROUTES[r]; if (moved) { location.replace(moved); return; }
+  const pages = { profile: pageProfile, membership: pageMembership, care: lazy('care.js', 'AvantiCare'), others: adminPage('others'), users: adminPage('users'), report: pageReport, t: pageTake,
+    create: pageCreate, edit: pageCreate, personal: pagePersonal, modes: pageModes, dpps: () => tabRoute('lib'), pyps: () => tabRoute('pyq'), handouts: () => tabRoute('ho'), qb: () => tabRoute('qb'), help: pageHelp, 'my-tests': pageMyTests, results: pageResults, worksheets: pageWorksheets, 'ws-edit': pageWsEdit };
   const fn = pages[r];
   if (!fn) { leave(); return; }
   const tok = ++NAV; LOADING = tok;
@@ -206,271 +204,62 @@ let P_STEPS = 0;   /* in-app page changes, so Back can return to exactly the pre
 window.addEventListener('hashchange', () => { P_STEPS++; });
 window.addEventListener('hashchange', route);
 
-/* ---------- Edit profile ---------- */
-let SCHOOLS_P = null;
-function schools(fresh) { if (!SCHOOLS_P || fresh) SCHOOLS_P = rpc('list_schools').catch(e => { SCHOOLS_P = null; throw e; }); return SCHOOLS_P; }
-const OTHER = '__other__';
-/* School dropdown from the database. With allowOther, a teacher can pick "Other" and type a school that is not on the list. */
-/* School picker: one dropdown; the search box appears inside it when it is opened. A hidden <select> keeps the value. */
-/* "Not Working": a built-in choice for teachers who are not at any school now. It is always the last school in the list for
-   teachers (and the admin's teacher boxes) and never offered for students (the server refuses it for students too). */
-const NOT_WORKING = 'Not Working';
-const isNotWorking = v => String(v || '').trim().toLowerCase() === NOT_WORKING.toLowerCase();
-const NO_SCHOOL = 'Not in School';
-const isNoSchool = v => String(v || '').trim().toLowerCase() === NO_SCHOOL.toLowerCase();
-const isBuiltin = v => isNotWorking(v) || isNoSchool(v);   /* the two built-in schools need no approval */
-function schoolSelect(id, val, first, allowOther, opt) {
-  const withNW = !!(opt && opt.notWorking), withNS = !!(opt && opt.noSchool);
-  const s = h('select', { id: id + 'Value', hidden: true, tabindex: '-1', 'aria-hidden': 'true' }, h('option', { value: '', text: first }));
-  const label = h('span', { class: 'pt-combo-txt', text: first });
-  const btn = h('button', { type: 'button', id, class: 'pt-in pt-combo-btn', 'aria-haspopup': 'listbox', 'aria-expanded': 'false' }, label, h('span', { class: 'pt-caret', 'aria-hidden': 'true', text: '▾' }));
-  const find = h('input', { type: 'search', class: 'pt-in pt-combo-find', placeholder: 'Search schools…', 'aria-label': 'Search schools', autocomplete: 'off' });
-  const listEl = h('ul', { class: 'pt-combo-list', role: 'listbox', id: id + 'List' });
-  const pop = h('div', { class: 'pt-combo-pop', hidden: true }, find, listEl);
-  const other = allowOther ? h('input', { type: 'text', class: 'pt-in', id: id + 'Other', maxlength: 160, placeholder: 'Write your school name', hidden: true, 'aria-label': 'Your school name' }) : null;
-  let ALL = [], active = -1;
-  const setValue = (v, silent) => {
-    if (![...s.options].some(o => o.value === v)) s.append(h('option', { value: v, text: v }));
-    s.value = v;
-    label.textContent = v === OTHER ? 'Other — write your own school name' : (v || first); btn.classList.toggle('empty', !v);
-    if (other) { other.hidden = v !== OTHER; if (!other.hidden) setTimeout(() => other.focus(), 0); }
-    if (!silent) s.dispatchEvent(new Event('change'));
-  };
-  const items = () => [...listEl.querySelectorAll('[role=option]')];
-  const mark = i => { const it = items(); active = Math.max(0, Math.min(it.length - 1, i)); it.forEach((x, k) => x.classList.toggle('on', k === active)); if (it[active]) it[active].scrollIntoView({ block: 'nearest' }); };
-  const draw = () => {
-    const t = find.value.trim().toLowerCase(), base = ALL.filter(x => !isBuiltin(x)).concat(withNW ? [NOT_WORKING] : []).concat(withNS ? [NO_SCHOOL] : []);
-    const shown = t ? base.filter(x => x.toLowerCase().includes(t) || isBuiltin(x)) : base;   /* the built-in schools always stay visible, at the end */
-    listEl.textContent = '';
-    if (!shown.length) listEl.append(h('li', { class: 'pt-combo-none', text: ALL.length ? 'No school matches "' + find.value.trim() + '"' : 'No schools in the database yet' }));
-    shown.concat(allowOther ? [OTHER] : []).forEach(v => listEl.append(h('li', { role: 'option', class: 'pt-combo-opt' + (v === OTHER ? ' other' : '') + (isBuiltin(v) ? ' nw' : ''), 'aria-selected': String(v === s.value), text: v === OTHER ? 'Other — write your own school name…' : v,
-      onmousedown: e => e.preventDefault(), onclick: e => { e.preventDefault(); e.stopPropagation(); setValue(v); close(); if (v !== OTHER) btn.focus(); } })));
-    mark(0);
-  };
-  const outside = e => { if (!wrap.contains(e.target)) close(); };
-  function open() { if (!pop.hidden) return; pop.hidden = false; btn.setAttribute('aria-expanded', 'true'); find.value = ''; draw(); setTimeout(() => find.focus(), 0); document.addEventListener('mousedown', outside, true); }
-  function close() { pop.hidden = true; btn.setAttribute('aria-expanded', 'false'); document.removeEventListener('mousedown', outside, true); }
-  btn.addEventListener('click', () => (pop.hidden ? open() : close()));
-  btn.addEventListener('keydown', e => { if (e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
-  find.addEventListener('input', draw);
-  find.addEventListener('keydown', e => {
-    if (e.key === 'ArrowDown') { e.preventDefault(); mark(active + 1); }
-    else if (e.key === 'ArrowUp') { e.preventDefault(); mark(active - 1); }
-    else if (e.key === 'Enter') { e.preventDefault(); const it = items()[active]; if (it) it.click(); }
-    else if (e.key === 'Escape') { e.preventDefault(); close(); btn.focus(); }
-  });
-  schools().then(list => {
-    ALL = list.filter(x => !isBuiltin(x)); if (val && !ALL.includes(val) && !isBuiltin(val)) ALL.unshift(val);
-    if (val) setValue(val, true); else btn.classList.add('empty');
-  }).catch(() => { label.textContent = 'Could not load schools'; });
-  const wrap = h('div', { class: 'pt-school pt-combo' }, btn, pop, s, other);
-  wrap.value = () => (s.value === OTHER ? (other.value || '').trim().replace(/\s+/g, ' ') : s.value);
-  wrap.sel = s; wrap.focusId = id;
-  return wrap;
-}
-/* Chapter multi-select for the test question picker (nothing ticked = all chapters) */
-function chapterMulti(chs, set, onChange) {
-  const label = h('span', { class: 'pt-combo-txt', text: 'All chapters' });
-  const btn = h('button', { type: 'button', class: 'pt-in pt-combo-btn', 'aria-haspopup': 'true', 'aria-expanded': 'false', 'aria-label': 'Chapters' }, label, h('span', { class: 'pt-caret', 'aria-hidden': 'true', text: '▾' }));
-  const find = h('input', { type: 'search', class: 'pt-in pt-combo-find', placeholder: 'Search chapters…', 'aria-label': 'Search chapters', autocomplete: 'off' });
-  const listEl = h('div', { class: 'pt-multi-list' }), pop = h('div', { class: 'pt-combo-pop', hidden: true }, find, listEl);
-  const byC = new Map(chs.map(x => [x.c, x])), no = c => String(c).replace(/^\d+N(\d+)$/, 'Ch $1 ·');   /* NCERT chapters by their number in the book */
-  const sync = () => { label.textContent = !set.size ? 'All chapters' : set.size === 1 ? (byC.get([...set][0]) ? no([...set][0]) + ' ' + byC.get([...set][0]).n : [...set][0]) : set.size + ' chapters selected'; };
-  const draw = () => {
-    const t = find.value.trim().toLowerCase(); listEl.textContent = '';
-    listEl.append(h('label', { class: 'pt-multi-opt pt-multi-all' }, h('input', { type: 'radio', name: 'chall', checked: !set.size, onchange: () => { set.clear(); sync(); draw(); onChange(); } }), h('span', { text: 'All chapters' })));
-    [11, 12].forEach(c => { const rows = chs.filter(x => +x.cl === c && (!t || (x.c + ' ' + x.n).toLowerCase().includes(t))); if (!rows.length) return;
-      listEl.append(h('p', { class: 'pt-multi-grp', text: 'Class ' + c }));
-      rows.forEach(x => listEl.append(h('label', { class: 'pt-multi-opt' }, h('input', { type: 'checkbox', checked: set.has(x.c), onchange: e => { if (e.target.checked) set.add(x.c); else set.delete(x.c); sync(); draw(); onChange(); } }), h('span', { text: no(x.c) + ' ' + x.n })))); });
-  };
-  const outside = e => { if (!wrap.contains(e.target)) close(); };
-  function open() { if (!pop.hidden) return; pop.hidden = false; btn.setAttribute('aria-expanded', 'true'); find.value = ''; draw(); setTimeout(() => find.focus(), 0); document.addEventListener('mousedown', outside, true); }
-  function close() { pop.hidden = true; btn.setAttribute('aria-expanded', 'false'); document.removeEventListener('mousedown', outside, true); }
-  btn.addEventListener('click', () => (pop.hidden ? open() : close()));
-  find.addEventListener('input', draw);
-  find.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); close(); btn.focus(); } });
-  const wrap = h('div', { class: 'pt-combo pt-chpick' }, btn, pop); sync();
-  return wrap;
-}
-/* Admin: pick one or more schools for a new test (nothing ticked = all schools). A test belongs to one school, so one test is made for each. */
-function schoolMulti(id, initial) {
-  const chosen = new Set((initial || []).filter(Boolean)); let ALL = [];
-  const label = h('span', { class: 'pt-combo-txt', text: 'All schools' });
-  const btn = h('button', { type: 'button', id, class: 'pt-in pt-combo-btn', 'aria-haspopup': 'true', 'aria-expanded': 'false' }, label, h('span', { class: 'pt-caret', 'aria-hidden': 'true', text: '▾' }));
-  const find = h('input', { type: 'search', class: 'pt-in pt-combo-find', placeholder: 'Search schools…', 'aria-label': 'Search schools', autocomplete: 'off' });
-  const listEl = h('div', { class: 'pt-multi-list' }), tags = h('div', { class: 'pt-tags' });
-  const pop = h('div', { class: 'pt-combo-pop', hidden: true }, find, listEl);
-  const sync = () => {
-    label.textContent = !chosen.size ? 'All schools' : chosen.size === 1 ? [...chosen][0] : chosen.size + ' schools selected'; btn.classList.toggle('empty', false);
-    tags.textContent = ''; [...chosen].forEach(v => tags.append(h('span', { class: 'pt-tag' }, v, h('button', { type: 'button', 'aria-label': 'Remove ' + v, text: '✕', onclick: () => { chosen.delete(v); sync(); if (!pop.hidden) draw(); } }))));
-  };
-  const draw = () => {
-    const t = find.value.trim().toLowerCase(), shown = ALL.filter(x => !isNotWorking(x) && (!t || x.toLowerCase().includes(t)));
-    listEl.textContent = '';
-    listEl.append(h('label', { class: 'pt-multi-opt pt-multi-all' }, h('input', { type: 'radio', name: id + 'all', checked: !chosen.size, onchange: () => { chosen.clear(); sync(); draw(); } }), h('span', { text: 'All schools (every school)' })));
-    if (!shown.length) listEl.append(h('p', { class: 'pt-hint', text: ALL.length ? 'No school matches "' + find.value.trim() + '"' : 'No schools in the database yet' }));
-    shown.forEach(v => listEl.append(h('label', { class: 'pt-multi-opt' }, h('input', { type: 'checkbox', checked: chosen.has(v), onchange: e => { if (e.target.checked) chosen.add(v); else chosen.delete(v); sync(); draw(); } }), h('span', { text: v }))));
-  };
-  const outside = e => { if (!wrap.contains(e.target)) close(); };
-  function open() { if (!pop.hidden) return; pop.hidden = false; btn.setAttribute('aria-expanded', 'true'); find.value = ''; draw(); setTimeout(() => find.focus(), 0); document.addEventListener('mousedown', outside, true); }
-  function close() { pop.hidden = true; btn.setAttribute('aria-expanded', 'false'); document.removeEventListener('mousedown', outside, true); }
-  btn.addEventListener('click', () => (pop.hidden ? open() : close()));
-  find.addEventListener('input', draw);
-  find.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); close(); btn.focus(); } });
-  schools().then(list => { ALL = list.filter(x => !isNotWorking(x)); }).catch(() => { label.textContent = 'Could not load schools'; });
-  const wrap = h('div', { class: 'pt-school pt-combo' }, btn, pop, tags); sync();
-  wrap.values = () => [...chosen]; wrap.value = () => (chosen.size === 1 ? [...chosen][0] : ''); wrap.focusId = id; wrap.multi = true;
-  return wrap;
-}
-/* The profile form: every field is required. Teachers give name and school; students give name, school, class, stream, category and gender.
-   For Avanti ID students, details that come from the Avanti list are shown but cannot be changed; only missing ones can be filled. */
+/* ---------- Edit Profile: one form for everybody; every field may be left blank and changed at any time ---------- */
+const DOING = ['Student', 'Teacher', 'Working', 'Other'];   /* only information: it changes no right */
+const WEEK = () => { const p = P(); return p.plan_label === 'trial' && p.trial_until ? day(p.trial_until) : ''; };
 function profileForm(p, o) {
-  const student = p.role === 'student', avanti = !!p.avanti_id, admin = !!(AU().perm && AU().perm.isAdmin);
-  /* the school is chosen once and approved by the admin; after that it changes only by request (the admin excepted) */
-  const locked = k => k === 'heard_from' ? !!p.heard_from : ((student || avanti) && !!p[k]) || (k === 'school' && !!p.school && !admin);
   const msg = h('p', { class: 'pt-msg', role: 'status' });
-  const ro = (label, value) => h('div', { class: 'pt-fld' }, h('span', { text: label }), h('div', { class: 'pt-ro', text: value || '—' }));
-  const fld = (label, input, hint) => h(input.focusId ? 'div' : 'label', { class: 'pt-fld', for: input.focusId ? null : input.id }, h('span', {}, label, h('b', { class: 'pt-req', text: ' *' })), input, hint ? h('small', { text: hint }) : null);
-  const sel = (id, list, val) => { const x = h('select', { id, class: 'pt-in' }, h('option', { value: '', text: 'Choose…' }), list.map(v => h('option', { value: v, text: v }))); x.value = val || ''; return x; };
-  const F = {
-    full_name: h('input', { id: 'pfName', class: 'pt-in', type: 'text', maxlength: 120, value: p.full_name || '', autocomplete: 'name' }),
-    school: schoolSelect('pfSchool', p.school || (student ? NO_SCHOOL : ''), 'Choose your school…', true, { notWorking: !student, noSchool: student }),   /* "Other — write your own school name" for students and teachers */
-    class: sel('pfClass', CLASSES, p.class), stream: sel('pfStream', STREAMS, p.stream),
-    category: sel('pfCat', CATEGORIES, p.category), gender: sel('pfGender', GENDERS, p.gender), heard_from: sel('pfHeard', HEARD, p.heard_from)
-  };
-  const heardOther = h('input', { id: 'pfHeardOther', class: 'pt-in', type: 'text', maxlength: 120, placeholder: 'Tell us where', value: p.heard_other || '', 'aria-label': 'Where did you hear about us' });
-  const heardOtherBox = h('label', { class: 'pt-fld', for: 'pfHeardOther' }, heardOther); heardOtherBox.hidden = (p.heard_from || '') !== 'Other';
-  F.heard_from.addEventListener('change', () => { heardOtherBox.hidden = F.heard_from.value !== 'Other'; if (F.heard_from.value === 'Other') heardOther.focus(); });
-  const val = k => (locked(k) ? p[k] : k === 'school' ? F.school.value() : F[k].value.trim());
-  /* optional date of birth (students who sign in with Google; an Avanti student's date of birth is on the Avanti list): read-only once saved */
-  const today = new Date().toISOString().slice(0, 10), withDob = student && !avanti;
-  const dobIn = withDob && !p.dob ? h('input', { id: 'pfDob', class: 'pt-in', type: 'date', min: '1950-01-01', max: today, autocomplete: 'bday' }) : null;
-  const dobBox = !withDob ? null : p.dob ? ro('Date of birth', String(p.dob).slice(0, 10).split('-').reverse().join('-')) : h('label', { class: 'pt-fld', for: 'pfDob' }, h('span', {}, 'Date of birth ', h('small', { class: 'pt-opt-l', text: '(optional)' })), dobIn);
-  const LBL = { full_name: 'Full name', school: 'School', class: 'Class', stream: 'Stream', category: 'Category', gender: 'Gender', heard_from: 'From where you got to know about us' };
-  const keys0 = student ? ['full_name', 'school', 'class', 'stream', 'category', 'gender'] : ['full_name', 'school'];
-  const newUser = keys0.some(k => !p[k]);   /* the first sign-in: the "how did you hear" question is required; accounts that are already complete may skip it */
-  const keys = newUser ? keys0.concat('heard_from') : keys0;
-  const heardBox = () => (p.heard_from ? ro('From where you got to know about us', p.heard_from + (p.heard_from === 'Other' && p.heard_other ? ': ' + p.heard_other : '')) : h('div', {}, h('label', { class: 'pt-fld', for: 'pfHeard' }, h('span', {}, 'From where did you get to know about us?', newUser ? h('b', { class: 'pt-req', text: ' *' }) : null), F.heard_from), heardOtherBox));
-  const box = k => (k === 'heard_from' ? heardBox() : k === 'school' && locked(k) ? schoolBox(p) : locked(k) ? ro(LBL[k], p[k]) : fld(LBL[k], F[k], k === 'school' ? (student ? 'Used for your rank within your school. Not in the list? Choose "Other" and write it.' : 'Not in the list? Choose "Other" and write it.') : null));
-  /* mobile number (owner's order, 5 Dec 2026): asked once the account is made (required on the first form), changeable at any time */
-  const shownMob = String(p.mobile || '').replace(/^\+91/, '');
-  const mobIn = h('input', { id: 'pfMobile', class: 'pt-in', type: 'tel', inputmode: 'numeric', maxlength: 14, placeholder: '10-digit mobile number', value: shownMob, autocomplete: 'tel-national' });
-  const mobBox = h('label', { class: 'pt-fld', for: 'pfMobile' }, h('span', {}, 'Mobile number', newUser || !p.mobile ? h('b', { class: 'pt-req', text: ' *' }) : null), h('div', { class: 'pt-mob' }, h('span', { class: 'pt-mob-cc', text: '+91' }), mobIn), h('small', { text: 'Used only to reach you about your account. You can change it any time.' }));
-  const mobVal = () => mobIn.value.replace(/[\s()-]/g, '').replace(/^(\+91|91|0)(?=[6-9]\d{9}$)/, '');
+  const fld = (label, input, hint) => h('label', { class: 'pt-fld', for: input.id }, h('span', { text: label }), input.id === 'pfMobile' ? h('div', { class: 'pt-mob' }, h('span', { class: 'pt-mob-cc', text: '+91' }), input) : input, hint ? h('small', { text: hint }) : null);
+  const sel = (id, list, val, name) => { const x = h('select', { id, class: 'pt-in' }, h('option', { value: '', text: 'Choose…' }), list.map(v => h('option', { value: v, text: name ? name(v) : v }))); x.value = val || ''; return x; };
+  const txt = (id, val, max, ph, ac) => h('input', { id, class: 'pt-in', type: 'text', maxlength: max, value: val || '', placeholder: ph || null, autocomplete: ac || 'off' });
+  const F = { full_name: txt('pfName', p.full_name, 120, '', 'name'),
+    mobile: h('input', { id: 'pfMobile', class: 'pt-in', type: 'tel', inputmode: 'numeric', maxlength: 14, placeholder: '10-digit mobile number', value: String(p.mobile || '').replace(/^\+91/, ''), autocomplete: 'tel-national' }),
+    occupation: sel('pfDoing', DOING, p.occupation), institute: txt('pfInst', p.institute, 160, 'Where you study or work', 'organization'),
+    class: sel('pfClass', CLASSES, p.class, v => (v === 'Dropper' ? v : 'Class ' + v)), heard_from: sel('pfHeard', HEARD, p.heard_from) };
   const btn = h('button', { type: 'submit', class: 'btn pri' + (o.big ? ' pt-big' : ''), text: o.submitText || 'Save profile' });
-  return h('form', { class: 'pt-form', onsubmit: async e => {
-    e.preventDefault(); msg.textContent = ''; msg.className = 'pt-msg';
-    const miss = keys.filter(k => !val(k));
-    if (!p.heard_from && F.heard_from.value === 'Other' && !heardOther.value.trim()) { msg.textContent = 'Please type where you got to know about us.'; msg.classList.add('bad'); return; }
-    if (!mobVal() && (newUser || !p.mobile)) miss.push('mobile');
-    if (miss.length) { msg.textContent = 'Please fill in: ' + miss.map(k => LBL[k] || 'Mobile number').join(', ') + '. All details are required.'; msg.classList.add('bad'); return; }
-    if (mobVal() && !/^[6-9]\d{9}$/.test(mobVal())) { msg.textContent = 'Please enter a 10-digit Indian mobile number.'; msg.classList.add('bad'); mobIn.focus(); return; }
-    btn.disabled = true; const t0 = btn.textContent; btn.textContent = 'Saving…';
-    try {
-      const dob = dobIn && dobIn.value ? dobIn.value : null;
-      if (dob && (dob > today || dob < '1950-01-01')) { msg.textContent = 'Please check the date of birth.'; msg.classList.add('bad'); btn.disabled = false; btn.textContent = t0; return; }
-      const args = { p_full_name: val('full_name'), p_school: val('school'), p_class: student ? val('class') : (p.class || null), p_stream: student ? val('stream') : (p.stream || null), p_category: student ? val('category') : null, p_gender: student ? val('gender') : null, p_heard_from: p.heard_from ? null : (F.heard_from.value || null), p_heard_other: p.heard_from ? null : (F.heard_from.value === 'Other' ? heardOther.value.trim() : null) };
-      if (dob) args.p_dob = dob;   /* sent only when filled */
-      const oldDb = e => /find the function|schema cache/i.test(String(e && e.message));
-      const mobChanged = '+91' + mobVal() !== (p.mobile || '+91');
-      if (keys.some(k => !locked(k)) || !student || dob) try { await rpc('update_my_profile', args); }
-      catch (e0) {   /* the database has not been updated with the newest fields yet: save the rest of the profile without them */
-        if (!oldDb(e0)) throw e0;
-        const { p_dob, ...noDob } = args; let saved = false;
-        if (p_dob) { try { await rpc('update_my_profile', noDob); saved = true; } catch (e1) { if (!oldDb(e1)) throw e1; } }
-        if (!saved) { const { p_heard_from, p_heard_other, ...old } = noDob; await rpc('update_my_profile', old); }
-      }
-      if (mobChanged) { try { await rpc('set_my_mobile', { p_mobile: mobVal() }); } catch (e2) { if (!oldDb(e2)) throw e2; } }   /* before the owner runs the new schema.sql, the rest still saves */
-      schools(true); await AU().refresh(); msg.textContent = 'Saved.'; msg.classList.add('ok');
-      if (o.onSaved) o.onSaved();
-    } catch (x) { msg.textContent = 'Could not save: ' + x.message; msg.classList.add('bad'); }
+  const save = async vals => {
+    btn.disabled = true; const t0 = btn.textContent; btn.textContent = 'Saving…'; msg.textContent = ''; msg.className = 'pt-msg';
+    try { await rpc('save_my_profile', { p: vals }); await AU().refresh(); msg.textContent = 'Saved.'; msg.classList.add('ok'); if (o.onSaved) o.onSaved(); }
+    catch (x) { msg.textContent = 'Could not save: ' + x.message; msg.classList.add('bad'); }
     btn.disabled = false; btn.textContent = t0;
+  };
+  const form = h('form', { class: 'pt-form', onsubmit: e => {
+    e.preventDefault(); const v = {}; Object.keys(F).forEach(k => { v[k] = F[k].value.trim(); });
+    const mob = v.mobile.replace(/[\s()-]/g, '').replace(/^(\+91|91|0)(?=[6-9]\d{9}$)/, '');
+    if (mob && !/^[6-9]\d{9}$/.test(mob)) { msg.textContent = 'Please enter a 10-digit Indian mobile number, or leave the field blank.'; msg.className = 'pt-msg bad'; F.mobile.focus(); return; }
+    save(v);
   } },
-    box('full_name'), box('school'),
-    student ? h('div', { class: 'pt-row2' }, box('class'), box('stream')) : null,
-    student ? h('div', { class: 'pt-row2' }, box('category'), box('gender')) : null,
-    dobBox, mobBox,
-    box('heard_from'),
-    student && keys.some(k => locked(k)) ? h('p', { class: 'pt-hint', text: 'Saved details cannot be changed here. To move to another school, use "Request a school change" above. For other details, ask your teacher.' }) : null,
-    student && keys.some(k => !locked(k)) ? h('div', { class: 'pt-note pt-warnnote', role: 'note' }, h('b', { text: 'Please check carefully before you continue. ' }), 'Once saved, you cannot change these details yourself. Only the admin can correct them.') : null,
-    h('div', { class: 'pt-actions' }, btn), msg);
+    fld('Full name', F.full_name, 'Shown on your results.'), fld('Mobile Number', F.mobile, 'Only to reach you about your account.'),
+    fld('What are you doing?', F.occupation), h('div', { class: 'pt-row2' }, fld('School / College', F.institute), fld('Class', F.class)),
+    p.heard_from ? null : fld('Where did you hear about us?', F.heard_from),
+    h('p', { class: 'pt-hint', text: 'Every field is optional. You can change everything later in Edit Profile.' }),
+    h('div', { class: 'pt-actions' }, btn, o.skip ? h('button', { type: 'button', class: 'btn', text: 'Skip for now', onclick: () => save({ full_name: p.full_name || '' }) }) : null), msg);
+  return form;
 }
-/* School once chosen: read-only, with a request to change it (approved by the admin). Only the admin changes their own directly. */
-function schoolBox(p) {
-  const wrap = h('div', { class: 'pt-fld' }, h('span', { text: 'School' }), h('div', { class: 'pt-ro', text: p.school }));
-  if (p.school_request) {
-    wrap.append(h('div', { class: 'pt-schreq' }, h('span', {}, 'Change requested to ', h('b', { text: p.school_request }), ' · waiting for approval by अंक-IT.'),
-      h('button', { type: 'button', class: 'btn pt-mini', text: 'Cancel request', onclick: async e => {
-        e.currentTarget.disabled = true;
-        try { await rpc('request_school_change', { p_school: null }); await AU().refresh(); toast('Request cancelled'); pageProfile(); } catch (x) { toast(x.message); e.currentTarget.disabled = false; } } })));
-  } else {
-    if (p.school_note) wrap.append(h('p', { class: 'pt-note pt-warnnote', text: p.school_note }));
-    wrap.append(h('small', {}, 'Your school can be changed only with approval. ',
-      h('button', { type: 'button', class: 'pt-linkbtn', text: 'Request a school change', onclick: () => requestSchoolChange(p) })));
-  }
-  return wrap;
-}
-function requestSchoolChange(p) {
-  const pick = schoolSelect('rqSchool', '', 'Choose the new school…', true, { notWorking: P().role !== 'student', noSchool: P().role === 'student' });
-  const msg = h('p', { class: 'pt-msg', role: 'status' });
-  modal('Request a school change', h('div', { class: 'pt-form' },
-    h('p', {}, 'Your school now: ', h('b', { text: p.school })),
-    h('div', { class: 'pt-fld' }, h('span', { text: 'New school' }), pick),
-    h('p', { class: 'pt-hint', text: 'अंक-IT will check and approve the change. Until then your school stays the same.' + (p.role === 'teacher' ? ' After the change, your new school needs approval like before.' : '') }), msg),
-    [{ text: 'Cancel', onclick: () => {} }, { text: 'Send request', pri: true, onclick: close => {
-      const v = pick.value(); msg.className = 'pt-msg';
-      if (!v) { msg.textContent = 'Choose the new school.'; msg.classList.add('bad'); return false; }
-      rpc('request_school_change', { p_school: v }).then(async () => { close(); await AU().refresh(); toast('Request sent. You will see the new school after approval.'); pageProfile(); })
-        .catch(x => { msg.textContent = x.message; msg.classList.add('bad'); });
-      return false;
-    } }]);
-}
-function profileMissing(p) {
-  const keys = p.role === 'student' ? ['full_name', 'school', 'class', 'stream', 'category', 'gender'] : ['full_name', 'school'];
-  return keys.filter(k => !p[k]);
-}
-/* Full-page step right after sign-in, shown until every required detail is filled. */
+/* The one form right after the sign-up */
 function onboard(root, done) {
-  const p = P();
-  root.textContent = '';
+  const p = P(); root.textContent = '';
   root.append(h('div', { class: 'lg' },
     h('header', { class: 'lg-head' }, h('img', { src: 'img/ankit-logo-dark-sm.png?v=920', alt: 'अंक-IT', width: 139, height: 52 }), h('h1', { text: 'Welcome' + (p.full_name ? ', ' + p.full_name.split(' ')[0] : '') }),
-      h('p', { text: p.role === 'student' ? 'Tell us about yourself to continue. All details are required.' : 'Tell us your school to continue.' })),
-    h('main', { class: 'lg-main lg-wide' }, h('section', { class: 'lg-card pt-onb' }, h('h2', { text: 'Complete your profile' }),
-      /* why we ask (owner's order, 30 Dec 2026, v1289) */
-      h('div', { class: 'pt-note pt-why', role: 'note' }, h('b', { text: 'Why do we ask for these details?' }),
-        h('span', { text: p.role === 'student' ? 'So that you can take tests, and your performance can be tracked and compared with students all over India.' : 'So that you can make tests for your students, and their performance can be tracked and compared with students all over India.' })),
-      p.school_note && !p.school ? h('p', { class: 'pt-note pt-warnnote', text: p.school_note }) : null,
-      profileForm(p, { big: true, submitText: 'Continue', onSaved: () => { if (!profileMissing(P()).length) done(); } }),
-      h('button', { type: 'button', class: 'lg-btn lg-ghost', text: 'Sign out', onclick: () => AU().signOut() })))));
+      h('p', { text: 'Your account is ready and it is free.' })),
+    h('main', { class: 'lg-main lg-wide' }, h('section', { class: 'lg-card pt-onb' },
+      WEEK() ? h('div', { class: 'pt-week', role: 'note' }, h('b', { text: '7 days free to use all Premium features.' }), h('span', { text: 'They are open for you until ' + WEEK() + '. If you like it, buy Premium (Rs. 365 a year). Nothing is charged by itself.' })) : null,
+      h('h2', { text: 'Tell us a little about you' }),
+      profileForm(p, { big: true, submitText: 'Continue', skip: true, onSaved: done }),
+      h('button', { type: 'button', class: 'lg-btn lg-ghost', text: 'Logout', onclick: () => AU().signOut() })))));
 }
 async function pageProfile() {
-  const p = P(), avanti = !!p.avanti_id, plan = AU().perm.plan;
-  /* Free accounts can ask the admin to switch Teacher <-> Student (for a wrong choice at sign-in). Premium and Avanti accounts cannot. */
-  const eligible = plan === 'free' && !p.is_avanti && !avanti && !AU().perm.staff && !AU().perm.isAdmin && !!p.role;
-  const rr = eligible ? await rpc('my_role_request').catch(() => null) : null;
-  const toRole = p.role === 'teacher' ? 'Student' : 'Teacher';
-  const roleBox = h('div', { class: 'pt-fld' }, h('p', { class: 'pt-hint', text: 'Your role is chosen once and cannot be edited.' + (eligible ? '' : ' Premium and Avanti accounts keep their role.') }),
-    eligible ? (rr && rr.status === 'pending' ? h('p', { class: 'pt-note', text: 'You asked to become a ' + (rr.to_role === 'teacher' ? 'Teacher' : 'Student') + '. The admin will answer soon.' })
-      : h('button', { type: 'button', class: 'pt-linkbtn', text: 'Chose the wrong role? Ask to become a ' + toRole, onclick: () => {
-        const note = h('textarea', { class: 'pt-in', rows: 2, maxlength: 300, placeholder: 'Optional: tell us what happened' }), msg = h('p', { class: 'pt-msg', role: 'status' });
-        modal('Ask to become a ' + toRole, h('div', { class: 'pt-form' }, h('p', { text: 'The admin will check and change your role. Only Free accounts can ask, and only if the role was chosen by mistake.' }), note, msg),
-          [{ text: 'Cancel', onclick: () => {} }, { text: 'Send request', pri: true, onclick: close => { rpc('request_role_change', { p_note: note.value.trim() || null }).then(() => { close(); toast('Request sent'); pageProfile(); }).catch(x => { msg.textContent = x.message; msg.className = 'pt-msg bad'; }); return false; } }]);
-      } })) : null);
+  const p = P(), perm = AU().perm, plan = p.plan_label;
   const ro = (label, value) => h('div', { class: 'pt-fld' }, h('span', { text: label }), h('div', { class: 'pt-ro', text: value || '—' }));
   const account = card(h('h2', { text: 'Account' }),
-    ro('Signed in as', avanti ? p.avanti_id : p.email),
-    ro('Role', p.role === 'teacher' ? 'Teacher' : 'Student'),
-    !AU().perm.isAdmin && p.school ? ro('School approval', p.school_approved ? 'Approved by अंक-IT' : 'Waiting for approval by अंक-IT. ' + (p.role === 'teacher' ? 'Until then you cannot see or add students or make tests.' : 'Until then tests are not shown.')) : null,
-    ro('Plan', { free: 'Free', premium: 'Premium', staff: 'Staff (full access)' }[plan] + (plan === 'premium' && p.premium_until ? ' · until ' + day(p.premium_until) : '')),
-    roleBox,
-    h('div', { class: 'pt-actions' }, plan === 'free' ? link('#/membership', '★ Purchase membership', 'btn pt-gold') : null, h('button', { type: 'button', class: 'btn', text: 'Logout', onclick: () => AU().signOut() })));
-  show(head(avanti ? 'Your profile' : 'Edit profile', avanti ? 'These details come from Avanti records.' : 'Your name and school appear on test results. All details are required.'),
-    h('div', { class: 'pt-grid2' }, card(h('h2', { text: 'Your details' }), profileForm(p, { onSaved: () => {} })), account));
+    ro('Signed in as', p.email || (p.avanti_id ? 'Avanti ID ' + p.avanti_id : p.telegram ? 'Telegram' : '')),
+    ro('Plan', perm.isAdmin ? 'Admin (full access)' : { free: 'Free', trial: 'Premium features, free until ' + day(p.trial_until), premium: 'Premium until ' + day(p.premium_until), staff: 'Avanti staff: Premium included', avanti: 'Avanti: Premium included' }[plan]),
+    h('div', { class: 'pt-actions' }, plan === 'free' || plan === 'trial' ? link('#/membership', 'See Premium', 'btn pt-gold') : null, h('button', { type: 'button', class: 'btn', text: 'Logout', onclick: () => AU().signOut() })));
+  show(head('Edit Profile', 'Every field is optional. Your name appears on your results.'), h('div', { class: 'pt-grid2' }, card(h('h2', { text: 'Your details' }), profileForm(p, {})), account));
 }
 
 /* ---------- Membership (Razorpay) ---------- */
-/* ---------- Membership: a pricing page for teachers and for students ---------- */
+/* ---------- Membership: one plan for everybody ---------- */
 const MI = (d) => '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
 const MICON = {
   pdf: MI('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/>'),
@@ -482,6 +271,7 @@ const MICON = {
   copy: MI('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>'),
   trophy: MI('<path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M17 5h3a3 3 0 0 1-3 4M7 5H4a3 3 0 0 0 3 4"/>'),
   target: MI('<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".6" fill="currentColor"/>'),
+  chat: MI('<path d="M4 5.5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>'),
   print: MI('<path d="M7 9V3.5h10V9"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v6.5H7z"/>'),
   phone: MI('<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/>'),
   bolt: MI('<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>'),
@@ -504,73 +294,61 @@ const HERO_ART = `<svg viewBox="0 0 320 240" role="img" aria-label="PDF workshee
     <text x="194" y="124" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700" fill="#66728b">RANK</text></g>
   <g transform="translate(232 22)"><circle cx="34" cy="34" r="34" fill="url(#mbg)"/><path d="M14 44l5-20 10 9 5-13 5 13 10-9 5 20z" fill="#fff"/><rect x="14" y="46" width="40" height="5" rx="2.5" fill="#fff"/></g>
 </svg>`;
-function membershipContent(teacher) {
-  return teacher ? {
-    eyebrow: 'Premium for teachers', title: 'Teach more. Prepare less.',
-    lead: 'Practice questions, DPPs, handouts and solved PDFs, your whole school\'s students in one place, and results you can act on.',
+const PLAN = {
+    eyebrow: 'One plan for everybody', title: 'Practise more. Know where you stand.',
+    lead: 'Practice questions, DPPs, every handout, solved PDFs, and someone to talk to whenever you need guidance.',
     feats: [
-      ['folder', 'Practice questions, DPPs and the Own DPP Maker', 'All practice questions from books and sheets, ready-made DPPs, and a maker to build your own practice sheet as a print-ready PDF.'],
-      ['pdf', 'Every handout and solved PDFs', 'All handwritten handouts, and PDFs of papers, chapters and DPPs with worked solutions.'],
-      ['share', 'Unlimited test links', 'Make tests for your class, batch or school and share one link with your students.'],
-      ['users', 'Students/Teachers', 'Every student of your school by class, stream and session, with sign-in status, tests taken, average and last test.'],
-      ['chart', 'Deeper results', 'Open any student\'s test history and report, and export your results to CSV.'],
-      ['copy', 'Saved worksheets', 'Keep the question sets you build and reuse them for tests or downloads whenever you need them.']
-    ],
-    rows: [['All previous year questions with answers and solutions', 1, 1], ['PDFs of past papers and previous year questions, with answer key', 1, 1], ['Past papers, mocks and your own tests', 1, 1], ['First Class 11 and Class 12 handouts to view', 1, 1], ['Create online tests for your school (one test link as a trial)', 1, 1], ['Results of your own tests', 1, 1],
-      ['Practice questions from books and sheets, with solutions', 0, 1], ['DPPs and the Own DPP Maker, with PDFs', 0, 1], ['PDFs with worked solutions (papers, chapters, DPPs)', 0, 1], ['Other students’ solutions and comments under each question', 0, 1], ['All handouts to view and download', 0, 1], ['Saved worksheets', 0, 1], ['Students/Teachers with performance', 0, 1],
-      ['Unlimited test links for your school', 0, 1], ['Student-wise test history', 0, 1], ['Export results to CSV', 0, 1]],
-    faq: [['Which PDFs are free?', 'Past papers and previous year questions, with the answer key. PDFs with worked solutions, practice questions, DPPs and handouts are part of Premium.'], ['Do my students need Premium to take my tests?', 'Yes. Only Premium students of your school, class and batch can take tests made by teachers. Free students can take past papers and mocks from the Tests/Exams page.'], ['Can I use it on my phone?', 'Yes. Everything works on phones, and PDFs open in any PDF app.'], ['Is the payment refundable?', 'No. A payment is final once it goes through, so try the Free plan first.']]
-  } : {
-    eyebrow: 'Premium for students', title: 'Practise anywhere. Know where you stand.',
-    lead: 'Practice questions, DPPs, every handout and solved PDFs, mocks with the source and difficulty you choose, and your rank among every student who took the test.',
-    feats: [
-      ['pdf', 'Practice questions and DPPs', 'All practice questions from books and sheets, ready-made DPPs and the Own DPP Maker, with answer keys and full solutions.'],
-      ['target', 'Mocks your way', 'Chapter-wise and full-length mocks and your own tests with PYQ, practice or a mix, a difficulty slider and JEE Advanced Paper 1 and 2.'],
+      ['pdf', 'Practice questions and DPPs', 'All practice questions from books and sheets, ready-made DPPs and the Mix DPP Maker, with answer keys and full solutions.'],
+      ['target', 'Mocks your way', 'Chapter-wise and full-length mocks and your own tests with PYQs, practice questions or a mix, and a difficulty slider.'],
       ['phone', 'Every handout, offline', 'View all handwritten handouts and keep the PDFs on your phone to practise without the internet.'],
       ['print', 'Solved PDFs', 'Papers, chapters and DPPs as PDFs with worked solutions, ready to print.'],
-      ['trophy', 'Rank among all students', 'See where you stand among everyone who took the test, not just your school.'],
-      ['chart', 'Compare with the top', 'See the average and the top score of all students on every test you take.']
+      ['trophy', 'Your rank', 'See where you stand among everyone who took the test, with the average and the top score.'],
+      ['chat', 'I am with you', 'Ask about studies, stress, career or anything else, as often as you need. Ankit reads and answers.']
     ],
-    rows: [['All previous year questions with answers and solutions', 1, 1], ['Every test: past papers, chapter-wise and full-length mocks, must-solve tests (from PYQs)', 1, 1], ['Your own tests from previous year questions', 1, 1], ['Question-wise review and topic analysis', 1, 1], ['Rank in your school', 1, 1], ['PDFs of past papers and previous year questions, with answer key', 1, 1], ['First Class 11 and Class 12 handouts to view', 1, 1],
-      ['Practice questions from books and sheets, with solutions', 0, 1], ['DPPs and the Own DPP Maker, with PDFs', 0, 1], ['PDFs with worked solutions (papers, chapters, DPPs)', 0, 1], ['Other students’ solutions and comments under each question', 0, 1], ['Non-PYQ or Mix questions in any test (Free: PYQ only)', 0, 1], ['All handouts to view and download', 0, 1], ['Take your school\'s tests', 0, 1],
-      ['Rank among all students', 0, 1], ['Average and top score of all students', 0, 1]],
-    faq: [['Which PDFs are free?', 'Past papers and previous year questions, with the answer key. PDFs with worked solutions, practice questions, DPPs and handouts are part of Premium.'], ['I am on the Avanti list. Do I need to pay?', 'No. Students on the Avanti list get Premium free. Sign in with your Avanti ID.'], ['Can I use it on my phone?', 'Yes. Everything works on phones, and PDFs open in any PDF app.'], ['Is the payment refundable?', 'No. A payment is final once it goes through, so try the Free plan first.']]
-  };
-}
+    rows: [['All previous year questions with answers and solutions', 1, 1], ['Every test: past papers, mocks and your own tests (from PYQs)', 1, 1], ['Question-wise review and topic analysis', 1, 1], ['PDFs of past papers and previous year questions, with answer key', 1, 1], ['First Class 11 and Class 12 handouts to view', 1, 1], ['Learn, Textbook Solutions and Games', 1, 1],
+      ['I am with you: questions you can ask', '3', 'No limit'],
+      ['Practice questions (Non-PYQs) from books and sheets, with solutions', 0, 1], ['DPPs and the Mix DPP Maker with practice questions', 0, 1], ['PDFs of practice questions', 0, '50 questions a day'], ['PDFs with worked solutions (papers, chapters, DPPs)', 0, 1], ['Other learners’ solutions and comments under each question', 0, 1], ['Practice or mixed questions in any test (Free: PYQs only)', 0, 1], ['All handouts to view and download', 0, 1], ['Saved worksheets', 0, 1], ['Rank, average and top score', 0, 1]],
+    faq: [['How does the free week work?', 'Every new account can use all Premium features free for 7 days. No payment details are asked, and nothing is charged by itself: after the week your account is simply Free.'],
+      ['Which PDFs are free?', 'Past papers and previous year questions, with the answer key. PDFs with worked solutions, practice questions, DPPs and handouts are part of Premium.'],
+      ['Why is there a limit of 50 practice questions a day in PDFs?', 'So that you stay focused on solving and do not spend your time collecting PDFs. On the website you can practise as many questions as you like.'],
+      ['I have an Avanti ID. Do I need to pay?', 'No. Students on the Avanti list get Premium free. Sign in with your Avanti ID.'],
+      ['Can I use it on my phone?', 'Yes. Everything works on phones, and PDFs open in any PDF app.'], ['Is the payment refundable?', 'No. A payment is final once it goes through, so try the free week first.']]
+};
+const tick = v => h('td', { class: v ? 'mb-yes' : 'mb-no', 'aria-label': v ? (v === 1 ? 'Included' : null) : 'Not included', text: v === 1 ? '\u2713' : v || '\u2014' });
+const planTable = price => h('div', { class: 'pt-tw mb-tw' }, h('table', { class: 'mb-table' }, h('thead', {}, h('tr', {}, h('th', { text: '' }), h('th', { text: 'Free' }), h('th', { class: 'mb-prem' }, 'Premium', h('small', { text: '₹' + price + ' / year' })))),
+  h('tbody', {}, PLAN.rows.map(([t, f, pr]) => h('tr', { class: f ? null : 'mb-only' }, h('td', { text: t }), tick(f), tick(pr))))));
+const priceOf = () => Math.round((P().price_paise || 36500) / 100);
 async function pageMembership() {
   const p = P(), plan = AU().perm.plan;
   show(loading());
   const { data: pays } = await fresh(sb().from('payments').select('order_id,payment_id,amount_paise,status,created_at,paid_at').order('created_at', { ascending: false }).limit(20));
-  const teacher = p.role === 'teacher', price = Math.round((p.price_paise || (teacher ? 59900 : 29900)) / 100), perDay = (price / 365).toFixed(2).replace(/\.?0+$/, '');
-  const C = membershipContent(teacher);
-  const included = plan === 'staff' || p.is_avanti, active = plan === 'premium' && !p.is_avanti;
+  const price = priceOf(), perDay = (price / 365).toFixed(2).replace(/\.?0+$/, ''), C = PLAN;
+  const trial = p.plan_label === 'trial', included = plan === 'staff' || p.is_avanti, active = p.plan_label === 'premium';
   const daysLeft = active && p.premium_until ? Math.max(0, Math.ceil((Date.parse(p.premium_until) - Date.now()) / 864e5)) : 0;
   const msg = h('p', { class: 'pt-msg mb-msg', role: 'status' });
   const payBtn = () => h('button', { type: 'button', class: 'btn pt-gold mb-cta', onclick: e => pay(e.currentTarget, msg) }, active ? 'Renew for 1 more year · ₹' + price : 'Get Premium · ₹' + price);
   const trust = h('ul', { class: 'mb-trust' }, [['lock', 'Secure payment by Razorpay'], ['upi', 'UPI, cards, net banking'], ['bolt', 'Starts instantly'], ['cal', '1 year · no auto-renewal']].map(([i, t]) => h('li', {}, h('span', { html: MICON[i] }), t)).concat(h('li', {}, h('span', { html: MICON.lock }), h('a', { href: '/refund-policy', target: '_blank', rel: 'noopener', text: 'No refund once paid' }))));
   const heroText = included
-    ? [h('span', { class: 'mb-eyebrow', text: plan === 'staff' ? 'अंक-IT' : 'Avanti student' }), h('h1', { text: 'Premium is included for you' }),
+    ? [h('span', { class: 'mb-eyebrow', text: plan === 'staff' ? 'Avanti staff' : 'Avanti' }), h('h1', { text: 'Premium is included for you' }),
        h('p', { class: 'mb-lead', text: plan === 'staff' ? 'Your @avantifellows.org account has full access to everything. No payment is needed.' : 'Students on the Avanti list get Premium free. Everything below is already yours.' })]
     : active
       ? [h('span', { class: 'mb-eyebrow', text: C.eyebrow }), h('h1', { text: 'You are on Premium' }),
          h('p', { class: 'mb-lead', text: 'Active until ' + day(p.premium_until) + ' (' + daysLeft + ' day' + (daysLeft === 1 ? '' : 's') + ' left). Renewing adds one more year on top of the time you have left.' }), h('div', { class: 'mb-buy' }, payBtn(), msg)]
       : [h('span', { class: 'mb-eyebrow', text: C.eyebrow }), h('h1', { text: C.title }), h('p', { class: 'mb-lead', text: C.lead }),
+         h('p', { class: 'mb-week' }, h('b', { text: '7 days free to use all Premium features.' }), trial ? ' They are open for you until ' + day(p.trial_until) + '. If you like it, buy Premium: your year starts when you pay.' : ' Your free week is over. If you liked it, buy Premium.'),
          h('div', { class: 'mb-price' }, h('span', { class: 'mb-cur', text: '₹' }), h('strong', { text: price }), h('span', { class: 'mb-per' }, h('b', { text: 'for 1 year' }), h('small', { text: 'about ₹' + perDay + ' a day' }))),
          h('div', { class: 'mb-buy' }, payBtn(), msg)];
   const hero = h('section', { class: 'mb-hero' }, h('div', { class: 'mb-hero-text' }, heroText, included ? null : trust), h('div', { class: 'mb-hero-art', html: HERO_ART }));
   const feats = h('section', { class: 'mb-sec' }, h('h2', { class: 'mb-h2', text: included || active ? 'What you get with Premium' : 'Everything you get with Premium' }),
     h('div', { class: 'mb-feats' }, C.feats.map(([i, t, d]) => h('article', { class: 'mb-feat' }, h('span', { class: 'mb-ic', html: MICON[i] }), h('h3', { text: t }), h('p', { text: d })))));
-  const tick = v => h('td', { class: v ? 'mb-yes' : 'mb-no', 'aria-label': v ? 'Included' : 'Not included', text: v ? '✓' : '—' });
-  const compare = h('section', { class: 'mb-sec' }, h('h2', { class: 'mb-h2', text: 'Free and Premium, side by side' }),
-    h('div', { class: 'pt-tw mb-tw' }, h('table', { class: 'mb-table' }, h('thead', {}, h('tr', {}, h('th', { text: '' }), h('th', { text: 'Free' }), h('th', { class: 'mb-prem' }, 'Premium', h('small', { text: '₹' + price + ' / year' })))),
-      h('tbody', {}, C.rows.map(([t, f, pr]) => h('tr', { class: f ? null : 'mb-only' }, h('td', { text: t }), tick(f), tick(pr)))))));
+  const compare = h('section', { class: 'mb-sec' }, h('h2', { class: 'mb-h2', text: 'Free and Premium, side by side' }), planTable(price));
   const steps = h('section', { class: 'mb-sec mb-steps' }, [['1', 'Pay with UPI or card', 'Razorpay opens. Pay ₹' + price + ' with GPay, PhonePe, Paytm, a card or net banking.'], ['2', 'Premium starts at once', 'The server checks the payment and switches your account to Premium in seconds.'], ['3', 'Use it for a full year', 'Valid for 365 days. It does not renew by itself, and no card details are saved.']]
     .map(([n, t, d]) => h('div', { class: 'mb-step' }, h('span', { class: 'mb-n', text: n }), h('div', {}, h('h3', { text: t }), h('p', { text: d })))));
   const faq = h('section', { class: 'mb-sec' }, h('h2', { class: 'mb-h2', text: 'Questions' }), h('div', { class: 'pt-faq' },
     C.faq.concat([['Will it renew automatically?', 'No. Premium lasts one year from the day you pay. Renew whenever you want; extra time is added on top.'],
       ['Money was taken but I am still on Free.', 'Wait two minutes and refresh the page. If it is still Free, write to us from Contact Us with the payment ID shown below in Payment history.']])
       .map(([q, a]) => h('details', {}, h('summary', { text: q }), h('p', { text: a })))));
-  const band = included || active ? null : h('section', { class: 'mb-band' }, h('div', {}, h('h2', { text: teacher ? 'Ready for a better teaching year?' : 'Ready to practise smarter?' }), h('p', { text: '₹' + price + ' for a full year · about ₹' + perDay + ' a day' })), payBtn());
+  const band = included || active ? null : h('section', { class: 'mb-band' }, h('div', {}, h('h2', { text: 'Ready to practise smarter?' }), h('p', { text: '₹' + price + ' for a full year · about ₹' + perDay + ' a day' })), payBtn());
   const hist = (pays || []).length ? h('section', { class: 'mb-sec' }, h('h2', { class: 'mb-h2', text: 'Payment history' }), h('div', { class: 'pt-tw' }, h('table', { class: 'pt-t' }, h('thead', {}, h('tr', {}, ['Date', 'Amount', 'Status', 'Payment ID'].map(t => h('th', { text: t })))),
     h('tbody', {}, pays.map(x => h('tr', {}, h('td', { text: when(x.created_at) }), h('td', { text: '₹' + num(x.amount_paise / 100, 2) }), h('td', {}, badge({ paid: 'Paid', failed: 'Failed', created: 'Not completed' }[x.status], { paid: 'ok', failed: 'bad' }[x.status])), h('td', { class: 'pt-mono', text: x.payment_id || '—' }))))))) : null;
   show(h('div', { class: 'mb' }, hero, feats, included ? null : compare, included ? null : steps, faq, band, hist));
@@ -677,7 +455,7 @@ function shareReady(blob, fileName, title) {
     [{ text: 'Done', pri: false, onclick: () => { setTimeout(() => URL.revokeObjectURL(url), 120000); } }]);
 }
 async function pageWorksheets() {
-  if (!can('worksheets')) return nope('Saved worksheets are for Premium teachers', 'Upgrade to keep question lists as worksheets and reuse them in tests.');
+  if (!can('worksheets')) return nope('Saved sheets are part of Premium', 'Keep question lists and sheets here and download them whenever you need them.');
   show(head('Saved worksheets', 'Question lists you kept from the Question Bank or the test maker.'), loading());
   const list = await myWorksheets();
   const rename = async w => { const t = await promptBox('Rename worksheet', 'Title', w.title); if (!t) return; const { error } = await sb().from('worksheets').update({ title: t, updated_at: new Date().toISOString() }).eq('id', w.id); if (error) toast('Could not rename: ' + error.message); else pageWorksheets(); };
@@ -701,7 +479,7 @@ async function pageWorksheets() {
   show(head('Saved worksheets', list.length + ' worksheet' + (list.length === 1 ? '' : 's') + ' · question lists you kept from the Question Bank or the test maker'), body);
 }
 async function saveWorksheet(ids, name) {
-  if (!can('worksheets')) { toast('Saved worksheets are for Premium teachers.'); return; }
+  if (!can('worksheets')) { toast('Saved sheets are part of Premium.'); return; }
   let list = []; try { list = await myWorksheets(); } catch (e) { /* save as new */ }
   const title = h('input', { type: 'text', class: 'pt-in', value: name || 'Worksheet', maxlength: 200 });
   const pick = h('select', { class: 'pt-in' }, h('option', { value: '', text: 'A new worksheet' }), list.map(w => h('option', { value: w.id, text: 'Add to: ' + w.title + ' (' + w.question_ids.length + ')' })));
@@ -726,7 +504,7 @@ async function saveWorksheet(ids, name) {
 }
 /* Edit a saved worksheet: title, order of questions, remove questions, add questions by ID */
 async function pageWsEdit(id) {
-  if (!can('worksheets')) return nope('Saved worksheets are for Premium teachers', 'Upgrade to keep question lists as worksheets and reuse them in tests.');
+  if (!can('worksheets')) return nope('Saved sheets are part of Premium', 'Keep question lists and sheets here and download them whenever you need them.');
   show(head('Edit worksheet', ''), loading());
   const { data: w, error } = await fresh(sb().from('worksheets').select('id,title,question_ids,updated_at').eq('id', id).maybeSingle());
   if (error) throw new Error(error.message);
@@ -786,7 +564,7 @@ async function pageWsEdit(id) {
 }
 let PREFILL = null;
 function createTestFrom(ids, name) {
-  if (!can('createTests')) { toast('Creating tests needs a Premium teacher membership.'); return; }
+  if (!can('isAdmin')) { toast('Only the admin makes tests for everybody. Use Tests/Exams to make a test for yourself.'); return; }
   PREFILL = { ids: ids.slice(), title: name || '' };
   if (location.hash === '#/create') route(); else location.hash = '#/create';
 }
@@ -852,16 +630,40 @@ const syNb = (q, x) => { const nb = q.nb || '', own = q.s === 'P' && (NCERT_X.ha
 const syCh = (q, x) => syNb(q, x).split('.')[0] || q.cc;
 const syTp = (q, x) => { const [c, k] = syNb(q, x).split('.'), v = k && CHN.get(c); return (v && v.t && v.t[k - 1]) || q.tp || ''; };
 function snap(q, x) { const cc = syCh(q, x), ch = CHN.get(cc); return { id: q.i, type: q.t, q: q.q, o: q.o || [], a: q.a, ch: cc, chn: ch ? ch.n : cc, tp: syTp(q, x), f: q.f && q.f.svg ? { svg: q.f.svg } : null, d: q.d, src: q.s === 'P' ? (q.e === 'Main' ? 'JEE Main' : q.e === 'Adv' ? 'JEE Advanced' : q.e) + (q.y ? ' ' + q.y : '') : 'Practice' }; }
+/* Chapter multi-select for the test question picker (nothing ticked = all chapters) */
+function chapterMulti(chs, set, onChange) {
+  const label = h('span', { class: 'pt-combo-txt', text: 'All chapters' });
+  const btn = h('button', { type: 'button', class: 'pt-in pt-combo-btn', 'aria-haspopup': 'true', 'aria-expanded': 'false', 'aria-label': 'Chapters' }, label, h('span', { class: 'pt-caret', 'aria-hidden': 'true', text: '▾' }));
+  const find = h('input', { type: 'search', class: 'pt-in pt-combo-find', placeholder: 'Search chapters…', 'aria-label': 'Search chapters', autocomplete: 'off' });
+  const listEl = h('div', { class: 'pt-multi-list' }), pop = h('div', { class: 'pt-combo-pop', hidden: true }, find, listEl);
+  const byC = new Map(chs.map(x => [x.c, x])), no = c => String(c).replace(/^\d+N(\d+)$/, 'Ch $1 ·');   /* NCERT chapters by their number in the book */
+  const sync = () => { label.textContent = !set.size ? 'All chapters' : set.size === 1 ? (byC.get([...set][0]) ? no([...set][0]) + ' ' + byC.get([...set][0]).n : [...set][0]) : set.size + ' chapters selected'; };
+  const draw = () => {
+    const t = find.value.trim().toLowerCase(); listEl.textContent = '';
+    listEl.append(h('label', { class: 'pt-multi-opt pt-multi-all' }, h('input', { type: 'radio', name: 'chall', checked: !set.size, onchange: () => { set.clear(); sync(); draw(); onChange(); } }), h('span', { text: 'All chapters' })));
+    [11, 12].forEach(c => { const rows = chs.filter(x => +x.cl === c && (!t || (x.c + ' ' + x.n).toLowerCase().includes(t))); if (!rows.length) return;
+      listEl.append(h('p', { class: 'pt-multi-grp', text: 'Class ' + c }));
+      rows.forEach(x => listEl.append(h('label', { class: 'pt-multi-opt' }, h('input', { type: 'checkbox', checked: set.has(x.c), onchange: e => { if (e.target.checked) set.add(x.c); else set.delete(x.c); sync(); draw(); onChange(); } }), h('span', { text: no(x.c) + ' ' + x.n })))); });
+  };
+  const outside = e => { if (!wrap.contains(e.target)) close(); };
+  function open() { if (!pop.hidden) return; pop.hidden = false; btn.setAttribute('aria-expanded', 'true'); find.value = ''; draw(); setTimeout(() => find.focus(), 0); document.addEventListener('mousedown', outside, true); }
+  function close() { pop.hidden = true; btn.setAttribute('aria-expanded', 'false'); document.removeEventListener('mousedown', outside, true); }
+  btn.addEventListener('click', () => (pop.hidden ? open() : close()));
+  find.addEventListener('input', draw);
+  find.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); close(); btn.focus(); } });
+  const wrap = h('div', { class: 'pt-combo pt-chpick' }, btn, pop); sync();
+  return wrap;
+}
 async function pageCreate(arg, r) {
-  if (!can('createTests')) return nope('Creating tests is for teachers', 'Sign in as a teacher to create tests.');
+  if (!can('isAdmin')) { location.replace('#/modes/custom'); return; }
   show(head(r === 'edit' ? 'Edit test' : 'Create Test', 'Loading the question bank…'), loading('Loading the question bank…'));
   const B = await fresh(TE().bank()); CHN = B.chapters;
   const all = B.qs.filter(gradable);
-  const S = { title: '', mins: 60, pos: 4, neg: 1, cls: new Set(), streams: new Set(), school: '', active: true, sel: [], id: null, locked: false };
+  const S = { title: '', mins: 60, pos: 4, neg: 1, active: true, sel: [], id: null, locked: false };
   if (r === 'edit') {
     const { data: t, error } = await fresh(sb().from('tests').select('*').eq('id', arg).maybeSingle());
     if (error || !t) { show(errorBox(error ? error.message : 'Test not found.', null)); return; }
-    Object.assign(S, { id: t.id, code: t.code, title: t.title, mins: t.duration_min, pos: +t.marks_correct, neg: +t.marks_wrong, cls: new Set(t.target_classes || []), streams: new Set(t.target_streams || []), school: t.school || '', schoolList: [t.school].concat(t.schools || []).filter(Boolean), active: t.is_active, sel: t.questions });
+    Object.assign(S, { id: t.id, code: t.code, title: t.title, mins: t.duration_min, pos: +t.marks_correct, neg: +t.marks_wrong, active: t.is_active, sel: t.questions });
     const { data: mt } = await sb().rpc('my_tests'); const me = (mt || []).find(x => x.id === t.id); S.locked = !!(me && (me.submitted > 0 || me.in_progress > 0));   /* answers are kept by position: never change the questions while a student is writing it */
   } else if (PREFILL) {
     const pre = PREFILL.ids.map(i => B.byId.get(i)).filter(gradable); await fresh(fillQs(pre));
@@ -874,10 +676,6 @@ async function pageCreate(arg, r) {
   const inp = (id, type, val, attrs) => h('input', Object.assign({ id, type, class: 'pt-in', value: val }, attrs || {}));
   const fTitle = inp('ctTitle', 'text', S.title, { maxlength: 200, placeholder: 'e.g. Quadratic Equations · Weekly test 3', required: true });
   const fMins = inp('ctMins', 'number', S.mins, { min: 1, max: 600 }), fPos = inp('ctPos', 'number', S.pos, { min: 0.5, max: 100, step: 'any' }), fNeg = inp('ctNeg', 'number', S.neg, { min: 0, max: 100, step: 'any' });
-  const mkSel = (id, first, list, val) => { const s = h('select', { id, class: 'pt-in' }, h('option', { value: '', text: first }), list.map(x => h('option', { value: x, text: x }))); s.value = val; return s; };
-  const chipSet = (id, list, set) => { const box = h('div', { class: 'chips', id, role: 'group' }); const draw = () => { box.textContent = ''; list.forEach(v => box.append(h('button', { type: 'button', class: 'chip', 'aria-pressed': String(set.has(v)), text: id === 'ctCls' && v !== 'Dropper' ? 'Class ' + v : v, onclick: () => { set.has(v) ? set.delete(v) : set.add(v); draw(); } }))); }; draw(); return box; };
-  const fCls = chipSet('ctCls', CLASSES, S.cls), fStr = chipSet('ctStr', STREAMS, S.streams);
-  const fSchool = can('isAdmin') ? schoolMulti('ctSchool', S.schoolList) : (() => { const nw = isNotWorking(P().school); const d = h('div', { class: 'pt-ro', id: 'ctSchool', text: nw ? 'Any student with the test link (you are not at a school)' : (P().school || '—') }); d.value = () => (nw ? null : P().school); return d; })();
   const fAct = h('input', { type: 'checkbox', id: 'ctAct', role: 'switch' }); fAct.checked = S.active;
   const fld = (label, el, hint) => h(el.focusId ? 'div' : 'label', { class: 'pt-fld', for: el.focusId ? null : el.id }, h('span', { text: label }), el, hint ? h('small', { text: hint }) : null);
   const msg = h('p', { class: 'pt-msg', role: 'status' });
@@ -901,7 +699,7 @@ async function pageCreate(arg, r) {
       h('button', { type: 'button', 'aria-pressed': String(F.src === k), text: t, onclick: async () => { const was = fx(); F.src = k; if (fx() !== was) { F.chs.clear(); F.tp = ''; } F.page = 0; F.paper = ''; if (k === 'ws' && !wsList) { wsList = await myWorksheets().catch(() => []); } drawFilters(); drawResults(); } })));
     filt.append(seg);
     if (F.src === 'ws') {
-      const s = h('select', { class: 'pt-in', 'aria-label': 'Worksheet', onchange: e => { F.ws = e.target.value; F.page = 0; drawResults(); } }, h('option', { value: '', text: (wsList || []).length ? 'Choose a saved worksheet…' : 'No saved worksheets yet' }), (wsList || []).map(w => h('option', { value: w.id, text: w.title + ' (' + w.question_ids.length + ')' })));
+      const s = h('select', { class: 'pt-in', 'aria-label': 'Worksheet', onchange: e => { F.ws = e.target.value; F.page = 0; drawResults(); } }, h('option', { value: '', text: (wsList || []).length ? 'Choose a saved sheet…' : 'No saved sheets yet' }), (wsList || []).map(w => h('option', { value: w.id, text: w.title + ' (' + w.question_ids.length + ')' })));
       s.value = F.ws; filt.append(s); return;
     }
     const have = new Set(all.filter(x => fx() === '-' || x.e === F.exam).map(fc)), chs = [...CHN.values()].filter(c => have.has(c.c)).sort((a, b) => a.cl - b.cl || a.o - b.o);
@@ -974,7 +772,7 @@ async function pageCreate(arg, r) {
     mathIn(results);
   }
   async function add(qs, pick) {   /* pick = how many random ones: a BONUS question (faulty, dropped by its exam) is never picked at random */
-    if (S.locked) { toast('Students have submitted this test, so its questions cannot change.'); return; }
+    if (S.locked) { toast('This test has been taken already, so its questions cannot change.'); return; }
     try { await fillQs(qs, { paper: paperSlug(qs) }); } catch (e) { toast('Could not load the questions. Check your connection and try again.'); return; }
     const have = selIds(); let n = 0;
     qs.forEach(q => { if (pick && (n >= pick || /^BONUS$/i.test(String(q.a || '').trim()))) return; if (!have.has(q.i) && S.sel.length < 200) { S.sel.push(snap(q)); have.add(q.i); n++; } });
@@ -998,49 +796,31 @@ async function pageCreate(arg, r) {
   async function save() {
     msg.className = 'pt-msg'; msg.textContent = '';
     const row = { title: fTitle.value.trim(), duration_min: parseInt(fMins.value, 10), marks_correct: parseFloat(fPos.value), marks_wrong: parseFloat(fNeg.value) || 0,
-      target_classes: [...S.cls], target_streams: [...S.streams], school: fSchool.multi ? (fSchool.values()[0] || null) : (fSchool.value() || null), schools: fSchool.multi && fSchool.values().length > 1 ? fSchool.values().slice(1) : null, is_active: fAct.checked, questions: S.sel.map(q => ({ id: q.id, type: q.type, q: q.q, o: q.o, a: q.a, ch: q.ch, chn: q.chn, tp: q.tp, f: q.f || null })) };
-    const bad = !row.title ? 'Give the test a title.' : !S.cls.size ? 'Choose the class (or classes) that should take this test.' : !S.streams.size ? 'Choose the stream (or streams) that should take this test.' : !(row.duration_min >= 1 && row.duration_min <= 600) ? 'Duration must be 1 to 600 minutes.' : !(row.marks_correct > 0) ? 'Marks for a correct answer must be more than 0.' : row.marks_wrong < 0 ? 'Negative marks cannot be below 0.' : !S.sel.length ? 'Add at least one question.' : '';
+      audience: 'all', is_active: fAct.checked, questions: S.sel.map(q => ({ id: q.id, type: q.type, q: q.q, o: q.o, a: q.a, ch: q.ch, chn: q.chn, tp: q.tp, f: q.f || null })) };
+    const bad = !row.title ? 'Give the test a title.' : !(row.duration_min >= 1 && row.duration_min <= 600) ? 'Duration must be 1 to 600 minutes.' : !(row.marks_correct > 0) ? 'Marks for a correct answer must be more than 0.' : row.marks_wrong < 0 ? 'Negative marks cannot be below 0.' : !S.sel.length ? 'Add at least one question.' : '';
     if (bad) { const st = /questions?\.$|^Add at least/.test(bad) ? 2 : 1; if (st === 1) { m1.textContent = bad; m1.className = 'pt-msg bad'; } else { toast(bad); } goStep(st); return; }
     if (S.locked) { delete row.questions; delete row.marks_correct; delete row.marks_wrong; }
-    if (!S.id && !row.schools) delete row.schools;   /* a new single-school test does not need the column (older databases lack it) */
     saveBtn.disabled = true; saveBtn.textContent = 'Saving…';
     const q = S.id ? sb().from('tests').update(row).eq('id', S.id).select('id,code').single() : sb().from('tests').insert(row).select('id,code').single();
-    let { data, error } = await q;
-    if (error && row.schools && /schools/i.test(error.message || '')) {
-      /* the database has not been updated for several schools yet: make one test per school instead */
-      const all = [row.school].concat(row.schools);
-      const r2 = await sb().from('tests').insert(all.map(sc => Object.assign({}, row, { school: sc, schools: null }))).select('id,code,school');
-      saveBtn.disabled = false; saveBtn.textContent = 'Save test';
-      if (r2.error) { msg.textContent = 'Could not save: ' + r2.error.message; msg.classList.add('bad'); return; }
-      saveBtn.disabled = true; saveBtn.textContent = 'Saved';
-      modal(r2.data.length + ' tests saved', h('div', {}, h('p', { text: 'The database is not yet set up for one link across several schools (the admin needs to run the updated supabase/schema.sql once), so one test was made for each school. Share the matching link with each school.' }),
-        h('div', { class: 'pt-multilinks' }, r2.data.map(d => h('div', { class: 'pt-link' }, h('b', { text: d.school }), h('code', { text: testLink(d.code) }))))),
-        [{ text: 'My Tests', onclick: () => { location.hash = '#/my-tests'; } }, { text: 'Copy all links', pri: true, onclick: () => { copy(r2.data.map(d => d.school + '\n' + testLink(d.code)).join('\n\n'), 'Links copied'); return false; } }]);
-      return;
-    }
+    const { data, error } = await q;
     saveBtn.disabled = false; saveBtn.textContent = S.id ? 'Save changes' : 'Save test';
     if (error) { msg.textContent = 'Could not save: ' + error.message; msg.classList.add('bad'); return; }
     S.id = data.id; S.code = data.code;
-    const url = testLink(data.code);
-    modal('Test saved', h('div', {}, h('p', { text: 'Share this link with your students. They sign in, then take the test.' }), h('div', { class: 'pt-link' }, h('code', { text: url }))),
-      [{ text: 'My Tests', onclick: () => { location.hash = '#/my-tests'; } }, { text: 'Copy link', pri: true, onclick: () => { copy(url, 'Link copied'); return false; } }]);
+    toast(row.is_active ? 'Saved. Everybody now sees this test in Tests/Exams and on the dashboard.' : 'Saved. Switch it on when it should be shown.'); location.hash = '#/my-tests';
   }
   const saveBtn = h('button', { type: 'button', class: 'btn pri', text: S.id ? 'Save changes' : 'Save test', onclick: save });
   fPos.addEventListener('input', () => { drawSel(); drawFoot(); }); fMins.addEventListener('input', drawFoot);
   /* three steps: 1 details, 2 add questions, 3 review and save */
   let step = 1;
   const m1 = h('p', { class: 'pt-msg', role: 'alert' });
-  const check1 = () => !fTitle.value.trim() ? 'Give the test a title.' : !S.cls.size ? 'Choose the class (or classes) that should take this test.' : !S.streams.size ? 'Choose the stream (or streams) that should take this test.'
+  const check1 = () => !fTitle.value.trim() ? 'Give the test a title.'
     : !(parseInt(fMins.value, 10) >= 1 && parseInt(fMins.value, 10) <= 600) ? 'Duration must be 1 to 600 minutes.' : !(parseFloat(fPos.value) > 0) ? 'Marks for a correct answer must be more than 0.' : (parseFloat(fNeg.value) || 0) < 0 ? 'Negative marks cannot be below 0.' : '';
   const sec1 = h('div', { class: 'pt-step pt-s1' },
-    card(h('h2', { text: 'Who is this test for?' }),
-      fld('Test title', fTitle),
-      h('div', { class: 'pt-fld' }, h('span', {}, 'Class', h('b', { class: 'pt-req', text: ' *' })), fCls), h('div', { class: 'pt-fld' }, h('span', {}, 'Stream', h('b', { class: 'pt-req', text: ' *' })), fStr),
-      fld('School', fSchool, can('isAdmin') ? 'Tick one or more schools: one test, one link, open to all the schools you tick. Leave it on All schools for a test that every school can take.' : 'Only students of your school, in the classes and streams chosen above, can see and take this test.')),
+    card(h('h2', { text: 'The test' }), fld('Test title', fTitle), h('p', { class: 'pt-hint', text: 'A test you make here is for everybody: it stands in a highlighted box in Tests/Exams and on the dashboard of every account.' })),
     h('div', { class: 'pt-s1-right' }, card(h('h2', { text: 'Time and marking' }),
       h('div', { class: 'pt-row3' }, fld('Duration (minutes)', fMins), fld('Marks if correct', fPos), fld('Negative marks', fNeg, 'For a wrong MCQ answer')),
-      h('label', { class: 'pt-switch', for: 'ctAct' }, fAct, h('span', { text: 'Active: students can open the test now' })),
-      S.locked ? h('p', { class: 'pt-note', text: 'Students have already submitted this test, so the questions and marks are locked. You can still change the title, class, school and on/off.' }) : null, m1)));
+      h('label', { class: 'pt-switch', for: 'ctAct' }, fAct, h('span', { text: 'Active: everybody sees the test and can take it now' })),
+      S.locked ? h('p', { class: 'pt-note', text: 'This test has been taken already, so the questions and marks are locked. You can still change the title, the time and on/off.' }) : null, m1)));
   const sec2 = h('div', { class: 'pt-step pt-q2' },
     h('aside', { class: 'pt-q2-side' }, card(h('h2', { text: 'Find questions' }), filt)),
     h('div', { class: 'pt-q2-main' }, card(h('h2', { text: 'Add questions' }), h('p', { class: 'pt-hint', text: 'Tap Add on a question. Only MCQ, MSQ and numerical questions with an answer key can be used.' }), resHead, results, pager)));
@@ -1054,7 +834,7 @@ async function pageCreate(arg, r) {
   function drawSum() {
     const box = document.getElementById('ctSum'); if (!box) return; const pos = parseFloat(fPos.value) || 0, neg = parseFloat(fNeg.value) || 0;
     box.textContent = '';
-    [['Title', fTitle.value.trim() || '—'], ['For', [...S.cls].map(c => c === 'Dropper' ? c : 'Class ' + c).join(', ') + (S.streams.size ? ' · ' + [...S.streams].join(', ') : '') + (fSchool.multi ? ' · ' + (fSchool.values().length ? (fSchool.values().length === 1 ? fSchool.values()[0] : fSchool.values().length + ' schools') : 'all schools') : '') || '—'],
+    [['Title', fTitle.value.trim() || '—'], ['For', 'Everybody'],
       ['Time', (fMins.value || '—') + ' minutes'], ['Marking', '+' + num(pos, 2) + ' correct · −' + num(neg, 2) + ' wrong'], ['Questions', S.sel.length + ' · ' + num(S.sel.length * pos, 1) + ' marks in total']]
       .forEach(([k, v]) => box.append(h('div', { class: 'pt-sumrow' }, h('span', { class: 'pt-hint', text: k }), h('b', { text: v }))));
   }
@@ -1079,7 +859,7 @@ async function pageCreate(arg, r) {
     try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { /* older browser */ }
   }
   const wiz = h('div', { class: 'pt-wizard' }, stepper, sec1, sec2, sec3, foot);
-  show(head(S.id ? 'Edit test' : 'Create Test', S.id ? 'Link: ' + testLink(S.code) : 'Three quick steps: details, questions, review. Then share the link.', link('#/my-tests', 'My Tests', 'btn')),
+  show(head(S.id ? 'Edit test' : 'Create Test', 'Three quick steps: details, questions, review.', link('#/my-tests', 'Tests for everybody', 'btn')),
     wiz);
   /* the bar is fixed to the bottom of the screen and lined up with the page block (sticky can fail inside scrolling parents) */
   let ro = null;   /* stopped when the page is left (it was never disconnected: one more observer on every visit) */
@@ -1088,16 +868,16 @@ async function pageCreate(arg, r) {
   drawFilters(); drawSel(); goStep(1); alignFoot();
 }
 
-/* ---------- My Tests ---------- */
+/* ---------- Admin: the tests for everybody ---------- */
 async function pageMyTests() {
-  if (!can('createTests')) return nope('My Tests is for teachers', 'Sign in as a teacher to create tests.');
-  show(head('School Tests & Results', ''), loading());
+  if (!can('isAdmin')) { location.replace('#/modes'); return; }
+  show(head('Tests for everybody', ''), loading());
   const list = await rpc('my_tests');
-  const top = head('School Tests & Results', list.length ? list.length + ' test' + (list.length === 1 ? '' : 's') : '', link('#/create', '+ Create Test', 'btn pri'));
-  if (!list.length) { show(top, card(empty('No tests yet', 'Create your first test from the Question Bank, DPPs or PYQs.', link('#/create', 'Create Test', 'btn pri')))); return; }
-  const toggle = async t => { const { error } = await sb().from('tests').update({ is_active: !t.is_active }).eq('id', t.id); if (error) toast('Could not change: ' + error.message); else { toast(t.is_active ? 'Test deactivated: students cannot start it.' : 'Test activated.'); pageMyTests(); } };
+  const top = head('Tests for everybody', list.length ? list.length + ' test' + (list.length === 1 ? '' : 's') : '', link('#/create', '+ Create Test', 'btn pri'));
+  if (!list.length) { show(top, card(empty('No tests yet', 'A test you make here is shown to every account, in Tests/Exams and on the dashboard.', link('#/create', 'Create Test', 'btn pri')))); return; }
+  const toggle = async t => { const { error } = await sb().from('tests').update({ is_active: !t.is_active }).eq('id', t.id); if (error) toast('Could not change: ' + error.message); else { toast(t.is_active ? 'Test switched off: nobody sees it now.' : 'Test activated.'); pageMyTests(); } };
   const del = async t => {
-    if (!await confirmBox('Delete "' + t.title + '"?', 'The test, its link and ' + (t.submitted ? 'all ' + t.submitted + ' student results' : 'any results') + ' will be deleted for good. Export the CSV first if you need it.', 'Delete', true)) return;
+    if (!await confirmBox('Delete "' + t.title + '"?', 'The test, its link and ' + (t.submitted ? 'all ' + t.submitted + ' results' : 'any results') + ' will be deleted for good. Export the CSV first if you need it.', 'Delete', true)) return;
     const { error } = await sb().from('tests').delete().eq('id', t.id); if (error) toast('Could not delete: ' + error.message); else { toast('Test deleted'); pageMyTests(); }
   };
   const preview = async t => { const { data, error } = await sb().from('tests').select('title,questions').eq('id', t.id).single(); if (error) { toast(error.message); return; } previewQs(data.title, data.questions, true); };
@@ -1106,8 +886,7 @@ async function pageMyTests() {
   const idsOf = async t => { const { data, error } = await sb().from('tests').select('questions').eq('id', t.id).single(); if (error) { toast(error.message); return null; } const qs = data.questions || [], pos = +t.marks_correct || 0; const nSec = {}; t._max = qs.reduce((a, q) => { const m = q.m || {}, c = q.mc != null && q.mc !== '' ? +q.mc : m.c != null ? +m.c : pos, k = q.sec || ''; if (+m.max) { nSec[k] = (nSec[k] || 0) + 1; if (nSec[k] > +m.max) return a; } return a + c; }, 0); /* the real maximum: every question's own marks; "any 5 of 10" counts 5 */ return qs.map(q => q.id).filter(Boolean); };
   /* the line under the title of an exported test: questions, time, marks, +/- marking and the date it was created */
   const infoOf = t => { const n = +t.n_questions || 0, pos = +t.marks_correct || 0, neg = +t.marks_wrong || 0, mx = t._max != null ? t._max : n * pos; /* the test's own maximum (every question's own marks, set by idsOf), not questions x the default marks */ return ['Questions: ' + n, 'Time: ' + t.duration_min + ' min', 'Maximum marks: ' + num(mx, 2), 'Marking: +' + num(pos, 2) + ' / \u2212' + num(neg, 2), 'Date: ' + day(t.created_at)]; };
-  /* under the title: class, batch and school, e.g. "11 · JEE · All schools" */
-  const subOf = t => [(t.target_classes || []).join(', '), (t.target_streams || []).join(', '), [t.school].concat(t.schools || []).filter(Boolean).join(', ') || 'All schools'].filter(Boolean).join(' \u00b7 ');
+  const subOf = () => '';
   /* "Solutions / explanations" (the same switch as the past-paper menu): adds the answer key and the full solutions to the export */
   const xo = () => ppOpts(), xl = () => ppLabel('Test paper');
   const exp = (t, kind) => async () => { const ids = await idsOf(t); if (ids) TE().exportIds(ids, t.title, kind, xl(), infoOf(t), subOf(t), xo()); };
@@ -1121,18 +900,15 @@ async function pageMyTests() {
       can('share') ? { icon: IC.share, text: 'Share PDF…', sub: 'WhatsApp, email or your phone’s apps', onclick: async () => { const ids = await idsOf(t); if (ids) shareWorksheet({ title: t.title, question_ids: ids, label: xl(), info: infoOf(t), subLine: subOf(t), opts: xo() }); } } : null]) },
     h('span', { html: IC.down }), 'Export', h('span', { class: 'pt-caret', 'aria-hidden': 'true', text: '▾' })) : null;
   const moreBtn = t => h('button', { type: 'button', class: 'btn pt-iconbtn pt-ctmore', title: 'More', 'aria-label': 'More actions for ' + t.title, 'aria-haspopup': 'menu', 'aria-expanded': 'false', html: IC.more,
-    onclick: e => dropMenu(e.currentTarget, t.mine === false ? [{ icon: IC.eye, text: 'Preview', onclick: () => preview(t) }]
-      : [{ icon: IC.eye, text: 'Preview', onclick: () => preview(t) }, { icon: IC.edit, text: 'Edit', onclick: () => { location.hash = '#/edit/' + t.id; } }, { icon: IC.rename, text: 'Rename', onclick: () => rename(t) },
-         { icon: IC.power, text: t.is_active ? 'Deactivate' : 'Activate', red: t.is_active, good: !t.is_active, sub: t.is_active ? 'Students cannot start it' : 'Students can start it', onclick: () => toggle(t) }, '-', { icon: IC.del, text: 'Delete', bad: true, onclick: () => del(t) }]) });
+    onclick: e => dropMenu(e.currentTarget, [{ icon: IC.eye, text: 'Preview', onclick: () => preview(t) }, { icon: IC.edit, text: 'Edit', onclick: () => { location.hash = '#/edit/' + t.id; } }, { icon: IC.rename, text: 'Rename', onclick: () => rename(t) },
+         { icon: IC.power, text: t.is_active ? 'Deactivate' : 'Activate', red: t.is_active, good: !t.is_active, sub: t.is_active ? 'Nobody sees it any more' : 'Everybody can take it', onclick: () => toggle(t) }, '-', { icon: IC.del, text: 'Delete', bad: true, onclick: () => del(t) }]) });
   show(top, h('div', { class: 'pt-cards' }, list.map(t => card(
     h('div', { class: 'pt-ct pt-cthead' }, h('div', { class: 'pt-tt' }, h('h3', { text: t.title }), t.is_active ? badge('Active', 'ok') : badge('Inactive', 'mute')), moreBtn(t)),
-    t.mine === false ? h('p', { class: 'pt-meta' }, 'By ', h('b', { text: t.owner_name || 'Teacher' }), ' · ' + ([t.school].concat(t.schools || []).filter(Boolean).join(', ') || 'All schools')) : null,
-    h('p', { class: 'pt-meta', text: [t.n_questions + ' questions', t.duration_min + ' min', '+' + num(t.marks_correct, 2) + ' / −' + num(t.marks_wrong, 2), 'Class ' + (t.target_classes || []).join(', '), (t.target_streams || []).join(', '), [t.school].concat(t.schools || []).filter(Boolean).join(', ') || 'All schools'].join(' · ') }),
+    h('p', { class: 'pt-meta', text: [t.n_questions + ' questions', t.duration_min + ' min', '+' + num(t.marks_correct, 2) + ' / −' + num(t.marks_wrong, 2)].join(' · ') }),
     h('p', { class: 'pt-meta' }, h('b', { text: t.submitted }), ' submitted', t.in_progress ? ' · ' + t.in_progress + ' writing now' : '', ' · created ' + day(t.created_at)),
-    h('button', { type: 'button', class: 'pt-link pt-linkcopy', title: 'Tap to copy the link', 'aria-label': 'Copy the test link', onclick: () => copy(testLink(t.code), 'Link copied') }, h('code', { text: testLink(t.code) })),
     h('div', { class: 'pt-actions pt-tact' },
       link('#/results/' + t.id, 'Results', 'btn'),
-      t.mine === false ? null : exportBtn(t))))));
+      exportBtn(t))))));
 }
 
 /* ---------- My Performance: every account takes past papers for itself ---------- */
@@ -1195,7 +971,7 @@ const paperMarks = (exam, year, paper, sc) => {
   if (exam === 'JEE Advanced' && (y === 2014 || (y === 2013 && /Paper.?2/i.test(p)))) return /Paper.?1/i.test(p) ? m(3) : m(3, 1);
   return markText(sc);
 };
-/* a question as it is stored inside a test (the answer key stays on the server; students never get ids or keys) */
+/* a question as it is stored inside a test (the answer key stays on the server; the browser never gets ids or keys during a test) */
 /* JEE Advanced 2026 sections (used for every paper): 1 single correct, 2 one or more correct, 3 numerical, 4 Para questions (Paper 2) or matching (Paper 1).
    A Para question starts with "Para:" (stem, then on the last line what is asked). */
 const isParaText = t => /^\s*Para:/i.test(t || '');
@@ -1227,29 +1003,11 @@ const tq = (q, exam, altRec, opt) => {
   return o;
 };
 const shuffled = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const AUD_NAME = { self: 'Only me', teachers_link: 'Link for Premium teachers', all_teachers: 'All teachers', all_students: 'All students' };
 const byLabel = (a, b) => /65\(B\)/.test(a.label) - /65\(B\)/.test(b.label) || a.label.localeCompare(b.label);   /* CBSE 65(B), the paper for visually impaired candidates, comes after the regular sets */
 function papersOf(B, exam) {
   const pm = new Map();
   B.qs.forEach(x => { if (x.s === 'P' && x.p && examOfQ(x) === exam) { const k = paperKey(x); if (!pm.has(k)) pm.set(k, Object.assign(paperInfo(x), { exam, qs: [] })); pm.get(k).qs.push(x); } });
   return [...pm.values()].sort((a, b) => b.t - a.t || a.sh - b.sh || byLabel(a, b));
-}
-async function showMyRank(testId) {
-  try {
-    const r = await rpc('my_rank', { p_test: testId });
-    if (!r) { toast('Your rank appears after you submit the test.'); return; }
-    modal('Your rank', h('div', { class: 'pt-stats' }, stat('Rank', '#' + r.rank + ' of ' + r.of), stat('Your score', num(r.score, 2) + ' / ' + num(r.max_score, 2)), stat('Top score', num(r.top, 2))),
-      [{ text: 'Close', pri: true, onclick: () => {} }]);
-  } catch (e) { toast(e.message); }
-}
-async function showLinkRanking(testId, title) {
-  try {
-    const list = await rpc('link_ranking', { p_test: testId });
-    modal('Ranking · ' + title, list.length ? h('div', { class: 'pt-tw' }, h('table', { class: 'pt-t' }, h('thead', {}, h('tr', {}, ['Rank', 'Teacher', 'School', 'Score', 'Time'].map(x => h('th', { text: x })))),
-      h('tbody', {}, list.map(x => h('tr', {}, h('td', { class: 'pt-num', text: '#' + x.rank }), h('td', {}, h('b', { text: x.name || '—' })), h('td', { text: x.school || '—' }),
-        h('td', { class: 'pt-num', text: num(x.score, 2) + ' / ' + num(x.max_score, 2) }), h('td', { class: 'pt-num', text: mmss(x.time_taken_sec) })))))) : empty('Nobody has taken it yet', 'Share the link with other Premium teachers.'),
-      [{ text: 'Close', pri: true, onclick: () => {} }]);
-  } catch (e) { toast(e.message); }
 }
 let PP_EXPLAIN = false;   /* the "Explanation" switch of every download menu (full solutions; they carry the answer key too) */
 let PP_KEY = false;       /* the "Answer key" switch of every download menu */
@@ -1268,15 +1026,10 @@ function ppToggles() {
 const yrs = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => b - i);
 const PAPER_YEARS = { 'JEE Main': yrs(2013, 2026), 'JEE Advanced': yrs(2013, 2026), 'IIT-JEE': yrs(2000, 2012), 'AIEEE': yrs(2002, 2012), 'KCET': yrs(2017, 2026), 'NDA': yrs(2020, 2026), 'IAT': yrs(2017, 2026), 'CBSE 12': yrs(2024, 2026), 'ISC 12': [2026, 2025, 2024, 2023, 2020], 'CUET-UG': [2026, 2024, 2023], 'IIT JAM': yrs(2020, 2026) };
 let PP_SEL = { exam: 'JEE Main', year: 0 };   /* the exam and year last chosen in this visit (0 = none, or all years) */
-async function pagePersonal(arg) {
-  const onlyPicker = /^pyq(\/|$)/.test(arg || ''), want = (onlyPicker && arg.slice(4)) || '';   /* #/modes/pyq: the paper picker alone (Previous Year Papers); #/modes/pyq/<paper key> (from the public page of a paper) shows that paper first */
-  if (!onlyPicker && P().role === 'student') { location.replace('#/reports'); return; }   /* students have one results page: My Reports */
+async function paperPicker(arg) {
+  const want = (arg || '').slice(4);   /* #/modes/pyq: the paper picker alone (Previous Year Papers); #/modes/pyq/<paper key> (from the public page of a paper) shows that paper first */
   /* the paper picker opens at once (exams and years); the question list loads behind it while the student chooses the year */
-  let ov = { mine: [], taken: [], offered: [] }, B = null, SC = SCHEME_FALLBACK;
-  if (!onlyPicker) {
-    show(head('My Performance', 'Your tests and results stay in your own account.'), loading('Loading your tests…'));
-    [ov, B] = await Promise.all([rpc('personal_overview'), fresh(TE().bank())]); CHN = B.chapters; SC = await schemes();
-  }
+  let B = null, SC = SCHEME_FALLBACK;
   let exam = PP_SEL.exam, year = PP_SEL.year; const byExam = {}, papers = e => byExam[e] || (byExam[e] = papersOf(B, e));
   const paperBox = h('div', { class: 'pp-rows' }), examBar = h('div', { class: 'pp-exgrid', role: 'group', 'aria-label': 'Exam' }), yearBar = h('div', { class: 'pp-years', role: 'group', 'aria-label': 'Year' });
   const anyFive = pp => pp.qs.length === 30 && pp.qs[0].y >= 2021 && pp.qs[0].y <= 2024 && schemeExam(exam) === 'JEE Main';   /* JEE Main 2021 to 2024: 20 MCQ + any 5 of 10 numerical questions = 100 marks (the paper's own scheme sets the limit) */
@@ -1339,34 +1092,13 @@ async function pagePersonal(arg) {
           h('button', { type: 'button', class: 'pp-pdf', title: 'Download or share this paper', 'aria-label': 'Download or share ' + pp.label, 'aria-haspopup': 'menu', html: IC.share, onclick: e => paperMenu(e.currentTarget, pp) }),
           sj ? null : h('button', { type: 'button', class: 'btn pri pp-att', title: 'Opens the instructions first; the timer starts when you press Start', onclick: e => startPaper(pp, e.currentTarget) }, board ? 'Attempt MCQs' : 'Attempt Now')))); });
   };
-  const status = x => !x.attempt_id ? badge('Not started', 'mute') : x.attempt_status === 'submitted' ? badge('Submitted', 'ok') : badge('In progress', 'mid');
-  ov.mine = ov.mine.filter(x => x.audience !== 'self' || x.attempt_id);   /* a test you never started is not a test: only started or submitted ones are listed */
-  const mineRow = (x, m) => h('tr', {},
-    h('td', {}, h('b', { text: x.title }), h('div', { class: 'pt-hint', text: day(x.created_at) + ' · ' + x.n_questions + ' questions · ' + x.duration_min + ' min' }), resTags(m)),
-    h('td', {}, status(x)), h('td', { class: 'pt-num', text: x.attempt_status === 'submitted' ? num(x.score, 2) + ' / ' + num(x.max_score, 2) : '—' }),
-    h('td', {}, h('div', { class: 'pt-actions pt-nowrap' },
-      x.attempt_status === 'submitted' ? [link('#/report/' + x.attempt_id, 'Report', 'btn'), h('button', { type: 'button', class: 'btn', text: 'Export', onclick: () => exportResult(x.attempt_id, x.title) })] : ['self', 'teachers_link'].includes(x.audience) ? h('button', { type: 'button', class: 'btn pri', text: x.attempt_id ? 'Resume' : 'Open', onclick: () => { location.hash = '#/t/' + x.code; } }) : null,
-      x.audience === 'teachers_link' ? h('button', { type: 'button', class: 'btn', text: 'Copy link', onclick: () => copy(testLink(x.code), 'Link copied') }) : null,
-      x.audience === 'teachers_link' ? h('button', { type: 'button', class: 'btn', text: 'Ranking', onclick: () => showLinkRanking(x.id, x.title) }) : null,
-      x.audience === 'all_teachers' || x.audience === 'all_students' ? link('#/results/' + x.id, 'Results', 'btn') : null)));
-  const takenRow = (x, m) => h('tr', {},
-    h('td', {}, h('b', { text: x.title }), h('div', { class: 'pt-hint', text: AUD_NAME[x.audience] || '' }), resTags(m)), h('td', {}, status(x)),
-    h('td', { class: 'pt-num', text: x.attempt_status === 'submitted' ? num(x.score, 2) + ' / ' + num(x.max_score, 2) : '—' }),
-    h('td', {}, h('div', { class: 'pt-actions pt-nowrap' }, x.attempt_status === 'submitted' ? link('#/report/' + x.attempt_id, 'Report', 'btn') : h('button', { type: 'button', class: 'btn pri', text: 'Resume', onclick: () => { location.hash = '#/t/' + x.code; } }),
-      x.attempt_status === 'submitted' && ['teachers_link', 'all_teachers'].includes(x.audience) ? h('button', { type: 'button', class: 'btn', text: 'My rank', onclick: () => showMyRank(x.test_id) }) : null)));
   drawPapers();
   const startCard = card(h('h2', { text: 'Choose a paper' }), h('p', { class: 'pt-hint', text: 'Pick the exam, then the year and the paper. You see the instructions and the marking scheme first; the timer starts only when you press Start.' }), examBar, yearBar, paperBox);
-  if (onlyPicker) { show(modeBanner('PYP', 'Previous Year Papers', 'Every question of the real paper, with the real time and marking.'), startCard);
+  show(modeBanner('PYP', 'Previous Year Papers', 'Every question of the real paper, with the real time and marking.'), startCard);
     try { const [b, s] = await Promise.all([TE().bank(), schemes()]); B = b; SC = s; CHN = B.chapters;
       if (want) { const e = PAPER_EXAMS.find(x => papers(x).some(isWanted)); if (e) { exam = e; year = +papers(e).find(isWanted).qs[0].y || 0; } }
       if (paperBox.isConnected) { drawPapers(); const w = paperBox.querySelector('.pp-want'); if (w) w.scrollIntoView({ block: 'center' }); } }
-    catch (e) { if (paperBox.isConnected) { paperBox.textContent = ''; paperBox.append(errorBox((e && e.message) || 'Check your connection and try again.', () => pagePersonal(arg))); } }
-    return;
-  }
-  show(head('My Performance', 'Your tests and results stay in your own account.', link('#/modes', 'Start a new test', 'btn pri')),
-    offeredCard(ov.offered),
-    card(h('h2', { text: 'My tests and results' }), ov.mine.length ? resTable(ov.mine, ['Test', 'Status', 'Score', ''], mineRow, { label: 'My tests and results' }) : empty('No tests yet', 'Open Tests/Exams to start your first one.', link('#/modes', 'Tests/Exams', 'btn pri'))),
-    ov.taken.length ? card(h('h2', { text: 'Tests I took by link' }), resTable(ov.taken, ['Test', 'Status', 'Score', ''], takenRow, { label: 'Tests I took by link' })) : null);
+    catch (e) { if (paperBox.isConnected) { paperBox.textContent = ''; paperBox.append(errorBox((e && e.message) || 'Check your connection and try again.', () => paperPicker(arg))); } }
 }
 /* ---------- Tests: five ways to start a test (v975) ----------
    1 Create Your Personal Test · 2 Previous Year Actual Exam · 3 Chapterwise Mock Test · 4 Similar & Sure-Shot Questions · 5 Full-Length Mock.
@@ -1508,16 +1240,27 @@ const MODES = [
   { k: 'custom', t: 'Create Your Practice Test', d: 'You decide the chapters, the source, the difficulty, the number of questions and the time.', tags: ['Your own mix', 'Any chapter'], tone: 'violet' },
   { k: 'full', t: 'Full Length Mock', d: 'A whole exam: chapters mixed, with the official duration, question count and marking.', tags: ['Official timing', 'All chapters'], tone: 'rose' }];
 const modeBanner = (kick, title, sub, ...actions) => h('section', { class: 'tx-banner' }, h('div', { class: 'tx-b-in' }, h('span', { class: 'tx-kick', text: kick }), h('h1', { text: title }), sub ? h('p', { text: sub }) : null), h('div', { class: 'tx-b-act' }, link('#/modes', '‹ Tests/Exams', 'btn tx-ghost'), actions));
+/* The tests made by the admin for everybody (rows of admin_tests()), in a highlighted box: Tests/Exams and the dashboard. Nothing is shown when there are none. */
+function adminTests(list) {
+  if (!list || !list.length) return null;
+  return h('section', { class: 'at-box', 'aria-label': 'Tests by अंक-IT' }, h('div', { class: 'at-h' }, h('h2', { text: 'Tests by अंक-IT' }), h('p', { text: 'Made for everybody. Take the test and see your result.' })),
+    h('ul', { class: 'at-l' }, list.map(t => { const done = t.attempt_status === 'submitted', on = t.attempt_status === 'in_progress';
+      return h('li', {}, h('div', {}, h('b', { text: t.title }), h('small', { text: [t.n_questions + ' questions', t.duration_min + ' min', num(t.max_marks, 2) + ' marks', day(t.created_at)].join(' · ') })),
+        done ? h('span', { class: 'at-s', text: num(t.score, 2) + ' / ' + num(t.max_score, 2) }) : null,
+        link(done ? '#/report/' + t.attempt_id : '#/t/' + t.code, done ? 'Result' : on ? 'Resume' : 'Start', 'btn ' + (done ? '' : 'pri'))); })));
+}
 async function pageModes(arg) {
-  if (/^pyq(\/|$)/.test(arg)) return pagePersonal(arg);
+  if (/^pyq(\/|$)/.test(arg)) return paperPicker(arg);
   if (arg === 'custom') return modeCustom();
   if (arg === 'chapter') return modeChapter();
   if (arg === 'sure') return modeSure();
   if (arg === 'full') return modeFull();
   /* every kind of test is open to every plan; only the choice of Non-PYQ or Mix questions inside a test is part of Premium */
   const free = isFree();
-  let n = null; try { const c = await rpc('menu_counts'); n = c && c.personal; } catch (e) { n = null; }
-  show(head('Tests/Exams', 'Choose how you want to be tested. Every result stays in your own account.', P().role === 'student' ? link('#/reports', 'My Reports', 'btn pri') : link('#/personal', 'My Performance' + (n != null ? ' (' + n + ')' : ''), 'btn pri')),
+  show(loading());
+  const made = await rpc('admin_tests').catch(e => { if (e === STALE) throw e; return []; });
+  show(head('Tests/Exams', 'Choose how you want to be tested. Every result stays in your own account.', link('#/personal', 'My Performance', 'btn pri'), can('isAdmin') ? link('#/my-tests', 'Tests for everybody', 'btn') : null),
+    adminTests(made),
     free ? h('p', { class: 'pt-hint', html: 'Every test is free. Free accounts use previous year questions (PYQ); <a href="#/membership">Premium</a> adds Non-PYQ and Mix questions.' }) : null,
     h('div', { class: 'tx-grid' }, MODES.map((m, i) => h('a', { class: 'tx-card tx-' + m.tone + (i < 3 ? ' tx-top' : ' tx-low'), href: '#/modes/' + m.k, 'aria-label': m.t },
         h('span', { class: 'tx-ic', html: TXI[m.k] }), h('h2', { text: m.t }), h('p', { text: m.d }),
@@ -1848,59 +1591,49 @@ async function exportResult(attemptId, title) {
         await TE().exportIds(ids, title, 'pdf', 'Test', '', '', { key: mode !== 'q', exp: mode === 'e' });
       } catch (e) { toast(e.message || 'Could not export'); } } }]);
 }
-/* My School: Premium students and Premium teachers of one school see each other (basic details only) */
-async function pageSchool() {
-  show(head('My School', ''), loading());
-  const list = (await rpc('school_people')) || [];
-  const p = P();
-  show(head('My School', (p.school || '') + ' · ' + list.length + ' Premium member' + (list.length === 1 ? '' : 's')),
-    card(h('p', { class: 'pt-hint', text: 'Premium teachers and Premium students of your school. Only basic details are shown.' }),
-      list.length ? h('div', { class: 'pt-tw' }, h('table', { class: 'pt-t' }, h('thead', {}, h('tr', {}, ['Name', 'Role', 'Class', 'Stream / batch'].map(x => h('th', { text: x })))),
-        h('tbody', {}, list.map(x => h('tr', {}, h('td', {}, h('b', { text: x.name || '—' })), h('td', { text: x.role }), h('td', { text: x.class || '—' }), h('td', { text: [x.stream, x.batch].filter(Boolean).join(' · ') || '—' })))))) : empty('Nobody else yet', 'Other Premium members of your school appear here.')));
+/* ---------- Admin: results of one test ---------- */
+/* a real Excel file from a table. A text that starts like a formula (=HYPERLINK(...), +, -, @) gets a ' in front: it must never run in Excel. */
+const safeCell = v => (typeof v === 'string' && /^[=+\-@\t\r]/.test(v) ? "'" + v : v == null ? '' : v);
+async function saveXlsx(name, cols, rows) {
+  await loadXlsx();
+  const X = window.XLSX, ws = X.utils.aoa_to_sheet([cols].concat(rows.map(r => r.map(safeCell))));
+  ws['!cols'] = cols.map((c, i) => ({ wch: Math.min(44, Math.max(String(c).length + 2, ...rows.slice(0, 300).map(r => String(r[i] == null ? '' : r[i]).length + 1))) })); ws['!autofilter'] = { ref: ws['!ref'] };
+  const wb = X.utils.book_new(); X.utils.book_append_sheet(wb, ws, 'Table'); X.writeFile(wb, name.replace(/[^\w-]+/g, '_').slice(0, 80) + '.xlsx');
 }
-
-/* ---------- Teacher results ---------- */
-function csv(rows) { return rows.map(r => r.map(v => { let s = v == null ? '' : String(v); if (typeof v === 'string' && /^[=+\-@\t\r]/.test(s) && !/^[+-]?\d+(\.\d+)?$/.test(s)) s = "'" + s;   /* a name like =HYPERLINK(...) must not run as a formula in Excel */
-  return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }).join(',')).join('\r\n'); }
-function saveCsv(name, rows) {
-  const blob = new Blob(['﻿' + csv(rows)], { type: 'text/csv;charset=utf-8' });
-  const a = h('a', { href: URL.createObjectURL(blob), download: name }); document.body.append(a); a.click();
-  setTimeout(() => a.remove(), 1500); setTimeout(() => URL.revokeObjectURL(a.href), 120000);
-}
+let XLSX_P = null;
+function loadXlsx() { if (!XLSX_P) XLSX_P = new Promise((res, rej) => { if (window.XLSX) return res(); const sc = document.createElement('script'); sc.src = 'vendor/xlsx-0.18.5.full.min.js'; sc.onload = res; sc.onerror = () => { XLSX_P = null; rej(new Error('Could not load the Excel tools. Check your internet connection.')); }; document.head.append(sc); }); return XLSX_P; }
 async function pageResults(id) {
+  if (!can('isAdmin')) { location.replace('#/personal'); return; }
   if (!/^[0-9a-f-]{36}$/i.test(id || '')) { location.hash = '#/my-tests'; return; }
   show(head('Results', ''), loading('Loading results…'));
   const R = await rpc('test_results', { p_test: id });
   const t = R.test, s = R.summary || {}, st = R.students || [];
   const fname = t.title.replace(/[^A-Za-z0-9]+/g, '_').replace(/^_|_$/g, '');
-  const exportStudents = () => saveCsv(fname + '_results.csv', [['Rank', 'School rank', 'Name', 'Avanti ID', 'School', 'Class', 'Stream', 'Category', 'Gender', 'Score', 'Max score', 'Correct', 'Wrong', 'Skipped', 'Accuracy %', 'Time (min:sec)', 'Tab switches', 'Submitted at']]
-    .concat(st.map(x => [x.rank, x.school_rank, x.name, x.avanti_id, x.school, x.class, x.stream, x.category, x.gender, x.score, x.max_score, x.correct, x.wrong, x.skipped, x.accuracy, mmss(x.time_taken_sec), x.tab_switches, when(x.submitted_at)])));
-  const exportQs = () => saveCsv(fname + '_questions.csv', [['Q', 'Question ID', 'Chapter', 'Topic', 'Students', 'Correct', 'Wrong', 'Skipped', 'Correct %', 'Average seconds']]
-    .concat((R.questions || []).map(q => [q.pos, q.qid, q.chapter, q.topic, q.total, q.correct, q.wrong, q.skipped, q.correct_pct, q.avg_time_sec])));
+  const exportStudents = () => saveXlsx(fname + '_results', ['Rank', 'Name', 'Avanti ID', 'Score', 'Max score', 'Correct', 'Wrong', 'Skipped', 'Accuracy %', 'Time (min:sec)', 'Tab switches', 'Submitted at'],
+    st.map(x => [x.rank, x.name, x.avanti_id, +x.score, +x.max_score, x.correct, x.wrong, x.skipped, x.accuracy == null ? '' : +x.accuracy, mmss(x.time_taken_sec), x.tab_switches, when(x.submitted_at)])).catch(e => toast(e.message));
+  const exportQs = () => saveXlsx(fname + '_questions', ['Q', 'Question ID', 'Chapter', 'Topic', 'Answers', 'Correct', 'Wrong', 'Skipped', 'Correct %', 'Average seconds'],
+    (R.questions || []).map(q => [q.pos, q.qid, q.chapter, q.topic, q.total, q.correct, q.wrong, q.skipped, +q.correct_pct, +q.avg_time_sec])).catch(e => toast(e.message));
   const top = head(t.title, t.n_questions + ' questions · ' + t.duration_min + ' min · max ' + num(t.max_score, 2) + ' marks' + (t.is_active ? '' : ' · inactive'),
-    h('button', { type: 'button', class: 'btn', text: 'Copy link', onclick: () => copy(testLink(t.code), 'Link copied') }),
-    can('pdf') ? h('button', { type: 'button', class: 'btn pri', text: 'Export CSV', disabled: !st.length, onclick: exportStudents }) : link('#/membership', 'Export CSV (Premium)', 'btn'),
-    link('#/my-tests', 'My Tests', 'btn'));
-  if (!st.length) { show(top, card(empty('No results yet', (s.in_progress ? s.in_progress + ' student(s) are writing the test now. ' : '') + 'Results appear here when students submit. Share the link: ' + testLink(t.code)))); return; }
+    h('button', { type: 'button', class: 'btn pri', text: 'Export to Excel', disabled: !st.length, onclick: exportStudents }), link('#/my-tests', 'Tests for everybody', 'btn'));
+  if (!st.length) { show(top, card(empty('No results yet', (s.in_progress ? s.in_progress + ' are writing the test now. ' : '') + 'Results appear here when somebody submits the test.'))); return; }
   const maxD = Math.max(1, ...R.distribution.map(d => d.count));
-  const dist = card(h('h2', { text: 'Score distribution' }), h('p', { class: 'pt-hint', text: 'Students by percentage of the maximum score' }),
-    h('div', { class: 'pt-hist', role: 'img', 'aria-label': 'Score distribution chart' }, R.distribution.map(d => h('div', { class: 'pt-hcol', title: d.from + '–' + d.to + '%: ' + d.count + ' students' },
+  const dist = card(h('h2', { text: 'Score distribution' }), h('p', { class: 'pt-hint', text: 'People by percentage of the maximum score' }),
+    h('div', { class: 'pt-hist', role: 'img', 'aria-label': 'Score distribution chart' }, R.distribution.map(d => h('div', { class: 'pt-hcol', title: d.from + '–' + d.to + '%: ' + d.count + ' people' },
       h('span', { class: 'pt-hv', text: d.count || '' }), h('span', { class: 'pt-hb', style: 'height:' + (d.count / maxD * 100) + '%' }), h('span', { class: 'pt-hl', text: d.from + (d.from === 90 ? '+' : '') })))));
   let filter = '';
   const tbody = h('tbody', {});
   const drawRows = () => {
     tbody.textContent = '';
-    st.filter(x => !filter || (String(x.name || '') + ' ' + (x.school || '') + ' ' + (x.avanti_id || '')).toLowerCase().includes(filter)).forEach(x => tbody.append(h('tr', { class: 'pt-click', tabindex: '0', onclick: () => { location.hash = '#/report/' + x.attempt_id; }, onkeydown: e => { if (e.key === 'Enter') location.hash = '#/report/' + x.attempt_id; } },
+    st.filter(x => !filter || (String(x.name || '') + ' ' + (x.avanti_id || '')).toLowerCase().includes(filter)).forEach(x => tbody.append(h('tr', { class: 'pt-click', tabindex: '0', onclick: () => { location.hash = '#/report/' + x.attempt_id; }, onkeydown: e => { if (e.key === 'Enter') location.hash = '#/report/' + x.attempt_id; } },
       h('td', { class: 'pt-num', text: x.rank }), h('td', {}, h('b', { text: x.name || 'Unnamed' }), x.avanti_id ? h('div', { class: 'pt-hint', text: x.avanti_id }) : null),
-      h('td', {}, x.school || '—', h('div', { class: 'pt-hint', text: '#' + x.school_rank + ' in school' })), h('td', {}, [x.class, x.stream].filter(Boolean).join(' · ') || '—', h('div', { class: 'pt-hint', text: [x.category, x.gender].filter(Boolean).join(' · ') })),
       h('td', { class: 'pt-num' }, h('b', { text: num(x.score, 2) }), ' / ' + num(x.max_score, 2)), h('td', { class: 'pt-num', text: x.correct + ' / ' + x.wrong + ' / ' + x.skipped }),
       h('td', { class: 'pt-num', text: pct(x.accuracy) }), h('td', { class: 'pt-num', text: mmss(x.time_taken_sec) }), h('td', { class: 'pt-num' + (x.tab_switches > 2 ? ' pt-warnc' : ''), text: x.tab_switches }))));
   };
-  const table = card(h('div', { class: 'pt-ct' }, h('h2', { text: 'Students (ranked)' }), h('input', { type: 'search', class: 'pt-in pt-search', placeholder: 'Search name, school or Avanti ID', 'aria-label': 'Search students', oninput: e => { filter = e.target.value.trim().toLowerCase(); drawRows(); } })),
-    h('p', { class: 'pt-hint', text: 'Rank: higher score first, then less time. Click a student to open their report.' }),
-    h('div', { class: 'pt-tw' }, h('table', { class: 'pt-t' }, h('thead', {}, h('tr', {}, ['Rank', 'Student', 'School', 'Class / category', 'Score', 'C / W / S', 'Accuracy', 'Time', 'Tab switches'].map(x => h('th', { text: x })))), tbody)));
+  const table = card(h('div', { class: 'pt-ct' }, h('h2', { text: 'Results (ranked)' }), h('input', { type: 'search', class: 'pt-in pt-search', placeholder: 'Search name or Avanti ID', 'aria-label': 'Search people', oninput: e => { filter = e.target.value.trim().toLowerCase(); drawRows(); } })),
+    h('p', { class: 'pt-hint', text: 'Rank: higher score first, then less time. Click a name to open the report.' }),
+    h('div', { class: 'pt-tw' }, h('table', { class: 'pt-t' }, h('thead', {}, h('tr', {}, ['Rank', 'Name', 'Score', 'C / W / S', 'Accuracy', 'Time', 'Tab switches'].map(x => h('th', { text: x })))), tbody)));
   drawRows();
-  const qs = card(h('div', { class: 'pt-ct' }, h('h2', { text: 'Question-wise correctness' }), can('pdf') ? h('button', { type: 'button', class: 'btn', text: 'Export CSV', onclick: exportQs }) : null),
+  const qs = card(h('div', { class: 'pt-ct' }, h('h2', { text: 'Question-wise correctness' }), h('button', { type: 'button', class: 'btn', text: 'Export to Excel', onclick: exportQs })),
     h('div', { class: 'pt-legend' }, h('span', { class: 'lg-c', text: 'Correct' }), h('span', { class: 'lg-w', text: 'Wrong' }), h('span', { class: 'lg-s', text: 'Skipped' })),
     h('div', { class: 'pt-qbars' }, (R.questions || []).map(q => h('div', { class: 'pt-qbar' }, h('b', { text: 'Q' + q.pos }),
       h('span', { class: 'pt-stack', title: q.correct + ' correct, ' + q.wrong + ' wrong, ' + q.skipped + ' skipped' },
@@ -1909,42 +1642,12 @@ async function pageResults(id) {
   const tps = card(h('h2', { text: 'Topic-wise weak areas' }), h('p', { class: 'pt-hint', text: 'Weakest first: share of all answers in the topic that were correct.' }),
     h('div', { class: 'pt-tw' }, h('table', { class: 'pt-t' }, h('thead', {}, h('tr', {}, ['Topic', 'Chapter', 'Correct', 'Accuracy (attempted)', ''].map(x => h('th', { text: x })))),
       h('tbody', {}, (R.topics || []).map(x => h('tr', {}, h('td', {}, h('b', { text: x.topic })), h('td', { text: x.chapter || '—' }), h('td', { class: 'pt-num', text: pct(x.correct_pct) }), h('td', { class: 'pt-num', text: pct(x.accuracy) }), h('td', { class: 'pt-barcell' }, bar(x.correct_pct, x.correct_pct < 40 ? 'bad' : x.correct_pct < 70 ? 'mid' : 'ok'))))))));
-  const maxAvg = Math.max(1, ...(R.schools || []).map(x => Math.max(0, x.average || 0)));
-  const sch = card(h('h2', { text: 'Schools compared' }), h('div', { class: 'pt-tw' }, h('table', { class: 'pt-t' }, h('thead', {}, h('tr', {}, ['School', 'Students', 'Average', 'Top', 'Accuracy', ''].map(x => h('th', { text: x })))),
-    h('tbody', {}, (R.schools || []).map(x => h('tr', {}, h('td', {}, h('b', { text: x.school })), h('td', { class: 'pt-num', text: x.students }), h('td', { class: 'pt-num', text: num(x.average, 2) }), h('td', { class: 'pt-num', text: num(x.top, 2) }), h('td', { class: 'pt-num', text: pct(x.accuracy) }), h('td', { class: 'pt-barcell' }, bar(100 * Math.max(0, x.average) / maxAvg))))))));
   show(top,
     h('div', { class: 'pt-stats' }, stat('Submitted', s.submitted, s.in_progress ? s.in_progress + ' writing now' : null), stat('Average', num(s.average, 2), 'of ' + num(t.max_score, 2)), stat('Highest', num(s.top, 2)), stat('Median', num(s.median, 2)), stat('Accuracy', pct(s.accuracy)), stat('Average time', mmss(s.avg_time_sec))),
-    h('div', { class: 'pt-grid2' }, dist, sch), table, qs, tps);
+    dist, table, qs, tps);
 }
 
-/* ---------- Student: available tests, reports ---------- */
-async function pageAvailable() {
-  show(head('Available tests', ''), loading());
-  let [list, past] = await Promise.all([rpc('list_available_tests'), rpc('my_attempts').catch(() => [])]); list = list || []; past = past || [];
-  const pastCard = card(h('div', { class: 'pt-ct' }, h('h2', { text: 'Past tests' }), past.length ? h('span', { class: 'pt-meta', text: past.filter(a => a.status === 'submitted').length + ' submitted' }) : null),
-    past.length ? pastTable(past) : empty('No tests taken yet', 'Your past tests and reports appear here after you submit a test.'));
-  const codeIn = h('input', { type: 'text', class: 'pt-in', placeholder: 'Test code or link', 'aria-label': 'Test code or link' });
-  const go = h('form', { class: 'pt-frow', onsubmit: e => { e.preventDefault(); const v = codeIn.value.trim(); const m = v.match(/#\/t\/([a-z0-9]+)/i) || v.match(/^([a-z0-9]{6,12})$/i); if (m) location.hash = '#/t/' + m[1].toLowerCase(); else toast('Paste the test link or its code'); } }, codeIn, h('button', { type: 'submit', class: 'btn', text: 'Open' }));
-  const p = P();
-  const top = head('Available tests', p.role === 'student' ? 'Tests for ' + [p.class ? 'Class ' + p.class : '', p.stream, p.school].filter(Boolean).join(' · ') : 'Tests open to students of ' + (p.school || 'your school') + '. Your own tests are in My Tests and Results.');
-  const open = list.filter(t => t.attempt_status !== 'submitted');
-  if (!open.length) { show(top, card(empty('No new tests for you right now', 'When your teacher shares a test for your class and stream, it appears here. Got a link? Open it, or paste it below.'), go), pastCard); return; }
-  show(top, h('div', { class: 'pt-cards' }, open.map(t => card(
-    h('div', { class: 'pt-ct' }, h('h3', { text: t.title }), t.attempt_status === 'submitted' ? badge('Done', 'ok') : t.attempt_status === 'in_progress' ? badge('In progress', 'mid') : badge('New')),
-    h('p', { class: 'pt-meta', text: [t.n_questions + ' questions', t.duration_min + ' min', '+' + num(t.marks_correct, 2) + ' / −' + num(t.marks_wrong, 2), 'by ' + t.teacher].join(' · ') }),
-    t.attempt_status === 'submitted' ? h('p', { class: 'pt-meta' }, 'Your score: ', h('b', { text: num(t.score, 2) + ' / ' + num(t.max_score, 2) })) : null,
-    h('div', { class: 'pt-actions' }, t.attempt_status === 'submitted' ? link('#/report/' + t.attempt_id, 'View report', 'btn pri') : link('#/t/' + t.code, t.attempt_status ? 'Resume test' : 'Start test', 'btn pri'))))),
-  pastCard, card(h('h2', { text: 'Have a test link?' }), go));
-}
-function pastTable(list) {
-  return h('div', { class: 'pt-tw' }, h('table', { class: 'pt-t' }, h('thead', {}, h('tr', {}, ['Test', 'Date', 'Score', 'Correct / Wrong / Skipped', 'Time', ''].map(x => h('th', { text: x })))),
-    h('tbody', {}, list.map(a => h('tr', {}, h('td', {}, h('b', { text: a.title })), h('td', { text: when(a.submitted_at || a.started_at) }),
-      h('td', { class: 'pt-num', text: a.status === 'submitted' ? num(a.score, 2) + ' / ' + num(a.max_score, 2) : '—' }),
-      h('td', { class: 'pt-num', text: a.status === 'submitted' ? a.correct + ' / ' + a.wrong + ' / ' + a.skipped : '—' }),
-      h('td', { class: 'pt-num', text: a.status === 'submitted' ? mmss(a.time_taken_sec) : '—' }),
-      h('td', {}, a.status === 'submitted' ? link('#/report/' + a.id, 'Open report', 'btn pri') : link('#/t/' + a.code, 'Resume', 'btn')))))));
-}
-/* ---------- Results lists (My Reports for students, My Performance for teachers): filters PYQ / Non-PYQ, exam, class and test type; 20 per page ---------- */
+/* ---------- Results lists (My Performance): filters PYQ / Non-PYQ, exam, class and test type; 20 per page ---------- */
 const RES_PAGE = 20;
 const KEY_EXAM = { Main: 'JEE Main', Adv: 'JEE Advanced', KCET: 'KCET', NDA: 'NDA', IAT: 'IAT', CBSE: 'CBSE 12', ISC: 'ISC 12', CUET: 'CUET', JAM: 'IIT JAM' };
 const EXAM_RE = [[/jee\s*adv|advanced/i, 'JEE Advanced'], [/iit-?jee/i, 'IIT-JEE'], [/aieee/i, 'AIEEE'], [/jee\s*main/i, 'JEE Main'], [/kcet|karnataka cet/i, 'KCET'], [/\bnda\b/i, 'NDA'], [/\biat\b|iiser/i, 'IAT'], [/cbse/i, 'CBSE 12'], [/\bisc\b/i, 'ISC 12'], [/cuet/i, 'CUET'], [/\bjam\b/i, 'IIT JAM']];
@@ -1954,7 +1657,7 @@ function resMeta(x) {
   const k = String(x.paper_key || ''), t = String(x.title || ''), pk = /^(Main|Adv|KCET|NDA|IAT|CBSE|CUET|JAM)[|-]/.exec(k);   /* a past paper: its file name (Adv-2026-Paper-1-acebf6), or e|y|p in older tests */
   const kind = x.test_type || (/^chapter-/.test(k) || /^chapter test/i.test(t) ? 'Chapter test' : /^sure-/.test(k) || /^must solve/i.test(t) ? 'Must Solve / Similar' : /^full-/.test(k) || /full length mock/i.test(t) ? 'Full length mock'
     : k === 'custom' || /^practice test|paper \d practice$/i.test(t) ? 'Practice test' : k.includes('|') || pk || (/\b(19|20)\d{2}\b/.test(t) && EXAM_RE.some(([re]) => re.test(t))) ? 'Previous year paper'
-    : ['teachers_link', 'all_teachers', 'all_students'].includes(x.audience) ? 'Shared test' : x.audience === 'school' || x.teacher ? 'School test' : 'Other');
+    : x.audience === 'all' ? 'Test by अंक-IT' : 'Other');
   const src = SRC_NAME[x.source] || (kind === 'Previous year paper' ? 'PYQ' : /·\s*PYQ\b/.test(t) ? 'PYQ' : /·\s*Practice\b/.test(t) ? 'Non-PYQ' : /·\s*Mixed\b/.test(t) ? 'Mixed' : '');
   const fk = /^full-(.+?)(-p\d+)?$/.exec(k);
   const exam = x.exam || (pk ? KEY_EXAM[pk[1]] : '') || (fk ? (fk[1] === 'cbse' ? 'CBSE 12' : fk[1]) : '') || (EXAM_RE.find(([re]) => re.test(t)) || [])[1] || '';
@@ -1997,24 +1700,20 @@ function resTable(rows, cols, rowFn, o) {
   draw();
   return wrap;
 }
-/* "Tests for you": tests made by अंक-IT for every student (or every teacher) that this account has not taken yet */
-const offeredCard = list => (list && list.length ? card(h('h2', { text: 'Tests for you' }), h('p', { class: 'pt-hint', text: 'Made by अंक-IT for ' + (P().role === 'student' ? 'students' : 'teachers') + '. ' + (P().role === 'student' ? 'Your report opens when you submit.' : 'Teachers see their own rank only.') }),
-  h('div', { class: 'pp-papers' }, list.map(x => h('button', { type: 'button', class: 'pp-card', onclick: () => { location.hash = '#/t/' + x.code; } },
-    h('b', { text: x.title }), h('small', { text: x.n_questions + ' questions · ' + x.duration_min + ' min' }), h('span', { class: 'pp-go', text: 'Open instructions ›' }))))) : null);
 const scorePct = a => (a && a.max_score > 0 && a.score != null ? 100 * a.score / a.max_score : null);
 const tone = v => (v == null ? '' : v < 40 ? 'bad' : v < 70 ? 'mid' : 'ok');
-/* My Reports: the one results page of a student (teachers keep My Performance as well) */
-async function pageReports() {
-  show(head('My Reports', ''), loading());
+/* My Performance: the one results page of every account */
+async function pagePersonal() {
+  show(head('My Performance', ''), loading());
   const [list0, ov] = await Promise.all([rpc('my_attempts'), rpc('personal_overview').catch(e => { if (e === STALE) throw e; return null; })]);
-  const O = ov || { mine: [], taken: [], offered: [] }, byAtt = new Map();
+  const O = ov || { mine: [], taken: [] }, byAtt = new Map();
   (O.mine || []).concat(O.taken || []).forEach(x => { if (x.attempt_id) byAtt.set(x.attempt_id, x); });
   const rows = (list0 || []).map(a => { const x = byAtt.get(a.id) || {};
     /* the overview submits a test whose time is over: its row is the newer one */
     if (x.attempt_status === 'submitted' && a.status !== 'submitted') a = Object.assign({}, a, { status: 'submitted', score: x.score, max_score: x.max_score, correct: x.correct, wrong: x.wrong, skipped: x.skipped, time_taken_sec: x.time_taken_sec, submitted_at: x.submitted_at });
     return Object.assign({}, a, { paper_key: a.paper_key || x.paper_key, audience: a.audience || x.audience, test_id: a.test_id || x.test_id || (x.audience ? x.id : null) }); });
-  const top = head('My Reports', 'Every test you have taken, with its report', link('#/tests', 'Available tests', 'btn'), link('#/modes', '+ Create a new test', 'btn pri'));
-  if (!rows.length) { show(top, offeredCard(O.offered), card(empty('No tests taken yet', 'Your reports appear here after you submit a test.', link('#/modes', 'Create a new test', 'btn pri'), link('#/tests', 'See available tests', 'btn')))); return; }
+  const top = head('My Performance', 'Every test you have taken, with its report', link('#/modes', '+ Create a new test', 'btn pri'));
+  if (!rows.length) { show(top, card(empty('No tests taken yet', 'Your results appear here after you submit a test.', link('#/modes', 'Open Tests/Exams', 'btn pri')))); return; }
   const done = rows.filter(a => a.status === 'submitted' && a.max_score > 0), ps = done.map(scorePct);
   const C = done.reduce((s, a) => s + (+a.correct || 0), 0), W = done.reduce((s, a) => s + (+a.wrong || 0), 0);
   const avg = ps.length ? ps.reduce((s, v) => s + v, 0) / ps.length : null, best = ps.length ? Math.max(...ps) : null;
@@ -2023,8 +1722,8 @@ async function pageReports() {
     h('td', { class: 'pt-num', text: a.status === 'submitted' ? a.correct + ' / ' + a.wrong + ' / ' + a.skipped : '—' }),
     h('td', { class: 'pt-num', text: a.status === 'submitted' ? mmss(a.time_taken_sec) : '—' }),
     h('td', {}, h('div', { class: 'pt-actions pt-nowrap' }, a.status === 'submitted' ? [link('#/report/' + a.id, 'Open report', 'btn pri'), h('button', { type: 'button', class: 'btn', text: 'Export', onclick: () => exportResult(a.id, a.title) }),
-      ['teachers_link', 'all_teachers'].includes(a.audience) && a.test_id ? h('button', { type: 'button', class: 'btn', text: 'My rank', onclick: () => showMyRank(a.test_id) }) : null] : link('#/t/' + a.code, 'Resume', 'btn'))));
-  show(top, offeredCard(O.offered),
+      null] : link('#/t/' + a.code, 'Resume', 'btn'))));
+  show(top,
     done.length ? h('div', { class: 'pt-stats pt-stats-c' }, stat('Tests taken', done.length, rows.length > done.length ? (rows.length - done.length) + ' not submitted' : 'all submitted'), stat('Average score', pct(avg), 'of the maximum marks'),
       stat('Best score', pct(best)), stat('Accuracy', pct(C + W ? 100 * C / (C + W) : null), C + ' correct of ' + (C + W) + ' attempted')) : null,
     card(h('h2', { text: 'My results' }), resTable(rows, ['Test', 'Date', 'Score', 'Correct / Wrong / Skipped', 'Time', ''], rowFn, { label: 'My results' })));
@@ -2156,8 +1855,8 @@ function rvComments(id, pane, count) {
   rpcData('qb_comments_for', { p_qid: id }).then(rows => { rows = (rows || []).slice().reverse(); n = rows.length; count(n); list.textContent = ''; if (!rows.length) { list.append(rvSoft('No comments yet.')); return; } rows.forEach(x => list.append(draw(x))); })
     .catch(() => { list.textContent = ''; list.append(rvSoft('Could not load comments. Check your connection.', true)); });
 }
-/* Free accounts: other students' solutions and comments are part of Premium (the server sends a Free account only its own) */
-function rvFree(what) { const p = AU().perm || {}; if (p.premium || p.staff || p.isAdmin) return null; return h('p', { class: 'pt-hint' }, 'Other students’ ' + what + ' are part of Premium. You see only your own. ', h('a', { href: '#/membership', text: 'Get Premium' })); }
+/* Free accounts: other learners' solutions and comments are part of Premium (the server sends a Free account only its own) */
+function rvFree(what) { const p = AU().perm || {}; if (p.premium || p.staff || p.isAdmin) return null; return h('p', { class: 'pt-hint' }, 'Other learners’ ' + what + ' are part of Premium. You see only your own. ', h('a', { href: '#/membership', text: 'Get Premium' })); }
 function rvTools(id, isP) {
   const pane = h('div', { class: 'pt-rv-pane', hidden: true }), cnt = {}; let cur = '';
   const DL = dashList();
@@ -2174,12 +1873,12 @@ function rvTools(id, isP) {
 /* ---------- The report of one finished test ---------- */
 const LV_NAME = { L1: 'Level 1 (easy)', L2: 'Level 2 (moderate)', L3: 'Level 3 (tough)' };
 async function pageReport(id) {
-  if (!/^[0-9a-f-]{36}$/i.test(id || '')) { location.hash = '#/reports'; return; }
+  if (!/^[0-9a-f-]{36}$/i.test(id || '')) { location.hash = '#/personal'; return; }
   show(head('Report', ''), loading('Loading the report…'));
   const R = await rpc('attempt_report', { p_attempt: id });
   const a = R.attempt, t = R.test, rk = R.rank || {};
   const att = a.correct + a.wrong, acc = att ? 100 * a.correct / att : null;
-  const mine = AU().profile.id && P().role === 'student';
+  const mine = a.mine !== false;
   let bk = false; const chNums = new Map(), QM = new Map();   /* chapter name -> chapter number (12M20 is chapter 20); question id -> its index entry (class, level, PYQ or not) */
   const items = R.items || [];
   try {
@@ -2202,7 +1901,7 @@ async function pageReport(id) {
   const cnt = k => items.filter(it => it.status === k).length;
   const per = items.length && !keysAt;   /* before the answers open the server sends no right/wrong per question: the totals come from the attempt */
   const nC = per ? cnt('correct') : a.correct, nP = per ? cnt('partial') : 0, nW = per ? cnt('wrong') : a.wrong, nS = per ? cnt('skipped') : a.skipped;
-  const sp = scorePct(a), stats = R.full && R.stats ? R.stats : null, sstats = R.school_stats || null;
+  const sp = scorePct(a), stats = R.full && R.stats ? R.stats : null;
   const usedSec = +a.time_taken_sec || 0, totSec = (+t.duration_min || 0) * 60;
   /* ----- actions: Print, Share, PDF ----- */
   const doPrint = () => {
@@ -2216,8 +1915,8 @@ async function pageReport(id) {
     copy(text + '\n' + url, 'Report link copied');
   };
   const actBtn = (k, label, fn) => h('button', { type: 'button', class: 'btn pt-rep-b', onclick: fn }, h('span', { class: 'pt-rv-ic', html: RV_IC[k] }), label);
-  const top = h('div', { class: 'pt-rep-top' }, h('a', { class: 'pt-back', href: mine ? '#/reports' : '#/personal', text: mine ? '‹ My Reports' : '‹ Back', onclick: e => { if (P_STEPS > 0 && history.length > 1) { e.preventDefault(); P_STEPS -= 2; history.back(); } } }),
-    head(t.title, (mine ? '' : (a.student_name || 'Student') + (a.school ? ' · ' + a.school : '') + ' · ') + 'Submitted ' + when(a.submitted_at),
+  const top = h('div', { class: 'pt-rep-top' }, h('a', { class: 'pt-back', href: mine ? '#/personal' : '#/others', text: mine ? '‹ My Performance' : '‹ Back', onclick: e => { if (P_STEPS > 0 && history.length > 1) { e.preventDefault(); P_STEPS -= 2; history.back(); } } }),
+    head(t.title, (mine ? '' : (a.student_name || 'No name') + ' · ') + 'Submitted ' + when(a.submitted_at),
       h('div', { class: 'pt-rep-act' }, actBtn('print', 'Print', doPrint), actBtn('share', 'Share', doShare), actBtn('pdf', 'PDF', () => exportResult(id, t.title)))));
   /* ----- the hero: score gauge, answers donut, accuracy, time and rank ----- */
   const ansParts = [{ v: nC, cls: 'ok', label: 'Correct' }].concat(nP ? [{ v: nP, cls: 'mid', label: 'Partly correct' }] : [], [{ v: nW, cls: 'bad', label: 'Wrong' }, { v: nS, cls: 'mute', label: 'Not answered' }]);
@@ -2230,14 +1929,12 @@ async function pageReport(id) {
     h('div', { class: 'pt-rep-tile' }, h('span', { class: 'pt-stat-l', text: 'Time and rank' }),
       hbar('Time used', usedSec, totSec || usedSec, usedSec > totSec * 0.95 ? 'bad' : 'acc', mmss(usedSec), totSec ? 'of ' + t.duration_min + ' min' : ''),
       items.length ? hbar('Per question', usedSec / items.length, Math.max(1, totSec / items.length), 'acc2', mmss(usedSec / items.length), totSec ? 'allowed ' + mmss(totSec / items.length) : '') : null,
-      h('div', { class: 'pt-rep-ranks' }, R.full ? h('div', {}, h('b', { text: rk.overall ? '#' + rk.overall : '—' }), h('span', { text: rk.overall ? 'of ' + rk.overall_of + ' (all students)' : 'All students' })) : null,
-        h('div', {}, h('b', { text: rk.school ? '#' + rk.school : '—' }), h('span', { text: rk.school ? 'of ' + rk.school_of + ' in ' + (a.school ? 'school' : 'your group') : 'Rank in school' })))));
+      h('div', { class: 'pt-rep-ranks' }, R.full ? h('div', {}, h('b', { text: rk.overall ? '#' + rk.overall : '—' }), h('span', { text: rk.overall ? 'of ' + rk.overall_of + ' who took it' : 'Rank' })) : h('div', {}, h('b', { text: '—' }), h('span', { text: 'Rank: part of Premium' })))));
   /* ----- you compared with the average and the top score ----- */
-  const cmpMax = Math.max(+a.max_score || 0, +(stats && stats.top) || 0, +(sstats && sstats.top) || 0, +a.score || 0) || 1;
+  const cmpMax = Math.max(+a.max_score || 0, +(stats && stats.top) || 0, +a.score || 0) || 1;
   const cmpRows = [hbar('You', +a.score || 0, cmpMax, 'you', num(a.score, 2))];
-  if (stats) cmpRows.push(hbar('Average', +stats.average || 0, cmpMax, 'avg', num(stats.average, 2), 'all students'), hbar('Top score', +stats.top || 0, cmpMax, 'top', num(stats.top, 2), 'all students'));
-  if (sstats && sstats.average != null) cmpRows.push(hbar('School average', +sstats.average || 0, cmpMax, 'avg2', num(sstats.average, 2), a.school || ''), hbar('School top', +sstats.top || 0, cmpMax, 'top2', num(sstats.top, 2), a.school || ''));
-  const cmpCard = card(h('h2', { text: 'You compared with others' }), h('div', { class: 'pt-hbrs' }, cmpRows), h('p', { class: 'pt-hint', text: 'Marks out of ' + num(a.max_score, 2) + '.' + (R.full ? '' : ' Premium students also see the average and the top score of all students.') }));
+  if (stats) cmpRows.push(hbar('Average', +stats.average || 0, cmpMax, 'avg', num(stats.average, 2), 'everybody'), hbar('Top score', +stats.top || 0, cmpMax, 'top', num(stats.top, 2), 'everybody'));
+  const cmpCard = card(h('h2', { text: 'You compared with others' }), h('div', { class: 'pt-hbrs' }, cmpRows), h('p', { class: 'pt-hint', text: 'Marks out of ' + num(a.max_score, 2) + '.' + (R.full ? '' : ' Premium also shows the average and the top score of everybody.') }));
   /* ----- time on each question (a column per question; tap one to jump to it) ----- */
   let timeCard = null;
   const jump = { fn: null };
@@ -2311,7 +2008,7 @@ async function pageReport(id) {
   const secCard = secs.length > 1 ? card(h('h2', { text: 'Section-wise performance' }), h('div', { class: 'pt-secs' }, secRows)) : null;
   show(top,
     keysAt ? h('div', { class: 'pt-note', role: 'note' }, h('b', { text: 'Correct answers open at ' + keysAt + ' (when the full exam time is over). ' }), 'So they cannot be shared while others are still writing the paper. Until then the review only shows which option you ticked. The right and wrong marks, the correct answers (green and red) and the full explanations appear when you open this report again after that time.') : null,
-    !R.full ? h('div', { class: 'pt-upsell' }, h('span', { text: 'You see how you did within your school. Premium students also see their rank among all students who took this test.' }), link('#/membership', 'Upgrade to Premium', 'btn pt-gold')) : null,
+    !R.full ? h('div', { class: 'pt-upsell' }, h('span', { text: 'Premium also shows your rank, the average and the top score among everybody who took this test.' }), link('#/membership', 'Upgrade to Premium', 'btn pt-gold')) : null,
     hero,
     h('div', { class: 'pt-grid2' }, cmpCard, timeCard),
     card(h('div', { class: 'pt-ct' }, h('h2', { text: 'Chapter-wise performance' }), h('span', { class: 'pt-meta', text: 'tap a chapter to see its questions' })), chTab),
@@ -2326,23 +2023,15 @@ async function pageReport(id) {
 /* ---------- Taking a test ---------- */
 async function pageTake(code) {
   if (EX) return;
-  if (!code) { location.hash = '#/tests'; return; }
+  if (!code) { location.hash = '#/modes'; return; }
   show(loading('Opening the test…'));
   const info = await rpc('test_info', { p_code: code });
-  if (!info) { show(card(empty('Test not found', 'This test link is not valid. Ask your teacher for the link again.', link('#/tests', 'Available tests', 'btn')))); return; }
-  if (info.is_owner && !['self', 'teachers_link'].includes(info.audience)) { show(card(empty('This is your own test', 'Students open this link to take it. You can preview it and see results from My Tests.', link('#/my-tests', 'My Tests', 'btn pri')))); return; }
+  if (!info) { show(card(empty('Test not found', 'This link is not valid any more.', link('#/modes', 'Tests/Exams', 'btn')))); return; }
+  if (info.is_owner && info.by_admin) { show(card(empty('This is your own test for everybody', 'You can preview it and see its results in Tests for everybody.', link('#/my-tests', 'Tests for everybody', 'btn pri')))); return; }
   if (info.attempt_status === 'submitted') { location.replace('#/report/' + info.attempt_id); return; }
-  if (info.school_pending && !info.attempt_id) { show(card(empty(info.title, 'Your school (' + (P().school || 'not chosen') + ') is waiting for approval by the admin. Tests open after it is approved. Edit profile shows the status.', link('#/profile', 'Edit profile', 'btn')))); return; }
-  if (!info.for_me && !info.attempt_id && info.blocked) {
-    const prem = /Premium/.test(info.blocked) && AU().perm.plan === 'free';
-    show(card(empty(info.title, info.blocked, prem ? link('#/membership', '★ Get Premium', 'btn pri') : (P().role === 'student' ? link('#/reports', 'My Reports', 'btn') : link('#/personal', 'My Performance', 'btn'))))); return;
-  }
   if (!info.for_me && !info.attempt_id) {
-    const me = P(), otherSchool = info.school && String(info.school).toLowerCase() !== String(me.school || '').toLowerCase();
-    const who = otherSchool ? 'students of ' + info.school : (info.target_classes || []).map(c => c === 'Dropper' ? 'Droppers' : 'Class ' + c).join(', ') + ' · ' + (info.target_streams || []).join(', ');
-    show(card(empty(info.title, 'This test is only for ' + who + '. You are ' + [me.class === 'Dropper' ? 'a Dropper' : 'in Class ' + (me.class || '?'), me.stream].filter(Boolean).join(' · ') + '. Ask your teacher if you think this is wrong.', link('#/tests', 'Available tests', 'btn')))); return;
+    show(card(empty(info.title, info.blocked || 'This test is not for your account.', link('#/modes', 'Tests/Exams', 'btn')))); return;
   }
-  if (!info.is_active && !info.attempt_id) { show(card(empty(info.title, 'This test is not open right now. Ask your teacher.', link('#/tests', 'Available tests', 'btn')))); return; }
   const startBtn = h('button', { type: 'button', class: 'btn pri pt-big', text: info.attempt_status === 'in_progress' ? 'Resume test' : 'Start test', onclick: async () => {
     startBtn.disabled = true; startBtn.textContent = 'Starting…';
     /* full screen is asked for at once, while the click still counts (after the network calls the browser may refuse it) */
@@ -2357,12 +2046,12 @@ async function pageTake(code) {
     }
     catch (e) { unFs(); startBtn.disabled = false; startBtn.textContent = 'Start test'; toast(e.message); }
   } });
-  show(h('div', { class: 'pt-start' }, card(h('p', { class: 'pt-sub', text: info.audience === 'self' ? 'Your personal test' : 'Test by ' + info.teacher }), h('h1', { text: info.title }),
+  show(h('div', { class: 'pt-start' }, card(h('p', { class: 'pt-sub', text: info.audience === 'self' ? 'Your personal test' : 'Test by अंक-IT' }), h('h1', { text: info.title }),
     h('div', { class: 'pt-stats' }, stat('Questions', info.n_questions), stat('Time', info.duration_min + ' min' + (+info.reading_min ? ' + ' + info.reading_min + ' min reading' : '')), stat('Maximum marks', num(info.max_marks != null ? info.max_marks : info.marks_correct * info.n_questions, 2))),
     schemeTable(info),
     h('h2', { text: 'Instructions' }),
     h('ul', { class: 'pt-feats' }, (info.sections || []).filter(x => +x.mx).map(x => (/^section\b/i.test(x.sec) ? x.sec : 'Section ' + x.sec) + ' has ' + x.n + ' questions: answer any ' + x.mx + ' of them, as in the real exam. After ' + x.mx + ' answers the others are locked; to change your choice, open an answered one and press Clear response.').concat(+info.reading_min ? ['Reading time: the first ' + info.reading_min + ' minutes are only for reading. You can go through all the questions, but you cannot type, tick or select any answer. After that the writing time of ' + info.duration_min + ' minutes (' + num(info.duration_min / 60, 1).replace(/\.0$/, '') + ' hours) starts and you can answer.'] : []).concat(['The timer starts when you press Start. It counts only while this page is open and online: if your internet or power goes it pauses, and when you open the test again it carries on from where it stopped, with your saved answers.', 'Your answers are saved automatically every few seconds. If your internet drops, keep going: they are saved again when it returns.', 'Use "Mark for review" to come back to a question. Marked questions with an answer are still marked.', 'Stay on the test in full screen. Switching to another tab or app, or leaving full screen, gives a warning. At 5 warnings the test is submitted automatically.', 'The test submits by itself when the time is up, and also if it is not finished within twice its time after you start. The correct answers open when the full exam time is over.']).map(x => h('li', { text: x }))),
-    h('p', { class: 'pt-hint', text: 'Signed in as ' + (P().full_name || P().email || P().avanti_id) + (P().school ? ' · ' + P().school : '') }),
+    h('p', { class: 'pt-hint', text: 'Signed in as ' + (P().full_name || P().email || P().avanti_id) }),
     startBtn)));
 }
 
@@ -2442,7 +2131,7 @@ function runExam(d) {
   const saved = h('span', { class: 'ex-saved', role: 'status' });
   const main = h('main', { class: 'ex-main' }), pal = h('div', { class: 'ex-grid' });
   const side = h('aside', { class: 'ex-side', 'aria-label': 'Question palette' },
-    h('div', { class: 'ex-who' }, h('b', { text: P().full_name || P().avanti_id || 'Student' }), h('span', { text: qs.length + ' questions' })), pal,
+    h('div', { class: 'ex-who' }, h('b', { text: P().full_name || P().avanti_id || 'You' }), h('span', { text: qs.length + ' questions' })), pal,
     h('ul', { class: 'ex-legend' }, [['ans', 'Answered'], ['na', 'Not answered'], ['nv', 'Not visited'], ['mk', 'Marked for review'], ['am', 'Answered and marked']].map(([k, t]) => h('li', {}, h('i', { class: 'ex-p ' + k }), t))),
     h('button', { type: 'button', class: 'btn pri ex-submit ex-submit2', text: 'Submit test', onclick: () => askSubmit() }));
   const palBtn = h('button', { type: 'button', class: 'btn ex-palbtn', text: 'Questions', 'aria-expanded': 'false', onclick: e => { const o = root.classList.toggle('pal-open'); e.target.setAttribute('aria-expanded', String(o)); } });
@@ -2633,488 +2322,23 @@ function runExam(d) {
   tickTimer(); draw();
 }
 
-/* ---------- Teachers: students of their school ---------- */
-/* Students sign in with Google (the email below). Only students the admin ticks as "Avanti student" sign in with
-   Avanti ID + date of birth instead (the server enforces this). */
-const COLS = ['student_id', 'email', 'dob', 'full_name', 'class', 'stream', 'category', 'gender', 'session'];
-const COL_LBL = { student_id: 'Student ID', email: 'Google email', dob: 'Date of birth', full_name: 'Full name', class: 'Class', stream: 'Stream', category: 'Category', gender: 'Gender', session: 'Session' };
-const pickFrom = (list, v) => { const t = String(v == null ? '' : v).trim(); return list.find(x => x.toLowerCase() === t.toLowerCase()) || t; };
-function studentForm(o) {
-  o = o || {}; const v = o.values || {}, edit = !!o.edit;
-  const sel = (id, list, val) => { const x = h('select', { id, class: 'pt-in' }, h('option', { value: '', text: 'Choose…' }), list.map(z => h('option', { value: z, text: z }))); x.value = val || ''; return x; };
-  const avTick = o.avantiTick ? h('input', { type: 'checkbox', id: 'sfAvanti', checked: !!o.avanti }) : null;
-  const isAv = () => (avTick ? avTick.checked : !!(v.avanti || o.avanti));
-  const F = {
-    student_id: h('input', { id: 'sfId', class: 'pt-in', type: 'text', maxlength: 40, value: v.student_id || '', placeholder: 'Avanti ID', disabled: edit, autocomplete: 'off' }),
-    email: h('input', { id: 'sfMail', class: 'pt-in', type: 'email', maxlength: 200, value: v.email || '', placeholder: 'student@gmail.com', autocomplete: 'off' }),
-    dob: h('input', { id: 'sfDob', class: 'pt-in', type: 'date', max: new Date().toISOString().slice(0, 10), value: v.dob || '' }),
-    full_name: h('input', { id: 'sfName', class: 'pt-in', type: 'text', maxlength: 120, value: v.full_name || '' }),
-    class: sel('sfClass', CLASSES, v.class), stream: sel('sfStream', STREAMS, v.stream),
-    category: sel('sfCat', CATEGORIES, v.category), gender: sel('sfGender', GENDERS, v.gender),
-    session: sel('sfSession', SESSIONS, v.session || '')
-  };
-  const req = k => k !== 'session' && !(edit && (k === 'dob' || k === 'email' || k === 'student_id')) && !(k === 'email' && isAv()) && !((k === 'dob' || k === 'student_id') && !isAv());
-  const showId = () => edit ? !!v.student_id : isAv();
-  const fld = (k, hint) => h('label', { class: 'pt-fld', for: F[k].id }, h('span', {}, COL_LBL[k], k === 'session' ? null : h('b', { class: 'pt-req', text: ' *', hidden: !req(k) })), F[k], hint ? h('small', { text: hint }) : null);
-  let idFld = null, idNote = null;
-  const node = h('div', { class: 'pt-form' },
-    avTick ? h('label', { class: 'pt-fld pt-check', for: 'sfAvanti' }, h('span', {}, avTick, ' Avanti student'), h('small', { text: 'Ticked: signs in with Avanti ID + date of birth (Premium included). Not ticked: signs in with Google using the email below.' })) : null,
-    o.hideId ? null : h('div', { class: 'pt-row2' }, idFld = fld('student_id', edit ? 'The ID cannot be changed.' : 'The Avanti student signs in with this ID.'),
-      fld('email', isAv() ? 'Optional for Avanti students.' : 'The student signs in with this Google account.')),
-    o.hideId || edit ? null : idNote = h('p', { class: 'pt-hint', text: 'The Student ID is made automatically (St + date and time) and shown after saving.' }),
-    o.hideId ? null : fld('dob', isAv() ? (edit && !v.dob ? 'Only the admin sees this. It is the Avanti student\'s sign-in password.' : 'Used as the password with the Avanti ID.') : 'Optional (students who are not Avanti students sign in with Google).'),
-    fld('full_name'), h('div', { class: 'pt-row2' }, fld('class'), fld('stream')), h('div', { class: 'pt-row2' }, fld('category'), fld('gender')), fld('session', 'Filled from the class: Class 11 → ' + sessionFor('11') + ', Class 12 / Dropper → ' + sessionFor('12') + '.'));
-  F.class.addEventListener('change', () => { if (F.class.value) F.session.value = sessionFor(F.class.value); });
-  const paintId = () => { if (idFld) idFld.hidden = !showId(); if (idNote) idNote.hidden = isAv(); };
-  paintId();
-  node.values = () => { const r = {}; COLS.forEach(k => { r[k] = (F[k].value || '').trim(); }); if (!edit && !isAv()) r.student_id = ''; return r; };
-  node.missing = () => COLS.filter(k => req(k) && !(o.hideId && (k === 'student_id' || k === 'dob' || k === 'email')) && !node.values()[k]).map(k => COL_LBL[k]);
-  node.avanti = () => isAv();
-  if (avTick) avTick.addEventListener('change', () => { paintId(); node.querySelectorAll('.pt-fld').forEach(l => { const k = Object.keys(F).find(x => l.contains(F[x])); if (!k) return; const b = l.querySelector('.pt-req'); if (b) b.hidden = !req(k); }); });
-  return node;
-}
-const STUDENT_PLANS = [['free', 'Free student'], ['premium', 'Premium student (2 years for Class 11, 1 year for Class 12 / Dropper, from today)']];   /* "Avanti student" is the tick in the form */
-const planSel = (id, val) => { const x = h('select', { id, class: 'pt-in', 'aria-label': 'Student plan' }, STUDENT_PLANS.map(([k, t]) => h('option', { value: k, text: t }))); x.value = val || 'free'; return x; };
-async function addStudentFlow(after, defSchool) {
-  const admin = can('isAdmin');
-  const f = studentForm({ avantiTick: admin }); const msg = h('p', { class: 'pt-msg', role: 'status' });   /* the admin chooses the school; a teacher always adds to their own school */
-  const sch = admin ? schoolSelect('addStuSchool', defSchool || '', 'Choose a school', true) : null, plan = admin ? planSel('addStuPlan', 'free') : null;
-  modal('Add a student', h('div', {}, h('p', { class: 'pt-hint', text: (admin ? 'Choose the school below. ' : 'Adds the student to ' + (P().school || 'your school') + '. ') + 'They sign in with Google using the email you type' + (admin ? ' (Avanti students: Avanti ID + date of birth).' : '.') }),
-      admin ? h('div', { class: 'pt-fld' }, h('span', {}, 'School', h('b', { class: 'pt-req', text: ' *' })), sch, h('small', { text: 'Not in the list? Choose "Other" and type it.' })) : null,
-      admin ? h('label', { class: 'pt-fld', for: 'addStuPlan' }, h('span', { text: 'Plan' }), plan, h('small', { text: 'Premium lasts 2 years for Class 11 and 1 year for Class 12 / Dropper, counted from today. Students added by any other teacher are always Free.' })) : null, f, msg),
-    [{ text: 'Cancel', onclick: () => {} }, { text: 'Add student', pri: true, onclick: close => {
-      const miss = f.missing(); if (admin && !sch.value()) miss.unshift('School'); if (miss.length) { msg.textContent = 'Please fill in: ' + miss.join(', '); msg.className = 'pt-msg bad'; return false; }
-      msg.textContent = 'Saving…'; msg.className = 'pt-msg';
-      rpc('teacher_add_student', { p: Object.assign(f.values(), admin ? { school: sch.value(), plan: f.avanti() ? 'avanti' : plan.value } : {}) }).then(r => { close(); toast('Added ' + f.values().full_name + ' (ID ' + r.student_id + ')'); if (after) after(); })
-        .catch(e => { msg.textContent = e.message; msg.className = 'pt-msg bad'; });
-      return false;
-    } }]);
-}
-/* Free teachers: Students/Teachers is part of the Premium teacher plan (an upgrade page, never a redirect) */
-function premiumTeacherPage() {
-  show(head('Students/Teachers', ''), card(h('div', { class: 'pt-state' }, h('p', { class: 'pt-st-t', text: 'Students/Teachers is part of the Premium teacher plan' }),
-      h('p', { text: 'See every student of your school by class, stream and session, with sign-in status, tests taken, average score and last test, and open any student\u2019s test history.' }),
-      h('p', { class: 'pt-hint', text: 'Students register by themselves and choose their school; you see them here once your school is approved.' }),
-      h('div', { class: 'pt-actions' }, link('#/membership', '\u2605 Upgrade to Premium', 'btn pt-gold'), link('#/my-tests', 'School Tests & Results', 'btn')))));
-}
-function pageAddStudent() {
-  /* only the admin adds students (the server refuses everyone else): students register by themselves and choose their school */
-  if (!can('isAdmin')) {
-    if (P().role === 'teacher' && !can('manageStudents')) return premiumTeacherPage();
-    return show(head('Add a student', ''), card(empty('Students register by themselves', 'Students sign in with Google (Avanti students with their Avanti ID) and choose their school. Only the admin adds students. ' + (can('manageStudents') ? 'You see them in Students/Teachers once your school is approved.' : ''),
-      can('manageStudents') ? link('#/students', 'Students/Teachers', 'btn pri') : link('#/help', 'Contact Us', 'btn'))));
-  }
-  if (can('manageStudents')) { location.replace('#/students'); return; }
-  let f = studentForm(); const holder = h('div', {}, f), msg = h('p', { class: 'pt-msg', role: 'status' }), done = h('div', { class: 'pt-plist' });
-  const btn = h('button', { type: 'button', class: 'btn pri pt-big', text: 'Add student', onclick: async () => {
-    const miss = f.missing(); if (miss.length) { msg.textContent = 'Please fill in: ' + miss.join(', '); msg.className = 'pt-msg bad'; return; }
-    btn.disabled = true; msg.textContent = 'Saving…'; msg.className = 'pt-msg';
-    try {
-      const v = f.values(), r = await rpc('teacher_add_student', { p: v });
-      msg.textContent = 'Added. ' + v.full_name + ' can now sign in with Google using ' + v.email + '.'; msg.className = 'pt-msg ok';
-      done.prepend(h('div', { class: 'pt-si' }, h('b', { text: '✓' }), h('span', { class: 'pt-si-t', text: v.full_name + ' · ' + r.student_id }), h('span', { class: 'pt-hint', text: 'Class ' + v.class + ' · ' + v.stream + ' · ' + (v.session || sessionFor(v.class)) })));
-      f = studentForm(); holder.textContent = ''; holder.append(f);
-    } catch (e) { msg.textContent = e.message; msg.className = 'pt-msg bad'; }
-    btn.disabled = false;
-  } });
-  show(head('Add a student', 'Students of ' + (P().school || 'your school') + ' sign in with Google using the email you add here.'),
-    h('div', { class: 'pt-grid2' }, card(h('h2', { text: 'Student details' }), holder, h('div', { class: 'pt-actions' }, btn), msg),
-      h('div', { class: 'pt-col' }, card(h('h2', { text: 'Added just now' }), done, h('p', { class: 'pt-hint', text: 'Students you add here appear in this list until you leave the page.' })),
-        card(h('h2', { text: 'Premium for teachers' }), h('ul', { class: 'pt-feats' }, ['See every student of your school by class and batch, with their test performance', 'Upload a whole class at once from Excel or CSV', 'Edit any student\'s details'].map(x => h('li', { text: x }))), link('#/membership', 'Upgrade to Premium', 'btn pt-gold')))));
-}
-
-let XLSX_P = null;
-function loadXlsx() { if (!XLSX_P) XLSX_P = new Promise((res, rej) => { if (window.XLSX) return res(); const sc = document.createElement('script'); sc.src = 'vendor/xlsx-0.18.5.full.min.js'; sc.onload = res; sc.onerror = () => { XLSX_P = null; rej(new Error('Could not load the Excel reader. Check your internet connection.')); }; document.head.append(sc); }); return XLSX_P; }
-const TEMPLATE_BASE = [COLS, ['', 'priya.sharma@gmail.com', '2008-05-14', 'Priya Sharma', '11', 'JEE', 'OBC-NCL', 'Female', sessionFor('11')], ['', 'rohan.k@gmail.com', '', 'Rohan Kumar', '12', 'NEET', 'General', 'Male', sessionFor('12')]];
-const TEMPLATE_SCHOOL = 'JNV South Canara';
-function templateRows() {
-  if (!can('isAdmin')) return TEMPLATE_BASE;
-  return TEMPLATE_BASE.map((r, i) => r.concat(i === 0 ? ['school', 'plan'] : [TEMPLATE_SCHOOL, i === 1 ? 'free' : 'premium']))
-    .concat([['2401234567', '', '2008-03-04', 'Asha Verma', '11', 'JEE', 'SC', 'Female', sessionFor('11'), TEMPLATE_SCHOOL, 'avanti']]);
-}
-async function downloadTemplate(kind) {
-  const TEMPLATE = templateRows(), HCOLS = TEMPLATE[0];
-  if (kind === 'csv') { saveCsv('students_template.csv', TEMPLATE); return; }
-  try {
-    await loadXlsx();
-    const ws = window.XLSX.utils.aoa_to_sheet(TEMPLATE); ws['!cols'] = HCOLS.map(() => ({ wch: 18 }));
-    const help = window.XLSX.utils.aoa_to_sheet([['Column', 'What to write'], ['student_id', 'Only for Avanti students: their Avanti ID. Leave empty for everyone else: a Student ID (St + date and time) is made automatically.'], ['email', 'The student\'s Google email: they sign in with this Google account. Required (not needed for Avanti students).'], ['dob', 'Date of birth, YYYY-MM-DD or DD-MM-YYYY. Optional, except for Avanti students (it is their password).'], ['full_name', 'Full name'], ['class', CLASSES.join(', ') + ' (11th, XI, 12th, XII also work)'], ['stream', STREAMS.join(', ') + ' (PCM is read as JEE, PCB as NEET)'], ['category', CATEGORIES.join(', ')], ['gender', GENDERS.join(', ')], ['session', 'Optional. Leave blank to fill it from the class: Class 11 → ' + sessionFor('11') + ', Class 12 / Dropper → ' + sessionFor('12')]]);
-    if (can('isAdmin')) window.XLSX.utils.sheet_add_aoa(help, [['school', 'School name (admin only). Required on every row.'], ['plan', 'free, premium or avanti (admin only). avanti = Avanti student: signs in with Avanti ID + date of birth. Empty = free. Students added by other teachers are always Free.']], { origin: -1 });
-    help['!cols'] = [{ wch: 14 }, { wch: 90 }];
-    const wb = window.XLSX.utils.book_new(); window.XLSX.utils.book_append_sheet(wb, ws, 'Students'); window.XLSX.utils.book_append_sheet(wb, help, 'How to fill');
-    window.XLSX.writeFile(wb, 'students_template.xlsx');
-  } catch (e) { toast(e.message); }
-}
-const HDR = { caste: 'category', 'caste category': 'category', 'social category': 'category', 'category ': 'category', sex: 'gender', 'roll no': 'student_id', 'roll number': 'student_id', 'student name': 'full_name', 'student id': 'student_id', studentid: 'student_id', id: 'student_id', 'avanti id': 'student_id', avanti_id: 'student_id', 'e-mail': 'email', 'email id': 'email', 'google email': 'email', gmail: 'email', 'email address': 'email', 'date of birth': 'dob', 'date_of_birth': 'dob', birthdate: 'dob', name: 'full_name', 'full name': 'full_name', 'student name': 'full_name', 'class': 'class', grade: 'class' };
-function normRow(o) {
-  const r = {};
-  Object.keys(o).forEach(k => { const key = String(k).trim().toLowerCase(); const c = HDR[key] || key.replace(/\s+/g, '_'); if (COLS.includes(c)) r[c] = o[k]; });
-  let d = r.dob;
-  if (d instanceof Date && !isNaN(d)) { const x = new Date(d.getTime() + 12 * 3600e3); d = x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); }
-  else if (typeof d === 'number' && window.XLSX) { const p = window.XLSX.SSF.parse_date_code(d); d = p ? p.y + '-' + String(p.m).padStart(2, '0') + '-' + String(p.d).padStart(2, '0') : String(d); }
-  const out = {}; COLS.forEach(k => { out[k] = String((k === 'dob' ? d : r[k]) == null ? '' : (k === 'dob' ? d : r[k])).trim(); });
-  const sk = Object.keys(o).find(k => ['school', 'school name'].includes(String(k).trim().toLowerCase())); out.school = sk ? String(o[sk] == null ? '' : o[sk]).trim() : '';
-  const pk = Object.keys(o).find(k => String(k).trim().toLowerCase() === 'plan'); out.plan = pk ? String(o[pk] == null ? '' : o[pk]).trim().toLowerCase() : '';
-  /* exact values are kept; anything else is converted and listed as a warning, or rejected when it cannot be converted */
-  const raw = Object.assign({}, out), warn = [], err = [];
-  const conv = { class: v => pickFrom(CLASSES, normClass(v)), stream: v => pickFrom(STREAMS, normStream(v)), category: v => pickFrom(CATEGORIES, normCategory(v)), gender: v => pickFrom(GENDERS, normGender(v)) };
-  Object.keys(conv).forEach(k => { out[k] = conv[k](out[k]); });
-  let swapped = false;
-  if (!CATEGORIES.includes(out.category) && GENDERS.includes(conv.gender(raw.category)) && (!raw.gender || CATEGORIES.includes(conv.category(raw.gender)))) {   /* Category and Gender columns swapped in the file */
-    out.category = raw.gender ? conv.category(raw.gender) : ''; out.gender = conv.gender(raw.category); swapped = true;
-    warn.push('Category and Gender were in each other\'s columns: Category → ' + (out.category || '?') + ', Gender → ' + out.gender);
-  }
-  [['class', CLASSES], ['stream', STREAMS], ['category', CATEGORIES], ['gender', GENDERS]].forEach(([k, L]) => {
-    if (!out[k]) return;
-    if (!L.includes(out[k])) err.push(COL_LBL[k] + ' "' + raw[k] + '" is not one of ' + L.join(', '));
-    else if (!(swapped && (k === 'category' || k === 'gender')) && out[k] !== raw[k]) warn.push(COL_LBL[k] + ' "' + raw[k] + '" → ' + out[k]);
-  });
-  if (!out.session && CLASSES.includes(out.class)) out.session = sessionFor(out.class);
-  if (out.plan === 'avanti' && !out.student_id) err.push('Avanti ID missing (student_id column)');
-  if (out.plan !== 'avanti') out.student_id = '';   /* made automatically */
-  if (can('isAdmin') && !out.school) err.push('school missing');
-  if (out.plan && !['free', 'premium', 'avanti'].includes(out.plan)) err.push('plan must be free, premium or avanti');
-  if ((out.plan === 'premium' || out.plan === 'avanti') && !can('isAdmin')) err.push('Only the admin can add Premium or Avanti students');
-  if (out.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(out.email)) err.push('email not understood');
-  if (out.dob && !/^\d{4}-\d{1,2}-\d{1,2}$|^\d{1,2}[-/.]\d{1,2}[-/.]\d{4}$/.test(out.dob)) err.push('date of birth not understood');
-  if (out.session && !/^\d{4}-\d{2}$/.test(out.session)) err.push('Session must look like ' + sessionFor('12'));
-  ['full_name', 'class', 'stream', 'category', 'gender'].forEach(k => { if (!out[k]) err.push(COL_LBL[k] + ' missing'); });
-  if (out.plan === 'avanti' && !out.dob) err.push('Date of birth missing (needed for Avanti students)');
-  if (out.plan !== 'avanti' && !out.email) err.push('Google email missing');
-  out._warn = warn.join('; ');
-  out._err = err.join('; ');
-  return out;
-}
-async function readSheet(file) {
-  await loadXlsx();
-  const wb = window.XLSX.read(await file.arrayBuffer(), { type: 'array', cellDates: true });
-  const ws = wb.Sheets[wb.SheetNames[0]];
-  return window.XLSX.utils.sheet_to_json(ws, { defval: '', raw: true }).map(normRow).filter(r => COLS.some(k => r[k]));
-}
-function bulkUpload(after) {
-  const out = h('div', { class: 'pt-bulk' });
-  const fileIn = h('input', { type: 'file', accept: '.csv,.xlsx,.xls', id: 'bulkFile', class: 'pt-file' });
-  const admin = can('isAdmin');   /* the admin's file has school and plan columns; a teacher's students always go to their own school, Free */
-  const body = h('div', {}, h('p', { class: 'pt-hint', text: 'Use the template: one row per student. Columns: ' + templateRows()[0].join(', ') + '. ' + (admin ? 'school is required on every row; plan is free, premium or avanti (empty = free). ' : '') + 'Fill student_id only for Avanti students (their Avanti ID); every other student gets a Student ID made automatically. A student already in the list (same Avanti ID, or same email) is not added again; only their date of birth is saved.' }),
-    h('div', { class: 'pt-actions' }, h('button', { type: 'button', class: 'btn', text: '⬇ Template (Excel)', onclick: () => downloadTemplate('xlsx') }), h('button', { type: 'button', class: 'btn', text: '⬇ Template (CSV)', onclick: () => downloadTemplate('csv') })),
-    h('label', { class: 'pt-drop', for: 'bulkFile' }, h('b', { text: 'Choose a .xlsx or .csv file' }), h('span', { text: 'Excel or CSV, up to 2000 students' }), fileIn), out);
-  let rows = [];
-  fileIn.addEventListener('change', async () => {
-    const f = fileIn.files[0]; out.textContent = ''; if (!f) return;
-    out.append(loading('Reading ' + f.name + '…'));
-    try { rows = await readSheet(f); } catch (e) { out.textContent = ''; out.append(errorBox('Could not read the file: ' + e.message)); return; }
-    out.textContent = '';
-    if (!rows.length) { out.append(empty('No students found', 'The first sheet has no rows under the headings. Use the template.')); return; }
-    if (rows.length > 2000) { out.append(errorBox('This file has ' + rows.length + ' rows. Upload up to 2000 at a time.')); return; }
-    const bad = rows.filter(r => r._err).length, conv = rows.filter(r => !r._err && r._warn).length;
-    out.append(h('p', { class: 'pt-meta' }, h('b', { text: rows.length + ' students found' }), bad ? ' · ' + bad + ' with problems (red: these rows will not be saved; fix them in the file and upload again)' : ''),
-      conv ? h('div', { class: 'pt-note pt-warnnote', role: 'note' }, h('b', { text: conv + ' row' + (conv === 1 ? '' : 's') + ' will be converted before saving (yellow). ' }), 'Allowed values are Class 11, 12, Dropper · Stream JEE, NEET, KCET (PCM), KCET (PCB) · Category General, Gen-EWS, OBC-NCL, SC, ST · Gender Male, Female, Other. Check each change below before you upload.') : null,
-      h('div', { class: 'pt-tw pt-tw-s' }, h('table', { class: 'pt-t' }, h('thead', {}, h('tr', {}, ['#'].concat(COLS.map(k => COL_LBL[k]), ['Check']).map(x => h('th', { text: x })))),
-        h('tbody', {}, rows.slice(0, 200).map((r, i) => h('tr', { class: r._err ? 'pt-badrow' : r._warn ? 'pt-warnrow' : null }, h('td', { text: i + 1 }), COLS.map(k => h('td', { text: r[k] || (k === 'student_id' ? 'made automatically' : '—') })), h('td', { text: r._err || (r._warn ? 'Will convert: ' + r._warn : 'OK') })))))),
-      rows.length > 200 ? h('p', { class: 'pt-hint', text: 'Showing the first 200 rows.' }) : '');
-  });
-  const close = modal('Bulk upload students', body, [{ text: 'Close', onclick: () => {} }, { text: 'Upload students', pri: true, onclick: () => {
-    if (!rows.length) { toast('Choose a file first'); return false; }
-    const good = rows.filter(r => !r._err), convN = good.filter(r => r._warn).length;
-    if (!good.length) { toast('No row can be saved. Fix the red rows in the file and choose it again.'); return false; }
-    if (admin) good.forEach(r => { r.plan = r.plan || 'free'; });
-    const go = () => {
-    out.prepend(loading('Uploading ' + good.length + ' students…'));
-    rpc('teacher_add_students', { p_rows: good.map(r => { const o = Object.assign({}, r); delete o._err; delete o._warn; return o; }) }).then(res => {
-      const ok = res.filter(x => x.ok), added = ok.filter(x => x.action === 'added').length, upd = ok.filter(x => x.action === 'exists').length, dobSet = ok.filter(x => x.action === 'dob').length, fail = res.filter(x => !x.ok);
-      out.textContent = '';
-      out.append(h('div', { class: 'pt-stats' }, stat('Added', added), stat('Date of birth saved', dobSet, 'for students already in the list'), stat('Already registered', upd, 'skipped (other school, or no date given)'), stat('Not saved', fail.length)),
-        fail.length ? h('div', { class: 'pt-tw pt-tw-s' }, h('table', { class: 'pt-t' }, h('thead', {}, h('tr', {}, ['Row', 'Student ID', 'Problem'].map(x => h('th', { text: x })))),
-          h('tbody', {}, fail.map(x => h('tr', { class: 'pt-badrow' }, h('td', { text: x.row }), h('td', { text: x.student_id || (good[x.row - 1] || {}).student_id || (good[x.row - 1] || {}).email || '—' }), h('td', { text: x.error })))))) : h('p', { class: 'pt-msg ok', text: 'All students saved.' }));
-      rows = []; fileIn.value = ''; if (after) after();
-    }).catch(e => { out.querySelector('.pt-state') && out.querySelector('.pt-state').remove(); out.prepend(errorBox(e.message)); });
-    };
-    if (convN || good.length < rows.length) confirmBox('Upload with changes?', (convN ? convN + ' row' + (convN === 1 ? '' : 's') + ' will be converted to the allowed values exactly as shown in yellow. ' : '') + (rows.length - good.length ? (rows.length - good.length) + ' red row' + (rows.length - good.length === 1 ? '' : 's') + ' will not be uploaded. ' : '') + 'Continue?', 'Upload ' + good.length + ' students').then(ok => { if (ok) go(); });
-    else go();
-    return false;
-  } }]);
-  return close;
-}
-/* Admin only: choose a plan for a teacher or student. Free = no Premium. Premium = until a date (default one year). Avanti = on the Avanti list, Premium included. */
-const PLAN_NAMES = { free: 'Free', premium: 'Premium', avanti: 'Avanti', staff: 'Avanti staff' };
-function planPicker(cur, until, canPremium, years, teacher) {
-  const oneYear = () => { const d = new Date(); d.setFullYear(d.getFullYear() + (years || 1)); return d.toISOString().slice(0, 10); };
-  const sel = h('select', { class: 'pt-in', id: 'plPlan', 'aria-label': 'Plan' }, ['free', 'premium', 'avanti'].map(k => h('option', { value: k, text: teacher ? { free: 'Free Teacher', premium: 'Premium Teacher (until a date)', avanti: 'Avanti Teacher' }[k] : k === 'avanti' ? 'Avanti student (signs in with Avanti ID + date of birth, Premium included)' : PLAN_NAMES[k] + (k === 'premium' ? ' (until a date)' : '') })));
-  sel.value = cur === 'premium' || cur === 'avanti' ? cur : 'free';
-  const dt = h('input', { type: 'date', class: 'pt-in', id: 'plUntil', min: new Date().toISOString().slice(0, 10), value: until ? String(until).slice(0, 10) : oneYear() });
-  const dtRow = h('label', { class: 'pt-fld', for: 'plUntil' }, h('span', { text: 'Premium until' }), dt);
-  const hint = h('small', {});
-  const sync = () => {
-    dtRow.hidden = sel.value !== 'premium';
-    hint.textContent = sel.value === 'free' ? 'Free: PYQs and past papers with PDFs. Signs in with Google.' : sel.value === 'avanti' ? (teacher ? 'Avanti Teacher: Premium included, no end date. Signs in with Google.' : 'Avanti student: signs in with Avanti ID + date of birth; Premium included, no end date.') : 'Premium: practice questions, DPPs, handouts and solved PDFs until this date. Signs in with Google.';
-    const o = [...sel.options].find(x => x.value === 'premium'); if (o) o.disabled = canPremium === false;
-  };
-  sel.addEventListener('change', sync); sync();
-  const node = h('div', { class: 'pt-plan' }, h('label', { class: 'pt-fld', for: 'plPlan' }, h('span', { text: 'Plan' }), sel, hint), dtRow);
-  node.start = sel.value;
-  node.startUntil = dt.value;
-  node.changed = () => sel.value !== node.start || (sel.value === 'premium' && dt.value !== node.startUntil);
-  node.value = () => ({ plan: sel.value, until: sel.value === 'premium' ? dt.value : null });
-  return node;
-}
-/* Admin only: the six account types for Edit teacher / Edit student. One choice sets the role (student or teacher) and the plan. */
-const ACCOUNT_KINDS = [['free_student', 'Free Student'], ['free_teacher', 'Free Teacher'], ['premium_student', 'Premium Student (1 year plan)'], ['premium_teacher', 'Premium Teacher (1 year plan)'], ['avanti_student', 'Avanti Student'], ['avanti_teacher', 'Avanti Teacher']];
-const kindOf = (role, planLabel) => { const r = role === 'teacher' ? 'teacher' : 'student'; return planLabel === 'staff' ? 'avanti_teacher' : planLabel === 'avanti' ? 'avanti_' + r : planLabel === 'premium' ? 'premium_' + r : 'free_' + r; };
-function accountPicker(role, planLabel, until, opt) {
-  opt = opt || {};
-  const oneYear = () => { const d = new Date(); d.setFullYear(d.getFullYear() + 1); return d.toISOString().slice(0, 10); };
-  const start = kindOf(role, planLabel);
-  const sel = h('select', { class: 'pt-in', id: 'acKind', 'aria-label': 'Account type' }, ACCOUNT_KINDS.map(([k, t]) => h('option', { value: k, text: t, disabled: !!opt.noTeacher && /_teacher$/.test(k) && k !== start })));
-  sel.value = start;
-  const dt = h('input', { type: 'date', class: 'pt-in', id: 'acUntil', min: new Date().toISOString().slice(0, 10), value: until ? String(until).slice(0, 10) : oneYear() });
-  const dtRow = h('label', { class: 'pt-fld', for: 'acUntil' }, h('span', { text: 'Premium until' }), dt);
-  const hint = h('small', {});
-  const HINT = { free: 'Free: PYQs and past papers with PDFs.', premium: 'Premium: practice questions, DPPs, handouts and solved PDFs until the date below (one year from today unless you change it).', avanti: 'Avanti: Premium included, no end date.' };
-  const sync = () => {
-    const kind = sel.value, plan = kind.split('_')[0], r = kind.split('_')[1];
-    dtRow.hidden = plan !== 'premium';
-    hint.textContent = HINT[plan] + (kind === 'avanti_teacher' ? ' Avanti Teacher has every teacher feature.' : '') + (r !== (role === 'teacher' ? 'teacher' : 'student') ? ' This also changes the account to ' + (r === 'teacher' ? 'a Teacher' : 'a Student') + '.' : '');
-  };
-  sel.addEventListener('change', sync); sync();
-  const node = h('div', { class: 'pt-plan' }, h('label', { class: 'pt-fld', for: 'acKind' }, h('span', { text: 'Account type' }), sel, hint), dtRow);
-  node.startUntil = dt.value;
-  node.changed = () => sel.value !== start || (sel.value.startsWith('premium') && dt.value !== node.startUntil);
-  node.value = () => ({ kind: sel.value, until: sel.value.startsWith('premium') ? dt.value : null });
-  return node;
-}
-async function saveAccount(target, pick) {
-  if (!pick.changed()) return;
-  const v = pick.value();
-  await rpc('admin_set_account', { p_user: target.user_id || null, p_student_id: target.user_id ? null : (target.student_id || null), p_kind: v.kind, p_until: v.until });
-}
-/* Plan badge for the admin lists: Free / Premium (with the end date) / Avanti / Avanti staff */
-function planBadge(x) {
-  const k = x.plan_label || (x.plan === 'free' ? 'free' : x.plan === 'staff' ? 'staff' : 'premium');
-  return h('span', {}, badge(PLAN_NAMES[k] || 'Free', k === 'free' ? null : 'mid'), k === 'premium' && x.premium_until ? h('div', { class: 'pt-hint', text: 'until ' + day(x.premium_until) }) : null);
-}
-function editStudent(st, after) {
-  if (!can('isAdmin')) { toast('Only the admin can change student details.'); return; }   /* teachers can only view their students */
-  const f = studentForm({ edit: true, values: st, hideId: !st.student_id }); const msg = h('p', { class: 'pt-msg', role: 'status' });
-  const sch = schoolSelect('esSchool', st.school || '', 'Choose a school', true, { noSchool: true });   /* st.school is now sent by the database (it was missing, so the box was empty) */
-  const pick = accountPicker('student', st.plan_label, st.premium_until, { noTeacher: !st.user_id || !!st.student_id });
-  modal('Edit ' + (st.full_name || 'student'), h('div', {}, st.student_id ? null : h('p', { class: 'pt-hint', text: 'Signs in with Google: ' + (st.email || '') }), f,
-      h('div', { class: 'pt-fld' }, h('span', { text: 'School' }), sch, h('small', { text: 'Not in the list? Choose "Other" and type it.' })), pick, msg),
-    [{ text: 'Cancel', onclick: () => {} }, { text: 'Save changes', pri: true, onclick: close => {
-      const miss = f.missing(); if (miss.length) { msg.textContent = 'Please fill in: ' + miss.join(', '); msg.className = 'pt-msg bad'; return false; }
-      const v = f.values(); delete v.student_id; if (!v.dob || v.dob === st.dob) delete v.dob; if (sch.value()) v.school = sch.value();
-      rpc('teacher_update_student', { p_user: st.student_id ? null : st.user_id, p_student_id: st.student_id || null, p: v })
-        .then(() => saveAccount(st, pick))
-        .then(() => { close(); toast('Saved'); if (after) after(); }).catch(e => { msg.textContent = e.message; msg.className = 'pt-msg bad'; });
-      return false;
-    } }]);
-}
-async function studentTests(st) {
-  const body = h('div', {}, loading());
-  modal((st.full_name || 'Student') + ' · tests', body, [{ text: 'Close', pri: true, onclick: () => {} }]);
-  try {
-    const list = await rpc('student_attempts', { p_user: st.user_id });
-    body.textContent = '';
-    body.append(list.length ? h('div', { class: 'pt-tw' }, h('table', { class: 'pt-t' }, h('thead', {}, h('tr', {}, ['Test', 'Date', 'Score', 'C / W / S', ''].map(x => h('th', { text: x })))),
-      h('tbody', {}, list.map(a => h('tr', {}, h('td', {}, h('b', { text: a.title })), h('td', { text: day(a.submitted_at) }), h('td', { class: 'pt-num', text: num(a.score, 2) + ' / ' + num(a.max_score, 2) }),
-        h('td', { class: 'pt-num', text: a.correct + ' / ' + a.wrong + ' / ' + a.skipped }), h('td', {}, a.can_open === false ? h('span', { class: 'pt-hint', text: 'Own practice', title: 'The student took this paper or mock on their own: its report is private to the student.' }) : h('a', { class: 'btn', href: '#/report/' + a.id, text: 'Report', onclick: () => { const m = document.querySelector('.pt-modal-back'); if (m) m.remove(); } }))))))) : empty('No tests yet', 'This student has not submitted a test.'));
-  } catch (e) { body.textContent = ''; body.append(errorBox(e.message)); }
-}
-let STU_SCHOOL = '', STU_NAME = '', STU_ROWS = new Map();
-/* Approval of a student's school: Approved / Not Approved (a school was chosen, the admin has not verified it) / Unassigned (no school yet) */
-function approvalBadge(x) {
-  const k = x.school_status;
-  return k === 'approved' ? badge('Approved', 'ok') : k === 'pending' ? badge('Not Approved', 'bad') : badge('Unassigned', 'mute');
-}
-async function pageStudents() {
-  if (!can('manageStudents')) { if (P().role === 'teacher') return premiumTeacherPage(); if (P().role === 'student') return show(card(empty('Students/Teachers is for teachers', 'This page is for teachers. Your tests and reports are in the profile menu.', link('#/tests', 'Available tests', 'btn pri')))); return nope('Students/Teachers is for teachers', ''); }
-  show(head('Students/Teachers', ''), loading('Loading your students…'));
-  const IS_ADMIN = can('isAdmin');
-  let R = IS_ADMIN ? { school: 'All schools', dob_visible: true, students: await rpc('admin_all_students') } : await rpc('school_students', { p_school: STU_SCHOOL || null });
-  R = R || { school: STU_SCHOOL || '', dob_visible: true, students: [] };
-  const all = R.students || [];
-  const DOB_SHOWN = R.dob_visible !== false;
-  const noDob = all.filter(x => x.student_id && !x.dob && (IS_ADMIN || x.source !== 'avanti')).length;
-  /* The teachers of the same school (Premium teachers and the admin). If the database function is not installed yet, the list is simply left out. */
-  const T = IS_ADMIN ? null : await rpc('school_teachers', { p_school: STU_SCHOOL || null }).catch(() => null);
-  const F = { school: '', cls: '', stream: '', category: '', gender: '', session: '', status: '', q: '' };   /* the School filter comes first, then Class */
-  STU_NAME = R.school || ''; STU_ROWS = new Map(all.filter(x => x.user_id).map(x => [x.user_id, x]));
-  const SORT = { key: 'full_name', dir: 1 }, STU_PAGE = 50; let page = 0;
-  const reload = () => pageStudents();
-  const uniq = k => [...new Set(all.map(x => x[k]).filter(Boolean))].sort((a, b) => String(a).localeCompare(String(b), 'en', { numeric: true }));
-  const tbody = h('tbody', {}), countEl = h('span', { class: 'pt-meta', role: 'status' }), thead = h('thead', {}), nav = h('nav', { class: 'pt-pager', 'aria-label': 'Students: pages' });
-  const dmy = d => (d ? String(d).slice(0, 10).split('-').reverse().join('-') : '-');
-  const regAt = x => x.registered_at || x.created_at || null;
-  /* columns by importance: who, class and stream, school, plan, dates, then the rest and the performance */
-  const COLS = [['No.', null], ['Name', 'full_name'], ['ID / Email', 'idmail'], ['Class', 'class'], ['Stream', 'stream']].concat(IS_ADMIN ? [['School', 'school'], ['Approval', 'school_status']] : [],
-    [['Plan', 'plan_label'], ['Date of Premium purchase', 'premium_since'], ['Date of Registration', 'registered'], ['Date of birth', 'dob'], ['Category', 'category'], ['Gender', 'gender'], ['Session', 'session']],
-    IS_ADMIN ? [['Heard from', 'heard_from']] : [], [['Tests', 'tests'], ['Average', 'avg_pct'], ['Last test', 'last_at'], ['', null]]);
-  const drawHead = () => { thead.textContent = ''; thead.append(h('tr', {}, COLS.map(([t, k]) => !k ? h('th', { text: t }) : h('th', { 'aria-sort': SORT.key === k ? (SORT.dir > 0 ? 'ascending' : 'descending') : 'none' },
-    h('button', { type: 'button', class: 'pt-sortb', title: 'Sort by ' + t, onclick: () => { if (SORT.key === k) SORT.dir *= -1; else { SORT.key = k; SORT.dir = ['tests', 'avg_pct', 'last_at', 'premium_since', 'registered'].includes(k) ? -1 : 1; } page = 0; draw(); } }, t, h('span', { class: 'pt-sorti', 'aria-hidden': 'true', text: SORT.key === k ? (SORT.dir > 0 ? '▲' : '▼') : '↕' })))))); };
-  const draw = () => {
-    const q = F.q.toLowerCase();
-    const rows = all.filter(x => (!F.school || (F.school === '__none__' ? x.school_status === 'unassigned' : String(x.school || '').toLowerCase() === F.school.toLowerCase())) && (!F.status || x.school_status === F.status) && (!F.cls || x.class === F.cls) && (!F.stream || x.stream === F.stream) && (!F.category || x.category === F.category) && (!F.gender || x.gender === F.gender) && (!F.session || x.session === F.session) && (!q || [x.full_name, x.student_id, x.email].some(v => String(v || '').toLowerCase().includes(q))));
-    const val = x => { const k = SORT.key; return k === 'idmail' ? x.student_id || x.email : k === 'registered' ? regAt(x) : x[k]; };
-    rows.sort((a, b) => { const A = val(a), B = val(b), ea = A == null || A === '', eb = B == null || B === ''; if (ea || eb) return ea && eb ? 0 : ea ? 1 : -1; return (typeof A === 'number' && typeof B === 'number' ? A - B : String(A).localeCompare(String(B), 'en', { numeric: true, sensitivity: 'base' })) * SORT.dir; });
-    drawHead();
-    const pages = Math.max(1, Math.ceil(rows.length / STU_PAGE)); page = Math.max(0, Math.min(page, pages - 1));
-    countEl.textContent = rows.length + ' of ' + all.length + ' students' + (pages > 1 ? ' · page ' + (page + 1) + ' of ' + pages + ' (' + STU_PAGE + ' per page)' : '');
-    tbody.textContent = '';
-    if (!rows.length) tbody.append(h('tr', {}, h('td', { colspan: COLS.length }, empty('No students match', all.length ? 'Change the filters above.' : 'Add students one by one, or upload a whole class from Excel.'))));
-    rows.slice(page * STU_PAGE, page * STU_PAGE + STU_PAGE).forEach((x, i) => tbody.append(h('tr', {},
-      h('td', { class: 'pt-num pt-serial', text: String(page * STU_PAGE + i + 1) }),
-      h('td', {}, x.user_id ? h('a', { class: 'pt-sname', href: '#/student/' + x.user_id, title: 'Open the dashboard of ' + (x.full_name || 'this student'), text: x.full_name || '—' }) : h('b', { text: x.full_name || '—' }),
-        !x.user_id || x.complete === false ? h('div', { class: 'pt-hint', text: [x.user_id ? '' : 'not signed in yet', x.complete === false ? 'profile not finished' : ''].filter(Boolean).join(' · ') }) : null),
-      h('td', { class: 'pt-idmail' }, x.student_id ? h('div', { text: 'ID ' + x.student_id }) : null, x.email ? h('div', { class: x.student_id ? 'pt-hint' : null, text: x.email }) : !x.student_id ? '-' : null),
-      h('td', { text: x.class ? (x.class === 'Dropper' ? 'Dropper' : 'Class ' + x.class) : '-' }), h('td', { text: x.stream || '-' }),
-      IS_ADMIN ? h('td', { text: x.school_status === 'unassigned' ? '-' : (x.school || '-') }) : null,
-      IS_ADMIN ? h('td', {}, approvalBadge(x)) : null,
-      h('td', {}, planBadge(x)),
-      h('td', { class: 'pt-num', text: x.premium_since ? day(x.premium_since) : '-' }),
-      h('td', { class: 'pt-num', text: regAt(x) ? day(regAt(x)) : '-' }),
-      h('td', { class: 'pt-num', text: dmy(x.dob) }),
-      h('td', { text: x.category || '-' }), h('td', { text: x.gender || '-' }), h('td', { text: x.session || '-' }),
-      IS_ADMIN ? h('td', { text: x.heard_from || '-' }) : null,
-      h('td', { class: 'pt-num', text: x.tests }), h('td', { class: 'pt-num pt-barcell' }, x.avg_pct == null ? '-' : [h('span', { text: pct(x.avg_pct) }), bar(x.avg_pct, x.avg_pct < 40 ? 'bad' : x.avg_pct < 70 ? 'mid' : 'ok')]),
-      h('td', { class: 'pt-num', text: x.last_at ? day(x.last_at) : '-' }),
-      h('td', {}, h('div', { class: 'pt-actions pt-nowrap' }, can('isAdmin') ? h('button', { type: 'button', class: 'btn', text: 'Edit', onclick: () => editStudent(x, reload) }) : null,
-        x.user_id && x.tests ? h('button', { type: 'button', class: 'btn', text: 'Tests', onclick: () => studentTests(x) }) : null)))));
-    pagerNav(nav, page, pages, p => { page = p; draw(); const t0 = tableCard.getBoundingClientRect().top; if (t0 < 0) tableCard.scrollIntoView({ block: 'start' }); });
-  };
-  const mkSel = (label, all1, list, key, name) => h('select', { class: 'pt-in', 'aria-label': label, onchange: e => { F[key] = e.target.value; page = 0; draw(); } }, h('option', { value: '', text: all1 }), list.map(v => h('option', { value: v, text: name ? name(v) : v })));
-  const withVals = (base, k) => base.concat(uniq(k).filter(v => !base.includes(v)));   /* the usual choices, plus any other value the list holds */
-  const signed = all.filter(x => x.signed_in).length, took = all.filter(x => x.tests > 0), avg = took.length ? took.reduce((a, x) => a + (+x.avg_pct || 0), 0) / took.length : null;
-  let schoolPick = null;
-  /* admin: the School filter (before Class) lists every school that has students, plus "Unassigned / No School" for Google sign-ins that never chose one */
-  const schoolNames = [...new Set(all.map(x => x.school).filter(v => v && !isBuiltin(v)))].sort((a, b) => String(a).localeCompare(String(b), 'en', { numeric: true }));
-  const teachersBox = h('div');
-  const drawTeachers = async () => { teachersBox.textContent = ''; if (!IS_ADMIN || !F.school || F.school === '__none__') return; try { teachersBox.append(mkTeachers(await rpc('school_teachers', { p_school: F.school }), F.school)); } catch (e) { /* the list is optional */ } };
-  const schoolFilter = IS_ADMIN ? h('select', { class: 'pt-in', 'aria-label': 'School', onchange: e => { F.school = e.target.value; page = 0; draw(); drawTeachers(); } },
-    h('option', { value: '', text: 'All schools' }), h('option', { value: '__none__', text: 'Unassigned / No School' }), schoolNames.map(v => h('option', { value: v, text: v }))) : null;
-  const mkTeachers = (T, school) => card(h('div', { class: 'pt-ct' }, h('h2', { text: 'Teachers of ' + school }), h('span', { class: 'pt-meta', text: T.length + ' teacher' + (T.length === 1 ? '' : 's') })),
-    T.length ? h('div', { class: 'pt-tw' }, h('table', { class: 'pt-t' }, h('thead', {}, h('tr', {}, ['Teacher', 'Plan', 'Date of Premium purchase', 'Date of Registration', 'Tests', 'School approval'].map(x => h('th', { text: x })))),
-      h('tbody', {}, T.map(t => h('tr', {},
-        h('td', {}, h('b', { text: t.full_name || '—' }), t.is_staff ? h('span', {}, ' ', badge('Avanti staff', 'mid')) : null, h('div', { class: 'pt-hint', text: t.email || '' })),
-        h('td', {}, planBadge(t)), h('td', { class: 'pt-num', text: t.premium_since ? day(t.premium_since) : '-' }), h('td', { class: 'pt-num', text: regAt(t) ? day(regAt(t)) : '-' }), h('td', { class: 'pt-num', text: t.tests }),
-        h('td', {}, t.approved ? badge('Approved', 'ok') : badge('Waiting', 'mid'))))))) : empty('No teachers yet', 'No teacher has chosen this school.'));
-  const teachersCard = T == null ? null : mkTeachers(T, R.school);
-  const tableCard = card(h('div', { class: 'pt-frow' }, IS_ADMIN ? schoolFilter : null, mkSel('Class', 'All classes', withVals(CLASSES, 'class'), 'cls', v => (v === 'Dropper' ? v : 'Class ' + v)), mkSel('Stream', 'All streams', withVals(STREAMS, 'stream'), 'stream'),
-      mkSel('Category', 'All categories', withVals(CATEGORIES, 'category'), 'category'), mkSel('Gender', 'All genders', withVals(GENDERS, 'gender'), 'gender'), mkSel('Session', 'All sessions', uniq('session'), 'session'),
-      IS_ADMIN ? h('select', { class: 'pt-in', 'aria-label': 'Approval', onchange: e => { F.status = e.target.value; page = 0; draw(); } }, h('option', { value: '', text: 'All approval states' }), h('option', { value: 'approved', text: 'Approved' }), h('option', { value: 'pending', text: 'Not Approved' }), h('option', { value: 'unassigned', text: 'Unassigned' })) : null,
-      h('input', { type: 'search', class: 'pt-in', placeholder: 'Search name, ID or email', 'aria-label': 'Search students', oninput: e => { F.q = e.target.value.trim(); page = 0; draw(); } })), countEl,
-    h('div', { class: 'pt-tw' }, h('table', { class: 'pt-t pt-sortable pt-stutab' }, thead, tbody)), nav);
-  show(head('Students/Teachers', R.school + ' · ' + all.length + ' student' + (all.length === 1 ? '' : 's'),
-      can('isAdmin') ? h('button', { type: 'button', class: 'btn', text: '+ Add a student', onclick: () => addStudentFlow(reload, F.school && F.school !== '__none__' ? F.school : '') }) : null,
-      can('isAdmin') ? h('button', { type: 'button', class: 'btn pri', text: 'Bulk upload', onclick: () => bulkUpload(reload) }) : null),
-    schoolPick ? card(h('div', { class: 'pt-fld' }, h('span', { text: 'School (admin: every school)' }), schoolPick)) : null,
-    teachersCard,
-    can('schoolApproved') ? null : h('div', { class: 'pt-note pt-warnnote' }, h('b', { text: 'Your school is waiting for approval by अंक-IT. ' }), 'Students register themselves and choose their school. You will see them here once your school is approved.'),
-    DOB_SHOWN && noDob ? h('div', { class: 'pt-note' }, h('b', { text: noDob + ' student' + (noDob === 1 ? ' has' : 's have') + ' no date of birth saved yet. ' }), 'Upload your Excel sheet with the date of birth column (Bulk upload), or press Edit on a student, to save it. It also fills in when the student signs in once. Dates of birth are shown only to the teachers of the student’s own school and to Avanti admins.') : null,
-    DOB_SHOWN ? null : h('div', { class: 'pt-note pt-warnnote' }, h('b', { text: 'Dates of birth are hidden until Avanti approves your school. ' }), 'Then you will see the date of birth of every student of ' + R.school + '.'),
-    h('div', { class: 'pt-stats' }, stat('Students', all.length), stat('Signed in', signed), stat('Took a test', took.length), stat('Average score', avg == null ? '—' : pct(avg), 'of students who took a test')),
-    teachersBox,
-    tableCard);
-  draw();
-}
-
-
-/* ---------- One student's dashboard (teachers: Premium) ---------- */
-async function pageStudent(uid) {
-  if (!can('manageStudents')) return P().role === 'teacher' ? premiumTeacherPage() : pageStudents();
-  if (!/^[0-9a-f-]{36}$/i.test(uid || '')) { location.hash = '#/students'; return; }
-  show(head('Student', ''), loading('Loading the student dashboard…'));
-  let st = STU_ROWS.get(uid);
-  if (!st) { try { const R = can('isAdmin') ? { students: await rpc('admin_all_students') } : await rpc('school_students', { p_school: STU_SCHOOL || null }); STU_ROWS = new Map((R.students || []).filter(x => x.user_id).map(x => [x.user_id, x])); st = STU_ROWS.get(uid); } catch (e) { /* shown below */ } }
-  const back = h('a', { class: 'btn', href: '#/students', text: '‹ Students/Teachers' });
-  const who = st ? [st.class && (st.class === 'Dropper' ? 'Dropper' : 'Class ' + st.class), st.stream, st.session, R_SCHOOL(st)].filter(Boolean).join(' · ') : '';
-  let list;
-  try { list = await rpc('student_attempts', { p_user: uid }); }
-  catch (e) { show(head(st ? st.full_name || 'Student' : 'Student', who, back), card(empty('Student dashboards are part of Premium', /not found/i.test(e.message || '') ? 'This student was not found in your school.' : (e.message || 'Could not load.'), link('#/membership', 'See Premium', 'btn pri')))); return; }
-  const done = list.filter(a => a.max_score > 0).map(a => Object.assign({ pct: 100 * a.score / a.max_score }, a)).sort((a, b) => new Date(a.submitted_at) - new Date(b.submitted_at));
-  const head1 = head(st ? st.full_name || 'Student' : 'Student', who + (st && st.student_id ? ' · ID ' + st.student_id : ''), back);
-  if (!done.length) { show(head1, card(empty('No tests taken yet', 'Charts and reports appear here after this student submits a test.'))); return; }
-  const n = done.length, avg = done.reduce((t, a) => t + a.pct, 0) / n, best = Math.max(...done.map(a => a.pct)), last = done[n - 1];
-  const C = done.reduce((t, a) => t + a.correct, 0), W = done.reduce((t, a) => t + a.wrong, 0), Sk = done.reduce((t, a) => t + a.skipped, 0), acc = C + W ? 100 * C / (C + W) : null;
-  const avgTime = done.reduce((t, a) => t + (a.time_taken_sec || 0), 0) / n;
-  const trend = n > 1 ? (() => { const k = Math.min(3, Math.floor(n / 2)), f = done.slice(0, k), l = done.slice(-k); return l.reduce((t, a) => t + a.pct, 0) / k - f.reduce((t, a) => t + a.pct, 0) / k; })() : null;
-  /* score trend: one point per test */
-  const W0 = Math.max(290, Math.min(640, ((view() || document.body).clientWidth || 700) - 32)), H0 = 220, L = 38, R2 = 30, T0 = 14, B0 = 30, pw = W0 - L - R2, ph = H0 - T0 - B0;
-  const X = i => L + (n === 1 ? pw / 2 : pw * i / (n - 1)), Y = v => T0 + ph * (1 - v / 100), NS = 'http://www.w3.org/2000/svg';
-  const sv = (tag, at, kids) => { const e = document.createElementNS(NS, tag); Object.entries(at || {}).forEach(([k, v]) => e.setAttribute(k, v)); (kids || []).forEach(c => e.append(c)); return e; };
-  const svg = sv('svg', { viewBox: '0 0 ' + W0 + ' ' + H0, class: 'pt-chart', role: 'img', 'aria-label': 'Score of each test, in order' });
-  [0, 25, 50, 75, 100].forEach(v => { svg.append(sv('line', { x1: L, x2: W0 - R2, y1: Y(v), y2: Y(v), class: 'pt-cg' })); const t = sv('text', { x: L - 6, y: Y(v) + 4, class: 'pt-ct-l', 'text-anchor': 'end' }); t.textContent = v + '%'; svg.append(t); });
-  svg.append(sv('line', { x1: L, x2: W0 - R2, y1: Y(avg), y2: Y(avg), class: 'pt-cavg' }));
-  svg.append(sv('polyline', { points: done.map((a, i) => X(i) + ',' + Y(a.pct)).join(' '), class: 'pt-cline', fill: 'none' }));
-  done.forEach((a, i) => { const c = sv('circle', { cx: X(i), cy: Y(a.pct), r: 5, class: 'pt-cdot ' + (a.pct < 40 ? 'bad' : a.pct < 70 ? 'mid' : 'ok') }); const tt = sv('title'); tt.textContent = a.title + ' · ' + day(a.submitted_at) + ' · ' + num(a.pct, 1) + '% (' + num(a.score, 2) + ' / ' + num(a.max_score, 2) + ')'; c.append(tt); svg.append(c);
-    if (n <= 12 && pw / n >= 42 || i === 0 || i === n - 1) { const t = sv('text', { x: X(i), y: H0 - 10, class: 'pt-ct-l', 'text-anchor': 'middle' }); t.textContent = new Date(a.submitted_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }); svg.append(t); } });
-  /* answers split */
-  const tot = C + W + Sk || 1, seg = (v, cls, lab) => h('span', { class: 'pt-seg-b ' + cls, style: 'width:' + (100 * v / tot) + '%', title: lab + ': ' + v });
-  const split = h('div', {}, h('div', { class: 'pt-split' }, seg(C, 'ok', 'Correct'), seg(W, 'bad', 'Wrong'), seg(Sk, 'mute', 'Not answered')),
-    h('p', { class: 'pt-legend' }, [['ok', 'Correct', C], ['bad', 'Wrong', W], ['mute', 'Not answered', Sk]].map(([c, l, v]) => h('span', { class: 'pt-lgi' }, h('span', { class: 'pt-lg ' + c }), l + ' ' + v + ' (' + num(100 * v / tot, 0) + '%)'))));
-  /* topics over the latest tests (each report is fetched once) */
-  const topicBox = h('div', {}, loading('Adding up topics from the latest tests…'));
-  /* only the reports this viewer may open (can_open from student_attempts: a teacher opens school tests only; an older server sends no flag = all) */
-  const take = done.filter(a => a.can_open !== false).slice(-12);
-  const tests = h('div', { class: 'pt-tw' }, h('table', { class: 'pt-t' }, h('thead', {}, h('tr', {}, ['Test', 'Date', 'Score', '%', 'C / W / S', 'Time', ''].map(x => h('th', { text: x })))),
-    h('tbody', {}, done.slice().reverse().map(a => h('tr', {}, h('td', {}, h('b', { text: a.title })), h('td', { text: day(a.submitted_at) }), h('td', { class: 'pt-num', text: num(a.score, 2) + ' / ' + num(a.max_score, 2) }),
-      h('td', { class: 'pt-num pt-barcell' }, h('span', { text: num(a.pct, 1) + '%' }), bar(a.pct, a.pct < 40 ? 'bad' : a.pct < 70 ? 'mid' : 'ok')), h('td', { class: 'pt-num', text: a.correct + ' / ' + a.wrong + ' / ' + a.skipped }),
-      h('td', { class: 'pt-num', text: mmss(a.time_taken_sec) }), h('td', {}, a.can_open === false ? h('span', { class: 'pt-hint', text: 'Own practice', title: 'The student took this paper or mock on their own: its report is private to the student.' }) : link('#/report/' + a.id, 'Report', 'btn')))))));
-  show(head1,
-    h('div', { class: 'pt-stats' }, stat('Tests taken', n, 'last: ' + day(last.submitted_at)), stat('Average score', pct(avg), 'across all tests'), stat('Best score', pct(best)), stat('Latest score', pct(last.pct), trend == null ? '' : (trend >= 0 ? '▲ ' : '▼ ') + num(Math.abs(trend), 1) + ' points vs first tests'),
-      stat('Accuracy', pct(acc), 'correct of attempted'), stat('Time per test', mmss(avgTime))),
-    h('div', { class: 'pt-two' }, card(h('h2', { text: 'Score trend' }), h('div', { class: 'pt-chartwrap' }, svg), h('p', { class: 'pt-hint', text: 'Each dot is one test (hover or tap for details). The dashed line is the average.' })),
-      card(h('h2', { text: 'How the answers went' }), split)),
-    card(h('div', { class: 'pt-ct' }, h('h2', { text: 'Topic-wise performance' }), h('span', { class: 'pt-meta', text: 'latest ' + take.length + ' test' + (take.length === 1 ? '' : 's') })), topicBox),
-    card(h('h2', { text: 'All tests' }), tests));
-  /* topic roll-up */
-  const reps = await Promise.all(take.map(a => rpc('attempt_report', { p_attempt: a.id }).catch(() => null)));
-  const T = new Map(); reps.forEach(r => (r && r.topics || []).forEach(x => { const k = (x.chapter || '') + '|' + x.topic, o = T.get(k) || { topic: x.topic, chapter: x.chapter, total: 0, correct: 0, wrong: 0, skipped: 0 }; o.total += +x.total || 0; o.correct += +x.correct || 0; o.wrong += +x.wrong || 0; o.skipped += +x.skipped || 0; T.set(k, o); }));
-  const rows = [...T.values()].map(o => Object.assign(o, { acc: o.correct + o.wrong ? 100 * o.correct / (o.correct + o.wrong) : null })).sort((a, b) => (a.acc == null) - (b.acc == null) || a.acc - b.acc || b.total - a.total);
-  topicBox.textContent = '';
-  if (!rows.length) { topicBox.append(h('p', { class: 'pt-hint', text: 'Topic details are not available for these tests.' })); return; }
-  const weak = rows.filter(x => x.acc != null && x.acc < 50 && x.correct + x.wrong >= 3).slice(0, 5), strong = rows.filter(x => x.acc != null && x.acc >= 75 && x.correct + x.wrong >= 3).slice(-5).reverse();
-  const chips = (title, list, cls) => list.length ? h('div', { class: 'pt-tp' }, h('b', { text: title }), h('div', { class: 'pt-tags' }, list.map(x => h('span', { class: 'pt-tag ' + cls, title: (x.chapter || '') + ' · ' + num(x.acc, 0) + '% of ' + (x.correct + x.wrong) + ' attempted', text: x.topic + ' · ' + num(x.acc, 0) + '%' })))) : null;
-  topicBox.append(h('div', { class: 'pt-tpgrid' }, chips('Needs work', weak, 'badtag'), chips('Strong topics', strong, 'oktag')),
-    h('div', { class: 'pt-tw' }, h('table', { class: 'pt-t' }, h('thead', {}, h('tr', {}, ['Topic', 'Questions', 'Correct', 'Wrong', 'Not answered', 'Accuracy', ''].map(x => h('th', { text: x })))),
-      h('tbody', {}, rows.map(x => h('tr', {}, h('td', {}, h('b', { text: x.topic }), x.chapter ? h('div', { class: 'pt-hint', text: x.chapter }) : null), h('td', { class: 'pt-num', text: x.total }), h('td', { class: 'pt-num', text: x.correct }), h('td', { class: 'pt-num', text: x.wrong }), h('td', { class: 'pt-num', text: x.skipped }),
-        h('td', { class: 'pt-num', text: pct(x.acc) }), h('td', { class: 'pt-barcell' }, bar(x.acc, x.acc == null ? '' : x.acc < 40 ? 'bad' : x.acc < 70 ? 'mid' : 'ok'))))))));
-}
-const R_SCHOOL = st => st.school || STU_NAME;
-
-/* ---------- Contact Us ---------- */
-/* Contact Us: Free and Premium side by side for everyone (same rows as the Membership page, so they never disagree) */
-function planCompareCard() {
-  const p = P(); let teacher = p.role !== 'student';
-  const body = h('div', {}), tabs = h('div', { class: 'pt-seg pt-seg-help', role: 'group', 'aria-label': 'Show plans for' });
-  const tick = v => h('td', { class: v ? 'mb-yes' : 'mb-no', 'aria-label': v ? 'Included' : 'Not included', text: v ? '\u2713' : '\u2014' });
-  const draw = () => {
-    const C = membershipContent(teacher), price = teacher ? 599 : 299;
-    tabs.textContent = '';
-    [[true, 'Teachers'], [false, 'Students']].forEach(([t, l]) => tabs.append(h('button', { type: 'button', 'aria-pressed': String(t === teacher), text: l, onclick: () => { teacher = t; draw(); } })));
-    body.textContent = '';
-    body.append(h('div', { class: 'pt-tw mb-tw' }, h('table', { class: 'mb-table' },
-      h('thead', {}, h('tr', {}, h('th', { text: '' }), h('th', { text: 'Free' }), h('th', { class: 'mb-prem' }, 'Premium', h('small', { text: '\u20b9' + price + ' / year' })))),
-      h('tbody', {}, C.rows.map(([t, f, pr]) => h('tr', { class: f ? null : 'mb-only' }, h('td', { text: t }), tick(f), tick(pr)))))));
-  };
-  draw();
-  return card(h('h2', { text: 'Free and Premium plans' }),
-    h('p', { class: 'pt-hint', text: 'What each plan includes. Students on the Avanti list and Avanti teachers get Premium without paying. You can upgrade any time from the profile menu → Membership.' }),
-    tabs, body);
-}
+const planCompareCard = () => card(h('h2', { text: 'Free and Premium' }), h('p', { class: 'mb-week pt-weekl' }, h('b', { text: '7 days free to use all Premium features' }), ' for every new account. If you like it, buy Premium (Rs. ' + priceOf() + ' a year). Students on the Avanti list and Avanti staff have Premium without paying.'), planTable(priceOf()));
 async function pageHelp() {
   show(head('Contact Us', ''), loading());
   const c = (await rpc('support_contact')) || { email: 'unkganit@gmail.com', phone: '' };
-  const p = P(), perm = AU().perm;
-  const who = [p.full_name, p.email || (p.avanti_id ? 'ID ' + p.avanti_id : ''), p.role, perm.plan, p.school].filter(Boolean).join(' · ');
+  const p = P();
+  const who = [p.full_name, p.email || (p.avanti_id ? 'ID ' + p.avanti_id : ''), p.plan_label].filter(Boolean).join(' · ');
   const subject = 'Mathematics Dashboard: ';
   const bodyTxt = 'Hello,\n\nDescribe the problem here (what you did, what you expected, what happened):\n\n\n---\nAccount: ' + who + '\nPage: ' + location.href.replace(/#\/help$/, '') + '\nBrowser: ' + navigator.userAgent;
-  const topic = h('select', { class: 'pt-in', id: 'hpTopic' }, ['Problem with sign-in', 'Payment or membership', 'A test or report', 'Wrong question, answer or figure', 'My school or student details', 'Something else'].map(t => h('option', { value: t, text: t })));
+  const topic = h('select', { class: 'pt-in', id: 'hpTopic' }, ['Problem with sign-in', 'Payment or membership', 'A test or report', 'Wrong question, answer or figure', 'Something else'].map(t => h('option', { value: t, text: t })));
   const mailto = () => 'mailto:' + c.email + '?subject=' + encodeURIComponent(subject + topic.value) + '&body=' + encodeURIComponent(bodyTxt);
   const gmail = () => 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(c.email) + '&su=' + encodeURIComponent(subject + topic.value) + '&body=' + encodeURIComponent(bodyTxt);
   const digits = c.phone ? c.phone.replace(/[^\d]/g, '') : '', wa = digits ? (digits.length === 10 ? '91' + digits : digits) : '';
   const faq = [
-    ['I cannot sign in with my Student ID.', 'Check the ID and date of birth with your teacher. After 5 wrong tries the ID is locked for 15 minutes.'],
+    ['I cannot sign in with my Avanti ID.', 'Check the ID and the date of birth with Avanti. After 5 wrong tries the ID is locked for 15 minutes.'],
     ['I paid but I am still on Free.', 'Wait two minutes and refresh the page. If it is still Free, email with the payment ID from Membership → Payment history.'],
-    ['My school, class or name is wrong.', 'Students: ask your teacher to correct it. Teachers: email us and we will change the school.'],
+    ['My name or another detail is wrong.', 'Change it yourself at any time: profile menu → Edit Profile.'],
+    ['I need guidance, not technical help.', 'Open "I am with you" in the profile menu and write to us there. Only Ankit reads it.'],
     ['A question, answer or figure is wrong.', 'Email the question ID (shown in the question menu) and what should be corrected.'],
     ['When do I see the correct answers of a test?', 'Your score, ranks and analysis show as soon as you submit. The correct answers open when the full exam time is over (3 hours after you started a 3-hour paper), even if you submitted early.'],
     ['My internet or power went during a test.', 'The timer pauses by itself and carries on from where it stopped when you open the test again. Your saved answers are kept. Switching tabs or apps is not a pause: it is a warning, and the fifth warning submits the test.']];
@@ -3137,180 +2361,6 @@ async function pageHelp() {
       'Website v' + window.AvantiBoot.build + ' · ' + window.AvantiBoot.released), h('span', { text: ' · tap to see what changed' })) : null));
 }
 
-/* ---------- Admin: approve teachers' schools ---------- */
-async function pageApprovals() {
-  if (!can('isAdmin')) return show(card(empty('Not available', 'Only Avanti admins can approve schools.')));
-  show(head('Teacher approvals', ''), loading());
-  const list = await rpc('admin_teachers');
-  const pend = list.filter(x => !x.approved && x.school);
-  const editTeacher = t => {
-    const name = h('input', { type: 'text', class: 'pt-in', id: 'etName', maxlength: 120, value: t.full_name || '', autocomplete: 'off' });
-    const sch = schoolSelect('etSchool', t.school, 'Choose a school', true, { notWorking: true }); const msg = h('p', { class: 'pt-msg', role: 'status' });
-    const fixedStaff = t.is_staff && /@avantifellows\.org$/i.test(t.email || '');
-    const pick = fixedStaff ? null : accountPicker('teacher', t.plan_label, t.premium_until);
-    modal('Edit teacher', h('div', {},
-      h('p', { class: 'pt-hint', text: 'Signs in with Google: ' + (t.email || '') + (t.is_staff ? ' · Avanti staff' : '') }),
-      h('label', { class: 'pt-fld', for: 'etName' }, h('span', { text: 'Full name' }), name),
-      h('div', { class: 'pt-fld' }, h('span', { text: 'School' }), sch, h('small', { text: 'Not in the list? Choose "Other" and type it. The approval status stays as it is.' })),
-      fixedStaff ? h('p', { class: 'pt-hint', text: 'Account: Avanti staff (@avantifellows.org) always have full access. This cannot be changed.' }) : pick, msg),
-      [{ text: 'Cancel', onclick: () => {} }, { text: 'Save changes', pri: true, onclick: close => {
-        if (!name.value.trim()) { msg.textContent = 'The name cannot be empty.'; msg.className = 'pt-msg bad'; name.focus(); return false; }
-        rpc('admin_update_teacher', { p_user: t.id, p_full_name: name.value.trim(), p_school: sch.value() || null })
-          .then(() => pick ? saveAccount({ user_id: t.id }, pick) : null)
-          .then(() => { close(); toast('Saved'); schools(true); pageApprovals(); }).catch(e => { msg.textContent = e.message; msg.className = 'pt-msg bad'; });
-        return false;
-      } }]);
-  };
-  const act = async (t, action) => {
-    let school = null, note = null;
-    if (action === 'approve') { school = await promptBox('Approve ' + (t.full_name || t.email), 'School name (correct it if needed)', t.school); if (!school) return; }
-    if (action === 'reject') { note = await promptBox('Not approve ' + (t.full_name || t.email), 'Message for the teacher', 'Your school could not be verified. Please choose your correct school, or email us.'); if (note == null) return; }
-    if (action === 'revoke' && !await confirmBox('Remove approval?', (t.full_name || t.email) + ' will not see students, add students or make tests until approved again.', 'Remove approval', true)) return;
-    try { await rpc('admin_set_teacher_school', { p_user: t.id, p_action: action, p_school: school, p_note: note }); toast({ approve: 'Approved', reject: 'They will choose the school again', revoke: 'Approval removed' }[action]); await AU().refresh(); pageApprovals(); }
-    catch (e) { toast(e.message); }
-  };
-  const row = t => h('tr', {},
-    h('td', {}, h('b', { text: t.full_name || '—' }), h('div', { class: 'pt-hint', text: t.email || '' })),
-    h('td', {}, t.school ? [h('b', { text: t.school }), h('div', { class: 'pt-hint', text: t.school_known ? 'On the Avanti list · ' + t.students + ' students' : 'New school (not on the Avanti list)' })] : h('span', { class: 'pt-hint', text: 'Not chosen yet' })),
-    h('td', { class: 'pt-num', text: t.registered_at || t.created_at ? day(t.registered_at || t.created_at) : '-' }), h('td', { text: t.heard_from || '—' }), h('td', {}, planBadge(t)), h('td', { class: 'pt-num', text: t.premium_since ? day(t.premium_since) : '-' }), h('td', { class: 'pt-num', text: t.tests }),
-    h('td', {}, t.is_admin ? badge('Admin', 'ok') : !t.school ? badge('No school yet', 'mute') : t.approved ? badge('Approved', 'ok') : badge('Waiting', 'mid'), t.is_staff && !t.is_admin ? h('div', { class: 'pt-hint', text: 'Avanti staff' }) : null, t.approved && t.approved_by ? h('div', { class: 'pt-hint', text: 'by ' + t.approved_by.split('@')[0] + ' · ' + day(t.approved_at) }) : null),
-    h('td', {}, h('div', { class: 'pt-actions pt-nowrap' }, h('button', { type: 'button', class: 'btn', text: 'Edit', onclick: () => editTeacher(t) }),
-      t.is_admin || !t.school ? null : t.approved ? h('button', { type: 'button', class: 'btn pt-danger', text: 'Remove approval', onclick: () => act(t, 'revoke') })
-      : [h('button', { type: 'button', class: 'btn pri', text: 'Approve', onclick: () => act(t, 'approve') }), h('button', { type: 'button', class: 'btn pt-danger', text: 'Not approve', onclick: () => act(t, 'reject') })])));
-  const table = rows => h('div', { class: 'pt-tw' }, h('table', { class: 'pt-t' }, h('thead', {}, h('tr', {}, ['Teacher', 'School', 'Date of Registration', 'Heard from', 'Plan', 'Date of Premium purchase', 'Tests', 'Status', ''].map(x => h('th', { text: x })))), h('tbody', {}, rows.map(row))));
-  /* long lists start short (owner's order, 30 Dec 2026, v1289): 5 schools and 10 teachers, a button shows the rest; a search always looks through all of them */
-  const FIRST_SCH = 5, FIRST_TEA = 10; let schAll = false, teaAll = false, schQ = '', teaQ = '';
-  const moreBtn = (n, first, all, what, flip) => (n > first ? h('div', { class: 'pt-actions pt-morerow' }, h('button', { type: 'button', class: 'btn', 'aria-expanded': String(all), text: all ? 'Show only ' + first : 'Show all ' + n + ' ' + what, onclick: flip })) : null);
-  const allBody = h('div', {}), allCount = h('span', { class: 'pt-meta' });
-  const drawAll = q => { teaQ = q = (q || '').toLowerCase(); const rows = list.filter(t => !q || [t.full_name, t.email, t.school].some(v => String(v || '').toLowerCase().includes(q))), part = q || teaAll ? rows : rows.slice(0, FIRST_TEA);
-    allCount.textContent = part.length + ' of ' + list.length + ' teachers'; allBody.textContent = '';
-    allBody.append(...(rows.length ? [table(part), q ? null : moreBtn(rows.length, FIRST_TEA, teaAll, 'teachers', () => { teaAll = !teaAll; drawAll(teaQ); })].filter(Boolean) : [empty('No teachers match', 'Change the search.')])); };
-  drawAll('');
-  const reqAct = async (r, action) => {
-    let school = null, note = null;
-    if (action === 'approve') { school = await promptBox('Approve the change for ' + (r.full_name || r.email || r.avanti_id), 'New school (correct it if needed)', r.request); if (!school) return; }
-    else { note = await promptBox('Reject the change for ' + (r.full_name || r.email || r.avanti_id), 'Message for them', 'Your request to change your school was not approved. Email us if you think this is wrong.'); if (note == null) return; }
-    try { await rpc('admin_school_request', { p_user: r.id, p_action: action, p_school: school, p_note: note }); toast(action === 'approve' ? 'School changed' : 'Request rejected'); await AU().refresh(); AU().renderMenu(); pageApprovals(); }
-    catch (e) { toast(e.message); }
-  };
-  const reqTable = rows => h('div', { class: 'pt-tw' }, h('table', { class: 'pt-t' }, h('thead', {}, h('tr', {}, ['Name', 'Role', 'School now', 'New school', 'Asked on', ''].map(x => h('th', { text: x })))),
-    h('tbody', {}, rows.map(r => h('tr', {},
-      h('td', {}, h('b', { text: r.full_name || '—' }), h('div', { class: 'pt-hint', text: r.email || (r.avanti_id ? 'ID ' + r.avanti_id : '') })),
-      h('td', { text: (r.role === 'teacher' ? 'Teacher' : 'Student') + ' · ' + (r.plan === 'premium' ? 'Premium' : 'Free') }),
-      h('td', { text: r.school }),
-      h('td', {}, h('b', { text: r.request }), h('div', { class: 'pt-hint', text: r.school_known ? 'On the Avanti list' : 'New school (not on the Avanti list)' })),
-      h('td', { text: day(r.requested_at) }),
-      h('td', {}, h('div', { class: 'pt-actions pt-nowrap' }, h('button', { type: 'button', class: 'btn pri', text: 'Approve', onclick: () => reqAct(r, 'approve') }),
-        h('button', { type: 'button', class: 'btn pt-danger', text: 'Reject', onclick: () => reqAct(r, 'reject') }))))))));
-  const invites = await rpc('admin_teacher_invites').catch(() => []);   /* teachers added before their first sign-in */
-  const addTeacher = () => {
-    const mail = h('input', { type: 'email', class: 'pt-in', id: 'atMail', placeholder: 'name@gmail.com', autocomplete: 'off' });
-    const name = h('input', { type: 'text', class: 'pt-in', id: 'atName', maxlength: 120, autocomplete: 'off' });
-    const sch = schoolSelect('atSchool', '', 'Choose a school', true, { notWorking: true }), pick = planPicker('free', null, true, 1, true), msg = h('p', { class: 'pt-msg', role: 'status' });
-    modal('Add a teacher', h('div', {}, h('p', { class: 'pt-hint', text: 'The teacher signs in with this Google account. Their school is approved and their plan is set from the first sign-in. If they already have an account, it is updated now.' }),
-      h('label', { class: 'pt-fld', for: 'atMail' }, h('span', {}, 'Google email', h('b', { class: 'pt-req', text: ' *' })), mail),
-      h('label', { class: 'pt-fld', for: 'atName' }, h('span', {}, 'Full name', h('b', { class: 'pt-req', text: ' *' })), name),
-      h('div', { class: 'pt-fld' }, h('span', { text: 'School' }), sch, h('small', { text: 'Not in the list? Choose "Other" and type it.' })), pick, msg),
-      [{ text: 'Cancel', onclick: () => {} }, { text: 'Add teacher', pri: true, onclick: close => {
-        if (!mail.value.trim() || !name.value.trim()) { msg.textContent = 'Please fill in the email and the name.'; msg.className = 'pt-msg bad'; return false; }
-        const v = pick.value(); msg.textContent = 'Saving…'; msg.className = 'pt-msg';
-        rpc('admin_add_teacher', { p_email: mail.value.trim(), p_full_name: name.value.trim(), p_school: sch.value() || null, p_plan: v.plan, p_until: v.until })
-          .then(r => { close(); toast(r.status === 'updated' ? 'Teacher updated' : 'Teacher added. The plan starts when they first sign in.'); schools(true); pageApprovals(); })
-          .catch(e => { msg.textContent = e.message; msg.className = 'pt-msg bad'; });
-        return false;
-      } }]);
-  };
-  const cancelInvite = async i => { if (!await confirmBox('Cancel this invite?', i.email + ' will sign up as a normal new user.', 'Cancel invite', true)) return; try { await rpc('admin_cancel_teacher_invite', { p_email: i.email }); toast('Invite cancelled'); pageApprovals(); } catch (e) { toast(e.message); } };
-  const reqs = await rpc('admin_school_requests').catch(() => []);
-  const roleReqs = (await rpc('admin_role_requests').catch(() => [])) || [];
-  const roleAct = async (r, action) => { try { await rpc('admin_role_request', { p_id: r.id, p_action: action }); toast(action === 'approve' ? 'Role changed' : 'Request rejected'); pageApprovals(); } catch (e) { toast(e.message); } };
-  /* students who signed up with Google and chose their school themselves: their school needs approval too */
-  const pstu = await rpc('admin_pending_students').catch(() => []);
-  /* Avanti IDs blocked from ID sign-in after too many wrong tries: the admin can unblock one */
-  const blockedCard = blockedAvantiCard();
-  /* Schools: rename (or merge into another) and delete */
-  const sch = await rpc('admin_schools').catch(() => []);
-  const editSchool = async s => {
-    const nn = await promptBox('Edit school', 'School name (type the name of another school to merge the two)', s.school);
-    if (!nn || nn.trim() === s.school) return;
-    const other = sch.find(x => x.school.toLowerCase() === nn.trim().toLowerCase() && x.school !== s.school);
-    if (other && !await confirmBox('Merge schools?', 'Everyone and everything in "' + s.school + '" moves to "' + other.school + '".', 'Merge')) return;
-    try { await rpc('admin_rename_school', { p_old: s.school, p_new: nn.trim() }); toast(other ? 'Schools merged' : 'School renamed'); schools(true); await AU().refresh(); pageApprovals(); } catch (e) { toast(e.message); }
-  };
-  const delSchool = async s => {
-    if (s.list_students) { toast(s.list_students + ' students on the student list belong to this school. Edit the school to move them first.'); return; }
-    if (!await confirmBox('Delete "' + s.school + '"?', (s.teachers + s.google_students) + ' teachers / students who chose it must choose their school again, and its ' + s.tests + ' tests are switched off.', 'Delete school', true)) return;
-    try { await rpc('admin_delete_school', { p_school: s.school }); toast('School deleted'); schools(true); await AU().refresh(); pageApprovals(); } catch (e) { toast(e.message); }
-  };
-  const schBody = h('div', {});
-  const drawSch = q => { schQ = q = (q || '').toLowerCase(); const rows = sch.filter(s => !q || s.school.toLowerCase().includes(q)), part = q || schAll ? rows : rows.slice(0, FIRST_SCH); schBody.textContent = '';
-    schBody.append(rows.length ? h('div', { class: 'pt-tw' }, h('table', { class: 'pt-t' }, h('thead', {}, h('tr', {}, ['School', 'Students (list)', 'Google students', 'Teachers', 'Tests', ''].map(x => h('th', { text: x })))),
-      h('tbody', {}, part.map(s => h('tr', {}, h('td', {}, h('b', { text: s.school })), h('td', { class: 'pt-num', text: s.list_students }), h('td', { class: 'pt-num', text: s.google_students }),
-        h('td', { class: 'pt-num', text: s.teachers }), h('td', { class: 'pt-num', text: s.tests }),
-        h('td', {}, h('div', { class: 'pt-actions pt-nowrap' }, h('button', { type: 'button', class: 'btn', text: 'Edit', onclick: () => editSchool(s) }),
-          h('button', { type: 'button', class: 'btn pt-danger', text: 'Delete', onclick: () => delSchool(s) })))))))) : empty('No schools match', 'Change the search.'));
-    const mb = q ? null : moreBtn(rows.length, FIRST_SCH, schAll, 'schools', () => { schAll = !schAll; drawSch(schQ); }); if (mb) schBody.append(mb); };
-  drawSch('');
-  const stuTable = rows => h('div', { class: 'pt-tw' }, h('table', { class: 'pt-t' }, h('thead', {}, h('tr', {}, ['Student', 'School', 'Class', 'Date of Registration', 'Date of birth', ''].map(x => h('th', { text: x })))),
-    h('tbody', {}, rows.map(s => h('tr', {},
-      h('td', {}, h('b', { text: s.full_name || '—' }), h('div', { class: 'pt-hint', text: s.email || '' })),
-      h('td', {}, h('b', { text: s.school }), h('div', { class: 'pt-hint', text: s.school_known ? 'On the Avanti list' : 'New school (not on the Avanti list)' })),
-      h('td', { text: [s.class, s.stream].filter(Boolean).join(' · ') || '-' }), h('td', { class: 'pt-num', text: s.registered_at || s.created_at ? day(s.registered_at || s.created_at) : '-' }), h('td', { class: 'pt-num', text: s.dob ? String(s.dob).slice(0, 10).split('-').reverse().join('-') : '-' }),
-      h('td', {}, h('div', { class: 'pt-actions pt-nowrap' }, h('button', { type: 'button', class: 'btn pri', text: 'Approve', onclick: () => act(s, 'approve') }),
-        h('button', { type: 'button', class: 'btn pt-danger', text: 'Not approve', onclick: () => act(s, 'reject') }))))))));
-  show(head('Approvals', pend.length + ' teachers and ' + pstu.length + ' students waiting · ' + list.filter(x => x.approved).length + ' approved · ' + list.length + ' teachers' + (reqs.length ? ' · ' + reqs.length + ' school change' + (reqs.length === 1 ? '' : 's') : ''),
-      h('button', { type: 'button', class: 'btn pri', text: '+ Add a teacher', onclick: addTeacher })),
-    invites.length ? card(h('h2', { text: 'Added, not signed in yet' }), h('p', { class: 'pt-hint', text: 'These teachers get their school and plan the first time they sign in with Google.' }),
-      h('div', { class: 'pt-tw' }, h('table', { class: 'pt-t' }, h('thead', {}, h('tr', {}, ['Teacher', 'School', 'Plan', 'Added', ''].map(x => h('th', { text: x })))),
-        h('tbody', {}, invites.map(i => h('tr', {}, h('td', {}, h('b', { text: i.full_name || '—' }), h('div', { class: 'pt-hint', text: i.email })), h('td', { text: i.school || '—' }), h('td', {}, planBadge({ plan_label: i.plan, premium_until: i.premium_until })), h('td', { text: day(i.created_at) }),
-          h('td', {}, h('button', { type: 'button', class: 'btn pt-danger', text: 'Cancel', onclick: () => cancelInvite(i) })))))))) : null,
-    roleReqs.length ? card(h('h2', { text: 'Role change requests (' + roleReqs.length + ')' }), h('p', { class: 'pt-hint', text: 'Free accounts that chose the wrong role. Approving switches the role; the person fills in the new details at the next sign-in.' }),
-      h('div', { class: 'pt-tw' }, h('table', { class: 'pt-t' }, h('thead', {}, h('tr', {}, ['Person', 'School', 'Change', 'Note', ''].map(x => h('th', { text: x })))),
-        h('tbody', {}, roleReqs.map(r => h('tr', {}, h('td', {}, h('b', { text: r.full_name || '—' }), h('div', { class: 'pt-hint', text: r.email || '' })), h('td', { text: r.school || '—' }), h('td', { text: r.from_role + ' → ' + r.to_role }), h('td', { text: r.note || '' }),
-          h('td', {}, h('div', { class: 'pt-actions pt-nowrap' }, h('button', { type: 'button', class: 'btn pri', text: 'Approve', onclick: () => roleAct(r, 'approve') }), h('button', { type: 'button', class: 'btn pt-danger', text: 'Reject', onclick: () => roleAct(r, 'reject') }))))))))) : null,
-    reqs.length ? card(h('h2', { text: 'School change requests' }), h('p', { class: 'pt-hint', text: 'Teachers and students cannot change their school themselves. Approving moves them to the new school; for teachers this also approves the new school.' }), reqTable(reqs)) : null,
-    h('p', { class: 'pt-hint', text: 'Every school choice needs your approval: teachers, Avanti staff and students. Until then a teacher cannot see or add students or make tests, and a student cannot see or take tests. Not approving asks them to choose the school again.' }),
-    card(h('h2', { text: 'Teachers waiting for approval' }), pend.length ? table(pend) : empty('Nothing waiting', 'New teachers appear here after they choose their school.')),
-    card(h('h2', { text: 'Students waiting for approval (' + pstu.length + ')' }), pstu.length ? stuTable(pstu) : empty('Nothing waiting', 'Students who sign up with Google and choose their school appear here. Students you or their teacher added are approved already.')),
-    card(h('div', { class: 'pt-ct' }, h('h2', { text: 'Schools (' + sch.length + ')' })),
-      h('p', { class: 'pt-hint', text: 'Edit renames a school everywhere (students, teachers, tests, results); typing the name of another school merges the two. Delete works when no student on the student list belongs to the school.' }),
-      h('div', { class: 'pt-frow' }, h('input', { type: 'search', class: 'pt-in', placeholder: 'Search schools', 'aria-label': 'Search schools', oninput: e => drawSch(e.target.value.trim()) })), schBody),
-    card(h('div', { class: 'pt-ct' }, h('h2', { text: 'All teachers' }), allCount),
-      h('div', { class: 'pt-frow' }, h('input', { type: 'search', class: 'pt-in', placeholder: 'Search name, email or school', 'aria-label': 'Search teachers', oninput: e => drawAll(e.target.value.trim()) })), allBody),
-    blockedCard);
-}
-
-/* Admin, Approvals page: Avanti IDs that cannot sign in with ID + date of birth right now (too many wrong tries), with Unblock */
-function blockedAvantiCard() {
-  const body = h('div', {}, loading('Loading blocked IDs…')), count = h('span', { class: 'pt-meta' });
-  let list = [], q = '';
-  const search = h('input', { type: 'search', class: 'pt-in', placeholder: 'Search Avanti ID, name or school', 'aria-label': 'Search blocked Avanti IDs', oninput: e => { q = e.target.value.trim().toLowerCase(); draw(); } });
-  const unblock = async (x, btn) => {
-    if (!await confirmBox('Unblock ' + x.avanti_id + '?', (x.full_name || 'This student') + ' can sign in with the Avanti ID and date of birth again at once.', 'Unblock')) return;
-    btn.disabled = true;
-    try { await AU().rpc('admin_unlock_avanti', { p_id: x.avanti_id }); toast('Unblocked ' + x.avanti_id); load(); } catch (e) { btn.disabled = false; toast(e.message); }
-  };
-  function draw() {
-    const rows = list.filter(x => !q || [x.avanti_id, x.full_name, x.school].some(v => String(v || '').toLowerCase().includes(q)));
-    count.textContent = list.length ? rows.length + ' of ' + list.length + ' blocked' : '';
-    body.textContent = '';
-    if (!list.length) { body.append(empty('No Avanti ID is blocked', 'An ID is blocked for a while after too many wrong sign-in tries. Blocked IDs appear here.')); return; }
-    body.append(rows.length ? h('div', { class: 'pt-tw' }, h('table', { class: 'pt-t' }, h('thead', {}, h('tr', {}, ['Avanti ID', 'Student', 'School', 'Wrong tries (15 min)', 'Wrong tries (24 h)', ''].map(x => h('th', { text: x })))),
-      h('tbody', {}, rows.map(x => { const b = h('button', { type: 'button', class: 'btn pri', text: 'Unblock' }); b.addEventListener('click', () => unblock(x, b));
-        return h('tr', {}, h('td', {}, h('b', { text: x.avanti_id })), h('td', { text: x.full_name || '—' }), h('td', { text: x.school || '—' }), h('td', { class: 'pt-num', text: x.fails_15m == null ? '—' : String(x.fails_15m) }), h('td', { class: 'pt-num', text: x.fails_24h == null ? '—' : String(x.fails_24h) }), h('td', {}, b)); }))))
-      : empty('No blocked ID matches', 'Change the search.'));
-  }
-  async function load() {
-    body.textContent = ''; body.append(loading('Loading blocked IDs…'));
-    try { const r = await AU().rpc('admin_locked_avanti'); list = Array.isArray(r) ? r : []; draw(); }
-    catch (e) { body.textContent = ''; body.append(errorBox('Could not load the blocked Avanti IDs (' + (e.message || 'error') + ').', load)); }
-  }
-  load();
-  return card(h('div', { class: 'pt-ct' }, h('h2', { text: 'Blocked Avanti IDs' }), count),
-    h('p', { class: 'pt-hint', text: 'Avanti IDs that cannot sign in with ID and date of birth right now, after too many wrong tries. Unblock lets the student try again at once.' }),
-    h('div', { class: 'pt-frow' }, search, h('button', { type: 'button', class: 'btn', text: 'Refresh', onclick: () => load() })), body);
-}
-
 /* Footer: website version → list of updates (changelog.json) */
 async function showChangelog() {
   const body = h('div', { class: 'pt-chlog' }, loading());
@@ -3328,6 +2378,8 @@ async function testRule(examName) {
   const k = schemeExam({ 'CBSE Class 12 Boards': 'CBSE 12', 'CBSE': 'CBSE 12', 'CUET-UG': 'CUET' }[examName] || examName || 'JEE Main'), SC = await schemes(), sc = SC[k] || SC['JEE Main'];
   return Object.assign({ exam: SC[k] ? k : 'JEE Main' }, mcqRule(sc));
 }
-window.AvantiPortal = { exitExam, testRule, guardExam, dropMenu, icons: IC, showChangelog, shareReady, route, leave: () => leave(false), saveWorksheet, createTestFrom, onboard, profileMissing, newAccount };
+/* what the pages in files of their own (care.js, admin.js) use from here */
+const KIT = { h, $, rpc, fresh, sb, AU, P, can, TE, toast, show, head, card, empty, link, badge, stat, modal, confirmBox, loading, errorBox, num, pct, mmss, when, day, pagerNav, saveXlsx, loadXlsx, shareReady, mathIn, STALE };
+window.AvantiPortal = { exitExam, testRule, guardExam, dropMenu, icons: IC, showChangelog, shareReady, route, leave: () => leave(false), saveWorksheet, createTestFrom, onboard, newAccount, adminTests, show, loadOnce, kit: () => KIT };
 if (AU() && AU().profile && TE()) route();
 })();

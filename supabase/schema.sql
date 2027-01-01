@@ -775,7 +775,7 @@ alter table public.tests add column if not exists reading_min integer not null d
 alter table public.tests add column if not exists audience text not null default 'self';
 alter table public.tests add column if not exists personal boolean not null default false;
 alter table public.tests add column if not exists paper_key text;
--- v1300. Who a test is for: 'self' (only its owner) or 'all' (made by the admin, for every learner). No other kind and no sharing by link.
+-- v1301. Who a test is for: 'self' (only its owner) or 'all' (made by the admin, for every learner). No other kind and no sharing by link.
 alter table public.tests drop constraint if exists tests_audience_check;
 drop trigger if exists tests_guard on public.tests;
 drop trigger if exists tests_school on public.tests;
@@ -1273,7 +1273,7 @@ begin
            count(*) over () as n_all
       from public.attempts x where x.test_id = t.id and x.status = 'submitted')
   select json_build_object(
-    'attempt', json_build_object('id', a.id, 'score', a.score, 'max_score', a.max_score, 'correct', a.correct, 'wrong', a.wrong,
+    'attempt', json_build_object('id', a.id, 'mine', v_mine, 'user_id', a.user_id, 'score', a.score, 'max_score', a.max_score, 'correct', a.correct, 'wrong', a.wrong,
                  'skipped', a.skipped, 'time_taken_sec', a.time_taken_sec, 'submitted_at', a.submitted_at, 'started_at', a.started_at,
                  'tab_switches', a.tab_switches, 'student_name', a.student_name, 'school', a.school),
     'test', json_build_object('title', t.title, 'code', t.code, 'duration_min', t.duration_min, 'n_questions', t.n_questions,
@@ -2168,7 +2168,7 @@ begin
   return new;
 end $$;
 -- mails of the kinds that are not sent any more
-update public.email_queue set sent_at = now(), error = 'not sent any more (v1300)' where sent_at is null and kind not in ('welcome', 'membership', 'premium_ending');
+update public.email_queue set sent_at = now(), error = 'not sent any more (v1301)' where sent_at is null and kind not in ('welcome', 'membership', 'premium_ending');
 drop trigger if exists profiles_email_events on public.profiles;
 create trigger profiles_email_events after insert on public.profiles for each row execute function public.profiles_email_events();
 -- Reminder 7 days before Premium ends: the Edge Function send-emails calls this at the start of every run (at least every 8 hours).
@@ -2257,7 +2257,7 @@ begin
 end $$;
 
 -- -------------------------------------------------------------------------------------
--- 11m. Downloads (version 1300). Every PDF / print / Word / PowerPoint file is counted for the admin's table, and practice
+-- 11m. Downloads (version 1301). Every PDF / print / Word / PowerPoint file is counted for the admin's table, and practice
 --   (Non-PYQ) questions have a limit: 50 different questions a day (India time) for each Premium account, the free week included;
 --   Free accounts cannot export them; the admin has no limit. The same question in a second file of the same day is not counted again.
 -- -------------------------------------------------------------------------------------
@@ -2311,7 +2311,7 @@ begin
 end $$;
 
 -- -------------------------------------------------------------------------------------
--- 11n. "I am with you" (version 1300): mentorship, guidance and support. A learner writes, the admin answers in the same conversation.
+-- 11n. "I am with you" (version 1301): mentorship, guidance and support. A learner writes, the admin answers in the same conversation.
 --   Only the learner and the admin can read a conversation. A new conversation is one question; replies inside it are never counted.
 --   A Free account has 3 questions; Premium, the free week, Avanti and staff ask without limit (and use up none of the three).
 --   SAFETY: a conversation about feeling low, or with words of hopelessness or self-harm, is NEVER stopped and never counted,
@@ -2447,7 +2447,7 @@ begin
   return json_build_object('ok', true);
 end $$;
 
--- Functions of the time with teachers, students and schools (before version 1300)
+-- Functions of the time with teachers, students and schools (before version 1301)
 do $$
 declare r record;
 begin
