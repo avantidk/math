@@ -61,7 +61,7 @@ end $$;
 create table if not exists public.profiles (
   id            uuid primary key references auth.users(id) on delete cascade,
   email         text,
-  role          text not null default 'learner',   -- since v1300 one kind of account for everybody
+  role          text not null default 'learner',   -- since v1301 one kind of account for everybody
   plan          text not null default 'free' check (plan in ('free', 'premium', 'staff')),
   premium_until timestamptz,
   is_staff      boolean not null default false,
@@ -81,7 +81,7 @@ alter table public.profiles add column if not exists category text check (char_l
 alter table public.profiles add column if not exists gender text check (char_length(gender) <= 30);
 alter table public.profiles add column if not exists batch text check (char_length(batch) <= 60);
 alter table public.profiles add column if not exists is_avanti boolean not null default false;  -- on the Avanti list: Premium included
--- Old columns of the time with schools (kept, not used since v1300)
+-- Old columns of the time with schools (kept, not used since v1301)
 alter table public.profiles add column if not exists school_approved boolean not null default false;
 alter table public.profiles add column if not exists school_approved_at timestamptz;
 alter table public.profiles add column if not exists school_approved_by text;
@@ -98,7 +98,7 @@ alter table public.profiles add column if not exists premium_since timestamptz;
 alter table public.profiles add column if not exists dob date;
 
 -- The admin. Only verified @avantifellows.org Google accounts listed here count as admins.
--- v1300 (owner's order, 1 Jan 2027): ONE kind of account, "learner". No teacher / student roles, no schools, no approvals.
+-- v1301 (owner's order, 1 Jan 2027): ONE kind of account, "learner". No teacher / student roles, no schools, no approvals.
 --   occupation / institute  what the person is doing and their school or college: plain information, it changes no right
 --   profile_done            the form after the sign-up was shown (every field may be left blank)
 --   trial_until             one week of Premium, once per account; it ends by itself and is never charged

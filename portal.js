@@ -206,7 +206,7 @@ window.addEventListener('hashchange', route);
 
 /* ---------- Edit Profile: one form for everybody; every field may be left blank and changed at any time ---------- */
 const DOING = ['Student', 'Teacher', 'Working', 'Other'];   /* only information: it changes no right */
-const WEEK = () => { const p = P(); return p.plan_label === 'trial' && p.trial_until ? day(p.trial_until) : ''; };
+const WEEK = () => { const p = P(); return p.plan_label === 'trial' && p.trial_until ? AU().dayOf(p.trial_until) : ''; };
 function profileForm(p, o) {
   const msg = h('p', { class: 'pt-msg', role: 'status' });
   const fld = (label, input, hint) => h('label', { class: 'pt-fld', for: input.id }, h('span', { text: label }), input.id === 'pfMobile' ? h('div', { class: 'pt-mob' }, h('span', { class: 'pt-mob-cc', text: '+91' }), input) : input, hint ? h('small', { text: hint }) : null);
@@ -253,7 +253,7 @@ async function pageProfile() {
   const ro = (label, value) => h('div', { class: 'pt-fld' }, h('span', { text: label }), h('div', { class: 'pt-ro', text: value || '—' }));
   const account = card(h('h2', { text: 'Account' }),
     ro('Signed in as', p.email || (p.avanti_id ? 'Avanti ID ' + p.avanti_id : p.telegram ? 'Telegram' : '')),
-    ro('Plan', perm.isAdmin ? 'Admin (full access)' : { free: 'Free', trial: 'Premium features, free until ' + day(p.trial_until), premium: 'Premium until ' + day(p.premium_until), staff: 'Avanti staff: Premium included', avanti: 'Avanti: Premium included' }[plan]),
+    ro('Plan', perm.isAdmin ? 'Admin (full access)' : { free: 'Free', trial: 'Premium features, free until ' + AU().dayOf(p.trial_until), premium: 'Premium until ' + AU().dayOf(p.premium_until), staff: 'Avanti staff: Premium included', avanti: 'Avanti: Premium included' }[plan]),
     h('div', { class: 'pt-actions' }, plan === 'free' || plan === 'trial' ? link('#/membership', 'See Premium', 'btn pt-gold') : null, h('button', { type: 'button', class: 'btn', text: 'Logout', onclick: () => AU().signOut() })));
   show(head('Edit Profile', 'Every field is optional. Your name appears on your results.'), h('div', { class: 'pt-grid2' }, card(h('h2', { text: 'Your details' }), profileForm(p, {})), account));
 }
@@ -335,7 +335,7 @@ async function pageMembership() {
       ? [h('span', { class: 'mb-eyebrow', text: C.eyebrow }), h('h1', { text: 'You are on Premium' }),
          h('p', { class: 'mb-lead', text: 'Active until ' + day(p.premium_until) + ' (' + daysLeft + ' day' + (daysLeft === 1 ? '' : 's') + ' left). Renewing adds one more year on top of the time you have left.' }), h('div', { class: 'mb-buy' }, payBtn(), msg)]
       : [h('span', { class: 'mb-eyebrow', text: C.eyebrow }), h('h1', { text: C.title }), h('p', { class: 'mb-lead', text: C.lead }),
-         h('p', { class: 'mb-week' }, h('b', { text: '7 days free to use all Premium features.' }), trial ? ' They are open for you until ' + day(p.trial_until) + '. If you like it, buy Premium: your year starts when you pay.' : ' Your free week is over. If you liked it, buy Premium.'),
+         h('p', { class: 'mb-week' }, h('b', { text: '7 days free to use all Premium features.' }), trial ? ' They are open for you until ' + AU().dayOf(p.trial_until) + '. If you like it, buy Premium: your year starts when you pay.' : ' Your free week is over. If you liked it, buy Premium.'),
          h('div', { class: 'mb-price' }, h('span', { class: 'mb-cur', text: '₹' }), h('strong', { text: price }), h('span', { class: 'mb-per' }, h('b', { text: 'for 1 year' }), h('small', { text: 'about ₹' + perDay + ' a day' }))),
          h('div', { class: 'mb-buy' }, payBtn(), msg)];
   const hero = h('section', { class: 'mb-hero' }, h('div', { class: 'mb-hero-text' }, heroText, included ? null : trust), h('div', { class: 'mb-hero-art', html: HERO_ART }));

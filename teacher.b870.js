@@ -2106,7 +2106,7 @@ const GUIDE_HTML = () => `
 <li><b>My Performance</b> (profile menu) lists all your tests, results and reports. The dashboard also shows your overall progress.</li>
 </ul>
 <h3 id="gd-care">I am with you</h3>
-<p>Write about studies, exam stress, feeling low, family, career or anything else. Ankit reads it himself and answers in the same conversation. Three questions are free, then Premium; "Feeling low" is always free. Only you and Ankit can read a conversation, and you can delete it. In a difficult moment call 14416 (Tele-MANAS), 1098 (Childline, under 18) or 112 (emergency).</p>
+<p>Write about studies, exam stress, feeling low, family, career or anything else. Ankit reads it and answers in the same conversation. Three questions are free, then Premium; "Feeling low" is always free. Only you and Ankit can read a conversation, and you can delete it. In a difficult moment call 14416 (Tele-MANAS), 1098 (Childline, under 18) or 112 (emergency).</p>
 <h3 id="gd-ho">Handouts</h3>
 <p>Handwritten revision notes chapter by chapter, grouped by Class 11 and Class 12. The first handout of each class is free to view; all others are part of Premium. Each handout has buttons to view it, to download the PDF and to save a black-and-white version for printing. On a PC or a tablet held sideways the viewer opens with the contents list on the left.</p>
 <h3 id="gd-dates">Exam dates</h3>

@@ -48,7 +48,7 @@
       if (!user) return;
       var cache = null; try { cache = JSON.parse(window.localStorage.getItem('avanti-md-menu') || 'null'); } catch (e) { cache = null; }
       var cm = cache || {}, mm = user.user_metadata || {};
-      var items = cm.items && cm.items.length ? cm.items : [['#/profile', 'Edit profile'], ['#/help', 'Contact Us']];
+      var items = cm.items && cm.items.length ? cm.items : [['#/profile', 'Edit Profile'], ['#/care', 'I am with you'], ['#/help', 'Contact Us']];
       Array.prototype.forEach.call(d.querySelectorAll('.sh-pf'), function (pf) {
         var av = pf.querySelector('.sh-av'), menu = pf.querySelector('.pfm');
         ['av-gold', 'av-s', 'av-t', 'ring-s', 'ring-t'].forEach(function (k) { av.classList.remove(k); });

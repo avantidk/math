@@ -15,13 +15,13 @@ Previous year questions and papers with full solutions, practice questions, DPPs
 | **PYQs** | 13,600+ previous year questions of 10 exams, 2000 to 2026, chapterwise and topicwise, each with its answer and full solution |
 | **Past papers** | 373 whole papers with answer keys and free PDFs: JEE Main, JEE Advanced, IIT-JEE, AIEEE, CBSE Class 12, ISC Class 12, CUET-UG, KCET, NDA, IAT and IIT JAM |
 | **Non-PYQs** | 10,000+ practice questions from books and sheets, by chapter, subtopic and level (L1 easy, L2 medium, L3 hard) |
-| **DPPs/Exercises** | Ready-made practice sheets, or your own from the DPP Maker |
+| **DPPs/Exercises** | Ready-made practice sheets, or your own from the Mix DPP Maker (PYQs, Non-PYQs or both) |
 | **Handouts** | Handwritten-style revision notes for Class 11 and 12 |
 | **Tests/Exams** | The real exam window with timer, question palette and official marking: past papers, chapter-wise and full-length mocks, or a test you design |
-| **Reports** | Score, accuracy, ranks, topic analysis and time per question |
+| **Reports** | Score, accuracy, your rank, topic analysis and time per question |
 | **Chapterwise analysis** | How often each exam asks every chapter and topic, year by year |
 | **Games** | Tug of War, Cricket Run Chase and Relay Race with real exam questions, made for the classroom smart board |
-| **For teachers** | Make a test, share one link with the class and see every student's result |
+| **I am with you** | Write privately to Ankit about studies, stress, family or the future, and get a personal answer. Helplines and short self-help pages are open to everybody |
 
 ## Open to everyone, no login needed
 
@@ -32,11 +32,12 @@ Previous year questions and papers with full solutions, practice questions, DPPs
 - [Syllabus](https://unkganit.com/syllabus) and [marking scheme](https://unkganit.com/marking-scheme) of every exam
 - [Exams](https://unkganit.com/exams): pattern, dates, cutoffs and colleges
 - [Free latest papers](https://unkganit.com/free-paper): take the latest paper of an exam as a timed test, with the full result
+- [I am with you](https://unkganit.com/i-am-with-you): short pages for a hard day, and helplines
 - [Games](https://unkganit.com/games): play online or download to play offline
 
 ## Why sign up?
 
-Signing up is free. You need it:
+Signing up is free, and **all Premium features are free for the first 7 days** (no payment details, nothing is charged by itself). You need an account:
 
 - to **save your scores and track your performance**
 - to open **Non-PYQs (practice questions) and handouts**, which are only in the dashboard. Most of them are part of Premium
@@ -44,19 +45,18 @@ Signing up is free. You need it:
 ## How to start
 
 1. Open **[unkganit.com](https://unkganit.com)** and click **Login**.
-2. Sign in with **Google**, or with your **Student ID** if you are an Avanti student.
-3. Choose whether you are a **Student** or a **Teacher** (this is saved once and cannot be changed later).
-4. Fill in your profile. We ask for these details so that you can take tests and your performance can be compared with students all over India.
-5. Your dashboard opens at [unkganit.com/dashboard](https://unkganit.com/dashboard).
+2. Sign in with **Google** (Avanti students can use their Avanti ID).
+3. A short form opens. Every field is optional, and you can skip it. There is one kind of account for everybody.
+4. Your dashboard opens at [unkganit.com/dashboard](https://unkganit.com/dashboard).
 
 ## Plans
 
 | Plan | Price | What you get |
 |---|---|---|
-| **Free** | ₹0 | All PYQs with answers and solutions, PDFs of past papers and PYQs with answer key, tests and mocks from PYQs, reports with school rank, the first Class 11 and Class 12 handouts to view (teachers: one test link as a trial) |
-| **Premium (students)** | ₹299 a year | Adds all practice questions, DPPs and the Own DPP Maker, all handouts, PDFs with worked solutions, and the rank among all students |
-| **Premium (teachers)** | ₹599 a year | Adds the same content, unlimited test links, saved worksheets, My Students and results export |
-| **Avanti** | Free | Avanti students and teachers get Premium at no cost |
+| **Free** | ₹0 | All PYQs with answers and solutions, PDFs of past papers and PYQs with answer key, tests and mocks from PYQs, reports with topic analysis, the first Class 11 and Class 12 handouts to view, three questions in I am with you |
+| **Premium** | ₹365 a year, the same for everybody | Adds all practice questions, DPPs and the Mix DPP Maker (files with up to 50 practice questions a day), all handouts, PDFs with worked solutions, your rank, and I am with you without a limit |
+
+Avanti Fellows students and staff get Premium free.
 
 ---
 
@@ -76,7 +76,8 @@ This repository is the public website. Hosting is **GitHub Pages** (behind Cloud
 |---|---|
 | `index.html`, `maths*`, `exams/`, `q/`, `learn/`, `games/` ... | Public pages. Most are generated: never edit them by hand |
 | `dashboard.html`, `dash.js`, `dash-list.js`, `dash.css` | The dashboard (`/dashboard`) |
-| `portal.js`, `portal.css` | Profile, membership, tests, reports, students, approvals, help |
+| `portal.js`, `portal.css` | Profile, membership, tests, reports, contact |
+| `care.js`, `admin.js` | I am with you; the admin's tables (All Users, Other Tests Results). Loaded only when opened |
 | `boot.js`, `auth.js`, `login.js` | Content loader, sign-in and plan permissions, Login pop-up |
 | `chrome.js` | Top bar and footer of the dashboard |
 | `teacher.b870.js`, `qb/`, `qbank.html` | The question bank engine, DPP Maker and PDFs (`/qbank` is for the admin only) |

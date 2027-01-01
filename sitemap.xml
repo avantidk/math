@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://unkganit.com/</loc><lastmod>2026-12-30</lastmod><priority>1.0</priority></url>
+<url><loc>https://unkganit.com/</loc><lastmod>2027-01-01</lastmod><priority>1.0</priority></url>
 <url><loc>https://unkganit.com/exams</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
 <url><loc>https://unkganit.com/maths</loc><lastmod>2026-12-29</lastmod><priority>0.9</priority></url>
 <url><loc>https://unkganit.com/maths-pyqs</loc><lastmod>2026-12-29</lastmod><priority>0.9</priority></url>
-<url><loc>https://unkganit.com/maths-pyps</loc><lastmod>2026-12-29</lastmod><priority>0.9</priority></url>
+<url><loc>https://unkganit.com/maths-pyps</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
 <url><loc>https://unkganit.com/learn</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
 <url><loc>https://unkganit.com/learn/jee/circle</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
 <url><loc>https://unkganit.com/learn/jee/circle/centre-and-radius</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
@@ -63,6 +63,12 @@
 <url><loc>https://unkganit.com/learn/jee/three-dimensional-geometry/tetrahedron-cube-and-sphere</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
 <url><loc>https://unkganit.com/learn/jee-main</loc><lastmod>2026-12-30</lastmod><priority>0.8</priority></url>
 <url><loc>https://unkganit.com/learn/jee-advanced</loc><lastmod>2026-12-30</lastmod><priority>0.8</priority></url>
+<url><loc>https://unkganit.com/i-am-with-you</loc><lastmod>2027-01-01</lastmod><priority>0.6</priority></url>
+<url><loc>https://unkganit.com/i-am-with-you/a-plan-for-today</loc><lastmod>2027-01-01</lastmod><priority>0.6</priority></url>
+<url><loc>https://unkganit.com/i-am-with-you/sleep</loc><lastmod>2027-01-01</lastmod><priority>0.6</priority></url>
+<url><loc>https://unkganit.com/i-am-with-you/feeling-alone</loc><lastmod>2027-01-01</lastmod><priority>0.6</priority></url>
+<url><loc>https://unkganit.com/i-am-with-you/exam-fear</loc><lastmod>2027-01-01</lastmod><priority>0.6</priority></url>
+<url><loc>https://unkganit.com/i-am-with-you/a-bad-test</loc><lastmod>2027-01-01</lastmod><priority>0.6</priority></url>
 <url><loc>https://unkganit.com/syllabus</loc><lastmod>2026-12-30</lastmod><priority>0.8</priority></url>
 <url><loc>https://unkganit.com/marking-scheme</loc><lastmod>2026-12-30</lastmod><priority>0.8</priority></url>
 <url><loc>https://unkganit.com/free-paper</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
@@ -156,9 +162,9 @@
 <url><loc>https://unkganit.com/exams/isc/marking-scheme</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
 <url><loc>https://unkganit.com/exams/iit-jam/syllabus</loc><lastmod>2026-12-30</lastmod><priority>0.8</priority></url>
 <url><loc>https://unkganit.com/exams/iit-jam/marking-scheme</loc><lastmod>2026-12-30</lastmod><priority>0.8</priority></url>
-<url><loc>https://unkganit.com/about</loc><lastmod>2026-12-30</lastmod><priority>0.3</priority></url>
-<url><loc>https://unkganit.com/contact</loc><lastmod>2026-12-30</lastmod><priority>0.3</priority></url>
-<url><loc>https://unkganit.com/privacy</loc><lastmod>2026-12-30</lastmod><priority>0.3</priority></url>
-<url><loc>https://unkganit.com/terms</loc><lastmod>2026-12-30</lastmod><priority>0.3</priority></url>
+<url><loc>https://unkganit.com/about</loc><lastmod>2027-01-01</lastmod><priority>0.3</priority></url>
+<url><loc>https://unkganit.com/contact</loc><lastmod>2027-01-01</lastmod><priority>0.3</priority></url>
+<url><loc>https://unkganit.com/privacy</loc><lastmod>2027-01-01</lastmod><priority>0.3</priority></url>
+<url><loc>https://unkganit.com/terms</loc><lastmod>2027-01-01</lastmod><priority>0.3</priority></url>
 <url><loc>https://unkganit.com/refund-policy</loc><lastmod>2026-12-30</lastmod><priority>0.3</priority></url>
 </urlset>

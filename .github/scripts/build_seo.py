@@ -19,7 +19,7 @@ Y0, Y1 = D['from'], D['to']
 # Chapters that are no longer in the JEE syllabus. They are listed (not given pages of their own: there is no syllabus data for them).
 OOS = [('12M25', 'Linear Programming'), ('12M26', 'Mathematical Reasoning'), ('12M27', 'Solution of Triangle'), ('12M28', 'Height and Distance')]
 CONTACT_EMAIL = os.environ.get('CONTACT_EMAIL', 'unkganit@gmail.com')   # public contact address shown on the Contact, Privacy and Terms pages
-UPDATED = '25 December 2026'
+UPDATED = '2 January 2027'
 
 SLUG = {1: 'fundamentals-of-mathematics', 2: 'sets-relations-and-functions', 3: 'trigonometry', 4: 'quadratic-equations',
         5: 'complex-numbers', 6: 'sequences-and-series', 7: 'permutations-and-combinations', 8: 'binomial-theorem',
@@ -362,7 +362,7 @@ def header(depth, up=None):
                    + ritem('textbook-solutions', 'Textbook Solutions', 'NCERT and NCERT Exemplar, question by question', 'ms', '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4zM9 9h6M9 13h4"/>')
                    + '</div></div>')
     nav = (dd('Exams', f'{up}exams/', exams_panel) + dd('Study', '', study_panel, 'rel study') + dd('Resources', '', res_panel, 'rel')
-           + f'<a href="{up}games/">Games</a><a href="/#plans">Plans</a><a href="{up}contact/">Contact Us</a>')
+           + f'<a href="{up}games/">Games</a><a href="/#plans">Plans</a><a href="/i-am-with-you">I am with you</a><a href="{up}contact/">Contact Us</a>')
     theme = f'<button type="button" class="sh-theme" data-theme-btn aria-label="Dark mode" title="Dark mode">{svg(MOON, 20)}</button>'
     login = f'<a class="sb sb-pri when-out" data-login href="#login" rel="nofollow">Login</a>'
     user = (f'<div class="sh-user when-in"><div class="sh-pf"><a class="sh-av" data-av data-profile href="{up}dashboard#/profile" aria-label="Your account" aria-haspopup="true" aria-expanded="false">&nbsp;</a><div class="pfm" role="menu"></div></div></div>')
@@ -383,9 +383,9 @@ def footer(depth, up=None, share=False):
 <div class="sf-grid">
 <div><img src="{up}img/ankit-logo-dark-sm.png?v={VER}" alt="अंक-IT Mathematics Dashboard logo" width="139" height="52"><p>Maths practice for Class 11 and 12 and for JEE, CBSE, ISC, CUET-UG, KCET, NDA and IAT: a {BANK_N} question bank with full solutions, past papers from 2000, DPPs, handwritten handouts and NTA-style online tests.</p><p class="sf-h sf-fh">Follow us</p>{social_row('soc soc-foot')}{SHARE_FOOT if share else ''}</div>
 <div><p class="sf-h">Explore</p><ul><li><a href="{up}learn">Learn (Tutorials)</a></li><li><a href="{up}textbook-solutions">Textbook Solutions</a></li><li><a href="{up}maths-pyqs">Chapterwise previous year questions (PYQs)</a></li><li><a href="{up}maths-pyps">Previous year papers (PYPs)</a></li><li><a href="{up}syllabus/">Maths syllabus</a></li><li><a href="{up}marking-scheme/">Marking scheme</a></li><li><a href="{up}maths">Chapterwise analysis</a></li><li><a href="{up}exams/">All exams</a></li><li><a href="{up}games/">Maths games</a></li><li><a href="{up}resources/important-exams/">Important exams after Class 12</a></li><li><a href="{a("#features")}">Feature overview</a></li><li><a href="{a("#plans")}">Plans and pricing</a></li><li><a href="{a("#faq")}">Common questions</a></li></ul></div>
-<div><p class="sf-h">Company</p><ul><li><a href="{up}about/">About us</a></li><li><a href="{up}contact/">Contact us</a></li><li><a href="{up}privacy/">Privacy policy</a></li><li><a href="{up}terms/">Terms of use</a></li><li><a href="{up}refund-policy/">Refund policy</a></li></ul></div>
+<div><p class="sf-h">Company</p><ul><li><a href="{up}about/">About us</a></li><li><a href="/i-am-with-you">I am with you</a></li><li><a href="{up}contact/">Contact us</a></li><li><a href="{up}privacy/">Privacy policy</a></li><li><a href="{up}terms/">Terms of use</a></li><li><a href="{up}refund-policy/">Refund policy</a></li></ul></div>
 </div>
-<div class="sf-base"><span>&copy; 2026 अंक-IT Mathematics Dashboard</span><span>JEE Main · JEE Advanced · CBSE · ISC · CUET-UG · KCET · NDA · IAT</span></div>
+<div class="sf-base"><span>&copy; 2027 अंक-IT Mathematics Dashboard</span><span>JEE Main · JEE Advanced · CBSE · ISC · CUET-UG · KCET · NDA · IAT</span></div>
 </div></footer>"""
 
 def aside(depth, current=None, up=None):
@@ -521,6 +521,7 @@ def maths_shell(h):
 def know_box(title, text, href, btn, attr=''):
     """The green box that leads from the questions to the analysis and back (owner's order, 29 Dec 2026, v1277)."""
     return f'<div class="know"{attr}><div><b>{E(title)}</b><span>{E(text)}</span></div><a class="know-btn" href="{href}">{BOOK}{E(btn)}{ARROW}</a></div>'
+CARE_URLS = []   # filled by build_care.py
 LEARN_URLS = []   # filled by build_learn.py
 def subtopics(code):
     """[(code, name)] of a chapter, from jee-subtopics.json."""
@@ -1285,6 +1286,12 @@ def info_page(slug_, title, h1, desc, inner, ptype='WebPage', sub='', kpis=(), s
 
 MAIL = f'<a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>'
 
+HELPLINES = (('14416', 'Tele-MANAS', 'Free mental health support of the Government of India, in many Indian languages. Also 1800-891-4416.'), ('1098', 'Childline', 'For everybody under 18, for any kind of trouble.'), ('112', 'Emergency', 'When you or somebody else is in danger.'))
+def care_box(h='h2'):
+    """The helplines: on every page of "I am with you" (the same numbers stand in care.js: change both together)."""
+    li = ''.join(f'<li><a href="tel:{n}">{n}</a><b>{E(t)}</b>{E(x)}</li>' for n, t, x in HELPLINES)
+    return f'<section class="cw-tel"><{h}>If things feel too heavy, talk to someone right now</{h}><p>These numbers are free and open day and night. You can also go to a person you trust: a parent, a teacher, a friend.</p><ul>{li}</ul></section>'
+
 def about_page():
     A = STATS['_all']
     nprac = A['nonpyq_questions']
@@ -1295,15 +1302,16 @@ def about_page():
      ('i-rose', '<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>', 'Daily practice problems', 'Ready-to-print sheets (DPPs) for every chapter, with an answer key.'),
      ('i-gold', '<path d="M12 3 3 8l9 5 9-5z"/><path d="M5 11v5c0 1.5 3 3 7 3s7-1.5 7-3v-5"/>', 'Handwritten handouts', 'Neat revision notes for every chapter of Class 11 and Class 12.'),
      ('i-blue', '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M7 9h4M7 12h7"/>', 'Online tests and reports', 'An exam-like screen with a timer and question palette, then your score, rank and weak topics.'),
-     ('i-teal', '<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18 19a5 5 0 0 0-2.5-4.3"/>', 'Tools for teachers', 'Build a test, share one link, and follow every student of your school.')]
+     ('i-teal', '<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18 19a5 5 0 0 0-2.5-4.3"/>', 'I am with you', 'Studies, stress or a bad day: write to Ankit and get a personal answer.')]
     offer_html = ''.join(f'<article class="ab-card"><span class="ico {c}">{I(d)}</span><h3>{E(t)}</h3><p>{E(x)}</p></article>' for c, d, t, x in offer)
-    steps = [('Sign in free', 'Use Google, or your Student ID if you are an Avanti student. Choose Student or Teacher once.'),
+    steps = [('Sign in free', 'Use your Google account, and get all Premium features free for 7 days. Avanti students can use their ID.'),
              ('Practise by chapter', 'Open the question bank, DPPs, past papers and handouts, and check every answer against its full solution.'),
              ('Test and improve', 'Take timed tests, read your report, and go back to the topics where marks were lost.')]
     steps_html = ''.join(f'<li class="ab-step"><b>{i + 1}</b><div><h3>{E(t)}</h3><p>{E(x)}</p></div></li>' for i, (t, x) in enumerate(steps))
     who = [('Students', 'Class 11, Class 12 and droppers preparing for JEE, the boards, CUET-UG, KCET, NDA and IAT.', '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/>'),
-           ('Teachers', 'Teachers who want ready questions, printable sheets and online tests for their classes, with results in one place.', '<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/>'),
-           ('Avanti Fellows learners', 'Students and teachers of Avanti Fellows get Premium free and sign in with their Student ID.', '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>')]
+           ('Everybody who teaches', 'Ready questions, printable sheets and past papers with answer keys for a class.', '<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/>'),
+           ('Everybody who likes maths', 'Working, in college or just curious: one free account, the same for all.', '<path d="M12 3v18M3 12h18"/>'),
+           ('Avanti Fellows learners', 'Avanti Fellows students get Premium free and sign in with their Avanti ID.', '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>')]
     who_html = ''.join(f'<article class="ab-who"><span class="ab-wi">{I(d, 22)}</span><div><h3>{E(t)}</h3><p>{E(x)}</p></div></article>' for t, x, d in who)
     vals = [('Accuracy first', 'Every question has an answer and a worked solution. If something looks wrong, tell us and we correct it.'),
             ('Clear, not clever', 'Solutions are written to be followed step by step, in the order a student would think.'),
@@ -1318,9 +1326,9 @@ def about_page():
 <h2>What we believe</h2>
 <div class="ab-vals">{vals_html}</div>
 <h2>The person behind it</h2>
-<div class="ab-person"><span class="ab-av" aria-hidden="true">AK</span><div><h3>Ankit Kamboj</h3><p>Ankit is a maths teacher and the creator of अंक-IT. He builds and maintains the dashboard so that students can practise the questions that matter for each chapter, and teachers can set tests and see results without extra tools.</p><p><a class="sb sb-pri" href="../contact/">Get in touch</a></p>{social_row('soc soc-about')}</div></div>
+<div class="ab-person"><span class="ab-av" aria-hidden="true">AK</span><div><h3>Ankit Kamboj</h3><p>Ankit is a maths teacher and the creator of अंक-IT. He builds and maintains the dashboard so that students can practise the questions that matter for each chapter, test themselves, and ask when something is heavy.</p><p><a class="sb sb-pri" href="../contact/">Get in touch</a></p>{social_row('soc soc-about')}</div></div>
 """
-    return info_page('about', 'About Us: Free-to-Start JEE Maths Practice | अंक-IT', 'About us', 'About अंक-IT Mathematics Dashboard: a free-to-start JEE maths question bank with past papers, DPPs, handouts and online tests, built by Ankit Kamboj.', inner, 'AboutPage', 'Serious maths practice that is free to start and easy to follow, for students and for the teachers who coach them.', ((BANK_N, 'questions'), (f'{nprac:,}', 'practice questions'), (len(CH), 'chapters'), (len(ALL_EXAMS), 'exams, 2000 to 2026')), toc=False)
+    return info_page('about', 'About Us: Free-to-Start JEE Maths Practice | अंक-IT', 'About us', 'About अंक-IT Mathematics Dashboard: a free-to-start JEE maths question bank with past papers, DPPs, handouts and online tests, built by Ankit Kamboj.', inner, 'AboutPage', 'Serious maths practice that is free to start and easy to follow, for everybody who learns maths.', ((BANK_N, 'questions'), (f'{nprac:,}', 'practice questions'), (len(CH), 'chapters'), (len(ALL_EXAMS), 'exams, 2000 to 2026')), toc=False)
 
 def contact_page():
     from urllib.parse import quote
@@ -1328,32 +1336,32 @@ def contact_page():
         return E(f'mailto:{CONTACT_EMAIL}?subject={quote(subject, safe="")}&body={quote(body, safe="")}')
     I = lambda d, w=24: svg(d, w)
     topics = [
-     ('i-blue', '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', 'Trouble signing in', 'Google or Student ID sign-in is not working, or you chose the wrong role.', 'Help with signing in', 'Hello,\n\nMy name: \nThe email or Student ID I use: \nWhat happens when I try to sign in: \n\nThank you'),
-     ('i-gold', '<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6 15h4"/>', 'Premium and payments', 'A payment was taken but Premium is not showing, or you were charged by mistake.', 'Premium or payment problem', 'Hello,\n\nMy name: \nThe email or Student ID I use: \nPayment date and Razorpay reference: \nWhat went wrong: \n\nThank you'),
+     ('i-blue', '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', 'Trouble signing in', 'Google or Avanti ID sign-in is not working.', 'Help with signing in', 'Hello,\n\nMy name: \nThe email or Avanti ID I use: \nWhat happens when I try to sign in: \n\nThank you'),
+     ('i-gold', '<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6 15h4"/>', 'Premium and payments', 'A payment was taken but Premium is not showing, or you were charged by mistake.', 'Premium or payment problem', 'Hello,\n\nMy name: \nThe email or Avanti ID I use: \nPayment date and Razorpay reference: \nWhat went wrong: \n\nThank you'),
      ('i-rose', '<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>', 'A mistake in a question', 'Found a wrong answer, a typo or an unclear solution? We want to fix it.', 'Mistake in a question', 'Hello,\n\nQuestion ID (shown on the question): \nWhat is wrong: \nWhat you think is correct: \n\nThank you'),
-     ('i-teal', '<path d="M3 10 12 5l9 5-9 5z"/><path d="M7 12.5V17c0 1 2.2 2 5 2s5-1 5-2v-4.5"/>', 'Teachers and schools', 'School approval, your plan, or creating a test.', 'Teacher or school help', 'Hello,\n\nMy name: \nMy school: \nWhat I need help with: \n\nThank you'),
-     ('i-purple', '<path d="M12 3 4 6v6c0 4.5 3.2 7.5 8 9 4.8-1.5 8-4.5 8-9V6z"/>', 'Your personal data', 'Ask what we hold about you, correct it, or delete your account.', 'Request about my personal data', 'Hello,\n\nI would like to: (see my data / correct my data / delete my account)\nThe email or Student ID I use: \n\nThank you'),
+     ('i-purple', '<path d="M12 3 4 6v6c0 4.5 3.2 7.5 8 9 4.8-1.5 8-4.5 8-9V6z"/>', 'Your personal data', 'Ask what we hold about you, correct it, or delete your account.', 'Request about my personal data', 'Hello,\n\nI would like to: (see my data / correct my data / delete my account)\nThe email or Avanti ID I use: \n\nThank you'),
      ('i-green', '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>', 'Ideas and suggestions', 'A feature you would like, a chapter we should add, or feedback on the site.', 'Suggestion for the dashboard', 'Hello,\n\nMy suggestion: \n\nThank you')]
     cards = ''.join(f'<article class="ct-card"><span class="ico {c}">{I(d)}</span><h3>{E(t)}</h3><p>{E(x)}</p><a class="sb sb-line" href="{mt(sub, body)}">Email about this</a></article>' for c, d, t, x, sub, body in topics)
     faqs = [('I cannot sign in. What should I check?', 'Make sure you picked the right option: Google for most users, and your Avanti ID with date of birth only if you are an Avanti student. If it still fails, use the Help & Support button in the Login window or write to us.'),
             ('I paid for Premium but it is not showing.', 'Sign out and sign in again first. If it still shows Free, write to us with the payment date and the Razorpay payment reference so we can check it.'),
-            ('I chose the wrong role (Teacher or Student).', 'The role is saved the first time you sign in. Write to us from the email you used and we will help change it.'),
-            ('How do I delete my account?', 'Write to us from the email or Student ID you use, with the subject "Request about my personal data", and tell us you want your account deleted.')]
+            ('What happens when my free week ends?', 'Nothing is charged and nothing is lost. Your account becomes Free, and your results stay. Buy Premium only if you liked it.'),
+            ('How do I delete my account?', 'Write to us from the email or Avanti ID you use, with the subject "Request about my personal data", and tell us you want your account deleted.')]
     faq_html = ''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in faqs)
-    check = ['Your name', 'The email or Student ID you sign in with', 'What you were doing and what went wrong', 'A screenshot, if it helps', 'The question ID, for a mistake in a question']
+    check = ['Your name', 'The email or Avanti ID you sign in with', 'What you were doing and what went wrong', 'A screenshot, if it helps', 'The question ID, for a mistake in a question']
     check_html = ''.join(f'<li>{CHECK}<span>{E(c)}</span></li>' for c in check)
     inner = f"""{an_sec('help', 'How can we help?', 'Choose a topic: an email opens with the right questions already in it.', f'<div class="ct-grid">{cards}</div>')}
 <div class="ct-two">{an_sec('faq', 'Quick answers', 'The four questions we get most often.', f'<div class="faq faq-s">{faq_html}</div>')}
 {an_sec('write', 'Before you write', 'These details help us answer you faster.', f'<ul class="ticks">{check_html}</ul><p class="pg-fine">You can also open <b>Help &amp; Support</b> in the Login window. How we handle your information: <a href="../privacy/">privacy policy</a>.</p>')}</div>
+{an_sec('talk', 'Need to talk, not about the website?', 'Studies, stress, family, the future.', '<p>Write to Ankit in <a href="/i-am-with-you"><b>I am with you</b></a>. The page also has helplines that answer day and night.</p>')}
 {an_sec('channels', 'Find us on', 'New papers, tests and handouts are announced here.', social_row('soc soc-list', labels=True))}"""
     mail = f'<div class="ct-h"><span class="ct-ic">{I('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>', 28)}</span><div><small>Write to us</small><b>{MAIL}</b><span>We reply from this address. Please check your spam folder too.</span></div></div>'
-    return info_page('contact', 'Contact Us: Help With Sign-in, Plans & Questions | अंक-IT', 'Contact us', 'Contact अंक-IT Mathematics Dashboard for help with sign-in, Premium and payments, a mistake in a question, teacher and school help, or your personal data.', inner, 'ContactPage', 'We read every message about the dashboard: sign-in, plans, a mistake in a question, or an idea.', side=mail, toc=False)
+    return info_page('contact', 'Contact Us: Help With Sign-in, Plans & Questions | अंक-IT', 'Contact us', 'Contact अंक-IT Mathematics Dashboard for help with sign-in, Premium and payments, a mistake in a question, or your personal data.', inner, 'ContactPage', 'We read every message about the dashboard: sign-in, plans, a mistake in a question, or an idea.', side=mail, toc=False)
 
 def not_found_page():
     I = '/'
     cards = [('Exams', 'JEE, CBSE, ISC, CUET-UG, KCET, NDA, IAT and more', I + 'exams/'), ('Chapterwise analysis', 'Every chapter and exam in numbers', I + 'maths'),
              ('Most important questions', 'Similar and sure-shot JEE Main questions', I + 'most-important/jee-main/'), ('Previous year papers', 'Every paper with its answer key', I + 'maths-pyps'),
-             ('Plans', 'Free, Premium and Avanti plans', I + '#plans'), ('Contact us', 'Tell us what you were looking for', I + 'contact/')]
+             ('Plans', 'Free, and one Premium plan for everybody', I + '#plans'), ('Contact us', 'Tell us what you were looking for', I + 'contact/')]
     items = ''.join(f'<a class="nf-card" href="{h}"><b>{E(t)}</b><span>{E(d)}</span></a>' for t, d, h in cards)
     body = (f'<main id="main"><section class="nf"><div class="nf-sym" aria-hidden="true"><i>&sum;</i><i>&int;</i><i>&pi;</i><i>&radic;</i><i>&infin;</i><i>&theta;</i></div>'
             f'<div class="swrap nf-in"><p class="nf-code">404</p><h1>This page took a wrong turn</h1>'
@@ -1371,24 +1379,26 @@ def privacy_page():
     inner = f'''<p>This policy explains what information अंक-IT Mathematics Dashboard (“we”, “the website”) collects, why, and the choices you have. It applies to this website and the services behind it.</p>
 <h2>Information we collect</h2>
 <ul>
-<li><b>Account details:</b> your name and email from Google sign-in, your mobile number if you give it on the profile form, or your Student ID if you are an Avanti student, and whether you are a teacher or a student.</li>
-<li><b>Profile details:</b> school, class, stream, batch, category and gender, where you or your school give them. Teachers add these for their students.</li>
-<li><b>Practice and test data:</b> the tests you attempt, your answers, scores, time taken, ranks and reports, and worksheets that teachers save.</li>
+<li><b>Account details:</b> your name and email from Google sign-in, your mobile number if you choose to give it, or your Avanti ID if you are an Avanti student.</li>
+<li><b>Profile details:</b> what you are doing (studying, teaching, working or other), your school or college and your class, if you choose to fill them in. Every field is optional. For Avanti students, the details in the Avanti list.</li>
+<li><b>Practice and test data:</b> the tests you attempt, your answers, scores, time taken, ranks and reports, the questions you practise, bookmarks, saved sheets, game scores, and how many questions you put into PDFs and other files.</li>
+<li><b>I am with you:</b> what you write there and the answers.</li>
 <li><b>What you post:</b> comments, error reports and photos of your own solutions that you add to a question. Please do not write personal details in them.</li>
 <li><b>Payment records:</b> for Premium, the order and payment reference, the amount and the status. Card, UPI and bank details are entered on Razorpay’s payment window and are never seen or stored by us.</li>
-<li><b>Security information:</b> the IP address and time of Student ID sign-in attempts, used to block guessing of IDs. For Student ID sign-in we check the date of birth you enter against the school record; we do not display it.</li>
+<li><b>Security information:</b> the IP address and time of Avanti ID sign-in attempts, used to block guessing of IDs. For Avanti ID sign-in we check the date of birth you enter against the school record; we do not display it.</li>
 <li><b>Browser storage:</b> your sign-in session, your light or dark theme choice and a copy of question files so the site opens faster. These stay on your device and are cleared when you sign out where possible.</li>
 </ul>
 <h2>How we use it</h2>
 <ul><li>To sign you in, give you the right plan and show your own results.</li>
-<li>To let teachers see the results of students in their approved school, and to let Avanti administrators approve schools and manage accounts.</li>
+<li>To let the administrator, Ankit Kamboj, see how the dashboard is used and help learners.</li>
+<li>To count the limits of each plan.</li>
 <li>To take and confirm payments for Premium.</li>
 <li>To keep the service secure, fix problems and answer your messages.</li></ul>
 <p>We do not sell your personal information.</p>
 <h2>Who can see it</h2>
 <ul><li><b>You</b> can see your own profile, results and payments.</li>
-<li><b>Teachers</b> approved for a school can see the details and results of students of that school.</li>
-<li><b>Administrators</b> of the dashboard can see account details needed to run the service.</li>
+<li><b>The administrator</b> (Ankit Kamboj) sees what every learner does here: account and profile details, all tests with their reports, practice, downloads, games and payments. Ankit may share your test results as a PDF, for example with you or your parents; the file never holds your phone number or email address.</li>
+<li><b>“I am with you”</b> is private: only you and Ankit can read it. No email is sent about it, and the administrator’s tables show only how many questions you asked, never the text. You can delete a conversation at any time, and it is then gone for both.</li>
 <li><b>Other students and the public</b> cannot see your results. Ranks compare scores without showing other students’ names.</li>
 <li><b>Comments and own solutions</b> that you add to a question can be seen by other signed-in members with Premium, and by administrators.</li></ul>
 <h2>Services we rely on</h2>
@@ -1398,26 +1408,29 @@ def privacy_page():
 <h2>How long we keep data</h2>
 <p>We keep your account and results while your account is active, and payment records as long as needed for accounting. Sign-in attempt records are kept for a limited time for security.</p>
 <h2>Children</h2>
-<p>The dashboard is used by school students, many of them under 18. Students usually join through their school or teacher. If you are a parent or guardian and have a concern, contact us.</p>
+<p>The dashboard is used by school students, many of them under 18. If you are a parent or guardian and have a concern, contact us.</p>
 <h2>Your choices</h2>
-<p>You can ask us to correct or delete your account and data, or ask what we hold about you, by writing to {MAIL} from the email or Student ID you use. We will respond as soon as we reasonably can.</p>
+<p>You can change your profile and delete your conversations yourself. You can ask us to correct or delete your account and data, or ask what we hold about you, by writing to {MAIL} from the email or Avanti ID you use. We will respond as soon as we reasonably can.</p>
 <h2>Changes</h2>
 <p>If we change this policy we will update the date above. Questions? See the <a href="../contact/">contact page</a>.</p>'''
-    return info_page('privacy', 'Privacy Policy | अंक-IT', 'Privacy policy', 'How अंक-IT Mathematics Dashboard collects, uses and protects your information, including sign-in, test results and payments.', inner, sub=f'What information we collect, why, who can see it and the choices you have.<small>Last updated: {UPDATED}</small>')
+    return info_page('privacy', 'Privacy Policy | अंक-IT', 'Privacy policy', 'How अंक-IT Mathematics Dashboard collects, uses and protects your information, including sign-in, test results, messages and payments.', inner, sub=f'What information we collect, why, who can see it and the choices you have.<small>Last updated: {UPDATED}</small>')
 
 def terms_page():
     inner = f'''<p>By signing in to or using अंक-IT Mathematics Dashboard (“the website”) you agree to these terms. If you do not agree, please do not use it.</p>
 <h2>Using the website</h2>
 <ul><li>Sign in with your own account and keep it secure. Do not share your account.</li>
-<li>Give correct details. Teachers must use the school they actually teach at; the school is approved by an administrator.</li>
+<li>Every field of the profile is optional. What you do fill in should be correct.</li>
 <li>Use the website for learning and teaching. Do not try to break, overload or bypass its security or plan limits, and do not use automated tools to copy the question bank.</li></ul>
 <h2>Plans and payments</h2>
 <ul><li><b>Free:</b> available to anyone who signs in.</li>
-<li><b>Premium:</b> a paid membership for one year from purchase. The price shown at checkout applies (currently ₹299 for students and ₹599 for teachers) and payment is handled by Razorpay.</li>
-<li><b>Avanti:</b> Avanti Fellows students and staff get access as part of their programme.</li>
+<li><b>Free week:</b> every new account has all Premium features for 7 days, once. No payment details are asked, nothing is charged, and it ends by itself.</li>
+<li><b>Premium:</b> a paid membership for one year from purchase. The price shown at checkout applies (currently ₹365, the same for everybody) and payment is handled by Razorpay. It does not renew by itself. Files with practice questions are limited to 50 questions a day.</li>
+<li><b>Avanti:</b> Avanti Fellows students and staff get Premium free.</li>
 <li>All payments are final: please read the <a href="../refund-policy/">refund policy</a>. If a payment itself went wrong (for example money was deducted but your plan did not start), <a href="../contact/">contact us</a> and we will look into it.</li></ul>
 <h2>Content and copyright</h2>
 <p>The questions, solutions, handouts, tests and design of the website are provided for your own study and teaching. You may not copy, resell, republish or share paid content, or share your Premium account. Previous-year questions come from the examinations of their respective conducting bodies and are included for practice.</p>
+<h2>I am with you</h2>
+<p>This is a place to write to Ankit, a person, who answers as soon as possible. It is not an emergency service and does not replace a doctor or a counsellor. In danger call 112; Tele-MANAS (14416) and Childline (1098) answer day and night.</p>
 <h2>Tests and results</h2>
 <p>Tests, scores and ranks are for practice and self-assessment. We work to keep questions and answers correct, but mistakes can happen. Please report them. We do not guarantee any result in an examination.</p>
 <h2>Availability</h2>
@@ -1450,15 +1463,16 @@ def refund_page():
 
 FAQ = [
  ('Do I need to sign up?', 'Not for reading: every past paper and every previous year question with its answer and solution is open without a login, and so are the free tests of the latest papers and the games. Sign up (free) to save your scores and track your performance, and to open the dashboard with its mock tests, practice questions (Non-PYQs), DPPs and handouts.'),
- ('Is the Mathematics Dashboard free?', 'Yes, you can start free. Sign in with Google to practise every previous year question with its answer and solution, sit past papers and mock tests, and see your reports. PDFs of past papers with the answer key are free too. Premium adds the practice questions from books and sheets, DPPs and the Own DPP Maker, all handouts, PDFs with worked solutions, and your rank among all students.'),
- ('Who is it for?', 'Students of Class 11, Class 12 and droppers preparing for maths in JEE Main, JEE Advanced, the CBSE and ISC Class 12 boards, CUET-UG, KCET, NDA, IAT and IIT JAM. Teachers can use it to make tests and track their students.'),
- ('What is in the Free plan and what is in Premium?', 'Free: all previous year questions with solutions, every past paper with a free PDF and answer key, chapter-wise and full-length mocks made from PYQs, your own tests, reports with your school rank, and the first Class 11 and Class 12 handouts. Premium adds practice questions from books and sheets, DPPs, the Own DPP Maker, all handouts, PDFs with worked solutions, mocks with a PYQ, practice or mixed source, and all-India ranks.'),
- ('How much does Premium cost?', 'Premium is ₹299 a year for students and ₹599 a year for teachers. Avanti students get Premium free. A payment is not refunded once made, so try the Free plan first.'),
+ ('Is the Mathematics Dashboard free?', 'Yes, you can start free. Sign in with Google to practise every previous year question with its answer and solution, sit past papers and mock tests, and see your reports. PDFs of past papers with the answer key are free too. Premium adds the practice questions from books and sheets, DPPs and the Mix DPP Maker, all handouts, PDFs with worked solutions, and your rank. Every new account gets all Premium features free for 7 days.'),
+ ('Who is it for?', 'Students of Class 11, Class 12 and droppers preparing for maths in JEE Main, JEE Advanced, the CBSE and ISC Class 12 boards, CUET-UG, KCET, NDA, IAT and IIT JAM. Everybody else who likes or teaches maths is welcome too: there is one kind of account for all.'),
+ ('What is in the Free plan and what is in Premium?', 'Free: all previous year questions with solutions, every past paper with a free PDF and answer key, chapter-wise and full-length mocks made from PYQs, your own tests, reports with topic analysis, the first Class 11 and Class 12 handouts, and three questions in I am with you. Premium adds practice questions from books and sheets, DPPs, the Mix DPP Maker, all handouts, PDFs with worked solutions, mocks with a PYQ, practice or mixed source, your rank among everyone who took the test, and as many questions in I am with you as you need.'),
+ ('How much does Premium cost?', '₹365 a year, the same for everybody. The first 7 days are free: all Premium features, no payment details, and nothing is charged by itself. Avanti students get Premium free. A payment is not refunded once made, so use your free week first.'),
  ('What tests can I take?', 'Previous year papers of every exam, shift by shift, chapter-wise mocks, must-solve similar questions, full-length mocks with the official duration and marking, and your own tests with the chapters, difficulty and time you choose.'),
  ('When do I see the correct answers after a test?', 'You see your score, ranks, right and wrong answers, marks and topic analysis as soon as you submit. The correct answers open when the time of the paper is over, for example 3 hours after you started a 3-hour paper, even if you submitted early, so answers cannot be passed on while others are still writing.'),
  ('What if my internet or power goes during a test?', 'The timer pauses by itself while your internet or power is gone and carries on from where it stopped when you open the test again. Your saved answers stay in your account. Switching tabs or apps is different: it is a warning, and the fifth warning submits the test.'),
- ('How do I sign in?', 'Use your Google account: pick it in the small Google box at the top of the page, or click Login. Avanti students can sign in with their Student ID instead. You choose Student or Teacher the first time, and your account can be open on one computer, one phone and one tablet at the same time.'),
- ('Can teachers create tests?', 'Yes. Teachers whose school has been approved can build an online test from the questions, share one link with their students and see results and ranks.'),
+ ('How do I sign in?', 'Use your Google account: pick it in the small Google box at the top of the page, or click Login. Avanti students can use their Avanti ID instead. A short form follows; every field is optional. Your account can be open on one computer, one phone and one tablet at the same time.'),
+ ('What is I am with you?', 'A private place to write about studies, stress, family or the future. Ankit reads it and answers in the same conversation. Three questions are free, and a learner who feels low is never stopped by a limit. Helplines that answer day and night stand on the same page.'),
+ ('How many practice questions can I download?', 'Files can hold up to 50 practice questions a day on Premium, so that the time goes into solving and not into collecting PDFs. Practising on the screen has no limit, and past-paper PDFs do not count.'),
 ]
 
 
@@ -1614,11 +1628,11 @@ def free_exam_page(f):
 def home_block():
     feats = [
      ('i-blue', svg('<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M7 9h4M7 12h7"/>'), 'NTA-style online tests', 'A full-screen test with timer, question palette, mark for review and auto-submit. Past papers, chapter-wise and full-length mocks, or a test of your own. The timer pauses if your internet or power goes.'),
-     ('i-gold', svg('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'), 'Instant reports and ranks', 'Score, accuracy, rank in your school and among all students, topic-wise analysis and time per question. Correct answers open when the paper time is over.'),
+     ('i-gold', svg('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'), 'Instant reports and ranks', 'Score, accuracy, your rank, topic-wise analysis and time per question. Correct answers open when the paper time is over.'),
      ('i-green', svg('<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>'), f'{BANK_N} question bank', 'Filter by chapter, topic, level, exam and year. Every question comes with its answer and a full solution.'),
      ('i-purple', svg('<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M8 7h8M8 11h6"/>'), f'{len(PAPERS)} past papers, 2000–2026', 'JEE, CBSE, ISC, CUET-UG, KCET, NDA, IAT and more, paper by paper and chapter by chapter, with answer keys and free PDFs.'),
      ('i-rose', svg('<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>'), 'DPPs and handouts', 'Daily practice sheets and handwritten revision notes for every chapter.'),
-     ('i-teal', svg('<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18 19a5 5 0 0 0-2.5-4.3"/>'), 'Built for teachers', 'Make a test in minutes, share one link with your class and see every student\'s result.'),
+     ('i-teal', svg('<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18 19a5 5 0 0 0-2.5-4.3"/>'), 'I am with you', 'Studies, stress, family or a bad day: write to Ankit and get a personal answer. Three questions are free.'),
      ('i-blue', svg('<path d="M3 17l6-6 4 4 8-9M15 6h6v6"/>'), 'Chapterwise analysis', 'How often each exam asks every chapter and topic, year by year and level by level, counted from real papers. No login needed.'),
      ('i-green', svg('<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 12v6M9 15l3 3 3-3"/>'), 'Free papers and tests', 'Read any past paper, save it as a PDF, and take the latest paper of every exam as a timed test without a login.'),
      ('i-gold', svg('<path d="M7.5 7h9a5 5 0 0 1 5 5.4l-.4 3.3a2.6 2.6 0 0 1-4.7 1.1L15 15H9l-1.4 1.8a2.6 2.6 0 0 1-4.7-1.1l-.4-3.3A5 5 0 0 1 7.5 7z"/><path d="M8 9.6v3M6.5 11.1h3"/>'), 'Maths games for the class', f'{", ".join(g["name"] for g in GAMES)}: free games with real exam questions, made for the smart board and for one player.')]
@@ -1635,7 +1649,7 @@ def home_block():
              ('pyq-overview', 'PYQs', 'Every chapter, understood at a glance', 'See how many questions each chapter had, how many came in the last 5 years, which subtopics matter most, the year-wise graph and your own progress, then practise by level, topic or year.', 'The overview of the chapter Application of Derivative in JEE Main: 239 questions, 13 topics and your progress'),
              ('mock-tests', 'Tests/Exams', 'Five ways to be tested', 'Past papers shift by shift, chapter-wise mocks, must-solve similar questions, full-length mocks with the official timing and marking, and tests you design yourself.', 'The Tests page with previous year papers, chapter wise mock, full length mock and a practice test builder'),
              ('own-test', 'Your Own Test', 'Design the exact test you need', 'Choose PYQ, practice or a mix, the chapters, a difficulty slider, the number of questions and the time. JEE Advanced Paper 1 and Paper 2 patterns are built in.', 'The practice test builder with source, chapters, difficulty and time'),
-             ('dpp-maker', 'Own DPP Maker', 'A ready-to-print DPP in one click', 'Pick chapters and subtopics, set the toughness and the mix of previous-year and practice questions, and get a clean practice sheet with answer key and explanations.', 'The Own DPP Maker with toughness and source sliders'),
+             ('dpp-maker', 'Mix DPP Maker', 'A ready-to-print DPP in one click', 'Pick chapters and subtopics, set the toughness and the mix of previous-year and practice questions, and get a clean practice sheet with answer key and explanations.', 'The Mix DPP Maker with toughness and source sliders'),
              ('handouts', 'Handouts', 'Handwritten revision notes for every chapter', 'Neatly handwritten notes for all chapters of Class 11 and 12. Read them in the built-in viewer, or download them to revise offline.', 'The Handouts page with a note for every chapter'),
              ('online-test', 'Online Test', 'The real exam screen, before the real exam', 'A full-screen, timed test with the question palette, mark for review and auto-submit, followed by your score, rank and topic-wise report.', 'The online test window with the question palette and timer')]
     PIX = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='
@@ -1657,26 +1671,15 @@ def home_block():
     # ----- exams -----
     exam_cards = ''.join(f'<div class="exc"><div class="exc-top">{exlogo(e, "", 52)}<p class="exc-name"><a class="stretch" href="{info_url(e)}">{E(e[1])} papers</a></p></div><p>{E(e[3])}</p><dl class="exc-facts"><div><dt>Conducted by</dt><dd>{E(SHORT[e[0]][0])}</dd></div><div><dt>Mode</dt><dd>{E(SHORT[e[0]][2])}</dd></div></dl><div class="exc-st"><span><b>{STATS[e[0]]["questions"]:,}</b> questions</span><span><b>{STATS[e[0]]["first"]}–{STATS[e[0]]["last"]}</b></span><span><b>{STATS[e[0]]["papers"]}</b> papers</span></div></div>' for e in CH_EXAMS)
     tick = lambda items: ''.join(f'<li>{CHECK}<span>{E(t)}</span></li>' for t in items)
-    def plan_set(cls_, free, prem, av):
-        def card(p, hot=False):
-            btn_cls = 'sb sb-gold' if hot else 'sb sb-line'
-            tagh = '<span class="ptag">Most popular</span>' if hot else ''
-            return (f'<div class="plan{" hot" if hot else ""}">{tagh}<p class="plan-name">{E(p["name"])}</p><div class="price">{p["price"]}</div><p class="for">{E(p["for"])}</p>'
-                    f'<ul>{tick(p["items"])}</ul><a class="{btn_cls}" data-login href="#login" rel="nofollow">{E(p["cta"])}</a></div>')
-        return f'<div class="plans {cls_}">{card(free)}{card(prem, True)}{card(av)}</div>'
-    stu = plan_set('plans-s',
-        {'name': 'Free', 'price': '&#8377;0', 'for': 'For every student', 'cta': 'Start free as a student', 'items': ['All previous year questions of every exam, with answers and solutions', 'Past papers, chapter-wise and full-length mocks from PYQs, and your own tests', 'Reports with your school rank and topic analysis', 'PDFs of past papers and previous year questions, with answer key', 'First Class 11 and Class 12 handouts to view']},
-        {'name': 'Premium', 'price': '&#8377;299 <small>a year</small>', 'for': 'For students who want it all', 'cta': 'Get Premium for students', 'items': ['Everything in Free', 'All practice questions from books and sheets, with solutions', 'DPPs and the Own DPP Maker, with PDFs', 'All handouts to view and download', 'PDFs with worked solutions', 'Mocks and own tests with PYQ, practice or a mix, and a difficulty slider', 'Rank among all students and the all-India average and top score']},
-        {'name': 'Avanti', 'price': 'Free <small>with Avanti</small>', 'for': 'For Avanti students', 'cta': 'Login with Student ID', 'items': ['Premium included at no cost', 'Sign in with your Student ID', 'School tests from your teacher', 'Rank in school and among all students']})
-    tea = plan_set('plans-t',
-        {'name': 'Free', 'price': '&#8377;0', 'for': 'For every teacher', 'cta': 'Start free as a teacher', 'items': ['All previous year questions with answers and solutions', 'PDFs of past papers and previous year questions, with answer key', 'Past papers, mocks and your own tests', 'One test link for your school as a free trial', 'First Class 11 and Class 12 handouts to view']},
-        {'name': 'Premium', 'price': '&#8377;599 <small>a year</small>', 'for': 'For teachers who run a class', 'cta': 'Get Premium for teachers', 'items': ['Everything in Free', 'Practice questions from books and sheets, with solutions', 'DPPs and the Own DPP Maker, with PDFs', 'All handouts and PDFs with worked solutions', 'Unlimited test links for your class and batch', 'Saved worksheets', 'My Students with performance and test history', 'Results export and My School']},
-        {'name': 'Avanti', 'price': 'Free <small>with Avanti</small>', 'for': 'For Avanti teachers', 'cta': 'Avanti teacher login', 'items': ['Full teaching tools at no cost', 'Create tests for your school', 'All handouts and PDFs, also Word and PowerPoint', 'Student list and bulk upload']})
-    plans = (f'<div class="who"><input type="radio" name="who" id="who-s" class="sr" checked><input type="radio" name="who" id="who-t" class="sr">'
-             f'<div class="who-bar" role="radiogroup" aria-label="Plans for"><label for="who-s">Student</label><label for="who-t">Teacher</label></div>{stu}{tea}</div>')
+    def card(p, hot=False):
+        btn_cls = 'sb sb-gold' if hot else 'sb sb-line'
+        return (f'<div class="plan{" hot" if hot else ""}">{"<span class=\"ptag\">7 days free</span>" if hot else ""}<p class="plan-name">{E(p["name"])}</p><div class="price">{p["price"]}</div><p class="for">{E(p["for"])}</p>'
+                f'<ul>{tick(p["items"])}</ul><a class="{btn_cls}" data-login href="#login" rel="nofollow">{E(p["cta"])}</a></div>')
+    plans = ('<div class="plan-week"><b>7 days free to use all Premium features.</b><span>Sign-up and login are free. If you like it, buy Premium (Rs. 365 a year). No payment details now, and nothing is charged by itself.</span></div><div class="plans plans-2">'
+        + card({'name': 'Free', 'price': '&#8377;0', 'for': 'For everybody, for as long as you like', 'cta': 'Sign up free', 'items': ['All previous year questions of every exam, with answers and solutions', 'Past papers, chapter-wise and full-length mocks from PYQs, and your own tests', 'Reports with topic analysis', 'PDFs of past papers and previous year questions, with answer key', 'First Class 11 and Class 12 handouts to view', 'Three questions in I am with you']})
+        + card({'name': 'Premium', 'price': '&#8377;365 <small>a year</small>', 'for': 'One plan, the same for everybody', 'cta': 'Start 7 days free', 'items': ['Everything in Free', 'All practice questions from books and sheets, with solutions', 'DPPs and the Mix DPP Maker, with PDFs (50 practice questions a day)', 'All handouts to view and download', 'PDFs with worked solutions', 'Mocks and own tests with PYQ, practice or a mix, and a difficulty slider', 'Your rank, the average and the top score of a test', 'I am with you, as often as you need']}, True)
+        + '</div><p class="plan-av">Avanti student? Premium is free for you: log in and choose <b>Use your ID</b>.</p>')
     faq_html = ''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in FAQ)
-    rows = [('1', 92), ('2', 88), ('3', 84), ('4', 79)]
-    rep = ''.join(f'<div class="report-row"><b>{r}</b><div><i class="w{p}"></i></div><span>{p}%</span></div>' for r, p in rows)
     return f"""{header(0)}
 <main id="main">
 {clock_strip()}
@@ -1701,12 +1704,12 @@ def home_block():
 <h3 class="chc-h">Out of syllabus <small>no longer in the current JEE syllabus, but still in the question bank</small></h3><div class="chc-grid">{oos}</div>
 <p class="chp-note"><a class="sb sb-line" href="maths">See all chapters with question counts</a></p></div></section>
 <section class="sec" id="exams"><div class="swrap"><div class="sec-head"><span class="kick">Exams</span><h2>Built for the exams you are preparing for</h2><p>{sum(STATS[e[0]]["questions"] for e in CH_EXAMS):,} previous-year maths questions, paper by paper. Open an exam to see its questions by chapter and year.</p></div><div class="exc-grid">{exam_cards}</div><p class="home-more"><a href="exams/#dates">All exam dates and countdowns</a> &middot; <a href="/maths-pyps">Previous year papers with answer key (PDF)</a> &middot; <a href="/maths-pyqs">Chapterwise previous year questions</a> &middot; <a href="resources/important-exams/">Important exams after Class 12</a> &middot; <a href="exams/cuet-ug">CUET-UG guide</a></p></div></section>
-<section class="sec sec-alt" id="teachers"><div class="swrap split"><div><span class="kick">For teachers</span><h2>Set a test in minutes. See every result.</h2><p>Build an online test from the question bank, share one link with your class and get a ranked report the moment students finish.</p>
-<ul class="ticks">{tick(['Create tests from DPPs, PYQs or your own selection', 'One link for the whole class, with an exam window', 'Ranks, averages and question-wise analysis', 'Students register themselves and choose your school'])}</ul>
-<a class="sb sb-pri when-out" data-login href="#login" rel="nofollow">Login as a teacher</a><a class="sb sb-pri when-in" href="dashboard">Go to my dashboard</a></div>
-<div class="report" aria-hidden="true"><p class="report-h">Class result · Mock Test 3</p><small>Top scorers · example</small>{rep}</div></div></section>
+<section class="sec sec-alt" id="with-you"><div class="swrap split"><div><span class="kick">I am with you</span><h2>A bad day is easier with someone beside you.</h2><p>Studies, exam stress, family, the future: write to Ankit in your own words, in Hindi, Hinglish or English. A real person reads it and answers.</p>
+<ul class="ticks">{tick(['Private: only you and Ankit can read it', 'Three questions free, and help on a heavy day is always free', 'Short pages for a bad test, exam fear, sleep and a plan for today'])}</ul>
+<a class="sb sb-pri" href="/i-am-with-you">Open I am with you</a></div>
+{care_box('h3')}</div></section>
 <section class="sec sec-promo"><div class="swrap"><div class="sec-head"><span class="kick">Downloads</span><h2>Free PDFs of every past paper</h2><p>Each paper on one page with its answer key. Chapterwise, topicwise and yearwise PDFs are in your dashboard.</p></div>{promo_band('')}</div></section>
-<section class="sec" id="plans"><div class="swrap"><div class="sec-head"><span class="kick">Plans</span><h2>Start free. Upgrade when you are ready.</h2><p>Premium is a one-year membership. Avanti students and teachers get it free.</p></div>{plans}</div></section>
+<section class="sec" id="plans"><div class="swrap"><div class="sec-head"><span class="kick">Plans</span><h2>Start free. Upgrade when you are ready.</h2><p>One plan for everybody, one price for a year.</p></div>{plans}</div></section>
 <section class="sec sec-alt" id="faq"><div class="swrap"><div class="sec-head"><span class="kick">FAQ</span><h2>Frequently asked questions</h2></div><div class="faq">{faq_html}</div></div></section>
 <section class="cta"><h2>Ready to practise smarter?</h2><p>Create your free account and start with any chapter today.</p><a class="sb sb-gold sb-lg when-out" data-login href="#login" rel="nofollow">Login or register</a><a class="sb sb-gold sb-lg when-in" href="dashboard">Continue to the dashboard</a></section>
 </main>
@@ -1756,7 +1759,7 @@ def papers_hub_page():
         return (f'<tr>{ex_cell(e, f"exams/{d}/maths-pyps")}{bar_cell("Papers", len(ps), len(ps), mxp)}<td class="nw" data-l="Years">{papers_span(ps)}</td><td class="num" data-l="Questions">{q:,}</td>{lv_cell({k: sum(x[k] for x in ps) for k in LV})}<td class="num nw" data-l="Toughness"><b>{av:.2f}/3</b></td>{go_cell(f"exams/{d}/maths-pyps", "Papers", E(e[1]) + ": previous year papers")}</tr>')
     mxp = max(sum(x['dir'] == d for x in PAPERS) for d in dirs)
     main = f"""{an_sec('exams', 'Choose an exam', 'Its page lists every paper with its levels and toughness; a paper opens on one page with its answer key.', an_tbl((('Exam', ''), ('Papers', 'an-w'), ('Years', 'nw'), ('Questions', 'num'), ('Levels', 'an-w'), ('Toughness', 'num'), ('', '')), ''.join(card(d) for d in dirs)) + '<p class="pg-fine">Toughness is the average level of the questions of a paper, from 1 (all easy) to 3 (all hard).</p>', LV_KEY)}
-{an_sec('free', 'What is free and what needs an account', 'Reading never needs a login.', '<ul class="fr-g"><li><b>No login</b><p>Read a paper, share its link, save it as a PDF with the answer key and see the solution of each question. The newest paper of each exam can be <a href="/free-paper">attempted as a test</a>.</p></li><li><b>Free account</b><p>Attempt any paper as a timed test, with your score, rank and report.</p></li><li><b>Premium</b><p>PDFs with full solutions, practice questions, DPPs and handouts.</p></li></ul>')}
+{an_sec('free', 'What is free and what needs an account', 'Reading never needs a login.', '<ul class="fr-g"><li><b>No login</b><p>Read a paper, share its link, save it as a PDF with the answer key and see the solution of each question. The newest paper of each exam can be <a href="/free-paper">attempted as a test</a>.</p></li><li><b>Free account</b><p>Attempt any paper as a timed test, with your score and report.</p></li><li><b>Premium</b><p>PDFs with full solutions, practice questions, DPPs and handouts. The first 7 days are free.</p></li></ul>')}
 {related('/', ('free-paper', 'Take the latest paper of every exam, free'), ('maths-pyqs', 'Maths chapterwise previous year questions (PYQs)'), ('marking-scheme', 'Marking scheme of each exam'), ('exams', 'All exams we cover'))}"""
     body = band('<a href="/">Home</a> &rsaquo; <span aria-current="page">Maths PYPs</span>', 'Maths Previous Year Papers (PYPs)', 'Every past maths paper on one page: read it, share it, save it as a PDF or take it as a test.', ((tot, 'past papers'), (len(dirs), 'exams'), (f'{sum(x["q"] for x in PAPERS):,}', 'questions'), (papers_span(PAPERS), 'years'))) + '\n' + grid(main, 1, None)
     ld = [crumb_ld(('Home', '/'), ('Maths PYPs', '/maths-pyps')), {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': title, 'url': f'{SITE}/maths-pyps', 'description': desc, 'inLanguage': LANG}]
@@ -1764,7 +1767,7 @@ def papers_hub_page():
 
 def sitemap():
     one = lambda p, w: (f'{SITE}/{p}', w); EX = [e for e in ALL_EXAMS if e not in CH_EXAMS] + CH_EXAMS
-    urls = [(SITE + '/', '1.0'), one('exams', '0.9'), one('maths', '0.9'), one('maths-pyqs', '0.9'), one('maths-pyps', '0.9'), *(one(u, '0.8') for u in LEARN_URLS), one('syllabus', '0.8'), one('marking-scheme', '0.8'), one('free-paper', '0.8'), one('games', '0.8'), one('resources/important-exams', '0.8')]
+    urls = [(SITE + '/', '1.0'), one('exams', '0.9'), one('maths', '0.9'), one('maths-pyqs', '0.9'), one('maths-pyps', '0.9'), *(one(u, '0.8') for u in LEARN_URLS), *(one(u, '0.6') for u in CARE_URLS), one('syllabus', '0.8'), one('marking-scheme', '0.8'), one('free-paper', '0.8'), one('games', '0.8'), one('resources/important-exams', '0.8')]
     urls += [one(f'games/{g["slug"]}', '0.8') for g in GAMES] + [one(f'free-paper/{f["slug"]}', '0.8') for f in FREE] + [(url(c), '0.8') for c in CH]
     for e in EX + [JAM]:   # the five pages of each exam (its maths-pyps page stands in the sitemap of its papers), then its chapters
         if e in ALL_EXAMS: urls.append((exam_url(e), '0.9'))
@@ -1903,7 +1906,8 @@ def main():
     write('games.html', games_page())
     for g in GAMES: write(f'games/{g["slug"]}.html', g['page'](g))
     for f in FREE: write(f'free-paper/{f["slug"]}/index.html', free_exam_page(f))
-    import build_learn, types
+    import build_learn, build_care, types
+    CARE_URLS[:] = build_care.build(types.SimpleNamespace(**globals()))
     LEARN_URLS[:] = build_learn.build(types.SimpleNamespace(**globals()))
     import build_textbook, dark_css
     TEXTBOOK_URLS = build_textbook.build(types.SimpleNamespace(**globals())); dark_css.main()

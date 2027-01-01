@@ -21,7 +21,7 @@ window.AvantiCare = (() => {
       strong ? h('p', { text: 'What you wrote sounds heavy, and it matters. These people are there at this moment, free of charge. Your message reaches Ankit too.' }) : h('p', { text: 'These numbers are free and open day and night. You can also go to a person you trust: a parent, a teacher, a friend.' }),
       h('ul', {}, call('14416', 'Tele-MANAS', 'Mental health support in many Indian languages. Also 1800-891-4416.'), call('1098', 'Childline', 'For everybody under 18.'), call('112', 'Emergency', 'When you or somebody else is in danger.')));
   }
-  const promise = () => K.h('p', { class: 'cw-fine', text: 'A real person, Ankit, reads every message and answers himself. That can take a day or two. This is not an emergency service and not a doctor. Only Ankit can read what you write, and you can delete it at any time.' });
+  const promise = () => K.h('p', { class: 'cw-fine', text: 'A real person, Ankit, reads every message and answers personally. That can take a day or two. This is not an emergency service and not a doctor. Only Ankit can read what you write, and you can delete it at any time.' });
   const links = () => K.h('p', { class: 'cw-read' }, 'Good to read: ', [['a-bad-test', 'After a bad test'], ['exam-fear', 'Exam fear'], ['feeling-alone', 'Feeling alone'], ['sleep', 'Sleep'], ['a-plan-for-today', 'A plan for today']].flatMap(([s, t], i) => [i ? ' · ' : '', K.h('a', { href: '/i-am-with-you/' + s, target: '_blank', rel: 'noopener', text: t })]));
 
   async function home() {
