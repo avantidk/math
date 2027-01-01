@@ -230,7 +230,7 @@ function renderMenu() {
   }
   if (perm.plan !== 'free' && !perm.isAdmin && p.school_approved) items.push(['#/school', 'My School']);
   if (perm.isAdmin) items.push(['#/approvals', 'Approvals']);
-  items.push(['#/help', 'Help & Support']);
+  items.push(['#/help', 'Contact Us']);
   const planLabel = perm.isAdmin ? 'Admin · Full access' : perm.plan === 'staff' ? 'Avanti teacher' : p.is_avanti ? 'Avanti · Premium' : perm.plan === 'premium' ? 'Premium' : 'Free';
   const upgrade = perm.plan === 'free' ? h('a', { class: 'pf-up', role: 'menuitem', href: pre + '#/membership', onclick: close },
     h('span', { class: 'pf-up-ic', html: CROWN }),

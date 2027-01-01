@@ -127,3 +127,126 @@ html.tg-open,html.tg-open body{overflow:hidden}
 @media (max-height:480px){.rl .tg-up{flex-basis:74%}.rl.tall .tg-up{flex-basis:80%}.rl .tg-foot{min-height:32px;font-size:13px;flex-wrap:nowrap;padding:0 10px 2px}.rl .tg-foot span{min-width:0}.rl .tg-next{padding:3px 12px;min-height:28px;font-size:13px;white-space:nowrap}.rl .tg-card{padding-top:2px}.rl-bar{padding-top:4px}.rl-who{display:flex;align-items:center;gap:10px}.rl-w{font-size:18px}.rl-h{min-height:34px;padding:2px 10px}.rl-h small{display:none}.rl .tg-clock{width:38px;height:38px;font-size:16px}.rl .tg-tools{top:26px}.rl.q .tg-tools{top:2px}.rl.q .tg-tools button{width:34px;height:34px;min-width:0;min-height:0}.rl-h i{font-size:13px}}
 /* tall: a very long question gets more of the screen (tug.js, cricket.js fit()) */
 .tgw.tall:not(.rl) .tg-up{flex-basis:64%}@media (max-width:700px) and (orientation:portrait){.tgw.tall:not(.rl) .tg-up{flex-basis:70%}}@media (max-height:480px) and (orientation:landscape){.tgw.tall:not(.rl) .tg-up{flex-basis:76%}}
+/* ===== DARK, made by .github/scripts/dark_css.py: never edit below this line ===== */
+@media screen{
+html[data-theme="dark"] .gm-free{background-image:linear-gradient(120deg,#fff3cd,#ffe08a);border-color:#f5b82e;color:#0c1a3d}
+html[data-theme="dark"] .gm-free li{background-color:#0f7a43;color:#ffffff}
+html[data-theme="dark"] .gm-dl{border-color:#6e89cf;background-color:#151d31;color:#d0d9ed}
+html[data-theme="dark"] .gm-dl:hover{background-color:#0c1a3d;color:#ffffff}
+html[data-theme="dark"] .gm-badges b{background-color:#0f7a43;color:#ffffff}
+html[data-theme="dark"] .gm-card{background-color:#151d31;border-color:#2f3e5b}
+html[data-theme="dark"] .gm-mute{color:#bfc6d4}
+html[data-theme="dark"] .gm-game{background-color:#151d31;border-color:#2f3e5b;color:#cfd8ed !important}
+html[data-theme="dark"] a.gm-game:focus-visible{outline-color:#2f3c5b}
+html[data-theme="dark"] .gm-gt b,html[data-theme="dark"] .gm-soon b{color:#d0d9ed}
+html[data-theme="dark"] .gm-gt i{background-color:#1a243c;color:#b3c3ed}
+html[data-theme="dark"] .gm-gt em{color:#99afed}
+html[data-theme="dark"] .gm-soon{border-color:#2f3c5b;background-color:transparent;color:#bfc6d4 !important}
+html[data-theme="dark"] .gm-hero{background-color:#4aa7ee}
+html[data-theme="dark"] .pg .gm-hero h1:not(.pq-sheet *,.pq-a4 *){color:#d2daee}
+html[data-theme="dark"] .gm-hero p{color:#d0d9ed}
+html[data-theme="dark"] .gm-hero .pg-crumbs,html[data-theme="dark"] .gm-hero .pg-crumbs a{color:#cdd6ec !important}
+html[data-theme="dark"] .gm-how li::before{background-color:#0c1a3d;color:#f5b82e}
+html[data-theme="dark"] .gm-how b{color:#d0d9ed}
+html[data-theme="dark"] .gm-tips{background-color:#172137}
+html[data-theme="dark"] .gm-l{color:#d0d9ed}
+html[data-theme="dark"] .gm-seg button{border-color:#2f3c5b;background-color:#151d31;color:#cfd8ed}
+html[data-theme="dark"] .gm-seg button:hover{border-color:#2450c8}
+html[data-theme="dark"] .gm-seg button[aria-checked=true]{border-color:#6e89cf;background-color:#0c1a3d;color:#ffffff}
+html[data-theme="dark"] .gm-seg button:focus-visible,html[data-theme="dark"] .gm-card select:focus-visible,html[data-theme="dark"] .gm-card input:focus-visible{outline-color:#2f3c5b}
+html[data-theme="dark"] .gm-seg.chips i{border-color:#454545}
+html[data-theme="dark"] .gm-kit{border-color:#2f3c5b;border-top-color:var(--c);background-color:#151d31}
+html[data-theme="dark"] .gm-kt b{color:#d0d9ed}
+html[data-theme="dark"] .gm-kt small,html[data-theme="dark"] .gm-cap{color:#bfc6d4}
+html[data-theme="dark"] .gm-dress button{background-color:transparent}
+html[data-theme="dark"] .gm-dress i{border-color:#454545;box-shadow:0 0 0 1.5px #2f3c5b}
+html[data-theme="dark"] .gm-dress button[aria-checked=true] i{box-shadow:0 0 0 3px #6e89cf}
+html[data-theme="dark"] .gm-card input,html[data-theme="dark"] .gm-card select{border-color:#2f3c5b;background-color:#151d31;color:#cfd8ed}
+html[data-theme="dark"] .gm-note{color:#bfc6d4}
+html[data-theme="dark"] .gm-link{background-color:transparent;color:#99afed}
+html[data-theme="dark"] .gm-tile{background-color:#172137}
+html[data-theme="dark"] .gm-tile b{color:#d0d9ed}
+html[data-theme="dark"] .gm-tile span{color:#bfc6d4}
+html[data-theme="dark"] .gm-out p{color:#bfc6d4}
+html[data-theme="dark"] .gm-full .gm-go{background-color:#151d31;border-top-color:#2f3e5b}
+html[data-theme="dark"] .gm-chb{border-color:#2f3c5b;background-color:#151d31;color:#cfd8ed}
+html[data-theme="dark"] .gm-chb:hover,html[data-theme="dark"] .gm-chb[aria-expanded=true]{border-color:#2450c8}
+html[data-theme="dark"] .gm-chb:focus-visible{outline-color:#2f3c5b}
+html[data-theme="dark"] .gm-chp{background-color:#151d31;border-color:#2f3c5b}
+html[data-theme="dark"] .gm-chk:hover{background-color:#172137}
+html[data-theme="dark"] .gm-chk small{color:#bfc6d4}
+html[data-theme="dark"] .gm-chk.all{color:#d0d9ed;background-color:#1a243c}
+html[data-theme="dark"] .gm-chf{border-top-color:#2f3e5b;background-color:#151d31}
+html[data-theme="dark"] .gm-chs{color:#bfc6d4}
+html[data-theme="dark"] .tgw{background-color:#172035;color:#cfd8ed}
+html[data-theme="dark"] .tg-hud{color:#ffffff}
+html[data-theme="dark"] .tg-side{color:var(--ia);background-image:linear-gradient(180deg,color-mix(in srgb,var(--ca) 88%,#151d31),var(--ca))}
+html[data-theme="dark"] .tg-side.b{color:var(--ib);background-image:linear-gradient(180deg,color-mix(in srgb,var(--cb) 88%,#151d31),var(--cb))}
+html[data-theme="dark"] .tg-clock{color:#0c1a3d;background-image:radial-gradient(closest-side,#fff 78%,transparent 79%),conic-gradient(var(--gold) calc(var(--p)*1turn),#1c2f63 0)}
+html[data-theme="dark"] .tg-clock.low{color:#c81e33;background-image:radial-gradient(closest-side,#fff 78%,transparent 79%),conic-gradient(#e02b3c calc(var(--p)*1turn),#1c2f63 0)}
+html[data-theme="dark"] .tg-qn,html[data-theme="dark"] .tg-pts{color:#d0d9ed}
+html[data-theme="dark"] .tg-pts{color:#f7e0b6}
+html[data-theme="dark"] .tg-ib{background-color:rgba(10,20,52,.78);color:#ffffff}
+html[data-theme="dark"] .tg-ib:hover{background-color:#0a1434}
+html[data-theme="dark"] .tgw button:focus-visible{outline-color:#ffd23f}
+html[data-theme="dark"] .tg-card{color:#d2daee}
+html[data-theme="dark"] .tg-opt{border-color:#2f3d5b;background-color:#151d31;color:inherit}
+html[data-theme="dark"] .tg-opt i{background-color:#0c1a3d;color:#ffffff}
+html[data-theme="dark"] button.tg-opt:hover{border-color:#2450c8}
+html[data-theme="dark"] .tg-opts.shut .tg-opt:not(.good){border-color:#2f3d5b}
+html[data-theme="dark"] .tg-opt.good{border-color:#6ecfa4 !important;background-color:#173825}
+html[data-theme="dark"] .tg-opt.good i{background-color:#118a55}
+html[data-theme="dark"] .tg-opt.bad{border-color:#d0364a !important;background-color:#351619}
+html[data-theme="dark"] .tg-opt.bad i{background-color:#d0364a}
+html[data-theme="dark"] .tg-foot.a{color:var(--ta)}
+html[data-theme="dark"] .tg-foot.b{color:var(--tb)}
+html[data-theme="dark"] .tg-foot.warn{color:#f0b3af}
+html[data-theme="dark"] .tg-foot.gold{color:#f7e0b6}
+html[data-theme="dark"] .tg-next{background-color:#0c1a3d;color:#ffffff}
+html[data-theme="dark"] .tg-pads{background-image:linear-gradient(180deg,rgba(18,58,28,0),rgba(18,58,28,.6) 30%)}
+html[data-theme="dark"] .tg-pb button{background-image:linear-gradient(180deg,color-mix(in srgb,var(--c) 78%,#151d31),var(--c));box-shadow:0 calc(var(--u)*.55) 0 color-mix(in srgb,var(--c) 65%,#9e9e9e),0 calc(var(--u)*.9) 16px rgba(0,0,0,.28);color:var(--ia)}
+html[data-theme="dark"] .tg-pad.b button{color:var(--ib)}
+html[data-theme="dark"] .tg-pb button:active{box-shadow:0 calc(var(--u)*.15) 0 color-mix(in srgb,var(--c) 65%,#9e9e9e)}
+html[data-theme="dark"] .tg-pad.out button{color:#ffffff}
+html[data-theme="dark"] .tg-pb button.ok{color:#ffffff}
+html[data-theme="dark"] .tg-pb button.bad{color:#ffffff}
+html[data-theme="dark"] .tg-flash{color:#ffffff}
+html[data-theme="dark"] .tg-flash.a{color:color-mix(in srgb,var(--ca) 45%,#ffffff)}
+html[data-theme="dark"] .tg-flash.b{color:color-mix(in srgb,var(--cb) 45%,#ffffff)}
+html[data-theme="dark"] .tg-layer{background-color:rgba(9,18,48,.97)}
+html[data-theme="dark"] .tg-layer.clear{background-color:rgba(9,18,48,.45)}
+html[data-theme="dark"] .tg-box{background-color:#151d31}
+html[data-theme="dark"] .tg-3{color:#f1d67e}
+html[data-theme="dark"] .pg .tg-res h2.a{color:var(--ta)}
+html[data-theme="dark"] .pg .tg-res h2.b{color:var(--tb)}
+html[data-theme="dark"] .tg-tb thead .a{color:var(--ta)}
+html[data-theme="dark"] .tg-tb thead .b{color:var(--tb)}
+html[data-theme="dark"] .tg-tb tbody th{color:#bfc6d4}
+html[data-theme="dark"] .gm-save.ok{color:#b6f7da}
+html[data-theme="dark"] .tg-rev li{border-bottom-color:#2f3e5b}
+html[data-theme="dark"] .tg-src{color:#bfc6d4}
+@media (min-width:761px){html[data-theme="dark"] .gm-hero{background-color:#1a243c}
+html[data-theme="dark"] .gm-hero::after{background-image:linear-gradient(90deg,#1a243c,rgba(234,243,255,0))}}
+@media (max-width:760px){html[data-theme="dark"] .gm-hero{background-color:#1a243c}}
+html[data-theme="dark"] .ck-m span{background-color:#1e2b47;color:#c3cbe0}
+html[data-theme="dark"] .ck-m span.on{background-color:#ffd23f;color:#0c1a3d}
+html[data-theme="dark"] .ck-need{color:#b3c3ed}
+html[data-theme="dark"] .ck-go p{background-color:rgba(9,18,48,.88);color:#ffffff}
+html[data-theme="dark"] .ck .tg-pads{background-color:transparent}
+html[data-theme="dark"] .rl{background-color:#38a8f5}
+html[data-theme="dark"] .rl-h{background-image:linear-gradient(180deg,color-mix(in srgb,var(--c) 84%,#fff),var(--c));color:var(--i);border-bottom-color:rgba(0,0,0,.2)}
+html[data-theme="dark"] .rl-h.now{box-shadow:inset 0 0 0 calc(var(--u)*.3) #454545}
+html[data-theme="dark"] .rl-h i{background-color:#151d31;color:#b6f7da}
+html[data-theme="dark"] .rl-h i.no{color:#f0b3af}
+html[data-theme="dark"] .rl .tg-up{background-color:#161f33;border-bottom-color:var(--u)}
+html[data-theme="dark"] .rl-who strong{background-color:#c22a3e;color:var(--i)}
+html[data-theme="dark"] .rl-who span{color:#c3cbe0}
+html[data-theme="dark"] .rl-w{background-color:#423a1b;color:#f7e0b6}
+html[data-theme="dark"] .rl .tg-opt{border-color:color-mix(in srgb,#c22a3e 45%,#454545)}
+html[data-theme="dark"] .rl .tg-opt i{background-color:#c22a3e;color:var(--i)}
+html[data-theme="dark"] .rl .tg-foot.ok{color:#b6f7da}
+html[data-theme="dark"] .rl.ended .tg-up{border-bottom-color:#ffcf33}
+html[data-theme="dark"] .rl-tb th i{box-shadow:0 0 0 2px #454545,0 0 0 3px #2f3c5b}
+html[data-theme="dark"] .rl-tb tbody th{color:#cfd8ed !important}
+html[data-theme="dark"] .rl-tb thead th{color:#bfc6d4}
+}

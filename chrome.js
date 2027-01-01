@@ -1,5 +1,5 @@
 /* The top bar and the footer of the two apps (/dashboard and /qbank) come from here, so they are always the same.
-   Menu: Dashboard, DPPs, PYPs, Tests/Exams, Handouts, Learn (/learn), Games (the public page /games). Question Bank lives in the profile menu (the round icon on the right). */
+   Menu: Dashboard, DPPs, PYPs, Tests/Exams, Handouts, Study (Learn, Textbook Solutions), Games (the public page /games). Question Bank lives in the profile menu (the round icon on the right). */
 (function () {
 'use strict';
 const { h } = window.AvantiUtil;
@@ -9,7 +9,7 @@ const ICON = {
   moon: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>'
 };
 /* [key, label, link]. Every item opens a dashboard page, on /dashboard and on /qbank alike; /qbank itself is only the Question Bank (profile menu). */
-const NAV = [['dash', 'Dashboard', 'dashboard#d/'], ['pyq', 'PYQs', 'dashboard#d/pyq'], ['lib', 'DPPs/Exercises', 'dashboard#d/dpp'], ['tests', 'Tests/Exams', 'dashboard#/modes'], ['ho', 'Handouts', 'dashboard#d/handouts'], ['learn', 'Learn', '/learn'], ['games', 'Games', '/games']];
+const NAV = [['dash', 'Dashboard', 'dashboard#d/'], ['pyq', 'PYQs', 'dashboard#d/pyq'], ['lib', 'DPPs/Exercises', 'dashboard#d/dpp'], ['tests', 'Tests/Exams', 'dashboard#/modes'], ['ho', 'Handouts', 'dashboard#d/handouts'], ['study', 'Study', [['Learn (Tutorials)', '/learn'], ['Textbook Solutions', '/textbook-solutions']]], ['games', 'Games', '/games']];
 /* the Guide and Question Bank overview buttons, in the top bar of both apps */
 const QB_ITEMS = [['heroov', 'Mathematics Bank: Question Counts'], ['overview', 'Chapter-wise Count'], ['syl', 'Syllabus Priority'], ['wchart', 'Chapter Weightage']];
 /* on /dashboard (dash = true) the chart button opens the public page /maths; the menu of four panels is only for the Question Bank (/qbank) */
@@ -24,11 +24,14 @@ const themeBtn = () => h('button', { type: 'button', class: 'tb-theme', id: 'the
 /* mode 'qbank': tab buttons handled by teacher.b870.js; mode 'dash': plain links. active = the key that is lit. */
 function nav(mode, active) {
   return h('nav', { class: 'tb-menu' }, NAV.map(([k, t, to]) => {
+    if (Array.isArray(to)) return h('details', { class: 'tb-dd', 'data-k': k }, h('summary', { class: 'tb', text: t }), h('div', { class: 'tb-pm' }, to.map(([n, u]) => h('a', { href: u, text: n }))));   /* Study: opens with a click, a tap or the keyboard */
     return h('a', { class: 'tb', href: to, 'data-k': k, 'aria-pressed': String(k === active), text: t });
   }), h('div', { class: 'tb-prof', id: 'tbProfile' }));
 }
 /* light / dark switch for the dashboard (on /qbank teacher.b870.js does the same job) */
 function themeInit() {
+  document.addEventListener('click', e => { document.querySelectorAll('.tb-dd[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; }); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.tb-dd[open]').forEach(d => { d.open = false; d.firstChild.focus(); }); });
   const now = () => { const a = document.documentElement.getAttribute('data-theme'); if (a === 'dark' || a === 'light') return a; try { return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; } catch (e) { return 'light'; } };
   const apply = m => { document.documentElement.setAttribute('data-theme', m); const b = document.getElementById('themeBtn'); if (b) { b.setAttribute('aria-pressed', String(m === 'dark')); const to = m === 'dark' ? 'light' : 'dark'; b.title = 'Switch to ' + to + ' mode'; b.setAttribute('aria-label', 'Switch to ' + to + ' mode'); b.innerHTML = m === 'dark' ? ICON.sun : ICON.moon; } };
   apply(now());

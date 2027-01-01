@@ -333,6 +333,7 @@ SHARE_FOOT = '<div class="sf-share"><span>Share अंक-IT</span><div class="s
 def exlogo(e, up, size=40):
     return f'<img class="exlogo" src="{up}img/exams/{e[2]}.webp?v={VER}" alt="{E(e[1])} exam logo" width="{size}" height="{size}" loading="lazy">'
 
+MOON = '<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>'
 def header(depth, up=None):
     up = '../' * depth if up is None else up
     home = up or './'
@@ -355,8 +356,14 @@ def header(depth, up=None):
                  + ritem('resources/important-exams/', 'Important Exams after Class 12', 'A roadmap of every maths-based exam', 'ie', '<path d="M12 3l9 5-9 5-9-5 9-5zM7 11v5c0 1 2.2 3 5 3s5-2 5-3v-5"/>')
                  + '</div></div>')
     dash = f'<a class="sh-dash" href="{up}dashboard">{grid_ico}<span>Dashboard</span></a>'   # on the right, beside Login / the round profile icon (owner's order, 27 Dec 2026)
-    nav = (dd('Exams', f'{up}exams/', exams_panel) + dd('Resources', '', res_panel, 'rel')
-           + f'<a href="{up}learn">Learn</a><a href="{up}games/">Games</a><a href="/#plans">Plans</a><a href="{up}contact/">Help</a>')
+    # Study (owner's order, 1 Jan 2027): like Resources a button without a link
+    study_panel = ('<div class="sh-panel" role="menu"><div class="pn-in pn-res">'
+                   + ritem('learn', 'Learn (Tutorials)', 'Lecture-wise notes with DPPs, topic by topic', 'sy', '<path d="M12 6.5C10 5 7 4.5 3.5 4.5v13c3.5 0 6.5.5 8.5 2 2-1.5 5-2 8.5-2v-13c-3.5 0-6.5.5-8.5 2zM12 6.5v13"/>')
+                   + ritem('textbook-solutions', 'Textbook Solutions', 'NCERT and NCERT Exemplar, question by question', 'ms', '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4zM9 9h6M9 13h4"/>')
+                   + '</div></div>')
+    nav = (dd('Exams', f'{up}exams/', exams_panel) + dd('Study', '', study_panel, 'rel study') + dd('Resources', '', res_panel, 'rel')
+           + f'<a href="{up}games/">Games</a><a href="/#plans">Plans</a><a href="{up}contact/">Contact Us</a>')
+    theme = f'<button type="button" class="sh-theme" data-theme-btn aria-label="Dark mode" title="Dark mode">{svg(MOON, 20)}</button>'
     login = f'<a class="sb sb-pri when-out" data-login href="#login" rel="nofollow">Login</a>'
     user = (f'<div class="sh-user when-in"><div class="sh-pf"><a class="sh-av" data-av data-profile href="{up}dashboard#/profile" aria-label="Your account" aria-haspopup="true" aria-expanded="false">&nbsp;</a><div class="pfm" role="menu"></div></div></div>')
     burger = svg('<path d="M4 7h16M4 12h16M4 17h16"/>', 22)
@@ -364,7 +371,7 @@ def header(depth, up=None):
 <header class="sh"><div class="swrap sh-in">
 <a class="sh-logo" href="{home}" aria-label="अंक-IT Mathematics Dashboard, home"><img src="{up}{LOGO}?v={VER}" alt="अंक-IT Mathematics Dashboard logo" width="220" height="81"></a>
 <nav class="sh-nav" aria-label="Main">{nav}</nav>
-<div class="sh-end">{dash}{login}{user}
+<div class="sh-end">{theme}{dash}{login}{user}
 <details class="sh-menu"><summary aria-label="Menu">{burger}</summary><nav aria-label="Menu" data-built="js"></nav></details></div>
 </div></header>"""
 
@@ -375,7 +382,7 @@ def footer(depth, up=None, share=False):
     return f"""<footer class="sf"><div class="swrap">
 <div class="sf-grid">
 <div><img src="{up}img/ankit-logo-dark-sm.png?v={VER}" alt="अंक-IT Mathematics Dashboard logo" width="139" height="52"><p>Maths practice for Class 11 and 12 and for JEE, CBSE, ISC, CUET-UG, KCET, NDA and IAT: a {BANK_N} question bank with full solutions, past papers from 2000, DPPs, handwritten handouts and NTA-style online tests.</p><p class="sf-h sf-fh">Follow us</p>{social_row('soc soc-foot')}{SHARE_FOOT if share else ''}</div>
-<div><p class="sf-h">Explore</p><ul><li><a href="{up}learn">Learn: lecture-wise notes</a></li><li><a href="{up}maths-pyqs">Chapterwise previous year questions (PYQs)</a></li><li><a href="{up}maths-pyps">Previous year papers (PYPs)</a></li><li><a href="{up}syllabus/">Maths syllabus</a></li><li><a href="{up}marking-scheme/">Marking scheme</a></li><li><a href="{up}maths">Chapterwise analysis</a></li><li><a href="{up}exams/">All exams</a></li><li><a href="{up}games/">Maths games</a></li><li><a href="{up}resources/important-exams/">Important exams after Class 12</a></li><li><a href="{a("#features")}">Feature overview</a></li><li><a href="{a("#plans")}">Plans and pricing</a></li><li><a href="{a("#faq")}">Common questions</a></li></ul></div>
+<div><p class="sf-h">Explore</p><ul><li><a href="{up}learn">Learn (Tutorials)</a></li><li><a href="{up}textbook-solutions">Textbook Solutions</a></li><li><a href="{up}maths-pyqs">Chapterwise previous year questions (PYQs)</a></li><li><a href="{up}maths-pyps">Previous year papers (PYPs)</a></li><li><a href="{up}syllabus/">Maths syllabus</a></li><li><a href="{up}marking-scheme/">Marking scheme</a></li><li><a href="{up}maths">Chapterwise analysis</a></li><li><a href="{up}exams/">All exams</a></li><li><a href="{up}games/">Maths games</a></li><li><a href="{up}resources/important-exams/">Important exams after Class 12</a></li><li><a href="{a("#features")}">Feature overview</a></li><li><a href="{a("#plans")}">Plans and pricing</a></li><li><a href="{a("#faq")}">Common questions</a></li></ul></div>
 <div><p class="sf-h">Company</p><ul><li><a href="{up}about/">About us</a></li><li><a href="{up}contact/">Contact us</a></li><li><a href="{up}privacy/">Privacy policy</a></li><li><a href="{up}terms/">Terms of use</a></li><li><a href="{up}refund-policy/">Refund policy</a></li></ul></div>
 </div>
 <div class="sf-base"><span>&copy; 2026 अंक-IT Mathematics Dashboard</span><span>JEE Main · JEE Advanced · CBSE · ISC · CUET-UG · KCET · NDA · IAT</span></div>
@@ -1898,6 +1905,8 @@ def main():
     for f in FREE: write(f'free-paper/{f["slug"]}/index.html', free_exam_page(f))
     import build_learn, types
     LEARN_URLS[:] = build_learn.build(types.SimpleNamespace(**globals()))
+    import build_textbook, dark_css
+    TEXTBOOK_URLS = build_textbook.build(types.SimpleNamespace(**globals())); dark_css.main()
     write('sitemap.xml', sitemap())
     write('robots.txt', f'User-agent: *\nAllow: /\nDisallow: /qb/\nDisallow: /bank/\nDisallow: /learn/pdf/\nDisallow: /qbank\n\nSitemap: {SITE}/sitemap.xml\nSitemap: {SITE}/sitemap-q.xml\n')
     write('index.html', page('JEE Maths PYQs with Solutions, Mock Tests & DPPs | अंक-IT', 'Free maths practice for Class 11 and 12: question bank with solutions, PYQs, DPPs, handouts and online tests for JEE, boards, CUET-UG, KCET, NDA and IAT.', SITE + '/', home_block(), 0,

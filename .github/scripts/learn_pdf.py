@@ -90,12 +90,12 @@ def serve(tmp):
     sv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), H); threading.Thread(target=sv.serve_forever, daemon=True).start(); return sv
 HEAD = '<!doctype html><html lang="en"><meta charset="utf-8"><title>@T</title><link rel="stylesheet" href="/katex-q.css"><link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/__p/print.css">' + ''.join(f'<script src="/{s}"></script>' for s in ('vendor/katex-0.16.22.min.js', 'vendor/katex-auto-render-0.16.22.min.js', 'mathfit.js', 'opts.js')) + '<body class="pg">'
 def page(x):
-    np = x['kind'] == 'np-dpp'; head = HEAD.replace('@T', escape(f'{x["name"]} | {x["chapter"]} | {"Notes" if x["kind"] == "notes" else "Non-PYQ DPP" if np else "DPP"}'))
+    np = x['kind'] == 'np-dpp'; head = HEAD.replace('@T', escape(f'{x["name"]} | {x["chapter"]} | {"Notes" if x["kind"] == "notes" else "Non-PYQs DPP" if np else "PYQs DPP"}'))
     if x['kind'] == 'notes':
         h = re.sub(r'<summary>Show (answer and )?solution</summary>', '<summary>Solution</summary>', x['html']).replace('href="/', 'href="https://unkganit.com/')
         return head + f'<header class="tt"><small>{escape(x["chapter"])} &middot; Lecture {x["no"]} of {x["of"]}</small><h1>{escape(x["name"])}</h1><p>Class notes for JEE Main and JEE Advanced</p></header><main class="ln-art">{h}</main>'
     pages, k, hs = x['html']; lv = ', '.join(f'{v} {w}' for v, w in zip(x['levels'], ('easy', 'medium', 'a bit tough')) if v); t = 'Practice questions (Non-PYQs)' if np else 'Past questions, mainly JEE Main and JEE Advanced'
-    top = (f'<header class="tt"><small>{escape(x["chapter"])} &middot; {"Non-PYQ DPP" if np else "DPP"} {x["no"]} &middot; {t}</small><h1>{escape(x["name"])}</h1><p>{len(k)} questions: {lv} &middot; Suggested time: {round(len(k) * 3 / 5) * 5} minutes &middot; Answer key{"" if np else " and hints"} on the last page</p></header>')
+    top = (f'<header class="tt"><small>{escape(x["chapter"])} &middot; {"Non-PYQs DPP" if np else "PYQs DPP"} &middot; Lecture {x["no"]} &middot; {t}</small><h1>{escape(x["name"])}</h1><p>{len(k)} questions: {lv} &middot; Suggested time: {round(len(k) * 3 / 5) * 5} minutes &middot; Answer key{"" if np else " and hints"} on the last page</p></header>')
     o = [f'<section class="pgx">{top if n == 0 else ""}{q}{key(k) if np and n == len(pages) - 1 else ""}</section>' for n, q in enumerate(pages)]
     if hs: o.append(f'<section class="pgx hk">{key(k)}<div class="dp-h"><h2>Hints</h2><ol>' + ''.join(f'<li><b>{n}.</b><span>{h}</span></li>' for n, h in hs) + '</ol></div><p class="dp-x">The name of the paper under a question opens its step-by-step solution on unkganit.com.</p></section>')
     return head + f'<main class="dp">{"".join(o)}</main>'
@@ -110,7 +110,7 @@ def main():
         if os.path.exists(x['pdf']) and old.get(x['pdf']) == new[x['pdf']] and not os.environ.get('FORCE') or len(sys.argv) > 1 and sys.argv[1] not in x['pdf']:
             if old.get(x['pdf']) != new[x['pdf']]: new[x['pdf']] = old.get(x['pdf'], '')
             continue
-        open(f'{tmp}/{n}.html', 'w', encoding='utf-8').write(h); jobs.append({'file': f'{n}.html', 'pdf': x['pdf'], 'url': x['url'], 'pages': {'dpp': 4, 'np-dpp': 2, 'notes': 0}[x['kind']], 'head': f'{x["chapter"]}: {x["name"]}' + {'dpp': f' (DPP {x["no"]})', 'np-dpp': f' (Non-PYQ DPP {x["no"]})', 'notes': f' (Lecture {x["no"]})'}[x['kind']]})
+        open(f'{tmp}/{n}.html', 'w', encoding='utf-8').write(h); jobs.append({'file': f'{n}.html', 'pdf': x['pdf'], 'url': x['url'], 'pages': {'dpp': 4, 'np-dpp': 2, 'notes': 0}[x['kind']], 'head': f'{x["chapter"]}: {x["name"]}' + {'dpp': ' (PYQs DPP)', 'np-dpp': ' (Non-PYQs DPP)', 'notes': f' (Lecture {x["no"]})'}[x['kind']]})
     r = 0
     if jobs:
         sv = serve(tmp)

@@ -13,6 +13,9 @@
       framed = true;
     }
   } catch (e) { /* never block the page because of this check */ }
+  /* light / dark: the same saved choice as the dashboard ('avanti-teacher-theme'); light when nothing was chosen. Set here, before the page is drawn. */
+  var TK = 'avanti-teacher-theme', dark = false; try { dark = window.localStorage.getItem(TK) === 'dark'; } catch (e) { dark = false; }
+  if (dark) de.setAttribute('data-theme', 'dark');
   var ROOT = '/'; try { ROOT = new URL('.', d.currentScript.src).href; } catch (e) { ROOT = '/'; }
   try {
     var raw = window.localStorage.getItem('sb-usehxhvzhdbcmnmqaxoo-auth-token');
@@ -45,7 +48,7 @@
       if (!user) return;
       var cache = null; try { cache = JSON.parse(window.localStorage.getItem('avanti-md-menu') || 'null'); } catch (e) { cache = null; }
       var cm = cache || {}, mm = user.user_metadata || {};
-      var items = cm.items && cm.items.length ? cm.items : [['#/profile', 'Edit profile'], ['#/help', 'Help & Support']];
+      var items = cm.items && cm.items.length ? cm.items : [['#/profile', 'Edit profile'], ['#/help', 'Contact Us']];
       Array.prototype.forEach.call(d.querySelectorAll('.sh-pf'), function (pf) {
         var av = pf.querySelector('.sh-av'), menu = pf.querySelector('.pfm');
         ['av-gold', 'av-s', 'av-t', 'ring-s', 'ring-t'].forEach(function (k) { av.classList.remove(k); });
@@ -79,6 +82,12 @@
       Array.prototype.forEach.call(d.querySelectorAll('[data-av]'), function (el) { el.textContent = ini; el.setAttribute('title', name || 'Your profile'); });
     }
     buildUserMenus();
+    var tb = d.querySelector('[data-theme-btn]');
+    if (tb) {
+      var moon = tb.innerHTML, paint = function () { var w = dark ? 'Light mode' : 'Dark mode'; tb.title = w; tb.setAttribute('aria-label', w); tb.innerHTML = dark ? '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>' : moon; };
+      paint();
+      tb.addEventListener('click', function () { dark = !dark; if (dark) de.setAttribute('data-theme', 'dark'); else de.removeAttribute('data-theme'); paint(); try { window.localStorage.setItem(TK, dark ? 'dark' : 'light'); } catch (e) { /* the choice holds for this page only */ } });
+    }
     /* Header menus (Exams, Maths, Resources): open on hover or keyboard focus (CSS). On touch screens (no hover) a tap opens one, another tap closes it. */
     var canHover = !!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches);
     var dds = Array.prototype.slice.call(d.querySelectorAll('.sh-dd'));
@@ -96,11 +105,11 @@
       Array.prototype.forEach.call(d.querySelectorAll('.sh-nav > a, .sh-dd > .sh-ddb'), function (a) {
         var u; try { u = new URL(a.getAttribute('href') || '#menu', window.location.href); } catch (e) { return; }
         var res = a.tagName === 'BUTTON'; if (!res && (u.hash || u.search)) return;   /* Resources is a button: it only opens its menu */
-        var base = res ? '/maths' : u.pathname.replace(/index\.html$/, '');
+        var stu = a.parentNode.classList.contains('study'), base = stu ? '/learn' : res ? '/maths' : u.pathname.replace(/index\.html$/, '');
         if (base === '/' ) return;
         var rel = a.parentNode.classList.contains('rel');   /* .rel = Resources: its pages have several addresses; /exams/<exam> (Basic Info) belongs to Exams */
         var sub = /^\/exams\/[a-z-]+\/(chapterwise-analysis|maths-py|syllabus|marking-scheme)/.test(path);
-        if (path === base || (path.indexOf(base + '/') === 0 && !sub) || (rel && (sub || /^\/(resources|maths|maths-pyqs|maths-pyps|syllabus|marking-scheme)(\/|$)/.test(path)))) mark(a);
+        if (path === base || (path.indexOf(base + '/') === 0 && !sub) || (stu && /^\/textbook-solutions(\/|$)/.test(path)) || (rel && !stu && (sub || /^\/(resources|maths|maths-pyqs|maths-pyps|syllabus|marking-scheme)(\/|$)/.test(path)))) mark(a);
       });
     })();
     /* the tabs of one exam: on a phone the open tab stands in the middle of the bar (owner's order, 29 Dec 2026); measured again when the fonts have arrived */

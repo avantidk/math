@@ -101,10 +101,10 @@ def lesson(B, src, figs, slug_of, sl):
         elif m and m[1] in ('tag', 'dppx'): pass
         elif m and m[1] == 'exq':
             put(); k, title = m[2].split(' | '); q, a, qs = pyq(B, k, slug_of, True); n['ex'] += 1
-            o.append(f'<section class="ln-b ln-ex"><h3><span>Example {n["ex"]}</span>{text(title)}</h3><p class="ln-src"><a href="/q/{qs}">{B.E(slug_of["label", k])}</a></p>{q}<details class="ln-a"><summary>Show solution</summary><div>{a}</div></details></section>')
+            o.append(f'<section class="ln-b ln-ex"><h3><span>Example {n["ex"]}</span><a href="/q/{qs}">{B.E(slug_of["label", k])}</a></h3>{q}<details class="ln-a"><summary>Show solution</summary><div>{a}</div></details></section>')
         elif m and m[1] == 'exn':
             put(); k, title = m[2].split(' | '); q, a = practice(B, k); n['ex'] += 1
-            o.append(f'<section class="ln-b ln-ex"><h3><span>Example {n["ex"]}</span>{text(title)}</h3><p class="ln-src">Practice question</p>{q}<details class="ln-a"><summary>Show solution</summary><div>{a}</div></details></section>')
+            o.append(f'<section class="ln-b ln-ex"><h3><span>Example {n["ex"]}</span>Practice question</h3>{q}<details class="ln-a"><summary>Show solution</summary><div>{a}</div></details></section>')
         elif m and m[1] == 'pyq':
             put(); ids = m[2].split(); n['pyq'] += len(ids)
             o.append('<h2 id="jee-questions">Questions asked in JEE</h2><p>Try each question first. Then open the solution and compare your steps.</p>' + ''.join(pyq(B, x, slug_of) for x in ids))
@@ -114,7 +114,7 @@ def lesson(B, src, figs, slug_of, sl):
             if kind == 'ex':
                 k = next(j for j, x in enumerate(body) if x.strip() == 'sol:'); n['ex'] += 1
                 sol = ''.join(paras(x) if not x.startswith('\\[') else f'<div class="ln-eq">{text(x)}</div>' for x in body[k + 1:] if x.strip())
-                o.append(f'<section class="ln-b ln-ex"><h3><span>Example {n["ex"]}</span>{text(title)}</h3>{flow(chr(10).join(body[:k]))}<details class="ln-a"><summary>Show solution</summary><div>{sol}</div></details></section>')
+                o.append(f'<section class="ln-b ln-ex"><h3><span>Example {n["ex"]}</span>Practice question</h3>{flow(chr(10).join(body[:k]))}<details class="ln-a"><summary>Show solution</summary><div>{sol}</div></details></section>')
             elif kind == 'sum': o.append(f'<h2 id="summary">Summary</h2><section class="ln-b ln-sum">{flow(chr(10).join(body))}</section>')
             elif kind in ('try', 'own', 'npown'): pass   # for the DPP (learn_dpp.py)
             else: o.append(f'<section class="ln-b ln-{kind}"><h3><span>{LABEL[kind]}</span>{text(title)}</h3>{flow(chr(10).join(body))}</section>')
@@ -126,7 +126,8 @@ def lesson(B, src, figs, slug_of, sl):
 def blocks(src, k):
     m = re.search(rf'(?ms)^{k}:\s*\n(.*?)^end$', src); return m[1] if m else ''
 DL = '<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>'; SH = '<circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.4 10.8l7.2-4.4M8.4 13.2l7.2 4.4"/>'
-def pdf_url(sl, x, kind): return f'learn/pdf/{sl}/{x["slug"]}-{kind}.pdf'
+KIND = {'notes': 'notes', 'dpp': 'pyqs-dpp', 'np-dpp': 'non-pyqs-dpp'}   # names of the files (owner's order, 1 Jan 2027); fix-slash.js sends the old names -dpp.pdf and -np-dpp.pdf on
+def pdf_url(sl, x, kind): return f'learn/pdf/{sl}/{x["slug"]}-{KIND[kind]}.pdf'
 # the PDF opens in a new tab, where the reader looks at it first and saves it there (owner's order, 30 Dec 2026, v1298): never a download attribute
 def dbtn(B, href, words, cls='', name=''): return f'<a class="ln-btn {cls}" href="/{href}?v={B.VER}" target="_blank" rel="noopener" title="{B.E(name)}">{B.svg(DL, 18)}{words}</a>'
 def sbtn(B, words, kind, title, pdf='', name=''): return f'<button type="button" class="ln-btn" data-lshare="{kind}" data-title="{B.E(title)}"{f" data-pdf=\"/{pdf}?v={B.VER}\" data-name=\"{B.E(name)}\"" if pdf else ""}>{B.svg(SH, 18)}<span>{words}</span></button>'
@@ -160,14 +161,14 @@ def chapter(B, code, sl, slug_of, dpp, prints):
         c = x['cnt']; nd = f'{nm} {j + 1}. {x["name"]}'
         return (f'<li class="ln-lc"><div class="ln-lh"><span class="ln-no">{j + 1}</span><h4><a href="/{x["url"]}">{B.E(x["name"])}</a></h4>{tag(x["tag"])}</div><ul>{"".join(f"<li>{a}</li>" for a in x["aims"])}</ul>'
                 f'<p class="ln-meta">{c["fig"]} figures &middot; {c["ex"]} solved examples &middot; {c["pyq"]} JEE questions &middot; {len(x["dpp"])} + {len(x["npd"])} DPP questions</p>'
-                f'<p class="ln-bar"><a class="ln-btn pri" href="/{x["url"]}">Start lecture {j + 1}</a>{dbtn(B, pdf_url(sl, x, "notes"), "Notes", name=nd + " - Notes.pdf")}{dbtn(B, pdf_url(sl, x, "dpp"), "DPP", name=nd + " - DPP.pdf")}{dbtn(B, pdf_url(sl, x, "np-dpp"), "Non-PYQ DPP", name=nd + " - Non-PYQ DPP.pdf")}</p></li>')
+                f'<p class="ln-bar"><a class="ln-btn pri" href="/{x["url"]}">Start lecture {j + 1}</a>{dbtn(B, pdf_url(sl, x, "notes"), "Notes", name=nd + " - Notes.pdf")}{dbtn(B, pdf_url(sl, x, "dpp"), "PYQs DPP", name=nd + " - PYQs DPP.pdf")}{dbtn(B, pdf_url(sl, x, "np-dpp"), "Non-PYQs DPP", name=nd + " - Non-PYQs DPP.pdf")}</p></li>')
     lst = ''.join(f'<section class="ln-part"><h3><small>Part {i + 1}: lectures {a} to {b}</small>{B.E(t)}</h3>{flow(d)}<ol class="ln-lcs">' + ''.join(card(j, L[j]) for j in range(int(a) - 1, int(b))) + '</ol></section>' for i, (a, b, t, d) in enumerate(parts_))
     has = {x['tag'] for x in L} | set(re.findall(r'(?m)^## .* \{(\w+)\}$', open(md, encoding='utf-8').read())); leg = f'<li>{tag("main")}<span>In the syllabus of both exams. Study it completely.</span></li>'
     if 'star' in has: leg += f'<li>{tag("star")}<span>Not named in the present JEE Main syllabus, but JEE Main papers since 2024 still asked it. Do not leave it out.</span></li>'
     if 'adv' in has: leg += f'<li>{tag("adv")}<span>Needed for JEE Advanced. If you prepare only for JEE Main, read it last or leave it out.</span></li>'
     how = ['<b>Read the theory with a pencil.</b> Draw every figure yourself and write down each result with its reason.', '<b>Solve the example before you open its solution.</b> The solutions are closed for this reason. Give each question at least three minutes.',
            '<b>Copy the tricks and the summary</b> into one notebook. This is your revision sheet before the exam.', '<b>Try the JEE questions</b> at the end of the lecture without looking back at the theory.',
-           '<b>Solve the DPP the same day.</b> Its questions go from easy to a bit tough. Stuck? Read the hint on the last page. Check the answer key only at the end.', '<b>Then take the Non-PYQ DPP.</b> It has two pages of practice questions that no JEE paper has asked.', '<b>Come back after a week.</b> Solve the questions you got wrong once more, then go to the past questions of the chapter.']
+           '<b>Solve the PYQs DPP the same day.</b> Its questions go from easy to a bit tough. Stuck? Read the hint on the last page. Check the answer key only at the end.', '<b>Then take the Non-PYQs DPP.</b> It has two pages of practice questions that no JEE paper has asked.', '<b>Come back after a week.</b> Solve the questions you got wrong once more, then go to the past questions of the chapter.']
     body = (f'<article class="ln-art ln-cont"><h2 id="about">What this chapter is about</h2>{flow(blocks(pre, "about"))}<p class="ln-cntq"><span><b>{cnt(main)}</b> questions in JEE Main papers since 2013</span><span><b>{cnt(adv)}</b> questions in JEE Advanced papers since 2013</span></p>'
             f'<h2 id="need">What you should know before</h2>{flow(blocks(pre, "need"))}<h2 id="how">How to study this chapter</h2><ol class="ln-steps">{"".join(f"<li>{x}</li>" for x in how)}</ol><h2 id="tags">What the tags mean</h2><ul class="ln-leg">{leg}</ul>'
             f'<h2 id="lectures">What you will study in each lecture</h2>{lst}</article><nav class="ln-pn" aria-label="Start"><span></span><a class="n" href="/{L[0]["url"]}" rel="next"><span><small>Start with lecture 1</small><b>{B.E(L[0]["name"])}</b></span>{arrow(1)}</a></nav>')
@@ -175,7 +176,8 @@ def chapter(B, code, sl, slug_of, dpp, prints):
     out.append((root, B.maths_shell(B.page(B.pick_title(f'{nm} for JEE: Lecture Notes, Contents and DPPs', f'{nm} for JEE: Lecture Notes and DPPs', f'{nm}: JEE Notes and DPPs'), desc, f'{B.SITE}/{root}', hero + f'<div class="swrap ln-wrap">{side(None)}<main id="main" class="ln-main">{body}{six([(f"/{B.pyqs_url(main)}", "JEE Main PYQs")] + rest)}</main></div>', 0, lds, up='/', wide=True))))
     # ---------- the lectures ----------
     for k, x in enumerate(L):
-        body, n = x['body'], x['cnt']; toc = ''.join(f'<li><a href="#{i}">{re.sub(r"<span class=.ln-tag.*?</span>", "", t)}</a></li>' for i, t in re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', body)) + '<li><a href="#dpp">DPPs of this topic</a></li>'
+        body, n = x['body'], x['cnt']; num = iter(range(1, 99)); body = re.sub(r'<h2 id="([^"]+)">', lambda m: f'<h2 id="{m[1]}"><span class="ln-hn">{k + 1}.{next(num)}</span> ', body); nq, nn = next(num), next(num)   # 5.1, 5.2 ... as in "Parts of this lecture" (owner's order)
+        toc = ''.join(f'<li><a href="#{i}">{re.sub(r"<span class=.ln-tag.*?</span>", "", t)}</a></li>' for i, t in re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', body)) + f'<li><a href="#pyqs-dpp"><span class="ln-hn">{k + 1}.{nq}</span> PYQs DPP</a></li><li><a href="#non-pyqs-dpp"><span class="ln-hn">{k + 1}.{nn}</span> Non-PYQs DPP</a></li>'
         pv, nx = L[k - 1] if k else None, L[k + 1] if k + 1 < len(L) else None; nd = f'{nm} {k + 1}. {x["name"]}'
         pn = ('<nav class="ln-pn" aria-label="Previous and next topic">' + (f'<a class="p" href="/{pv["url"]}" rel="prev">{arrow(-1)}<span><small>Previous Topic</small><b>{B.E(pv["name"])}</b></span></a>' if pv else f'<a class="p" href="/{root}">{arrow(-1)}<span><small>{B.E(nm)}</small><b>Contents</b></span></a>')
               + (f'<a class="n" href="/{nx["url"]}" rel="next"><span><small>Next Topic</small><b>{B.E(nx["name"])}</b></span>{arrow(1)}</a>' if nx else '<a class="n" href="/learn"><span><small>Chapter complete</small><b>Choose another chapter</b></span></a>') + '</nav>')
@@ -188,9 +190,9 @@ def chapter(B, code, sl, slug_of, dpp, prints):
         why = {'main': '', 'star': '<p class="ln-why t-star">This topic is not named in the present JEE Main syllabus, but JEE Main papers since 2024 still asked it. Study it for both exams.</p>', 'adv': '<p class="ln-why t-adv">This topic was deleted from the JEE Main syllabus. JEE Advanced still asks it.</p>'}[x['tag']]
         bar = f'<div class="ln-bar ln-top">{tag(x["tag"])}<span class="ln-sp"></span>{sbtn(B, "Share this lecture", "page", f"{x["name"]}: {nm} notes for JEE")}{dbtn(B, pdf_url(sl, x, "notes"), "Download PDF", "pri", nd + " - Notes.pdf")}</div>'
         jee = sum(bool(re.match('JM|JA', z.get('i', ''))) for z in x['dpp']); mix = lambda d: ' and '.join(', '.join(f'{lv(x, z, d)} {w}' for z, w in (('L1', 'easy'), ('L2', 'medium'), ('L3', 'a bit tough')) if lv(x, z, d)).rsplit(', ', 1))
-        def drow(i, h, p, kind, words, share): return (f'<div class="ln-dr" id="{i}"><div><h2>{h}</h2><p>{p}</p></div><p class="ln-bar">{dbtn(B, pdf_url(sl, x, kind), words, "pri", f"{nd} - {h.split(" ", 1)[0]}{" DPP" if h[0] == "N" else ""}.pdf")}{sbtn(B, "Share PDF", "pdf", share, pdf_url(sl, x, kind), f"{nd} - {h.split(" ", 1)[0]}{" DPP" if h[0] == "N" else ""}.pdf")}</p></div>')
-        dbox = ('<section class="ln-dpp" aria-label="DPPs of this lecture">' + drow('dpp', f'DPP {k + 1}: {B.E(x["name"])}', f'{len(x["dpp"])} questions of this topic only: {mix("dpp")}. {jee} of them are from JEE Main and JEE Advanced. 4 pages, with the answer key and a hint for every question.', 'dpp', 'Download DPP', f'DPP {k + 1}: {x["name"]} ({nm})')
-                + drow('non-pyq-dpp', f'Non-PYQ DPP {k + 1}: {B.E(x["name"])}', f'{len(x["npd"])} practice questions that are not from past papers: {mix("npd")}. 2 pages, with the answer key.', 'np-dpp', 'Download DPP', f'Non-PYQ DPP {k + 1}: {x["name"]} ({nm})') + '</section>')
+        def drow(i, no, h, p, kind, old): return (f'<div class="ln-dr" id="{i}"><span id="{old}"></span><div><h2><span class="ln-hn">{k + 1}.{no}</span> {h}</h2><p>{p}</p></div><p class="ln-bar">{dbtn(B, pdf_url(sl, x, kind), "Download DPP", "pri", f"{nd} - {h}.pdf")}{sbtn(B, "Share PDF", "pdf", f"{h}: {x["name"]} ({nm})", pdf_url(sl, x, kind), f"{nd} - {h}.pdf")}</p></div>')   # old: the address of before 2027
+        dbox = ('<section class="ln-dpp" aria-label="DPPs of this lecture">' + drow('pyqs-dpp', nq, 'PYQs DPP', f'{len(x["dpp"])} questions of this topic only: {mix("dpp")}. {jee} of them are from JEE Main and JEE Advanced. 4 pages, with the answer key and a hint for every question.', 'dpp', 'dpp')
+                + drow('non-pyqs-dpp', nn, 'Non-PYQs DPP', f'{len(x["npd"])} practice questions that are not from past papers: {mix("npd")}. 2 pages, with the answer key.', 'np-dpp', 'non-pyq-dpp') + '</section>')
         html_ = (hero + f'<div class="swrap ln-wrap">{side(x)}<main id="main" class="ln-main"><article class="ln-art">{bar}{why}<details class="ln-toc" open><summary>Parts of this lecture</summary><ol>{toc}</ol></details>{body}{dbox}</article>{pn}{box}</main></div>')
         lds = [ld, {'@context': 'https://schema.org', '@type': 'LearningResource', 'name': f'{x["name"]}: {nm}', 'url': f'{B.SITE}/{x["url"]}', 'description': desc, 'inLanguage': 'en-IN', 'learningResourceType': 'Lecture notes', 'educationalLevel': 'JEE Main, JEE Advanced', 'isAccessibleForFree': True}]
         out.append((x['url'], B.maths_shell(B.page(title, desc, f'{B.SITE}/{x["url"]}', html_, 0, lds, up='/', wide=True))))
@@ -226,13 +228,13 @@ def build(B):
         pages, topics[code] = chapter(B, code, sl, slug_of, dpp, prints)
         for u, h in pages: B.write(u + '.html', h); urls.append(u)
     json.dump(prints, open(os.path.join(HERE, 'learn', '.prints.json'), 'w', encoding='utf-8'), ensure_ascii=False)   # for learn_pdf.py, not committed
-    ready = [B.EXAMS[0], B.EXAMS[1]]; soon = [e for e in B.ALL_EXAMS if e not in ready]; cnt = lambda e, c: sum(B.STATS[e[0]]['chapters'].get(c, {}).get('by_year', {}).values())
+    ready = [B.EXAMS[0], B.EXAMS[1]]; soon = [e for e in B.ALL_EXAMS if e not in ready and e[2] not in ('aieee', 'iit-jee')]; cnt = lambda e, c: sum(B.STATS[e[0]]['chapters'].get(c, {}).get('by_year', {}).values())
     nl = sum(len(t) for t in topics.values())
     # ---------- /learn ----------
-    card = lambda e, on: (f'<a class="ln-ex1" href="/learn/{B.rslug(e)}">' if on else '<div class="ln-ex1 off">') + f'{B.exlogo(e, "/", 52)}<span><b>{B.E(e[1])}</b><small>{f"{len(B.CH)} chapters, {len(topics)} ready" if on else "Notes coming later"}</small></span>' + ('</a>' if on else '</div>')
+    card = lambda e, on: f'<a class="ln-ex1" href="/learn/{B.rslug(e) if on else "isc" if e[2] == "isc" else "ncert"}">{B.exlogo(e, "/", 52)}<span><b>{B.E(e[1])}</b><small>{f"{len(B.CH)} chapters, {len(topics)} ready" if on else "Vectors first, coming soon"}</small></span></a>'
     crumbs, ld = B.trail(('Learn', 'learn')); desc = 'Free lecture-wise maths notes for JEE Main and JEE Advanced: full theory in simple English, exact figures, solved examples and real past questions.'
     body = B.band(crumbs, 'Learn Maths, Lecture by Lecture', 'Complete class notes: theory with proofs, figures, real past questions as examples and two DPPs for every topic. First choose your exam.', ((nl, 'lectures ready'), ('Free', 'no login needed')))
-    body += '<div class="swrap"><main id="main" class="pg-main">' + B.an_sec('exam', 'Choose your exam', 'JEE Main and JEE Advanced share the same notes. Notes for the other exams come later.', '<div class="ln-exs">' + ''.join(card(e, True) for e in ready) + ''.join(card(e, False) for e in soon) + '</div>')
+    body += '<div class="swrap"><main id="main" class="pg-main">' + B.an_sec('exam', 'Choose your exam', 'JEE Main and JEE Advanced share the same notes. CBSE, KCET, NDA, CUET-UG and IAT follow the NCERT books and share one set. ISC has its own.', '<div class="ln-exs">' + ''.join(card(e, True) for e in ready) + ''.join(card(e, False) for e in soon) + '</div>')
     body += B.an_sec('how', 'What a lecture holds', 'Every lecture has the same parts. You can also download it as a PDF.', '<ol class="ln-how"><li><b>Theory</b>Definitions and results, each with its reason.</li><li><b>Figures</b>Drawn to scale from exact coordinates.</li><li><b>Solved examples</b>Real past questions. Try first, then open the solution.</li><li><b>Tricks and summary</b>The short ways, and all results in one place.</li><li><b>Two DPPs</b>Past questions with hints, and Non-PYQs, both as PDFs with an answer key.</li></ol>') + '</main></div>'
     B.write('learn.html', B.page(B.pick_title('Learn Maths: Free Lecture Notes for JEE', 'Learn Maths: JEE Lecture Notes'), desc, f'{B.SITE}/learn', body, 0, [ld], up='/', wide=True)); urls.insert(0, 'learn')
     # ---------- /learn/<exam> ----------
@@ -245,5 +247,13 @@ def build(B):
         body = B.band(crumbs, f'{B.E(e[1])}: Learn Maths', 'Choose a chapter. Its contents page shows what every lecture holds and how to study the chapter.', ((len(B.CH), 'chapters'), (len(topics), 'ready to read'), (nl, 'lectures')))
         body += '<div class="swrap"><main id="main" class="pg-main">' + ''.join(B.an_sec(f'class-{k}', f'Class {k} chapters', 'Chapters with a Start button are ready.', f'<ol class="ln-chs">{rows[k]}</ol>') for k in (11, 12)) + '</main></div>'
         u = f'learn/{B.rslug(e)}'; B.write(u + '.html', B.page(B.pick_title(f'{e[1]} Maths Notes, Chapter by Chapter', f'{e[1]} Maths Notes'), desc, f'{B.SITE}/{u}', body, 0, [ld], up='/', wide=True)); urls.append(u)
+    # ---------- /learn/ncert and /learn/isc: the chapters of the books (board_syllabus.py); their lectures come later ----------
+    import board_syllabus as BS
+    for key, name, codes, who, book in (('ncert', 'NCERT', {11: [f'11N{i}' for i in range(1, 15)], 12: [f'12N{i}' for i in range(1, 14)]}, 'CBSE, KCET, NDA, CUET-UG and IAT', 'the NCERT books'), ('isc', 'ISC', {12: [f'12I{i}' for i in range(1, 29)]}, 'ISC Class 12', 'the ISC syllabus')):
+        rows = {c: ''.join(f'<li><div class="off"><span class="ln-no">{i}</span><span class="ln-cn"><b>{B.E(BS.NAME[x])}</b><small>{"The first chapter: coming soon" if "Vector" in BS.NAME[x] else "Coming later"}</small></span></div></li>' for i, x in enumerate(v, 1)) for c, v in codes.items()}
+        crumbs, ld = B.trail(('Learn', 'learn'), (name, f'learn/{key}')); desc = f'Free maths notes for {who}, in the chapter order of {book}. Vectors comes first, the other chapters follow.'
+        body = B.band(crumbs, f'{name}: Learn Maths', f'Lecture-wise notes for {who}, in the order of {book}.', ((sum(len(v) for v in codes.values()), 'chapters'), ('Free', 'no login needed')))
+        body += '<div class="swrap"><main id="main" class="pg-main">' + ''.join(B.an_sec(f'class-{c}', f'Class {c} chapters', 'These lectures are being written. Vectors comes first.', f'<ol class="ln-chs">{r}</ol>') for c, r in rows.items()) + '</main></div>'
+        B.write(f'learn/{key}.html', B.page(B.pick_title(f'{name} Maths Notes, Chapter by Chapter', f'{name} Maths Notes'), desc, f'{B.SITE}/learn/{key}', body, 0, [ld], up='/', wide=True, noindex=True))
     B.write('learn/jee.html', B.redirect_page('learn', 1, 'Learn Maths'))
     return urls
