@@ -116,6 +116,7 @@ H .qp-fig,H .ln-fig img,H .qp-q img,H .qp-s img,H .qp-opt img,H .fpt img.fig{bac
 H .clock{background-image:linear-gradient(180deg,#0c1322,#12235a 60%,#0c1322)}
 H .pg .mbox-g a:nth-child(n+4){color:#dbe4fa;border:1px solid #33446b}H .pg .mbox-g a:nth-child(-n+3) small{color:#4a3a05}H .pg .mbox-g a:nth-child(n+4):hover{background-color:#1d2945}
 H .know-g,H .know-g b{color:#0c1a3d}H .know-g span{color:#4a3a0c}H .know-g .know-btn{background-color:#0c1a3d}
+H .sim-f{background-color:#fff}
 H .sh-logo img,H .lm-logo{content:url(/img/ankit-logo-dark-sm.png)}
 '''}
 def make(path):

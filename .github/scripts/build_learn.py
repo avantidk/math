@@ -137,6 +137,26 @@ def lesson(B, src, figs, slug_of, sl):
     put()
     return ''.join(o), aims, n
 
+def sims(code):
+    """The simulations of a chapter from learn/sims.txt: [{name, fig, title, text, tasks}]; drawn by sims/engine.js and sims/<chapter>.js (owner's order, 1 Jan 2027)."""
+    on, o = '', []
+    for l in open(HERE + '/learn/sims.txt', encoding='utf-8'):
+        if l.startswith('@'): on = l[1:].strip()
+        elif on == code and l.strip() and l[0] != '#': a = [x.strip() for x in l.split(' | ')]; o.append({'name': a[0], 'fig': a[1], 'title': a[2], 'text': a[3], 'tasks': a[4:]})
+    return o
+def sim_box(B, z, root):
+    """A moving graphic inside a lecture; learn_pdf.py never sees it (the PDF keeps the still figure)."""
+    return f'<section class="sim" data-sim="{z["name"]}" data-auto><h3><span>Try it</span>{B.E(z["title"])}</h3><p>{B.E(z["text"])}</p><p class="sim-try"><a href="/{root}/simulations#{z["name"]}">Tasks for this simulation</a></p></section>'
+def put_sims(B, h, S, root, k):
+    """Each simulation stands after its figure; when the figure belongs to a proof, after the proof."""
+    for z in S:
+        m = re.search(rf'<figure class="ln-fig"><img src="/img/learn/[a-z-]+/{z["fig"]}\.svg', h)
+        if not m: continue
+        e = h.index('</figure>', m.start()) + 9; a, b = h.rfind('<section', 0, e), h.rfind('</section>', 0, e)
+        if a > b: e = h.index('</section>', e) + 10
+        h = h[:e] + sim_box(B, z, root) + h[e:]; z['no'] = k
+    return h
+
 def blocks(src, k):
     m = re.search(rf'(?ms)^{k}:\s*\n(.*?)^end$', src); return m[1] if m else ''
 DL = '<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>'; SH = '<circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.4 10.8l7.2-4.4M8.4 13.2l7.2 4.4"/>'
@@ -149,19 +169,21 @@ def sbtn(B, words, kind, title, pdf='', name=''): return f'<button type="button"
 def chapter(B, code, sl, slug_of, dpp, prints):
     """All pages of a chapter: [(address, html)]; the first one is the contents page. prints collects what learn_pdf.py turns into PDFs."""
     sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, 'learn')); figs = importlib.import_module('figs_' + code).F; md = os.path.join(HERE, 'learn', f'{code}-{sl}.md')
-    L = parse(md); names = dict(B.subtopics(code)); ch = next(c for c in B.CH if c['code'] == code); nm = B.short(ch); root = f'learn/jee/{sl}'; out = []; pre = open(md, encoding='utf-8').read().split('\n# ')[0]
+    L = parse(md); names = dict(B.subtopics(code)); ch = next(c for c in B.CH if c['code'] == code); nm = B.short(ch); root = f'learn/jee/{sl}'; out = []; pre = open(md, encoding='utf-8').read().split('\n# ')[0]; S = sims(code); su = f'{root}/simulations'
     for x in L:
         if names.get(f'JEE-{code}.{x["n"]}') != x['name']: raise SystemExit(f'build_learn: {code} lecture "{x["name"]}" is not the subtopic {x["n"]} ({names.get(f"JEE-{code}.{x["n"]}")})')
     if len(L) != len(names): raise SystemExit(f'build_learn: {code} has {len(names)} subtopics and {len(L)} lectures')
     for x in L:
         x['slug'] = B.topic_slug(x['name']); x['url'] = f'{root}/{x["slug"]}'; m = re.search(r'(?m)^tag: (\w+)', x['src']); x['tag'] = m[1] if m else 'main'; x['dpp'], x['npd'] = (dpp.get(code, {}).get(str(x['n']), {}).get(k, []) for k in ('pyq', 'np'))
         if len(x['dpp']) < 12 or len(x['npd']) < 5: raise SystemExit(f'build_learn: the DPPs of {code} "{x["name"]}" have {len(x["dpp"])} and {len(x["npd"])} questions (run learn_dpp.py)')
-        x['body'], x['aims'], x['cnt'] = lesson(B, x['src'], figs, slug_of, sl)
+        x['body'], x['aims'], x['cnt'] = lesson(B, x['src'], figs, slug_of, sl); x['web'] = put_sims(B, x['body'], S, root, L.index(x))
+    for z in S:
+        if 'no' not in z: raise SystemExit(f'build_learn: the figure {z["fig"]} of the simulation {z["name"]} is not in {code}')
     arrow = lambda d: B.svg('<path d="M15 5l-7 7 7 7"/>' if d < 0 else '<path d="M9 5l7 7-7 7"/>', 18); main, adv = B.EXAMS[0], B.EXAMS[1]; lv = lambda x, k, d='dpp': sum(z['l'] == k for z in x[d]); HN = json.load(open(HERE + '/learn/hints.json', encoding='utf-8'))
     def side(on):
         rows = ''.join(f'<li><a href="/{y["url"]}"{" class=\"on\" aria-current=\"page\"" if y is on else ""}><small>Lecture {j + 1}{"" if y["tag"] == "main" else f" <i class=\"t-{y["tag"]}\">{TAG[y["tag"]][0]}</i>"}</small><b>{B.E(y["name"])}</b></a></li>' for j, y in enumerate(L))
-        return (f'<nav class="ln-side" aria-label="Lectures of {B.E(nm)}"><button type="button" class="ln-tg" aria-expanded="false"><span>{f"Lecture {L.index(on) + 1} of {len(L)}" if on else "Contents"}</span>All lectures</button><p class="ln-st">{B.E(nm)}: {len(L)} lectures</p>'
-                f'<ol><li><a class="ln-ct{"" if on else " on"}" href="/{root}"{"" if on else " aria-current=\"page\""}><b>Contents and how to study</b></a></li>{rows}</ol></nav>')
+        return (f'<nav class="ln-side" aria-label="Lectures of {B.E(nm)}"><button type="button" class="ln-tg" aria-expanded="false"><span>{"Simulations" if on == "sims" else f"Lecture {L.index(on) + 1} of {len(L)}" if on else "Contents"}</span>All lectures</button><p class="ln-st">{B.E(nm)}: {len(L)} lectures</p>'
+                f'<ol><li><a class="ln-ct{"" if on else " on"}" href="/{root}"{"" if on else " aria-current=\"page\""}><b>Contents and how to study</b></a></li>{rows}' + (f'<li><a href="/{su}"{" class=\"on\" aria-current=\"page\"" if on == "sims" else ""}><small>Last lecture</small><b>Simulations</b></a></li>' if S else '') + '</ol></nav>')
     six = lambda first: '<section class="qp-cta mbox"><h2>Want to practise more questions?</h2><p class="mbox-g">' + ''.join(f'<a href="{h}"><b>{B.E(b)}</b></a>' for h, b in first) + '</p></section>'
     mu, au = B.pyqs_url(main, code), B.pyqs_url(adv, code); rest = [(f'/{mu}', f'JEE Main {nm} PYQs'), (f'/{au}', f'JEE Advanced {nm} PYQs'), (f'/dashboard#d/handouts/{code}', f'{nm} Handouts'), (f'/maths/{sl}', f'{nm} Analysis'), ('/learn', 'All Chapters')]
     # ---------- the contents page ----------
@@ -177,6 +199,7 @@ def chapter(B, code, sl, slug_of, dpp, prints):
                 f'<p class="ln-meta">{c["fig"]} figures &middot; {c["ex"]} solved examples &middot; {c["pyq"]} JEE questions &middot; {len(x["dpp"])} + {len(x["npd"])} DPP questions</p>'
                 f'<p class="ln-bar"><a class="ln-btn pri" href="/{x["url"]}">Start lecture {j + 1}</a>{dbtn(B, pdf_url(sl, x, "notes"), "Notes", name=nd + " - Notes.pdf")}{dbtn(B, pdf_url(sl, x, "dpp"), "PYQs DPP", name=nd + " - PYQs DPP.pdf")}{dbtn(B, pdf_url(sl, x, "np-dpp"), "Non-PYQs DPP", name=nd + " - Non-PYQs DPP.pdf")}</p></li>')
     lst = ''.join(f'<section class="ln-part"><h3><small>Part {i + 1}: lectures {a} to {b}</small>{B.E(t)}</h3>{flow(d)}<ol class="ln-lcs">' + ''.join(card(j, L[j]) for j in range(int(a) - 1, int(b))) + '</ol></section>' for i, (a, b, t, d) in enumerate(parts_))
+    if S: lst += f'<section class="ln-part"><h3><small>Last lecture</small>Simulations</h3><p>{len(S)} moving graphics of this chapter, each with small tasks. They work on a phone and on a smart board.</p><p class="ln-bar"><a class="ln-btn pri" href="/{su}">Open the simulations</a></p></section>'
     has = {x['tag'] for x in L} | set(re.findall(r'(?m)^## .* \{(\w+)\}$', open(md, encoding='utf-8').read())); leg = f'<li>{tag("main")}<span>In the syllabus of both exams. Study it completely.</span></li>'
     if 'star' in has: leg += f'<li>{tag("star")}<span>Not named in the present JEE Main syllabus, but JEE Main papers since 2024 still asked it. Do not leave it out.</span></li>'
     if 'adv' in has: leg += f'<li>{tag("adv")}<span>Needed for JEE Advanced. If you prepare only for JEE Main, read it last or leave it out.</span></li>'
@@ -190,11 +213,11 @@ def chapter(B, code, sl, slug_of, dpp, prints):
     out.append((root, B.maths_shell(B.page(B.pick_title(f'{nm} for JEE: Lecture Notes, Contents and DPPs', f'{nm} for JEE: Lecture Notes and DPPs', f'{nm}: JEE Notes and DPPs'), desc, f'{B.SITE}/{root}', hero + f'<div class="swrap ln-wrap">{side(None)}<main id="main" class="ln-main">{body}{six([(f"/{B.pyqs_url(main)}", "JEE Main PYQs")] + rest)}</main></div>', 0, lds, up='/', wide=True))))
     # ---------- the lectures ----------
     for k, x in enumerate(L):
-        body, n = x['body'], x['cnt']; num = iter(range(1, 99)); body = re.sub(r'<h2 id="([^"]+)">', lambda m: f'<h2 id="{m[1]}"><span class="ln-hn">{k + 1}.{next(num)}</span> ', body); nq, nn = next(num), next(num)   # 5.1, 5.2 ... as in "Parts of this lecture" (owner's order)
+        body, n = x['web'], x['cnt']; num = iter(range(1, 99)); body = re.sub(r'<h2 id="([^"]+)">', lambda m: f'<h2 id="{m[1]}"><span class="ln-hn">{k + 1}.{next(num)}</span> ', body); nq, nn = next(num), next(num)   # 5.1, 5.2 ... as in "Parts of this lecture" (owner's order)
         toc = ''.join(f'<li><a href="#{i}">{re.sub(r"<span class=.ln-tag.*?</span>", "", t)}</a></li>' for i, t in re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', body)) + f'<li><a href="#pyqs-dpp"><span class="ln-hn">{k + 1}.{nq}</span> PYQs DPP</a></li><li><a href="#non-pyqs-dpp"><span class="ln-hn">{k + 1}.{nn}</span> Non-PYQs DPP</a></li>'
         pv, nx = L[k - 1] if k else None, L[k + 1] if k + 1 < len(L) else None; nd = f'{nm} {k + 1}. {x["name"]}'
         pn = ('<nav class="ln-pn" aria-label="Previous and next topic">' + (f'<a class="p" href="/{pv["url"]}" rel="prev">{arrow(-1)}<span><small>Previous Topic</small><b>{B.E(pv["name"])}</b></span></a>' if pv else f'<a class="p" href="/{root}">{arrow(-1)}<span><small>{B.E(nm)}</small><b>Contents</b></span></a>')
-              + (f'<a class="n" href="/{nx["url"]}" rel="next"><span><small>Next Topic</small><b>{B.E(nx["name"])}</b></span>{arrow(1)}</a>' if nx else '<a class="n" href="/learn"><span><small>Chapter complete</small><b>Choose another chapter</b></span></a>') + '</nav>')
+              + (f'<a class="n" href="/{nx["url"]}" rel="next"><span><small>Next Topic</small><b>{B.E(nx["name"])}</b></span>{arrow(1)}</a>' if nx else f'<a class="n" href="/{su}" rel="next"><span><small>Last lecture</small><b>Simulations</b></span>{arrow(1)}</a>' if S else '<a class="n" href="/learn"><span><small>Chapter complete</small><b>Choose another chapter</b></span></a>') + '</nav>')
         box = six([(f'/{mu}&amp;topic={x["slug"]}', f'{x["name"]} PYQs')] + rest)
         crumbs, ld = B.trail(('Learn', 'learn'), (nm, root), (x['name'], x['url']))
         title = B.pick_title(f'{x["name"]}: {nm} Notes for JEE Maths', f'{x["name"]}: {nm} Notes for JEE', f'{x["name"]}: {nm} Notes', f'{x["name"]} Notes')
@@ -210,9 +233,21 @@ def chapter(B, code, sl, slug_of, dpp, prints):
         html_ = (hero + f'<div class="swrap ln-wrap">{side(x)}<main id="main" class="ln-main"><article class="ln-art">{bar}{why}<details class="ln-toc" open><summary>Parts of this lecture</summary><ol>{toc}</ol></details>{body}{dbox}</article>{pn}{box}</main></div>')
         lds = [ld, {'@context': 'https://schema.org', '@type': 'LearningResource', 'name': f'{x["name"]}: {nm}', 'url': f'{B.SITE}/{x["url"]}', 'description': desc, 'inLanguage': 'en-IN', 'learningResourceType': 'Lecture notes', 'educationalLevel': 'JEE Main, JEE Advanced', 'isAccessibleForFree': True}]
         out.append((x['url'], B.maths_shell(B.page(title, desc, f'{B.SITE}/{x["url"]}', html_, 0, lds, up='/', wide=True))))
-        prints.append({'pdf': pdf_url(sl, x, 'notes'), 'kind': 'notes', 'chapter': nm, 'no': k + 1, 'of': len(L), 'name': x['name'], 'tag': x['tag'], 'url': x['url'], 'html': f'{why}{body}'})
+        prints.append({'pdf': pdf_url(sl, x, 'notes'), 'kind': 'notes', 'chapter': nm, 'no': k + 1, 'of': len(L), 'name': x['name'], 'tag': x['tag'], 'url': x['url'], 'html': why + re.sub(r'<section class="sim".*?</section>', '', body, flags=re.S)})
         for kd, d, hn in (('dpp', 'dpp', HN), ('np-dpp', 'npd', None)):
             prints.append({'pdf': pdf_url(sl, x, kd), 'kind': kd, 'chapter': nm, 'no': k + 1, 'of': len(L), 'name': x['name'], 'tag': x['tag'], 'url': x['url'], 'levels': [lv(x, z, d) for z in ('L1', 'L2', 'L3')], 'html': dpp_html(B, x[d], slug_of, hn)})
+    # ---------- the last lecture: simulations ----------
+    if S:
+        crumbs, ld = B.trail(('Learn', 'learn'), (nm, root), ('Simulations', su)); desc = f'{len(S)} interactive simulations on {nm}: drag the points, move the sliders and see every result of the chapter at work. Free, for phone and smart board.'
+        if len(desc) > B.DESC_MAX: desc = f'{len(S)} interactive simulations on {nm}: drag the points, move the sliders and see the results of the chapter at work.'
+        hero = B.band(crumbs, f'{B.E(nm)}: Simulations', 'Move the points and the sliders, and see the results of the chapter at work.', ((len(S), 'simulations'), (sum(len(z['tasks']) for z in S), 'small tasks')))
+        toc = ''.join(f'<li><a href="#{z["name"]}">{B.E(z["title"])}</a></li>' for z in S)
+        secs = ''.join(f'<section class="sim" id="{z["name"]}" data-sim="{z["name"]}"><h2><span class="ln-hn">{i}.</span> {B.E(z["title"])}</h2><p>{B.E(z["text"])}</p><div class="sim-try"><b>Your tasks</b><ol>{"".join(f"<li>{B.E(t)}</li>" for t in z["tasks"])}</ol><p>Theory: <a href="/{L[z["no"]]["url"]}">Lecture {z["no"] + 1}, {B.E(L[z["no"]]["name"])}</a></p></div></section>' for i, z in enumerate(S, 1))
+        how = '<p>Drag the orange points. Move a slider, or press Play. ' + ('Drag the picture itself to turn it in space. ' if code == '12M23' else '') + 'First guess what will happen, then look.</p>'
+        pn = f'<nav class="ln-pn" aria-label="Previous and next topic"><a class="p" href="/{L[-1]["url"]}" rel="prev">{arrow(-1)}<span><small>Previous Topic</small><b>{B.E(L[-1]["name"])}</b></span></a><a class="n" href="/learn"><span><small>Chapter complete</small><b>Choose another chapter</b></span></a></nav>'
+        html_ = hero + f'<div class="swrap ln-wrap">{side("sims")}<main id="main" class="ln-main"><article class="ln-art">{how}<details class="ln-toc" open><summary>All simulations</summary><ol>{toc}</ol></details>{secs}</article>{pn}{six([(f"/{B.pyqs_url(main)}", "JEE Main PYQs")] + rest)}</main></div>'
+        lds = [ld, {'@context': 'https://schema.org', '@type': 'LearningResource', 'name': f'{nm}: Simulations', 'url': f'{B.SITE}/{su}', 'description': desc, 'inLanguage': 'en-IN', 'learningResourceType': 'Simulation', 'educationalLevel': 'JEE Main, JEE Advanced', 'isAccessibleForFree': True}]
+        out.append((su, B.maths_shell(B.page(B.pick_title(f'{nm} Simulations: Interactive JEE Maths', f'{nm} Simulations for JEE Maths', f'{nm}: Simulations'), desc, f'{B.SITE}/{su}', html_, 0, lds, up='/', wide=True))))
     return out, [x['name'] for x in L]
 
 def dq(B, z, slug_of):

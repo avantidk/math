@@ -513,11 +513,15 @@ def snippet(q, limit=230):
             if n + len(a) > limit and out: return ''.join(out).rstrip() + ' …'
             out.append(a); n += len(a)
     return ''.join(out).strip()
+def sim_js(h, v):
+    """The scripts of the simulations on a page of Learn (sims/engine.js and the file of the chapter)."""
+    m = re.search(r'rel="canonical" href="[^"]*/learn/[a-z]+/([a-z-]+)', h) if 'data-sim="' in h else None
+    return (f'sims/engine.js{v}', f'sims/{m[1]}.js{v}') if m else ()
 def maths_shell(h):
     """A page with formulas (the first lines of the 10 questions): KaTeX and q.js, and the style permission KaTeX needs (the same as the /q/ pages)."""
     if 'class="qp-hubl ch-top' not in h and 'class="cq"' not in h and 'class="ln-art' not in h: return h
     v = f'?v={VER}'
-    return h.replace("style-src 'self';", "style-src 'self' 'unsafe-inline';").replace('connect-src ', "connect-src 'self' ").replace('</head>', f'<link rel="stylesheet" href="/katex-q.css{v}">\n' + ''.join(f'<script src="/{x}" defer></script>\n' for x in ('vendor/katex-0.16.22.min.js', 'vendor/katex-auto-render-0.16.22.min.js', f'mathfit.js{v}', f'opts.js{v}', f'q.js{v}', f'learn.js{v}' if 'class="ln-art' in h else f'chq.js{v}')) + '</head>', 1)
+    return h.replace("style-src 'self';", "style-src 'self' 'unsafe-inline';").replace('connect-src ', "connect-src 'self' ").replace('</head>', f'<link rel="stylesheet" href="/katex-q.css{v}">\n' + ''.join(f'<script src="/{x}" defer></script>\n' for x in ('vendor/katex-0.16.22.min.js', 'vendor/katex-auto-render-0.16.22.min.js', f'mathfit.js{v}', f'opts.js{v}', f'q.js{v}', f'learn.js{v}' if 'class="ln-art' in h else f'chq.js{v}') + sim_js(h, v)) + '</head>', 1)
 def know_box(title, text, href, btn, attr=''):
     """The green box that leads from the questions to the analysis and back (owner's order, 29 Dec 2026, v1277)."""
     return f'<div class="know"{attr}><div><b>{E(title)}</b><span>{E(text)}</span></div><a class="know-btn" href="{href}">{BOOK}{E(btn)}{ARROW}</a></div>'
