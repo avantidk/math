@@ -1,0 +1,594 @@
+# NCERT Exemplar Problems, Mathematics Class 12, Chapter 10. Exact wording of the questions; solutions and figures are ours. Format: header of build_textbook.py
+== Solved Examples: Short Answer | examples-short-answer | Examples 1 to 7
+Ex 1 | 2 L1
+Find the unit vector in the direction of the sum of the vectors $@a=<2,-1,2>$ and $@b=<-1,1,3>$.
+S:
+$@a+@b=#i+5#k$
+$|@a+@b|=\sqrt{1+25}=\sqrt{26}$
+ans: $\dfrac1{\sqrt{26}}#i+\dfrac5{\sqrt{26}}#k$
+chk: add((2,-1,2),(-1,1,3))==(1,0,5)
+Ex 2 | 2 L1
+Find a vector of magnitude 11 in the direction opposite to that of $@PQ$, where P and Q are the points (1, 3, 2) and (–1, 0, 8), respectively.
+S:
+The opposite direction is $@QP=@OP-@OQ=<2,3,-6>$.
+$|@QP|=\sqrt{4+9+36}=7$
+Unit vector times 11: $\dfrac{11}7(<2,3,-6>)$
+ans: $\dfrac{22}7#i+\dfrac{33}7#j-\dfrac{66}7#k$
+chk: sub((1,3,2),(-1,0,8))==(2,3,-6)
+Ex 3 | 3 L1
+Find the position vector of a point R which divides the line joining the two points P and Q with position vectors $@OP=2@a+@b$ and $@OQ=@a-2@b$, respectively, in the ratio 1:2, (i) internally and (ii) externally.
+S:
+(i) $@OR=\dfrac{1\,(@a-2@b)+2\,(2@a+@b)}{1+2}=\dfrac{5@a}3$
+(ii) $@OR=\dfrac{1\,(@a-2@b)-2\,(2@a+@b)}{1-2}=\dfrac{-3@a-4@b}{-1}=3@a+4@b$
+ans: (i) $\dfrac{5@a}3$ (ii) $3@a+4@b$
+Ex 4 | 2 L1
+If the points (–1, –1, 2), (2, $m$, 5) and (3, 11, 6) are collinear, find the value of $m$.
+S:
+Call the points $A$, $B$, $C$.
+$@AB=3#i+(m+1)#j+3#k$ and $@AC=<4,12,4>$
+Collinear: $\dfrac34=\dfrac{m+1}{12}=\dfrac34$
+⇒ $m+1=9$
+ans: $m=8$
+chk: cross((3,9,3),(4,12,4))==(0,0,0)
+Ex 5 | 1 L2
+Find a vector $@r$ of magnitude $3\sqrt2$ units which makes an angle of $\dfrac\pi4$ and $\dfrac\pi2$ with $y$ and $z$ - axes, respectively.
+S:
+$m=\cos\dfrac\pi4=\dfrac1{\sqrt2}$ and $n=\cos\dfrac\pi2=0$
+$l^2=1-\dfrac12-0=\dfrac12$
+⇒ $l=\pm\dfrac1{\sqrt2}$
+$@r=3\sqrt2\,(l#i+m#j+n#k)=\pm3#i+3#j$
+ans: $@r=\pm3#i+3#j$
+chk: n(3,3,0)==3*sqrt(2)
+Ex 6 | 4 L1
+If $@a=<2,-1,1>$, $@b=<1,1,-2>$ and $@c=<1,3,-1>$, find $\lambda$ such that $@a$ is perpendicular to $\lambda@b+@c$.
+S:
+$@a\cdot(\lambda@b+@c)=\lambda\,@a\cdot@b+@a\cdot@c=0$
+$@a\cdot@b=2-1-2=-1$ and $@a\cdot@c=2-3-1=-2$
+⇒ $-\lambda-2=0$
+ans: $\lambda=-2$
+chk: dot((2,-1,1),add(mul(-2,(1,1,-2)),(1,3,-1)))==0
+Ex 7 | 5 L2
+Find all vectors of magnitude $10\sqrt3$ that are perpendicular to the plane of $<1,2,1>$ and $<-1,3,4>$.
+S:
+$[[1,2,1;-1,3,4]]=<5,-5,5>=5(<1,-1,1>)$
+Unit vectors perpendicular to the plane: $\pm\dfrac1{\sqrt3}(<1,-1,1>)$
+Multiply by $10\sqrt3$.
+ans: $\pm10(<1,-1,1>)$
+chk: cross((1,2,1),(-1,3,4))==(5,-5,5)
+== Solved Examples: Long Answer | examples-long-answer | Examples 8 and 9
+Ex 8 | 4 L2
+Using vectors, prove that $\cos(A-B)=\cos A\cos B+\sin A\sin B$.
+S:
+Let $@p$ and $@q$ be unit vectors of the $xy$-plane that make the angles $A$ and $B$ with the $x$-axis.
+$@p=\cos A\,#i+\sin A\,#j$ and $@q=\cos B\,#i+\sin B\,#j$
+With components: $@p\cdot@q=\cos A\cos B+\sin A\sin B$
+With the angle: the angle between them is $A-B$, so $@p\cdot@q=1\cdot1\cdot\cos(A-B)$
+Both are the same number.
+sfig: cosab
+ans: Proved
+Ex 9 | 5 L2
+Prove that in a $\triangle ABC$, $\dfrac{\sin A}a=\dfrac{\sin B}b=\dfrac{\sin C}c$, where $a$, $b$, $c$ represent the magnitudes of the sides opposite to vertices A, B, C, respectively.
+S:
+Twice the area of the triangle can be written with each pair of sides:
+$|@AB\times@AC|=cb\sin A$
+$|@BC\times@BA|=ac\sin B$
+$|@CA\times@CB|=ba\sin C$
+⇒ $bc\sin A=ca\sin B=ab\sin C$
+Divide by $abc$.
+⇒ $\dfrac{\sin A}a=\dfrac{\sin B}b=\dfrac{\sin C}c$
+sfig: sinerule
+ans: Proved
+== Solved Examples: Objective Type | examples-objective | Examples 10 to 21
+Ex 10 | 2 L1
+The magnitude of the vector $<6,2,3>$ is
+(A) 5
+(B) 7
+(C) 12
+(D) 1
+S:
+$\sqrt{36+4+9}=\sqrt{49}=7$
+ans: (B)
+Ex 11 | 3 L1
+The position vector of the point which divides the join of points with position vectors $@a+@b$ and $2@a-@b$ in the ratio 1 : 2 is
+(A) $\dfrac{3@a+2@b}3$
+(B) $@a$
+(C) $\dfrac{5@a-@b}3$
+(D) $\dfrac{4@a+@b}3$
+S:
+$\dfrac{1(2@a-@b)+2(@a+@b)}{1+2}=\dfrac{4@a+@b}3$
+ans: (D)
+Ex 12 | 2 L1
+The vector with initial point P (2, –3, 5) and terminal point Q(3, –4, 7) is
+(A) $<1,-1,2>$
+(B) $<5,-7,12>$
+(C) $<-1,1,-2>$
+(D) None of these
+S:
+$(3-2)#i+(-4+3)#j+(7-5)#k=<1,-1,2>$
+ans: (A)
+Ex 13 | 4 L1
+The angle between the vectors $#i-#j$ and $#j-#k$ is
+(A) $\dfrac\pi3$
+(B) $\dfrac{2\pi}3$
+(C) $\dfrac{-\pi}3$
+(D) $\dfrac{5\pi}6$
+S:
+Dot product: $-1$; each length: $\sqrt2$
+$\cos\theta=-\dfrac12$
+⇒ $\theta=\dfrac{2\pi}3$
+ans: (B)
+chk: dot((1,-1,0),(0,1,-1))==-1
+Ex 14 | 4 L1
+The value of $\lambda$ for which the two vectors $<2,-1,2>$ and $3#i+\lambda#j+#k$ are perpendicular is
+(A) 2
+(B) 4
+(C) 6
+(D) 8
+S:
+$6-\lambda+2=0$
+⇒ $\lambda=8$
+ans: (D)
+Ex 15 | 5 L1
+The area of the parallelogram whose adjacent sides are $#i+#k$ and $<2,1,1>$ is
+(A) $\sqrt2$
+(B) $\sqrt3$
+(C) 3
+(D) 4
+S:
+$[[1,0,1;2,1,1]]=<-1,1,1>$
+Area $=\sqrt3$
+ans: (B)
+chk: cross((1,0,1),(2,1,1))==(-1,1,1)
+Ex 16 | 5 L1
+If $|@a|=8,\ |@b|=3$ and $|@a\times@b|=12$, then value of $@a.@b$ is
+(A) $6\sqrt3$
+(B) $8\sqrt3$
+(C) $12\sqrt3$
+(D) None of these
+note: With these data $@a\cdot@b$ can be $12\sqrt3$ or $-12\sqrt3$. The book gives (C), for the acute angle.
+S:
+$(@a\cdot@b)^2+|@a\times@b|^2=|@a|^2|@b|^2$
+⇒ $(@a\cdot@b)^2=576-144=432$
+⇒ $|@a\cdot@b|=12\sqrt3$
+ans: (C)
+Ex 17 | 3 L2
+The 2 vectors $#j+#k$ and $<3,-1,4>$ represents the two sides AB and AC, respectively of a $\triangle ABC$. The length of the median through A is
+(A) $\dfrac{\sqrt{34}}2$
+(B) $\dfrac{\sqrt{48}}2$
+(C) $\sqrt{18}$
+(D) None of these
+S:
+Let $D$ be the midpoint of $BC$. Then $@AD=\dfrac{@AB+@AC}2=\dfrac{3#i+5#k}2$
+$|@AD|=\dfrac{\sqrt{9+25}}2=\dfrac{\sqrt{34}}2$
+sfig: median
+ans: (A)
+chk: add((0,1,1),(3,-1,4))==(3,0,5)
+Ex 18 | 4 L1
+The projection of vector $@a=<2,-1,1>$ along $@b=<1,2,2>$ is
+(A) $\dfrac23$
+(B) $\dfrac13$
+(C) 2
+(D) $\sqrt6$
+S:
+$\dfrac{@a\cdot@b}{|@b|}=\dfrac{2-2+2}3=\dfrac23$
+ans: (A)
+Ex 19 | 4 L2
+If $@a$ and $@b$ are unit vectors, then what is the angle between $@a$ and $@b$ for $\sqrt3@a-@b$ to be a unit vector?
+(A) 30°
+(B) 45°
+(C) 60°
+(D) 90°
+S:
+$|\sqrt3@a-@b|^2=3+1-2\sqrt3\,@a\cdot@b=1$
+⇒ $@a\cdot@b=\dfrac3{2\sqrt3}=\dfrac{\sqrt3}2$
+⇒ $\cos\theta=\dfrac{\sqrt3}2$, $\theta=30^\circ$
+ans: (A)
+Ex 20 | 5 L1
+The unit vector perpendicular to the vectors $#i-#j$ and $#i+#j$ forming a right handed system is
+(A) $#k$
+(B) $-#k$
+(C) $\dfrac{#i-#j}{\sqrt2}$
+(D) $\dfrac{#i+#j}{\sqrt2}$
+S:
+$(#i-#j)\times(#i+#j)=#i\times#j-#j\times#i=2#k$
+The unit vector is $#k$.
+ans: (A)
+Ex 21 | 2 L1
+If $|@a|=3$ and $-1\le k\le2$, then $|k@a|$ lies in the interval
+(A) [0, 6]
+(B) [– 3, 6]
+(C) [ 3, 6]
+(D) [1, 2]
+S:
+$|k@a|=3|k|$
+For $-1\le k\le2$ the value $|k|$ goes from $0$ (at $k=0$) to $2$ (at $k=2$).
+⇒ $0\le|k@a|\le6$
+ans: (A)
+== Exercise 10.3: Short Answer | short-answer | Questions 1 to 14
+Q 1 | 2 L1
+Find the unit vector in the direction of sum of vectors $@a=<2,-1,1>$ and $@b=2#j+#k$.
+S:
+$@a+@b=<2,1,2>$, its length is $3$.
+ans: $\dfrac13(<2,1,2>)$
+chk: add((2,-1,1),(0,2,1))==(2,1,2)
+Q 2 | 2 L1
+If $@a=<1,1,2>$ and $@b=<2,1,-2>$, find the unit vector in the direction of
+(i) $6@b$
+(ii) $2@a-@b$
+S:
+(i) $6@b$ has the same direction as $@b$, and $|@b|=\sqrt{4+1+4}=3$.
+Unit vector: $\dfrac13(<2,1,-2>)$
+(ii) $2@a-@b=(2-2)#i+(2-1)#j+(4+2)#k=#j+6#k$, length $\sqrt{37}$
+ans: (i) $\dfrac13(<2,1,-2>)$ (ii) $\dfrac1{\sqrt{37}}(#j+6#k)$
+chk: sub((2,2,4),(2,1,-2))==(0,1,6)
+Q 3 | 2 L1
+Find a unit vector in the direction of $@PQ$, where P and Q have co-ordinates (5, 0, 8) and (3, 3, 2), respectively.
+S:
+$@PQ=<-2,3,-6>$ and $|@PQ|=\sqrt{4+9+36}=7$
+ans: $\dfrac17(<-2,3,-6>)$
+chk: sub((3,3,2),(5,0,8))==(-2,3,-6)
+Q 4 | 3 L2
+If $@a$ and $@b$ are the position vectors of A and B, respectively, find the position vector of a point C in BA produced such that BC = 1.5 BA.
+S:
+$C$ lies on the line from $B$ through $A$, behind $A$.
+$@BC=1.5\,@BA$
+⇒ $@c-@b=\dfrac32(@a-@b)$
+⇒ $@c=\dfrac32@a-\dfrac12@b$
+sfig: produced
+ans: $\dfrac{3@a-@b}2$
+Q 5 | 2 L1
+Using vectors, find the value of $k$ such that the points $(k,-10,3)$, (1, –1, 3) and (3, 5, 3) are collinear.
+S:
+Call the points $A$, $B$, $C$.
+$@AB=(1-k)#i+9#j$ and $@BC=2#i+6#j$
+Parallel: $\dfrac{1-k}2=\dfrac96=\dfrac32$
+⇒ $1-k=3$
+ans: $k=-2$
+chk: cross((3,9,0),(2,6,0))==(0,0,0)
+Q 6 | 1 L1
+A vector $@r$ is inclined at equal angles to the three axes. If the magnitude of $@r$ is $2\sqrt3$ units, find $@r$.
+S:
+Equal angles: $l=m=n=\pm\dfrac1{\sqrt3}$
+$@r=2\sqrt3\cdot\left(\pm\dfrac1{\sqrt3}\right)(<1,1,1>)$
+ans: $\pm2(<1,1,1>)$
+Q 7 | 1 L1
+A vector $@r$ has magnitude 14 and direction ratios 2, 3, – 6. Find the direction cosines and components of $@r$, given that $@r$ makes an acute angle with $x$-axis.
+S:
+$\sqrt{4+9+36}=7$
+⇒ The direction cosines are $\pm\dfrac27,\pm\dfrac37,\mp\dfrac67$.
+Acute angle with the $x$-axis: $\cos\alpha>0$, so take the upper signs.
+$@r=14\left(\dfrac27#i+\dfrac37#j-\dfrac67#k\right)=<4,6,-12>$
+ans: Direction cosines $\dfrac27,\dfrac37,-\dfrac67$; components $4,\ 6,\ -12$
+chk: n(4,6,-12)==14
+Q 8 | 5 L1
+Find a vector of magnitude 6, which is perpendicular to both the vectors $<2,-1,2>$ and $<4,-1,3>$.
+S:
+$[[2,-1,2;4,-1,3]]=<-1,2,2>$, its length is $3$.
+Multiply by $\pm2$ to get the length 6.
+ans: $\pm(<-2,4,4>)$
+chk: cross((2,-1,2),(4,-1,3))==(-1,2,2)
+Q 9 | 4 L1
+Find the angle between the vectors $<2,-1,1>$ and $<3,4,-1>$.
+S:
+Dot product: $6-4-1=1$
+Lengths: $\sqrt6$ and $\sqrt{26}$
+$\cos\theta=\dfrac1{\sqrt{156}}=\dfrac1{2\sqrt{39}}$
+ans: $\cos^{-1}\left(\dfrac1{2\sqrt{39}}\right)$
+chk: dot((2,-1,1),(3,4,-1))==1 and simplify(sqrt(6)*sqrt(26)-2*sqrt(39))==0
+Q 10 | 5 L2
+If $@a+@b+@c=0$, show that $@a\times@b=@b\times@c=@c\times@a$. Interpret the result geometrically?
+S:
+$@c=-@a-@b$
+$@b\times@c=-@b\times@a-@b\times@b=@a\times@b$
+$@c\times@a=-@a\times@a-@b\times@a=@a\times@b$
+⇒ All three products are equal.
+**Meaning.** $@a+@b+@c=@0$ says that the vectors make the sides of a triangle, one after the other. Each product has the length of twice its area. So the area is the same for every pair of sides.
+If the vectors are collinear, all products are $@0$.
+sfig: threesides
+ans: Proved
+Q 11 | 5 L2
+Find the sine of the angle between the vectors $@a=<3,1,2>$ and $@b=<2,-2,4>$.
+S:
+$@a\times@b=[[3,1,2;2,-2,4]]=<8,-8,-8>$, length $8\sqrt3$
+$|@a|=\sqrt{14}$ and $|@b|=\sqrt{24}=2\sqrt6$
+$\sin\theta=\dfrac{8\sqrt3}{\sqrt{14}\cdot2\sqrt6}=\dfrac4{\sqrt{28}}=\dfrac2{\sqrt7}$
+ans: $\dfrac2{\sqrt7}$
+chk: cross((3,1,2),(2,-2,4))==(8,-8,-8) and simplify(8*sqrt(3)/(sqrt(14)*sqrt(24))-2/sqrt(7))==0
+Q 12 | 4 L2
+If A, B, C, D are the points with position vectors $<1,1,-1>$, $<2,-1,3>$, $2#i-3#k$, $<3,-2,1>$, respectively, find the projection of $@AB$ along $@CD$.
+S:
+$@AB=<1,-2,4>$ and $@CD=<1,-2,4>$
+The two vectors are equal, so the projection is the whole length.
+$|@AB|=\sqrt{1+4+16}$
+ans: $\sqrt{21}$
+chk: sub((2,-1,3),(1,1,-1))==(1,-2,4) and sub((3,-2,1),(2,0,-3))==(1,-2,4)
+Q 13 | 5 L1
+Using vectors, find the area of the triangle ABC with vertices A(1, 2, 3), B(2, – 1, 4) and C(4, 5, – 1).
+S:
+$@AB=<1,-3,1>$ and $@AC=<3,3,-4>$
+$@AB\times@AC=[[1,-3,1;3,3,-4]]=<9,7,12>$
+Area $=\dfrac12\sqrt{81+49+144}$
+ans: $\dfrac{\sqrt{274}}2$ square units
+chk: cross((1,-3,1),(3,3,-4))==(9,7,12)
+Q 14 | 5 L2
+Using vectors, prove that the parallelogram on the same base and between the same parallels are equal in area.
+S:
+Let $ABCD$ and $ABEF$ have the same base $AB$, and let $D,C,F,E$ lie on one line parallel to $AB$.
+Put $@AB=@a$ and $@AD=@b$.
+$DF$ is parallel to $AB$, so $@AF=@AD+@DF=@b+\lambda@a$ for some number $\lambda$.
+Area of $ABEF=|@a\times(@b+\lambda@a)|=|@a\times@b+\lambda\,@a\times@a|=|@a\times@b|$
+This is the area of $ABCD$.
+sfig: sameparallels
+ans: Proved
+== Exercise 10.3: Long Answer | long-answer | Questions 15 to 18
+Q 15 | 4 L2
+Prove that in any triangle ABC, $\cos A=\dfrac{b^2+c^2-a^2}{2bc}$, where $a$, $b$, $c$ are the magnitudes of the sides opposite to the vertices A, B, C, respectively.
+S:
+$@BC=@AC-@AB$
+$|@BC|^2=|@AC|^2+|@AB|^2-2\,@AC\cdot@AB$
+⇒ $a^2=b^2+c^2-2bc\cos A$
+⇒ $\cos A=\dfrac{b^2+c^2-a^2}{2bc}$
+sfig: cosrule
+ans: Proved
+Q 16 | 5 L2
+If $@a,@b,@c$ determine the vertices of a triangle, show that $\dfrac12\left[@b\times@c+@c\times@a+@a\times@b\right]$ gives the vector area of the triangle. Hence deduce the condition that the three points $@a,@b,@c$ are collinear. Also find the unit vector normal to the plane of the triangle.
+S:
+Let $A,B,C$ be the points. The vector area is $\dfrac12@AB\times@AC=\dfrac12(@b-@a)\times(@c-@a)$.
+$(@b-@a)\times(@c-@a)=@b\times@c-@b\times@a-@a\times@c+@a\times@a$
+$=@b\times@c+@a\times@b+@c\times@a$
+⇒ The vector area is $\dfrac12[@b\times@c+@c\times@a+@a\times@b]$.
+**Collinear points** make a triangle with the area 0:
+⇒ $@b\times@c+@c\times@a+@a\times@b=@0$
+**Normal.** $@AB\times@AC$ is perpendicular to the plane. Divide it by its length.
+ans: Collinear if $@a\times@b+@b\times@c+@c\times@a=@0$; $\hat n=\dfrac{@a\times@b+@b\times@c+@c\times@a}{|@a\times@b+@b\times@c+@c\times@a|}$
+Q 17 | 5 L2
+Show that area of the parallelogram whose diagonals are given by $@a$ and $@b$ is $\dfrac{|@a\times@b|}2$. Also find the area of the parallelogram whose diagonals are $<2,-1,1>$ and $<1,3,-1>$.
+S:
+Let the sides be $@p$ and $@q$. Then $@a=@p+@q$ and $@b=@q-@p$.
+$@a\times@b=(@p+@q)\times(@q-@p)=@p\times@q-@q\times@p=2(@p\times@q)$
+⇒ Area $=|@p\times@q|=\dfrac{|@a\times@b|}2$
+Example: $[[2,-1,1;1,3,-1]]=<-2,3,7>$
+Area $=\dfrac12\sqrt{4+9+49}$
+sfig: diagonals
+ans: $\dfrac{\sqrt{62}}2$ square units
+chk: cross((2,-1,1),(1,3,-1))==(-2,3,7)
+Q 18 | 5 L3
+If $@a=<1,1,1>$ and $@b=#j-#k$, find a vector $@c$ such that $@a\times@c=@b$ and $@a.@c=3$.
+S:
+Let $@c=x#i+y#j+z#k$.
+$@a\times@c=(z-y)#i+(x-z)#j+(y-x)#k=#j-#k$
+⇒ $z=y$ and $x-z=1$ and $y-x=-1$
+⇒ $x=y+1,\ z=y$
+$@a\cdot@c=x+y+z=3y+1=3$
+⇒ $y=z=\dfrac23,\ x=\dfrac53$
+ans: $@c=\dfrac53#i+\dfrac23#j+\dfrac23#k$
+chk: cross((1,1,1),(Rational(5,3),Rational(2,3),Rational(2,3)))==(0,1,-1)
+== Exercise 10.3: Objective Type Questions | objective | Questions 19 to 33
+Q 19 | 2 L1
+The vector in the direction of the vector $<1,-2,2>$ that has magnitude 9 is
+(A) $<1,-2,2>$
+(B) $\dfrac{<1,-2,2>}3$
+(C) $3(<1,-2,2>)$
+(D) $9(<1,-2,2>)$
+S:
+The length is $\sqrt{1+4+4}=3$.
+Length 9 needs the factor $3$.
+ans: (C)
+Q 20 | 3 L1
+The position vector of the point which divides the join of points $2@a-3@b$ and $@a+@b$ in the ratio 3 : 1 is
+(A) $\dfrac{3@a-2@b}2$
+(B) $\dfrac{7@a-8@b}4$
+(C) $\dfrac{3@a}4$
+(D) $\dfrac{5@a}4$
+S:
+$\dfrac{3(@a+@b)+1(2@a-3@b)}{3+1}=\dfrac{5@a}4$
+ans: (D)
+Q 21 | 2 L1
+The vector having initial and terminal points as (2, 5, 0) and (–3, 7, 4), respectively is
+(A) $<-1,12,4>$
+(B) $<5,2,-4>$
+(C) $<-5,2,4>$
+(D) $<1,1,1>$
+S:
+$(-3-2)#i+(7-5)#j+(4-0)#k=<-5,2,4>$
+ans: (C)
+Q 22 | 4 L1
+The angle between two vectors $@a$ and $@b$ with magnitudes $\sqrt3$ and 4, respectively, and $@a.@b=2\sqrt3$ is
+(A) $\dfrac\pi6$
+(B) $\dfrac\pi3$
+(C) $\dfrac\pi2$
+(D) $\dfrac{5\pi}2$
+S:
+$\cos\theta=\dfrac{2\sqrt3}{\sqrt3\cdot4}=\dfrac12$
+ans: (B)
+Q 23 | 4 L1
+Find the value of $\lambda$ such that the vectors $@a=2#i+\lambda#j+#k$ and $@b=<1,2,3>$ are orthogonal
+(A) 0
+(B) 1
+(C) $\dfrac32$
+(D) $-\dfrac52$
+S:
+$2+2\lambda+3=0$
+⇒ $\lambda=-\dfrac52$
+ans: (D)
+Q 24 | 2 L1
+The value of $\lambda$ for which the vectors $<3,-6,1>$ and $2#i-4#j+\lambda#k$ are parallel is
+(A) $\dfrac23$
+(B) $\dfrac32$
+(C) $\dfrac52$
+(D) $\dfrac25$
+S:
+$\dfrac23=\dfrac{-4}{-6}=\dfrac\lambda1$
+ans: (A)
+Q 25 | 5 L1
+The vectors from origin to the points A and B are $@a=<2,-3,2>$ and $@b=<2,3,1>$, respectively, then the area of triangle OAB is
+(A) 340
+(B) $\sqrt{25}$
+(C) $\sqrt{229}$
+(D) $\dfrac12\sqrt{229}$
+S:
+$@a\times@b=[[2,-3,2;2,3,1]]=<-9,2,12>$
+Area $=\dfrac12\sqrt{81+4+144}=\dfrac12\sqrt{229}$
+ans: (D)
+chk: cross((2,-3,2),(2,3,1))==(-9,2,12)
+Q 26 | 5 L2
+For any vector $@a$, the value of $(@a\times#i)^2+(@a\times#j)^2+(@a\times#k)^2$ is equal to
+(A) $@a^2$
+(B) $3@a^2$
+(C) $4@a^2$
+(D) $2@a^2$
+S:
+Let $\alpha$ be the angle of $@a$ with $#i$. Then $(@a\times#i)^2=|@a|^2\sin^2\alpha$, and in the same way for $#j$ and $#k$.
+Sum: $|@a|^2(\sin^2\alpha+\sin^2\beta+\sin^2\gamma)=|@a|^2(3-1)$
+ans: (D)
+Q 27 | 5 L1
+If $|@a|=10,\ |@b|=2$ and $@a.@b=12$, then value of $|@a\times@b|$ is
+(A) 5
+(B) 10
+(C) 14
+(D) 16
+S:
+$|@a\times@b|^2=|@a|^2|@b|^2-(@a\cdot@b)^2=400-144=256$
+ans: (D)
+Q 28 | 6 L2
+The vectors $\lambda#i+#j+2#k$, $#i+\lambda#j-#k$ and $2#i-#j+\lambda#k$ are coplanar if
+(A) $\lambda=-2$
+(B) $\lambda=0$
+(C) $\lambda=1$
+(D) $\lambda=-1$
+S:
+Three vectors are coplanar when their scalar triple product is $0$.
+$\begin{vmatrix}\lambda&1&2\\1&\lambda&-1\\2&-1&\lambda\end{vmatrix}=\lambda(\lambda^2-1)-(\lambda+2)+2(-1-2\lambda)$
+$=\lambda^3-6\lambda-4=(\lambda+2)(\lambda^2-2\lambda-2)=0$
+⇒ $\lambda=-2$ or $\lambda=1\pm\sqrt3$
+ans: (A)
+chk: (-2)**3+12-4==0
+Q 29 | 4 L2
+If $@a,@b,@c$ are unit vectors such that $@a+@b+@c=@0$, then the value of $@a.@b+@b.@c+@c.@a$ is
+(A) 1
+(B) 3
+(C) $-\dfrac32$
+(D) None of these
+S:
+$0=|@a+@b+@c|^2=3+2(@a\cdot@b+@b\cdot@c+@c\cdot@a)$
+ans: (C)
+Q 30 | 4 L1
+Projection vector of $@a$ on $@b$ is
+(A) $\left(\dfrac{@a.@b}{|@b|^2}\right)@b$
+(B) $\dfrac{@a.@b}{|@b|}$
+(C) $\dfrac{@a.@b}{|@a|}$
+(D) $\left(\dfrac{@a.@b}{|@a|^2}\right)\hat b$
+S:
+The projection is the number $\dfrac{@a\cdot@b}{|@b|}$.
+The projection vector has this length along $\hat b=\dfrac{@b}{|@b|}$:
+$\dfrac{@a\cdot@b}{|@b|}\cdot\dfrac{@b}{|@b|}=\dfrac{@a\cdot@b}{|@b|^2}@b$
+ans: (A)
+Q 31 | 4 L2
+If $@a,@b,@c$ are three vectors such that $@a+@b+@c=@0$ and $|@a|=2,\ |@b|=3,\ |@c|=5$, then value of $@a.@b+@b.@c+@c.@a$ is
+(A) 0
+(B) 1
+(C) – 19
+(D) 38
+S:
+$0=4+9+25+2(@a\cdot@b+@b\cdot@c+@c\cdot@a)$
+⇒ The sum is $-\dfrac{38}2=-19$.
+ans: (C)
+Q 32 | 2 L1
+If $|@a|=4$ and $-3\le\lambda\le2$, then the range of $|\lambda@a|$ is
+(A) [0, 8]
+(B) [– 12, 8]
+(C) [0, 12]
+(D) [8, 12]
+S:
+$|\lambda@a|=4|\lambda|$
+For $-3\le\lambda\le2$: $0\le|\lambda|\le3$
+⇒ $0\le|\lambda@a|\le12$
+ans: (C)
+Q 33 | 5 L1
+The number of vectors of unit length perpendicular to the vectors $@a=<2,1,2>$ and $@b=#j+#k$ is
+(A) one
+(B) two
+(C) three
+(D) infinite
+S:
+$@a$ and $@b$ are not parallel, so they fix one plane.
+Its normal has two directions: $\pm\dfrac{@a\times@b}{|@a\times@b|}$
+ans: (B)
+== Exercise 10.3: Fill in the blanks | fill-in-the-blanks | Questions 34 to 40
+Q 34 | 4 L2
+The vector $@a+@b$ bisects the angle between the non-collinear vectors $@a$ and $@b$ if ________
+S:
+$@a+@b$ is a diagonal of the parallelogram on $@a$ and $@b$.
+A diagonal bisects the angle exactly when the parallelogram is a rhombus.
+ans: $|@a|=|@b|$
+Q 35 | 6 L2
+If $@r.@a=0,\ @r.@b=0$, and $@r.@c=0$ for some non-zero vector $@r$, then the value of $@a.(@b\times@c)$ is ________
+S:
+$@a$, $@b$ and $@c$ are all perpendicular to $@r$.
+⇒ They are parallel to one plane (coplanar).
+⇒ The box on them has no volume.
+ans: $0$
+Q 36 | 4 L2
+The vectors $@a=3#i-2#j+2#k$ and $@b=-#i-2#k$ are the adjacent sides of a parallelogram. The acute angle between its diagonals is ________.
+S:
+Diagonals: $@a+@b=2#i-2#j$ and $@a-@b=<4,-2,4>$
+Dot product: $8+4=12$; lengths: $2\sqrt2$ and $6$
+$\cos\theta=\dfrac{12}{12\sqrt2}=\dfrac1{\sqrt2}$
+ans: $\dfrac\pi4$
+chk: dot((2,-2,0),(4,-2,4))==12 and n(4,-2,4)==6
+Q 37 | 2 L2
+The values of $k$ for which $|k@a|<|@a|$ and $k@a+\dfrac12@a$ is parallel to $@a$ holds true are _______.
+S:
+$|k||@a|<|@a|$
+⇒ $-1<k<1$
+$k@a+\dfrac12@a=\left(k+\dfrac12\right)@a$ is parallel to $@a$ when it is not $@0$.
+⇒ $k\ne-\dfrac12$
+ans: $k\in(-1,1),\ k\ne-\dfrac12$
+Q 38 | 5 L1
+The value of the expression $|@a\times@b|^2+(@a.@b)^2$ is _______.
+S:
+$|@a|^2|@b|^2\sin^2\theta+|@a|^2|@b|^2\cos^2\theta=|@a|^2|@b|^2(\sin^2\theta+\cos^2\theta)$
+ans: $|@a|^2|@b|^2$
+Q 39 | 5 L1
+If $|@a\times@b|^2+|@a.@b|^2=144$ and $|@a|=4$, then $|@b|$ is equal to _______.
+S:
+$|@a|^2|@b|^2=144$
+⇒ $16|@b|^2=144$
+⇒ $|@b|^2=9$
+ans: $3$
+Q 40 | 4 L1
+If $@a$ is any non-zero vector, then $(@a.#i)#i+(@a.#j)#j+(@a.#k)#k$ equals _______.
+S:
+$@a\cdot#i$, $@a\cdot#j$, $@a\cdot#k$ are the components of $@a$.
+ans: $@a$
+== Exercise 10.3: True or False | true-or-false | Questions 41 to 45
+Q 41 | 1 L1
+If $|@a|=|@b|$, then necessarily it implies $@a=\pm@b$.
+S:
+$|#i|=|#j|=1$, but $#i\ne\pm#j$.
+Equal lengths say nothing about the directions.
+ans: False
+Q 42 | 1 L1
+Position vector of a point P is a vector whose initial point is origin.
+S:
+This is the definition: the position vector of $P$ is $@OP$.
+ans: True
+Q 43 | 4 L1
+If $|@a+@b|=|@a-@b|$, then the vectors $@a$ and $@b$ are orthogonal.
+S:
+Square both sides: $2@a\cdot@b=-2@a\cdot@b$
+⇒ $@a\cdot@b=0$
+In a figure: a parallelogram with equal diagonals is a rectangle.
+ans: True
+Q 44 | 4 L1
+The formula $(@a+@b)^2=@a^2+@b^2+2@a\times@b$ is valid for non-zero vectors $@a$ and $@b$.
+S:
+$(@a+@b)^2=@a^2+@b^2+2\,@a\cdot@b$
+The left side is a number, but $@a\times@b$ is a vector.
+ans: False
+Q 45 | 4 L1
+If $@a$ and $@b$ are adjacent sides of a rhombus, then $@a.@b=0$.
+S:
+In a rhombus $|@a|=|@b|$. The diagonals are perpendicular, not the sides.
+$@a\cdot@b=0$ holds only for a square.
+ans: False

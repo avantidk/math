@@ -525,7 +525,7 @@ def maths_shell(h):
 def know_box(title, text, href, btn, attr=''):
     """The green box that leads from the questions to the analysis and back (owner's order, 29 Dec 2026, v1277)."""
     return f'<div class="know"{attr}><div><b>{E(title)}</b><span>{E(text)}</span></div><a class="know-btn" href="{href}">{BOOK}{E(btn)}{ARROW}</a></div>'
-LEARN_URLS = []   # filled by build_learn.py
+LEARN_URLS = []; TEXTBOOK_URLS = []   # filled by build_learn.py and build_textbook.py
 def subtopics(code):
     """[(code, name)] of a chapter, from jee-subtopics.json."""
     return [(x['topic_code'], x['topic']) for x in json.load(open('.github/scripts/jee-subtopics.json', encoding='utf-8'))[code]]
@@ -1768,7 +1768,7 @@ def papers_hub_page():
 
 def sitemap():
     one = lambda p, w: (f'{SITE}/{p}', w); EX = [e for e in ALL_EXAMS if e not in CH_EXAMS] + CH_EXAMS
-    urls = [(SITE + '/', '1.0'), one('exams', '0.9'), one('maths', '0.9'), one('maths-pyqs', '0.9'), one('maths-pyps', '0.9'), *(one(u, '0.8') for u in LEARN_URLS), one('syllabus', '0.8'), one('marking-scheme', '0.8'), one('free-paper', '0.8'), one('games', '0.8'), one('resources/important-exams', '0.8')]
+    urls = [(SITE + '/', '1.0'), one('exams', '0.9'), one('maths', '0.9'), one('maths-pyqs', '0.9'), one('maths-pyps', '0.9'), *(one(u, '0.8') for u in LEARN_URLS + TEXTBOOK_URLS), one('syllabus', '0.8'), one('marking-scheme', '0.8'), one('free-paper', '0.8'), one('games', '0.8'), one('resources/important-exams', '0.8')]
     urls += [one(f'games/{g["slug"]}', '0.8') for g in GAMES] + [one(f'free-paper/{f["slug"]}', '0.8') for f in FREE] + [(url(c), '0.8') for c in CH]
     for e in EX + [JAM]:   # the five pages of each exam (its maths-pyps page stands in the sitemap of its papers), then its chapters
         if e in ALL_EXAMS: urls.append((exam_url(e), '0.9'))
@@ -1910,7 +1910,7 @@ def main():
     import build_learn, types
     LEARN_URLS[:] = build_learn.build(types.SimpleNamespace(**globals()))
     import build_textbook, dark_css
-    TEXTBOOK_URLS = build_textbook.build(types.SimpleNamespace(**globals())); dark_css.main()
+    TEXTBOOK_URLS[:] = build_textbook.build(types.SimpleNamespace(**globals())); dark_css.main()
     write('sitemap.xml', sitemap())
     write('robots.txt', f'User-agent: *\nAllow: /\nDisallow: /qb/\nDisallow: /bank/\nDisallow: /learn/pdf/\nDisallow: /qbank\n\nSitemap: {SITE}/sitemap.xml\nSitemap: {SITE}/sitemap-q.xml\n')
     write('index.html', page('JEE Maths PYQs with Solutions, Mock Tests & DPPs | अंक-IT', 'Free maths practice for Class 11 and 12: question bank with solutions, PYQs, DPPs, handouts and online tests for JEE, boards, CUET-UG, KCET, NDA and IAT.', SITE + '/', home_block(), 0,

@@ -129,6 +129,19 @@ for b in bad: print('GUARD:', b)
 raise SystemExit(1 if bad else 0)
 PY
 
+# Textbook Solutions (owner's order, 1 Jan 2027, v1303; an exception to "no question lists on public pages"): ONLY the questions of the NCERT books named in build_textbook.py, each page names the book and its publisher as the owner; never a practice question, a handout or a past paper list; the book files themselves never stand here.
+python3 - <<'PY' || fail=1
+import glob, re
+bad = []
+for f in glob.glob('textbook-solutions/**/*.html', recursive=True):
+    t = open(f, encoding='utf-8').read()
+    if not re.match(r'textbook-solutions/(ncert|ncert-exemplar)/class-1[12]/[a-z-]+\.html$', f): bad.append(f'{f} is not a known book.')
+    if 'class="tb-src"' not in t or 'National Council of Educational Research and Training' not in t or 'not connected with NCERT' not in t: bad.append(f'{f} does not name the book and its publisher.')
+    if re.search(r'\b(CG|BB|AL)-\d|nonpyq|sol-np|"/np/', t): bad.append(f'{f} names practice content.')
+for b in bad: print('GUARD:', b)
+raise SystemExit(1 if bad else 0)
+PY
+
 # Single-question pages (/q/<slug>/): one question only. Owner's order (29 Nov 2026): the ONLY links to other questions are the "Similar questions" block
 # (at most 4 links, class qp-sim) and the sidebar widget heading (a link to /most-important/<exam>/); a page never lists questions otherwise.
 # Since 26 Dec 2026 also one "previous / next question of this paper" block (class qp-pn, at most 2 links). One Python pass: a loop of greps over 10,000 pages took minutes.

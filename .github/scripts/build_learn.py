@@ -23,6 +23,7 @@ def text(s):
     return re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', html.escape(s, quote=False))
 TAG = {'adv': ('JEE Advanced only', 'Deleted from JEE Main'), 'star': ('Important', 'Deleted from JEE Main, but still asked')}
 def tag(t, small=False): return f'<span class="ln-tag t-{t}"><b>{TAG[t][0]}</b>{"" if small else TAG[t][1]}</span>' if t in TAG else '<span class="ln-tag t-main"><b>JEE Main + Advanced</b></span>'
+START = re.compile(r'(<section class="ln-b ln-start">)<h3>(.*?)</h3>')
 STEP = re.compile(r'(?<=[.;:]) (?=(?:Now p|P)ut |Similarly, put |(?:Now s|S)ubtract(?:ing)? |(?:Now s|S)olv(?:e|ing) |(?:Now a|A)dd(?:ing)? |Squar(?:e|ing) |Multiply(?:ing)? |Divid(?:e|ing) |Equat(?:e|ing) )')
 def steps(s):
     """A step such as "Put y = 0: ..." always starts a new line (owner's order)."""
@@ -176,7 +177,7 @@ def chapter(B, code, sl, slug_of, dpp, prints):
     for x in L:
         x['slug'] = B.topic_slug(x['name']); x['url'] = f'{root}/{x["slug"]}'; m = re.search(r'(?m)^tag: (\w+)', x['src']); x['tag'] = m[1] if m else 'main'; x['dpp'], x['npd'] = (dpp.get(code, {}).get(str(x['n']), {}).get(k, []) for k in ('pyq', 'np'))
         if len(x['dpp']) < 12 or len(x['npd']) < 5: raise SystemExit(f'build_learn: the DPPs of {code} "{x["name"]}" have {len(x["dpp"])} and {len(x["npd"])} questions (run learn_dpp.py)')
-        x['body'], x['aims'], x['cnt'] = lesson(B, x['src'], figs, slug_of, sl); x['web'] = put_sims(B, x['body'], S, root, L.index(x))
+        x['body'], x['aims'], x['cnt'] = lesson(B, x['src'], figs, slug_of, sl); x['web'] = START.sub(r'\1<p class="ln-sh" role="heading" aria-level="2">\2</p>', put_sims(B, x['body'], S, root, L.index(x)))   # the first box stands before the first <h2>: no <h3> there
     for z in S:
         if 'no' not in z: raise SystemExit(f'build_learn: the figure {z["fig"]} of the simulation {z["name"]} is not in {code}')
     arrow = lambda d: B.svg('<path d="M15 5l-7 7 7 7"/>' if d < 0 else '<path d="M9 5l7 7-7 7"/>', 18); main, adv = B.EXAMS[0], B.EXAMS[1]; lv = lambda x, k, d='dpp': sum(z['l'] == k for z in x[d]); HN = json.load(open(HERE + '/learn/hints.json', encoding='utf-8'))
