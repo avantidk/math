@@ -11,7 +11,7 @@
     tg.addEventListener('click', function () { tg.setAttribute('aria-expanded', String(side.classList.toggle('open'))); });
     ol.addEventListener('click', function (e) { if (e.target.closest('a[href^="#"]')) { side.classList.remove('open'); tg.setAttribute('aria-expanded', 'false'); } });
     if (on && ol.scrollHeight > ol.clientHeight + 4) ol.scrollTop = on.offsetTop - ol.offsetTop - ol.clientHeight / 2 + on.offsetHeight / 2;
-    document.querySelectorAll('.ln-a').forEach(function (d) {
+    document.querySelectorAll('.ln-a,.ln-proof,details.sim').forEach(function (d) {
       d.addEventListener('toggle', function () { if (d.open) { draw(d); fit(d); } });
     });
     /* textbook solutions: the exercises are closed parts; the formulas of a solution are drawn when it is opened (a chapter has more than a thousand) */
@@ -40,7 +40,7 @@
           else if (e && e.name !== 'AbortError') window.prompt('Copy this link:', link()); }).then(function () { busy = false; });
       });
     });
-    window.addEventListener('beforeprint', function () { draw(document); document.querySelectorAll('.ln-a').forEach(function (d) { d.open = true; }); });
+    window.addEventListener('beforeprint', function () { draw(document); document.querySelectorAll('.ln-a,.ln-proof').forEach(function (d) { d.open = true; }); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();

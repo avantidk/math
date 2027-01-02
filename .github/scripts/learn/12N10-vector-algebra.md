@@ -1,3 +1,4 @@
+cover: l2b
 about:
 A vector is a quantity with a size and a direction. Force, velocity and displacement are vectors.
 In this chapter you learn to add vectors, to divide a line segment, and to multiply two vectors in two different ways: the dot product gives angles, the cross product gives areas.
@@ -13,6 +14,7 @@ part: 1-3 | Vectors and their addition | What a vector is, its length and direct
 part: 4-5 | Products of two vectors | The dot product for angles and projections, the cross product for areas and perpendicular directions. Most questions of the exams come from here.
 part: 6-6 | Products of three vectors | Not in the CBSE syllabus. KCET, NDA, CUET-UG and IAT ask it.
 isc 12I21: 1-4
+cover: l4b
 about:
 A vector is a quantity with a size and a direction. Force, velocity and displacement are vectors.
 In this chapter you learn to add vectors, to divide a line segment in a given ratio, and to multiply two vectors with the dot product, which gives angles and projections.
@@ -26,6 +28,7 @@ end
 part: 1-3 | Vectors and their addition | What a vector is, its length and direction, adding vectors, and the section formula.
 part: 4-4 | The dot product | Angles, perpendicular vectors and projections.
 isc 12I22: 5-6
+cover: l6b
 about:
 This chapter continues the chapter Vectors. The cross product of two vectors is a new vector, perpendicular to both. Its length is an area.
 With three vectors we get the scalar triple product, which is the volume of a box, and the test for coplanar vectors.

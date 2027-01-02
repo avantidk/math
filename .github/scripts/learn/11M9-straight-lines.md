@@ -1,3 +1,4 @@
+cover: l3e
 about:
 A straight line is the simplest curve of coordinate geometry, and every later chapter uses it: the tangent of a circle, the axis of a parabola, the asymptotes of a hyperbola are all lines. In this chapter you learn to turn a picture into an equation, and an equation back into a picture.
 Most questions join two or three small ideas: a slope, a distance, a ratio, an image. So the formulas are few. What needs practice is to see which one to use.

@@ -1,3 +1,4 @@
+cover: l6a
 about:
 In this chapter every point has three coordinates, and almost every question is about lines and planes in space.
 You do not need new geometry. You need vectors: the dot product gives angles and right angles, and the cross product gives a direction at right angles to two others.

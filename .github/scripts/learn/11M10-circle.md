@@ -1,3 +1,4 @@
+cover: l7b
 about:
 A circle is fixed by two things: its centre and its radius. Almost every question of this chapter is solved by finding these two and comparing one distance with the radius.
 You will see the same three ideas again and again: the perpendicular from the centre to a chord, the right angle between a tangent and its radius, and the number \(S_1\) that tells how far a point is from the circle. Draw a figure for every question. It often gives the answer before the algebra does.

@@ -1848,12 +1848,12 @@
 "2027-01-01"
 ],
 "learn/isc/vectors": [
-"2f9a8d686dcc",
-"2027-01-01"
+"9cb627a2640f",
+"2027-01-02"
 ],
 "learn/isc/vectors-continued": [
-"4ce88c96647a",
-"2027-01-01"
+"f5bd15a5dbb2",
+"2027-01-02"
 ],
 "learn/jee-advanced": [
 "315ffa2a4bb0",
@@ -1864,276 +1864,276 @@
 "2026-12-30"
 ],
 "learn/jee/circle": [
-"212e024ac526",
-"2027-01-01"
+"d96e84512627",
+"2027-01-02"
 ],
 "learn/jee/circle/centre-and-radius": [
-"e2baa938e420",
-"2027-01-01"
+"19334482fe70",
+"2027-01-02"
 ],
 "learn/jee/circle/chord-of-contact": [
-"aaef1c5505a6",
-"2027-01-01"
+"bf2a7a8ecf6b",
+"2027-01-02"
 ],
 "learn/jee/circle/chord-with-a-given-midpoint": [
-"e0a1c3b7256a",
-"2027-01-01"
+"d96ae4999698",
+"2027-01-02"
 ],
 "learn/jee/circle/circle-through-given-points": [
-"4bbe365898f6",
-"2027-01-01"
+"946f46cbe540",
+"2027-01-02"
 ],
 "learn/jee/circle/circle-touching-given-lines": [
-"c3b2cb024979",
-"2027-01-01"
+"c1723f41896b",
+"2027-01-02"
 ],
 "learn/jee/circle/circles-touching-the-axes": [
-"1e446dbe505b",
-"2027-01-01"
+"92f224407a9a",
+"2027-01-02"
 ],
 "learn/jee/circle/common-chord-and-family-of-circles": [
-"737844f8b1c3",
-"2027-01-01"
+"50d0baef3a4e",
+"2027-01-02"
 ],
 "learn/jee/circle/line-and-circle": [
-"ef4a4df998a9",
-"2027-01-01"
+"5dcd3a516d06",
+"2027-01-02"
 ],
 "learn/jee/circle/locus-problems-on-circles": [
-"5a07e9c2a11e",
-"2027-01-01"
+"51e69dfbf3fb",
+"2027-01-02"
 ],
 "learn/jee/circle/position-of-a-point": [
-"9fed496bb2db",
-"2027-01-01"
+"fada935a02c7",
+"2027-01-02"
 ],
 "learn/jee/circle/simulations": [
-"a46f629c6abd",
-"2027-01-01"
+"48565ce4f383",
+"2027-01-02"
 ],
 "learn/jee/circle/tangents-and-normals": [
-"f4c43fc7d225",
-"2027-01-01"
+"d1b2bdf51a91",
+"2027-01-02"
 ],
 "learn/jee/circle/two-circles-and-common-tangents": [
-"9b26f1a7eb95",
-"2027-01-01"
+"aaf3d8e6b907",
+"2027-01-02"
 ],
 "learn/jee/conic-sections": [
-"997fd0fe4845",
-"2027-01-01"
+"55e5fc7d45c5",
+"2027-01-02"
 ],
 "learn/jee/conic-sections/area-and-maximum-minimum": [
-"eae73255d592",
-"2027-01-01"
+"66014ef9158b",
+"2027-01-02"
 ],
 "learn/jee/conic-sections/common-tangents": [
-"c4b7bbf7bc23",
-"2027-01-01"
+"06480b80f7a4",
+"2027-01-02"
 ],
 "learn/jee/conic-sections/ellipse-chords": [
-"cdfb21ed6a5d",
-"2027-01-01"
+"579ecfc4f868",
+"2027-01-02"
 ],
 "learn/jee/conic-sections/ellipse-eccentricity-and-foci": [
-"56af55cd1df7",
-"2027-01-01"
+"c11d72f66ff3",
+"2027-01-02"
 ],
 "learn/jee/conic-sections/ellipse-focal-distances": [
-"cea1a6e30bd1",
-"2027-01-01"
+"531561ea1bec",
+"2027-01-02"
 ],
 "learn/jee/conic-sections/ellipse-tangents-and-normals": [
-"abe264d4dbbf",
-"2027-01-01"
+"cc0b4629cf72",
+"2027-01-02"
 ],
 "learn/jee/conic-sections/hyperbola-chords": [
-"c8ef0925e845",
-"2027-01-01"
+"a84624c6f3bb",
+"2027-01-02"
 ],
 "learn/jee/conic-sections/hyperbola-eccentricity-and-foci": [
-"78b9b92c36a2",
-"2027-01-01"
+"e091bec2a2a6",
+"2027-01-02"
 ],
 "learn/jee/conic-sections/hyperbola-tangents-and-asymptotes": [
-"3de8fdcca689",
-"2027-01-01"
+"1aee038738a7",
+"2027-01-02"
 ],
 "learn/jee/conic-sections/locus-problems-on-conics": [
-"b2d51c53969c",
-"2027-01-01"
+"43313b6faa51",
+"2027-01-02"
 ],
 "learn/jee/conic-sections/parabola-chords": [
-"6bc3649a9ce6",
-"2027-01-01"
+"6adbe2a12a2f",
+"2027-01-02"
 ],
 "learn/jee/conic-sections/parabola-focal-chord": [
-"86145fbc8144",
-"2027-01-01"
+"961e6c7137fd",
+"2027-01-02"
 ],
 "learn/jee/conic-sections/parabola-normals": [
-"0b22c36f30f4",
-"2027-01-01"
+"f0ce4120d87a",
+"2027-01-02"
 ],
 "learn/jee/conic-sections/parabola-tangents": [
-"5439797cf37b",
-"2027-01-01"
+"e9e2515790da",
+"2027-01-02"
 ],
 "learn/jee/conic-sections/parabola-vertex-focus-and-directrix": [
-"8823643d5343",
-"2027-01-01"
+"a5c40482eed9",
+"2027-01-02"
 ],
 "learn/jee/conic-sections/simulations": [
-"4b9e9088053b",
-"2027-01-01"
+"5517d79debb6",
+"2027-01-02"
 ],
 "learn/jee/conic-sections/two-conics-together": [
-"9363563d2ac1",
-"2027-01-01"
+"c6d344c71b79",
+"2027-01-02"
 ],
 "learn/jee/straight-lines": [
-"67a6eed9e0d6",
-"2027-01-01"
+"4ff6dabfeb87",
+"2027-01-02"
 ],
 "learn/jee/straight-lines/angle-between-lines": [
-"6fb6d2ba72da",
-"2027-01-01"
+"cbfa1f4e344f",
+"2027-01-02"
 ],
 "learn/jee/straight-lines/centres-of-a-triangle": [
-"8809635707aa",
-"2027-01-01"
+"aa2b654e7abd",
+"2027-01-02"
 ],
 "learn/jee/straight-lines/concurrent-lines-and-angle-bisectors": [
-"2723753e4a97",
-"2027-01-01"
+"83f4193d65e3",
+"2027-01-02"
 ],
 "learn/jee/straight-lines/distance-from-a-line": [
-"d9ec7fed1bb3",
-"2027-01-01"
+"61e45628001f",
+"2027-01-02"
 ],
 "learn/jee/straight-lines/distance-section-formula-and-area": [
-"c43ff725f7fa",
-"2027-01-01"
+"569fcef94461",
+"2027-01-02"
 ],
 "learn/jee/straight-lines/foot-image-and-reflection": [
-"0d20ff64ca0b",
-"2027-01-01"
+"4d67364648a4",
+"2027-01-02"
 ],
 "learn/jee/straight-lines/forms-of-a-line": [
-"a7cccd66feec",
-"2027-01-01"
+"5d7852dc538f",
+"2027-01-02"
 ],
 "learn/jee/straight-lines/locus-of-a-point": [
-"78ae629bb240",
-"2027-01-01"
+"8fd1d2e86141",
+"2027-01-02"
 ],
 "learn/jee/straight-lines/parallel-and-perpendicular-lines": [
-"3bb04301a291",
-"2027-01-01"
+"4e2b8c5c6a96",
+"2027-01-02"
 ],
 "learn/jee/straight-lines/simulations": [
-"8b606fb42bd6",
-"2027-01-01"
+"aacf512944bf",
+"2027-01-02"
 ],
 "learn/jee/three-dimensional-geometry": [
-"f1e7afb79ded",
-"2027-01-01"
+"685abc7ce68f",
+"2027-01-02"
 ],
 "learn/jee/three-dimensional-geometry/angle-between-and-family-of-planes": [
-"381b3fa65473",
-"2027-01-01"
+"b1fc24e45149",
+"2027-01-02"
 ],
 "learn/jee/three-dimensional-geometry/area-in-space": [
-"8d2447a38a71",
-"2027-01-01"
+"c3a84b5d2689",
+"2027-01-02"
 ],
 "learn/jee/three-dimensional-geometry/direction-cosines-and-angle-between-lines": [
-"de8f5fc73b9e",
-"2027-01-01"
+"4f903956baa1",
+"2027-01-02"
 ],
 "learn/jee/three-dimensional-geometry/distance-and-section-formula": [
-"8c98458522b8",
-"2027-01-01"
+"8e9187790b61",
+"2027-01-02"
 ],
 "learn/jee/three-dimensional-geometry/distance-of-a-point-from-a-line": [
-"4528839bf20f",
-"2027-01-01"
+"988e79d02715",
+"2027-01-02"
 ],
 "learn/jee/three-dimensional-geometry/distance-of-a-point-from-a-plane": [
-"25b65819448b",
-"2027-01-01"
+"dfa25754f96a",
+"2027-01-02"
 ],
 "learn/jee/three-dimensional-geometry/equation-of-a-line": [
-"4f4ca8794f19",
-"2027-01-01"
+"9e7e72b32331",
+"2027-01-02"
 ],
 "learn/jee/three-dimensional-geometry/equation-of-a-plane": [
-"52ffa12f6763",
-"2027-01-01"
+"5c329bc3ff78",
+"2027-01-02"
 ],
 "learn/jee/three-dimensional-geometry/foot-and-image-in-a-line": [
-"ad97ffe7cc09",
-"2027-01-01"
+"ccf83e99a47f",
+"2027-01-02"
 ],
 "learn/jee/three-dimensional-geometry/foot-and-image-in-a-plane": [
-"4b942a4da1ce",
-"2027-01-01"
+"688012d4ebcb",
+"2027-01-02"
 ],
 "learn/jee/three-dimensional-geometry/intersecting-and-coplanar-lines": [
-"4c733890b5f9",
-"2027-01-01"
+"6c0da9174a18",
+"2027-01-02"
 ],
 "learn/jee/three-dimensional-geometry/line-and-plane": [
-"ba8952a776ce",
-"2027-01-01"
+"842cc9890ae8",
+"2027-01-02"
 ],
 "learn/jee/three-dimensional-geometry/shortest-distance-between-lines": [
-"db3dffa838ba",
-"2027-01-01"
+"a4a74cd00c53",
+"2027-01-02"
 ],
 "learn/jee/three-dimensional-geometry/simulations": [
-"85f09422577a",
-"2027-01-01"
+"ab1805908843",
+"2027-01-02"
 ],
 "learn/jee/three-dimensional-geometry/tetrahedron-cube-and-sphere": [
-"e34502d14559",
-"2027-01-01"
+"6222ca8c438c",
+"2027-01-02"
 ],
 "learn/ncert": [
 "bb065cc03cf4",
 "2027-01-01"
 ],
 "learn/ncert/vector-algebra": [
-"4cd9a113f9cd",
-"2027-01-01"
+"35c0b3c72019",
+"2027-01-02"
 ],
 "learn/ncert/vector-algebra/addition-components-and-multiplication-by-a-scalar": [
-"2936c3fb007e",
-"2027-01-01"
+"6e6e0f5bd05d",
+"2027-01-02"
 ],
 "learn/ncert/vector-algebra/basic-concepts-types-and-direction-cosines-of-a-vector": [
-"140b5207c1cf",
-"2027-01-01"
+"a6b75fca3659",
+"2027-01-02"
 ],
 "learn/ncert/vector-algebra/scalar-and-vector-triple-products": [
-"cd2bb7aa6e06",
-"2027-01-01"
+"99baa4c0e219",
+"2027-01-02"
 ],
 "learn/ncert/vector-algebra/scalar-dot-product-and-projection": [
-"db3bca8f08f1",
-"2027-01-01"
+"09adae9629cc",
+"2027-01-02"
 ],
 "learn/ncert/vector-algebra/section-formula": [
-"3d82a827ebaa",
-"2027-01-01"
+"7a4deea4b578",
+"2027-01-02"
 ],
 "learn/ncert/vector-algebra/simulations": [
-"db34d5ec8440",
-"2027-01-01"
+"a611bfa4d4cd",
+"2027-01-02"
 ],
 "learn/ncert/vector-algebra/vector-cross-product": [
-"57a7c10913ba",
-"2027-01-01"
+"a45d29d670e7",
+"2027-01-02"
 ],
 "marking-scheme": [
 "881d17d15f95",

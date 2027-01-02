@@ -78,7 +78,13 @@
     if (window.ResizeObserver) new ResizeObserver(function () { if (Math.round(fig.clientWidth) !== W) draw(); }).observe(fig);
     if (window.IntersectionObserver) { want = el.hasAttribute('data-auto') && !still; seen = false; new IntersectionObserver(function (e) { seen = e[0].isIntersecting; if (seen && want) { want = false; start(); } }, { threshold: .35 }).observe(fig); }
   }
-  function all() { document.querySelectorAll('.sim[data-sim]').forEach(function (el) { try { make(el); } catch (e) { console.error(e); } }); }
+  function all() { document.querySelectorAll('.sim[data-sim]').forEach(function (el) {
+    function go() { try { make(el); } catch (e) { console.error(e); } }
+    if (el.tagName !== 'DETAILS') return go();   /* closed until it is opened (owner's order, 2 Jan 2027): drawn only then */
+    if (!el._w) { el._w = 1; el.addEventListener('toggle', function () { if (el.open) go(); }); }
+    if (el.id && '#' + el.id === location.hash) { el.open = true; el.scrollIntoView(); } if (el.open) go();
+  }); }
   window.AvantiSim = { add: function (n, d) { S[n] = d; }, num: num, all: all, names: S };
   if (document.readyState === 'complete') setTimeout(all, 0); else window.addEventListener('load', all);
+  window.addEventListener('hashchange', all);
 })();

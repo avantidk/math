@@ -7,7 +7,7 @@ MARK = '/* ===== DARK, made by .github/scripts/dark_css.py: never edit below thi
 H = 'html[data-theme="dark"]'
 VARS = {}
 NAMED = {'white': '#ffffff', 'black': '#000000', 'red': '#ff0000'}
-COL = re.compile(r'#[0-9a-fA-F]{3,8}\b|rgba?\([^)]*\)|var\(--[\w-]+\)|\b(?:white|black|red)\b')
+COL = re.compile(r'#[0-9a-fA-F]{3,8}\b|rgba?\([^)]*\)|var\(--(?![ckl]\))[\w-]+\)|\b(?:white|black|red)\b')
 def rgb(c):
     c = c.strip()
     if c.startswith('var('):
@@ -114,7 +114,9 @@ H body,H .site{background-color:#0c1322}
 H .pq-sheet,H .pq-a4{background:#fff;color:#111;color-scheme:light}
 H .qp-fig,H .ln-fig img,H .qp-q img,H .qp-s img,H .qp-opt img,H .fpt img.fig{background:#fff;border-radius:8px;padding:6px;box-sizing:border-box}
 H .clock{background-image:linear-gradient(180deg,#0c1322,#12235a 60%,#0c1322)}
-H .pg .mbox-g a:nth-child(n+4){color:#dbe4fa;border:1px solid #33446b}H .pg .mbox-g a:nth-child(-n+3) small{color:#4a3a05}H .pg .mbox-g a:nth-child(n+4):hover{background-color:#1d2945}
+H .mbox-g a small{color:#4a3a05}
+H .c1{--c:#3f68dd;--k:#17234a;--l:#33488c}H .c2{--c:#1f8a57;--k:#12302a;--l:#2a5c49}H .c3{--c:#b06a10;--k:#33280f;--l:#6a5222}H .c4{--c:#7d4bc6;--k:#271d42;--l:#4f3c82}H .c5{--c:#c92d6b;--k:#3a1a2c;--l:#6e3352}H .ln-ph h3 small{color:#cfd8ed}
+H .ln-abf,H .ln-cont .ln-lc>.ln-th{background-color:#fff}
 H .know-g,H .know-g b{color:#0c1a3d}H .know-g span{color:#4a3a0c}H .know-g .know-btn{background-color:#0c1a3d}
 H .sim-f{background-color:#fff}
 H .sh-logo img,H .lm-logo{content:url(/img/ankit-logo-dark-sm.png)}

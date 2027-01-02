@@ -1,3 +1,4 @@
+cover: l7a
 about:
 The parabola, the ellipse and the hyperbola have one definition: the distance from a fixed point (the focus) is \(e\) times the distance from a fixed line (the directrix). Only the value of \(e\) makes the difference.
 So this long chapter is really one story told three times. Learn the parabola with care. For the ellipse and the hyperbola the same questions come back (focus, chord, tangent, normal), and most formulas change only in a sign.
