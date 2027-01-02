@@ -11553,5 +11553,687 @@
 }
 ]
 }
+},
+"JAM9": {
+"1": {
+"pyq": [
+{
+"l": "L1",
+"i": "JAM2025MA-Q09",
+"p": 1
+},
+{
+"l": "L1",
+"i": "JAM2024MA-Q08",
+"p": 1
+},
+{
+"l": "L1",
+"s": "CUET-PG, 5 June 2023 Shift 1",
+"q": "Which one of the following is **wrong**?",
+"o": "The set \\(\\mathbb{Z}\\) of integers forms a group with respect to the usual addition of integers. ;; Let \\(G\\) be the set \\(\\{1,-1\\}\\). Then it forms a group under multiplication. ;; The set of all non-zero complex numbers forms a group under multiplication. ;; The set \\(\\mathbb{Q}\\) of rational numbers forms a group with respect to the usual multiplication of rational numbers.",
+"a": "D",
+"h": "Look for an element without an inverse.",
+"p": 1
+},
+{
+"l": "L1",
+"s": "CUET-PG, 5 June 2023 Shift 1",
+"q": "If the matrices \\(\\begin{pmatrix}1&0\\\\0&0\\end{pmatrix},\\begin{pmatrix}-1&0\\\\0&0\\end{pmatrix},\\begin{pmatrix}i&0\\\\0&0\\end{pmatrix}\\) and \\(\\begin{pmatrix}-i&0\\\\0&0\\end{pmatrix}\\) form a group with respect to matrix multiplication, then which one of the following statements about the group thus formed is correct?",
+"o": "The group has no element of order 4. ;; The group has an element of order 3. ;; The group is non-abelian. ;; \\(\\begin{pmatrix}-1&0\\\\0&0\\end{pmatrix}\\) is its own inverse.",
+"a": "D",
+"h": "Only the first entry matters, so calculate with \\(1,-1,i,-i\\). The identity is the first matrix.",
+"p": 2
+},
+{
+"l": "L1",
+"q": "Find the identity of the group \\(\\{5,15,25,35\\}\\) with multiplication modulo \\(40\\).",
+"a": "\\(25\\)",
+"h": "Try which element leaves \\(5\\) unchanged modulo \\(40\\).",
+"p": 2
+},
+{
+"l": "L1",
+"q": "On \\(\\mathbb{Q}^+\\) define \\(a*b=\\dfrac{ab}3\\). Find the inverse of \\(6\\).",
+"a": "\\(\\dfrac32\\)",
+"h": "First find the identity from \\(a*e=a\\).",
+"p": 2
+},
+{
+"l": "L1",
+"q": "Find the inverse of \\(7\\) in \\(U(15)\\).",
+"a": "\\(13\\)",
+"h": "Solve \\(7x\\equiv1\\) modulo \\(15\\).",
+"p": 2
+},
+{
+"l": "L1",
+"q": "Find the number of elements of the group \\(U(36)\\).",
+"a": "\\(12\\)",
+"h": "\\(\\varphi(36)=36\\left(1-\\frac12\\right)\\left(1-\\frac13\\right)\\).",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JAM2025MA-Q59",
+"p": 2
+},
+{
+"l": "L2",
+"s": "CUET-PG, 5 June 2023 Shift 1",
+"q": "In a group \\(G\\), if \\(a^5=e\\) and \\(aba^{-1}=b^2\\) for \\(a,b\\in G\\), \\(b\\ne e\\), then \\(o(b)\\) is equal to",
+"o": "\\(30\\) ;; \\(32\\) ;; \\(31\\) ;; \\(25\\)",
+"a": "C",
+"h": "Conjugate again and again: \\(a^kba^{-k}=b^{2^k}\\). Put \\(k=5\\).",
+"p": 3
+},
+{
+"l": "L2",
+"q": "How many elements of \\(D_{10}\\), the symmetry group of a regular polygon with 10 sides, have order \\(2\\)?",
+"a": "\\(11\\)",
+"h": "All reflections, and the half turn.",
+"p": 3
+},
+{
+"l": "L2",
+"q": "Find the number of elements of order \\(2\\) in \\(\\mathbb{Z}_2\\times\\mathbb{Z}_4\\times\\mathbb{Z}_6\\).",
+"a": "\\(7\\)",
+"h": "Count the solutions of \\(2x=0\\) in each factor and multiply.",
+"p": 3
+},
+{
+"l": "L2",
+"q": "Find the order of the matrix \\(\\begin{pmatrix}0&-1\\\\1&1\\end{pmatrix}\\) in \\(GL_2(\\mathbb{R})\\).",
+"a": "\\(6\\)",
+"h": "Its square is \\(A-I\\). Find \\(A^3\\).",
+"p": 3
+},
+{
+"l": "L2",
+"q": "In a group, \\(o(a)=5\\) and \\(a^3b=ba^3\\). Is it always true that \\(ab=ba\\)?",
+"a": "Yes",
+"h": "Write \\(a\\) as a power of \\(a^3\\).",
+"p": 3
+},
+{
+"l": "L2",
+"q": "Find the number of elements of order \\(3\\) in \\(\\mathbb{Z}_3\\times\\mathbb{Z}_9\\).",
+"a": "\\(8\\)",
+"h": "\\(3x=0\\) has \\(3\\) solutions in each factor.",
+"p": 3
+},
+{
+"l": "L2",
+"q": "How many elements \\(x\\) of \\(D_6\\) satisfy \\(x^3=e\\)?",
+"a": "\\(3\\)",
+"h": "Reflections have order \\(2\\), so only rotations can help.",
+"p": 3
+},
+{
+"l": "L3",
+"q": "In a group, \\(a^2=e\\), \\(b^3=e\\) and \\(ab=b^2a\\), with \\(a\\ne e\\), \\(b\\ne e\\). Find the order of \\(ab\\).",
+"a": "\\(2\\)",
+"h": "In \\((ab)(ab)\\) write the first \\(ab\\) as \\(b^2a\\).",
+"p": 3
+}
+],
+"np": []
+},
+"2": {
+"pyq": [
+{
+"l": "L1",
+"i": "JAM2023MA-Q01",
+"p": 1
+},
+{
+"l": "L1",
+"s": "CUET-PG, 21 March 2024 Shift 2",
+"q": "The number of generators of the additive group \\(\\mathbb{Z}_{36}\\) is",
+"o": "\\(6\\) ;; \\(12\\) ;; \\(18\\) ;; \\(36\\)",
+"a": "B",
+"h": "Count the numbers below \\(36\\) that have no common factor with \\(36\\).",
+"p": 1
+},
+{
+"l": "L1",
+"s": "CUET-PG, 30 June 2023 Shift 3",
+"q": "The order of \\(16\\) in \\((\\mathbb{Z}_{24},+_{24})\\) is",
+"o": "\\(2\\) ;; \\(3\\) ;; \\(4\\) ;; \\(6\\)",
+"a": "B",
+"h": "\\(o(k)=\\dfrac n{\\gcd(n,k)}\\).",
+"p": 1
+},
+{
+"l": "L1",
+"s": "CUET-PG, 5 June 2023 Shift 1",
+"q": "Which one of the following is a cyclic group?",
+"o": "The set of non-zero square matrices of order \\(2\\times2\\) over \\(\\mathbb{R}\\) under matrix multiplication ;; The group of roots (real or complex) of the equation \\(x^n-1=0\\), where \\(n\\) is a natural number ;; The group \\(\\mathbb{Q}\\setminus\\{0\\}\\) of non-zero rationals under multiplication ;; The group \\(\\mathbb{Q}\\) of rationals under addition",
+"a": "B",
+"h": "Which set is \\(\\langle a\\rangle \\) for one element \\(a\\)? The first one is not even a group.",
+"p": 1
+},
+{
+"l": "L1",
+"s": "CUET-PG, 30 June 2023 Shift 3",
+"q": "Given below are two statements. **Statement I:** Every cyclic group is abelian. **Statement II:** \\((\\mathbb{Z},+)\\) is a cyclic group with \\(1\\) and \\(-1\\) as the only generators. Choose the correct answer.",
+"o": "Both statements are correct. ;; Both statements are incorrect. ;; Statement I is correct but Statement II is incorrect. ;; Statement I is incorrect but Statement II is correct.",
+"a": "A",
+"h": "\\(a^ia^j=a^{i+j}\\). Which \\(m\\) satisfy \\(1\\in\\langle m\\rangle \\)?",
+"p": 2
+},
+{
+"l": "L1",
+"q": "How many subgroups has a cyclic group of order \\(100\\)?",
+"a": "\\(9\\)",
+"h": "One for each divisor of \\(100\\).",
+"p": 2
+},
+{
+"l": "L1",
+"q": "Find all generators of the subgroup of order \\(8\\) of \\(\\mathbb{Z}_{24}\\).",
+"a": "\\(3,9,15,21\\)",
+"h": "The subgroup is \\(\\langle 3\\rangle \\). Its generators are \\(3k\\) with \\(k\\) odd.",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JAM2024MA-Q40",
+"m": 1,
+"p": 2
+},
+{
+"l": "L2",
+"s": "CUET-PG, 21 March 2024 Shift 2",
+"q": "Which of the following are true? (1) Let \\(G=\\langle a\\rangle \\) be a cyclic group of order \\(n\\). Then \\(G=\\langle a^k\\rangle \\) if and only if \\(\\gcd(k,n)=1\\). (2) Let \\(a\\) be an element of order \\(n\\) in a group \\(G\\). If \\(a^k=e\\), then \\(n\\) divides \\(k\\). (3) The centre of a group \\(G\\) may not be a subgroup of \\(G\\). (4) For each \\(a\\) in a group \\(G\\), the centraliser of \\(a\\) is a subgroup of \\(G\\).",
+"o": "(1), (2) and (4) only ;; (1), (2) and (3) only ;; (1), (2), (3) and (4) ;; (2), (3) and (4) only",
+"a": "A",
+"h": "Check whether the centre is closed and holds the inverses.",
+"p": 3
+},
+{
+"l": "L2",
+"q": "In \\(\\mathbb{Z}\\), write \\(\\langle 12\\rangle \\cap\\langle 18\\rangle \\) and \\(\\langle 12\\rangle +\\langle 18\\rangle \\) with one generator each.",
+"a": "\\(\\langle 36\\rangle \\) and \\(\\langle 6\\rangle \\)",
+"h": "lcm and gcd.",
+"p": 3
+},
+{
+"l": "L2",
+"q": "Let \\(o(a)=24\\). Find a generator of \\(\\langle a^{21}\\rangle \\cap\\langle a^{10}\\rangle \\).",
+"a": "\\(a^{6}\\)",
+"h": "Reduce first: \\(\\langle a^{21}\\rangle =\\langle a^3\\rangle \\) and \\(\\langle a^{10}\\rangle =\\langle a^2\\rangle \\).",
+"p": 3
+},
+{
+"l": "L2",
+"q": "How many elements of \\(\\mathbb{Z}_{10}\\times\\mathbb{Z}_{25}\\) have order \\(5\\)?",
+"a": "\\(24\\)",
+"h": "\\(5x=0\\) has \\(5\\) solutions in each factor.",
+"p": 3
+},
+{
+"l": "L2",
+"q": "A cyclic group has exactly \\(3\\) subgroups: itself, \\(\\{e\\}\\) and one of order \\(7\\). Find the order of the group.",
+"a": "\\(49\\)",
+"h": "The order has exactly three divisors.",
+"p": 3
+},
+{
+"l": "L2",
+"q": "Find the number of solutions of \\(x^{15}=e\\) in a cyclic group of order \\(100\\).",
+"a": "\\(5\\)",
+"h": "\\(x^m=e\\) has \\(\\gcd(m,n)\\) solutions.",
+"p": 3
+},
+{
+"l": "L2",
+"q": "For how many \\(n\\) with \\(2\\le n\\le12\\) is \\(U(n)\\) **not** cyclic?",
+"a": "\\(2\\)",
+"h": "Use the list \\(2,4,p^k,2p^k\\).",
+"p": 3
+},
+{
+"l": "L3",
+"q": "How many cyclic subgroups of order \\(10\\) has \\(\\mathbb{Z}_{100}\\times\\mathbb{Z}_{25}\\)?",
+"a": "\\(6\\)",
+"h": "Count the elements of order \\(10\\) and divide by \\(\\varphi(10)\\).",
+"p": 3
+}
+],
+"np": []
+},
+"3": {
+"pyq": [
+{
+"l": "L1",
+"i": "JAM2023MA-Q45",
+"p": 1
+},
+{
+"l": "L1",
+"i": "JAM2021MA-Q41",
+"p": 1
+},
+{
+"l": "L1",
+"s": "CUET-PG, 30 June 2023 Shift 3",
+"q": "The order of the permutation \\(\\begin{pmatrix}1&2&3&4&5&6&7&8&9\\\\2&4&6&1&7&3&8&9&5\\end{pmatrix}\\) is",
+"o": "\\(4\\) ;; \\(8\\) ;; \\(12\\) ;; \\(6\\)",
+"a": "C",
+"h": "Write it as a product of disjoint cycles first.",
+"p": 1
+},
+{
+"l": "L1",
+"s": "CUET-PG, 21 March 2024 Shift 2",
+"q": "Which of the following are correct? (1) Every permutation of a finite set can be written as a cycle or as a product of disjoint cycles. (2) The order of a permutation of a finite set is the greatest common divisor of the lengths of the cycles. (3) Every permutation in \\(S_n\\), \\(n>1\\), is a product of \\(2\\)-cycles.",
+"o": "(1) and (2) only ;; (2) only ;; (1) and (3) only ;; (1), (2) and (3)",
+"a": "C",
+"h": "One statement says gcd. What should it say?",
+"p": 1
+},
+{
+"l": "L1",
+"q": "Find the sign of \\((1\\ 2\\ 3)(4\\ 5\\ 6\\ 7)(8\\ 9)\\).",
+"a": "Even",
+"h": "Count the cycles of even length.",
+"p": 1
+},
+{
+"l": "L2",
+"i": "JAM2025MA-Q52",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JAM2025MA-Q13",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JAM2022MA-Q58",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JAM2021MA-Q20",
+"p": 3
+},
+{
+"l": "L2",
+"q": "Find the number of elements of order \\(5\\) in \\(A_5\\).",
+"a": "\\(24\\)",
+"h": "Are the cycles of length \\(5\\) even?",
+"p": 3
+},
+{
+"l": "L2",
+"q": "Find the number of elements of order \\(2\\) in \\(A_6\\).",
+"a": "\\(45\\)",
+"h": "Only the type \\(2+2\\) is even.",
+"p": 3
+},
+{
+"l": "L2",
+"q": "Let \\(\\sigma=(1\\ 2\\ 3\\ 4\\ 5\\ 6)\\). Write \\(\\sigma^2\\) as a product of disjoint cycles.",
+"a": "\\((1\\ 3\\ 5)(2\\ 4\\ 6)\\)",
+"h": "Jump two places forward.",
+"p": 3
+},
+{
+"l": "L2",
+"q": "Find the least \\(n\\) for which \\(S_n\\) has an element of order \\(30\\).",
+"a": "\\(10\\)",
+"h": "\\(30=2\\cdot3\\cdot5\\).",
+"p": 3
+},
+{
+"l": "L2",
+"q": "Find the smallest positive \\(m\\) with \\(\\sigma^m=e\\) for all \\(\\sigma\\in S_6\\).",
+"a": "\\(60\\)",
+"h": "lcm of all orders \\(1,\\dots,6\\).",
+"p": 3
+},
+{
+"l": "L3",
+"q": "Find the number of elements of order \\(6\\) in \\(S_5\\) that commute with \\((1\\ 2\\ 3)\\).",
+"a": "\\(2\\)",
+"h": "An element of order \\(6\\) in \\(S_5\\) has the type \\(3+2\\).",
+"p": 3
+},
+{
+"l": "L3",
+"q": "How many \\(\\tau\\in S_4\\) satisfy \\(\\tau^2=(1\\ 2)(3\\ 4)\\)?",
+"a": "\\(2\\)",
+"h": "Only a cycle of length \\(4\\) has such a square. Which ones carry \\(1\\) to \\(2\\) in two steps?",
+"p": 3
+}
+],
+"np": []
+},
+"4": {
+"pyq": [
+{
+"l": "L1",
+"s": "CUET-PG, 5 June 2023 Shift 1",
+"q": "Which one of the following statements is **wrong**?",
+"o": "The centre of a group \\(G\\) is a subgroup of \\(G\\). ;; The union of two subgroups is always a subgroup. ;; If \\(G\\) is a finite group and \\(H\\) is a subgroup of \\(G\\), then \\(o(H)\\) divides \\(o(G)\\). ;; \\(HK\\) is a subgroup of \\(G\\) if and only if \\(HK=KH\\).",
+"a": "B",
+"h": "Take \\(2\\mathbb{Z}\\) and \\(3\\mathbb{Z}\\) in \\(\\mathbb{Z}\\).",
+"p": 1
+},
+{
+"l": "L1",
+"s": "CUET-PG, 30 June 2023 Shift 3",
+"q": "Given below are two statements. **Statement I:** Let \\(G\\) be a finite group and \\(H\\) a subgroup of \\(G\\). Then \\(|H|\\) divides \\(|G|\\). **Statement II:** Let \\(a\\) be an element of a finite group \\(G\\). Then \\(o(a)\\) divides \\(|G|\\). Choose the correct answer.",
+"o": "Both statements are true. ;; Both statements are false. ;; Statement I is true but Statement II is false. ;; Statement I is false but Statement II is true.",
+"a": "A",
+"h": "The second statement is the first one for \\(H=\\langle a\\rangle \\).",
+"p": 1
+},
+{
+"l": "L1",
+"q": "A group \\(G\\) has subgroups of order \\(4\\) and \\(10\\), and \\(|G|<50\\). Find all possible values of \\(|G|\\).",
+"a": "\\(20\\), \\(40\\)",
+"h": "\\(|G|\\) is a common multiple of \\(4\\) and \\(10\\).",
+"p": 1
+},
+{
+"l": "L1",
+"q": "Find the index of the subgroup \\(\\langle 15\\rangle \\) in \\(\\mathbb{Z}_{24}\\).",
+"a": "\\(3\\)",
+"h": "\\(\\langle 15\\rangle =\\langle \\gcd(15,24)\\rangle \\).",
+"p": 1
+},
+{
+"l": "L1",
+"q": "Find the remainder when \\(3^{50}\\) is divided by \\(7\\).",
+"a": "\\(2\\)",
+"h": "Fermat: \\(3^6\\equiv1\\) modulo \\(7\\).",
+"p": 2
+},
+{
+"l": "L2",
+"s": "CUET-PG, 21 March 2024 Shift 2",
+"q": "Which of the following statements is **not** correct?",
+"o": "There is a one-to-one correspondence between any two right cosets of a subgroup \\(H\\) in a group \\(G\\). ;; If \\(H,K\\) are subgroups of \\(G\\), then \\(HK\\) is a subgroup of \\(G\\) if and only if \\(HK=KH\\). ;; If \\(H,K\\) are subgroups of an abelian group \\(G\\), then \\(HK\\) is a subgroup of \\(G\\). ;; If \\(H,K\\) are subgroups of \\(G\\), then \\(H\\cap K\\) may or may not be a subgroup of \\(G\\).",
+"a": "D",
+"h": "One of them is about the intersection.",
+"p": 2
+},
+{
+"l": "L2",
+"q": "\\(H\\) and \\(K\\) are subgroups of \\(G\\) with \\(|H|=12\\) and \\(|K|=35\\). Find \\(|H\\cap K|\\).",
+"a": "\\(1\\)",
+"h": "It divides both orders.",
+"p": 2
+},
+{
+"l": "L2",
+"q": "\\(|G|=36\\), \\(H,K\\le G\\) with \\(|H|=12\\) and \\(|K|=18\\). Find the smallest possible value of \\(|H\\cap K|\\).",
+"a": "\\(6\\)",
+"h": "\\(|HK|\\le36\\).",
+"p": 2
+},
+{
+"l": "L2",
+"q": "A group has exactly \\(24\\) elements of order \\(5\\). How many subgroups of order \\(5\\) has it?",
+"a": "\\(6\\)",
+"h": "Each one has \\(4\\) elements of order \\(5\\).",
+"p": 2
+},
+{
+"l": "L2",
+"q": "Find the number of subgroups of order \\(2\\) of \\(D_6\\).",
+"a": "\\(7\\)",
+"h": "Count the elements of order \\(2\\).",
+"p": 2
+},
+{
+"l": "L2",
+"q": "\\(K\\le H\\le G\\), \\(|K|=6\\), \\([G:H]=4\\) and \\(|G|=120\\). Find \\([H:K]\\).",
+"a": "\\(5\\)",
+"h": "Find \\(|H|\\) first.",
+"p": 3
+},
+{
+"l": "L2",
+"q": "A non-abelian group has order \\(10\\). How many elements of order \\(2\\) has it?",
+"a": "\\(5\\)",
+"h": "There is only one subgroup of order \\(5\\). No element has order \\(10\\).",
+"p": 3
+},
+{
+"l": "L3",
+"i": "JAM2023MA-Q32",
+"m": 1,
+"p": 3
+},
+{
+"l": "L3",
+"q": "\\(G\\) is a group of order \\(55\\) that is not cyclic. How many elements of order \\(5\\) has it?",
+"a": "\\(44\\)",
+"h": "\\(11^2>55\\), so there is only one subgroup of order \\(11\\). Which order have the elements outside it?",
+"p": 3
+},
+{
+"l": "L3",
+"q": "How many subgroups has the group \\(\\mathbb{Z}_2\\times\\mathbb{Z}_2\\times\\mathbb{Z}_2\\)?",
+"a": "\\(16\\)",
+"h": "One of order \\(1\\), one of order \\(8\\). Count those of order \\(2\\) and of order \\(4\\).",
+"p": 3
+}
+],
+"np": []
+},
+"5": {
+"pyq": [
+{
+"l": "L1",
+"q": "Find the order of the quotient group \\(\\mathbb{Z}_{60}/\\langle 15\\rangle \\).",
+"a": "\\(15\\)",
+"h": "\\(|\\langle 15\\rangle |=4\\).",
+"p": 1
+},
+{
+"l": "L1",
+"q": "Find the order of \\(5+\\langle 6\\rangle \\) in \\(\\mathbb{Z}_{18}/\\langle 6\\rangle \\).",
+"a": "\\(6\\)",
+"h": "The smallest \\(k\\) with \\(6\\mid5k\\).",
+"p": 1
+},
+{
+"l": "L1",
+"q": "\\(G\\) is a non-abelian group of order \\(125\\). Find \\(|Z(G)|\\).",
+"a": "\\(5\\)",
+"h": "It is a non-abelian group of order \\(p^3\\).",
+"p": 1
+},
+{
+"l": "L2",
+"i": "JAM2024MA-Q36",
+"m": 1,
+"p": 1
+},
+{
+"l": "L2",
+"i": "JAM2021MA-Q36",
+"m": 1,
+"p": 1
+},
+{
+"l": "L2",
+"i": "JAM2021MA-Q14",
+"p": 2
+},
+{
+"l": "L2",
+"q": "Find the order of the coset of \\((1,1)\\) in \\((\\mathbb{Z}_4\\times\\mathbb{Z}_6)/\\langle (2,3)\\rangle \\).",
+"a": "\\(12\\)",
+"h": "\\(k(1,1)\\) must be \\((0,0)\\) or \\((2,3)\\). Can \\(k\\) be even and odd?",
+"p": 2
+},
+{
+"l": "L2",
+"q": "Find the order of \\(\\dfrac{9}{24}+\\mathbb{Z}\\) in \\(\\mathbb{Q}/\\mathbb{Z}\\).",
+"a": "\\(8\\)",
+"h": "Reduce the fraction first.",
+"p": 2
+},
+{
+"l": "L2",
+"q": "How many elements of order \\(12\\) has \\(\\mathbb{Q}/\\mathbb{Z}\\)?",
+"a": "\\(4\\)",
+"h": "They are the generators of the only subgroup of order \\(12\\).",
+"p": 2
+},
+{
+"l": "L2",
+"q": "How many normal subgroups has \\(S_5\\)?",
+"a": "\\(3\\)",
+"h": "\\(A_5\\) is simple.",
+"p": 2
+},
+{
+"l": "L2",
+"q": "How many elements has the conjugacy class of \\((1\\ 2\\ 3)\\) in \\(A_4\\)?",
+"a": "\\(4\\)",
+"h": "Find the centraliser of \\((1\\ 2\\ 3)\\) in \\(A_4\\).",
+"p": 2
+},
+{
+"l": "L2",
+"q": "\\(G\\) is non-abelian of order \\(21\\). Find \\(|Z(G)|\\).",
+"a": "\\(1\\)",
+"h": "For \\(|Z(G)|=3\\) or \\(7\\) the quotient \\(G/Z(G)\\) has prime order.",
+"p": 2
+},
+{
+"l": "L2",
+"q": "Find the number of normal subgroups of \\(D_4\\).",
+"a": "\\(6\\)",
+"h": "All three subgroups of order \\(4\\) are normal. Which subgroups of order \\(2\\) are?",
+"p": 2
+},
+{
+"l": "L2",
+"q": "\\(N\\trianglelefteq  G\\), \\([G:N]=10\\) and \\(x\\in G\\) with \\(o(x)=21\\). Is \\(x\\in N\\)?",
+"a": "Yes",
+"h": "\\(o(xN)\\) divides \\(21\\) and \\(10\\).",
+"p": 2
+},
+{
+"l": "L3",
+"q": "\\(G\\) has order \\(30\\) and a normal subgroup \\(N\\) of order \\(5\\). \\(H\\) is a subgroup of order \\(3\\). Find \\(|HN|\\). Is \\(HN\\) normal in \\(G\\)?",
+"a": "\\(15\\); Yes",
+"h": "\\(HN\\) is a subgroup because \\(N\\) is normal. Look at its index.",
+"p": 2
+},
+{
+"l": "L3",
+"q": "How many conjugacy classes has a non-abelian group of order \\(27\\)?",
+"a": "\\(11\\)",
+"h": "\\(|Z(G)|=3\\). All the other classes have \\(3\\) elements.",
+"p": 2
+}
+],
+"np": []
+},
+"6": {
+"pyq": [
+{
+"l": "L1",
+"i": "JAM2026MA-Q47",
+"p": 1
+},
+{
+"l": "L1",
+"i": "JAM2020MA-Q50",
+"p": 1
+},
+{
+"l": "L1",
+"s": "CUET-PG, 30 June 2023 Shift 3",
+"q": "Let \\(f:\\mathbb{Z}\\to\\mathbb{Z}_2\\) be the homomorphism of groups defined by \\(f(a)=0\\) if \\(a\\) is even and \\(f(a)=1\\) if \\(a\\) is odd. Then \\(\\ker f\\) is",
+"o": "the set of all odd integers ;; the set of all even integers ;; the set of all natural numbers ;; the set of all real numbers",
+"a": "B",
+"h": "Which integers are mapped to the identity \\(0\\)?",
+"p": 1
+},
+{
+"l": "L1",
+"q": "Find the number of homomorphisms from \\(\\mathbb{Z}_{12}\\) to \\(\\mathbb{Z}_{30}\\).",
+"a": "\\(6\\)",
+"h": "\\(\\gcd(m,n)\\).",
+"p": 1
+},
+{
+"l": "L1",
+"q": "Find the number of onto homomorphisms from \\(\\mathbb{Z}_{24}\\) to \\(\\mathbb{Z}_8\\).",
+"a": "\\(4\\)",
+"h": "\\(\\varphi(8)\\), because \\(8\\mid24\\).",
+"p": 1
+},
+{
+"l": "L2",
+"i": "JAM2026MA-Q27",
+"p": 1
+},
+{
+"l": "L2",
+"i": "JAM2024MA-Q33",
+"m": 1,
+"p": 2
+},
+{
+"l": "L2",
+"i": "JAM2023MA-Q29",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JAM2022MA-Q24",
+"p": 2
+},
+{
+"l": "L2",
+"i": "JAM2021MA-Q24",
+"p": 2
+},
+{
+"l": "L2",
+"q": "How many abelian groups of order \\(360\\) are there up to isomorphism?",
+"a": "\\(6\\)",
+"h": "\\(360=2^3\\cdot3^2\\cdot5\\).",
+"p": 2
+},
+{
+"l": "L2",
+"q": "Find \\(|\\operatorname{Aut}(\\mathbb{Z}_{24})|\\).",
+"a": "\\(8\\)",
+"h": "\\(\\varphi(24)\\).",
+"p": 3
+},
+{
+"l": "L3",
+"i": "NET20260717S2-088",
+"m": 1,
+"p": 3
+},
+{
+"l": "L3",
+"i": "JAM2025MA-Q23",
+"p": 3
+},
+{
+"l": "L3",
+"i": "JAM2022MA-Q37",
+"m": 1,
+"p": 3
+}
+],
+"np": []
+}
 }
 }

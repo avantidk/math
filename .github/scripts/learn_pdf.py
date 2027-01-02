@@ -97,7 +97,7 @@ def page(x):
     pages, k, hs = x['html']; lv = ', '.join(f'{v} {w}' for v, w in zip(x['levels'], ('easy', 'medium', 'a bit tough')) if v); t = 'Practice questions (Non-PYQs)' if np else x.get('past', 'Past questions, mainly JEE Main and JEE Advanced')
     top = (f'<header class="tt"><small>{escape(x["chapter"])} &middot; {"Non-PYQs DPP" if np else "PYQs DPP"} &middot; Lecture {x["no"]} &middot; {t}</small><h1>{escape(x["name"])}</h1><p>{len(k)} questions: {lv} &middot; Suggested time: {round(len(k) * 3 / 5) * 5} minutes &middot; Answer key{"" if np else " and hints"} on the last page</p></header>')
     o = [f'<section class="pgx">{top if n == 0 else ""}{q}{key(k) if np and n == len(pages) - 1 else ""}</section>' for n, q in enumerate(pages)]
-    if hs: o.append(f'<section class="pgx hk">{key(k)}<div class="dp-h"><h2>Hints</h2><ol>' + ''.join(f'<li><b>{n}.</b><span>{h}</span></li>' for n, h in hs) + '</ol></div><p class="dp-x">The name of the paper under a question opens its step-by-step solution on unkganit.com.</p></section>')
+    if hs: o.append(f'<section class="pgx hk">{key(k)}<div class="dp-h"><h2>Hints</h2><ol>' + ''.join(f'<li><b>{n}.</b><span>{h}</span></li>' for n, h in hs) + '</ol></div><p class="dp-x">' + ('The name of an IIT JAM, CSIR-NET or GATE paper under a question opens its step-by-step solution on unkganit.com.' if 'CUET-PG' in x.get('for', '') else 'The name of the paper under a question opens its step-by-step solution on unkganit.com.') + '</p></section>')
     return head + f'<main class="dp">{"".join(o)}</main>'
 def main():
     os.chdir(ROOT); P = json.load(open(f'{HERE}/learn/.prints.json', encoding='utf-8')); f = f'{HERE}/learn/pdf.json'; old = json.load(open(f)) if os.path.exists(f) else {}; new = {}; jobs = []

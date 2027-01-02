@@ -1928,11 +1928,43 @@
 "2027-01-02"
 ],
 "learn": [
-"6ece6d7c8d99",
+"b5713a3d6f18",
 "2027-01-02"
 ],
 "learn/iit-jam-cuet-pg": [
-"23c95a965c11",
+"f88fcc57178e",
+"2027-01-02"
+],
+"learn/iit-jam-cuet-pg/groups": [
+"442e2a9ad239",
+"2027-01-02"
+],
+"learn/iit-jam-cuet-pg/groups/cyclic-groups": [
+"7a0e120455f4",
+"2027-01-02"
+],
+"learn/iit-jam-cuet-pg/groups/group-homomorphisms": [
+"c192e90cd7dd",
+"2027-01-02"
+],
+"learn/iit-jam-cuet-pg/groups/groups-abelian-and-non-abelian": [
+"2234727cc808",
+"2027-01-02"
+],
+"learn/iit-jam-cuet-pg/groups/normal-subgroups-and-quotient-groups": [
+"1cbda58def18",
+"2027-01-02"
+],
+"learn/iit-jam-cuet-pg/groups/permutation-groups": [
+"d6e6be6b5462",
+"2027-01-02"
+],
+"learn/iit-jam-cuet-pg/groups/simulations": [
+"617e0f9ac478",
+"2027-01-02"
+],
+"learn/iit-jam-cuet-pg/groups/subgroups-and-lagrange-s-theorem-for-finite-groups": [
+"10e9c605f647",
 "2027-01-02"
 ],
 "learn/isc": [
@@ -2228,7 +2260,7 @@
 "2027-01-02"
 ],
 "learn/net-gate": [
-"a0f622acc474",
+"262eeb3dd423",
 "2027-01-02"
 ],
 "marking-scheme": [
@@ -8068,7 +8100,7 @@
 "2026-12-30"
 ],
 "q/let-be-surjective-group-homomorphism-from-an-abelian-following-statements-is-false-023e47": [
-"dc46597a9ba9",
+"4dbe3b11375a",
 "2027-01-02"
 ],
 "q/let-be-symmetric-matrix-such-that-and-the-determinant-matrix-of-order-then-equals-9c8ee8": [
@@ -8212,7 +8244,7 @@
 "2026-12-30"
 ],
 "q/let-be-the-power-set-of-let-the-binary-the-following-statements-is-true-5d3a68": [
-"bfe3f7569e74",
+"ede0f873ad11",
 "2027-01-02"
 ],
 "q/let-be-the-probability-density-function-pdf-of-the-following-statements-is-false-c2a816": [
@@ -8544,7 +8576,7 @@
 "2027-01-02"
 ],
 "q/let-denote-cyclic-group-having-elements-if-there-surjective-group-homomorphisms-is-552114": [
-"cfb218a7936f",
+"7d6f9edf5b32",
 "2027-01-02"
 ],
 "q/let-denote-the-area-of-the-region-in-the-and-then-is-equal-to-ba004a": [
@@ -14092,11 +14124,11 @@
 "2026-12-30"
 ],
 "q/which-one-of-the-following-statements-is-false-37831e": [
-"c0fdfccd4359",
+"7324a59a39b4",
 "2027-01-02"
 ],
 "q/which-one-of-the-following-statements-is-false-f48a97": [
-"777ddf313ca4",
+"ac107223d5fd",
 "2027-01-02"
 ],
 "q/which-one-of-the-following-statements-is-true-bd4826": [

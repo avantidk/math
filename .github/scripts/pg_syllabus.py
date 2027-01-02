@@ -87,12 +87,12 @@ CPG5 Linear Programming
 _c = _CPG.strip().split('\n')
 CPG = [{'c': n.split(' ', 1)[0], 'n': n.split(' ', 1)[1], 't': [[x.strip().lstrip('+ ')] for x in t.split('|')], 'own': t.strip()[0] == '+'} for n, t in zip(_c[::2], _c[1::2])]   # chapters of CUET-PG, in the order of exam-refs.json
 def learn_list(key):
-    """The chapters of a shared Learn link: [(name, who, note)]."""
+    """The chapters of a shared Learn link: [(name, which exam asks it, chapter code)]."""
     if key == 'iit-jam-cuet-pg':
         k = {c['c']: c for c in CPG}; out = []
-        for c in CPG: out.append((c['n'], 'CUET-PG only' if c['own'] else 'IIT JAM and CUET-PG'))
-        out.insert(6, (CH['JAM6']['name'] if 'JAM6' in CH else 'Basic Algebra', 'IIT JAM only')); return out
-    return [(c['name'], 'CSIR-NET and GATE' if len(c['in']) == 2 else f"{next(iter(c['in']))} only") for c in CHAPTERS if c['cls'] == 14]
+        for c in CPG: out.append((c['n'], 'CUET-PG only' if c['own'] else 'IIT JAM and CUET-PG', c['c']))
+        out.insert(6, (CH['JAM6']['name'] if 'JAM6' in CH else 'Basic Algebra', 'IIT JAM only', 'JAM6')); return out
+    return [(c['name'], 'CSIR-NET and GATE' if len(c['in']) == 2 else f"{next(iter(c['in']))} only", c['code']) for c in CHAPTERS if c['cls'] == 14]
 if __name__ == '__main__':
     pg = [c for c in CHAPTERS if c['cls'] > 13]
     json.dump([{'chapter_code': c['code'], 'chapter': c['name'], 'exam': 'CSIR-NET, GATE', 'in': sorted(c['in']), 'order': c['no']} for c in pg], open(os.path.join(_meta, 'pg-chapters.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)

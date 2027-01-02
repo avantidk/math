@@ -537,7 +537,7 @@ def snippet(q, limit=230):
     return ''.join(out).strip()
 def sim_js(h, v):
     """The scripts of the simulations on a page of Learn (sims/engine.js and the file of the chapter)."""
-    m = re.search(r'rel="canonical" href="[^"]*/learn/[a-z]+/([a-z-]+)', h) if 'data-sim="' in h else None
+    m = re.search(r'rel="canonical" href="[^"]*/learn/[a-z-]+/([a-z-]+)', h) if 'data-sim="' in h else None
     return (f'sims/engine.js{v}', f'sims/{m[1]}.js{v}') if m else ()
 def maths_shell(h):
     """A page with formulas (the first lines of the 10 questions): KaTeX and q.js, and the style permission KaTeX needs (the same as the /q/ pages)."""
@@ -562,6 +562,8 @@ for _f in sorted(os.listdir(LEARN_DIR)) if os.path.isdir(LEARN_DIR) else []:
         import board_syllabus as _BS
         LEARN_B[_m[1]] = (f'learn/ncert/{_m[2]}', _BS.NAME[_m[1]])
         for _k in re.findall(r'(?m)^isc (\w+):', open(f'{LEARN_DIR}/{_f}', encoding='utf-8').read()): LEARN_B[_k] = (f'learn/isc/{slugify(_BS.NAME[_k])}', _BS.NAME[_k])
+    _m = re.fullmatch(r'(JAM[0-9]+)-([a-z-]+)[.]md', _f)   # an exam after graduation (owner's order, 2 Jan 2027)
+    if _m: LEARN_B[_m[1]] = (f'learn/iit-jam-cuet-pg/{_m[2]}', PGS.CH[_m[1]]['name'])
 def more_box(e, code, ch, topic, paper='', head='Want more questions like this?', store=None, name=None, study=True):
     """The box with six buttons, three in a row, under every question and every lesson (owner's order, 30 Dec 2026, v1291): exam PYQs, chapter PYQs, topic PYQs, handouts (only in the dashboard), Learn, the whole paper.
     e = the exam's row in ALL_EXAMS; code / ch = the chapter as this exam names it; store = the storage chapter (handouts and Learn), name = its name; paper = address of the whole paper."""
@@ -569,8 +571,8 @@ def more_box(e, code, ch, topic, paper='', head='Want more questions like this?'
     b = [(f'/{pyqs_url(e)}', f'{e[1]} PYQs', ''), (f'/{u}', f'{ch} PYQs', '')]
     if topic: b.append((f'/{u}&amp;topic={topic_slug(topic)}', f'{topic} PYQs', ''))
     if code not in PGS.CH: b.append((f'/dashboard#d/handouts{"/" + store if has else ""}', f'{nm} Handouts' if has else 'All Handouts', ''))
-    if code in PGS.CH: pass   # no handouts and no Learn for the exams after graduation yet
-    elif study and code in LEARN_B: b.append((f'/{LEARN_B[code][0]}', f'Study {LEARN_B[code][1]}', ''))
+    if study and code in LEARN_B: b.append((f'/{LEARN_B[code][0]}', f'Study {LEARN_B[code][1]}', ''))
+    elif code in PGS.CH: pass   # no handouts for the exams after graduation, and Learn only for a chapter that is written
     elif study: b.append((f'/learn/jee/{LEARN[store]}', f'Study {nm}', '') if store in LEARN else ('/learn', f'Study {nm}', '<small>Notes coming soon</small>'))
     if paper: b.append((f'/{paper}', 'See the Whole Paper', ''))
     return f'<section class="qp-cta mbox"><h2>{E(head)}</h2><p class="mbox-g">' + ''.join(f'<a href="{h}"><b>{E(t)}</b>{s}</a>' for h, t, s in b) + '</p></section>'
