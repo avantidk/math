@@ -513,22 +513,33 @@ def snippet(q, limit=230):
             if n + len(a) > limit and out: return ''.join(out).rstrip() + ' …'
             out.append(a); n += len(a)
     return ''.join(out).strip()
+def sim_js(h, v):
+    """The scripts of the simulations on a page of Learn (sims/engine.js and the file of the chapter)."""
+    m = re.search(r'rel="canonical" href="[^"]*/learn/[a-z]+/([a-z-]+)', h) if 'data-sim="' in h else None
+    return (f'sims/engine.js{v}', f'sims/{m[1]}.js{v}') if m else ()
 def maths_shell(h):
     """A page with formulas (the first lines of the 10 questions): KaTeX and q.js, and the style permission KaTeX needs (the same as the /q/ pages)."""
     if 'class="qp-hubl ch-top' not in h and 'class="cq"' not in h and 'class="ln-art' not in h: return h
     v = f'?v={VER}'
-    return h.replace("style-src 'self';", "style-src 'self' 'unsafe-inline';").replace('connect-src ', "connect-src 'self' ").replace('</head>', f'<link rel="stylesheet" href="/katex-q.css{v}">\n' + ''.join(f'<script src="/{x}" defer></script>\n' for x in ('vendor/katex-0.16.22.min.js', 'vendor/katex-auto-render-0.16.22.min.js', f'mathfit.js{v}', f'opts.js{v}', f'q.js{v}', f'learn.js{v}' if 'class="ln-art' in h else f'chq.js{v}')) + '</head>', 1)
+    return h.replace("style-src 'self';", "style-src 'self' 'unsafe-inline';").replace('connect-src ', "connect-src 'self' ").replace('</head>', f'<link rel="stylesheet" href="/katex-q.css{v}">\n' + ''.join(f'<script src="/{x}" defer></script>\n' for x in ('vendor/katex-0.16.22.min.js', 'vendor/katex-auto-render-0.16.22.min.js', f'mathfit.js{v}', f'opts.js{v}', f'q.js{v}', f'learn.js{v}' if 'class="ln-art' in h else f'chq.js{v}') + sim_js(h, v)) + '</head>', 1)
 def know_box(title, text, href, btn, attr=''):
     """The green box that leads from the questions to the analysis and back (owner's order, 29 Dec 2026, v1277)."""
     return f'<div class="know"{attr}><div><b>{E(title)}</b><span>{E(text)}</span></div><a class="know-btn" href="{href}">{BOOK}{E(btn)}{ARROW}</a></div>'
 CARE_URLS = []   # filled by build_care.py
-LEARN_URLS = []   # filled by build_learn.py
+LEARN_URLS = []; TEXTBOOK_URLS = []   # filled by build_learn.py and build_textbook.py
 def subtopics(code):
     """[(code, name)] of a chapter, from jee-subtopics.json."""
     return [(x['topic_code'], x['topic']) for x in json.load(open('.github/scripts/jee-subtopics.json', encoding='utf-8'))[code]]
 def topic_slug(t): return re.sub(r'[^a-z0-9]+', '-', t.lower()).strip('-')   # ?topic= of a question list: the same rule in chq.js
 LEARN_DIR = '.github/scripts/learn'
 LEARN = {f[:-3].split('-', 1)[0]: f[:-3].split('-', 1)[1] for f in sorted(os.listdir(LEARN_DIR)) if re.fullmatch(r'1[12]M[0-9]+-[a-z-]+[.]md', f)} if os.path.isdir(LEARN_DIR) else {}   # chapters whose class notes are written: {'11M10': 'circle'}
+LEARN_B = {}   # the same for the exams of the NCERT books and for ISC (owner's order, 1 Jan 2027): {'12N10': ('learn/ncert/vector-algebra', 'Vector Algebra'), '12I21': ('learn/isc/vectors', 'Vectors')}
+for _f in sorted(os.listdir(LEARN_DIR)) if os.path.isdir(LEARN_DIR) else []:
+    _m = re.fullmatch(r'(1[12]N[0-9]+)-([a-z-]+)[.]md', _f)
+    if _m:
+        import board_syllabus as _BS
+        LEARN_B[_m[1]] = (f'learn/ncert/{_m[2]}', _BS.NAME[_m[1]])
+        for _k in re.findall(r'(?m)^isc (\w+):', open(f'{LEARN_DIR}/{_f}', encoding='utf-8').read()): LEARN_B[_k] = (f'learn/isc/{slugify(_BS.NAME[_k])}', _BS.NAME[_k])
 def more_box(e, code, ch, topic, paper='', head='Want more questions like this?', store=None, name=None, study=True):
     """The box with six buttons, three in a row, under every question and every lesson (owner's order, 30 Dec 2026, v1291): exam PYQs, chapter PYQs, topic PYQs, handouts (only in the dashboard), Learn, the whole paper.
     e = the exam's row in ALL_EXAMS; code / ch = the chapter as this exam names it; store = the storage chapter (handouts and Learn), name = its name; paper = address of the whole paper."""
@@ -536,7 +547,8 @@ def more_box(e, code, ch, topic, paper='', head='Want more questions like this?'
     b = [(f'/{pyqs_url(e)}', f'{e[1]} PYQs', ''), (f'/{u}', f'{ch} PYQs', '')]
     if topic: b.append((f'/{u}&amp;topic={topic_slug(topic)}', f'{topic} PYQs', ''))
     b.append((f'/dashboard#d/handouts{"/" + store if has else ""}', f'{nm} Handouts' if has else 'All Handouts', ''))
-    if study: b.append((f'/learn/jee/{LEARN[store]}', f'Study {nm}', '') if store in LEARN else ('/learn', f'Study {nm}', '<small>Notes coming soon</small>'))
+    if study and code in LEARN_B: b.append((f'/{LEARN_B[code][0]}', f'Study {LEARN_B[code][1]}', ''))
+    elif study: b.append((f'/learn/jee/{LEARN[store]}', f'Study {nm}', '') if store in LEARN else ('/learn', f'Study {nm}', '<small>Notes coming soon</small>'))
     if paper: b.append((f'/{paper}', 'See the Whole Paper', ''))
     return f'<section class="qp-cta mbox"><h2>{E(head)}</h2><p class="mbox-g">' + ''.join(f'<a href="{h}"><b>{E(t)}</b>{s}</a>' for h, t, s in b) + '</p></section>'
 def pdf_box(e):
@@ -1767,7 +1779,7 @@ def papers_hub_page():
 
 def sitemap():
     one = lambda p, w: (f'{SITE}/{p}', w); EX = [e for e in ALL_EXAMS if e not in CH_EXAMS] + CH_EXAMS
-    urls = [(SITE + '/', '1.0'), one('exams', '0.9'), one('maths', '0.9'), one('maths-pyqs', '0.9'), one('maths-pyps', '0.9'), *(one(u, '0.8') for u in LEARN_URLS), *(one(u, '0.6') for u in CARE_URLS), one('syllabus', '0.8'), one('marking-scheme', '0.8'), one('free-paper', '0.8'), one('games', '0.8'), one('resources/important-exams', '0.8')]
+    urls = [(SITE + '/', '1.0'), one('exams', '0.9'), one('maths', '0.9'), one('maths-pyqs', '0.9'), one('maths-pyps', '0.9'), *(one(u, '0.8') for u in LEARN_URLS + TEXTBOOK_URLS), *(one(u, '0.6') for u in CARE_URLS), one('syllabus', '0.8'), one('marking-scheme', '0.8'), one('free-paper', '0.8'), one('games', '0.8'), one('resources/important-exams', '0.8')]
     urls += [one(f'games/{g["slug"]}', '0.8') for g in GAMES] + [one(f'free-paper/{f["slug"]}', '0.8') for f in FREE] + [(url(c), '0.8') for c in CH]
     for e in EX + [JAM]:   # the five pages of each exam (its maths-pyps page stands in the sitemap of its papers), then its chapters
         if e in ALL_EXAMS: urls.append((exam_url(e), '0.9'))
@@ -1910,7 +1922,7 @@ def main():
     CARE_URLS[:] = build_care.build(types.SimpleNamespace(**globals()))
     LEARN_URLS[:] = build_learn.build(types.SimpleNamespace(**globals()))
     import build_textbook, dark_css
-    TEXTBOOK_URLS = build_textbook.build(types.SimpleNamespace(**globals())); dark_css.main()
+    TEXTBOOK_URLS[:] = build_textbook.build(types.SimpleNamespace(**globals())); dark_css.main()
     write('sitemap.xml', sitemap())
     write('robots.txt', f'User-agent: *\nAllow: /\nDisallow: /qb/\nDisallow: /bank/\nDisallow: /learn/pdf/\nDisallow: /qbank\n\nSitemap: {SITE}/sitemap.xml\nSitemap: {SITE}/sitemap-q.xml\n')
     write('index.html', page('JEE Maths PYQs with Solutions, Mock Tests & DPPs | अंक-IT', 'Free maths practice for Class 11 and 12: question bank with solutions, PYQs, DPPs, handouts and online tests for JEE, boards, CUET-UG, KCET, NDA and IAT.', SITE + '/', home_block(), 0,

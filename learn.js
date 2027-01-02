@@ -3,12 +3,19 @@
   'use strict';
   function go() {
     var side = document.querySelector('.ln-side'); if (!side) return;
+    function fit(d) { if (window.AvantiMathFit) try { window.AvantiMathFit.fit(d); } catch (e) { /* only a polish */ } }
+    function draw(d) {
+      if (window.renderMathInElement) d.querySelectorAll('.tb-s:not([data-on])').forEach(function (e) { e.setAttribute('data-on', ''); window.renderMathInElement(e, { delimiters: [{ left: '\\(', right: '\\)', display: false }], throwOnError: false, strict: 'ignore', trust: false }); });
+    }
     var tg = side.querySelector('.ln-tg'), on = side.querySelector('.on'), ol = side.querySelector('ol');
     tg.addEventListener('click', function () { tg.setAttribute('aria-expanded', String(side.classList.toggle('open'))); });
+    ol.addEventListener('click', function (e) { if (e.target.closest('a[href^="#"]')) { side.classList.remove('open'); tg.setAttribute('aria-expanded', 'false'); } });
     if (on && ol.scrollHeight > ol.clientHeight + 4) ol.scrollTop = on.offsetTop - ol.offsetTop - ol.clientHeight / 2 + on.offsetHeight / 2;
     document.querySelectorAll('.ln-a').forEach(function (d) {
-      d.addEventListener('toggle', function () { if (d.open && window.AvantiMathFit) try { window.AvantiMathFit.fit(d); } catch (e) { /* only a polish */ } });
+      d.addEventListener('toggle', function () { if (d.open) { draw(d); fit(d); } });
     });
+    /* textbook solutions: the exercises are closed parts; the formulas of a solution are drawn when it is opened (a chapter has more than a thousand) */
+    document.querySelectorAll('.ln-art>details.fold').forEach(function (d) { d.addEventListener('toggle', function () { if (d.open) { if (window.AvantiOpts) window.AvantiOpts.layoutAll(d); fit(d); } }); });
     /* share: the phone's own share window (for a DPP with the PDF file in it); without one the link is copied */
     document.querySelectorAll('[data-lshare]').forEach(function (b) {
       var say = b.querySelector('span'), words = say.textContent, title = b.getAttribute('data-title'), pdf = b.getAttribute('data-pdf'), busy = false, file = null;
@@ -33,7 +40,7 @@
           else if (e && e.name !== 'AbortError') window.prompt('Copy this link:', link()); }).then(function () { busy = false; });
       });
     });
-    window.addEventListener('beforeprint', function () { document.querySelectorAll('.ln-a').forEach(function (d) { d.open = true; }); });
+    window.addEventListener('beforeprint', function () { draw(document); document.querySelectorAll('.ln-a').forEach(function (d) { d.open = true; }); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();

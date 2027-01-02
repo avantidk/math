@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://unkganit.com/</loc><lastmod>2027-01-01</lastmod><priority>1.0</priority></url>
+<url><loc>https://unkganit.com/</loc><lastmod>2027-01-02</lastmod><priority>1.0</priority></url>
 <url><loc>https://unkganit.com/exams</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
 <url><loc>https://unkganit.com/maths</loc><lastmod>2026-12-29</lastmod><priority>0.9</priority></url>
 <url><loc>https://unkganit.com/maths-pyqs</loc><lastmod>2026-12-29</lastmod><priority>0.9</priority></url>
-<url><loc>https://unkganit.com/maths-pyps</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
+<url><loc>https://unkganit.com/maths-pyps</loc><lastmod>2027-01-02</lastmod><priority>0.9</priority></url>
 <url><loc>https://unkganit.com/learn</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
 <url><loc>https://unkganit.com/learn/jee/circle</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
 <url><loc>https://unkganit.com/learn/jee/circle/centre-and-radius</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
@@ -19,6 +19,7 @@
 <url><loc>https://unkganit.com/learn/jee/circle/two-circles-and-common-tangents</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
 <url><loc>https://unkganit.com/learn/jee/circle/common-chord-and-family-of-circles</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
 <url><loc>https://unkganit.com/learn/jee/circle/locus-problems-on-circles</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+<url><loc>https://unkganit.com/learn/jee/circle/simulations</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
 <url><loc>https://unkganit.com/learn/jee/conic-sections</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
 <url><loc>https://unkganit.com/learn/jee/conic-sections/parabola-vertex-focus-and-directrix</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
 <url><loc>https://unkganit.com/learn/jee/conic-sections/parabola-focal-chord</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
@@ -36,6 +37,7 @@
 <url><loc>https://unkganit.com/learn/jee/conic-sections/two-conics-together</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
 <url><loc>https://unkganit.com/learn/jee/conic-sections/area-and-maximum-minimum</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
 <url><loc>https://unkganit.com/learn/jee/conic-sections/locus-problems-on-conics</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+<url><loc>https://unkganit.com/learn/jee/conic-sections/simulations</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
 <url><loc>https://unkganit.com/learn/jee/straight-lines</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
 <url><loc>https://unkganit.com/learn/jee/straight-lines/distance-section-formula-and-area</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
 <url><loc>https://unkganit.com/learn/jee/straight-lines/centres-of-a-triangle</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
@@ -46,6 +48,7 @@
 <url><loc>https://unkganit.com/learn/jee/straight-lines/distance-from-a-line</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
 <url><loc>https://unkganit.com/learn/jee/straight-lines/foot-image-and-reflection</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
 <url><loc>https://unkganit.com/learn/jee/straight-lines/concurrent-lines-and-angle-bisectors</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+<url><loc>https://unkganit.com/learn/jee/straight-lines/simulations</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
 <url><loc>https://unkganit.com/learn/jee/three-dimensional-geometry</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
 <url><loc>https://unkganit.com/learn/jee/three-dimensional-geometry/distance-and-section-formula</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
 <url><loc>https://unkganit.com/learn/jee/three-dimensional-geometry/direction-cosines-and-angle-between-lines</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
@@ -61,14 +64,30 @@
 <url><loc>https://unkganit.com/learn/jee/three-dimensional-geometry/angle-between-and-family-of-planes</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
 <url><loc>https://unkganit.com/learn/jee/three-dimensional-geometry/line-and-plane</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
 <url><loc>https://unkganit.com/learn/jee/three-dimensional-geometry/tetrahedron-cube-and-sphere</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+<url><loc>https://unkganit.com/learn/jee/three-dimensional-geometry/simulations</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+<url><loc>https://unkganit.com/learn/ncert/vector-algebra</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+<url><loc>https://unkganit.com/learn/ncert/vector-algebra/basic-concepts-types-and-direction-cosines-of-a-vector</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+<url><loc>https://unkganit.com/learn/ncert/vector-algebra/addition-components-and-multiplication-by-a-scalar</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+<url><loc>https://unkganit.com/learn/ncert/vector-algebra/section-formula</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+<url><loc>https://unkganit.com/learn/ncert/vector-algebra/scalar-dot-product-and-projection</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+<url><loc>https://unkganit.com/learn/ncert/vector-algebra/vector-cross-product</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+<url><loc>https://unkganit.com/learn/ncert/vector-algebra/scalar-and-vector-triple-products</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+<url><loc>https://unkganit.com/learn/ncert/vector-algebra/simulations</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+<url><loc>https://unkganit.com/learn/isc/vectors</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+<url><loc>https://unkganit.com/learn/isc/vectors-continued</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
 <url><loc>https://unkganit.com/learn/jee-main</loc><lastmod>2026-12-30</lastmod><priority>0.8</priority></url>
 <url><loc>https://unkganit.com/learn/jee-advanced</loc><lastmod>2026-12-30</lastmod><priority>0.8</priority></url>
-<url><loc>https://unkganit.com/i-am-with-you</loc><lastmod>2027-01-01</lastmod><priority>0.6</priority></url>
-<url><loc>https://unkganit.com/i-am-with-you/a-plan-for-today</loc><lastmod>2027-01-01</lastmod><priority>0.6</priority></url>
-<url><loc>https://unkganit.com/i-am-with-you/sleep</loc><lastmod>2027-01-01</lastmod><priority>0.6</priority></url>
-<url><loc>https://unkganit.com/i-am-with-you/feeling-alone</loc><lastmod>2027-01-01</lastmod><priority>0.6</priority></url>
-<url><loc>https://unkganit.com/i-am-with-you/exam-fear</loc><lastmod>2027-01-01</lastmod><priority>0.6</priority></url>
-<url><loc>https://unkganit.com/i-am-with-you/a-bad-test</loc><lastmod>2027-01-01</lastmod><priority>0.6</priority></url>
+<url><loc>https://unkganit.com/learn/ncert</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+<url><loc>https://unkganit.com/learn/isc</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+<url><loc>https://unkganit.com/textbook-solutions</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+<url><loc>https://unkganit.com/textbook-solutions/ncert/class-12/vector-algebra</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+<url><loc>https://unkganit.com/textbook-solutions/ncert-exemplar/class-12/vector-algebra</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+<url><loc>https://unkganit.com/i-am-with-you</loc><lastmod>2027-01-02</lastmod><priority>0.6</priority></url>
+<url><loc>https://unkganit.com/i-am-with-you/a-plan-for-today</loc><lastmod>2027-01-02</lastmod><priority>0.6</priority></url>
+<url><loc>https://unkganit.com/i-am-with-you/sleep</loc><lastmod>2027-01-02</lastmod><priority>0.6</priority></url>
+<url><loc>https://unkganit.com/i-am-with-you/feeling-alone</loc><lastmod>2027-01-02</lastmod><priority>0.6</priority></url>
+<url><loc>https://unkganit.com/i-am-with-you/exam-fear</loc><lastmod>2027-01-02</lastmod><priority>0.6</priority></url>
+<url><loc>https://unkganit.com/i-am-with-you/a-bad-test</loc><lastmod>2027-01-02</lastmod><priority>0.6</priority></url>
 <url><loc>https://unkganit.com/syllabus</loc><lastmod>2026-12-30</lastmod><priority>0.8</priority></url>
 <url><loc>https://unkganit.com/marking-scheme</loc><lastmod>2026-12-30</lastmod><priority>0.8</priority></url>
 <url><loc>https://unkganit.com/free-paper</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
@@ -162,9 +181,9 @@
 <url><loc>https://unkganit.com/exams/isc/marking-scheme</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
 <url><loc>https://unkganit.com/exams/iit-jam/syllabus</loc><lastmod>2026-12-30</lastmod><priority>0.8</priority></url>
 <url><loc>https://unkganit.com/exams/iit-jam/marking-scheme</loc><lastmod>2026-12-30</lastmod><priority>0.8</priority></url>
-<url><loc>https://unkganit.com/about</loc><lastmod>2027-01-01</lastmod><priority>0.3</priority></url>
-<url><loc>https://unkganit.com/contact</loc><lastmod>2027-01-01</lastmod><priority>0.3</priority></url>
-<url><loc>https://unkganit.com/privacy</loc><lastmod>2027-01-01</lastmod><priority>0.3</priority></url>
-<url><loc>https://unkganit.com/terms</loc><lastmod>2027-01-01</lastmod><priority>0.3</priority></url>
+<url><loc>https://unkganit.com/about</loc><lastmod>2027-01-02</lastmod><priority>0.3</priority></url>
+<url><loc>https://unkganit.com/contact</loc><lastmod>2027-01-02</lastmod><priority>0.3</priority></url>
+<url><loc>https://unkganit.com/privacy</loc><lastmod>2027-01-02</lastmod><priority>0.3</priority></url>
+<url><loc>https://unkganit.com/terms</loc><lastmod>2027-01-02</lastmod><priority>0.3</priority></url>
 <url><loc>https://unkganit.com/refund-policy</loc><lastmod>2026-12-30</lastmod><priority>0.3</priority></url>
 </urlset>

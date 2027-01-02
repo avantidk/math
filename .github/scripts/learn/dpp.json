@@ -9420,5 +9420,2138 @@
 }
 ]
 }
+},
+"12N10": {
+"1": {
+"pyq": [
+{
+"l": "L1",
+"i": "CUET20260519S1-030",
+"p": 1
+},
+{
+"l": "L1",
+"i": "CBSE26S21-Q14",
+"p": 1
+},
+{
+"l": "L1",
+"i": "CUET20230620S3-050",
+"p": 1
+},
+{
+"l": "L1",
+"i": "IAT20220703034",
+"p": 1
+},
+{
+"l": "L1",
+"i": "NDA20210418071",
+"p": 1
+},
+{
+"l": "L1",
+"q": "Find the direction cosines of the vector \\(6\\hat i-2\\hat j+3\\hat k\\).",
+"a": "\\(\\frac67,-\\frac27,\\frac37\\)",
+"p": 1
+},
+{
+"l": "L1",
+"q": "A vector makes the angles \\(60^\\circ\\) and \\(60^\\circ\\) with the \\(x\\)- and the \\(y\\)-axis and an acute angle with the \\(z\\)-axis. Find this acute angle.",
+"a": "\\(45^\\circ\\)",
+"p": 2
+},
+{
+"l": "L1",
+"q": "Can a line make the angles \\(30^\\circ\\) and \\(45^\\circ\\) with the \\(x\\)- and the \\(y\\)-axis?",
+"a": "No",
+"p": 2
+},
+{
+"l": "L1",
+"q": "Find \\(k\\) if \\(\\frac23\\hat i-\\frac13\\hat j+k\\hat k\\) is a unit vector and \\(k>0\\).",
+"a": "\\(\\frac23\\)",
+"p": 2
+},
+{
+"l": "L2",
+"i": "CUET20260518S2-039",
+"p": 2
+},
+{
+"l": "L2",
+"i": "NDA20240421067",
+"p": 2
+},
+{
+"l": "L2",
+"i": "KCET20210828117",
+"p": 2
+},
+{
+"l": "L2",
+"q": "A vector of length 21 has the direction ratios \\(2,-3,6\\) and makes an acute angle with the \\(x\\)-axis. Find the vector.",
+"a": "\\(6\\hat i-9\\hat j+18\\hat k\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "The direction angles of a vector are \\(\\alpha,\\beta,\\gamma\\). Find \\(\\cos2\\alpha+\\cos2\\beta+\\cos2\\gamma\\).",
+"a": "\\(-1\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "The vector \\(\\vec r\\) has length 10 and makes the angles \\(45^\\circ\\) with the \\(x\\)-axis and \\(60^\\circ\\) with the \\(y\\)-axis. Find all possible values of its \\(z\\)-component.",
+"a": "\\(\\pm5\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "A vector lies in the \\(yz\\)-plane, has length 6 and makes \\(30^\\circ\\) with the positive \\(y\\)-axis. Its \\(z\\)-component is positive. Find the vector.",
+"a": "\\(3\\sqrt3\\hat j+3\\hat k\\)",
+"p": 2
+}
+],
+"np": [
+{
+"l": "L1",
+"t": "E-6",
+"p": 1
+},
+{
+"l": "L1",
+"t": "E-41",
+"p": 1
+},
+{
+"l": "L1",
+"t": "N-Ex3",
+"p": 1
+},
+{
+"l": "L1",
+"t": "N-10.1-4",
+"p": 1
+},
+{
+"l": "L1",
+"t": "N-10.2-13",
+"p": 1
+},
+{
+"l": "L1",
+"q": "Write the unit vector in the direction of \\(3\\hat i-4\\hat j\\).",
+"a": "\\(\\frac35\\hat i-\\frac45\\hat j\\)",
+"p": 2
+},
+{
+"l": "L1",
+"q": "Find the length of \\(\\hat i-2\\hat j+2\\hat k\\).",
+"a": "3",
+"p": 2
+},
+{
+"l": "L1",
+"q": "Find the direction cosines of the \\(y\\)-axis.",
+"a": "\\(0,1,0\\)",
+"p": 2
+},
+{
+"l": "L2",
+"t": "E-Ex5",
+"p": 2
+},
+{
+"l": "L2",
+"q": "A vector makes the same acute angle with all three axes and has length 6. Find the vector.",
+"a": "\\(2\\sqrt3(\\hat i+\\hat j+\\hat k)\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "The point \\(P\\) is 14 units from the origin and \\(\\vec{OP}\\) has the direction ratios \\(3,-2,6\\). Find the position vector of \\(P\\) when its \\(x\\)-coordinate is positive.",
+"a": "\\(6\\hat i-4\\hat j+12\\hat k\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "Find the angle between \\(\\hat i+\\hat j+\\sqrt2\\hat k\\) and the \\(z\\)-axis.",
+"a": "\\(45^\\circ\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "The direction angles of a vector satisfy \\(\\alpha=\\beta\\) and \\(\\gamma=90^\\circ\\), and \\(\\alpha\\) is acute. Find \\(\\alpha\\).",
+"a": "\\(45^\\circ\\)",
+"p": 2
+}
+]
+},
+"2": {
+"pyq": [
+{
+"l": "L1",
+"i": "CBSE26S42-Q24",
+"a": "\\(2\\hat{i}+2\\hat{j}\\)",
+"p": 1
+},
+{
+"l": "L1",
+"i": "CBSE26-Q14",
+"p": 1
+},
+{
+"l": "L1",
+"i": "CBSE25S11-Q25B",
+"a": "\\(-18\\hat{i}+6\\hat{j}+9\\hat{k}\\)",
+"p": 1
+},
+{
+"l": "L1",
+"i": "CBSE25S6-Q24B",
+"a": "\\(-3\\)",
+"p": 1
+},
+{
+"l": "L1",
+"i": "CBSE25S41-Q11",
+"p": 1
+},
+{
+"l": "L1",
+"i": "CBSE25S51-Q17",
+"p": 1
+},
+{
+"l": "L1",
+"i": "CBSE25S71-Q15",
+"p": 1
+},
+{
+"l": "L1",
+"i": "CBSE25S12-Q02",
+"p": 2
+},
+{
+"l": "L1",
+"i": "CBSE24S11-Q15",
+"p": 2
+},
+{
+"l": "L1",
+"i": "CBSE24S31-Q15",
+"p": 2
+},
+{
+"l": "L1",
+"i": "NDA20230903094",
+"p": 2
+},
+{
+"l": "L1",
+"i": "CUET20230702S3-039",
+"p": 2
+},
+{
+"l": "L1",
+"i": "CUET20230523S3-040",
+"p": 2
+},
+{
+"l": "L1",
+"i": "NDA20220904066",
+"p": 2
+},
+{
+"l": "L1",
+"i": "NDA20220410096",
+"p": 2
+},
+{
+"l": "L1",
+"i": "NDA20211114070",
+"p": 2
+}
+],
+"np": [
+{
+"l": "L1",
+"t": "N-M-5",
+"p": 1
+},
+{
+"l": "L1",
+"t": "N-M-6",
+"p": 1
+},
+{
+"l": "L1",
+"t": "E-2",
+"p": 1
+},
+{
+"l": "L1",
+"t": "E-3",
+"p": 1
+},
+{
+"l": "L1",
+"t": "E-5",
+"p": 1
+},
+{
+"l": "L1",
+"t": "E-21",
+"p": 1
+},
+{
+"l": "L1",
+"t": "E-24",
+"p": 1
+},
+{
+"l": "L1",
+"t": "E-32",
+"p": 1
+},
+{
+"l": "L1",
+"t": "N-Ex4",
+"p": 1
+},
+{
+"l": "L1",
+"t": "N-Ex6",
+"p": 1
+},
+{
+"l": "L1",
+"t": "N-Ex7",
+"p": 2
+},
+{
+"l": "L1",
+"t": "N-Ex8",
+"p": 2
+},
+{
+"l": "L1",
+"t": "N-Ex10",
+"p": 2
+},
+{
+"l": "L1",
+"t": "N-10.2-1",
+"p": 2
+},
+{
+"l": "L1",
+"t": "N-10.2-4",
+"p": 2
+},
+{
+"l": "L2",
+"t": "E-37",
+"p": 2
+},
+{
+"l": "L2",
+"q": "\\(ABCDEF\\) is a regular hexagon with \\(\\vec{AB}=\\vec a\\) and \\(\\vec{BC}=\\vec b\\). Write \\(\\vec{CD}\\) with \\(\\vec a\\) and \\(\\vec b\\).",
+"a": "\\(\\vec b-\\vec a\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "A plane flies 300 km towards the east and then 400 km towards the north. How far is it from the start?",
+"a": "500 km",
+"p": 2
+}
+]
+},
+"3": {
+"pyq": [
+{
+"l": "L1",
+"i": "CUET20260518S1-035",
+"p": 1
+},
+{
+"l": "L1",
+"i": "CBSE25S11-Q29B",
+"a": "\\(2:3\\)",
+"p": 1
+},
+{
+"l": "L1",
+"i": "CBSE25S21-Q21B",
+"a": "\\(\\dfrac{3\\vec\\beta-\\vec\\alpha}2\\)",
+"p": 1
+},
+{
+"l": "L1",
+"i": "CUET20230522S3-016",
+"p": 1
+},
+{
+"l": "L1",
+"i": "KCET20200730079",
+"p": 1
+},
+{
+"l": "L1",
+"q": "Find the position vector of the point that divides the join of \\(A(1,2,3)\\) and \\(B(4,5,-3)\\) internally in the ratio \\(1:2\\).",
+"a": "\\(2\\hat i+3\\hat j+\\hat k\\)",
+"p": 1
+},
+{
+"l": "L1",
+"q": "Two vertices of a triangle have the position vectors \\(\\hat i+\\hat j\\) and \\(2\\hat i-\\hat k\\), and its centroid is the origin. Find the position vector of the third vertex.",
+"a": "\\(-3\\hat i-\\hat j+\\hat k\\)",
+"p": 2
+},
+{
+"l": "L1",
+"q": "Find the length of the median through \\(A\\) of the triangle with \\(\\vec{AB}=2\\hat i+4\\hat j\\) and \\(\\vec{AC}=4\\hat i+4\\hat k\\).",
+"a": "\\(\\sqrt{17}\\)",
+"p": 2
+},
+{
+"l": "L2",
+"i": "CBSE24S31-Q24",
+"a": "\\(-\\dfrac53\\hat{i}+\\dfrac23\\hat{j}+\\dfrac53\\hat{k}\\); \\(3:1\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "In which ratio does the \\(xy\\)-plane divide the segment from \\(A(1,2,4)\\) to \\(B(3,-1,-2)\\)?",
+"a": "\\(2:1\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "\\(ABCD\\) is a parallelogram with \\(A(1,0,2)\\), \\(B(3,1,1)\\) and \\(C(4,3,5)\\). Find the position vector of \\(D\\).",
+"a": "\\(2\\hat i+2\\hat j+6\\hat k\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "The points \\(A(\\vec a)\\) and \\(B(\\vec b)\\) are given and \\(C\\) lies on \\(AB\\) produced with \\(AC=3AB\\). Find the position vector of \\(C\\).",
+"a": "\\(3\\vec b-2\\vec a\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "\\(E\\) and \\(F\\) are the midpoints of \\(AC\\) and \\(BD\\) of a quadrilateral \\(ABCD\\), and \\(\\vec{AB}+\\vec{CD}=k\\,\\vec{EF}\\). Find \\(k\\).",
+"a": "2",
+"p": 2
+},
+{
+"l": "L3",
+"q": "In the triangle \\(ABC\\) the point \\(D\\) divides \\(BC\\) in the ratio \\(2:1\\), and \\(E\\) is the midpoint of \\(AD\\). Write \\(\\vec{AE}\\) with \\(\\vec{AB}=\\vec p\\) and \\(\\vec{AC}=\\vec q\\).",
+"a": "\\(\\frac{\\vec p+2\\vec q}6\\)",
+"p": 2
+}
+],
+"np": [
+{
+"l": "L1",
+"t": "E-20",
+"p": 1
+},
+{
+"l": "L1",
+"t": "N-Ex11",
+"p": 1
+},
+{
+"l": "L1",
+"t": "N-10.2-15",
+"p": 1
+},
+{
+"l": "L1",
+"t": "N-10.2-16",
+"p": 1
+},
+{
+"l": "L1",
+"q": "Find the midpoint of the segment joining \\(A(1,-3,5)\\) and \\(B(3,1,-1)\\).",
+"a": "\\((2,-1,2)\\)",
+"p": 1
+},
+{
+"l": "L1",
+"q": "Find the centroid of the triangle with the vertices \\((1,2,3)\\), \\((4,0,-1)\\) and \\((1,1,4)\\).",
+"a": "\\((2,1,2)\\)",
+"p": 1
+},
+{
+"l": "L1",
+"q": "\\(C(3,4,5)\\) is the midpoint of \\(A(1,2,3)\\) and \\(B\\). Find \\(B\\).",
+"a": "\\((5,6,7)\\)",
+"p": 1
+},
+{
+"l": "L2",
+"t": "N-M-9",
+"p": 1
+},
+{
+"l": "L2",
+"t": "E-4",
+"p": 2
+},
+{
+"l": "L2",
+"t": "E-Ex17",
+"p": 2
+},
+{
+"l": "L2",
+"q": "The point \\(P\\) divides the join of \\(2\\vec a+\\vec b\\) and \\(\\vec a-\\vec b\\) internally in the ratio \\(3:2\\). Find its position vector.",
+"a": "\\(\\frac{7\\vec a-\\vec b}5\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "In which ratio does the \\(yz\\)-plane divide the join of \\((-2,4,7)\\) and \\((3,-5,8)\\)?",
+"a": "\\(2:3\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "\\(M\\) is the midpoint of \\(AB\\), and \\(O\\) is any point. Write \\(\\vec{OA}+\\vec{OB}\\) with \\(\\vec{OM}\\).",
+"a": "\\(2\\,\\vec{OM}\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "The point \\(Q\\) lies on \\(OP\\) produced with \\(OQ=\\frac52\\,OP\\), and \\(P\\) is \\((2,-4,6)\\). Find \\(Q\\).",
+"a": "\\((5,-10,15)\\)",
+"p": 2
+},
+{
+"l": "L3",
+"q": "\\(G\\) is the centroid of the triangle \\(ABC\\). Write \\(\\vec{AG}\\) with \\(\\vec{AB}=\\vec p\\) and \\(\\vec{AC}=\\vec q\\).",
+"a": "\\(\\frac{\\vec p+\\vec q}3\\)",
+"p": 2
+}
+]
+},
+"4": {
+"pyq": [
+{
+"l": "L1",
+"i": "NDA20260913067",
+"p": 1
+},
+{
+"l": "L1",
+"i": "CUET20260518S2-041",
+"p": 1
+},
+{
+"l": "L1",
+"i": "CUET20260519S2-032",
+"p": 1
+},
+{
+"l": "L1",
+"i": "CUET20260520S1-017",
+"p": 1
+},
+{
+"l": "L1",
+"i": "KCET20260424108",
+"p": 1
+},
+{
+"l": "L1",
+"i": "KCET20260424110",
+"p": 1
+},
+{
+"l": "L1",
+"i": "CBSE26S31-Q20",
+"p": 2
+},
+{
+"l": "L1",
+"i": "CBSE26-Q13",
+"p": 2
+},
+{
+"l": "L2",
+"i": "CUET20260518S2-044",
+"p": 2
+},
+{
+"l": "L2",
+"i": "CUET20260519S2-047",
+"p": 2
+},
+{
+"l": "L2",
+"i": "CBSE26S31-Q24",
+"a": "\\(\\dfrac\\pi2\\)",
+"p": 2
+},
+{
+"l": "L2",
+"i": "NDA20250914069",
+"p": 2
+},
+{
+"l": "L2",
+"i": "KCET20250417095",
+"p": 2
+},
+{
+"l": "L2",
+"i": "CBSE25S71-Q31A",
+"a": "\\(-5\\)",
+"p": 2
+},
+{
+"l": "L2",
+"i": "NDA20240901055",
+"p": 3
+},
+{
+"l": "L2",
+"i": "CUET20240516S1-020",
+"p": 3
+},
+{
+"l": "L2",
+"i": "NDA20240421070",
+"p": 3
+},
+{
+"l": "L2",
+"i": "CBSE24S21-Q29",
+"a": "\\(A=\\cos^{-1}\\sqrt{\\dfrac{35}{41}}\\), \\(B=\\cos^{-1}\\sqrt{\\dfrac6{41}}\\), \\(C=90^\\circ\\)",
+"p": 3
+},
+{
+"l": "L2",
+"i": "CBSE24S22-Q27",
+"a": "\\(\\pi\\)",
+"p": 3
+},
+{
+"l": "L2",
+"i": "CBSE24S32-Q23",
+"a": "\\(\\dfrac\\pi3\\)",
+"p": 3
+},
+{
+"l": "L2",
+"i": "CBSE24S33-Q21",
+"a": "\\(\\dfrac27\\)",
+"p": 3
+},
+{
+"l": "L2",
+"i": "CBSE24S41-Q12",
+"p": 3
+},
+{
+"l": "L2",
+"i": "NDA20220904069",
+"p": 3
+}
+],
+"np": [
+{
+"l": "L1",
+"t": "N-M-16",
+"p": 1
+},
+{
+"l": "L1",
+"t": "N-M-17",
+"p": 1
+},
+{
+"l": "L1",
+"t": "E-9",
+"p": 1
+},
+{
+"l": "L1",
+"t": "E-22",
+"p": 1
+},
+{
+"l": "L1",
+"t": "E-23",
+"p": 1
+},
+{
+"l": "L1",
+"t": "E-40",
+"p": 1
+},
+{
+"l": "L2",
+"t": "N-M-13",
+"p": 1
+},
+{
+"l": "L2",
+"t": "E-29",
+"p": 1
+},
+{
+"l": "L2",
+"t": "E-31",
+"p": 2
+},
+{
+"l": "L2",
+"t": "E-34",
+"p": 2
+},
+{
+"l": "L2",
+"t": "E-36",
+"p": 2
+},
+{
+"l": "L2",
+"t": "N-Ex28",
+"p": 2
+},
+{
+"l": "L2",
+"t": "N-Ex29",
+"p": 2
+},
+{
+"l": "L2",
+"t": "E-Ex19",
+"p": 2
+},
+{
+"l": "L2",
+"t": "E-12",
+"p": 2
+}
+]
+},
+"5": {
+"pyq": [
+{
+"l": "L1",
+"i": "CUET20260515S1-040",
+"p": 1
+},
+{
+"l": "L1",
+"i": "CUET20260512S2-038",
+"p": 1
+},
+{
+"l": "L1",
+"i": "CUET20260512S2-020",
+"p": 1
+},
+{
+"l": "L1",
+"i": "CUET20260512S2-026",
+"p": 1
+},
+{
+"l": "L1",
+"i": "CBSE26S51-Q24B",
+"a": "\\(\\dfrac{\\sqrt{62}}2\\)",
+"p": 1
+},
+{
+"l": "L1",
+"i": "CBSE26-Q15",
+"p": 1
+},
+{
+"l": "L2",
+"i": "NDA20260913070",
+"p": 1
+},
+{
+"l": "L2",
+"i": "CUET20260514S2-040",
+"p": 2
+},
+{
+"l": "L2",
+"i": "CUET20260518S1-045",
+"p": 2
+},
+{
+"l": "L2",
+"i": "CUET20260519S1-032",
+"p": 2
+},
+{
+"l": "L2",
+"i": "CUET20260512S2-023",
+"p": 2
+},
+{
+"l": "L2",
+"i": "CUET20260514S2-027",
+"p": 2
+},
+{
+"l": "L2",
+"i": "CBSE26S6-Q24",
+"a": "\\(\\pm\\dfrac1{\\sqrt{165}}(10\\hat{i}+7\\hat{j}-4\\hat{k})\\)",
+"p": 2
+},
+{
+"l": "L2",
+"i": "CBSE26S41-Q17",
+"p": 3
+},
+{
+"l": "L2",
+"i": "NDA20250914070",
+"p": 3
+},
+{
+"l": "L2",
+"i": "NDA20240901052",
+"p": 3
+},
+{
+"l": "L2",
+"i": "CUET20240516S1-038",
+"p": 3
+},
+{
+"l": "L2",
+"i": "NDA20240421069",
+"p": 3
+},
+{
+"l": "L2",
+"i": "CBSE24S11-Q25",
+"a": "\\(\\overrightarrow{AD}=-\\hat{i}+2\\hat{j}+3\\hat{k}\\); area \\(11\\sqrt5\\)",
+"p": 3
+}
+],
+"np": [
+{
+"l": "L1",
+"t": "N-M-19",
+"p": 1
+},
+{
+"l": "L1",
+"t": "E-8",
+"p": 1
+},
+{
+"l": "L1",
+"t": "E-25",
+"p": 1
+},
+{
+"l": "L1",
+"t": "E-27",
+"p": 1
+},
+{
+"l": "L1",
+"t": "E-33",
+"p": 1
+},
+{
+"l": "L1",
+"t": "E-38",
+"p": 1
+},
+{
+"l": "L1",
+"t": "E-39",
+"p": 1
+},
+{
+"l": "L1",
+"t": "N-Ex22",
+"p": 1
+},
+{
+"l": "L1",
+"t": "N-Ex24",
+"p": 1
+},
+{
+"l": "L2",
+"t": "N-M-12",
+"p": 2
+},
+{
+"l": "L2",
+"t": "E-26",
+"p": 2
+},
+{
+"l": "L2",
+"t": "N-Ex23",
+"p": 2
+},
+{
+"l": "L2",
+"t": "E-Ex7",
+"p": 2
+},
+{
+"l": "L2",
+"t": "E-11",
+"p": 2
+},
+{
+"l": "L2",
+"t": "E-17",
+"p": 2
+},
+{
+"l": "L3",
+"t": "E-18",
+"p": 2
+}
+]
+},
+"6": {
+"pyq": [
+{
+"l": "L1",
+"i": "NDA20210418074",
+"p": 1
+},
+{
+"l": "L1",
+"q": "Find \\([\\hat i\\ \\hat k\\ \\hat j]\\).",
+"a": "\\(-1\\)",
+"p": 1
+},
+{
+"l": "L1",
+"q": "Find the volume of the parallelepiped with the edges \\(2\\hat i+3\\hat j\\), \\(\\hat i+\\hat j+\\hat k\\) and \\(\\hat i-\\hat k\\).",
+"a": "4",
+"p": 1
+},
+{
+"l": "L2",
+"i": "NDA20220904068",
+"p": 1
+},
+{
+"l": "L2",
+"i": "NDA20211114069",
+"p": 1
+},
+{
+"l": "L2",
+"i": "KCET20180418070",
+"p": 2
+},
+{
+"l": "L2",
+"q": "The vectors \\(\\hat i+2\\hat j+3\\hat k\\), \\(\\lambda\\hat i+\\hat j\\) and \\(3\\hat i+\\hat j+2\\hat k\\) are coplanar. Find \\(\\lambda\\).",
+"a": "\\(-7\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "If \\([\\vec a\\ \\vec b\\ \\vec c]=3\\), find \\([2\\vec a\\ \\ \\vec b+\\vec a\\ \\ \\vec c-\\vec b]\\).",
+"a": "6",
+"p": 2
+},
+{
+"l": "L2",
+"q": "Are the points \\(A(1,0,0)\\), \\(B(0,1,0)\\), \\(C(0,0,1)\\) and \\(D(1,1,-1)\\) coplanar?",
+"a": "Yes",
+"p": 2
+},
+{
+"l": "L2",
+"q": "Find the volume of the tetrahedron with the vertices \\(O(0,0,0)\\), \\(A(2,0,0)\\), \\(B(1,3,0)\\) and \\(C(1,1,4)\\).",
+"a": "4",
+"p": 2
+},
+{
+"l": "L2",
+"q": "Find \\(\\hat i\\times(\\hat j\\times\\hat k)+\\hat j\\times(\\hat k\\times\\hat i)+\\hat k\\times(\\hat i\\times\\hat j)\\).",
+"a": "\\(\\vec0\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "If \\([\\vec a\\ \\vec b\\ \\vec c]=4\\), find \\([\\vec a\\times\\vec b\\ \\ \\vec b\\times\\vec c\\ \\ \\vec c\\times\\vec a]\\).",
+"a": "16",
+"p": 2
+},
+{
+"l": "L3",
+"q": "\\(\\vec a,\\vec b\\) are perpendicular unit vectors. Find \\(|\\vec a\\times(\\vec a\\times\\vec b)|\\).",
+"a": "1",
+"p": 2
+}
+],
+"np": [
+{
+"l": "L1",
+"q": "Find \\([\\hat i\\ \\hat j\\ \\hat k]\\).",
+"a": "1",
+"p": 1
+},
+{
+"l": "L1",
+"q": "Find \\(\\vec a\\cdot(\\vec a\\times\\vec b)\\).",
+"a": "0",
+"p": 1
+},
+{
+"l": "L2",
+"q": "Find \\(\\lambda\\) if \\(2\\hat i-\\hat j+\\hat k\\), \\(\\hat i+2\\hat j-3\\hat k\\) and \\(3\\hat i+\\lambda\\hat j+5\\hat k\\) are coplanar.",
+"a": "\\(-4\\)",
+"p": 1
+},
+{
+"l": "L2",
+"q": "The volume of the parallelepiped on \\(\\vec a,\\vec b,\\vec c\\) is 5. Find the volume of the one on \\(2\\vec a,3\\vec b,\\vec c\\).",
+"a": "30",
+"p": 1
+},
+{
+"l": "L2",
+"q": "Are the points \\((0,-1,0)\\), \\((2,1,-1)\\), \\((1,1,1)\\) and \\((3,3,0)\\) coplanar?",
+"a": "Yes",
+"p": 1
+},
+{
+"l": "L2",
+"q": "Find \\(\\hat i\\times(\\hat i\\times\\hat j)\\).",
+"a": "\\(-\\hat j\\)",
+"p": 1
+},
+{
+"l": "L2",
+"q": "\\(\\vec a=\\hat i+\\hat j\\), \\(\\vec b=\\hat j+\\hat k\\), \\(\\vec c=\\hat k+\\hat i\\). Find \\(\\vec a\\times(\\vec b\\times\\vec c)\\).",
+"a": "\\(\\hat j-\\hat i\\)",
+"p": 1
+},
+{
+"l": "L3",
+"q": "\\(|\\vec a|=2\\), \\(|\\vec b|=3\\), \\(|\\vec c|=4\\) and the three vectors are perpendicular in pairs. Find \\(|[\\vec a\\ \\vec b\\ \\vec c]|\\).",
+"a": "24",
+"p": 1
+},
+{
+"l": "L3",
+"q": "The volume of a tetrahedron on \\(\\hat i\\), \\(\\hat i+\\hat j\\) and \\(\\hat i+\\hat j+m\\hat k\\) is \\(\\frac12\\), and \\(m>0\\). Find \\(m\\).",
+"a": "3",
+"p": 1
+}
+]
+}
+},
+"12I21": {
+"1": {
+"pyq": [
+{
+"l": "L1",
+"i": "NDA20260913068",
+"p": 1
+},
+{
+"l": "L1",
+"i": "CUET20260519S1-030",
+"p": 1
+},
+{
+"l": "L1",
+"i": "CBSE26S21-Q14",
+"p": 1
+},
+{
+"l": "L1",
+"i": "CUET20230620S3-050",
+"p": 1
+},
+{
+"l": "L1",
+"i": "IAT20220703034",
+"p": 1
+},
+{
+"l": "L1",
+"q": "Find the direction cosines of the vector \\(6\\hat i-2\\hat j+3\\hat k\\).",
+"a": "\\(\\frac67,-\\frac27,\\frac37\\)",
+"p": 1
+},
+{
+"l": "L1",
+"q": "A vector makes the angles \\(60^\\circ\\) and \\(60^\\circ\\) with the \\(x\\)- and the \\(y\\)-axis and an acute angle with the \\(z\\)-axis. Find this acute angle.",
+"a": "\\(45^\\circ\\)",
+"p": 1
+},
+{
+"l": "L1",
+"q": "Can a line make the angles \\(30^\\circ\\) and \\(45^\\circ\\) with the \\(x\\)- and the \\(y\\)-axis?",
+"a": "No",
+"p": 2
+},
+{
+"l": "L2",
+"i": "CUET20260518S2-039",
+"p": 2
+},
+{
+"l": "L2",
+"i": "NDA20250413026",
+"p": 2
+},
+{
+"l": "L2",
+"i": "NDA20240421067",
+"p": 2
+},
+{
+"l": "L2",
+"i": "KCET20210828117",
+"p": 2
+},
+{
+"l": "L2",
+"i": "NDA20200419067",
+"p": 2
+},
+{
+"l": "L2",
+"q": "A vector of length 21 has the direction ratios \\(2,-3,6\\) and makes an acute angle with the \\(x\\)-axis. Find the vector.",
+"a": "\\(6\\hat i-9\\hat j+18\\hat k\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "The direction angles of a vector are \\(\\alpha,\\beta,\\gamma\\). Find \\(\\cos2\\alpha+\\cos2\\beta+\\cos2\\gamma\\).",
+"a": "\\(-1\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "The vector \\(\\vec r\\) has length 10 and makes the angles \\(45^\\circ\\) with the \\(x\\)-axis and \\(60^\\circ\\) with the \\(y\\)-axis. Find all possible values of its \\(z\\)-component.",
+"a": "\\(\\pm5\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "A vector lies in the \\(yz\\)-plane, has length 6 and makes \\(30^\\circ\\) with the positive \\(y\\)-axis. Its \\(z\\)-component is positive. Find the vector.",
+"a": "\\(3\\sqrt3\\hat j+3\\hat k\\)",
+"p": 2
+}
+],
+"np": [
+{
+"l": "L1",
+"t": "E-6",
+"p": 1
+},
+{
+"l": "L1",
+"t": "E-41",
+"p": 1
+},
+{
+"l": "L1",
+"t": "N-Ex3",
+"p": 1
+},
+{
+"l": "L1",
+"t": "N-10.1-4",
+"p": 1
+},
+{
+"l": "L1",
+"t": "N-10.2-13",
+"p": 1
+},
+{
+"l": "L1",
+"q": "Write the unit vector in the direction of \\(3\\hat i-4\\hat j\\).",
+"a": "\\(\\frac35\\hat i-\\frac45\\hat j\\)",
+"p": 2
+},
+{
+"l": "L1",
+"q": "Find the length of \\(\\hat i-2\\hat j+2\\hat k\\).",
+"a": "3",
+"p": 2
+},
+{
+"l": "L1",
+"q": "Find the direction cosines of the \\(y\\)-axis.",
+"a": "\\(0,1,0\\)",
+"p": 2
+},
+{
+"l": "L2",
+"t": "E-Ex5",
+"p": 2
+},
+{
+"l": "L2",
+"q": "A vector makes the same acute angle with all three axes and has length 6. Find the vector.",
+"a": "\\(2\\sqrt3(\\hat i+\\hat j+\\hat k)\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "The point \\(P\\) is 14 units from the origin and \\(\\vec{OP}\\) has the direction ratios \\(3,-2,6\\). Find the position vector of \\(P\\) when its \\(x\\)-coordinate is positive.",
+"a": "\\(6\\hat i-4\\hat j+12\\hat k\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "Find the angle between \\(\\hat i+\\hat j+\\sqrt2\\hat k\\) and the \\(z\\)-axis.",
+"a": "\\(45^\\circ\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "The direction angles of a vector satisfy \\(\\alpha=\\beta\\) and \\(\\gamma=90^\\circ\\), and \\(\\alpha\\) is acute. Find \\(\\alpha\\).",
+"a": "\\(45^\\circ\\)",
+"p": 2
+}
+]
+},
+"2": {
+"pyq": [
+{
+"l": "L1",
+"i": "CUET20260514S2-021",
+"p": 1
+},
+{
+"l": "L1",
+"i": "CBSE26S42-Q24",
+"a": "\\(2\\hat{i}+2\\hat{j}\\)",
+"p": 1
+},
+{
+"l": "L1",
+"i": "CBSE26-Q14",
+"p": 1
+},
+{
+"l": "L1",
+"i": "CBSE26S21-Q13",
+"p": 1
+},
+{
+"l": "L1",
+"i": "CBSE25S11-Q25B",
+"a": "\\(-18\\hat{i}+6\\hat{j}+9\\hat{k}\\)",
+"p": 1
+},
+{
+"l": "L1",
+"i": "CBSE25S21-Q24",
+"a": "\\(\\dfrac14\\)",
+"p": 1
+},
+{
+"l": "L1",
+"i": "CBSE25S6-Q24B",
+"a": "\\(-3\\)",
+"p": 1
+},
+{
+"l": "L1",
+"i": "CBSE25S41-Q11",
+"p": 1
+},
+{
+"l": "L1",
+"i": "CBSE25S51-Q17",
+"p": 2
+},
+{
+"l": "L1",
+"i": "CBSE25S71-Q15",
+"p": 2
+},
+{
+"l": "L1",
+"i": "CBSE25S12-Q02",
+"p": 2
+},
+{
+"l": "L1",
+"i": "CBSE24S11-Q15",
+"p": 2
+},
+{
+"l": "L1",
+"i": "CBSE24S31-Q15",
+"p": 2
+},
+{
+"l": "L1",
+"i": "NDA20230903094",
+"p": 2
+},
+{
+"l": "L2",
+"i": "IAT20260607033",
+"p": 2
+},
+{
+"l": "L2",
+"i": "NDA20240901054",
+"p": 2
+}
+],
+"np": [
+{
+"l": "L1",
+"t": "N-M-5",
+"p": 1
+},
+{
+"l": "L1",
+"t": "N-M-6",
+"p": 1
+},
+{
+"l": "L1",
+"t": "E-2",
+"p": 1
+},
+{
+"l": "L1",
+"t": "E-3",
+"p": 1
+},
+{
+"l": "L1",
+"t": "E-5",
+"p": 1
+},
+{
+"l": "L1",
+"t": "E-21",
+"p": 1
+},
+{
+"l": "L1",
+"t": "E-24",
+"p": 1
+},
+{
+"l": "L1",
+"t": "E-32",
+"p": 1
+},
+{
+"l": "L1",
+"t": "N-Ex4",
+"p": 1
+},
+{
+"l": "L1",
+"t": "N-Ex6",
+"p": 1
+},
+{
+"l": "L1",
+"t": "N-Ex7",
+"p": 2
+},
+{
+"l": "L1",
+"t": "N-Ex8",
+"p": 2
+},
+{
+"l": "L1",
+"t": "N-Ex10",
+"p": 2
+},
+{
+"l": "L1",
+"t": "N-10.2-1",
+"p": 2
+},
+{
+"l": "L1",
+"t": "N-10.2-4",
+"p": 2
+},
+{
+"l": "L2",
+"t": "E-37",
+"p": 2
+},
+{
+"l": "L2",
+"q": "\\(ABCDEF\\) is a regular hexagon with \\(\\vec{AB}=\\vec a\\) and \\(\\vec{BC}=\\vec b\\). Write \\(\\vec{CD}\\) with \\(\\vec a\\) and \\(\\vec b\\).",
+"a": "\\(\\vec b-\\vec a\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "A plane flies 300 km towards the east and then 400 km towards the north. How far is it from the start?",
+"a": "500 km",
+"p": 2
+}
+]
+},
+"3": {
+"pyq": [
+{
+"l": "L1",
+"i": "CUET20260518S1-035",
+"p": 1
+},
+{
+"l": "L1",
+"i": "NDA20250413028",
+"p": 1
+},
+{
+"l": "L1",
+"i": "CBSE25S11-Q29B",
+"a": "\\(2:3\\)",
+"p": 1
+},
+{
+"l": "L1",
+"i": "CBSE25S21-Q21B",
+"a": "\\(\\dfrac{3\\vec\\beta-\\vec\\alpha}2\\)",
+"p": 1
+},
+{
+"l": "L1",
+"i": "KCET20240418108",
+"p": 1
+},
+{
+"l": "L1",
+"i": "CUET20230522S3-016",
+"p": 1
+},
+{
+"l": "L1",
+"i": "NDA20220410097",
+"p": 2
+},
+{
+"l": "L1",
+"i": "KCET20200730079",
+"p": 2
+},
+{
+"l": "L1",
+"q": "Find the position vector of the point that divides the join of \\(A(1,2,3)\\) and \\(B(4,5,-3)\\) internally in the ratio \\(1:2\\).",
+"a": "\\(2\\hat i+3\\hat j+\\hat k\\)",
+"p": 2
+},
+{
+"l": "L1",
+"q": "Two vertices of a triangle have the position vectors \\(\\hat i+\\hat j\\) and \\(2\\hat i-\\hat k\\), and its centroid is the origin. Find the position vector of the third vertex.",
+"a": "\\(-3\\hat i-\\hat j+\\hat k\\)",
+"p": 2
+},
+{
+"l": "L1",
+"q": "Find the length of the median through \\(A\\) of the triangle with \\(\\vec{AB}=2\\hat i+4\\hat j\\) and \\(\\vec{AC}=4\\hat i+4\\hat k\\).",
+"a": "\\(\\sqrt{17}\\)",
+"p": 2
+},
+{
+"l": "L2",
+"i": "CBSE24S31-Q24",
+"a": "\\(-\\dfrac53\\hat{i}+\\dfrac23\\hat{j}+\\dfrac53\\hat{k}\\); \\(3:1\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "In which ratio does the \\(xy\\)-plane divide the segment from \\(A(1,2,4)\\) to \\(B(3,-1,-2)\\)?",
+"a": "\\(2:1\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "\\(ABCD\\) is a parallelogram with \\(A(1,0,2)\\), \\(B(3,1,1)\\) and \\(C(4,3,5)\\). Find the position vector of \\(D\\).",
+"a": "\\(2\\hat i+2\\hat j+6\\hat k\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "The points \\(A(\\vec a)\\) and \\(B(\\vec b)\\) are given and \\(C\\) lies on \\(AB\\) produced with \\(AC=3AB\\). Find the position vector of \\(C\\).",
+"a": "\\(3\\vec b-2\\vec a\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "\\(E\\) and \\(F\\) are the midpoints of \\(AC\\) and \\(BD\\) of a quadrilateral \\(ABCD\\), and \\(\\vec{AB}+\\vec{CD}=k\\,\\vec{EF}\\). Find \\(k\\).",
+"a": "2",
+"p": 2
+},
+{
+"l": "L3",
+"q": "In the triangle \\(ABC\\) the point \\(D\\) divides \\(BC\\) in the ratio \\(2:1\\), and \\(E\\) is the midpoint of \\(AD\\). Write \\(\\vec{AE}\\) with \\(\\vec{AB}=\\vec p\\) and \\(\\vec{AC}=\\vec q\\).",
+"a": "\\(\\frac{\\vec p+2\\vec q}6\\)",
+"p": 2
+}
+],
+"np": [
+{
+"l": "L1",
+"t": "E-20",
+"p": 1
+},
+{
+"l": "L1",
+"t": "N-Ex11",
+"p": 1
+},
+{
+"l": "L1",
+"t": "N-10.2-15",
+"p": 1
+},
+{
+"l": "L1",
+"t": "N-10.2-16",
+"p": 1
+},
+{
+"l": "L1",
+"q": "Find the midpoint of the segment joining \\(A(1,-3,5)\\) and \\(B(3,1,-1)\\).",
+"a": "\\((2,-1,2)\\)",
+"p": 1
+},
+{
+"l": "L1",
+"q": "Find the centroid of the triangle with the vertices \\((1,2,3)\\), \\((4,0,-1)\\) and \\((1,1,4)\\).",
+"a": "\\((2,1,2)\\)",
+"p": 1
+},
+{
+"l": "L1",
+"q": "\\(C(3,4,5)\\) is the midpoint of \\(A(1,2,3)\\) and \\(B\\). Find \\(B\\).",
+"a": "\\((5,6,7)\\)",
+"p": 1
+},
+{
+"l": "L2",
+"t": "N-M-9",
+"p": 1
+},
+{
+"l": "L2",
+"t": "E-4",
+"p": 2
+},
+{
+"l": "L2",
+"t": "E-Ex17",
+"p": 2
+},
+{
+"l": "L2",
+"q": "The point \\(P\\) divides the join of \\(2\\vec a+\\vec b\\) and \\(\\vec a-\\vec b\\) internally in the ratio \\(3:2\\). Find its position vector.",
+"a": "\\(\\frac{7\\vec a-\\vec b}5\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "In which ratio does the \\(yz\\)-plane divide the join of \\((-2,4,7)\\) and \\((3,-5,8)\\)?",
+"a": "\\(2:3\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "\\(M\\) is the midpoint of \\(AB\\), and \\(O\\) is any point. Write \\(\\vec{OA}+\\vec{OB}\\) with \\(\\vec{OM}\\).",
+"a": "\\(2\\,\\vec{OM}\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "The point \\(Q\\) lies on \\(OP\\) produced with \\(OQ=\\frac52\\,OP\\), and \\(P\\) is \\((2,-4,6)\\). Find \\(Q\\).",
+"a": "\\((5,-10,15)\\)",
+"p": 2
+},
+{
+"l": "L3",
+"q": "\\(G\\) is the centroid of the triangle \\(ABC\\). Write \\(\\vec{AG}\\) with \\(\\vec{AB}=\\vec p\\) and \\(\\vec{AC}=\\vec q\\).",
+"a": "\\(\\frac{\\vec p+\\vec q}3\\)",
+"p": 2
+}
+]
+},
+"4": {
+"pyq": [
+{
+"l": "L1",
+"i": "ISC2026I-Q16B",
+"a": "\\(\\dfrac\\pi3\\)",
+"p": 1
+},
+{
+"l": "L1",
+"i": "ISC2026I-Q15-03",
+"p": 1
+},
+{
+"l": "L1",
+"i": "ISC2025-Q15-01",
+"p": 1
+},
+{
+"l": "L1",
+"i": "ISC2024-Q15-04",
+"a": "3",
+"p": 1
+},
+{
+"l": "L1",
+"i": "ISC2023-Q15-05",
+"a": "14",
+"p": 1
+},
+{
+"l": "L1",
+"i": "NDA20260913067",
+"p": 1
+},
+{
+"l": "L1",
+"i": "CUET20260518S2-041",
+"p": 1
+},
+{
+"l": "L1",
+"i": "KCET20260424110",
+"p": 2
+},
+{
+"l": "L2",
+"i": "CUET20260518S2-044",
+"p": 2
+},
+{
+"l": "L2",
+"i": "CUET20260519S2-047",
+"p": 2
+},
+{
+"l": "L2",
+"i": "CUET20260514S2-016",
+"p": 2
+},
+{
+"l": "L2",
+"i": "KCET20260424111",
+"p": 2
+},
+{
+"l": "L2",
+"i": "CBSE26S31-Q24",
+"a": "\\(\\dfrac\\pi2\\)",
+"p": 2
+},
+{
+"l": "L2",
+"i": "NDA20250914069",
+"p": 2
+},
+{
+"l": "L2",
+"i": "KCET20250417095",
+"p": 2
+},
+{
+"l": "L2",
+"i": "CBSE25S71-Q31A",
+"a": "\\(-5\\)",
+"p": 2
+},
+{
+"l": "L2",
+"i": "CBSE25S22-Q01",
+"p": 3
+},
+{
+"l": "L2",
+"i": "NDA20240901053",
+"p": 3
+},
+{
+"l": "L2",
+"i": "NDA20240901055",
+"p": 3
+},
+{
+"l": "L2",
+"i": "CUET20240516S1-020",
+"p": 3
+},
+{
+"l": "L2",
+"i": "NDA20240421070",
+"p": 3
+},
+{
+"l": "L2",
+"i": "CBSE24S21-Q29",
+"a": "\\(A=\\cos^{-1}\\sqrt{\\dfrac{35}{41}}\\), \\(B=\\cos^{-1}\\sqrt{\\dfrac6{41}}\\), \\(C=90^\\circ\\)",
+"p": 3
+},
+{
+"l": "L2",
+"i": "CBSE24S22-Q27",
+"a": "\\(\\pi\\)",
+"p": 3
+},
+{
+"l": "L2",
+"i": "CBSE24S32-Q23",
+"a": "\\(\\dfrac\\pi3\\)",
+"p": 3
+}
+],
+"np": [
+{
+"l": "L1",
+"t": "N-M-16",
+"p": 1
+},
+{
+"l": "L1",
+"t": "N-M-17",
+"p": 1
+},
+{
+"l": "L1",
+"t": "E-9",
+"p": 1
+},
+{
+"l": "L1",
+"t": "E-22",
+"p": 1
+},
+{
+"l": "L1",
+"t": "E-23",
+"p": 1
+},
+{
+"l": "L1",
+"t": "E-40",
+"p": 1
+},
+{
+"l": "L2",
+"t": "N-M-13",
+"p": 1
+},
+{
+"l": "L2",
+"t": "E-29",
+"p": 1
+},
+{
+"l": "L2",
+"t": "E-31",
+"p": 2
+},
+{
+"l": "L2",
+"t": "E-34",
+"p": 2
+},
+{
+"l": "L2",
+"t": "E-36",
+"p": 2
+},
+{
+"l": "L2",
+"t": "N-Ex28",
+"p": 2
+},
+{
+"l": "L2",
+"t": "N-Ex29",
+"p": 2
+},
+{
+"l": "L2",
+"t": "E-Ex19",
+"p": 2
+},
+{
+"l": "L2",
+"t": "E-12",
+"p": 2
+}
+]
+}
+},
+"12I22": {
+"5": {
+"pyq": [
+{
+"l": "L1",
+"i": "ISC2023-Q15-01",
+"p": 1
+},
+{
+"l": "L1",
+"i": "ISC2023-Q15-03",
+"a": "\\(2\\sqrt2\\)",
+"p": 1
+},
+{
+"l": "L1",
+"i": "ISC2020-Q16B",
+"a": "\\(\\dfrac{\\sqrt{165}}2\\)",
+"p": 1
+},
+{
+"l": "L1",
+"i": "CUET20260515S1-040",
+"p": 1
+},
+{
+"l": "L1",
+"i": "CUET20260512S2-038",
+"p": 1
+},
+{
+"l": "L1",
+"i": "CUET20260512S2-020",
+"p": 1
+},
+{
+"l": "L1",
+"i": "CUET20260512S2-026",
+"p": 1
+},
+{
+"l": "L2",
+"i": "NDA20260913069",
+"p": 2
+},
+{
+"l": "L2",
+"i": "NDA20260913070",
+"p": 2
+},
+{
+"l": "L2",
+"i": "CUET20260514S2-040",
+"p": 2
+},
+{
+"l": "L2",
+"i": "CUET20260515S1-047",
+"p": 2
+},
+{
+"l": "L2",
+"i": "CUET20260518S1-045",
+"p": 2
+},
+{
+"l": "L2",
+"i": "CUET20260519S1-032",
+"p": 2
+},
+{
+"l": "L2",
+"i": "CUET20260512S2-023",
+"p": 3
+},
+{
+"l": "L2",
+"i": "CUET20260514S2-027",
+"p": 3
+},
+{
+"l": "L2",
+"i": "CBSE26-Q24",
+"a": "\\(4\\hat{i}-2\\hat{j}+4\\hat{k}\\) and \\(2\\hat{i}-2\\hat{j}\\); lengths \\(6\\), \\(2\\sqrt2\\)",
+"p": 3
+},
+{
+"l": "L2",
+"i": "CBSE26S6-Q24",
+"a": "\\(\\pm\\dfrac1{\\sqrt{165}}(10\\hat{i}+7\\hat{j}-4\\hat{k})\\)",
+"p": 3
+},
+{
+"l": "L2",
+"i": "CBSE26S41-Q17",
+"p": 3
+},
+{
+"l": "L2",
+"i": "NDA20250914070",
+"p": 3
+},
+{
+"l": "L2",
+"i": "IAT20250525039",
+"p": 3
+},
+{
+"l": "L2",
+"i": "NDA20240421069",
+"p": 3
+}
+],
+"np": [
+{
+"l": "L1",
+"t": "N-M-19",
+"p": 1
+},
+{
+"l": "L1",
+"t": "E-8",
+"p": 1
+},
+{
+"l": "L1",
+"t": "E-25",
+"p": 1
+},
+{
+"l": "L1",
+"t": "E-27",
+"p": 1
+},
+{
+"l": "L1",
+"t": "E-33",
+"p": 1
+},
+{
+"l": "L1",
+"t": "E-38",
+"p": 1
+},
+{
+"l": "L1",
+"t": "E-39",
+"p": 1
+},
+{
+"l": "L1",
+"t": "N-Ex22",
+"p": 1
+},
+{
+"l": "L1",
+"t": "N-Ex24",
+"p": 1
+},
+{
+"l": "L2",
+"t": "N-M-12",
+"p": 2
+},
+{
+"l": "L2",
+"t": "E-26",
+"p": 2
+},
+{
+"l": "L2",
+"t": "N-Ex23",
+"p": 2
+},
+{
+"l": "L2",
+"t": "E-Ex7",
+"p": 2
+},
+{
+"l": "L2",
+"t": "E-11",
+"p": 2
+},
+{
+"l": "L2",
+"t": "E-17",
+"p": 2
+},
+{
+"l": "L3",
+"t": "E-18",
+"p": 2
+}
+]
+},
+"6": {
+"pyq": [
+{
+"l": "L1",
+"i": "CUET20230702S3-038",
+"p": 1
+},
+{
+"l": "L1",
+"i": "NDA20210418074",
+"p": 1
+},
+{
+"l": "L1",
+"q": "Find \\([\\hat i\\ \\hat k\\ \\hat j]\\).",
+"a": "\\(-1\\)",
+"p": 1
+},
+{
+"l": "L1",
+"q": "Find the volume of the parallelepiped with the edges \\(2\\hat i+3\\hat j\\), \\(\\hat i+\\hat j+\\hat k\\) and \\(\\hat i-\\hat k\\).",
+"a": "4",
+"p": 1
+},
+{
+"l": "L2",
+"i": "NDA20250413027",
+"p": 1
+},
+{
+"l": "L2",
+"i": "KCET20240418111",
+"p": 1
+},
+{
+"l": "L2",
+"i": "NDA20220904068",
+"p": 1
+},
+{
+"l": "L2",
+"i": "NDA20211114069",
+"p": 2
+},
+{
+"l": "L2",
+"i": "KCET20180418070",
+"p": 2
+},
+{
+"l": "L2",
+"q": "The vectors \\(\\hat i+2\\hat j+3\\hat k\\), \\(\\lambda\\hat i+\\hat j\\) and \\(3\\hat i+\\hat j+2\\hat k\\) are coplanar. Find \\(\\lambda\\).",
+"a": "\\(-7\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "If \\([\\vec a\\ \\vec b\\ \\vec c]=3\\), find \\([2\\vec a\\ \\ \\vec b+\\vec a\\ \\ \\vec c-\\vec b]\\).",
+"a": "6",
+"p": 2
+},
+{
+"l": "L2",
+"q": "Are the points \\(A(1,0,0)\\), \\(B(0,1,0)\\), \\(C(0,0,1)\\) and \\(D(1,1,-1)\\) coplanar?",
+"a": "Yes",
+"p": 2
+},
+{
+"l": "L2",
+"q": "Find the volume of the tetrahedron with the vertices \\(O(0,0,0)\\), \\(A(2,0,0)\\), \\(B(1,3,0)\\) and \\(C(1,1,4)\\).",
+"a": "4",
+"p": 2
+},
+{
+"l": "L2",
+"q": "Find \\(\\hat i\\times(\\hat j\\times\\hat k)+\\hat j\\times(\\hat k\\times\\hat i)+\\hat k\\times(\\hat i\\times\\hat j)\\).",
+"a": "\\(\\vec0\\)",
+"p": 2
+},
+{
+"l": "L2",
+"q": "If \\([\\vec a\\ \\vec b\\ \\vec c]=4\\), find \\([\\vec a\\times\\vec b\\ \\ \\vec b\\times\\vec c\\ \\ \\vec c\\times\\vec a]\\).",
+"a": "16",
+"p": 2
+},
+{
+"l": "L3",
+"q": "\\(\\vec a,\\vec b\\) are perpendicular unit vectors. Find \\(|\\vec a\\times(\\vec a\\times\\vec b)|\\).",
+"a": "1",
+"p": 2
+}
+],
+"np": [
+{
+"l": "L1",
+"q": "Find \\([\\hat i\\ \\hat j\\ \\hat k]\\).",
+"a": "1",
+"p": 1
+},
+{
+"l": "L1",
+"q": "Find \\(\\vec a\\cdot(\\vec a\\times\\vec b)\\).",
+"a": "0",
+"p": 1
+},
+{
+"l": "L2",
+"q": "Find \\(\\lambda\\) if \\(2\\hat i-\\hat j+\\hat k\\), \\(\\hat i+2\\hat j-3\\hat k\\) and \\(3\\hat i+\\lambda\\hat j+5\\hat k\\) are coplanar.",
+"a": "\\(-4\\)",
+"p": 1
+},
+{
+"l": "L2",
+"q": "The volume of the parallelepiped on \\(\\vec a,\\vec b,\\vec c\\) is 5. Find the volume of the one on \\(2\\vec a,3\\vec b,\\vec c\\).",
+"a": "30",
+"p": 1
+},
+{
+"l": "L2",
+"q": "Are the points \\((0,-1,0)\\), \\((2,1,-1)\\), \\((1,1,1)\\) and \\((3,3,0)\\) coplanar?",
+"a": "Yes",
+"p": 1
+},
+{
+"l": "L2",
+"q": "Find \\(\\hat i\\times(\\hat i\\times\\hat j)\\).",
+"a": "\\(-\\hat j\\)",
+"p": 1
+},
+{
+"l": "L2",
+"q": "\\(\\vec a=\\hat i+\\hat j\\), \\(\\vec b=\\hat j+\\hat k\\), \\(\\vec c=\\hat k+\\hat i\\). Find \\(\\vec a\\times(\\vec b\\times\\vec c)\\).",
+"a": "\\(\\hat j-\\hat i\\)",
+"p": 1
+},
+{
+"l": "L3",
+"q": "\\(|\\vec a|=2\\), \\(|\\vec b|=3\\), \\(|\\vec c|=4\\) and the three vectors are perpendicular in pairs. Find \\(|[\\vec a\\ \\vec b\\ \\vec c]|\\).",
+"a": "24",
+"p": 1
+},
+{
+"l": "L3",
+"q": "The volume of a tetrahedron on \\(\\hat i\\), \\(\\hat i+\\hat j\\) and \\(\\hat i+\\hat j+m\\hat k\\) is \\(\\frac12\\), and \\(m>0\\). Find \\(m\\).",
+"a": "3",
+"p": 1
+}
+]
+}
 }
 }

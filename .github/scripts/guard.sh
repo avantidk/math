@@ -121,10 +121,26 @@ for f in glob.glob('.github/scripts/learn/*.md'):
         x = re.findall(r'(?m)^exn: (\S+)', sec); named += x
         if len(x) > 8: bad.append(f'{f}: more than 8 practice questions in one lecture.')
 if set(named) != np: bad.append(f'learn/np.json and the exn: lines differ (run learn_np.py): {sorted(set(named) ^ np)[:5]}')
-D = json.load(open('.github/scripts/learn/dpp.json', encoding='utf-8')); rows = {k: [z['i'] for c in D.values() for l in c.values() for z in l[k] if 'i' in z] for k in ('pyq', 'np')}; isnp = lambda i: re.match(r'(CG|BB|AL)-', i)
+D = json.load(open('.github/scripts/learn/dpp.json', encoding='utf-8')); board = {k: v for k, v in D.items() if re.match(r'1[12][NI]', k)}; D = {k: v for k, v in D.items() if k not in board}; rows = {k: [z['i'] for c in D.values() for l in c.values() for z in l[k] if 'i' in z] for k in ('pyq', 'np')}; isnp = lambda i: re.match(r'(CG|BB|AL)-', i)
 if any(len(v) != len(set(v)) for v in rows.values()) or any(isnp(i) for i in rows['pyq']) or not all(isnp(i) for i in rows['np']): bad.append('learn/dpp.json repeats a question or mixes past papers and practice questions.')
+for c, ls in board.items():   # /learn/ncert and /learn/isc (owner, 1 Jan 2027): past papers of the board exams, and the textbook ("t") in the Non-PYQs DPP; never a question of the practice books
+    u = [z['i'] for l in ls.values() for z in l['pyq'] if 'i' in z]; t = [z['t'] for l in ls.values() for z in l['np'] if 't' in z]
+    if len(u) != len(set(u)) or len(t) != len(set(t)) or any('i' in z for l in ls.values() for z in l['np']) or not all(re.match('CBSE|KCET|NDA|CUET|IAT|ISC', i) for i in u): bad.append(f'learn/dpp.json {c}: a question twice, or one that does not belong in a board DPP.')
 nd = json.load(open('.github/scripts/learn/np-dpp.json', encoding='utf-8'))   # the practice questions of the Non-PYQ DPPs (owner, 30 Dec 2026, v1297): only those, question and answer, never a solution
 if set(nd) != set(rows['np']) or any(z.get('s') for z in nd.values()): bad.append('learn/np-dpp.json holds other questions than the Non-PYQ DPPs, or a solution (run learn_dpp.py).')
+for b in bad: print('GUARD:', b)
+raise SystemExit(1 if bad else 0)
+PY
+
+# Textbook Solutions (owner's order, 1 Jan 2027, v1303; an exception to "no question lists on public pages"): ONLY the questions of the NCERT books named in build_textbook.py, each page names the book and its publisher as the owner; never a practice question, a handout or a past paper list; the book files themselves never stand here.
+python3 - <<'PY' || fail=1
+import glob, re
+bad = []
+for f in glob.glob('textbook-solutions/**/*.html', recursive=True):
+    t = open(f, encoding='utf-8').read()
+    if not re.match(r'textbook-solutions/(ncert|ncert-exemplar)/class-1[12]/[a-z-]+\.html$', f): bad.append(f'{f} is not a known book.')
+    if 'class="tb-src"' not in t or 'National Council of Educational Research and Training' not in t or 'not connected with NCERT' not in t: bad.append(f'{f} does not name the book and its publisher.')
+    if re.search(r'\b(CG|BB|AL)-\d|nonpyq|sol-np|"/np/', t): bad.append(f'{f} names practice content.')
 for b in bad: print('GUARD:', b)
 raise SystemExit(1 if bad else 0)
 PY

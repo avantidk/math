@@ -1,11 +1,11 @@
 {
 "about": [
 "fe18b7fa9605",
-"2027-01-01"
+"2027-01-02"
 ],
 "contact": [
 "3fc0bdd2a9dd",
-"2027-01-01"
+"2027-01-02"
 ],
 "exams": [
 "31673d2b7b3f",
@@ -1813,34 +1813,46 @@
 ],
 "i-am-with-you": [
 "01e1cc7a3d74",
-"2027-01-01"
+"2027-01-02"
 ],
 "i-am-with-you/a-bad-test": [
 "cd3b7228472b",
-"2027-01-01"
+"2027-01-02"
 ],
 "i-am-with-you/a-plan-for-today": [
 "22da6d0a9927",
-"2027-01-01"
+"2027-01-02"
 ],
 "i-am-with-you/exam-fear": [
 "5b82edf96f27",
-"2027-01-01"
+"2027-01-02"
 ],
 "i-am-with-you/feeling-alone": [
 "14f5b094c669",
-"2027-01-01"
+"2027-01-02"
 ],
 "i-am-with-you/sleep": [
 "4d3cf01bf6ac",
-"2027-01-01"
+"2027-01-02"
 ],
 "index": [
 "69ee825e44e2",
-"2027-01-01"
+"2027-01-02"
 ],
 "learn": [
-"3aee0d3a4090",
+"cf1a1d479c36",
+"2027-01-01"
+],
+"learn/isc": [
+"4db8414c82b8",
+"2027-01-01"
+],
+"learn/isc/vectors": [
+"2f9a8d686dcc",
+"2027-01-01"
+],
+"learn/isc/vectors-continued": [
+"4ce88c96647a",
 "2027-01-01"
 ],
 "learn/jee-advanced": [
@@ -1852,223 +1864,275 @@
 "2026-12-30"
 ],
 "learn/jee/circle": [
-"938e562a61fa",
+"212e024ac526",
 "2027-01-01"
 ],
 "learn/jee/circle/centre-and-radius": [
-"87e4a6761475",
+"e2baa938e420",
 "2027-01-01"
 ],
 "learn/jee/circle/chord-of-contact": [
-"cc1491bdcbc7",
+"aaef1c5505a6",
 "2027-01-01"
 ],
 "learn/jee/circle/chord-with-a-given-midpoint": [
-"8c8825e6f4ee",
+"e0a1c3b7256a",
 "2027-01-01"
 ],
 "learn/jee/circle/circle-through-given-points": [
-"a9cf10571fd5",
+"4bbe365898f6",
 "2027-01-01"
 ],
 "learn/jee/circle/circle-touching-given-lines": [
-"41ae08ee678a",
+"c3b2cb024979",
 "2027-01-01"
 ],
 "learn/jee/circle/circles-touching-the-axes": [
-"b4118855bd09",
+"1e446dbe505b",
 "2027-01-01"
 ],
 "learn/jee/circle/common-chord-and-family-of-circles": [
-"b7c0ecb02768",
+"737844f8b1c3",
 "2027-01-01"
 ],
 "learn/jee/circle/line-and-circle": [
-"fa97340bdf83",
+"ef4a4df998a9",
 "2027-01-01"
 ],
 "learn/jee/circle/locus-problems-on-circles": [
-"9d965cab5c97",
+"5a07e9c2a11e",
 "2027-01-01"
 ],
 "learn/jee/circle/position-of-a-point": [
-"9c68034a66f3",
+"9fed496bb2db",
+"2027-01-01"
+],
+"learn/jee/circle/simulations": [
+"a46f629c6abd",
 "2027-01-01"
 ],
 "learn/jee/circle/tangents-and-normals": [
-"6c9eb504a0d8",
+"f4c43fc7d225",
 "2027-01-01"
 ],
 "learn/jee/circle/two-circles-and-common-tangents": [
-"912b6d00f470",
+"9b26f1a7eb95",
 "2027-01-01"
 ],
 "learn/jee/conic-sections": [
-"e78886b739d0",
+"997fd0fe4845",
 "2027-01-01"
 ],
 "learn/jee/conic-sections/area-and-maximum-minimum": [
-"cb389d44908f",
+"eae73255d592",
 "2027-01-01"
 ],
 "learn/jee/conic-sections/common-tangents": [
-"92af2a4690ba",
+"c4b7bbf7bc23",
 "2027-01-01"
 ],
 "learn/jee/conic-sections/ellipse-chords": [
-"e2e4075390cb",
+"cdfb21ed6a5d",
 "2027-01-01"
 ],
 "learn/jee/conic-sections/ellipse-eccentricity-and-foci": [
-"02d6a722b3ad",
+"56af55cd1df7",
 "2027-01-01"
 ],
 "learn/jee/conic-sections/ellipse-focal-distances": [
-"e1108d1258eb",
+"cea1a6e30bd1",
 "2027-01-01"
 ],
 "learn/jee/conic-sections/ellipse-tangents-and-normals": [
-"8d64372944f1",
+"abe264d4dbbf",
 "2027-01-01"
 ],
 "learn/jee/conic-sections/hyperbola-chords": [
-"7a0032c42c39",
+"c8ef0925e845",
 "2027-01-01"
 ],
 "learn/jee/conic-sections/hyperbola-eccentricity-and-foci": [
-"9812365b6843",
+"78b9b92c36a2",
 "2027-01-01"
 ],
 "learn/jee/conic-sections/hyperbola-tangents-and-asymptotes": [
-"f9640628a7b7",
+"3de8fdcca689",
 "2027-01-01"
 ],
 "learn/jee/conic-sections/locus-problems-on-conics": [
-"8f5761899108",
+"b2d51c53969c",
 "2027-01-01"
 ],
 "learn/jee/conic-sections/parabola-chords": [
-"3c6cc8a9dabd",
+"6bc3649a9ce6",
 "2027-01-01"
 ],
 "learn/jee/conic-sections/parabola-focal-chord": [
-"e112ce5b3831",
+"86145fbc8144",
 "2027-01-01"
 ],
 "learn/jee/conic-sections/parabola-normals": [
-"b7ff31d6b28f",
+"0b22c36f30f4",
 "2027-01-01"
 ],
 "learn/jee/conic-sections/parabola-tangents": [
-"f7a69279e72b",
+"5439797cf37b",
 "2027-01-01"
 ],
 "learn/jee/conic-sections/parabola-vertex-focus-and-directrix": [
-"7f81554f653c",
+"8823643d5343",
+"2027-01-01"
+],
+"learn/jee/conic-sections/simulations": [
+"4b9e9088053b",
 "2027-01-01"
 ],
 "learn/jee/conic-sections/two-conics-together": [
-"af65a50e7c1c",
+"9363563d2ac1",
 "2027-01-01"
 ],
 "learn/jee/straight-lines": [
-"94b1591610f5",
+"67a6eed9e0d6",
 "2027-01-01"
 ],
 "learn/jee/straight-lines/angle-between-lines": [
-"076bcb039e64",
+"6fb6d2ba72da",
 "2027-01-01"
 ],
 "learn/jee/straight-lines/centres-of-a-triangle": [
-"f74330bc7281",
+"8809635707aa",
 "2027-01-01"
 ],
 "learn/jee/straight-lines/concurrent-lines-and-angle-bisectors": [
-"150eda938439",
+"2723753e4a97",
 "2027-01-01"
 ],
 "learn/jee/straight-lines/distance-from-a-line": [
-"f914f7bb6ac0",
+"d9ec7fed1bb3",
 "2027-01-01"
 ],
 "learn/jee/straight-lines/distance-section-formula-and-area": [
-"cc07d7bd5faf",
+"c43ff725f7fa",
 "2027-01-01"
 ],
 "learn/jee/straight-lines/foot-image-and-reflection": [
-"6935143d5b21",
+"0d20ff64ca0b",
 "2027-01-01"
 ],
 "learn/jee/straight-lines/forms-of-a-line": [
-"e81ce7b37893",
+"a7cccd66feec",
 "2027-01-01"
 ],
 "learn/jee/straight-lines/locus-of-a-point": [
-"ae829a2e5e6a",
+"78ae629bb240",
 "2027-01-01"
 ],
 "learn/jee/straight-lines/parallel-and-perpendicular-lines": [
-"533894c4644d",
+"3bb04301a291",
+"2027-01-01"
+],
+"learn/jee/straight-lines/simulations": [
+"8b606fb42bd6",
 "2027-01-01"
 ],
 "learn/jee/three-dimensional-geometry": [
-"0d4e927d9123",
+"f1e7afb79ded",
 "2027-01-01"
 ],
 "learn/jee/three-dimensional-geometry/angle-between-and-family-of-planes": [
-"ec303637dd04",
+"381b3fa65473",
 "2027-01-01"
 ],
 "learn/jee/three-dimensional-geometry/area-in-space": [
-"6f8dee83dd74",
+"8d2447a38a71",
 "2027-01-01"
 ],
 "learn/jee/three-dimensional-geometry/direction-cosines-and-angle-between-lines": [
-"61fa583a28cd",
+"de8f5fc73b9e",
 "2027-01-01"
 ],
 "learn/jee/three-dimensional-geometry/distance-and-section-formula": [
-"a01733fa022b",
+"8c98458522b8",
 "2027-01-01"
 ],
 "learn/jee/three-dimensional-geometry/distance-of-a-point-from-a-line": [
-"8683b668a0c3",
+"4528839bf20f",
 "2027-01-01"
 ],
 "learn/jee/three-dimensional-geometry/distance-of-a-point-from-a-plane": [
-"bc2045a62abd",
+"25b65819448b",
 "2027-01-01"
 ],
 "learn/jee/three-dimensional-geometry/equation-of-a-line": [
-"08fd996e9899",
+"4f4ca8794f19",
 "2027-01-01"
 ],
 "learn/jee/three-dimensional-geometry/equation-of-a-plane": [
-"8db2244ede0e",
+"52ffa12f6763",
 "2027-01-01"
 ],
 "learn/jee/three-dimensional-geometry/foot-and-image-in-a-line": [
-"f95a99d0396d",
+"ad97ffe7cc09",
 "2027-01-01"
 ],
 "learn/jee/three-dimensional-geometry/foot-and-image-in-a-plane": [
-"e9fd1a3720ca",
+"4b942a4da1ce",
 "2027-01-01"
 ],
 "learn/jee/three-dimensional-geometry/intersecting-and-coplanar-lines": [
-"7676e5a4cb06",
+"4c733890b5f9",
 "2027-01-01"
 ],
 "learn/jee/three-dimensional-geometry/line-and-plane": [
-"36ddd6656dbe",
+"ba8952a776ce",
 "2027-01-01"
 ],
 "learn/jee/three-dimensional-geometry/shortest-distance-between-lines": [
-"8c5e467eef92",
+"db3dffa838ba",
+"2027-01-01"
+],
+"learn/jee/three-dimensional-geometry/simulations": [
+"85f09422577a",
 "2027-01-01"
 ],
 "learn/jee/three-dimensional-geometry/tetrahedron-cube-and-sphere": [
-"ddd99c1e06fa",
+"e34502d14559",
+"2027-01-01"
+],
+"learn/ncert": [
+"bb065cc03cf4",
+"2027-01-01"
+],
+"learn/ncert/vector-algebra": [
+"4cd9a113f9cd",
+"2027-01-01"
+],
+"learn/ncert/vector-algebra/addition-components-and-multiplication-by-a-scalar": [
+"2936c3fb007e",
+"2027-01-01"
+],
+"learn/ncert/vector-algebra/basic-concepts-types-and-direction-cosines-of-a-vector": [
+"140b5207c1cf",
+"2027-01-01"
+],
+"learn/ncert/vector-algebra/scalar-and-vector-triple-products": [
+"cd2bb7aa6e06",
+"2027-01-01"
+],
+"learn/ncert/vector-algebra/scalar-dot-product-and-projection": [
+"db3bca8f08f1",
+"2027-01-01"
+],
+"learn/ncert/vector-algebra/section-formula": [
+"3d82a827ebaa",
+"2027-01-01"
+],
+"learn/ncert/vector-algebra/simulations": [
+"db34d5ec8440",
+"2027-01-01"
+],
+"learn/ncert/vector-algebra/vector-cross-product": [
+"57a7c10913ba",
 "2027-01-01"
 ],
 "marking-scheme": [
@@ -2081,7 +2145,7 @@
 ],
 "maths-pyps": [
 "3cb7bc703a81",
-"2027-01-01"
+"2027-01-02"
 ],
 "maths-pyqs": [
 "a9053411c987",
@@ -2201,7 +2265,7 @@
 ],
 "privacy": [
 "3859d449301f",
-"2027-01-01"
+"2027-01-02"
 ],
 "q/16-sin-20-sin-40-sin-80-is-equal-to-4ea19d": [
 "3a01a8d92b6e",
@@ -2232,8 +2296,8 @@
 "2026-12-30"
 ],
 "q/abcd-is-rhombus-whose-diagonals-intersect-at-then-is-equal-to-b1b929": [
-"cfb19375d5be",
-"2026-12-30"
+"5b4341ead810",
+"2027-01-01"
 ],
 "q/ajay-is-vendor-who-informs-that-there-are-rotten-more-than-one-rotten-apple-5782d8": [
 "25c1c54ea69b",
@@ -2768,8 +2832,8 @@
 "2026-12-30"
 ],
 "q/consider-the-points-and-which-of-the-following-statements-is-true-02c1f1": [
-"40afa735fc98",
-"2026-12-30"
+"349869782b0c",
+"2027-01-01"
 ],
 "q/consider-the-quadratic-equation-let-be-the-minimum-value-the-common-ratio-is-is-2a7cf7": [
 "b29656caeb3e",
@@ -3044,8 +3108,8 @@
 "2026-12-30"
 ],
 "q/find-the-vector-of-magnitude-in-the-direction-of-are-the-points-and-respectively-771f05": [
-"b4cfcdf3bddd",
-"2026-12-30"
+"81b2b44b3d6f",
+"2027-01-01"
 ],
 "q/firm-anticipates-an-expenditure-of-for-plant-modernization-at-at-per-annum-is-use-52ad6c": [
 "fefad2930a2d",
@@ -3092,8 +3156,8 @@
 "2026-12-30"
 ],
 "q/for-any-three-vectors-and-statement-is-scalar-of-the-following-is-correct-cd1d43": [
-"3082396490ac",
-"2026-12-30"
+"a8b5b2b3d895",
+"2027-01-01"
 ],
 "q/for-any-two-events-and-which-of-the-following-from-the-options-given-below-937cd1": [
 "a43f9a110111",
@@ -3456,8 +3520,8 @@
 "2026-12-30"
 ],
 "q/for-the-vector-which-of-the-following-statements-is-from-the-options-given-below-599816": [
-"a9ce5c6aa559",
-"2026-12-30"
+"64b95c6fbf97",
+"2027-01-01"
 ],
 "q/for-three-unit-vectors-satisfying-and-the-positive-value-of-is-2a8ff8": [
 "11588b282376",
@@ -3476,8 +3540,8 @@
 "2026-12-30"
 ],
 "q/for-vector-and-then-is-equal-to-033120": [
-"474e73caae9d",
-"2026-12-30"
+"326dc082a1ca",
+"2027-01-01"
 ],
 "q/for-what-value-of-is-singular-matrix-23ff7f": [
 "35d724cdd256",
@@ -3648,8 +3712,8 @@
 "2026-12-30"
 ],
 "q/how-much-angle-does-make-with-the-positive-direction-of-axis-9772f0": [
-"b150810b2a87",
-"2026-12-30"
+"0f5d5a3b6db4",
+"2027-01-01"
 ],
 "q/identify-the-formula-used-for-list-from-list-ii-from-the-options-given-below-9e5939": [
 "2c209b2ccf10",
@@ -3776,20 +3840,20 @@
 "2026-12-30"
 ],
 "q/if-a-b-a-b-27-and-a-2-b-then-b-is-4e74ed": [
-"d66d521ae2ab",
-"2026-12-30"
+"4856260c4258",
+"2027-01-01"
 ],
 "q/if-a-b-a-c-and-a-b-a-c-where-a-0-then-dc382d": [
-"1296a7541da4",
-"2026-12-30"
+"5529700f86b8",
+"2027-01-01"
 ],
 "q/if-a-cos-2-theta-sin-2-theta-sin-a-2-is-equal-to-74f19b": [
 "7e58d3397710",
 "2026-12-30"
 ],
 "q/if-a-i-j-k-b-j-k-and-c-3-then-c-is-537d74": [
-"75c0727dca7c",
-"2026-12-30"
+"1f6cae7eafa3",
+"2027-01-01"
 ],
 "q/if-a-sin-2-x-cos-4-x-then-for-all-real-x-15b0cc": [
 "248f816c42fd",
@@ -3824,8 +3888,8 @@
 "2026-12-30"
 ],
 "q/if-and-and-vector-is-perpendicular-to-both-and-the-unit-vector-along-is-778e88": [
-"a31a351b94d8",
-"2026-12-30"
+"972741d41d31",
+"2027-01-01"
 ],
 "q/if-and-are-acute-angles-such-that-and-satisfy-equation-then-and-are-respectively-916d96": [
 "26c3a5a9e022",
@@ -3968,20 +4032,20 @@
 "2026-12-30"
 ],
 "q/if-and-are-three-vectors-such-that-where-and-between-the-vectors-and-is-d38c6d": [
-"7b5913c229ce",
-"2026-12-30"
+"0123ec9d6bdc",
+"2027-01-01"
 ],
 "q/if-and-are-three-vectors-then-the-area-of-parallelogram-having-diagonals-and-is-7621a6": [
-"9a8641d36887",
-"2026-12-30"
+"1f6ff9b81d7b",
+"2027-01-01"
 ],
 "q/if-and-are-two-collinear-vectors-then-which-of-from-the-options-given-below-50933f": [
-"aff64aaee07c",
-"2026-12-30"
+"a761894d8f8e",
+"2027-01-01"
 ],
 "q/if-and-are-two-collinear-vectors-then-which-of-the-following-is-incorrect-4f9798": [
-"77a7f40e1b66",
-"2026-12-30"
+"8891347eda87",
+"2027-01-01"
 ],
 "q/if-and-are-two-events-such-that-and-then-the-value-of-is-2a40a2": [
 "3dd7459f8e81",
@@ -4004,12 +4068,12 @@
 "2026-12-30"
 ],
 "q/if-and-are-two-non-zero-vectors-such-that-the-angle-between-and-is-6949de": [
-"d2c94c068127",
-"2026-12-30"
+"905e622535e1",
+"2027-01-01"
 ],
 "q/if-and-are-two-non-zero-vectors-such-that-then-the-value-of-is-f07687": [
-"c6f74e6e381b",
-"2026-12-30"
+"fe2337598649",
+"2027-01-01"
 ],
 "q/if-and-are-two-perpendicular-vectors-whose-direction-following-is-true-statement-0a4bc4": [
 "b0cd9c03f186",
@@ -4024,16 +4088,16 @@
 "2026-12-30"
 ],
 "q/if-and-are-two-vectors-such-that-and-then-the-angle-between-and-is-b856ce": [
-"f8e618069f36",
-"2026-12-30"
+"fe9b5de7af35",
+"2027-01-01"
 ],
 "q/if-and-are-two-vectors-such-that-and-then-the-maximum-value-of-is-e20d07": [
 "0760465c1384",
 "2026-12-30"
 ],
 "q/if-and-are-vectors-such-that-and-then-match-from-the-options-given-below-425121": [
-"1b32bb2b8ecf",
-"2026-12-30"
+"c9ce8928e37c",
+"2027-01-01"
 ],
 "q/if-and-be-three-vectors-such-that-and-then-is-equal-to-fa2580": [
 "fe980a83cd06",
@@ -4060,16 +4124,16 @@
 "2026-12-30"
 ],
 "q/if-and-then-is-equal-to-6a6b53": [
-"830220113832",
-"2026-12-30"
+"a485f1ef7cd5",
+"2027-01-01"
 ],
 "q/if-and-then-is-equal-to-6de6e2": [
-"e5727ac8800e",
-"2026-12-30"
+"729a114a762c",
+"2027-01-01"
 ],
 "q/if-and-then-is-equal-to-6ed8e9": [
-"3d230af63951",
-"2026-12-30"
+"29c3bd685948",
+"2027-01-01"
 ],
 "q/if-and-then-is-equal-to-78675a": [
 "81b3fd084875",
@@ -4100,8 +4164,8 @@
 "2026-12-30"
 ],
 "q/if-and-then-is-equal-to-9a8508": [
-"078cb36ef75d",
-"2026-12-30"
+"0eddeb0bbbeb",
+"2027-01-01"
 ],
 "q/if-and-then-is-equal-to-9beffa": [
 "b7509f670f82",
@@ -4140,24 +4204,24 @@
 "2026-12-30"
 ],
 "q/if-and-then-is-equal-to-e1b59c": [
-"f73b5237bfc7",
-"2026-12-30"
+"86f0a6e9586a",
+"2027-01-01"
 ],
 "q/if-and-then-its-graph-represents-305636": [
 "c403b6f18fe7",
 "2026-12-30"
 ],
 "q/if-and-then-match-list-with-list-ii-list-from-the-options-given-below-19f126": [
-"f9f873772168",
-"2026-12-30"
+"87a846bb6e14",
+"2027-01-01"
 ],
 "q/if-and-then-match-list-with-list-ii-list-from-the-options-given-below-2530dd": [
 "ddae860c5da4",
 "2026-12-30"
 ],
 "q/if-and-then-the-angle-between-and-is-9a517c": [
-"6d087a25942f",
-"2026-12-30"
+"6db5d5a8ffb2",
+"2027-01-01"
 ],
 "q/if-and-then-the-area-in-sq-units-of-the-parallelogram-is-a07c20": [
 "cbed4a48d215",
@@ -4188,20 +4252,20 @@
 "2026-12-30"
 ],
 "q/if-and-then-the-unit-vector-in-the-direction-of-is-e82c3a": [
-"bd875d7a0384",
-"2026-12-30"
+"fa7bb7c04a57",
+"2027-01-01"
 ],
 "q/if-and-then-the-unit-vector-in-the-direction-of-is-equal-to-bdb33d": [
-"6266bb83e5f3",
-"2026-12-30"
+"e257ad64e7b7",
+"2027-01-01"
 ],
 "q/if-and-then-the-value-of-is-1b70c7": [
 "643749798f10",
 "2026-12-30"
 ],
 "q/if-and-then-the-value-of-is-4718c6": [
-"1ec2fc51f438",
-"2026-12-30"
+"73d808972dee",
+"2027-01-01"
 ],
 "q/if-and-then-the-value-of-is-4dcec7": [
 "19162c5cbd93",
@@ -4212,8 +4276,8 @@
 "2026-12-30"
 ],
 "q/if-and-then-the-value-of-is-7b9511": [
-"762a7e85b240",
-"2026-12-30"
+"c76e3cc96b15",
+"2027-01-01"
 ],
 "q/if-and-then-the-value-of-is-8f560c": [
 "88e849f81e86",
@@ -4228,12 +4292,12 @@
 "2026-12-30"
 ],
 "q/if-and-then-the-value-of-is-d86ad0": [
-"b2ccda26cdcf",
-"2026-12-30"
+"a6cd21b497e8",
+"2027-01-01"
 ],
 "q/if-and-then-the-value-of-is-d87d11": [
-"52b1228b9bfb",
-"2026-12-30"
+"55cecb0dfd14",
+"2027-01-01"
 ],
 "q/if-and-then-the-value-of-is-d90a6d": [
 "1b0ea0b8f92e",
@@ -4248,16 +4312,16 @@
 "2026-12-30"
 ],
 "q/if-and-then-value-of-for-which-and-are-perpendicular-is-b699a3": [
-"fa1fe20a3088",
-"2026-12-30"
+"48faaa38844c",
+"2027-01-01"
 ],
 "q/if-and-then-value-of-is-633bc6": [
 "c9f147492d93",
 "2026-12-30"
 ],
 "q/if-and-then-what-is-equal-to-187548": [
-"b06e1d0ad487",
-"2026-12-30"
+"8236447373d3",
+"2027-01-01"
 ],
 "q/if-and-then-what-is-equal-to-2887b0": [
 "6c28de444733",
@@ -4268,8 +4332,8 @@
 "2026-12-30"
 ],
 "q/if-and-then-what-is-the-value-of-36f8cf": [
-"98847fcef34a",
-"2026-12-30"
+"c6646a420896",
+"2027-01-01"
 ],
 "q/if-and-then-which-of-the-following-are-correct-from-the-options-given-below-786b47": [
 "e715837da37f",
@@ -4292,8 +4356,8 @@
 "2026-12-30"
 ],
 "q/if-and-then-which-of-the-following-is-are-from-the-options-given-below-231ab5": [
-"159713b8bca2",
-"2026-12-30"
+"4c217e3058fc",
+"2027-01-01"
 ],
 "q/if-and-then-which-of-the-following-is-true-bcd90d": [
 "533d3e3a2983",
@@ -4372,8 +4436,8 @@
 "2026-12-30"
 ],
 "q/if-are-mutually-perpendicular-vectors-of-equal-magnitude-the-angle-between-and-is-e6114e": [
-"44d6c340235c",
-"2026-12-30"
+"0d55f7403c4b",
+"2027-01-01"
 ],
 "q/if-are-non-zero-real-numbers-such-that-then-the-value-of-is-ec7ce8": [
 "ee40139c458b",
@@ -4756,8 +4820,8 @@
 "2026-12-30"
 ],
 "q/if-is-position-vector-of-point-with-scalar-components-then-the-value-of-is-d688fe": [
-"9fa57f65526f",
-"2026-12-30"
+"6aa7de04ac66",
+"2027-01-01"
 ],
 "q/if-is-real-then-the-minimum-value-of-is-4781df": [
 "9c8643ee5f9d",
@@ -4884,8 +4948,8 @@
 "2026-12-30"
 ],
 "q/if-is-the-angle-between-and-then-for-vectors-from-the-options-given-below-726901": [
-"ce38601bd0b4",
-"2026-12-30"
+"9d834ebd356b",
+"2027-01-01"
 ],
 "q/if-is-the-angle-between-the-lines-and-whose-from-the-options-given-below-1e19ed": [
 "3f568ee47053",
@@ -5912,8 +5976,8 @@
 "2026-12-30"
 ],
 "q/if-then-the-angle-between-and-is-equal-to-9c5379": [
-"0c25932b1f13",
-"2026-12-30"
+"e00146a70655",
+"2027-01-01"
 ],
 "q/if-then-the-determinant-of-the-matrix-is-a2abe9": [
 "73065e50ad50",
@@ -6192,12 +6256,12 @@
 "2026-12-30"
 ],
 "q/if-two-vectors-and-are-such-that-and-then-is-30942f": [
-"b5f605f51341",
-"2026-12-30"
+"4760e2ecaff2",
+"2027-01-01"
 ],
 "q/if-unit-vector-makes-equal-acute-angles-with-the-the-projection-of-on-is-277aef": [
-"65c13772eb09",
-"2026-12-30"
+"5925e0549d51",
+"2027-01-01"
 ],
 "q/if-variable-line-drawn-through-the-intersection-of-the-of-the-midpoint-of-is-a276f8": [
 "c2c8a42495ba",
@@ -6548,8 +6612,8 @@
 "2026-12-30"
 ],
 "q/in-consider-the-following-statements-choose-the-correct-answer-from-the-options-a81cb4": [
-"49a11de1d97d",
-"2026-12-30"
+"b71a35d6e48f",
+"2027-01-01"
 ],
 "q/in-game-can-give-points-to-can-give-points-many-points-make-the-game-d0a421": [
 "8d2b63714dcb",
@@ -7036,8 +7100,8 @@
 "2026-12-30"
 ],
 "q/let-and-be-the-vectors-consider-the-following-ii-above-are-not-well-defined-3eec5c": [
-"53d4e702c80d",
-"2026-12-30"
+"e7aee104ea97",
+"2027-01-01"
 ],
 "q/let-and-be-the-vertices-of-triangle-if-is-where-is-the-point-is-bfc2a0": [
 "b1ad6ffb97b5",
@@ -7156,36 +7220,36 @@
 "2026-12-30"
 ],
 "q/let-and-be-two-unit-vectors-if-the-vectors-the-angle-between-and-is-a16d65": [
-"572a4ba79e51",
-"2026-12-30"
+"6e0b27bc4b97",
+"2027-01-01"
 ],
 "q/let-and-be-two-unit-vectors-such-that-and-is-the-angle-between-and-21ef49": [
-"0ed4f3186311",
-"2026-12-30"
+"730e15a6fc7c",
+"2027-01-01"
 ],
 "q/let-and-be-two-unit-vectors-such-that-is-from-the-options-given-below-a18810": [
-"e949ef62a110",
-"2026-12-30"
+"82372c5d6f49",
+"2027-01-01"
 ],
 "q/let-and-be-two-vectors-let-and-be-vector-value-of-is-equal-to-4f75d3": [
 "81ea81f797f5",
 "2026-12-30"
 ],
 "q/let-and-be-two-vectors-such-that-and-the-then-the-value-of-is-efb441": [
-"f0e99c5d3646",
-"2026-12-30"
+"0f5004bd54c3",
+"2027-01-01"
 ],
 "q/let-and-be-unit-vectors-inclined-at-an-acute-if-then-is-equal-to-7b97a8": [
 "930c5afd8d39",
 "2026-12-30"
 ],
 "q/let-and-be-unit-vectors-inclined-at-what-is-represented-by-the-vectors-and-4f9439": [
-"df47122e2839",
-"2026-12-30"
+"8a1d43b86a5c",
+"2027-01-01"
 ],
 "q/let-and-be-unit-vectors-such-that-if-the-then-what-is-equal-to-2fddd6": [
-"d30878cab32e",
-"2026-12-30"
+"83e5a61b0324",
+"2027-01-01"
 ],
 "q/let-and-be-vector-such-that-and-then-is-equal-to-a0f0d0": [
 "b6a216c0f987",
@@ -7312,8 +7376,8 @@
 "2026-12-30"
 ],
 "q/let-and-then-is-unit-vector-and-are-parallel-from-the-options-given-below-5565aa": [
-"784728e79ddb",
-"2026-12-30"
+"39a1e80fb7ab",
+"2027-01-01"
 ],
 "q/let-and-then-the-and-is-a90891": [
 "6991fac7cb37",
@@ -7356,8 +7420,8 @@
 "2026-12-30"
 ],
 "q/let-and-then-vector-which-is-perpendicular-to-both-and-and-satisfies-is-7c367c": [
-"8dc10ba1421c",
-"2026-12-30"
+"d734173884a4",
+"2027-01-01"
 ],
 "q/let-and-vector-be-such-that-if-then-is-equal-to-f9cf02": [
 "a2998cd3c1eb",
@@ -7368,8 +7432,8 @@
 "2026-12-30"
 ],
 "q/let-and-vector-which-is-perpendicular-to-both-and-such-that-is-92f779": [
-"771071f5bf2e",
-"2026-12-30"
+"1c625e5f3186",
+"2027-01-01"
 ],
 "q/let-and-where-and-be-the-identity-matrix-of-value-of-is-equal-to-453406": [
 "200aaf591155",
@@ -9300,8 +9364,8 @@
 "2026-12-30"
 ],
 "q/match-list-with-list-ii-list-area-of-triangle-from-the-options-given-below-85672a": [
-"6e95da97bc46",
-"2026-12-30"
+"757cf3ea7ad3",
+"2027-01-01"
 ],
 "q/match-list-with-list-ii-list-at-the-break-from-the-options-given-below-ee9a03": [
 "14b8257402f3",
@@ -9520,8 +9584,8 @@
 "2026-12-30"
 ],
 "q/match-list-with-list-ii-list-list-ii-ii-from-the-options-given-below-38aa9a": [
-"97f4c924d3f3",
-"2026-12-30"
+"fe92f9342034",
+"2027-01-01"
 ],
 "q/match-list-with-list-ii-list-list-ii-ii-from-the-options-given-below-49ed01": [
 "683f44fbcbe1",
@@ -9636,8 +9700,8 @@
 "2026-12-30"
 ],
 "q/match-list-with-list-ii-list-where-and-projection-from-the-options-given-below-74fd67": [
-"e7b26ec27c09",
-"2026-12-30"
+"6f63b77dbf6e",
+"2027-01-01"
 ],
 "q/match-list-with-list-ii-list-where-is-the-from-the-options-given-below-30acf0": [
 "1c656872394f",
@@ -10268,8 +10332,8 @@
 "2026-12-30"
 ],
 "q/school-media-team-identifies-three-points-and-on-large-the-area-of-the-triangle-94b476": [
-"8d207e348a72",
-"2026-12-30"
+"2e44994feb84",
+"2027-01-01"
 ],
 "q/school-runs-two-training-modules-for-sports-competition-average-training-hours-are-e20be3": [
 "4b9a9cc0a138",
@@ -10644,8 +10708,8 @@
 "2026-12-30"
 ],
 "q/the-area-in-sq-units-of-the-triangle-having-and-as-its-vertices-is-c2c1d3": [
-"3b03312152fa",
-"2026-12-30"
+"700a283a8458",
+"2027-01-01"
 ],
 "q/the-area-lying-between-the-curves-and-is-fa3ce8": [
 "9010a6df53e0",
@@ -10656,8 +10720,8 @@
 "2026-12-30"
 ],
 "q/the-area-of-the-parallelogram-determined-by-the-vectors-and-is-c33f30": [
-"5972b289777c",
-"2026-12-30"
+"7654c42825c9",
+"2027-01-01"
 ],
 "q/the-area-of-the-plane-region-bounded-by-the-curves-and-is-equal-to-096b4e": [
 "d643a09dc56d",
@@ -12140,20 +12204,20 @@
 "2026-12-30"
 ],
 "q/the-position-vector-of-point-which-divides-the-line-in-the-ratio-externally-is-147643": [
-"d3dd37ca41d0",
-"2026-12-30"
+"899eebb6f4d1",
+"2027-01-01"
 ],
 "q/the-position-vector-of-point-which-divides-the-line-internally-in-the-ratio-is-d93f5a": [
-"76a2981bb672",
-"2026-12-30"
+"66823ff5a94f",
+"2027-01-01"
 ],
 "q/the-position-vector-of-the-point-which-divides-the-externally-in-the-ratio-is-d4821c": [
-"829a085db151",
-"2026-12-30"
+"8c7208311ff8",
+"2027-01-01"
 ],
 "q/the-position-vectors-of-the-points-and-are-and-the-area-of-triangle-is-e5ec6f": [
-"0f577e5deadc",
-"2026-12-30"
+"b578189707ef",
+"2027-01-01"
 ],
 "q/the-positive-integer-for-which-the-solutions-of-two-consecutive-even-integers-is-ef3203": [
 "6105acad8310",
@@ -12424,8 +12488,8 @@
 "2026-12-30"
 ],
 "q/the-scalar-projection-of-on-is-what-is-the-value-of-e57a60": [
-"701920c5bd7d",
-"2026-12-30"
+"5c5f25293c91",
+"2027-01-01"
 ],
 "q/the-second-order-derivative-of-the-function-with-respect-to-will-be-e62c42": [
 "67c614375868",
@@ -12472,8 +12536,8 @@
 "2026-12-30"
 ],
 "q/the-set-of-values-of-for-which-the-angle-vectors-and-is-obtuse-is-2caa14": [
-"31763541ab56",
-"2026-12-30"
+"2521abbde48e",
+"2027-01-01"
 ],
 "q/the-set-of-values-of-for-which-the-system-equations-gives-unique-solution-is-5884d9": [
 "5cb6cf67cb04",
@@ -12860,8 +12924,8 @@
 "2026-12-30"
 ],
 "q/the-three-points-and-form-right-angled-triangle-with-then-the-value-of-is-4435fe": [
-"5c51d422d736",
-"2026-12-30"
+"1c0e5a9b34a0",
+"2027-01-01"
 ],
 "q/the-three-year-moving-average-of-the-production-given-is-least-around-the-year-46caad": [
 "c13c45e98f09",
@@ -12920,8 +12984,8 @@
 "2026-12-30"
 ],
 "q/the-unit-vector-perpendicular-to-each-of-the-vectors-and-where-and-is-cd7623": [
-"70b07e1899a1",
-"2026-12-30"
+"7c94936c306e",
+"2027-01-01"
 ],
 "q/the-value-at-x-2-of-x-3-3-2-4-x-1-is-00fead": [
 "afd23a7d0460",
@@ -13000,8 +13064,8 @@
 "2026-12-30"
 ],
 "q/the-value-of-for-which-the-vectors-and-are-orthogonal-is-68d5c6": [
-"cbbd177d24cb",
-"2026-12-30"
+"81239f3d7a90",
+"2027-01-01"
 ],
 "q/the-value-of-in-rolle-theorem-for-the-function-is-e33e76": [
 "c888986d1da6",
@@ -13352,16 +13416,16 @@
 "2026-12-30"
 ],
 "q/the-vector-makes-acute-angles-with-the-coordinate-axes-the-values-of-lie-in-1ee690": [
-"610bd63649c8",
-"2026-12-30"
+"f0877eed97f5",
+"2027-01-01"
 ],
 "q/the-vectors-and-are-coplanar-if-is-35ea80": [
-"aa62308f20d2",
-"2026-12-30"
+"1cd6a5c83782",
+"2027-01-01"
 ],
 "q/the-vectors-and-are-the-sides-of-the-length-of-the-median-through-is-439da2": [
-"fea80c1e29e1",
-"2026-12-30"
+"c107b9d7cce5",
+"2027-01-01"
 ],
 "q/the-vectors-are-the-sides-of-triangle-the-length-of-the-median-through-is-15f1ea": [
 "e468642c57f1",
@@ -13408,8 +13472,8 @@
 "2026-12-30"
 ],
 "q/there-are-two-unit-vectors-and-such-that-and-from-the-options-given-below-0223a9": [
-"f476303a727b",
-"2026-12-30"
+"ace4845bf6cc",
+"2027-01-01"
 ],
 "q/three-balls-are-drawn-one-by-one-without-replacement-from-the-options-given-below-15b60e": [
 "49fe02211b74",
@@ -13424,8 +13488,8 @@
 "2026-12-30"
 ],
 "q/three-forces-act-simultaneously-on-space-satellite-in-angle-between-the-forces-and-9d16a9": [
-"37b3dc8b13c3",
-"2026-12-30"
+"bdb74634df07",
+"2027-01-01"
 ],
 "q/three-partners-ramesh-suresh-and-mahesh-shared-the-ratio-of-their-investments-is-e4ab2a": [
 "63c30bc03d4c",
@@ -13524,12 +13588,12 @@
 "2026-12-30"
 ],
 "q/two-vectors-and-are-inclined-at-an-angle-such-and-then-is-equal-to-940b18": [
-"add0339ddfe8",
-"2026-12-30"
+"33de17d7ac77",
+"2027-01-01"
 ],
 "q/unit-vector-in-the-direction-of-the-sum-of-the-vectors-and-is-cebb0a": [
-"df0d750024ee",
-"2026-12-30"
+"1a1c711ecaa6",
+"2027-01-01"
 ],
 "q/urn-contains-red-balls-and-black-balls-and-urn-it-is-red-ball-is-ef16b7": [
 "d4f2a551a9a6",
@@ -13564,12 +13628,12 @@
 "2026-12-30"
 ],
 "q/vector-is-inclined-at-equal-angles-to-the-three-then-the-value-of-is-dd16e7": [
-"319dc1c878b7",
-"2026-12-30"
+"3b32142c9cc5",
+"2027-01-01"
 ],
 "q/vectors-are-such-that-and-then-the-angle-between-any-two-of-them-is-661713": [
-"7eeba153955d",
-"2026-12-30"
+"7e6f2225e717",
+"2027-01-01"
 ],
 "q/vehicle-costing-has-final-scrap-value-of-if-the-life-of-the-vehicle-is-4e29af": [
 "4a2b0e3cdd2b",
@@ -13864,8 +13928,8 @@
 "2026-12-30"
 ],
 "q/which-of-the-following-statements-are-correct-if-and-from-the-options-given-below-f8bba0": [
-"efb53ef0d2d3",
-"2026-12-30"
+"bc4bce033692",
+"2027-01-01"
 ],
 "q/which-of-the-following-statements-are-correct-if-is-from-the-options-given-below-1967b5": [
 "fd0303d73aea",
@@ -13900,8 +13964,8 @@
 "2026-12-30"
 ],
 "q/which-of-the-following-statements-are-true-any-vector-from-the-options-given-below-9d228a": [
-"b8d1a371f870",
-"2026-12-30"
+"56e9fcc1ea50",
+"2027-01-01"
 ],
 "q/which-of-the-following-statements-are-true-central-from-the-options-given-below-e87457": [
 "f86106b147cd",
@@ -13912,8 +13976,8 @@
 "2026-12-30"
 ],
 "q/which-of-the-following-statements-are-true-the-angle-from-the-options-given-below-5cc7cd": [
-"ee40057c2373",
-"2026-12-30"
+"356822f2f7b8",
+"2027-01-01"
 ],
 "q/which-of-the-following-statements-are-true-the-break-from-the-options-given-below-20cd29": [
 "8848b87ed0c0",
@@ -13997,6 +14061,18 @@
 ],
 "terms": [
 "cbd1e5a6a806",
+"2027-01-02"
+],
+"textbook-solutions": [
+"057bad8b8050",
+"2027-01-01"
+],
+"textbook-solutions/ncert-exemplar/class-12/vector-algebra": [
+"6be5fcd74b98",
+"2027-01-01"
+],
+"textbook-solutions/ncert/class-12/vector-algebra": [
+"7895cab23777",
 "2027-01-01"
 ]
 }

@@ -19,6 +19,10 @@ part: 13-16 | All conics together | Common tangents, two conics in one question,
 > Work with parabolas that are shifted, turned, or in any position.
 > Use the focal distance and the parametric point.
 
+start: Shine a torch on a wall
+Hold a torch straight at the wall: you see a circle. Tilt it slowly. The circle becomes longer, then one end runs away to infinity, and at last you see a curve that never closes. These are the three conics of this chapter, all from one cone of light.
+end
+
 ## What is a conic?
 Cut a double cone with a plane. The curve you get is a circle, an ellipse, a parabola or a hyperbola. All of them except the circle also have one simple description in the plane.
 
@@ -31,7 +35,7 @@ where \(e\) is a positive constant called the **eccentricity**. The path of \(P\
 - \(e>1\): hyperbola
 end
 
-fig: l2a | One focus and one directrix, three values of \(e\): ellipse (\(e=\frac12\)), parabola (\(e=1\)) and one branch of a hyperbola (\(e=2\)).
+fig: l2a | One focus, one directrix, three values of \(e\)
 
 If you square this condition, you always get an equation of the second degree in \(x\) and \(y\). So the general equation \(ax^2+2hxy+by^2+2gx+2fy+c=0\) can be any conic.
 
@@ -42,6 +46,15 @@ Let \(\Delta=abc+2fgh-af^2-bg^2-ch^2\). If \(\Delta=0\), the equation is a pair 
 - \(h^2>ab\): hyperbola.
 end
 
+proof: the sign of \(h^2-ab\) decides
+Turn the coordinate axes through an angle \(\theta\). The equation changes to \(a'x^2+2h'xy+b'y^2+\dots=0\), and direct multiplication shows that \(h'^2-a'b'=h^2-ab\).
+Choose \(\theta\) so that the \(xy\) term disappears: \(h'=0\). This is always possible. Then \(h^2-ab=-a'b'\).
+If \(h^2<ab\), then \(a'b'>0\): both square terms have the same sign. After completing the squares this is an ellipse.
+If \(h^2>ab\), then \(a'b'<0\): the signs are opposite. This is a hyperbola.
+If \(h^2=ab\), then \(a'b'=0\): only one variable is squared. This is a parabola.
+The case \(\Delta=0\) was proved in the chapter Straight Lines: the equation is then a pair of lines.
+end
+
 exq: JM20250407103 | Points from focus and directrix
 
 ## The standard parabola
@@ -49,7 +62,7 @@ Choose the axes so that the equation is as simple as possible. Put the focus at 
 \[(x-a)^2+y^2=(x+a)^2.\]
 The squares \(x^2\) and \(a^2\) cancel, and \(y^2=4ax\) is left.
 
-fig: l2b | The parabola \(y^2=4ax\): \(SP=PM\) for every point \(P\).
+fig: l2b | The parabola \(y^2=4ax\)
 
 def: Parts of the parabola \(y^2=4ax\)
 - **Axis:** the line through the focus perpendicular to the directrix. Here it is \(y=0\). The curve is symmetric about it.
@@ -77,7 +90,7 @@ Its focus is \((h+a,k)\) and its directrix is \(x=h-a\). In the same way \((x-h)
 
 To find the parts, complete the square of the variable that is squared. Then compare with the standard form.
 
-fig: l2c | The parabola \((y-2)^2=8(x-2)\) with the vertex \((2,2)\), the focus \((4,2)\) and the directrix \(x=0\).
+fig: l2c | The parabola \((y-2)^2=8(x-2)\)
 
 trick: Read the direction in two looks
 1. The variable that is **not** squared gives the direction of the axis.
@@ -91,7 +104,8 @@ exq: IIT200104111Q14 | Completing the square
 exn: AL-11M11-DY1-8 | A parabola that opens downwards
 
 ## A parabola in any position
-Look at \(y^2=4ax\) again. Here \(|y|\) is the distance of \(P\) from the axis, and \(x\) is its distance from the tangent at the vertex. These two distances do not depend on the coordinate axes. So the rule is true in every position.
+
+The axis of a parabola may have any direction. Then we describe the curve by two distances and not by coordinates.
 
 thm: The rule for every parabola
 \[(\text{distance from the axis})^2=(\text{latus rectum})\times(\text{distance from the tangent at the vertex}).\]
@@ -99,9 +113,15 @@ thm: The rule for every parabola
 - Latus rectum \(=2\times\)(distance from focus to directrix) \(=4\times\)(distance from vertex to focus).
 end
 
-exq: JM20250404216 | Vertex and focus are given
+proof: the rule in every position
+fig: l2d | The parabola \((x-y)^2=16(x+y-2)\)
+For \(y^2=4ax\), the distance of \(P(x,y)\) from the axis is \(|y|\), and its distance from the tangent at the vertex \((x=0)\) is \(x\). The latus rectum is \(4a\).
+So \(y^2=4ax\) says: (distance from the axis)\(^2=\) (latus rectum) \(\times\) (distance from the tangent at the vertex).
+Turn or move the whole figure. Distances do not change, so the rule is true for every parabola.
+The focus \(S(a,0)\) is at the distance \(2a\) from the directrix \(x=-a\), and the vertex \(O\) is midway between them. So \(4a=2\cdot2a=4\cdot OS\).
+end
 
-fig: l2d | The parabola \((x-y)^2=16(x+y-2)\) with its axis and directrix. \(V\) is midway between \(S\) and the directrix.
+exq: JM20250404216 | Vertex and focus are given
 
 exn: AL-11M11-O4-6 | A turned parabola
 
@@ -140,32 +160,45 @@ end
 > Use the relation between the two parts of a focal chord.
 > Know which circles touch the directrix and the tangent at the vertex.
 
+start: Why is the receiver placed at the focus?
+A dish antenna collects all signals at one point, the focus. Every straight line through this point cuts the dish in two parts. The two parts can be very different, and still one sum is always the same. Which one?
+end
+
 ## The condition for a focal chord
 A chord that passes through the focus is a **focal chord**. Let its ends be \(P(at_1^2,2at_1)\) and \(Q(at_2^2,2at_2)\) on \(y^2=4ax\).
-
-The slope of \(PQ\) is \(\frac{2a(t_1-t_2)}{a(t_1^2-t_2^2)}=\frac{2}{t_1+t_2}\). So the chord is \(y-2at_1=\frac{2}{t_1+t_2}(x-at_1^2)\), which becomes
-\[2x-(t_1+t_2)y+2at_1t_2=0.\]
-It passes through \(S(a,0)\) when \(2a+2at_1t_2=0\).
 
 thm: Ends of a focal chord
 \[t_1t_2=-1.\]
 If one end is \((at^2,2at)\), the other end is \(\left(\frac{a}{t^2},-\frac{2a}{t}\right)\). So the product of the \(x\)-coordinates is \(a^2\) and the product of the \(y\)-coordinates is \(-4a^2\).
 end
 
-fig: l3a | A focal chord \(PQ\) and the feet \(M,N\) on the directrix. \(SP=PM\) and \(SQ=QN\).
+proof: \(t_1t_2=-1\)
+fig: l3a | A focal chord \(PQ\)
+The slope of \(PQ\) is \(\dfrac{2a(t_1-t_2)}{a(t_1^2-t_2^2)}=\dfrac{2}{t_1+t_2}\).
+So the chord is \(y-2at_1=\dfrac{2}{t_1+t_2}(x-at_1^2)\), which becomes \(2x-(t_1+t_2)y+2at_1t_2=0\).
+It passes through \(S(a,0)\) when \(2a+2at_1t_2=0\), that is, \(t_1t_2=-1\).
+Put \(t_2=-\dfrac1t\) in \((at_2^2,2at_2)\): the other end is \(\left(\dfrac{a}{t^2},-\dfrac{2a}{t}\right)\). Multiply the coordinates to get \(a^2\) and \(-4a^2\).
+(If \(t_1+t_2=0\), the chord is \(x=at_1^2\). It passes through \(S\) when \(t_1^2=1\), and again \(t_1t_2=-1\).)
+end
 
 exq: JM201904091P57 | Length from one end
 
 ## The length of a focal chord
-The length is \(SP+SQ=(at^2+a)+\left(\frac{a}{t^2}+a\right)\). This is a perfect square.
 
-Now let the chord make the angle \(\theta\) with the axis. Its slope is \(\frac{2}{t-\frac1t}=\tan\theta\), so \(t-\frac1t=2\cot\theta\). Then \(\left(t+\frac1t\right)^2=\left(t-\frac1t\right)^2+4=4\cot^2\theta+4=4\operatorname{cosec}^2\theta\).
-
-The distance of the chord from the vertex is \(p=a\sin\theta\), because \(OS=a\).
+How long is a focal chord? It is the sum of the two focal distances of its ends.
 
 thm: Length of a focal chord
 \[PQ=a\left(t+\frac1t\right)^2=4a\operatorname{cosec}^2\theta=\frac{4a^3}{p^2},\]
 where \(\theta\) is the angle with the axis and \(p\) is the distance from the vertex. The shortest focal chord is the latus rectum, with the length \(4a\).
+end
+
+proof: the three forms of the length
+Each end is as far from \(S\) as from the directrix: \(SP=at^2+a\) and \(SQ=\dfrac{a}{t^2}+a\).
+\(PQ=SP+SQ=a\left(t^2+2+\dfrac1{t^2}\right)=a\left(t+\dfrac1t\right)^2\).
+The slope of the chord is \(\tan\theta=\dfrac{2}{t-\frac1t}\), so \(t-\dfrac1t=2\cot\theta\).
+\(\left(t+\dfrac1t\right)^2=\left(t-\dfrac1t\right)^2+4=4\cot^2\theta+4=4\operatorname{cosec}^2\theta\). So \(PQ=4a\operatorname{cosec}^2\theta\).
+The distance of the chord from the vertex is \(p=OS\sin\theta=a\sin\theta\). So \(\operatorname{cosec}^2\theta=\dfrac{a^2}{p^2}\) and \(PQ=\dfrac{4a^3}{p^2}\).
+\(\operatorname{cosec}^2\theta\ge1\), so the least length is \(4a\), for \(\theta=90^\circ\).
 end
 
 exn: BB-19-1-016 | The angle is given
@@ -175,12 +208,18 @@ exq: JM20240404171 | The length is given
 exq: JM20220630164 | Area with the vertex
 
 ## The two parts of a focal chord
-\(SP=a(1+t^2)\) and \(SQ=a\left(1+\frac1{t^2}\right)=\frac{a(1+t^2)}{t^2}\). So
-\[\frac1{SP}+\frac1{SQ}=\frac{1}{a(1+t^2)}+\frac{t^2}{a(1+t^2)}=\frac1a.\]
+
+The focus cuts a focal chord in two parts. One part may be short and the other long, but one sum never changes.
 
 thm: The two parts
 \[\frac1{SP}+\frac1{SQ}=\frac1a.\]
 In words: half of the latus rectum, \(2a\), is the harmonic mean of \(SP\) and \(SQ\).
+end
+
+proof: the sum \(\dfrac1{SP}+\dfrac1{SQ}\)
+\(SP=a(1+t^2)\) and \(SQ=a\left(1+\dfrac1{t^2}\right)=\dfrac{a(1+t^2)}{t^2}\).
+\(\dfrac1{SP}+\dfrac1{SQ}=\dfrac{1}{a(1+t^2)}+\dfrac{t^2}{a(1+t^2)}=\dfrac{1+t^2}{a(1+t^2)}=\dfrac1a\).
+The harmonic mean of \(SP\) and \(SQ\) is \(\dfrac{2}{\frac1{SP}+\frac1{SQ}}=2a\).
 end
 
 trick: Latus rectum from the two parts
@@ -192,13 +231,10 @@ end
 exq: JM20250402204 | The ratio of the two parts
 
 ## Circles on a focal chord and on a focal distance
-Let \(M\) and \(N\) be the feet of the perpendiculars from \(P\) and \(Q\) to the directrix. The midpoint \(C\) of \(PQ\) has the distance \(\frac{PM+QN}{2}=\frac{SP+SQ}{2}=\frac{PQ}{2}\) from the directrix. This is the radius of the circle on \(PQ\) as diameter. So this circle **touches the directrix**.
 
-fig: l3b | The circle on a focal chord as diameter touches the directrix.
+Circles and focal chords fit together in a surprising way.
 
-Now take the circle on \(SP\) as diameter. Its centre has the \(x\)-coordinate \(\frac{at^2+a}{2}\), and its radius is \(\frac{SP}{2}=\frac{a+at^2}{2}\). The two are equal. So this circle **touches the tangent at the vertex**.
-
-fig: l3c | The circle on the focal distance \(SP\) as diameter touches the tangent at the vertex.
+fig: l3c | The circle on a focal distance
 
 thm: Circles and the right angle at the focus
 - The circle on a focal chord as diameter touches the directrix.
@@ -206,7 +242,14 @@ thm: Circles and the right angle at the focus
 - If \(M,N\) are the feet of the perpendiculars from the ends of a focal chord to the directrix, then \(\angle MSN=90^\circ\).
 end
 
-For the last part: \(M\) is \((-a,2at)\) and \(N\) is \(\left(-a,-\frac{2a}{t}\right)\). The slopes of \(SM\) and \(SN\) are \(-t\) and \(\frac1t\), and their product is \(-1\).
+proof: the three facts
+fig: l3b | The circle on a focal chord
+**Focal chord.** Let \(M,N\) be the feet of the perpendiculars from \(P,Q\) to the directrix and \(C\) the midpoint of \(PQ\). The distance of \(C\) from the directrix is \(\dfrac{PM+QN}{2}=\dfrac{SP+SQ}{2}=\dfrac{PQ}{2}\).
+This is the radius of the circle on \(PQ\). So the circle touches the directrix.
+**Focal distance.** The midpoint of \(SP\) has the \(x\)-coordinate \(\dfrac{at^2+a}{2}\). This is its distance from the tangent at the vertex.
+The radius is \(\dfrac{SP}{2}=\dfrac{at^2+a}{2}\), the same number. So the circle on \(SP\) touches the tangent at the vertex.
+**Right angle.** \(M\) is \((-a,2at)\) and \(N\) is \(\left(-a,-\dfrac{2a}{t}\right)\). The slopes of \(SM\) and \(SN\) are \(-t\) and \(\dfrac1t\). Their product is \(-1\).
+end
 
 exq: JM20250129222 | Circle on a focal chord
 
@@ -242,6 +285,10 @@ end
 > Know the fixed point of chords that make a right angle at the vertex.
 > Write the chord with a given midpoint in one step.
 
+start: The cable of a bridge
+The main cable of a hanging bridge has the shape of a parabola. An engineer fixes a straight beam between two points of the cable. Where is the middle of the beam, and how long is it?
+end
+
 ## A line and a parabola
 Put \(y=mx+c\) in \(y^2=4ax\):
 \[m^2x^2+2(mc-2a)x+c^2=0.\]
@@ -273,6 +320,12 @@ thm: Chord joining \(t_1\) and \(t_2\)
 - Its length is \(a|t_1-t_2|\sqrt{(t_1+t_2)^2+4}\).
 end
 
+proof: the slope, the point on the axis and the length
+The equation was proved in the last lecture. Its slope is \(\dfrac{2}{t_1+t_2}\).
+Put \(y=0\): \(2x+2at_1t_2=0\), so \(x=-at_1t_2\).
+Length\(^2=a^2(t_1^2-t_2^2)^2+4a^2(t_1-t_2)^2=a^2(t_1-t_2)^2\left[(t_1+t_2)^2+4\right]\).
+end
+
 The second point is very useful. If a chord cuts the axis at \((c,0)\), then \(t_1t_2=-\frac ca\). So for **all** chords through \((c,0)\) the product of the ordinates is \(4a^2t_1t_2=-4ac\), and the product of the abscissas is \(c^2\). For \(c=a\) this is the focal chord.
 
 ex: Chords through a point of the axis
@@ -284,33 +337,43 @@ The other end is \((2,-4)\).
 end
 
 ## A right angle at the vertex
-Let \(OP\perp OQ\), where \(O\) is the vertex. The slopes of \(OP\) and \(OQ\) are \(\frac{2at_1}{at_1^2}=\frac2{t_1}\) and \(\frac2{t_2}\). Their product is \(-1\), so \(t_1t_2=-4\). Then the chord cuts the axis at \((4a,0)\), whatever its slope is.
+
+Draw two perpendicular lines through the vertex \(O\) and join the points \(P,Q\) where they meet the parabola again. Turn the pair of lines: the chord \(PQ\) moves, but one of its points stays.
 
 thm: Chords that make \(90^\circ\) at the vertex
 \(OP\perp OQ\) exactly when \(t_1t_2=-4\). All such chords pass through the fixed point \((4a,0)\).
 end
 
-fig: l4a | Two chords that make a right angle at the vertex. Both pass through \((4a,0)\).
+proof: \(t_1t_2=-4\) and the fixed point
+fig: l4a | Chords with a right angle at the vertex
+The slope of \(OP\) is \(\dfrac{2at_1}{at_1^2}=\dfrac2{t_1}\), and the slope of \(OQ\) is \(\dfrac2{t_2}\).
+\(OP\perp OQ\) exactly when \(\dfrac2{t_1}\cdot\dfrac2{t_2}=-1\), that is, \(t_1t_2=-4\).
+The chord cuts the axis at \((-at_1t_2,0)=(4a,0)\). This does not depend on \(t_1\) or \(t_2\).
+end
 
 exq: JM20250123115 | The angle at the vertex
 
 You can also join the vertex to the ends by homogenisation, as in Straight Lines. This works for every angle.
 
 ## The chord with a given midpoint
-Let \(M(h,k)\) be the midpoint of the chord with the ends \((x_1,y_1)\) and \((x_2,y_2)\). Subtract \(y_2^2=4ax_2\) from \(y_1^2=4ax_1\):
-\[(y_1-y_2)(y_1+y_2)=4a(x_1-x_2).\]
-Because \(y_1+y_2=2k\), the slope of the chord is \(\frac{2a}{k}\).
 
-So the chord is \(y-k=\frac{2a}{k}(x-h)\), that is, \(ky-2a(x+h)=k^2-4ah\). The left side is written \(T\) and the right side is \(S_1\).
+One point fixes the chord if the point is its middle. Let it be \(M(h,k)\).
 
 thm: Chord with the midpoint \((h,k)\)
 \[T=S_1:\qquad ky-2a(x+h)=k^2-4ah,\qquad\text{slope}=\frac{2a}{k}.\]
 The point \((h,k)\) must be inside the parabola.
 end
 
+proof: slope \(\dfrac{2a}{k}\)
+Let the ends be \((x_1,y_1)\) and \((x_2,y_2)\). Subtract \(y_2^2=4ax_2\) from \(y_1^2=4ax_1\): \((y_1-y_2)(y_1+y_2)=4a(x_1-x_2)\).
+\(y_1+y_2=2k\), so the slope is \(\dfrac{y_1-y_2}{x_1-x_2}=\dfrac{4a}{2k}=\dfrac{2a}{k}\).
+The chord is \(y-k=\dfrac{2a}{k}(x-h)\), that is, \(ky-k^2=2ax-2ah\).
+Subtract \(2ah\) from both sides after moving the terms: \(ky-2a(x+h)=k^2-4ah\). The left side is \(T\) and the right side is \(S_1\).
+end
+
 The slope does not depend on \(h\). So parallel chords of slope \(m\) all have midpoints with \(k=\frac{2a}{m}\). These midpoints lie on a line parallel to the axis, called a **diameter** of the parabola.
 
-fig: l4b | The midpoints of parallel chords lie on a line parallel to the axis.
+fig: l4b | Parallel chords and their midpoints
 
 exq: JA20170000111M11Q07 | Midpoint of a chord
 
@@ -322,10 +385,18 @@ sol:
 end
 
 ## Triangles inscribed in a parabola
-For three points \(t_1,t_2,t_3\) of \(y^2=4ax\) the determinant formula for the area gives
+
+Three points of a parabola form a triangle. Its area needs only the three parameters.
 
 thm: Area of an inscribed triangle
 \[\text{Area}=a^2\,|(t_1-t_2)(t_2-t_3)(t_3-t_1)|=\frac{1}{8a}|(y_1-y_2)(y_2-y_3)(y_3-y_1)|.\]
+end
+
+proof: the area
+The corners are \((at_i^2,2at_i)\). The area is \(\dfrac12\left|\sum at_1^2(2at_2-2at_3)\right|=a^2\left|t_1^2(t_2-t_3)+t_2^2(t_3-t_1)+t_3^2(t_1-t_2)\right|\).
+This expression is zero when two of the numbers are equal, so \((t_1-t_2)\), \((t_2-t_3)\), \((t_3-t_1)\) are factors. It has degree 3, so there is no other factor except a number, and comparing the terms \(t_1^2t_2\) gives \(-1\).
+So the area is \(a^2|(t_1-t_2)(t_2-t_3)(t_3-t_1)|\).
+\(t_i=\dfrac{y_i}{2a}\), so this is \(\dfrac{a^2}{8a^3}|(y_1-y_2)(y_2-y_3)(y_3-y_1)|\).
 end
 
 ex: Area from the parameters
@@ -337,7 +408,9 @@ end
 
 exq: JM20260123210 | Equilateral triangle at the vertex
 
-fig: l4c | For \(y^2=4ax\) the side of this triangle is \(8\sqrt3\,a\).
+For \(y^2=4ax\) the side of this triangle is \(8\sqrt3\,a\).
+
+fig: l4c | An equilateral triangle in the parabola
 
 note: Midpoint outside the parabola
 \(T=S_1\) gives a line for every point \((h,k)\). But if \((h,k)\) is outside the parabola, this line does not cut the parabola at all. Check \(S_1<0\) first.
@@ -373,18 +446,26 @@ tag: star
 > Find the tangents from a point, the angle between them, and the chord of contact.
 > Use the main properties: feet of perpendiculars, the directrix, reflection.
 
+start: Why is a headlight so strong?
+A small lamp sits at the focus of a curved mirror. All its light leaves the mirror in parallel rays. The reason is hidden in the tangent of the parabola.
+end
+
 ## Three forms of the tangent
-**Slope form.** In the last lecture we saw that \(y=mx+c\) touches \(y^2=4ax\) exactly when \(a=mc\). So \(c=\frac am\), and the double root gives the point of contact.
 
-**Point form.** Differentiate \(y^2=4ax\): \(\frac{dy}{dx}=\frac{2a}{y}\). The tangent at \((x_1,y_1)\) is \(y-y_1=\frac{2a}{y_1}(x-x_1)\). Use \(y_1^2=4ax_1\) and you get \(yy_1=2a(x+x_1)\).
-
-**Parametric form.** Put \(x_1=at^2\), \(y_1=2at\) in the point form.
+A tangent can be given by its slope, by its point of contact or by the parameter of this point.
 
 thm: Tangents to \(y^2=4ax\)
 - Slope \(m\): \(y=mx+\frac am\), contact at \(\left(\frac a{m^2},\frac{2a}m\right)\), \(m\ne0\).
 - At \((x_1,y_1)\): \(yy_1=2a(x+x_1)\), written \(T=0\).
 - At the point \(t\): \(ty=x+at^2\), slope \(\frac1t\).
 - The tangents at \(t_1\) and \(t_2\) meet at \(\left(at_1t_2,\ a(t_1+t_2)\right)\).
+end
+
+proof: the four results
+**Slope form.** \(y=mx+c\) touches \(y^2=4ax\) exactly when \(a=mc\) (last lecture). So \(c=\dfrac am\). The double root \(x=\dfrac{2a-mc}{m^2}=\dfrac{a}{m^2}\) gives the point of contact.
+**Point form.** Differentiate \(y^2=4ax\): \(\dfrac{dy}{dx}=\dfrac{2a}{y}\). The tangent is \(y-y_1=\dfrac{2a}{y_1}(x-x_1)\), so \(yy_1-y_1^2=2ax-2ax_1\). With \(y_1^2=4ax_1\): \(yy_1=2a(x+x_1)\).
+**Parametric form.** Put \(x_1=at^2,\ y_1=2at\): \(2aty=2a(x+at^2)\), so \(ty=x+at^2\).
+**Meeting point.** Subtract \(t_1y=x+at_1^2\) and \(t_2y=x+at_2^2\): \((t_1-t_2)y=a(t_1^2-t_2^2)\), so \(y=a(t_1+t_2)\) and \(x=t_1y-at_1^2=at_1t_2\).
 end
 
 To write \(T\) for any conic, change \(x^2\to xx_1\), \(y^2\to yy_1\), \(2x\to x+x_1\), \(2y\to y+y_1\), \(2xy\to xy_1+x_1y\).
@@ -414,8 +495,6 @@ end
 
 exq: JM201404121P26 | Angle between two tangents
 
-If the tangents from \(P\) are perpendicular, then \(\frac ah=-1\), so \(h=-a\). This is the directrix. The tangents at the ends of a focal chord have \(t_1t_2=-1\), so they meet at a point with \(x=at_1t_2=-a\).
-
 thm: Perpendicular tangents
 These statements are the same:
 - the tangents at \(P\) and \(Q\) are perpendicular;
@@ -423,28 +502,41 @@ These statements are the same:
 - \(PQ\) is a focal chord.
 end
 
-fig: l5a | The tangents at the ends of a focal chord meet at a right angle on the directrix.
+proof: the three statements are the same
+fig: l5a | Perpendicular tangents
+The tangents at \(t_1\) and \(t_2\) have the slopes \(\dfrac1{t_1}\) and \(\dfrac1{t_2}\). They are perpendicular exactly when \(t_1t_2=-1\).
+They meet at a point with \(x=at_1t_2\). This is \(-a\), the directrix, exactly when \(t_1t_2=-1\).
+\(PQ\) is a focal chord exactly when \(t_1t_2=-1\).
+All three statements are the same condition.
+end
 
 exq: JM20210803215 | Where the tangents meet
 
 ## The chord of contact
-Let the tangents from \(P(h,k)\) touch the parabola at \(A\) and \(B\). The tangent at \(A(x_1,y_1)\) is \(yy_1=2a(x+x_1)\), and it passes through \(P\): \(ky_1=2a(h+x_1)\). So \(A\) is on the line \(ky=2a(x+h)\). The same is true for \(B\). So this line is \(AB\).
+
+Two tangents from an outside point touch the parabola at \(A\) and \(B\). The line \(AB\) is the **chord of contact**.
 
 thm: Chord of contact and pair of tangents from \((h,k)\)
 - Chord of contact: \(T=0\), that is, \(ky=2a(x+h)\).
 - Pair of tangents: \(T^2=SS_1\), with \(S=y^2-4ax\) and \(S_1=k^2-4ah\).
 end
 
-The equation \(T=0\) is the tangent if the point is on the curve, and the chord of contact if it is outside.
+proof: both equations
+fig: l5b | The chord of contact
+**Chord of contact.** The tangent at \(A(x_1,y_1)\) is \(yy_1=2a(x+x_1)\). It passes through \(P(h,k)\): \(ky_1=2a(h+x_1)\).
+So \(A\) is on the line \(ky=2a(x+h)\). The same is true for \(B\). So this line is \(AB\).
+**Pair of tangents.** Let \(Q(x,y)\) be a point of a tangent from \(P\). The point dividing \(PQ\) in the ratio \(\lambda:1\) is on the curve when \(S\lambda^2+2T\lambda+S_1=0\), as for the circle.
+The line touches the curve, so the roots are equal: \(T^2=S\,S_1\).
+end
 
-fig: l5b | The chord of contact \(AB\) of the point \(P\).
+The equation \(T=0\) is the tangent if the point is on the curve, and the chord of contact if it is outside.
 
 exq: JM202207252102 | Triangle of two tangents and their chord
 
 ## Properties of the tangent
 Let the tangent at \(P(at^2,2at)\) meet the axis at \(T\) and the tangent at the vertex at \(Y\). From \(ty=x+at^2\) we get \(T(-at^2,0)\) and \(Y(0,at)\).
 
-fig: l5c | \(ST=SP\), and the foot \(Y\) of the perpendicular from \(S\) is on the tangent at the vertex.
+fig: l5c | The tangent, the axis and the focus
 
 1. \(ST=a+at^2=SP\). So triangle \(SPT\) is isosceles, and the tangent makes equal angles with \(SP\) and with the axis.
 2. \(Y\) is the midpoint of \(PT\), so \(SY\perp PT\). The foot of the perpendicular from the focus to any tangent is on the tangent at the vertex.
@@ -453,7 +545,7 @@ fig: l5c | \(ST=SP\), and the foot \(Y\) of the perpendicular from \(S\) is on t
 
 **Reflection property.** By (1), a ray that comes parallel to the axis is reflected to the focus. This is why the mirrors of telescopes and headlights are parabolic.
 
-fig: l5d | Rays parallel to the axis are reflected to the focus.
+fig: l5d | Parallel rays meet at the focus
 
 exn: AL-11M11-DY7-7 | Two tangents and the focus
 
@@ -487,15 +579,25 @@ tag: adv
 > Find where a normal meets the parabola again.
 > Find the normals through a given point and how many there are.
 
+start: One, two or three ways to the wall
+Stand inside a parabolic wall and look for the directions in which you meet the wall at a right angle. At some places there is only one such direction, at others there are three. What is the border between them?
+end
+
 ## The equation of a normal
-The **normal** at a point of a curve is the line through this point perpendicular to the tangent. At the point \(t\) of \(y^2=4ax\) the tangent has the slope \(\frac1t\). So the normal has the slope \(-t\):
-\[y-2at=-t(x-at^2)\quad\text{or}\quad y+tx=2at+at^3.\]
-Now write \(m\) for the slope, so \(t=-m\).
+
+The **normal** at a point of a curve is the line through this point perpendicular to the tangent.
 
 thm: Normals to \(y^2=4ax\)
 - At the point \(t\): \(y+tx=2at+at^3\), slope \(-t\).
 - Slope \(m\): \(y=mx-2am-am^3\), foot \((am^2,-2am)\).
 - At \((x_1,y_1)\): \(y-y_1=-\frac{y_1}{2a}(x-x_1)\).
+end
+
+proof: the three forms
+The tangent at the point \(t\) has the slope \(\dfrac1t\). So the normal has the slope \(-t\).
+It passes through \((at^2,2at)\): \(y-2at=-t(x-at^2)\), that is, \(y+tx=2at+at^3\).
+Write \(m=-t\): \(y=mx-2am-am^3\). The foot \((at^2,2at)\) becomes \((am^2,-2am)\).
+At \((x_1,y_1)\) the tangent has the slope \(\dfrac{2a}{y_1}\), so the normal has the slope \(-\dfrac{y_1}{2a}\).
 end
 
 exq: JM201304231P28 | Normals at the ends of the latus rectum
@@ -507,19 +609,27 @@ Let the normal at \(P(at^2,2at)\) meet the axis at \(G\). Put \(y=0\): \(x=2a+at
 
 Together with \(ST=SP\) from the last lecture, \(S\) is the centre of a circle through \(P\), \(T\) and \(G\). If \(N\) is the foot of the perpendicular from \(P\) to the axis, then \(NG=2a\) for **every** point \(P\). This length is called the **subnormal**.
 
-fig: l6a | \(ST=SP=SG\), and the subnormal \(NG\) is always \(2a\).
+\(ST=SP=SG\), and the subnormal \(NG\) is always \(2a\).
+
+fig: l6a | The points \(T\), \(N\) and \(G\) on the axis
 
 exq: JM202108271104 | Tangent and normal at a point
 
 ## Where the normal meets the parabola again
-Let the normal at \(t_1\) meet the parabola again at \(t_2\). The chord joining \(t_1\) and \(t_2\) has the slope \(\frac2{t_1+t_2}\). This must be \(-t_1\):
+
+A normal goes through the inside of the parabola and comes out at a second point.
 
 thm: Normal chord
 \[t_2=-t_1-\frac2{t_1}.\]
 So \(|t_2|=|t_1|+\frac{2}{|t_1|}\ge2\sqrt2\).
 end
 
-fig: l6b | The normal at \(t_1\) meets the parabola again at \(t_2=-t_1-\frac2{t_1}\).
+proof: \(t_2=-t_1-\dfrac2{t_1}\)
+fig: l6b | A normal meets the parabola again
+The chord joining \(t_1\) and \(t_2\) has the slope \(\dfrac2{t_1+t_2}\). The normal at \(t_1\) has the slope \(-t_1\). They are the same line.
+So \(\dfrac2{t_1+t_2}=-t_1\), that is, \(t_1+t_2=-\dfrac2{t_1}\).
+\(t_1\) and \(\dfrac2{t_1}\) have the same sign, so \(|t_2|=|t_1|+\dfrac2{|t_1|}\). By AM \(\ge\) GM this is at least \(2\sqrt{2}\).
+end
 
 exq: JM20210901276 | Length of a normal chord
 
@@ -528,9 +638,6 @@ exq: JM201604101P76 | Where the normal meets the curve again
 If the normals at \(t_1\) and \(t_2\) meet **on the parabola** at \(t_3\), then both satisfy \(t^2+t\,t_3+2=0\). So \(t_1t_2=2\) and \(t_3=-(t_1+t_2)\).
 
 ## How many normals pass through a point?
-The normal \(y=mx-2am-am^3\) passes through \((h,k)\) when
-\[am^3+(2a-h)m+k=0.\]
-This is a cubic. So through a point there are at most three normals, and at least one. There is no term in \(m^2\), so \(m_1+m_2+m_3=0\).
 
 thm: Three normals from \((h,k)\)
 Let the feet be \(P_1,P_2,P_3\) (the **conormal points**), with slopes \(m_1,m_2,m_3\).
@@ -540,15 +647,22 @@ Let the feet be \(P_1,P_2,P_3\) (the **conormal points**), with slopes \(m_1,m_2
 - From \((h,k)\) there are three different normals exactly when \(27ak^2<4(h-2a)^3\).
 end
 
-For a point \((h,0)\) the cubic is \(m\left(am^2+2a-h\right)=0\). One root is \(m=0\) (the axis itself). The two others are real and different from 0 only if \(h>2a\).
+proof: the cubic in \(m\)
+fig: l6c | Three normals from \(A\)
+The normal \(y=mx-2am-am^3\) passes through \((h,k)\) when \(am^3+(2a-h)m+k=0\).
+This is a cubic in \(m\), so there are at most three normals and at least one. There is no \(m^2\) term. The relations between roots and coefficients give the first line of the result.
+The ordinates of the feet are \(-2am_1,-2am_2,-2am_3\). Their sum is \(-2a(m_1+m_2+m_3)=0\).
+For \((h,0)\): \(m(am^2+2a-h)=0\). One normal is the axis \((m=0)\). The two others are real and different from it only if \(h>2a\).
+For \((h,k)\): the cubic \(f(m)=am^3+(2a-h)m+k\) has three different roots exactly when its greatest and least turning values have opposite signs.
+\(f'(m)=0\) gives \(m^2=\dfrac{h-2a}{3a}\) (so \(h>2a\)). The turning values are \(k\mp\dfrac23(h-2a)\sqrt{\dfrac{h-2a}{3a}}\).
+Their product is negative when \(k^2<\dfrac{4(h-2a)^3}{27a}\), that is, \(27ak^2<4(h-2a)^3\).
+end
 
 trick: Look at \(h\) first
 If \(h\le2a\), only one normal can be drawn from \((h,k)\) to \(y^2=4ax\). Three different normals need \(h>2a\). And if there are three, the ordinates of their feet have the sum 0.
 end
 
 exq: IIT201104102Q51 | Normals through a point
-
-fig: l6c | From the point \(A\) three normals can be drawn. Their feet have ordinates with the sum 0.
 
 exq: IIT200604090Q37 | Three normals from a point of the axis
 
@@ -590,18 +704,28 @@ end
 > Find eccentricity, foci, directrices and latus rectum in any standard position.
 > Handle shifted ellipses and find an ellipse from given facts.
 
+start: How round is the path of the Earth?
+The Earth moves around the sun on an ellipse, with the sun at one focus. In January we are about 5 million km closer to the sun than in July. Still the path looks like a circle. One number, the eccentricity, tells how round it is.
+end
+
 ## The standard ellipse
-An ellipse is a conic with \(0<e<1\). Put the focus at \(S(ae,0)\) and take the line \(x=\frac ae\) as the directrix. The condition \(SP=e\cdot PM\) gives
-\[(x-ae)^2+y^2=e^2\left(\frac ae-x\right)^2=(a-ex)^2.\]
-The terms \(-2aex\) cancel, and \(x^2(1-e^2)+y^2=a^2(1-e^2)\) is left. Divide by the right side and write \(b^2\) for \(a^2(1-e^2)\).
+
+An ellipse is a conic with \(0<e<1\). We choose the axes so that its equation becomes as simple as possible.
 
 thm: Standard ellipse
 \[\frac{x^2}{a^2}+\frac{y^2}{b^2}=1,\qquad b^2=a^2(1-e^2),\qquad e=\sqrt{1-\frac{b^2}{a^2}}\qquad(a>b>0).\]
 end
 
-The equation has only even powers of \(x\) and \(y\). So the curve is symmetric about both axes. This means that there is a second focus \(S'(-ae,0)\) with the directrix \(x=-\frac ae\).
+proof: \(\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1\)
+fig: l7a | The standard ellipse
+Put the focus at \(S(ae,0)\) and take \(x=\dfrac ae\) as the directrix, with \(0<e<1\).
+\(SP=e\cdot PM\) gives \((x-ae)^2+y^2=e^2\left(\dfrac ae-x\right)^2=(a-ex)^2\).
+Multiply out: \(x^2-2aex+a^2e^2+y^2=a^2-2aex+e^2x^2\). The terms \(-2aex\) cancel.
+So \(x^2(1-e^2)+y^2=a^2(1-e^2)\). Here \(1-e^2>0\).
+Write \(b^2=a^2(1-e^2)\) and divide by it: \(\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1\).
+end
 
-fig: l7a | The ellipse \(\frac{x^2}{a^2}+\frac{y^2}{b^2}=1\) with its foci and directrices.
+The equation has only even powers of \(x\) and \(y\). So the curve is symmetric about both axes. This means that there is a second focus \(S'(-ae,0)\) with the directrix \(x=-\frac ae\).
 
 def: Parts of the ellipse (\(a>b\))
 - **Centre** \((0,0)\), **vertices** \((\pm a,0)\).
@@ -620,7 +744,9 @@ exq: KCET20190429086 | Eccentricity from the equation
 ## What the eccentricity says
 \(e\) measures how flat the ellipse is. If \(e\) is near 0, then \(b\) is near \(a\), the foci are close to the centre, and the ellipse is almost a circle. If \(e\) is near 1, the ellipse is long and thin. The circle is the limit \(e=0\); it has no directrix.
 
-fig: l7b | The same major axis with \(e=0.3\), \(e=0.7\) and \(e=0.95\).
+The same major axis with \(e=0.3\), \(e=0.7\) and \(e=0.95\).
+
+fig: l7b | \(e=0.3\), \(e=0.7\) and \(e=0.95\)
 
 trick: Divide the latus rectum by the major axis
 \[\frac{\text{latus rectum}}{\text{major axis}}=\frac{2b^2/a}{2a}=\frac{b^2}{a^2}=1-e^2.\]
@@ -639,7 +765,7 @@ If the number under \(y^2\) is larger, the foci are on the \(y\)-axis. All formu
 
 It is safe to remember: \(e^2=1-\frac{\text{smaller}}{\text{larger}}\), and the latus rectum is \(\frac{2\cdot\text{smaller}}{\sqrt{\text{larger}}}\), where "smaller" and "larger" are the two numbers under \(x^2\) and \(y^2\).
 
-fig: l7c | The ellipse \(\frac{x^2}9+\frac{y^2}{16}=1\) has its foci on the \(y\)-axis.
+fig: l7c | An ellipse with a vertical major axis
 
 exq: JM20260402110 | A vertical major axis
 
@@ -683,15 +809,26 @@ end
 > Use the auxiliary circle and the eccentric angle.
 > Work with the triangle \(SPS'\).
 
+start: Draw an ellipse with a string
+Push two pins into a board, tie a loose string to them, and pull it tight with a pencil. Move the pencil around. Why is this curve an ellipse? And what does the length of the string tell you?
+end
+
 ## The two focal distances
-Let \(P(x,y)\) be a point of \(\frac{x^2}{a^2}+\frac{y^2}{b^2}=1\), \(a>b\). Its distance from the directrix \(x=\frac ae\) is \(\frac ae-x\). So \(SP=e\left(\frac ae-x\right)=a-ex\). In the same way \(S'P=a+ex\).
+
+How far is a point of the ellipse from the two foci? The directrices give the answer without a square root.
 
 thm: Focal distances
 \[SP=a-ex,\qquad S'P=a+ex,\qquad SP+S'P=2a.\]
 The sum of the focal distances is the same for all points of the ellipse. It is the length of the major axis.
 end
 
-fig: l8a | A string of length \(2a\) with its ends fixed at \(S\) and \(S'\) draws the ellipse.
+proof: the sum is \(2a\)
+fig: l8a | The string of length \(2a\)
+Let \(P(x,y)\) be on the ellipse. Its distance from the directrix \(x=\dfrac ae\) is \(\dfrac ae-x\).
+So \(SP=e\left(\dfrac ae-x\right)=a-ex\).
+The other focus \(S'\) has the directrix \(x=-\dfrac ae\), so \(S'P=e\left(x+\dfrac ae\right)=a+ex\).
+Add: \(SP+S'P=2a\).
+end
 
 This gives a second definition: an ellipse is the locus of a point whose distances from two fixed points have a constant sum. The sum must be larger than the distance between the fixed points.
 
@@ -708,7 +845,9 @@ def: Eccentric angle
 Every point of the ellipse is \(P(a\cos\theta,\ b\sin\theta)\). The angle \(\theta\) is the **eccentric angle** of \(P\). It is the angle of the point \(Q\) of the auxiliary circle above \(P\).
 end
 
-fig: l8b | \(P\) on the ellipse and \(Q\) on the auxiliary circle. The angle \(\theta\) belongs to \(OQ\), not to \(OP\).
+\(P\) on the ellipse and \(Q\) on the auxiliary circle. The angle \(\theta\) belongs to \(OQ\), not to \(OP\).
+
+fig: l8b | The auxiliary circle and the angle \(\theta\)
 
 For the same \(x\) the ordinates are in the ratio \(PN:QN=b:a\). So the ellipse is the auxiliary circle pressed together in the ratio \(b:a\). This gives its area at once: \(\pi a^2\cdot\frac ba=\pi ab\).
 
@@ -719,11 +858,8 @@ The slope of \(OP\) is \(\frac{b\sin\theta}{a\cos\theta}=\frac ba\tan\theta\). I
 end
 
 ## The triangle \(SPS'\)
-This triangle has the base \(SS'=2ae\) and the other two sides with the sum \(2a\). So its perimeter is always \(2a+2ae\). Its area is \(\frac12\cdot2ae\cdot|y|=ae|y|\).
 
-Let \(\angle SPS'=\varphi\), and write \(p,q\) for the two focal distances. The cosine rule gives \(4a^2e^2=p^2+q^2-2pq\cos\varphi=(p+q)^2-2pq(1+\cos\varphi)\). With \(p+q=2a\):
-\[pq=\frac{2a^2(1-e^2)}{1+\cos\varphi}=\frac{2b^2}{1+\cos\varphi}.\]
-The area is \(\frac12pq\sin\varphi=b^2\frac{\sin\varphi}{1+\cos\varphi}\).
+\(P\) and the two foci form a triangle. Two of its sides have the constant sum \(2a\).
 
 thm: Triangle \(SPS'\)
 - Perimeter \(2a(1+e)\).
@@ -732,7 +868,16 @@ thm: Triangle \(SPS'\)
 - If \(\angle PSS'=\alpha\) and \(\angle PS'S=\beta\), then \(\tan\frac\alpha2\tan\frac\beta2=\frac{1-e}{1+e}\).
 end
 
-fig: l8c | The triangle \(SPS'\). Its perimeter does not change when \(P\) moves.
+proof: the perimeter, the area and the angle
+fig: l8c | The triangle \(SPS'\)
+**Perimeter.** \(SP+S'P+SS'=2a+2ae\).
+**Area with \(y\).** The base is \(SS'=2ae\) and the height is \(|y|\), so the area is \(ae|y|\).
+**Area with \(\varphi\).** Let \(p,q\) be the focal distances. The cosine rule: \(4a^2e^2=p^2+q^2-2pq\cos\varphi=(p+q)^2-2pq(1+\cos\varphi)\).
+With \(p+q=2a\): \(pq=\dfrac{2a^2(1-e^2)}{1+\cos\varphi}=\dfrac{2b^2}{1+\cos\varphi}\).
+Area \(=\frac12pq\sin\varphi=b^2\,\dfrac{\sin\varphi}{1+\cos\varphi}=b^2\tan\dfrac\varphi2\).
+**Greatest angle.** \(b^2\tan\dfrac\varphi2=ae|y|\) is greatest when \(|y|=b\).
+**The last formula.** With the half perimeter \(s=a+ae\), \(\tan\dfrac\alpha2\tan\dfrac\beta2=\dfrac{s-SS'}{s}=\dfrac{a-ae}{a+ae}=\dfrac{1-e}{1+e}\).
+end
 
 trick: The area from the angle at \(P\)
 If \(\angle SPS'=\varphi\), the area of the triangle is \(b^2\tan\frac\varphi2\). For \(\varphi=90^\circ\) it is simply \(b^2\).
@@ -766,6 +911,13 @@ For the parabola we had \(\frac1{SP}+\frac1{SQ}=\frac1a\). In both cases the rig
 
 thm: Focal chord of an ellipse
 If \(PQ\) is a chord through the focus \(S\), then \(\frac1{SP}+\frac1{SQ}=\frac{2a}{b^2}\).
+end
+
+proof: \(\dfrac1{SP}+\dfrac1{SQ}=\dfrac{2a}{b^2}\)
+Let the chord make the angle \(\theta\) with the major axis, and let \(S=(ae,0)\). For \(P\) at the distance \(r\) from \(S\), \(x=ae+r\cos\theta\).
+\(SP=a-ex\) gives \(r=a-ae^2-er\cos\theta\), so \(r=\dfrac{a(1-e^2)}{1+e\cos\theta}\) and \(\dfrac1{SP}=\dfrac{1+e\cos\theta}{a(1-e^2)}\).
+\(Q\) is in the opposite direction, \(\theta+180^\circ\): \(\dfrac1{SQ}=\dfrac{1-e\cos\theta}{a(1-e^2)}\).
+Add: \(\dfrac{2}{a(1-e^2)}=\dfrac{2a}{a^2(1-e^2)}=\dfrac{2a}{b^2}\).
 end
 
 ex: The second part
@@ -811,6 +963,10 @@ end
 > Write the chord joining two eccentric angles and the chord with a given midpoint.
 > Use diameters and chords that make a right angle at the centre.
 
+start: Squash a circle
+Draw a circle on a rubber sheet and press the sheet together in one direction. The circle becomes an ellipse. Midpoints stay midpoints and parallel lines stay parallel. This is why so many facts on chords pass from the circle to the ellipse.
+end
+
 ## A line and an ellipse
 A point \((x_1,y_1)\) is outside, on or inside the ellipse when \(S_1=\frac{x_1^2}{a^2}+\frac{y_1^2}{b^2}-1\) is positive, zero or negative.
 
@@ -828,9 +984,12 @@ thm: Chord joining \(\alpha\) and \(\beta\)
 If this chord passes through the focus \((ae,0)\), then \(\tan\frac\alpha2\tan\frac\beta2=\frac{e-1}{e+1}\).
 end
 
-To check the chord, put \(x=a\cos\alpha,\ y=b\sin\alpha\). The left side becomes \(\cos\left(\alpha-\frac{\alpha+\beta}2\right)=\cos\frac{\alpha-\beta}2\). The same works for \(\beta\).
-
-For the second part, \((ae,0)\) gives \(e=\frac{\cos\frac{\alpha-\beta}2}{\cos\frac{\alpha+\beta}2}\). Then \(\frac{e-1}{e+1}=\frac{\cos\frac{\alpha-\beta}2-\cos\frac{\alpha+\beta}2}{\cos\frac{\alpha-\beta}2+\cos\frac{\alpha+\beta}2}=\tan\frac\alpha2\tan\frac\beta2\).
+proof: the chord, and the chord through the focus
+The equation is of the first degree, so it is a line. Put \(x=a\cos\alpha,\ y=b\sin\alpha\): the left side is \(\cos\left(\alpha-\dfrac{\alpha+\beta}2\right)=\cos\dfrac{\alpha-\beta}2\). So it passes through the first point.
+In the same way it passes through the second point. So it is the chord.
+Put \((ae,0)\): \(e=\dfrac{\cos\frac{\alpha-\beta}2}{\cos\frac{\alpha+\beta}2}\).
+\(\dfrac{e-1}{e+1}=\dfrac{\cos\frac{\alpha-\beta}2-\cos\frac{\alpha+\beta}2}{\cos\frac{\alpha-\beta}2+\cos\frac{\alpha+\beta}2}=\dfrac{2\sin\frac\alpha2\sin\frac\beta2}{2\cos\frac\alpha2\cos\frac\beta2}=\tan\dfrac\alpha2\tan\dfrac\beta2\).
+end
 
 ex: A chord from the angles
 Find the chord of \(\frac{x^2}{16}+\frac{y^2}9=1\) that joins the points with the eccentric angles \(\frac\pi3\) and \(\frac{2\pi}3\).
@@ -841,13 +1000,19 @@ The chord is \(y=\frac{3\sqrt3}2\).
 end
 
 ## The chord with a given midpoint
-Let \(M(h,k)\) be the midpoint of the chord with ends \((x_1,y_1)\) and \((x_2,y_2)\). Subtract the two equations of the ellipse:
-\[\frac{(x_1-x_2)\cdot2h}{a^2}+\frac{(y_1-y_2)\cdot2k}{b^2}=0.\]
-So the slope of the chord is \(-\frac{b^2h}{a^2k}\).
+
+Let \(M(h,k)\) be the midpoint of a chord.
 
 thm: Chord with the midpoint \((h,k)\)
 \[T=S_1:\qquad\frac{hx}{a^2}+\frac{ky}{b^2}=\frac{h^2}{a^2}+\frac{k^2}{b^2},\qquad\text{slope}=-\frac{b^2h}{a^2k}.\]
 Remember it as: (slope of the chord) \(\times\) (slope of \(OM\)) \(=-\frac{b^2}{a^2}\).
+end
+
+proof: slope \(-\dfrac{b^2h}{a^2k}\)
+Let the ends be \((x_1,y_1)\) and \((x_2,y_2)\). Subtract their two equations: \(\dfrac{(x_1-x_2)(x_1+x_2)}{a^2}+\dfrac{(y_1-y_2)(y_1+y_2)}{b^2}=0\).
+\(x_1+x_2=2h\) and \(y_1+y_2=2k\). So \(\dfrac{y_1-y_2}{x_1-x_2}=-\dfrac{b^2h}{a^2k}\).
+The chord is \(y-k=-\dfrac{b^2h}{a^2k}(x-h)\). Multiply by \(\dfrac{k}{b^2}\) and collect: \(\dfrac{hx}{a^2}+\dfrac{ky}{b^2}=\dfrac{h^2}{a^2}+\dfrac{k^2}{b^2}\).
+Subtract 1 from both sides: \(T=S_1\).
 end
 
 trick: Slope first
@@ -861,14 +1026,18 @@ Take all chords of slope \(m\). Their midpoints satisfy \(-\frac{b^2h}{a^2k}=m\)
 
 Two diameters are **conjugate** if each bisects the chords parallel to the other. Their slopes satisfy \(m_1m_2=-\frac{b^2}{a^2}\). If one ends at the eccentric angle \(\theta\), the other ends at \(\theta+\frac\pi2\).
 
-fig: l9a | The chords parallel to \(CD\) are bisected by \(CP\). The diameters \(CP\) and \(CD\) are conjugate.
-
 thm: Conjugate semi-diameters \(CP,CD\)
 - \(CP^2+CD^2=a^2+b^2\).
 - The tangents at the four ends form a parallelogram of area \(4ab\).
 end
 
-The first follows from \(P(a\cos\theta,b\sin\theta)\) and \(D(-a\sin\theta,b\cos\theta)\): add the squares of all coordinates.
+proof: the sum of squares and the area
+fig: l9a | Conjugate diameters
+Let \(P(a\cos\theta,b\sin\theta)\). The slope of \(CP\) is \(\dfrac ba\tan\theta\). The conjugate slope is \(-\dfrac{b^2}{a^2}\cdot\dfrac{a}{b\tan\theta}=-\dfrac ba\cot\theta\), which belongs to \(D(-a\sin\theta,b\cos\theta)\).
+\(CP^2+CD^2=a^2(\cos^2\theta+\sin^2\theta)+b^2(\sin^2\theta+\cos^2\theta)=a^2+b^2\).
+The tangent at \(P\) is parallel to \(CD\), and the tangent at \(D\) is parallel to \(CP\). So the parallelogram has sides \(2CP\) and \(2CD\), and its area is 8 times the area of triangle \(CPD\).
+Area of \(CPD=\frac12|a\cos\theta\cdot b\cos\theta+b\sin\theta\cdot a\sin\theta|=\frac12ab\). So the area is \(4ab\).
+end
 
 ex: Midpoints of parallel chords
 Find the locus of the midpoints of the chords of \(\frac{x^2}9+\frac{y^2}4=1\) with slope 1.
@@ -878,16 +1047,22 @@ The locus is the part of \(4x+9y=0\) inside the ellipse.
 end
 
 ## A right angle at the centre
-Let \(OP\perp OQ\) with \(P,Q\) on the ellipse. If \(OP=r_1\) makes the angle \(\theta\) with the \(x\)-axis, then \(P=(r_1\cos\theta,r_1\sin\theta)\) and \(\frac1{r_1^2}=\frac{\cos^2\theta}{a^2}+\frac{\sin^2\theta}{b^2}\). For \(Q\) the angle is \(\theta+90^\circ\), so \(\frac1{r_2^2}=\frac{\sin^2\theta}{a^2}+\frac{\cos^2\theta}{b^2}\). Add them:
+
+Turn a right angle around the centre of the ellipse. Its sides cut the curve at \(P\) and \(Q\). Something stays constant.
 
 thm: Perpendicular lines from the centre
 \[\frac1{OP^2}+\frac1{OQ^2}=\frac1{a^2}+\frac1{b^2}.\]
 If \(d\) is the distance of the chord \(PQ\) from \(O\), then also \(\frac1{d^2}=\frac1{a^2}+\frac1{b^2}\). So all such chords touch one fixed circle.
 end
 
-The second part is the altitude of the right triangle \(OPQ\): \(d=\frac{OP\cdot OQ}{PQ}\), so \(\frac1{d^2}=\frac{OP^2+OQ^2}{OP^2\cdot OQ^2}\).
-
-fig: l9b | Chords that make a right angle at the centre all touch the same circle.
+proof: the sum is constant
+fig: l9b | Chords with a right angle at the centre
+Let \(OP=r_1\) make the angle \(\theta\) with the \(x\)-axis. Then \(P=(r_1\cos\theta,r_1\sin\theta)\) is on the ellipse, so \(\dfrac1{r_1^2}=\dfrac{\cos^2\theta}{a^2}+\dfrac{\sin^2\theta}{b^2}\).
+For \(Q\) the angle is \(\theta+90^\circ\): \(\dfrac1{r_2^2}=\dfrac{\sin^2\theta}{a^2}+\dfrac{\cos^2\theta}{b^2}\).
+Add: \(\dfrac1{OP^2}+\dfrac1{OQ^2}=\dfrac1{a^2}+\dfrac1{b^2}\).
+In the right triangle \(OPQ\) the altitude is \(d=\dfrac{OP\cdot OQ}{PQ}\), so \(\dfrac1{d^2}=\dfrac{OP^2+OQ^2}{OP^2\cdot OQ^2}=\dfrac1{OP^2}+\dfrac1{OQ^2}\).
+So \(d\) is constant: every such chord touches the circle with centre \(O\) and radius \(d\).
+end
 
 ex: Distance of such a chord
 \(P,Q\) are points of \(\frac{x^2}9+\frac{y^2}4=1\) with \(\angle POQ=90^\circ\). Find the distance of \(PQ\) from the centre \(O\).
@@ -943,6 +1118,10 @@ tag: star
 > Find tangents from a point, and use the director circle.
 > Use the feet of perpendiculars from the foci and the reflection property.
 
+start: The whispering gallery
+In some old halls with an elliptic roof, a person at one focus speaks softly, and a person at the other focus, many metres away, hears every word. The people between them hear nothing. The tangent explains it.
+end
+
 ## The tangent
 In the last lecture the line \(y=mx+c\) touched the ellipse when \(c^2=a^2m^2+b^2\). The rule \(T=0\) gives the tangent at a point.
 
@@ -951,6 +1130,13 @@ thm: Tangents to \(\frac{x^2}{a^2}+\frac{y^2}{b^2}=1\)
 - At \((x_1,y_1)\): \(\frac{xx_1}{a^2}+\frac{yy_1}{b^2}=1\).
 - At the eccentric angle \(\theta\): \(\frac xa\cos\theta+\frac yb\sin\theta=1\).
 - The line \(\ell x+my+n=0\) is a tangent when \(a^2\ell^2+b^2m^2=n^2\).
+end
+
+proof: the four forms
+**Slope.** \(y=mx+c\) touches when \(c^2=a^2m^2+b^2\) (last lecture). The double root of the quadratic is \(x=-\dfrac{a^2mc}{a^2m^2+b^2}=-\dfrac{a^2m}{c}\), and \(y=mx+c=\dfrac{c^2-a^2m^2}{c}=\dfrac{b^2}{c}\).
+**Point.** Differentiate: \(\dfrac{2x}{a^2}+\dfrac{2y}{b^2}\dfrac{dy}{dx}=0\), so the slope is \(-\dfrac{b^2x_1}{a^2y_1}\). Then \(\dfrac{xx_1}{a^2}+\dfrac{yy_1}{b^2}=\dfrac{x_1^2}{a^2}+\dfrac{y_1^2}{b^2}=1\).
+**Angle.** Put \(x_1=a\cos\theta,\ y_1=b\sin\theta\).
+**General line.** \(\ell x+my+n=0\) is \(y=-\dfrac\ell mx-\dfrac nm\). The condition becomes \(\dfrac{n^2}{m^2}=\dfrac{a^2\ell^2}{m^2}+b^2\), that is, \(n^2=a^2\ell^2+b^2m^2\).
 end
 
 There are always **two** parallel tangents for a given slope, one on each side of the centre.
@@ -970,24 +1156,38 @@ Its roots are the slopes of the two tangents. The chord of contact is \(T=0\), a
 
 exq: IIT201004112Q34 | Points of contact from an outside point
 
-If the two tangents are perpendicular, the product of the roots is \(-1\): \(\frac{k^2-b^2}{h^2-a^2}=-1\), so \(h^2+k^2=a^2+b^2\).
+From where do we see the ellipse at a right angle?
 
 thm: Director circle
 The points from which the two tangents to the ellipse are perpendicular form the circle
 \[x^2+y^2=a^2+b^2.\]
 end
 
-fig: l10a | Perpendicular tangents meet on the director circle \(x^2+y^2=a^2+b^2\).
+proof: \(h^2+k^2=a^2+b^2\)
+fig: l10a | The director circle
+The slopes of the tangents from \((h,k)\) are the roots of \((h^2-a^2)m^2-2hk\,m+(k^2-b^2)=0\).
+They are perpendicular when \(m_1m_2=-1\): \(\dfrac{k^2-b^2}{h^2-a^2}=-1\).
+So \(k^2-b^2=a^2-h^2\), that is, \(h^2+k^2=a^2+b^2\).
+At the four points \((\pm a,\pm b)\) one tangent is vertical and the other is horizontal. They are on the circle as well.
+end
 
 exn: BB-20-1-010 | Angle between two tangents
 
 ## The normal
-The normal at \((x_1,y_1)\) is perpendicular to the tangent, whose slope is \(-\frac{b^2x_1}{a^2y_1}\).
+
+The normal is perpendicular to the tangent at the point of contact.
 
 thm: Normals to \(\frac{x^2}{a^2}+\frac{y^2}{b^2}=1\)
 - At \((x_1,y_1)\): \(\frac{a^2x}{x_1}-\frac{b^2y}{y_1}=a^2-b^2\).
 - At \(\theta\): \(ax\sec\theta-by\operatorname{cosec}\theta=a^2-b^2\).
 - Slope \(m\): \(y=mx\mp\frac{m(a^2-b^2)}{\sqrt{a^2+b^2m^2}}\).
+end
+
+proof: the three forms
+The tangent at \((x_1,y_1)\) has the slope \(-\dfrac{b^2x_1}{a^2y_1}\), so the normal has the slope \(\dfrac{a^2y_1}{b^2x_1}\).
+\(y-y_1=\dfrac{a^2y_1}{b^2x_1}(x-x_1)\). Divide by \(y_1\) and multiply by \(b^2\): \(\dfrac{b^2y}{y_1}-b^2=\dfrac{a^2x}{x_1}-a^2\).
+So \(\dfrac{a^2x}{x_1}-\dfrac{b^2y}{y_1}=a^2-b^2\). Put \(x_1=a\cos\theta,\ y_1=b\sin\theta\) for the second form.
+For the slope \(m\): \(m=\dfrac{a\sin\theta}{b\cos\theta}\), so \(\tan\theta=\dfrac{bm}{a}\), \(\cos\theta=\pm\dfrac{a}{\sqrt{a^2+b^2m^2}}\), \(\sin\theta=\pm\dfrac{bm}{\sqrt{a^2+b^2m^2}}\). The normal at \(\theta\) becomes \(y=mx-\dfrac{(a^2-b^2)\sin\theta}{b}\), which is the third form.
 end
 
 exq: JM201704020P70 | Normal at a point
@@ -999,7 +1199,9 @@ Let the normal at \(P(x_1,y_1)\) meet the major axis at \(G\). Put \(y=0\): \(x=
 \[SG=ae-e^2x_1=e\cdot SP,\qquad S'G=e\cdot S'P.\]
 So \(\frac{SG}{S'G}=\frac{SP}{S'P}\). By the angle bisector theorem \(PG\) bisects \(\angle SPS'\).
 
-fig: l10b | The normal at \(P\) bisects \(\angle SPS'\). The tangent makes equal angles with \(SP\) and \(S'P\).
+The normal at \(P\) bisects \(\angle SPS'\). The tangent makes equal angles with \(SP\) and \(S'P\).
+
+fig: l10b | The normal bisects \(\angle SPS'\)
 
 **Reflection property.** A ray that leaves one focus is reflected by the ellipse to the other focus. In a "whispering gallery" with an elliptic roof you can hear at one focus what is said softly at the other.
 
@@ -1008,9 +1210,14 @@ thm: Perpendiculars from the foci to a tangent
 - The product of their lengths is \(b^2\).
 end
 
-**Proof of the product.** For the tangent \(\frac xa\cos\theta+\frac yb\sin\theta=1\) put \(D^2=\frac{\cos^2\theta}{a^2}+\frac{\sin^2\theta}{b^2}\). The distances of \((\pm ae,0)\) are \(\frac{1-e\cos\theta}D\) and \(\frac{1+e\cos\theta}D\), and their product is \(\frac{1-e^2\cos^2\theta}{D^2}\). Now \(b^2D^2=(1-e^2)\cos^2\theta+\sin^2\theta=1-e^2\cos^2\theta\). So the product is \(b^2\).
-
-fig: l10c | The feet \(Y,Y'\) of the perpendiculars from the foci lie on the auxiliary circle.
+proof: the feet and the product
+fig: l10c | The feet \(Y\) and \(Y'\)
+**Feet.** The tangent of slope \(m\) is \(y-mx=\pm\sqrt{a^2m^2+b^2}\). The perpendicular from \((\pm ae,0)\) to it is \(x+my=\pm ae\).
+The foot satisfies both. Square and add: \((1+m^2)(x^2+y^2)=a^2m^2+b^2+a^2e^2\).
+\(b^2+a^2e^2=a^2\), so the right side is \(a^2(1+m^2)\) and \(x^2+y^2=a^2\).
+**Product.** For the tangent \(\dfrac xa\cos\theta+\dfrac yb\sin\theta=1\) let \(D^2=\dfrac{\cos^2\theta}{a^2}+\dfrac{\sin^2\theta}{b^2}\). The distances of the foci are \(\dfrac{1-e\cos\theta}D\) and \(\dfrac{1+e\cos\theta}D\), and their product is \(\dfrac{1-e^2\cos^2\theta}{D^2}\).
+\(b^2D^2=(1-e^2)\cos^2\theta+\sin^2\theta=1-e^2\cos^2\theta\). So the product is \(b^2\).
+end
 
 exq: JM20210826112 | Foci and a tangent
 
@@ -1044,16 +1251,27 @@ end
 > Work with the conjugate and the rectangular hyperbola.
 > Handle shifted hyperbolas and find a hyperbola from given facts.
 
+start: How ships found their way
+Two radio stations send a signal at the same moment. A ship measures which signal comes first and by how much. All places with the same time difference lie on one curve: a branch of a hyperbola. A second pair of stations gives the position.
+end
+
 ## The standard hyperbola
-A hyperbola is a conic with \(e>1\). Take the focus \(S(ae,0)\) and the directrix \(x=\frac ae\), as for the ellipse. The same steps give \(x^2(1-e^2)+y^2=a^2(1-e^2)\). But now \(1-e^2\) is negative. So we write \(b^2=a^2(e^2-1)\).
+
+A hyperbola is a conic with \(e>1\). One sign changes, and the curve gets a completely new shape.
 
 thm: Standard hyperbola
 \[\frac{x^2}{a^2}-\frac{y^2}{b^2}=1,\qquad b^2=a^2(e^2-1),\qquad e=\sqrt{1+\frac{b^2}{a^2}}.\]
 end
 
-From \(\frac{x^2}{a^2}=1+\frac{y^2}{b^2}\ge1\) we see that there is no point with \(-a<x<a\). The curve has **two branches**, one on each side.
+proof: \(\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1\)
+fig: l11a | The standard hyperbola
+Take the focus \(S(ae,0)\) and the directrix \(x=\dfrac ae\), as for the ellipse, but now \(e>1\).
+\(SP=e\cdot PM\) gives \((x-ae)^2+y^2=(ex-a)^2\). Multiply out and cancel \(-2aex\): \(x^2(e^2-1)-y^2=a^2(e^2-1)\).
+\(e^2-1\) is positive. Write \(b^2=a^2(e^2-1)\) and divide by it: \(\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1\).
+\(e^2=1+\dfrac{b^2}{a^2}\).
+end
 
-fig: l11a | The hyperbola \(\frac{x^2}{a^2}-\frac{y^2}{b^2}=1\). The directrices are between the two branches.
+From \(\frac{x^2}{a^2}=1+\frac{y^2}{b^2}\ge1\) we see that there is no point with \(-a<x<a\). The curve has **two branches**, one on each side.
 
 def: Parts of the hyperbola
 - **Centre** \((0,0)\), **vertices** \((\pm a,0)\).
@@ -1083,12 +1301,15 @@ A useful parametric form is \((a\sec\theta,\ b\tan\theta)\), because \(\sec^2\th
 ## The conjugate hyperbola
 The hyperbola \(\frac{y^2}{b^2}-\frac{x^2}{a^2}=1\) has the transverse and the conjugate axis exchanged. It is the **conjugate** of \(\frac{x^2}{a^2}-\frac{y^2}{b^2}=1\). It opens up and down. Its foci are \((0,\pm be')\) with \((be')^2=a^2+b^2\), and its latus rectum is \(\frac{2a^2}b\).
 
-fig: l11b | A hyperbola and its conjugate. All four foci have the same distance from the centre.
-
-Let \(e\) and \(e'\) be the two eccentricities. Then \(\frac1{e^2}=\frac{a^2}{a^2+b^2}\) and \(\frac1{e'^2}=\frac{b^2}{a^2+b^2}\).
-
 thm: Eccentricities of conjugate hyperbolas
 \[\frac1{e^2}+\frac1{e'^2}=1.\]
+end
+
+proof: the sum is 1
+fig: l11b | A hyperbola and its conjugate
+For \(\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1\): \(e^2=1+\dfrac{b^2}{a^2}=\dfrac{a^2+b^2}{a^2}\), so \(\dfrac1{e^2}=\dfrac{a^2}{a^2+b^2}\).
+For the conjugate hyperbola \(a\) and \(b\) change places: \(\dfrac1{e'^2}=\dfrac{b^2}{a^2+b^2}\).
+Add: \(\dfrac{a^2+b^2}{a^2+b^2}=1\).
 end
 
 exq: NDA20210418064 | A hyperbola that opens up and down
@@ -1098,7 +1319,9 @@ If \(a=b\), the hyperbola is \(x^2-y^2=a^2\). It is called **rectangular** or eq
 
 The larger \(e\) is, the more the branches open.
 
-fig: l11c | The same vertices with \(e=1.1\), \(e=\sqrt2\) and \(e=2.2\).
+The same vertices with \(e=1.1\), \(e=\sqrt2\) and \(e=2.2\).
+
+fig: l11c | \(e=1.1\), \(e=\sqrt2\) and \(e=2.2\)
 
 ## Shifted hyperbolas and families
 
@@ -1137,17 +1360,27 @@ end
 > Write the chord with a given midpoint.
 > Work with the triangle \(SPS'\) and with right angles at the centre.
 
+start: The thunder and two friends
+Two friends stand 2 km apart and hear the same thunder, one of them 3 seconds before the other. They do not know where the lightning was, but they know a curve on which it was. What is constant on this curve?
+end
+
 ## Focal distances
-For a point \(P(x,y)\) of the right branch, \(SP=e\left(x-\frac ae\right)=ex-a\) and \(S'P=e\left(x+\frac ae\right)=ex+a\).
+
+For the ellipse the sum of the focal distances was constant. What happens here?
 
 thm: Focal distances
 For every point \(P\) of \(\frac{x^2}{a^2}-\frac{y^2}{b^2}=1\) the two focal distances are \(e|x|-a\) and \(e|x|+a\). So
 \[|SP-S'P|=2a.\]
 end
 
-So a hyperbola is the locus of a point whose distances from two fixed points have a constant **difference**. This difference must be smaller than the distance between the fixed points.
+proof: the difference is \(2a\)
+fig: l12a | The focal distances of \(P\)
+Let \(P(x,y)\) be on the right branch, so \(x\ge a\). Its distances from the directrices are \(x-\dfrac ae\) and \(x+\dfrac ae\).
+\(SP=e\left(x-\dfrac ae\right)=ex-a\) and \(S'P=e\left(x+\dfrac ae\right)=ex+a\). So \(S'P-SP=2a\).
+On the left branch \(x\) is negative and the two foci change their roles: \(SP-S'P=2a\).
+end
 
-fig: l12a | \(S'P-SP=2a\) for all points of the right branch.
+So a hyperbola is the locus of a point whose distances from two fixed points have a constant **difference**. This difference must be smaller than the distance between the fixed points.
 
 exq: JM20250404204 | Sum and product of the focal distances
 
@@ -1161,10 +1394,18 @@ end
 The product of the focal distances is \(e^2x^2-a^2\). With \(x^2=a^2+\frac{a^2y^2}{b^2}\) you can also write it with the distance from the centre: \(SP\cdot S'P=OP^2-a^2+b^2\).
 
 ## The triangle \(SPS'\)
-Let \(\angle SPS'=\varphi\). The cosine rule, now with the difference \(2a\), gives \(SP\cdot S'P=\frac{2b^2}{1-\cos\varphi}\).
+
+Let \(\angle SPS'=\varphi\). The area of the triangle needs only \(b\) and this angle.
 
 thm: Area of \(SPS'\)
 \[\text{Area}=ae\,|y|=b^2\cot\frac\varphi2.\]
+end
+
+proof: \(b^2\cot\dfrac\varphi2\)
+The base is \(2ae\) and the height is \(|y|\), so the area is \(ae|y|\).
+Let \(p,q\) be the focal distances, \(|p-q|=2a\). The cosine rule: \(4a^2e^2=(p-q)^2+2pq(1-\cos\varphi)=4a^2+2pq(1-\cos\varphi)\).
+So \(pq=\dfrac{2a^2(e^2-1)}{1-\cos\varphi}=\dfrac{2b^2}{1-\cos\varphi}\).
+Area \(=\frac12pq\sin\varphi=b^2\,\dfrac{\sin\varphi}{1-\cos\varphi}=b^2\cot\dfrac\varphi2\).
 end
 
 trick: The area from the angle at \(P\)
@@ -1182,7 +1423,9 @@ The number of common points depends on \(c^2\) and \(a^2m^2-b^2\). The product o
 - \(|m|>\frac ba\): the product is positive. If the line cuts the curve, both points are on the **same** branch.
 - \(|m|=\frac ba\): the equation is linear. The line is parallel to an asymptote and meets the curve once (or not at all, if \(c=0\)).
 
-fig: l12b | A chord of one branch (red) and a chord that joins the two branches (green).
+A chord of one branch (red) and a chord that joins the two branches (green).
+
+fig: l12b | Two kinds of chords
 
 ex: Length of a chord
 Find the length of the chord that \(y=x+1\) cuts from \(3x^2-y^2=3\).
@@ -1193,11 +1436,18 @@ Length \(=\sqrt{9+9}=3\sqrt2\).
 end
 
 ## The chord with a given midpoint
-As before, subtract the equations of the two ends.
+
+The method is the same as for the ellipse. Only one sign changes.
 
 thm: Chord with the midpoint \((h,k)\)
 \[T=S_1:\qquad\frac{hx}{a^2}-\frac{ky}{b^2}=\frac{h^2}{a^2}-\frac{k^2}{b^2},\qquad\text{slope}=\frac{b^2h}{a^2k}.\]
 So (slope of the chord) \(\times\) (slope of \(OM\)) \(=\frac{b^2}{a^2}\).
+end
+
+proof: slope \(\dfrac{b^2h}{a^2k}\)
+Subtract the equations of the two ends: \(\dfrac{(x_1-x_2)\cdot2h}{a^2}-\dfrac{(y_1-y_2)\cdot2k}{b^2}=0\).
+So the slope is \(\dfrac{y_1-y_2}{x_1-x_2}=\dfrac{b^2h}{a^2k}\).
+\(y-k=\dfrac{b^2h}{a^2k}(x-h)\) becomes \(\dfrac{hx}{a^2}-\dfrac{ky}{b^2}=\dfrac{h^2}{a^2}-\dfrac{k^2}{b^2}\). Subtract 1 from both sides: \(T=S_1\).
 end
 
 exn: AL-11M11-DY20-1 | Chord from its midpoint
@@ -1207,7 +1457,7 @@ exn: AL-11M11-DY20-1 | Chord from its midpoint
 
 exq: JM20260404211 | A chord perpendicular to the axis
 
-fig: l12c | The triangle \(OPQ\) exists only if the hyperbola opens wide enough.
+fig: l12c | A double ordinate \(PQ\)
 
 **A right angle at the centre.** For \(OP\perp OQ\) the proof is the same as for the ellipse, with a minus sign:
 \[\frac1{OP^2}+\frac1{OQ^2}=\frac1{a^2}-\frac1{b^2}=\frac1{d^2},\]
@@ -1269,6 +1519,10 @@ tag: star
 > Find the asymptotes and use their properties.
 > Work with the rectangular hyperbola \(xy=c^2\).
 
+start: The lines that are never reached
+Walk along a hyperbola. A straight line comes closer and closer to you, but you never reach it. Every tangent cuts off a triangle from two such lines, and all these triangles have the same area.
+end
+
 ## Tangents and normals
 All formulas of the ellipse stay true if you change \(b^2\) to \(-b^2\).
 
@@ -1279,6 +1533,14 @@ thm: Tangents and normals of \(\frac{x^2}{a^2}-\frac{y^2}{b^2}=1\)
 - Normal at \((x_1,y_1)\): \(\frac{a^2x}{x_1}+\frac{b^2y}{y_1}=a^2+b^2\).
 - Tangents from \((h,k)\): \((h^2-a^2)m^2-2hk\,m+(k^2+b^2)=0\).
 - Director circle: \(x^2+y^2=a^2-b^2\), only if \(a>b\).
+end
+
+proof: the formulas follow from the ellipse
+The equation of the hyperbola is that of the ellipse with \(-b^2\) in place of \(b^2\). All steps of the ellipse used only algebra, so they stay true after this change.
+Slope form: \(c^2=a^2m^2+b^2\) becomes \(c^2=a^2m^2-b^2\). It must be positive, so \(|m|>\dfrac ba\). (For \(|m|=\dfrac ba\) we get the asymptotes.)
+Tangent at a point: \(\dfrac{xx_1}{a^2}-\dfrac{yy_1}{b^2}=1\). Put \(x_1=a\sec\theta,\ y_1=b\tan\theta\).
+Normal: \(\dfrac{a^2x}{x_1}-\dfrac{b^2y}{y_1}=a^2-b^2\) becomes \(\dfrac{a^2x}{x_1}+\dfrac{b^2y}{y_1}=a^2+b^2\).
+Tangents from \((h,k)\): \((h^2-a^2)m^2-2hkm+(k^2+b^2)=0\). Perpendicular tangents need \(\dfrac{k^2+b^2}{h^2-a^2}=-1\), that is, \(h^2+k^2=a^2-b^2\).
 end
 
 trick: From the ellipse to the hyperbola
@@ -1300,15 +1562,18 @@ def: Asymptotes
 The lines \(y=\pm\frac bax\), together \(\frac{x^2}{a^2}-\frac{y^2}{b^2}=0\), are the **asymptotes** of \(\frac{x^2}{a^2}-\frac{y^2}{b^2}=1\). They are the diagonals of the rectangle with the sides \(2a\) and \(2b\).
 end
 
-fig: l13a | The asymptotes are the diagonals of the rectangle \(2a\) by \(2b\).
-
 thm: Facts about asymptotes
 - The angle between them that holds the hyperbola is \(2\tan^{-1}\frac ba=2\sec^{-1}e\).
 - The equations of a hyperbola, its asymptotes and its conjugate differ only in the constant term, and the three constants are in arithmetic progression.
 - The product of the distances of any point of the hyperbola from the asymptotes is \(\frac{a^2b^2}{a^2+b^2}\).
 end
 
-The product follows at once: \(\frac{|bx-ay|}{\sqrt{a^2+b^2}}\cdot\frac{|bx+ay|}{\sqrt{a^2+b^2}}=\frac{|b^2x^2-a^2y^2|}{a^2+b^2}\), and \(b^2x^2-a^2y^2=a^2b^2\) on the curve.
+proof: the three facts
+fig: l13a | The asymptotes and the rectangle \(2a\times2b\)
+**Angle.** The asymptote \(y=\dfrac bax\) makes the angle \(\tan^{-1}\dfrac ba\) with the \(x\)-axis. By symmetry the angle that holds the curve is twice this. \(\sec^2=1+\dfrac{b^2}{a^2}=e^2\), so it is also \(2\sec^{-1}e\).
+**Constants.** With \(H=\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}\) the hyperbola is \(H-1=0\), the pair of asymptotes \(H=0\), the conjugate \(H+1=0\). The constants \(-1,0,1\) are in arithmetic progression, and a shift of the origin changes all three by the same number.
+**Product.** The distances of \((x,y)\) from \(bx\mp ay=0\) have the product \(\dfrac{|b^2x^2-a^2y^2|}{a^2+b^2}\). On the curve \(b^2x^2-a^2y^2=a^2b^2\).
+end
 
 exn: AL-11M11-O2-51 | Eccentricity from the asymptotes
 
@@ -1322,9 +1587,14 @@ thm: Tangent and asymptotes
 - The area of triangle \(OAB\) is always \(ab\).
 end
 
-**Proof.** The tangent at \(\theta\) meets \(y=\frac bax\) at \(x=\frac a{\sec\theta-\tan\theta}=a(\sec\theta+\tan\theta)\), and it meets \(y=-\frac bax\) at \(x=a(\sec\theta-\tan\theta)\). The mean of these is \(a\sec\theta\), the \(x\)-coordinate of \(P\). The points are \(A(au,bu)\) and \(B(av,-bv)\) with \(uv=1\). So the area is \(\frac12|au\cdot(-bv)-av\cdot bu|=ab\).
-
-fig: l13b | \(P\) is the midpoint of \(AB\), and the area of \(OAB\) is \(ab\) for every tangent.
+proof: the midpoint and the area
+fig: l13b | A tangent between the asymptotes
+The tangent at \(\theta\) is \(\dfrac xa\sec\theta-\dfrac yb\tan\theta=1\).
+On \(y=\dfrac bax\): \(x=\dfrac a{\sec\theta-\tan\theta}=a(\sec\theta+\tan\theta)\). On \(y=-\dfrac bax\): \(x=a(\sec\theta-\tan\theta)\).
+The mean of these is \(a\sec\theta\), the \(x\)-coordinate of \(P\). Since \(A,P,B\) are in one line, \(P\) is the midpoint of \(AB\).
+Write \(u=\sec\theta+\tan\theta\) and \(v=\sec\theta-\tan\theta\), so \(uv=1\). Then \(A(au,bu)\) and \(B(av,-bv)\).
+The area of \(OAB\) is \(\frac12|au\cdot(-bv)-av\cdot bu|=ab\,uv=ab\).
+end
 
 ## The rectangular hyperbola \(xy=c^2\)
 If \(a=b\), the asymptotes are perpendicular. Take them as the coordinate axes. By the product rule above, the product \(xy\) is constant. So the equation is \(xy=c^2\), with \(c^2=\frac{a^2}2\).
@@ -1337,7 +1607,17 @@ thm: \(xy=c^2\)
 - If a circle cuts the curve at \(t_1,t_2,t_3,t_4\), then \(t_1t_2t_3t_4=1\).
 end
 
-fig: l13c | The tangent to \(xy=c^2\) cuts off a triangle of constant area \(2c^2\).
+proof: the five facts
+\(ct\cdot\dfrac ct=c^2\), so the point is on the curve.
+\(y=\dfrac{c^2}{x}\) has \(\dfrac{dy}{dx}=-\dfrac{c^2}{x^2}=-\dfrac1{t^2}\). The tangent is \(y-\dfrac ct=-\dfrac1{t^2}(x-ct)\), that is, \(\dfrac xt+ty=2c\).
+The normal has the slope \(t^2\). The chord joining \(t\) and \(t'\) has the slope \(-\dfrac1{tt'}\). So \(-\dfrac1{tt'}=t^2\), that is, \(t^3t'=-1\).
+**Orthocentre.** The altitude from \(t_1\) is perpendicular to the chord \(t_2t_3\), so its slope is \(t_2t_3\). It meets the curve again at \(t\) with \(-\dfrac1{t_1t}=t_2t_3\), that is, \(t=-\dfrac1{t_1t_2t_3}\). This is the same for all three altitudes, so this point of the curve is the orthocentre.
+**Circle.** Put \(x=ct,\ y=\dfrac ct\) in \(x^2+y^2+2gx+2fy+k=0\) and multiply by \(t^2\): \(c^2t^4+2gct^3+kt^2+2fct+c^2=0\). The product of the four roots is \(\dfrac{c^2}{c^2}=1\).
+end
+
+The tangent to \(xy=c^2\) cuts off a triangle of constant area \(2c^2\).
+
+fig: l13c | A tangent to \(xy=c^2\)
 
 exq: JM20260402211 | A chord of \(xy=12\)
 
@@ -1377,6 +1657,10 @@ tag: star
 > Apply it to parabolas, circles, ellipses and hyperbolas.
 > Know when the slope method misses a tangent.
 
+start: One ruler, two curves
+Put a ruler against two round plates so that it touches both. With two conics you can do the same, and the number of ways tells how the curves lie. We need only one idea: one line, two conditions.
+end
+
 ## The method
 A line that touches two curves is a **common tangent** of them. You already know the condition for \(y=mx+c\) to touch each curve. So:
 
@@ -1394,6 +1678,12 @@ thm: Conditions for \(y=mx+c\) to be a tangent
 - circle with centre \((h,k)\) and radius \(r\): \((k-mh-c)^2=r^2(1+m^2)\)
 end
 
+proof: the last two lines of the list
+The first five conditions were proved in the lectures on the circle and on the three conics.
+**\(y^2=4a(x-h)\).** Put \(X=x-h\): the curve is \(y^2=4aX\) and the line is \(y=mX+(mh+c)\). So \(mh+c=\dfrac am\), that is, \(c=\dfrac am-mh\).
+**Circle with centre \((h,k)\).** The distance of the centre from \(mx-y+c=0\) is the radius: \(\dfrac{|mh-k+c|}{\sqrt{1+m^2}}=r\). Square it.
+end
+
 If the curve is not in this list, put \(y=mx+c\) in its equation and make the discriminant zero.
 
 trick: Which curve first?
@@ -1401,14 +1691,20 @@ Write the tangent of the curve that has the simplest slope form. For a parabola 
 end
 
 ## Two parabolas
-For \(y^2=4ax\) and \(x^2=4by\) the two conditions give \(\frac am=-bm^2\), so \(m^3=-\frac ab\). There is exactly one real root. So there is exactly one common tangent.
+
+Two parabolas with the axes at right angles always have exactly one common tangent.
 
 thm: Common tangent of \(y^2=4ax\) and \(x^2=4by\)
 \[m=-\left(\frac ab\right)^{1/3},\qquad a^{1/3}x+b^{1/3}y+(ab)^{2/3}=0.\]
 For \(a=b\) it is \(x+y+a=0\).
 end
 
-fig: l15a | The parabolas \(y^2=4x\) and \(x^2=4y\) have one common tangent, \(x+y+1=0\).
+proof: there is exactly one common tangent
+fig: l15a | The common tangent \(x+y+1=0\)
+\(y=mx+c\) touches \(y^2=4ax\) when \(c=\dfrac am\), and it touches \(x^2=4by\) when \(c=-bm^2\).
+So \(\dfrac am=-bm^2\), that is, \(m^3=-\dfrac ab\). A cube has exactly one real root: \(m=-\left(\dfrac ab\right)^{1/3}\).
+\(c=\dfrac am=-a^{2/3}b^{1/3}\). Put \(m\) and \(c\) in \(y=mx+c\) and multiply by \(b^{1/3}\): \(b^{1/3}y=-a^{1/3}x-a^{2/3}b^{2/3}\).
+end
 
 exq: JM201404060P76 | Two parabolas with different axes
 
@@ -1418,7 +1714,7 @@ exq: JM202301251100 | Two parabolas with the same axis
 
 exq: JM20220625196 | Centre at the vertex
 
-fig: l15b | The common tangents of \(y^2=4x\) and \(x^2+y^2=\frac12\) meet on the axis at \((-1,0)\).
+fig: l15b | Common tangents of a parabola and a circle
 
 Both curves are symmetric about the \(x\)-axis. So the tangents come in pairs \(\pm m\) and meet on this axis. This is a good check for every such question.
 
@@ -1428,7 +1724,9 @@ exq: JM20210225267 | Centre on the axis
 
 exq: JM20230410299 | Same centre
 
-fig: l15c | An ellipse and a circle with the same centre that cut each other have four common tangents.
+An ellipse and a circle with the same centre that cut each other have four common tangents.
+
+fig: l15c | Four common tangents
 
 For the ellipse with half axes \(a>b\) and the circle of radius \(r\) you get \(m^2=\frac{r^2-b^2}{a^2-r^2}\). So common tangents exist only if \(b\le r\le a\), that is, if the two curves meet.
 
@@ -1469,6 +1767,10 @@ end
 > Find where two conics meet and at what angle.
 > Use one equation for all conics through the common points.
 
+start: Two curves, one pair of foci
+Draw all ellipses and all hyperbolas with the same two foci. They form a net, and wherever two of them cross, the angle is exactly \(90^\circ\).
+end
+
 ## Conics with the same foci
 Conics with the same two foci are called **confocal**. The number \(c=ae\) is the same for them, but \(a\) and \(e\) are different.
 
@@ -1487,9 +1789,13 @@ thm: Confocal conics cut at right angles
 If an ellipse and a hyperbola have the same foci, their tangents at each common point are perpendicular.
 end
 
-**Reason.** At a common point \(P\) the normal of the ellipse bisects \(\angle SPS'\), and the tangent of the hyperbola bisects the same angle. So the normal of the ellipse and the tangent of the hyperbola are the same line.
-
-fig: l16a | A confocal ellipse and hyperbola. The tangent of one is the normal of the other.
+proof: the tangents are perpendicular
+fig: l16a | A confocal ellipse and hyperbola
+Let \(P\) be a common point and \(S,S'\) the common foci.
+The normal of the ellipse at \(P\) bisects the angle \(SPS'\) (lecture Ellipse: Tangents and Normals).
+The tangent of the hyperbola at \(P\) bisects the same angle.
+An angle has only one internal bisector. So the tangent of the hyperbola is the normal of the ellipse, and the two tangents are perpendicular.
+end
 
 ex: Check with numbers
 Show that \(\frac{x^2}{16}+\frac{y^2}7=1\) and \(\frac{x^2}4-\frac{y^2}5=1\) cut at right angles.
@@ -1514,14 +1820,14 @@ If a parabola is one of the curves, some roots may have to be left out.
 
 exq: JM20250128212 | Common chord of a circle and a hyperbola
 
-fig: l16b | The parabola \(y^2=12x\) and the ellipse \(\frac{x^2}{25}+\frac{y^2}{16}=1\) share the focus \((3,0)\).
+fig: l16b | The curves \(y^2=12x\) and \(\frac{x^2}{25}+\frac{y^2}{16}=1\)
 
 ## The angle between two curves
 The angle between two curves at a common point is the angle between their tangents there. Find both slopes by differentiating, then use the angle formula. The curves are **orthogonal** if the angle is \(90^\circ\).
 
 exq: JM20210901275 | Angle between an ellipse and a circle
 
-fig: l16c | The parabolas \(y^2=4x\) and \(x^2=4y\) meet at \((0,0)\) and \((4,4)\).
+fig: l16c | The parabolas \(y^2=4x\) and \(x^2=4y\)
 
 ## All conics through the common points
 Let \(S=0\) and \(S'=0\) be two conics. For every number \(\lambda\) the equation
@@ -1563,24 +1869,40 @@ end
 > Find the greatest or least areas connected with an ellipse.
 > Find areas of triangles and of parabolic segments.
 
+start: The shortest way to the river bank
+A river bends like a parabola. From your tent you want the shortest way to the water. Which point of the bank do you choose? The same question decides the biggest sheet that you can cut from an elliptic plate.
+end
+
 ## The shortest distance from a point
-Let \(A\) be a fixed point and \(P\) a point that moves on a smooth curve. When \(AP\) is shortest, the circle with centre \(A\) and radius \(AP\) touches the curve at \(P\). So \(AP\) is perpendicular to the tangent.
+
+Let \(A\) be a fixed point, and let \(P\) move on a smooth curve. When is \(AP\) shortest?
 
 thm: Shortest distance
 The shortest distance from a point to a curve is measured along a **normal** of the curve.
 end
 
-fig: l17a | The shortest segment from \(A\) to the parabola is along a normal.
+proof: the shortest way is a normal
+fig: l17a | The shortest segment from \(A\)
+Let \(A\) be the fixed point and \(P\) the nearest point of the curve. Draw the circle with centre \(A\) and radius \(AP\).
+No point of the curve is inside this circle, because it would be nearer than \(P\).
+So the curve touches the circle at \(P\) and does not cross it. They have the same tangent at \(P\).
+The radius \(AP\) is perpendicular to this tangent. So \(AP\) is along the normal of the curve.
+end
 
 So write the normal through \(A\). If there are several, compare the distances.
 
 exq: JM20210720283 | A point off the axis
 
-For a point \((h,0)\) of the axis you can also work directly: \(AP^2=(x-h)^2+4ax\) with \(x\ge0\). This is a quadratic in \(x\), and it is least at \(x=h-2a\).
-
 thm: From \((h,0)\) to \(y^2=4ax\)
 - If \(h>2a\), the shortest distance is \(2\sqrt{a(h-a)}\), at the two points with \(x=h-2a\).
 - If \(0\le h\le2a\), the shortest distance is \(h\), at the vertex.
+end
+
+proof: the two cases
+Let \(P(x,y)\) be on \(y^2=4ax\), so \(x\ge0\). \(AP^2=(x-h)^2+4ax=x^2-2(h-2a)x+h^2\).
+Complete the square: \(AP^2=\left(x-(h-2a)\right)^2+4a(h-a)\).
+If \(h>2a\), the least value is at \(x=h-2a>0\): \(AP^2=4a(h-a)\).
+If \(0\le h\le2a\), then \(h-2a\le0\) and the expression grows for all \(x\ge0\). So the least value is at \(x=0\): \(AP=h\).
 end
 
 exq: JM20250123219 | A point of the axis
@@ -1598,7 +1920,7 @@ exq: JM20240127187 | From the centre of a circle
 
 exq: JM20210225266 | Line and parabola
 
-fig: l17b | At the nearest point the tangent is parallel to the line.
+fig: l17b | The tangent parallel to the line
 
 ex: Farthest point of an ellipse
 Find the greatest distance from \((0,2)\) to a point of \(\frac{x^2}9+\frac{y^2}4=1\).
@@ -1613,11 +1935,8 @@ A quadratic in \(\sin\theta\) or in \(x\) may have its turning point outside the
 end
 
 ## Greatest areas inside an ellipse
-**Rectangle.** Let the corner in the first quadrant be \((a\cos\theta,b\sin\theta)\). The area is \(4ab\sin\theta\cos\theta=2ab\sin2\theta\le2ab\).
 
-**Triangle.** An ellipse is a circle of radius \(a\) pressed together in the ratio \(b:a\). All areas are multiplied by \(\frac ba\). In a circle the largest inscribed triangle is equilateral, with the area \(\frac{3\sqrt3}4a^2\). So in the ellipse the greatest area is \(\frac{3\sqrt3}4ab\).
-
-fig: l17c | The largest rectangle in the ellipse has the area \(2ab\).
+Which is the largest rectangle that fits into an ellipse, and which is the largest triangle?
 
 thm: Areas for \(\frac{x^2}{a^2}+\frac{y^2}{b^2}=1\)
 - Area of the ellipse: \(\pi ab\).
@@ -1627,8 +1946,14 @@ thm: Areas for \(\frac{x^2}{a^2}+\frac{y^2}{b^2}=1\)
 - The part of a tangent between the axes has the length at least \(a+b\).
 end
 
-For the last two, the tangent at \(\theta\) has the intercepts \(\frac a{\cos\theta}\) and \(\frac b{\sin\theta}\). The area is \(\frac{ab}{\sin2\theta}\ge ab\). The square of the length is
-\[\frac{a^2}{\cos^2\theta}+\frac{b^2}{\sin^2\theta}=a^2+b^2+a^2\tan^2\theta+b^2\cot^2\theta\ge a^2+b^2+2ab.\]
+proof: the five areas and lengths
+fig: l17c | A rectangle in the ellipse
+**Ellipse.** The ellipse is the circle \(x^2+y^2=a^2\) pressed together in the ratio \(b:a\). So its area is \(\pi a^2\cdot\dfrac ba=\pi ab\).
+**Rectangle.** Let the corner in the first quadrant be \((a\cos\theta,b\sin\theta)\). The area is \(4ab\sin\theta\cos\theta=2ab\sin2\theta\le2ab\).
+**Triangle.** In a circle of radius \(a\) the largest inscribed triangle is equilateral, with the area \(\dfrac{3\sqrt3}4a^2\). Pressing multiplies every area by \(\dfrac ba\), so we get \(\dfrac{3\sqrt3}4ab\).
+**Tangent, area.** The tangent at \(\theta\) has the intercepts \(\dfrac a{\cos\theta}\) and \(\dfrac b{\sin\theta}\). The area is \(\dfrac{ab}{\sin2\theta}\ge ab\).
+**Tangent, length.** The square of the length is \(\dfrac{a^2}{\cos^2\theta}+\dfrac{b^2}{\sin^2\theta}=a^2+b^2+a^2\tan^2\theta+b^2\cot^2\theta\ge a^2+b^2+2ab=(a+b)^2\).
+end
 
 ex: Greatest rectangle and triangle
 Find the area of the greatest rectangle inscribed in \(\frac{x^2}{16}+\frac{y^2}9=1\), and of the greatest triangle inscribed in \(\frac{x^2}{16}+\frac{y^2}3=1\).
@@ -1675,6 +2000,10 @@ end
 > Find loci of midpoints of chords and of meeting points of tangents.
 > Recognise a conic from its definition.
 
+start: What curve does it draw?
+A rod slides with its ends on two walls. A point of the rod draws a curve on the floor. It is an ellipse, and carpenters use this to draw ellipses on wood. Here you learn to find such curves.
+end
+
 ## The four methods
 A locus question asks for the path of a point \((h,k)\). For conics four methods are enough:
 
@@ -1699,7 +2028,7 @@ end
 
 exq: JM20260408211 | Midpoints of chords with a right angle at the vertex
 
-fig: l18a | The midpoints of the focal chords of \(y^2=8x\) lie on the parabola \(y^2=4(x-2)\).
+fig: l18a | The path of the midpoint of a focal chord
 
 exq: JM20260406212 | Chords of an ellipse through a focus
 
@@ -1732,7 +2061,7 @@ exq: JM201901111P62 | Midpoint of the intercept of a tangent
 
 **A sliding rod.** Let a rod \(AB\) slide with \(A\) on the \(x\)-axis and \(B\) on the \(y\)-axis. Take a point \(P\) of the rod with \(PA=p\) and \(PB=q\). If the rod makes the angle \(\theta\) with the \(x\)-axis, then \(P\) has the distance \(q\cos\theta\) from the \(y\)-axis and \(p\sin\theta\) from the \(x\)-axis. So \(P\) moves on the ellipse \(\frac{x^2}{q^2}+\frac{y^2}{p^2}=1\). Only for the midpoint is it a circle.
 
-fig: l18b | A point of a sliding rod moves on an ellipse with the half axes \(PB\) and \(PA\).
+fig: l18b | A point of a sliding rod
 
 exq: JM201404111P15 | A sliding staircase
 
@@ -1752,6 +2081,13 @@ A circle moves under two conditions. Its centre moves on
 - a **hyperbola** (one branch), if it touches two fixed circles of different radii, both from outside, when these circles are outside each other.
 end
 
+proof: the three loci
+Let \(P\) be the moving centre and \(r\) the moving radius.
+**Point \(A\) and line \(\ell\).** \(PA=r\) and the distance of \(P\) from \(\ell\) is \(r\). So \(P\) is equally far from \(A\) and \(\ell\): a parabola with the focus \(A\).
+**Point \(A\) inside a circle \((C,R)\).** \(PA=r\) and \(PC=R-r\). Add: \(PA+PC=R\), a constant that is larger than \(AC\): an ellipse with the foci \(A,C\).
+**Two circles \((C_1,r_1)\), \((C_2,r_2)\) from outside.** \(PC_1=r+r_1\) and \(PC_2=r+r_2\). Subtract: \(PC_1-PC_2=r_1-r_2\), a constant that is smaller than \(C_1C_2\): one branch of a hyperbola with the foci \(C_1,C_2\).
+end
+
 ex: Touching a line and a circle
 A circle touches the \(y\)-axis and touches the circle \((x-3)^2+y^2=4\) from outside. Its centre has a positive \(x\)-coordinate. Find the locus of its centre.
 sol:
@@ -1761,7 +2097,7 @@ Let the centre be \((h,k)\), \(h>0\). Its radius is \(h\).
 The locus is the parabola \(y^2=5(2x-1)\).
 end
 
-fig: l18c | The centre \(P\) is equally far from \((3,0)\) and from the line \(x=-2\), so it moves on a parabola.
+fig: l18c | The path of the centre \(P\)
 
 exq: IIT200105200Q09 | A circle between two circles
 
