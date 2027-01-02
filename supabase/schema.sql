@@ -205,6 +205,9 @@ language sql immutable as $$
     when lower(regexp_replace(p, '[^A-Za-z]', '', 'g')) in ('dropper', 'drop', 'droppers', 'repeater', 'repeaters') then 'Dropper'
     else trim(p) end
 $$;
+-- What a learner can choose under "Class" (owner's order, 2 Jan 2027). The form takes its list from here (my_profile), so a new option is added only in this line.
+create or replace function public.class_list() returns text[]
+language sql immutable as $$ select array['11', '12', 'Dropper', 'BTech', 'BSc', 'BA', 'MSc', 'MA', 'Not in class'] $$;
 create or replace function public.norm_stream(p text) returns text
 language sql immutable as $$
   select case
@@ -627,7 +630,7 @@ begin
   end if;
   return json_build_object('id', p.id, 'email', p.email, 'role', p.role, 'plan', public.plan_of(p), 'plan_label', public.plan_label(p),
     'premium_until', p.premium_until, 'trial_until', p.trial_until, 'is_staff', p.is_staff, 'is_avanti', p.is_avanti, 'avanti_id', p.avanti_id,
-    'full_name', p.full_name, 'occupation', p.occupation, 'institute', p.institute, 'class', p.class, 'mobile', p.mobile,
+    'full_name', p.full_name, 'occupation', p.occupation, 'institute', p.institute, 'class', p.class, 'classes', public.class_list(), 'mobile', p.mobile,
     'heard_from', p.heard_from, 'heard_other', p.heard_other, 'profile_done', p.profile_done,
     'registered_at', p.created_at, 'premium_since', p.premium_since, 'telegram', p.telegram_id is not null,
     'price_paise', public.price_paise(), 'is_admin', public.is_admin());
@@ -649,7 +652,7 @@ begin
     mobile = case when v_mob = '' then null else '+91' || v_mob end,
     occupation = case when p ->> 'occupation' in ('Student', 'Teacher', 'Working', 'Other') then p ->> 'occupation' end,
     institute = left(nullif(trim(p ->> 'institute'), ''), 160),
-    class = case when v_class in ('11', '12', 'Dropper') then v_class end,
+    class = case when v_class = any (public.class_list()) then v_class end,
     heard_from = case when p ->> 'heard_from' in ('Discord/Reddit', 'Friend/Teacher', 'Google/Bing', 'Other') then p ->> 'heard_from' else heard_from end,
     profile_done = true, updated_at = now()
    where id = auth.uid();
@@ -1410,10 +1413,10 @@ begin
    where category is distinct from public.norm_category(category) or gender is distinct from public.norm_gender(gender);
   -- Student profiles with a value outside the lists: cleared, so the student chooses it again
   update public.profiles set
-    class = case when class in ('11', '12', 'Dropper') then class end,
+    class = case when class = any (public.class_list()) then class end,
     category = case when category in ('General', 'Gen-EWS', 'OBC-NCL', 'SC', 'ST') then category end,
     gender = case when gender in ('Male', 'Female', 'Other') then gender end
-   where role = 'student' and ((class is not null and class not in ('11', '12', 'Dropper'))
+   where role = 'student' and ((class is not null and class <> all (public.class_list()))
      or (category is not null and category not in ('General', 'Gen-EWS', 'OBC-NCL', 'SC', 'ST')) or (gender is not null and gender not in ('Male', 'Female', 'Other')));
   update public.attempts set category = public.norm_category(category), gender = public.norm_gender(gender)
    where category is distinct from public.norm_category(category) or gender is distinct from public.norm_gender(gender);

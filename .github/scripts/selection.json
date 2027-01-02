@@ -278,6 +278,31 @@
   ],
   "note": "NITs and other institutes give more seats through CCMN, so the chance of a good M.Sc. is better than this table."
  },
+ "cuet-pg": {
+  "year": "2026, Mathematics (SCQP19)",
+  "clear": [],
+  "col": [
+   [
+    "Top",
+    "M.Sc. Mathematics at Delhi University, North Campus department",
+    9130,
+    185
+   ],
+   [
+    "Good",
+    "Both departments, with Hansraj, Hindu, Kirori Mal, Miranda House and Ramjas",
+    9130,
+    351
+   ],
+   [
+    "Medium",
+    "All departments and colleges of Delhi University",
+    9130,
+    450
+   ]
+  ],
+  "note": "13,215 candidates had registered and 9,130 wrote the paper, as reported after the result. The seats are those of the DU bulletin of 2026-27; the Non-Collegiate Women’s Board (NCWEB) has 94 more. BHU and the other universities also take this score, so the chance of a seat somewhere is better than this table."
+ },
  "csir-net": {
   "year": "December 2025, all five subjects together",
   "clear": [

@@ -161,7 +161,9 @@ NET = ('CSIR-NET', 'CSIR-NET', 'csir-net', 'For JRF, Assistant Professor and Ph.
        'The Joint CSIR-UGC NET is held twice a year by NTA. It decides who gets the Junior Research Fellowship (JRF), who may become an Assistant Professor and who may be admitted to a Ph.D. This page is about its Mathematical Sciences (704) paper.')
 GATE = ('GATE', 'GATE', 'gate', 'For M.Tech., Ph.D. and jobs in public companies: the Mathematics (MA) paper.',
         'GATE, the Graduate Aptitude Test in Engineering, is held once a year by one of the IITs or IISc. This page is about its Mathematics (MA) paper.')
-PG = [JAM, NET, GATE]   # exams after graduation (owner's order, 2 Jan 2027, v1313): all pages like the other exams, with chapters of their own (pg_syllabus.py)
+CPG = ('CUET-PG', 'CUET-PG', 'cuet-pg', 'The entrance test for M.Sc. Mathematics at Delhi University, BHU and other universities: paper SCQP19.',
+       'CUET-PG, the Common University Entrance Test (Postgraduate), is held once a year by the National Testing Agency (NTA). This page is about its Mathematics paper (SCQP19).')   # no paper in the bank yet (2 Jan 2027): Basic Info, syllabus and marking scheme only
+PG = [JAM, CPG, NET, GATE]   # exams after graduation (owner's order, 2 Jan 2027, v1313): all pages like the other exams, with chapters of their own (pg_syllabus.py)
 ALL_EXAMS = EXAMS + [CUET] + BOARDS + PG
 CH_EXAMS = BANK_EXAMS + [e for e in BOARDS if e[0] in STATS]   # exams in 'Questions by exam' and 'Year-wise trend' of a chapter page (owner, 25 Dec 2026); the exams after graduation have their own syllabus and are never here
 Q_EXAMS = CH_EXAMS + [e for e in PG if e[0] in STATS]   # every exam with pages of its own questions
@@ -217,6 +219,7 @@ SHORT = {'JEE Main': ('NTA', 'NITs, IIITs and other institutes; qualifier for JE
          'CBSE': ('CBSE', 'Class 12 board certificate', 'Pen and paper'),
          'ISC': ('CISCE', 'Class 12 board certificate', 'Pen and paper'),
          'CUET': ('NTA', 'Central universities (DU, BHU, JNU and more)', 'Computer-based'),
+         'CUET-PG': ('NTA', 'M.Sc. at Delhi University, BHU and more', 'Computer-based'),
          'IIT JAM': ('One of the IITs (rotating)', 'M.Sc. at the IITs, IISc, NITs and more', 'Computer-based'),
          'CSIR-NET': ('NTA', 'JRF, Assistant Professor and Ph.D. admission', 'Computer-based'),
          'GATE': ('One of the IITs or IISc (rotating)', 'M.Tech., Ph.D. and jobs in public companies', 'Computer-based')}
@@ -404,7 +407,7 @@ def footer(depth, up=None, share=False):
 def aside(depth, current=None, up=None):
     up = '../' * depth if up is None else up
     cur = ' aria-current="page"'
-    ex = ''.join(f'<li><a href="{up}{info_url(e)}"{cur if e[2] == current else ""}>{exlogo(e, up, 34)}<span><b>{E(e[1])}</b><small>{STATS[e[0]]["questions"]:,} questions</small></span></a></li>' for e in EXAMS + CUET_IN + [CBSE] + PG) + (f'<li><a href="{up}exams/isc/"{cur if current == "isc" else ""}>{exlogo(ISC, up, 34)}<span><b>{ISC[1]}</b><small>{f"{STATS['ISC']['questions']:,} questions" if "ISC" in STATS else "Date, pattern and marks"}</small></span></a></li>')
+    ex = ''.join(f'<li><a href="{up}{info_url(e)}"{cur if e[2] == current else ""}>{exlogo(e, up, 34)}<span><b>{E(e[1])}</b><small>{f"{STATS[e[0]]['questions']:,} questions" if e[0] in STATS else "Date, pattern and syllabus"}</small></span></a></li>' for e in EXAMS + CUET_IN + [CBSE] + PG) + (f'<li><a href="{up}exams/isc/"{cur if current == "isc" else ""}>{exlogo(ISC, up, 34)}<span><b>{ISC[1]}</b><small>{f"{STATS['ISC']['questions']:,} questions" if "ISC" in STATS else "Date, pattern and marks"}</small></span></a></li>')
     pop = sorted(CH, key=lambda c: -c['m'])[:8]
     chs = ''.join(f'<li><a href="{up}maths/{slug(c)}/"><span>{E(short(c))}</span><small>{c["m"]} Main</small></a></li>' for c in pop)
     return (f'<aside class="pg-side" aria-label="Sidebar"><div class="side-box side-share"><p class="side-title">Share this page</p><div class="share" data-share></div></div><div class="side-cta"><p class="side-title">Practise free</p><p>Question bank, DPPs, past papers and tests, with full solutions.</p>'
@@ -802,6 +805,11 @@ DATES['gate'] = {'title': 'GATE 2027: important dates (IIT Madras)', 'cols': ['E
 DATES['csir-net'] = {'title': 'CSIR-NET December 2026: dates', 'cols': ['Event', 'Date and time'], 'bold': ('Mathematical Sciences (704)',),
     'rows': [('Online application', '7 October to 5 November 2026'), ('Mathematical Sciences (704)', 'Sunday, 27 December 2026, 3:00 P.M. to 6:00 P.M.'), ('Result of December 2026', 'Not announced yet'), ('Next exam', 'June 2027: dates not announced yet')],
     'note': 'From the official information bulletin of NTA. The exam is held twice a year: the June and the December cycle.'}
+NEXT_DATE['cuet-pg'] = ('2027-03-02', 'CUET-PG 2027 begins', 'Tuesday, 2 March 2027')
+DATES['cuet-pg'] = {'title': 'CUET-PG 2027: important dates (NTA)', 'cols': ['Event', 'Date'], 'bold': ('Exam days of all subjects',),
+    'rows': [('Online application', '21 December 2026 to 11 January 2027'), ('Application with a late fee', '12 to 15 January 2027'), ('Correction of the form', '16 to 18 January 2027'), ('City of the exam', '10 February 2027'), ('Admit card', '23 February 2027'), ('Exam days of all subjects', 'From 2 to 31 March 2027, on selected days'), ('Mathematics (SCQP19)', 'The day is not announced yet')],
+    'note': 'From the schedule of NTA, as reported in the press in December 2026. Dates can change, so confirm on the NTA website.'}
+BULLETIN['cuet-pg'] = ('NTA, CUET-PG', 'https://exams.nta.nic.in/cuet-pg/'); OFFICIAL['cuet-pg'] = [('NTA: CUET-PG', 'https://exams.nta.nic.in/cuet-pg/')]
 BULLETIN['gate'] = ('GATE 2027, IIT Madras', 'https://gate2027.iitm.ac.in/'); OFFICIAL['gate'] = [('GATE 2027 (IIT Madras)', 'https://gate2027.iitm.ac.in/')]
 BULLETIN['csir-net'] = ('NTA, Joint CSIR-UGC NET', 'https://csirnet.nta.nic.in/'); OFFICIAL['csir-net'] = [('NTA: Joint CSIR-UGC NET', 'https://csirnet.nta.nic.in/'), ('CSIR-HRDG: syllabus and fellowships', 'https://csirhrdg.res.in/')]
 OFFICIAL['cuet'] = [('NTA CUET-UG (official site)', 'https://cuet.nta.nic.in/')]
@@ -901,9 +909,10 @@ def related(up, *links):
 # search titles of the exam guides (owner's order, 25 Dec 2026). Change the year here when the next cycle starts; never promise a date that is not announced (IAT, CUET-UG).
 EXAM_TITLE = {'jee-main': 'JEE Main 2027 Exam Date, Cutoff, Pattern & Fees', 'jee-advanced': 'JEE Advanced 2027 Date, Cutoff, Pattern & Seats', 'nda': 'NDA 1 2027 Exam Date, Pattern, Cutoff & Salary',
               'kcet': 'KCET 2027 Exam Date, Cutoff, Pattern & Colleges', 'iat': 'IAT 2027 (IISER): Pattern, Cutoff, Seats & Fees', 'cuet': 'CUET-UG 2027: Pattern, Cutoff, Fees & Colleges',
-              'iit-jam': 'IIT JAM Mathematics 2027: Date, Pattern & Cutoff', 'csir-net': 'CSIR-NET Mathematics 2027: Cutoff, Pattern & Fee', 'gate': 'GATE Mathematics (MA) 2027: Date, Pattern, Cutoff', 'cbse': 'CBSE Class 12 Maths 2027: Exam Date & Pattern', 'isc': 'ISC Class 12 Maths 2027: Exam Date & Pattern',
+              'cuet-pg': 'CUET-PG Mathematics 2027: Date, Pattern & Syllabus', 'iit-jam': 'IIT JAM Mathematics 2027: Date, Pattern & Cutoff', 'csir-net': 'CSIR-NET Mathematics 2027: Cutoff, Pattern & Fee', 'gate': 'GATE Mathematics (MA) 2027: Date, Pattern, Cutoff', 'cbse': 'CBSE Class 12 Maths 2027: Exam Date & Pattern', 'isc': 'ISC Class 12 Maths 2027: Exam Date & Pattern',
               'aieee': 'AIEEE Full Form, Exam Pattern & Past Papers', 'iit-jee': 'IIT-JEE Full Form, Exam Pattern & Past Papers'}
-EXAM_LEAD = {'csir-net': 'CSIR-NET Mathematical Sciences (704): paper pattern, marking, JRF and Assistant Professor cutoffs, age limit, fees and eligibility.',
+EXAM_LEAD = {'cuet-pg': 'CUET-PG 2027 Mathematics (SCQP19): exam in March, paper pattern, marking, fees, admission, and how it differs from IIT JAM.',
+             'csir-net': 'CSIR-NET Mathematical Sciences (704): paper pattern, marking, JRF and Assistant Professor cutoffs, age limit, fees and eligibility.',
              'gate': 'GATE 2027 Mathematics (MA): exam on 21 February, countdown, paper pattern, marking, qualifying marks, fees and what the score is good for.',
              'iit-jam': 'IIT JAM 2027 Mathematics (MA): exam on 14 February, countdown, paper pattern, marking, fees, cutoffs and institutes.',
              'cbse': 'CBSE Class 12 Maths (041) 2027: exam on 9 March, countdown, paper pattern, unit-wise marks, pass marks and paper codes.',
@@ -943,7 +952,7 @@ def exam_page(e):
         head_secs = secs[:pi + 1]; rest = [x for x in secs[pi + 1:] if x not in tl]
         items += [(x['h'], gsec(x)) for x in head_secs]
         if sl in SEL: items.insert(1, (f'{name} Selection Ratio', sel_body(sl)))
-        if items: items[-1] = (items[-1][0], items[-1][1] + related('/', *([(pyqs_url(e), f'{name}: chapterwise questions (PYQs)')] if s else []) + ([(papers_url(e), f'{name}: previous year papers (PYPs)')] if s else []) + [(ana_url(e) if e in Q_EXAMS else 'maths', f'{name}: chapterwise analysis' if e in Q_EXAMS else 'All maths chapters')] + ([('exams/isc' if sl == 'cbse' else 'exams/cbse', 'ISC Class 12' if sl == 'cbse' else 'CBSE Class 12')] if e in BOARDS else [])))
+        if items: items[-1] = (items[-1][0], items[-1][1] + related('/', *([(pyqs_url(e), f'{name}: chapterwise questions (PYQs)')] if s else []) + ([(papers_url(e), f'{name}: previous year papers (PYPs)')] if s else []) + ([('learn/iit-jam-cuet-pg', 'IIT JAM and CUET-PG: chapters to study'), (f'{xdir(e)}/syllabus', f'{name}: syllabus'), ('exams/iit-jam', 'IIT JAM Mathematics')] if sl == 'cuet-pg' else [(ana_url(e) if e in Q_EXAMS else 'maths', f'{name}: chapterwise analysis' if e in Q_EXAMS else 'All maths chapters')]) + ([('exams/isc' if sl == 'cbse' else 'exams/cbse', 'ISC Class 12' if sl == 'cbse' else 'CBSE Class 12')] if e in BOARDS else [])))
         d = dates_block(e, cd=False) if has_dates else ''
         if d and ('<table' in d or 'bulletin' in d): items.append((f'{name}: important dates', d.split('</h2>', 1)[1]))
         items += [(x['h'], gsec(x)) for x in tl]
@@ -964,7 +973,7 @@ def exam_page(e):
         qline = (f'<div class="know"><div><b>{E(name)} maths questions: {s["questions"]:,} in our bank</b><span>{yr_span(s, "&ndash;")} ({nyrs(nyr)}, {s["papers"]} paper{"" if s["papers"] == 1 else "s"}). Chapter-wise and year-wise analysis, with levels.</span></div>'
                  f'<a class="know-btn" href="/{pyqs_url(e)}">{BOOK}{E(name)}: Chapterwise PYQs{ARROW}</a></div>')
     else:
-        qline = '<div class="soon"><b>Maths questions for this exam are coming.</b><span>Practise the Class 12 chapters from the dashboard until then.</span></div>' if sl == 'cuet' else ''
+        qline = '<div class="soon"><b>Maths questions for this exam are coming.</b><span>Practise the Class 12 chapters from the dashboard until then.</span></div>' if sl == 'cuet' else '<div class="soon"><b>Past papers of CUET-PG are coming.</b><span>Until then practise the common chapters with the <a href="/exams/iit-jam/maths-pyqs">IIT JAM questions</a>.</span></div>' if sl == 'cuet-pg' else ''
     if sl == 'cbse':
         qline += (f'<div class="know"><div><b>Want to try the latest board paper?</b><span>Take it as a timed test, with your score and every solution at the end. No login needed.</span></div>'
                   f'<a class="know-btn" href="/free-paper/cbse/">{BOOK}Free CBSE Class 12 maths paper{ARROW}</a></div>')
@@ -1089,8 +1098,9 @@ def res_tabs(e, cur=''):
 # ---------- syllabus and marking scheme of each exam (owner's order, 28 Dec 2026, v1274) ----------
 # Facts: exam-refs.json, made by exam_refs.py from the owner's skills "math-syllabus" and "math-marking-scheme". Never type a syllabus or a scheme here.
 REFS = json.load(open('.github/scripts/exam-refs.json', encoding='utf-8'))
-SYL_OF = {'jee-main': 'jee', 'jee-advanced': 'jee', 'cbse': 'ncert', 'isc': 'isc', 'cuet': 'ncert', 'kcet': 'ncert', 'nda': 'ncert', 'iat': 'ncert', 'iit-jam': 'jam', 'csir-net': 'net', 'gate': 'gate'}
-SYL_SRC = {   # which syllabus was read, said to the student as it is
+SYL_OF = {'jee-main': 'jee', 'jee-advanced': 'jee', 'cbse': 'ncert', 'isc': 'isc', 'cuet': 'ncert', 'kcet': 'ncert', 'nda': 'ncert', 'iat': 'ncert', 'iit-jam': 'jam', 'cuet-pg': 'cpg', 'csir-net': 'net', 'gate': 'gate'}
+SYL_SRC = {
+ 'cuet-pg': ('2026', "Taken from NTA's official syllabus of Mathematics (SCQP19) for CUET-PG 2026. Check the syllabus of 2027 on the NTA website too."),   # which syllabus was read, said to the student as it is
  'jee-main': ('2027', "Compared with NTA's official &ldquo;Syllabus for JEE (Main) - 2027&rdquo;."),
  'jee-advanced': ('2026', 'The official JEE Advanced 2027 syllabus is not published yet: this is the syllabus of 2026, taken from published copies.'),
  'cbse': ('2026-27', 'Compared with the official CBSE Mathematics (041) syllabus of 2026-27.'),
@@ -1122,9 +1132,9 @@ def syllabus_page(e):
             if not tops: gone.append(nm); continue
             k += 1; n_ch += 1; n_top += len(tops); soft = soft or any(x == 's' for _, x in tops)
             cnt = ''
-            if not (sl == 'cbse' and c['c'].startswith('11')):
+            if e[0] in STATS and not (sl == 'cbse' and c['c'].startswith('11')):
                 n, span = asked(e, c['c']); cnt = f'<span class="sy-n">{n} question{"" if n == 1 else "s"}<small>{span}</small></span>'
-            page_ = c['c'] in book(e[0])['chapters'] and c['c'] in ANY_SLUG
+            page_ = e[0] in STATS and c['c'] in book(e[0])['chapters'] and c['c'] in ANY_SLUG
             more_ = f'<p class="sy-go"><a href="/{pyqs_url(e, c["c"])}">{E(name)} questions of this chapter &rarr;</a></p>' if page_ else ''
             li = ''.join(f'<li{" class=\"s\"" if x == "s" else ""}>{E(t)}</li>' for t, x in tops)
             cut_ = f'<p class="sy-off"><b>Not in the {SYL_SRC[sl][0]} syllabus:</b> {E("; ".join(off))}</p>' if strict and off else ''
@@ -1137,9 +1147,9 @@ def syllabus_page(e):
              'cuet': 'Everybody answers Section A, and then either Section B1 (Mathematics) or Section B2 (Applied Mathematics).', 'cbse': 'The board paper has questions from the Class 12 chapters only.'}.get(sl, '')
     if gone: extra += f' Not in the syllabus any more: {E(", ".join(gone))}.'
     legend = '<p class="pg-fine sy-leg"><i></i> The official syllabus does not name this topic, but recent papers asked it: learn it briefly.</p>' if soft else ''
-    yr = src[0] if src and sl in ('jee-main', 'cbse', 'isc', 'iit-jam', 'csir-net', 'gate') else ''
+    yr = src[0] if src and sl in ('jee-main', 'cbse', 'isc', 'iit-jam', 'cuet-pg', 'csir-net', 'gate') else ''
     title = pick_title(*([f'{name} Maths Syllabus {yr}: Chapters & Topics', f'{name} Maths Syllabus {yr}: All Topics', f'{name} Maths Syllabus {yr}'] if yr else [f'{name} Maths Syllabus: Chapters & Topics', f'{name} Maths Syllabus']))
-    desc = compose(f'{name} maths syllabus{" " + yr if yr else ""}: all {n_ch} chapters with {n_top} topics, and how many questions each chapter had in recent papers.', 'Chapter by chapter, on one page.', 'Free on अंक-IT.', 'No login needed.')
+    desc = compose(f'{name} maths syllabus{" " + yr if yr else ""}: all {n_ch} chapters with {n_top} topics{", and how many questions each chapter had in recent papers" if e[0] in STATS else " of the official NTA syllabus"}.', 'Chapter by chapter, on one page.', 'Free on अंक-IT.', 'No login needed.')
     main = f"""{res_tabs(e, 'sy')}
 <div class="pg-table pg-facts"><table><tbody><tr><th scope="row">Source</th><td>{note}</td></tr>{f'<tr><th scope="row">Good to know</th><td>{extra.strip()}</td></tr>' if extra else ''}</tbody></table></div>
 {f'<nav class="qlinks" aria-label="On this page">{toc}</nav>' if toc else ''}
@@ -1149,25 +1159,26 @@ def syllabus_page(e):
 {cta(2, '', cur=f'{xdir(e)}/syllabus', exam=e)}"""
     u = f'/{xdir(e)}/syllabus'
     crumbs, bc = exam_trail(name, xdir(e).split('/')[-1], ('Syllabus', u))
-    return page(title, desc, SITE + u, band(crumbs, f'{exlogo(e, "/", 44)} {E(name)}: Maths Syllabus', 'Every chapter with its topics and the number of questions in recent papers.', ((n_ch, 'chapters'), (n_top, 'topics'), *(((yr, 'syllabus'),) if yr else ()))) + '\n' + grid(main, 2, sl), 2, wide=True, jsonld=[bc])
+    return page(title, desc, SITE + u, band(crumbs, f'{exlogo(e, "/", 44)} {E(name)}: Maths Syllabus', 'Every chapter with its topics' + (' and the number of questions in recent papers.' if e[0] in STATS else ', from the official syllabus.'), ((n_ch, 'chapters'), (n_top, 'topics'), *(((yr, 'syllabus'),) if yr else ()))) + '\n' + grid(main, 2, sl), 2, wide=True, jsonld=[bc])
 
 def syllabus_hub():
     ex = [x for x in ALL_EXAMS if x[2] in SYL_OF]; rows = ''
     for e in ex:
-        kind = SYL_OF[e[2]]; n = {'jee': 'Class 11 and 12, JEE chapters', 'ncert': 'Class 12 chapters' if e[2] == 'cbse' else 'Class 12 chapters and Applied Mathematics' if e[2] == 'cuet' else 'Class 11 and 12, NCERT chapters', 'isc': 'Class 12, ISC chapters', 'jam': 'College mathematics: analysis, algebra, differential equations', 'net': 'M.Sc. mathematics, statistics and General Aptitude', 'gate': 'M.Sc. mathematics and General Aptitude'}[kind]
+        kind = SYL_OF[e[2]]; n = {'jee': 'Class 11 and 12, JEE chapters', 'ncert': 'Class 12 chapters' if e[2] == 'cbse' else 'Class 12 chapters and Applied Mathematics' if e[2] == 'cuet' else 'Class 11 and 12, NCERT chapters', 'isc': 'Class 12, ISC chapters', 'jam': 'College mathematics: analysis, algebra, differential equations', 'cpg': 'College mathematics, with complex analysis and vector calculus', 'net': 'M.Sc. mathematics, statistics and General Aptitude', 'gate': 'M.Sc. mathematics and General Aptitude'}[kind]
         y = SYL_SRC.get(e[2], ('Recent papers',))[0]
         rows += f'<tr>{ex_cell(e, f"{xdir(e)}/syllabus")}<td class="an-tx" data-l="What it covers">{n}</td><td class="nw" data-l="Syllabus read">{y}</td>{go_cell(f"{xdir(e)}/syllabus", "Open", E(e[1]) + ": maths syllabus")}</tr>'
     title = pick_title('Maths Syllabus of JEE, CUET, NDA, KCET, IAT & Boards', 'Maths Syllabus of Every Exam')
-    desc = compose('Maths syllabus of JEE Main, JEE Advanced, CUET-UG, NDA, KCET, IAT, CBSE and ISC Class 12, IIT JAM, CSIR-NET and GATE: every chapter with its topics.', 'Free on अंक-IT.')
+    desc = compose('Maths syllabus of JEE Main, JEE Advanced, CUET-UG, NDA, KCET, IAT, CBSE, ISC, IIT JAM, CUET-PG, CSIR-NET and GATE: every chapter with its topics.', 'Free on अंक-IT.')
     main = f"""{an_sec('exams', 'Choose an exam', 'Its page shows every chapter, the topics of the chapter and how many questions the recent papers asked from it.', an_tbl((('Exam', ''), ('What it covers', ''), ('Syllabus read', 'nw'), ('', '')), rows) + '<p class="pg-fine">&ldquo;Recent papers&rdquo;: the list follows the NCERT chapters and the papers of the last four years, because the official syllabus of 2027 has not been compared yet.</p>')}
-{an_sec('share', 'Which exams share a syllabus?', 'Prepare once, write several exams.', '<ul class="fr-g"><li><b>JEE Main and JEE Advanced</b><p>Nearly the same chapters. JEE Advanced also asks planes, tangents and normals and a few older topics that JEE Main has dropped.</p></li><li><b>KCET, NDA, IAT and CUET-UG</b><p>They follow the NCERT chapters of the boards, so preparing for CBSE covers most of them.</p></li><li><b>CSIR-NET and GATE</b><p>Nearly the same M.Sc. chapters. CSIR-NET also asks statistics, integral equations and classical mechanics.</p></li><li><b>IIT JAM</b><p>For graduates, with a syllabus of its own.</p></li></ul>')}
+{an_sec('share', 'Which exams share a syllabus?', 'Prepare once, write several exams.', '<ul class="fr-g"><li><b>JEE Main and JEE Advanced</b><p>Nearly the same chapters. JEE Advanced also asks planes, tangents and normals and a few older topics that JEE Main has dropped.</p></li><li><b>KCET, NDA, IAT and CUET-UG</b><p>They follow the NCERT chapters of the boards, so preparing for CBSE covers most of them.</p></li><li><b>CSIR-NET and GATE</b><p>Nearly the same M.Sc. chapters. CSIR-NET also asks statistics, integral equations and classical mechanics.</p></li><li><b>IIT JAM and CUET-PG</b><p>Most chapters are the same. CUET-PG also asks rings, complex analysis, vector calculus and linear programming.</p></li></ul>')}
 {related('/', ('maths-pyqs', 'Maths chapterwise previous year questions (PYQs)'), ('marking-scheme', 'Marking scheme of each exam'), ('maths', 'Chapterwise analysis of all exams'), ('exams', 'All exams we cover'))}
 {cta(1, '', cur='syllabus/')}"""
     return page(title, desc, f'{SITE}/syllabus', band('<a href="/">Home</a> &rsaquo; <span aria-current="page">Maths syllabus</span>', 'Maths Syllabus of Each Exam', 'Every chapter with its topics, exam by exam, so that you study only what is asked.', ((len(ex), 'exams'), (len(CH), 'JEE chapters'), (D['tot_sub'], 'JEE topics'))) + '\n' + grid(main, 1), 1, wide=True, jsonld=[crumb_ld(('Home', '/'), ('Maths syllabus', '/syllabus'))])
 
 MK = REFS['marking']
-MK_ROW = {'jee-main': 'JEE Main', 'jee-advanced': 'JEE Advanced', 'cbse': 'CBSE Class 12 (041)', 'isc': 'ISC Class 12 (860)', 'cuet': 'CUET-UG', 'kcet': 'KCET', 'nda': 'NDA, Paper 1', 'iat': 'IAT (IISER)', 'iit-jam': 'IIT JAM (MA)', 'csir-net': 'CSIR-NET (704)', 'gate': 'GATE (MA)'}
-MK_NOTES = {   # rules of one exam that the tables cannot show
+MK_ROW = {'jee-main': 'JEE Main', 'jee-advanced': 'JEE Advanced', 'cbse': 'CBSE Class 12 (041)', 'isc': 'ISC Class 12 (860)', 'cuet': 'CUET-UG', 'kcet': 'KCET', 'nda': 'NDA, Paper 1', 'iat': 'IAT (IISER)', 'iit-jam': 'IIT JAM (MA)', 'cuet-pg': 'CUET-PG (SCQP19)', 'csir-net': 'CSIR-NET (704)', 'gate': 'GATE (MA)'}
+MK_NOTES = {
+ 'cuet-pg': ['All 75 questions are compulsory, and all are from Mathematics.', 'A wrong answer costs 1 mark, a quarter of the marks of a question.'],   # rules of one exam that the tables cannot show
  'jee-main': ['From 2021 to 2024 Section B had 10 numerical questions and you could answer any 5. Only the first 5 answered questions count.'],
  'jee-advanced': ['The pattern changes every year and is printed only on the question paper: always read the instructions of each section.', 'Partial marks (one or more correct, since 2016): +4 when all the correct options and no wrong one are chosen; when only some of them are chosen, +1 for each; any wrong option gives the negative marks shown. In 2015 and before there were no partial marks.',
                   'In 2015 Paper 1, Section 3 (matching), each fully correct row carried +2 and each wrong row −1, so a question could give at most 8.'],
@@ -1218,7 +1229,7 @@ def marking_page(e):
     if sl == 'cbse': body += '<h2 id="years">Earlier years</h2><p>The papers of 2024, 2025 and 2026 (all sets) have the same pattern: 38 questions, 80 marks, 3 hours and 15 minutes to read.</p>'
     elif sl == 'iit-jam': body += '<h2 id="years">Earlier years</h2><p>The scheme has been the same in every paper from 2020 to 2026.</p>'
     elif sl in ('csir-net', 'gate'): body += '<h2 id="years">Earlier years</h2><p>Our bank has the paper of 2026, and this is its scheme. Earlier papers follow.</p>'
-    elif sl in ('isc', 'cuet'):
+    elif sl in ('isc', 'cuet', 'cuet-pg'):
         t = [ys[0], [[c.replace(': see "Current patterns"', '') for c in r] for r in ys[1]]]; body += '<h2 id="years">Year by year</h2>' + mk_tbl(t)
     elif sl in ('jee-advanced', 'iit-jee'):
         by = {}
@@ -1252,15 +1263,15 @@ def marking_page(e):
     return page(title, desc, SITE + u, band(crumbs, f'{exlogo(e, "/", 44)} {E(name)}: Maths Marking Scheme', 'Marks, negative marking, questions and time, now and in earlier years.', mk_kpi(now)) + '\n' + grid(main, 2, sl), 2, wide=True, jsonld=[bc])
 
 def marking_hub():
-    by = {r[0]: r for r in MK['current'][1]}; rows = ''; order = ['jee-main', 'jee-advanced', 'cuet', 'cbse', 'isc', 'nda', 'kcet', 'iat', 'iit-jam', 'csir-net', 'gate']; ex = {x[2]: x for x in ALL_EXAMS}
+    by = {r[0]: r for r in MK['current'][1]}; rows = ''; order = ['jee-main', 'jee-advanced', 'cuet', 'cbse', 'isc', 'nda', 'kcet', 'iat', 'iit-jam', 'cuet-pg', 'csir-net', 'gate']; ex = {x[2]: x for x in ALL_EXAMS}
     for sl in order:
         e = ex[sl]; r = [x.replace(', see below', '') for x in by[MK_ROW[sl]]]; cl = 'mk-n' if r[5][:1] == '−' else 'mk-0'
         rows += f'<tr>{ex_cell(e, f"{xdir(e)}/marking-scheme")}<td class="an-tx" data-l="Maths questions">{E(r[1])}</td><td class="an-tx" data-l="Marks">{E(r[2])}</td><td class="an-tx" data-l="Time">{E(r[3])}</td><td class="mk-p an-tx" data-l="Correct">{E(r[4])}</td><td class="{cl} an-tx" data-l="Wrong">{E(r[5])}</td>{go_cell(f"{xdir(e)}/marking-scheme", "Open", E(e[1]) + ": marking scheme")}</tr>'
     title = pick_title('Maths Marking Scheme of JEE, CUET, NDA, KCET & Boards', 'Maths Marking Scheme of Every Exam')
-    desc = compose('Maths marking scheme of JEE Main, JEE Advanced, CUET-UG, NDA, KCET, IAT, CBSE, ISC, JAM, NET and GATE: questions, marks and negative marking.', 'Year by year.')
+    desc = compose('Maths marking scheme of JEE Main, JEE Advanced, CUET-UG, NDA, KCET, IAT, CBSE, ISC, JAM, CUET-PG, NET and GATE: questions, marks and negative marking.', 'Year by year.')
     old = ''.join(f'<li><b><a href="/exams/{sl}/marking-scheme">{ex[sl][1]}</a></b><p>{t}</p></li>' for sl, t in (('iit-jee', '2000 to 2012, paper by paper. It is JEE Advanced now.'), ('aieee', '2002 to 2012, year by year. It is JEE Main now.')))
     main = f"""{an_sec('exams', 'Choose an exam', 'Its page has the sections and the scheme of every earlier year.', an_tbl((('Exam', ''), ('Maths questions', ''), ('Marks', ''), ('Time', ''), ('Correct', ''), ('Wrong', ''), ('', '')), rows, 'mk') + '<p class="pg-fine">CBSE and ISC: confirmed for 2027. The other exams have not announced a new pattern yet, so the table shows that of 2026.</p>')}
-{an_sec('negative', 'Negative marking', 'Know before you guess.', '<ul class="fr-g"><li><b>None: attempt everything</b><p>KCET, CBSE Class 12 and ISC Class 12.</p></li><li><b>A wrong answer costs marks</b><p>JEE Main, CUET-UG, NDA and IAT.</p></li><li><b>It depends on the section</b><p>JEE Advanced, IIT JAM, CSIR-NET and GATE.</p></li></ul>')}
+{an_sec('negative', 'Negative marking', 'Know before you guess.', '<ul class="fr-g"><li><b>None: attempt everything</b><p>KCET, CBSE Class 12 and ISC Class 12.</p></li><li><b>A wrong answer costs marks</b><p>JEE Main, CUET-UG, CUET-PG, NDA and IAT.</p></li><li><b>It depends on the section</b><p>JEE Advanced, IIT JAM, CSIR-NET and GATE.</p></li></ul>')}
 {an_sec('old', 'Exams of earlier years', 'These two are held under a new name today.', f'<ul class="fr-g">{old}</ul>')}
 {related('/', ('syllabus', 'Maths syllabus of each exam'), ('maths-pyps', 'Maths previous year papers (PYPs)'), ('exams', 'All exams we cover'))}
 {cta(1, '', cur='marking-scheme/')}"""

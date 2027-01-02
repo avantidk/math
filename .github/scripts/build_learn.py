@@ -350,7 +350,7 @@ def build(B):
         pages, topics[code] = chapter(B, code, sl, slug_of, dpp, prints)
         for u, h in pages: B.write(u + '.html', h); urls.append(u)
     board = {}   # the chapters for the NCERT exams and ISC (owner's order, 1 Jan 2027): {'12N10': (address, lectures)}
-    import board_syllabus as BS
+    import board_syllabus as BS, pg_syllabus as P
     for f in sorted(os.listdir(HERE + '/learn')):
         m = re.fullmatch(r'(1[12]N\d+)-([a-z-]+)\.md', f)
         if not m: continue
@@ -363,10 +363,11 @@ def build(B):
     ready = [B.EXAMS[0], B.EXAMS[1]]; soon = [e for e in B.ALL_EXAMS if e not in ready and e[2] not in ('aieee', 'iit-jee')]; cnt = lambda e, c: sum(B.STATS[e[0]]['chapters'].get(c, {}).get('by_year', {}).values())
     nl = sum(len(t) for t in topics.values())
     # ---------- /learn ----------
-    card = lambda e, on: f'<a class="ln-ex1" href="/learn/{B.rslug(e) if on else "isc" if e[2] == "isc" else "ncert"}">{B.exlogo(e, "/", 52)}<span><b>{B.E(e[1])}</b><small>{f"{len(B.CH)} chapters, {len(topics)} ready" if on else "Vectors ready, more chapters follow"}</small></span></a>'
+    PGL = {'iit-jam': 'iit-jam-cuet-pg', 'cuet-pg': 'iit-jam-cuet-pg', 'csir-net': 'net-gate', 'gate': 'net-gate'}; pgl = {k: P.learn_list(k) for k in ('iit-jam-cuet-pg', 'net-gate')}   # exams after graduation (owner's order, 2 Jan 2027): one link for two exams, and NEVER the school notes
+    card = lambda e, on: f'<a class="ln-ex1" href="/learn/{B.rslug(e) if on else PGL.get(e[2]) or ("isc" if e[2] == "isc" else "ncert")}">{B.exlogo(e, "/", 52)}<span><b>{B.E(e[1])}</b><small>{f"{len(B.CH)} chapters, {len(topics)} ready" if on else f"{len(pgl[PGL[e[2]]])} chapters, coming later" if e[2] in PGL else "Vectors ready, more chapters follow"}</small></span></a>'
     crumbs, ld = B.trail(('Learn', 'learn')); desc = 'Free lecture-wise maths notes for JEE Main and JEE Advanced: full theory in simple English, exact figures, solved examples and real past questions.'
     body = B.band(crumbs, 'Learn Maths, Lecture by Lecture', 'Complete class notes: theory with proofs, figures, real past questions as examples and two DPPs for every topic. First choose your exam.', ((nl, 'lectures ready'), ('Free', 'no login needed')))
-    body += '<div class="swrap"><main id="main" class="pg-main">' + B.an_sec('exam', 'Choose your exam', 'JEE Main and JEE Advanced share the same notes. CBSE, KCET, NDA, CUET-UG and IAT follow the NCERT books and share one set. ISC has its own.', '<div class="ln-exs">' + ''.join(card(e, True) for e in ready) + ''.join(card(e, False) for e in soon) + '</div>')
+    body += '<div class="swrap"><main id="main" class="pg-main">' + B.an_sec('exam', 'Choose your exam', 'JEE Main and JEE Advanced share the same notes. CBSE, KCET, NDA, CUET-UG and IAT follow the NCERT books and share one set. ISC has its own. After graduation, IIT JAM and CUET-PG share one set, and CSIR-NET and GATE share one.', '<div class="ln-exs">' + ''.join(card(e, True) for e in ready) + ''.join(card(e, False) for e in soon) + '</div>')
     body += B.an_sec('how', 'What a lecture holds', 'Every lecture has the same parts. You can also download it as a PDF.', '<ol class="ln-how"><li><b>Theory</b>Definitions and results, each with its reason.</li><li><b>Figures</b>Drawn to scale from exact coordinates.</li><li><b>Solved examples</b>Real past questions. Try first, then open the solution.</li><li><b>Tricks and summary</b>The short ways, and all results in one place.</li><li><b>Two DPPs</b>Past questions with hints, and Non-PYQs, both as PDFs with an answer key.</li></ol>') + '</main></div>'
     B.write('learn.html', B.page(B.pick_title('Learn Maths: Free Lecture Notes for JEE', 'Learn Maths: JEE Lecture Notes'), desc, f'{B.SITE}/learn', body, 0, [ld], up='/', wide=True)); urls.insert(0, 'learn')
     # ---------- /learn/<exam> ----------
@@ -386,5 +387,13 @@ def build(B):
         body = B.band(crumbs, f'{name}: Learn Maths', f'Lecture-wise notes for {who}, in the order of {book}.', ((sum(len(v) for v in codes.values()), 'chapters'), ('Free', 'no login needed')))
         body += '<div class="swrap"><main id="main" class="pg-main">' + ''.join(B.an_sec(f'class-{c}', f'Class {c} chapters', 'Chapters with a Start button are ready. The others are being written.', f'<ol class="ln-chs">{r}</ol>') for c, r in rows.items()) + '</main></div>'
         B.write(f'learn/{key}.html', B.page(B.pick_title(f'{name} Maths Notes, Chapter by Chapter', f'{name} Maths Notes'), desc, f'{B.SITE}/learn/{key}', body, 0, [ld], up='/', wide=True)); urls.append(f'learn/{key}')
+    # ---------- /learn/iit-jam-cuet-pg and /learn/net-gate: one link for two exams, each chapter says which exam asks it; the lectures come when the owner orders them ----------
+    for key, a, b, why in (('iit-jam-cuet-pg', 'IIT JAM', 'CUET-PG', 'the two entrance exams for M.Sc. Mathematics'), ('net-gate', 'CSIR-NET', 'GATE', 'the exams for Ph.D., JRF and M.Tech.')):
+        l = pgl[key]; n2 = sum(' and ' in w for _, w in l); two = f'{a} and {b}'; crumbs, ld = B.trail(('Learn', 'learn'), (two, f'learn/{key}'))
+        rows = ''.join(f'<li><div class="off"><span class="ln-no">{i}</span><span class="ln-cn"><b>{B.E(n)}</b><small>{B.E(w)}</small></span></div></li>' for i, (n, w) in enumerate(l, 1)); ex = [e for e in B.PG if PGL[e[2]] == key]
+        desc = f'{two} Mathematics: the {len(l)} chapters of {why} in one list, with the exam that asks each chapter.'
+        body = B.band(crumbs, f'{two}: Learn Maths', f'One list for {why.rstrip(".")}. Every chapter says which exam asks it.', ((len(l), 'chapters'), (n2, 'in both exams')))
+        body += '<div class="swrap"><main id="main" class="pg-main">' + B.an_sec('chapters', 'Chapters', f'{n2} chapters are asked in both exams: study them once. The lectures are coming later.', f'<ol class="ln-chs">{rows}</ol>') + B.an_sec('exams', 'The two exams', 'Pattern, dates, syllabus and marking scheme of each exam.', '<div class="ln-exs">' + ''.join(f'<a class="ln-ex1" href="/{B.xdir(e)}">{B.exlogo(e, "/", 52)}<span><b>{B.E(e[1])}</b><small>Basic Info, syllabus{", past questions" if e in B.Q_EXAMS else ""}</small></span></a>' for e in ex) + '</div>') + '</main></div>'
+        B.write(f'learn/{key}.html', B.page(B.pick_title(f'{two} Maths: Chapters to Study', f'{two} Maths'), desc, f'{B.SITE}/learn/{key}', body, 0, [ld], up='/', wide=True)); urls.append(f'learn/{key}')
     B.write('learn/jee.html', B.redirect_page('learn', 1, 'Learn Maths'))
     return urls

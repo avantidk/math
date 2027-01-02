@@ -791,5 +791,267 @@
     "subs": []
    }
   ]
+ },
+ "cuet-pg": {
+  "kicker": "M.SC. ENTRANCE EXAM",
+  "title": "CUET-PG Mathematics (SCQP19)",
+  "intro": "CUET-PG Mathematics (SCQP19) at a glance. One paper of 75 questions and 300 marks in 90 minutes, for admission to M.Sc. Mathematics at the University of Delhi, BHU and many other universities.",
+  "sections": [
+   {
+    "h": "Exam Overview & Basic Facts",
+    "blocks": [
+     {
+      "table": [
+       [
+        "Particular",
+        "Details"
+       ],
+       [
+        "Full name",
+        "Common University Entrance Test (Postgraduate)"
+       ],
+       [
+        "Conducted by",
+        "National Testing Agency (NTA)"
+       ],
+       [
+        "Held for",
+        "M.Sc., M.A. and other postgraduate programmes of central, state and private universities"
+       ],
+       [
+        "Paper code",
+        "SCQP19: Mathematics, also used for Applied Mathematics"
+       ],
+       [
+        "How many papers",
+        "Up to four"
+       ],
+       [
+        "Mode and language",
+        "Computer-based, in English and Hindi"
+       ],
+       [
+        "Time and marks",
+        "90 minutes, 75 questions, 300 marks"
+       ],
+       [
+        "How often",
+        "Once a year, in March"
+       ],
+       [
+        "Official website",
+        "nta.gov.in"
+       ]
+      ]
+     }
+    ],
+    "subs": []
+   },
+   {
+    "h": "Who Can Appear & Application Fee",
+    "blocks": [
+     {
+      "table": [
+       [
+        "Point",
+        "Rule"
+       ],
+       [
+        "Degree",
+        "A bachelor's degree, finished or in its final year in 2027"
+       ],
+       [
+        "Age limit",
+        "None for the exam"
+       ],
+       [
+        "Mathematics in the degree",
+        "Each university sets its own rule and its own minimum marks: read its admission bulletin before you apply"
+       ]
+      ]
+     }
+    ],
+    "subs": [
+     {
+      "h": "Application fee of CUET-PG 2027",
+      "blocks": [
+       {
+        "table": [
+         [
+          "Category",
+          "Up to two papers"
+         ],
+         [
+          "General",
+          "Rs. 1,400"
+         ],
+         [
+          "OBC-NCL, EWS",
+          "Rs. 1,200"
+         ],
+         [
+          "SC, ST, third gender",
+          "Rs. 1,100"
+         ],
+         [
+          "PwD",
+          "Rs. 1,000"
+         ]
+        ]
+       },
+       {
+        "p": "As reported in the press. Every further paper costs extra, and a form sent from 12 to 15 January 2027 has a late fee of Rs. 500."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "h": "Paper Pattern & Marking",
+    "blocks": [
+     {
+      "table": [
+       [
+        "Part",
+        "Questions",
+        "Type",
+        "Correct",
+        "Wrong"
+       ],
+       [
+        "Mathematics",
+        "75, all compulsory",
+        "One correct option (MCQ)",
+        "+4",
+        "−1"
+       ]
+      ]
+     },
+     {
+      "p": "All questions are from Mathematics: there is no general or language part. You have 72 seconds for one question, so speed matters more than in IIT JAM."
+     }
+    ],
+    "subs": []
+   },
+   {
+    "h": "CUET-PG or IIT JAM: What Is Different",
+    "blocks": [
+     {
+      "table": [
+       [
+        "Point",
+        "CUET-PG (SCQP19)",
+        "IIT JAM (MA)"
+       ],
+       [
+        "For admission to",
+        "Delhi University, BHU and other universities",
+        "IITs, IISc, NITs and others"
+       ],
+       [
+        "Questions and time",
+        "75 in 90 minutes",
+        "60 in 3 hours"
+       ],
+       [
+        "Question types",
+        "Only one correct option",
+        "One correct, one or more correct, numerical"
+       ],
+       [
+        "Same syllabus",
+        "Real analysis, calculus, differential equations, linear algebra, groups",
+        "The same chapters"
+       ],
+       [
+        "Only in this exam",
+        "Rings and fields, complex analysis, vector calculus, linear programming, topology of the real line",
+        "Permutations, combinations and binomial theorem"
+       ],
+       [
+        "Level",
+        "Shorter, more direct questions",
+        "Deeper questions"
+       ]
+      ]
+     },
+     {
+      "p": "Prepare the common chapters once for both exams, then add the chapters that only one of them asks."
+     }
+    ],
+    "subs": []
+   },
+   {
+    "h": "Scores & Admission",
+    "blocks": [
+     {
+      "table": [
+       [
+        "Point",
+        "How it works"
+       ],
+       [
+        "Pass mark",
+        "None: everybody gets a score, and each university makes its own merit list"
+       ],
+       [
+        "University of Delhi",
+        "Seats are given through its portal CSAS (PG), in rounds"
+       ],
+       [
+        "BHU and other universities",
+        "Each has its own counselling after the result"
+       ],
+       [
+        "Highest score of 2026",
+        "280 out of 300"
+       ]
+      ]
+     },
+     {
+      "p": "NTA does not publish a cutoff. The cutoffs come from the universities, round by round."
+     }
+    ],
+    "subs": []
+   },
+   {
+    "h": "Step-by-Step Timeline & Study Plan",
+    "blocks": [
+     {
+      "table": [
+       [
+        "When",
+        "What to do"
+       ],
+       [
+        "21 December 2026 to 11 January 2027",
+        "Fill in the form on the NTA website (12 to 15 January with a late fee)"
+       ],
+       [
+        "January",
+        "Finish the chapters common with IIT JAM; start complex analysis and vector calculus"
+       ],
+       [
+        "February",
+        "Rings, linear programming, then one full paper in 90 minutes every second day"
+       ],
+       [
+        "10 and 23 February 2027",
+        "City of the exam, then the admit card (as reported)"
+       ],
+       [
+        "2 to 31 March 2027",
+        "Exam: NTA announces the day of each subject separately"
+       ],
+       [
+        "After the result",
+        "Apply on the portal of each university"
+       ]
+      ]
+     }
+    ],
+    "subs": []
+   }
+  ]
  }
 }

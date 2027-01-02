@@ -44,7 +44,8 @@ const pct = v => (v == null ? '—' : num(v, 1) + '%');
 const mmss = s => (s == null ? '—' : Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStart(2, '0'));
 const when = d => (d ? new Date(d).toLocaleString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—');
 const day = d => (d ? new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '—');
-const CLASSES = ['11', '12', 'Dropper'];
+const CLASSES = ['11', '12', 'Dropper'];   /* only until the database sends its own list: class_list() in schema.sql */
+const className = v => (/^\d/.test(v) ? 'Class ' + v : v);
 const HEARD = ['Discord/Reddit', 'Friend/Teacher', 'Google/Bing', 'Other'];   /* "From where did you get to know about us?" */
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
 
@@ -215,7 +216,7 @@ function profileForm(p, o) {
   const F = { full_name: txt('pfName', p.full_name, 120, '', 'name'),
     mobile: h('input', { id: 'pfMobile', class: 'pt-in', type: 'tel', inputmode: 'numeric', maxlength: 14, placeholder: '10-digit mobile number', value: String(p.mobile || '').replace(/^\+91/, ''), autocomplete: 'tel-national' }),
     occupation: sel('pfDoing', DOING, p.occupation), institute: txt('pfInst', p.institute, 160, 'Where you study or work', 'organization'),
-    class: sel('pfClass', CLASSES, p.class, v => (v === 'Dropper' ? v : 'Class ' + v)), heard_from: sel('pfHeard', HEARD, p.heard_from) };
+    class: sel('pfClass', p.classes || CLASSES, p.class, className), heard_from: sel('pfHeard', HEARD, p.heard_from) };
   const btn = h('button', { type: 'submit', class: 'btn pri' + (o.big ? ' pt-big' : ''), text: o.submitText || 'Save profile' });
   const save = async vals => {
     btn.disabled = true; const t0 = btn.textContent; btn.textContent = 'Saving…'; msg.textContent = ''; msg.className = 'pt-msg';
@@ -1705,7 +1706,7 @@ function resTable(rows, cols, rowFn, o) {
     count.textContent = (list.length === rows.length ? rows.length + ' result' + (rows.length === 1 ? '' : 's') : list.length + ' of ' + rows.length + ' results') + (pages > 1 ? ' · page ' + (page + 1) + ' of ' + pages : '');
     pagerNav(nav, page, pages, p => { page = p; draw(); if (wrap.getBoundingClientRect().top < 0) wrap.scrollIntoView({ block: 'start' }); });
   };
-  const filters = [sel('PYQ or Non-PYQ', 'PYQ and Non-PYQ', 'src', vals('src')), sel('Exam', 'All exams', 'exam', vals('exam')), sel('Class', 'All classes', 'cls', vals('cls'), v => (v === 'Dropper' ? v : 'Class ' + v)), sel('Test type', 'All test types', 'kind', vals('kind'))].filter(Boolean);
+  const filters = [sel('PYQ or Non-PYQ', 'PYQ and Non-PYQ', 'src', vals('src')), sel('Exam', 'All exams', 'exam', vals('exam')), sel('Class', 'All classes', 'cls', vals('cls'), className), sel('Test type', 'All test types', 'kind', vals('kind'))].filter(Boolean);
   wrap.append(filters.length || rows.length > 5 ? h('div', { class: 'pt-frow pt-resf' }, filters, rows.length > 5 ? h('input', { type: 'search', class: 'pt-in', placeholder: 'Search tests', 'aria-label': 'Search tests', oninput: e => { F.q = e.target.value.trim(); page = 0; draw(); } }) : null) : null,
     count, h('div', { class: 'pt-tw' }, h('table', { class: 'pt-t' }, h('thead', {}, h('tr', {}, cols.map(c => h('th', { text: c })))), tbody)), nav);
   draw();

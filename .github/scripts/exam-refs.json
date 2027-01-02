@@ -4738,6 +4738,287 @@
 ]
 ]
 }
+],
+"cpg": [
+{
+"c": "JAM1",
+"n": "Sequences and Series of Real Numbers",
+"t": [
+[
+"Convergence and Divergence of a Sequence"
+],
+[
+"Bounded and Monotone Sequences"
+],
+[
+"Cauchy Sequences"
+],
+[
+"Absolute and Conditional Convergence"
+],
+[
+"Comparison, Ratio and Root Tests"
+],
+[
+"Leibnitz Test for Alternating Series"
+],
+[
+"Power Series and Domain of Convergence"
+],
+[
+"Taylor's and Maclaurin's Series"
+],
+[
+"Term-wise Differentiation and Integration"
+]
+]
+},
+{
+"c": "CPG1",
+"n": "Topology of the Real Line",
+"t": [
+[
+"Interior Points and Limit Points"
+],
+[
+"Open and Closed Sets"
+],
+[
+"Bounded, Connected and Compact Sets"
+],
+[
+"Completeness of R"
+]
+]
+},
+{
+"c": "JAM2",
+"n": "Functions of One Real Variable",
+"t": [
+[
+"Limit, Continuity and Differentiation"
+],
+[
+"Rolle's Theorem and Cauchy's Mean Value Theorem"
+],
+[
+"Taylor's Theorem"
+],
+[
+"Definite Integrals and Their Properties"
+],
+[
+"Fundamental Theorem of Integral Calculus"
+]
+]
+},
+{
+"c": "JAM3",
+"n": "Functions of Two or Three Real Variables",
+"t": [
+[
+"Limit and Continuity"
+],
+[
+"Partial Derivatives and Differentiability"
+],
+[
+"Maxima and Minima"
+],
+[
+"Lagrange Multipliers"
+],
+[
+"Homogeneous Functions and Euler's Theorem"
+]
+]
+},
+{
+"c": "JAM4",
+"n": "Integral Calculus",
+"t": [
+[
+"Double and Triple Integrals"
+],
+[
+"Change of Order of Integration"
+],
+[
+"Surface Areas and Volumes by Double Integrals"
+],
+[
+"Volumes by Triple Integrals"
+]
+]
+},
+{
+"c": "JAM5",
+"n": "Differential Equations",
+"t": [
+[
+"First Order Equations and Bernoulli's Equation"
+],
+[
+"Exact Equations and Integrating Factors"
+],
+[
+"Orthogonal Trajectories"
+],
+[
+"Homogeneous and Separable Equations"
+],
+[
+"Linear Equations with Constant Coefficients"
+],
+[
+"Variation of Parameters"
+],
+[
+"Cauchy-Euler Equation"
+]
+]
+},
+{
+"c": "JAM7",
+"n": "Matrices",
+"t": [
+[
+"Rank, Inverse and Determinant"
+],
+[
+"Systems of Linear Equations and Consistency"
+],
+[
+"Eigenvalues and Eigenvectors"
+],
+[
+"Cayley-Hamilton Theorem"
+],
+[
+"Symmetric, Hermitian, Orthogonal and Unitary Matrices"
+]
+]
+},
+{
+"c": "JAM8",
+"n": "Finite Dimensional Vector Spaces",
+"t": [
+[
+"Linear Dependence and Independence"
+],
+[
+"Basis and Dimension"
+],
+[
+"Linear Transformations and Their Matrices"
+],
+[
+"Range Space, Null Space and Rank-Nullity Theorem"
+]
+]
+},
+{
+"c": "JAM9",
+"n": "Groups",
+"t": [
+[
+"Groups, Subgroups and Abelian Groups"
+],
+[
+"Cyclic Groups and Permutation Groups"
+],
+[
+"Normal Subgroups and Quotient Groups"
+],
+[
+"Lagrange's Theorem"
+],
+[
+"Group Homomorphisms"
+]
+]
+},
+{
+"c": "CPG2",
+"n": "Rings and Fields",
+"t": [
+[
+"Rings and Subrings"
+],
+[
+"Ideals, Prime and Maximal Ideals"
+],
+[
+"Fields and Quotient Field"
+]
+]
+},
+{
+"c": "CPG3",
+"n": "Complex Analysis",
+"t": [
+[
+"Differentiability, Analyticity and Cauchy-Riemann Equations"
+],
+[
+"Power Series as Analytic Functions"
+],
+[
+"Line Integrals, Goursat and Cauchy Theorems"
+],
+[
+"Index of a Closed Curve"
+],
+[
+"Cauchy's Integral Formula and Morera's Theorem"
+],
+[
+"Liouville's Theorem and Fundamental Theorem of Algebra"
+],
+[
+"Harmonic Functions"
+]
+]
+},
+{
+"c": "CPG4",
+"n": "Vector Calculus",
+"t": [
+[
+"Gradient, Divergence, Curl and Laplacian"
+],
+[
+"Line Integrals"
+],
+[
+"Surface Integrals"
+],
+[
+"Green's, Stokes and Gauss Theorems"
+]
+]
+},
+{
+"c": "CPG5",
+"n": "Linear Programming",
+"t": [
+[
+"Convex Sets, Extreme Points and Convex Hull"
+],
+[
+"Hyperplanes, Polyhedral Sets and Convex Functions"
+],
+[
+"Formulation and Graphical Method"
+],
+[
+"Basic Feasible Solutions"
+],
+[
+"Simplex Method"
+]
+]
+}
 ]
 },
 "marking": {
@@ -4831,6 +5112,15 @@
 "3 hours",
 "+1 or +2 by section",
 "−1/3 or −2/3 in MCQs only",
+"No, same as 2026"
+],
+[
+"CUET-PG (SCQP19)",
+"75, all compulsory",
+"300",
+"90 minutes",
+"+4",
+"−1",
 "No, same as 2026"
 ],
 [
@@ -7319,6 +7609,42 @@
 ]
 ]
 }
+],
+"CUET-PG": [
+[
+"Year",
+"Questions",
+"Marks",
+"Time",
+"Correct",
+"Wrong"
+],
+[
+[
+"2025 and 2026",
+"75",
+"300",
+"90 minutes",
+"+4",
+"−1"
+],
+[
+"2024",
+"75",
+"300",
+"105 minutes",
+"+4",
+"−1"
+],
+[
+"2023",
+"100",
+"400",
+"120 minutes",
+"+4",
+"−1"
+]
+]
 ]
 },
 "cbse": [

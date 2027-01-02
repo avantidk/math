@@ -54,6 +54,45 @@ TOPICS.update({f'{APT}.{k}': (n, 'B') for k, n in enumerate(('Arithmetic and Alg
 CH = {c['code']: c for c in CHAPTERS}
 def slug(code): return re.sub(r'[^a-z0-9]+', '-', CH[code]['name'].lower()).strip('-')
 def topics_of(exam, code): l = {'CSIR-NET': 'N', 'GATE': 'G'}[exam]; return [n for k, (n, w) in TOPICS.items() if k.split('.')[0] == code and w in (l, 'B')]
+# IIT JAM and CUET-PG: the two M.Sc. entrance exams share ONE Learn link (owner's order, 2 Jan 2027). JAM<n> = a chapter of the JAM list above, CPG<n> = only in CUET-PG (SCQP19).
+# The topics are those of NTA's syllabus of SCQP19; "+" = not in the syllabus of IIT JAM. CPG is not in bank/meta yet: add it there with the first CUET-PG paper.
+_CPG = """
+JAM1 Sequences and Series of Real Numbers
+ Convergence and Divergence of a Sequence | Bounded and Monotone Sequences | Cauchy Sequences | Absolute and Conditional Convergence | Comparison, Ratio and Root Tests | Leibnitz Test for Alternating Series | Power Series and Domain of Convergence | Taylor's and Maclaurin's Series | Term-wise Differentiation and Integration
+CPG1 Topology of the Real Line
+ + Interior Points and Limit Points | + Open and Closed Sets | + Bounded, Connected and Compact Sets | + Completeness of R
+JAM2 Functions of One Real Variable
+ Limit, Continuity and Differentiation | Rolle's Theorem and Cauchy's Mean Value Theorem | Taylor's Theorem | Definite Integrals and Their Properties | Fundamental Theorem of Integral Calculus
+JAM3 Functions of Two or Three Real Variables
+ Limit and Continuity | Partial Derivatives and Differentiability | Maxima and Minima | Lagrange Multipliers | Homogeneous Functions and Euler's Theorem
+JAM4 Integral Calculus
+ Double and Triple Integrals | Change of Order of Integration | Surface Areas and Volumes by Double Integrals | Volumes by Triple Integrals
+JAM5 Differential Equations
+ First Order Equations and Bernoulli's Equation | Exact Equations and Integrating Factors | Orthogonal Trajectories | Homogeneous and Separable Equations | Linear Equations with Constant Coefficients | Variation of Parameters | Cauchy-Euler Equation
+JAM7 Matrices
+ Rank, Inverse and Determinant | Systems of Linear Equations and Consistency | Eigenvalues and Eigenvectors | Cayley-Hamilton Theorem | Symmetric, Hermitian, Orthogonal and Unitary Matrices
+JAM8 Finite Dimensional Vector Spaces
+ Linear Dependence and Independence | Basis and Dimension | Linear Transformations and Their Matrices | Range Space, Null Space and Rank-Nullity Theorem
+JAM9 Groups
+ Groups, Subgroups and Abelian Groups | Cyclic Groups and Permutation Groups | Normal Subgroups and Quotient Groups | Lagrange's Theorem | Group Homomorphisms
+CPG2 Rings and Fields
+ + Rings and Subrings | + Ideals, Prime and Maximal Ideals | + Fields and Quotient Field
+CPG3 Complex Analysis
+ + Differentiability, Analyticity and Cauchy-Riemann Equations | + Power Series as Analytic Functions | + Line Integrals, Goursat and Cauchy Theorems | + Index of a Closed Curve | + Cauchy's Integral Formula and Morera's Theorem | + Liouville's Theorem and Fundamental Theorem of Algebra | + Harmonic Functions
+CPG4 Vector Calculus
+ + Gradient, Divergence, Curl and Laplacian | + Line Integrals | + Surface Integrals | + Green's, Stokes and Gauss Theorems
+CPG5 Linear Programming
+ + Convex Sets, Extreme Points and Convex Hull | + Hyperplanes, Polyhedral Sets and Convex Functions | + Formulation and Graphical Method | + Basic Feasible Solutions | + Simplex Method
+"""
+_c = _CPG.strip().split('\n')
+CPG = [{'c': n.split(' ', 1)[0], 'n': n.split(' ', 1)[1], 't': [[x.strip().lstrip('+ ')] for x in t.split('|')], 'own': t.strip()[0] == '+'} for n, t in zip(_c[::2], _c[1::2])]   # chapters of CUET-PG, in the order of exam-refs.json
+def learn_list(key):
+    """The chapters of a shared Learn link: [(name, who, note)]."""
+    if key == 'iit-jam-cuet-pg':
+        k = {c['c']: c for c in CPG}; out = []
+        for c in CPG: out.append((c['n'], 'CUET-PG only' if c['own'] else 'IIT JAM and CUET-PG'))
+        out.insert(6, (CH['JAM6']['name'] if 'JAM6' in CH else 'Basic Algebra', 'IIT JAM only')); return out
+    return [(c['name'], 'CSIR-NET and GATE' if len(c['in']) == 2 else f"{next(iter(c['in']))} only") for c in CHAPTERS if c['cls'] == 14]
 if __name__ == '__main__':
     pg = [c for c in CHAPTERS if c['cls'] > 13]
     json.dump([{'chapter_code': c['code'], 'chapter': c['name'], 'exam': 'CSIR-NET, GATE', 'in': sorted(c['in']), 'order': c['no']} for c in pg], open(os.path.join(_meta, 'pg-chapters.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)

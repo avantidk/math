@@ -18,9 +18,13 @@ PG_MK = {   # CSIR-NET: official information bulletin of December 2026; GATE: th
                   ['Mathematics, Q.11 to Q.35', '25', 'MCQ', '+1', '−1/3'], ['Mathematics, Q.11 to Q.35', '', 'one or more correct, numerical', '+1', '0, no partial marks'],
                   ['Mathematics, Q.36 to Q.65', '30', 'MCQ', '+2', '−2/3'], ['Mathematics, Q.36 to Q.65', '', 'one or more correct, numerical', '+2', '0, no partial marks']]])}
 
+CPG_MK = ['CUET-PG (SCQP19)', '75, all compulsory', '300', '90 minutes', '+4', '−1', 'No, same as 2026']   # NTA: syllabus of SCQP19; the question papers of 2023 and 2024 on nta.ac.in
+CPG_YEARS = [['Year', 'Questions', 'Marks', 'Time', 'Correct', 'Wrong'], [['2025 and 2026', '75', '300', '90 minutes', '+4', '−1'], ['2024', '75', '300', '105 minutes', '+4', '−1'], ['2023', '100', '400', '120 minutes', '+4', '−1']]]
+
 
 def pg(d):
     import pg_syllabus as P
+    d['syllabus']['cpg'] = [{k: c[k] for k in 'cnt'} for c in P.CPG]; cur = d['marking']['current'][1]; cur[:] = [r for r in cur if r[0] != CPG_MK[0]] + [CPG_MK]; d['marking']['years']['CUET-PG'] = CPG_YEARS
     for k, e in (('net', 'CSIR-NET'), ('gate', 'GATE')):
         d['syllabus'][k] = [{'c': c, 'n': v['name'], 't': [[t] for t in P.topics_of(e, c)]} for c, v in P.CH.items() if e in v['in']]
         row, t = PG_MK[k]; d['marking'][k] = t; cur = d['marking']['current'][1]; cur[:] = [r for r in cur if r[0] != row[0]] + [row]
