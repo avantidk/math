@@ -8,7 +8,7 @@ Writes /exams/<exam>/maths-pyps/<...>.html (the paper: heading, time, marks, ins
 /exams/<exam>/maths-pyps.html (the list of one exam), .github/scripts/papers.json (light facts read by build_seo.py)
 and the sitemaps again. Run it AFTER build_questions.py (the pages link to the /q/ pages of the questions) and BEFORE the last build_seo.py.
 A page holds NO worked solutions and never a practice question; PDFs with solutions, practice questions and handouts are Premium.
-IIT JAM has its own syllabus: its pages never link to the JEE / school chapter pages."""
+IIT JAM has its own syllabus and chapters (pg_syllabus.py)."""
 import ast, html, json, os, re, sys
 sys.path.insert(0, os.path.dirname(__file__))
 import build_seo as B
@@ -29,7 +29,7 @@ EXAMS = {
     'IAT': ('iat', 'IAT', 'IAT', 'iat', 'iat', 50, True),
     'AIEEE': ('aieee', 'AIEEE', 'AIEEE', 'aieee', 'aieee', 75, True),
     'IIT': ('iit-jee', 'IIT-JEE', 'IIT', 'iit-jee', 'iit-jee', 65, True),
-    'IIT JAM': ('iit-jam', 'IIT JAM', '', '', 'iit-jam', 180, False),
+    'IIT JAM': ('iit-jam', 'IIT JAM', 'IIT JAM', 'iit-jam', 'iit-jam', 180, False),
 }
 
 
@@ -138,7 +138,6 @@ def analysis(rs):
 
 
 def ch_link(code, name, exam):
-    if exam == 'IIT JAM': return E(name)
     stat = EXAMS[exam][2]; d = B.book(stat)['chapters'].get(code) if stat in B.STATS else None
     return f'<a href="/exams/{EXAMS[exam][0]}/maths-pyqs?chapter={B.ANY_SLUG[code]}">{E(name)}</a>' if d and code in B.ANY_SLUG else E(name)
 
@@ -291,7 +290,7 @@ def paper_page(p, allp, slug_of, free):
     elif ex == 'ISC': who = 'Every answer is worked out by us. CISCE does not print an answer key with the paper: this key has not been compared with an official one.'
     else: who = 'Every question was worked out again by us and compared with the official or published answer key. Where a key is clearly wrong, the page of that question says so.'
     prem = 'A PDF of the paper <b>with full solutions</b>, practice questions, DPPs and handouts are part of Premium.'
-    links = [] if jam else [f'<a href="/exams/{d}/maths-pyqs">{name} chapterwise questions (PYQs)</a>'] + ([f'<a href="/exams/{d}">{name}: Basic Info</a>'])
+    links = [f'<a href="/exams/{d}/maths-pyqs">{name} chapterwise questions (PYQs)</a>'] + ([f'<a href="/exams/{d}">{name}: Basic Info</a>'])
     links = [f'<a href="/{hub}">All {name} previous year papers (PYPs)</a>', '<a href="/maths-pyps">Previous year papers of every exam</a>'] + links
     crumbs, bc = B.exam_trail(name, hub.split('/')[1], ('Paperwise (PYPs)', hub), (p['when'], p['path']))
     body = f'''<section class="pg-hero"><div class="swrap"><nav class="pg-crumbs" aria-label="Breadcrumb">{crumbs}</nav><h1>{E(p["headl"])} {M} Question Paper</h1>
@@ -347,16 +346,16 @@ def exam_hub(ex, allp):
         ana += f'<h2 id="extremes">Toughest and easiest papers</h2><div class="pw-two"><div><h3>Toughest 5</h3><ol class="pw-list">{top5(sorted(ps, key=tough, reverse=True)[:5])}</ol></div><div><h3>Easiest 5</h3><ol class="pw-list">{top5(sorted(ps, key=tough)[:5])}</ol></div></div>'
     if split: ana = B.fold_h2(ana, False)   # the analysis under a long list is folded too
     same = '' if len(ps) < 2 else f' The label compares a paper with our {len(ps)} {E(name)} papers: the easiest fifth are Easy, the toughest fifth Very tough.'
-    e = next((x for x in B.ALL_EXAMS + [B.JAM] if x[2] == (sl or d)), None)
+    e = next((x for x in B.ALL_EXAMS if x[2] == (sl or d)), None)
     old = {'AIEEE': ' AIEEE became JEE Main in 2013.', 'IIT': ' IIT-JEE became JEE Advanced in 2013.'}.get(ex, '')
-    rel = [('maths-pyps', 'Papers of every exam')] + ([] if jam else [(f'exams/{d}/maths-pyqs', f'{name} chapterwise questions (PYQs)')]) + [(f'exams/{d}/marking-scheme', f'{name} marking scheme')] + ([] if jam else [(f'exams/{d}', f'{name}: Basic Info')])
+    rel = [('maths-pyps', 'Papers of every exam')] + ([(f'exams/{d}/maths-pyqs', f'{name} chapterwise questions (PYQs)')]) + [(f'exams/{d}/marking-scheme', f'{name} marking scheme')] + [(f'exams/{d}', f'{name}: Basic Info')]
     main = f'''{B.res_tabs(e, 'pp')}
 {f'''<div class="know"><div><b>Try the latest {E(name)} paper as a real test</b><span>With the clock, your score and full solutions at the end. No login needed.</span></div><a class="know-btn" href="/free-paper/{logo}">{B.BOOK}Start the free paper{B.ARROW}</a></div>'''}
 {tables}
 <p class="pg-fine">L1 easy, L2 medium, L3 hard: our level of every question. Toughness is the average level of a paper's questions, from 1 (all easy) to 3 (all hard).{same}</p>
 {ana}
 {B.related("/", *rel)}'''
-    if not jam: main += '\n' + B.cta(2, f'Practise {name} questions chapter-wise and take whole papers in exam format. Starting is free.', exam=e)
+    main += '\n' + B.cta(2, f'Practise {name} questions chapter-wise and take whole papers in exam format. Starting is free.', exam=e)
     path = f'exams/{d}/maths-pyps'; crumbs, bc = B.exam_trail(name, d, ('Paperwise (PYPs)', path))
     ld = [bc,
           {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': title, 'url': f'{B.SITE}/{path}', 'description': desc, 'inLanguage': B.LANG,

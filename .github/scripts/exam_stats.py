@@ -11,7 +11,8 @@ rows = json.load(open(root + '/qb/data/pyq.json', encoding='utf-8'))
 _ny = [r for r in rows if not re.fullmatch(r'\d{4}', str(r.get('year') or '').strip())]
 if _ny: print(f'warning: {len(_ny)} PYQ(s) without a year are left out of the counts, e.g. {[r.get("id") for r in _ny[:5]]}', file=sys.stderr)
 rows = [r for r in rows if r not in _ny]
-rows = [r for r in rows if r.get('exam') != 'IIT JAM']   # IIT JAM has its own syllabus (chapters JAM1 to JAM9): never in the public JEE / school counts
+import pg_syllabus
+every = rows; rows = [r for r in rows if r.get('exam') not in pg_syllabus.EXAMS]   # the exams after graduation have their own syllabus: an entry of their own, never in '_all' (the JEE / school counts)
 HAS_NP = os.path.exists(root + '/qb/data/nonpyq.json')   # without the practice file (a change of past papers only) the practice counts of the last run are kept
 nonpyq = json.load(open(root + '/qb/data/nonpyq.json', encoding='utf-8')) if HAS_NP else []
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'exam-stats.json')
@@ -42,7 +43,7 @@ def chap(cr, topic=lambda r: r.get('topic') or 'Other'):   # one chapter of one 
         'topics_lv': {t: dict(n=len(tr), **lv(tr)) for t in {topic(r) for r in cr} for tr in [[r for r in cr if topic(r) == t]]},
     }
 by = collections.defaultdict(list)
-for r in rows: by[r['exam']].append(r)
+for r in every: by[r['exam']].append(r)
 out = {}
 for exam, rs in by.items():
     years = [int(r['year']) for r in rs]

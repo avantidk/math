@@ -1206,6 +1206,7 @@ button.sh-ddb { cursor: default; } .an-go { display: flex; flex-wrap: wrap; gap:
 /* v1311: the two buttons of a DPP stand in one line on phones */
 @media(max-width:640px){.ln-dr .ln-bar{display:flex;flex-wrap:nowrap;width:100%;gap:8px}.ln-dpp .ln-dr .ln-btn{flex:1 1 auto;white-space:nowrap;gap:7px}}
 @media(max-width:359px){.ln-dpp .ln-dr .ln-btn{font-size:12.5px;padding:7px 5px;gap:4px}}
+.mega-h2 { margin-top: 14px !important; padding-top: 12px; border-top: 1px solid #e6ebf3; }   /* the exams after graduation (v1313) */
 /* ===== DARK, made by .github/scripts/dark_css.py: never edit below this line ===== */
 @media screen{
 html[data-theme="dark"] .site{background-color:#172137}
@@ -2053,6 +2054,7 @@ html[data-theme="dark"] .ln-ph h3 small{color:var(--c)}
 html[data-theme="dark"] .ln-cont .ln-lc>.ln-th{background-color:#151d31}
 html[data-theme="dark"] .ln-cont .ln-lc .ln-no{background-color:var(--c);color:#ffffff}
 html[data-theme="dark"] .ln-lc .ln-meta span{background-color:var(--k);color:#cfd8ed}
+html[data-theme="dark"] .mega-h2{border-top-color:#2f405b}
 html[data-theme="dark"]{color-scheme:dark;background:#0c1322}
 html[data-theme="dark"] body,html[data-theme="dark"] .site{background-color:#0c1322}
 html[data-theme="dark"] .pq-sheet,html[data-theme="dark"] .pq-a4{background:#fff;color:#111;color-scheme:light}

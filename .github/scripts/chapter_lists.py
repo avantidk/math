@@ -10,7 +10,7 @@ Run it after ANY change of questions, topics, levels or /q/ addresses (after bui
 import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_seo as B
-EX = {'JEE Main': 'jee-main', 'JEE Advanced': 'jee-advanced', 'IIT': 'iit-jee', 'AIEEE': 'aieee', 'KCET': 'kcet', 'NDA': 'nda', 'IAT': 'iat', 'CUET-UG': 'cuet-ug', 'CBSE': 'cbse', 'ISC': 'isc'}
+EX = {'JEE Main': 'jee-main', 'JEE Advanced': 'jee-advanced', 'IIT': 'iit-jee', 'AIEEE': 'aieee', 'KCET': 'kcet', 'NDA': 'nda', 'IAT': 'iat', 'CUET-UG': 'cuet-ug', 'CBSE': 'cbse', 'ISC': 'isc', **B.PGS.EXAMS}
 
 
 def qn(r): return int((re.match(r'\d+', str(r.get('qno'))) or [0])[0])
@@ -19,9 +19,9 @@ def newest_first(rs):   # newest paper first, a paper in its own order
 
 
 def exam_lists(man, grp):
-    rs = [r for f in sorted(os.listdir('bank/pyq')) if re.fullmatch(r'\d+M\d+\.json', f) for r in json.load(open('bank/pyq/' + f, encoding='utf-8'))]
+    rs = [r for f in sorted(os.listdir('bank/pyq')) if re.fullmatch(r'(\d+M|JAM)\d+\.json', f) for r in json.load(open('bank/pyq/' + f, encoding='utf-8'))]
     os.makedirs('exams/list', exist_ok=True); total = 0
-    for e in B.CH_EXAMS:
+    for e in B.Q_EXAMS:
         mine = [r for r in rs if EX[r['exam']] == B.rslug(e)]; newest_first(mine); book = B.book(e[0])['chapters']; tops, rows, rp = [], [], {}
         miss = [r['id'] for r in mine if r['id'] not in man]
         if miss: raise SystemExit(f'chapter_lists: {len(miss)} questions of {e[1]} have no /q/ page yet (run build_questions.py first): {miss[:5]}')

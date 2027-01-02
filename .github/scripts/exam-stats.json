@@ -19955,6 +19955,1230 @@
   "papers": 24,
   "questions": 559
  },
+ "IIT JAM": {
+  "by_chapter": {
+   "JAM1": 63,
+   "JAM2": 87,
+   "JAM3": 37,
+   "JAM4": 39,
+   "JAM5": 55,
+   "JAM6": 4,
+   "JAM7": 37,
+   "JAM8": 46,
+   "JAM9": 52
+  },
+  "by_level": {
+   "L1": 139,
+   "L2": 233,
+   "L3": 48
+  },
+  "by_year": {
+   "2020": 60,
+   "2021": 60,
+   "2022": 60,
+   "2023": 60,
+   "2024": 60,
+   "2025": 60,
+   "2026": 60
+  },
+  "by_year_lv": {
+   "2020": {
+    "L1": 20,
+    "L2": 38,
+    "L3": 2,
+    "n": 60
+   },
+   "2021": {
+    "L1": 20,
+    "L2": 35,
+    "L3": 5,
+    "n": 60
+   },
+   "2022": {
+    "L1": 20,
+    "L2": 35,
+    "L3": 5,
+    "n": 60
+   },
+   "2023": {
+    "L1": 20,
+    "L2": 37,
+    "L3": 3,
+    "n": 60
+   },
+   "2024": {
+    "L1": 20,
+    "L2": 34,
+    "L3": 6,
+    "n": 60
+   },
+   "2025": {
+    "L1": 19,
+    "L2": 28,
+    "L3": 13,
+    "n": 60
+   },
+   "2026": {
+    "L1": 20,
+    "L2": 26,
+    "L3": 14,
+    "n": 60
+   }
+  },
+  "chapters": {
+   "JAM1": {
+    "by_level": {
+     "L1": 24,
+     "L2": 36,
+     "L3": 3
+    },
+    "by_topic": {
+     "Bolzano-Weierstrass Theorem": 4,
+     "Bounded and Monotone Sequences": 5,
+     "Cauchy Sequences": 3,
+     "Comparison Test": 9,
+     "Convergence of Sequences": 17,
+     "Power Series: Radius and Interval of Convergence": 7,
+     "Ratio Test and Root Test": 3,
+     "Series of Real Numbers and Absolute Convergence": 11,
+     "Term-wise Differentiation and Integration of Power Series": 4
+    },
+    "by_year": {
+     "2020": 8,
+     "2021": 7,
+     "2022": 10,
+     "2023": 9,
+     "2024": 9,
+     "2025": 11,
+     "2026": 9
+    },
+    "by_year_lv": {
+     "2020": {
+      "L1": 3,
+      "L2": 5,
+      "L3": 0,
+      "n": 8
+     },
+     "2021": {
+      "L1": 3,
+      "L2": 4,
+      "L3": 0,
+      "n": 7
+     },
+     "2022": {
+      "L1": 5,
+      "L2": 5,
+      "L3": 0,
+      "n": 10
+     },
+     "2023": {
+      "L1": 4,
+      "L2": 5,
+      "L3": 0,
+      "n": 9
+     },
+     "2024": {
+      "L1": 1,
+      "L2": 6,
+      "L3": 2,
+      "n": 9
+     },
+     "2025": {
+      "L1": 3,
+      "L2": 8,
+      "L3": 0,
+      "n": 11
+     },
+     "2026": {
+      "L1": 5,
+      "L2": 3,
+      "L3": 1,
+      "n": 9
+     }
+    },
+    "questions": 63,
+    "topics_lv": {
+     "Bolzano-Weierstrass Theorem": {
+      "L1": 0,
+      "L2": 4,
+      "L3": 0,
+      "n": 4
+     },
+     "Bounded and Monotone Sequences": {
+      "L1": 1,
+      "L2": 3,
+      "L3": 1,
+      "n": 5
+     },
+     "Cauchy Sequences": {
+      "L1": 1,
+      "L2": 2,
+      "L3": 0,
+      "n": 3
+     },
+     "Comparison Test": {
+      "L1": 2,
+      "L2": 7,
+      "L3": 0,
+      "n": 9
+     },
+     "Convergence of Sequences": {
+      "L1": 12,
+      "L2": 5,
+      "L3": 0,
+      "n": 17
+     },
+     "Power Series: Radius and Interval of Convergence": {
+      "L1": 4,
+      "L2": 3,
+      "L3": 0,
+      "n": 7
+     },
+     "Ratio Test and Root Test": {
+      "L1": 0,
+      "L2": 3,
+      "L3": 0,
+      "n": 3
+     },
+     "Series of Real Numbers and Absolute Convergence": {
+      "L1": 3,
+      "L2": 7,
+      "L3": 1,
+      "n": 11
+     },
+     "Term-wise Differentiation and Integration of Power Series": {
+      "L1": 1,
+      "L2": 2,
+      "L3": 1,
+      "n": 4
+     }
+    }
+   },
+   "JAM2": {
+    "by_level": {
+     "L1": 24,
+     "L2": 50,
+     "L3": 13
+    },
+    "by_topic": {
+     "Continuity": 6,
+     "Differentiation": 10,
+     "Fundamental Theorem of Calculus": 7,
+     "Intermediate Value Property": 12,
+     "L'Hospital Rule": 2,
+     "Limit": 7,
+     "Maxima and Minima": 11,
+     "Riemann Integration and Properties of Definite Integrals": 14,
+     "Rolle's Theorem and Mean Value Theorem": 9,
+     "Taylor's Theorem and Taylor's Series": 9
+    },
+    "by_year": {
+     "2020": 12,
+     "2021": 18,
+     "2022": 13,
+     "2023": 12,
+     "2024": 10,
+     "2025": 10,
+     "2026": 12
+    },
+    "by_year_lv": {
+     "2020": {
+      "L1": 4,
+      "L2": 8,
+      "L3": 0,
+      "n": 12
+     },
+     "2021": {
+      "L1": 5,
+      "L2": 9,
+      "L3": 4,
+      "n": 18
+     },
+     "2022": {
+      "L1": 2,
+      "L2": 10,
+      "L3": 1,
+      "n": 13
+     },
+     "2023": {
+      "L1": 4,
+      "L2": 6,
+      "L3": 2,
+      "n": 12
+     },
+     "2024": {
+      "L1": 1,
+      "L2": 8,
+      "L3": 1,
+      "n": 10
+     },
+     "2025": {
+      "L1": 3,
+      "L2": 5,
+      "L3": 2,
+      "n": 10
+     },
+     "2026": {
+      "L1": 5,
+      "L2": 4,
+      "L3": 3,
+      "n": 12
+     }
+    },
+    "questions": 87,
+    "topics_lv": {
+     "Continuity": {
+      "L1": 3,
+      "L2": 3,
+      "L3": 0,
+      "n": 6
+     },
+     "Differentiation": {
+      "L1": 2,
+      "L2": 7,
+      "L3": 1,
+      "n": 10
+     },
+     "Fundamental Theorem of Calculus": {
+      "L1": 2,
+      "L2": 2,
+      "L3": 3,
+      "n": 7
+     },
+     "Intermediate Value Property": {
+      "L1": 3,
+      "L2": 8,
+      "L3": 1,
+      "n": 12
+     },
+     "L'Hospital Rule": {
+      "L1": 1,
+      "L2": 0,
+      "L3": 1,
+      "n": 2
+     },
+     "Limit": {
+      "L1": 4,
+      "L2": 2,
+      "L3": 1,
+      "n": 7
+     },
+     "Maxima and Minima": {
+      "L1": 3,
+      "L2": 7,
+      "L3": 1,
+      "n": 11
+     },
+     "Riemann Integration and Properties of Definite Integrals": {
+      "L1": 3,
+      "L2": 9,
+      "L3": 2,
+      "n": 14
+     },
+     "Rolle's Theorem and Mean Value Theorem": {
+      "L1": 3,
+      "L2": 4,
+      "L3": 2,
+      "n": 9
+     },
+     "Taylor's Theorem and Taylor's Series": {
+      "L1": 0,
+      "L2": 8,
+      "L3": 1,
+      "n": 9
+     }
+    }
+   },
+   "JAM3": {
+    "by_level": {
+     "L1": 11,
+     "L2": 19,
+     "L3": 7
+    },
+    "by_topic": {
+     "Continuity": 6,
+     "Limit": 4,
+     "Maxima and Minima": 8,
+     "Partial Derivatives": 12,
+     "Total Derivative": 7
+    },
+    "by_year": {
+     "2020": 9,
+     "2021": 3,
+     "2022": 6,
+     "2023": 7,
+     "2024": 3,
+     "2025": 4,
+     "2026": 5
+    },
+    "by_year_lv": {
+     "2020": {
+      "L1": 4,
+      "L2": 5,
+      "L3": 0,
+      "n": 9
+     },
+     "2021": {
+      "L1": 0,
+      "L2": 3,
+      "L3": 0,
+      "n": 3
+     },
+     "2022": {
+      "L1": 2,
+      "L2": 2,
+      "L3": 2,
+      "n": 6
+     },
+     "2023": {
+      "L1": 2,
+      "L2": 5,
+      "L3": 0,
+      "n": 7
+     },
+     "2024": {
+      "L1": 1,
+      "L2": 2,
+      "L3": 0,
+      "n": 3
+     },
+     "2025": {
+      "L1": 1,
+      "L2": 1,
+      "L3": 2,
+      "n": 4
+     },
+     "2026": {
+      "L1": 1,
+      "L2": 1,
+      "L3": 3,
+      "n": 5
+     }
+    },
+    "questions": 37,
+    "topics_lv": {
+     "Continuity": {
+      "L1": 2,
+      "L2": 2,
+      "L3": 2,
+      "n": 6
+     },
+     "Limit": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 2,
+      "n": 4
+     },
+     "Maxima and Minima": {
+      "L1": 0,
+      "L2": 8,
+      "L3": 0,
+      "n": 8
+     },
+     "Partial Derivatives": {
+      "L1": 5,
+      "L2": 5,
+      "L3": 2,
+      "n": 12
+     },
+     "Total Derivative": {
+      "L1": 4,
+      "L2": 2,
+      "L3": 1,
+      "n": 7
+     }
+    }
+   },
+   "JAM4": {
+    "by_level": {
+     "L1": 15,
+     "L2": 21,
+     "L3": 3
+    },
+    "by_topic": {
+     "Change of Order of Integration": 4,
+     "Double Integrals": 13,
+     "Surface Areas and Volumes using Double Integrals": 11,
+     "Triple Integrals": 5,
+     "Volumes using Triple Integrals": 6
+    },
+    "by_year": {
+     "2020": 8,
+     "2021": 5,
+     "2022": 3,
+     "2023": 6,
+     "2024": 6,
+     "2025": 5,
+     "2026": 6
+    },
+    "by_year_lv": {
+     "2020": {
+      "L1": 2,
+      "L2": 6,
+      "L3": 0,
+      "n": 8
+     },
+     "2021": {
+      "L1": 3,
+      "L2": 2,
+      "L3": 0,
+      "n": 5
+     },
+     "2022": {
+      "L1": 1,
+      "L2": 2,
+      "L3": 0,
+      "n": 3
+     },
+     "2023": {
+      "L1": 2,
+      "L2": 4,
+      "L3": 0,
+      "n": 6
+     },
+     "2024": {
+      "L1": 2,
+      "L2": 4,
+      "L3": 0,
+      "n": 6
+     },
+     "2025": {
+      "L1": 3,
+      "L2": 1,
+      "L3": 1,
+      "n": 5
+     },
+     "2026": {
+      "L1": 2,
+      "L2": 2,
+      "L3": 2,
+      "n": 6
+     }
+    },
+    "questions": 39,
+    "topics_lv": {
+     "Change of Order of Integration": {
+      "L1": 3,
+      "L2": 1,
+      "L3": 0,
+      "n": 4
+     },
+     "Double Integrals": {
+      "L1": 5,
+      "L2": 7,
+      "L3": 1,
+      "n": 13
+     },
+     "Surface Areas and Volumes using Double Integrals": {
+      "L1": 2,
+      "L2": 8,
+      "L3": 1,
+      "n": 11
+     },
+     "Triple Integrals": {
+      "L1": 3,
+      "L2": 2,
+      "L3": 0,
+      "n": 5
+     },
+     "Volumes using Triple Integrals": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 1,
+      "n": 6
+     }
+    }
+   },
+   "JAM5": {
+    "by_level": {
+     "L1": 23,
+     "L2": 28,
+     "L3": 4
+    },
+    "by_topic": {
+     "Bernoulli's Equation": 4,
+     "Cauchy-Euler Equation": 7,
+     "Exact Differential Equations and Integrating Factors": 15,
+     "Homogeneous Differential Equations": 5,
+     "Method of Separation of Variables": 5,
+     "Method of Variation of Parameters": 1,
+     "Orthogonal Trajectories": 6,
+     "Second Order Linear Equations with Constant Coefficients": 12
+    },
+    "by_year": {
+     "2020": 8,
+     "2021": 6,
+     "2022": 8,
+     "2023": 6,
+     "2024": 10,
+     "2025": 10,
+     "2026": 7
+    },
+    "by_year_lv": {
+     "2020": {
+      "L1": 3,
+      "L2": 5,
+      "L3": 0,
+      "n": 8
+     },
+     "2021": {
+      "L1": 3,
+      "L2": 3,
+      "L3": 0,
+      "n": 6
+     },
+     "2022": {
+      "L1": 4,
+      "L2": 3,
+      "L3": 1,
+      "n": 8
+     },
+     "2023": {
+      "L1": 2,
+      "L2": 4,
+      "L3": 0,
+      "n": 6
+     },
+     "2024": {
+      "L1": 6,
+      "L2": 3,
+      "L3": 1,
+      "n": 10
+     },
+     "2025": {
+      "L1": 3,
+      "L2": 6,
+      "L3": 1,
+      "n": 10
+     },
+     "2026": {
+      "L1": 2,
+      "L2": 4,
+      "L3": 1,
+      "n": 7
+     }
+    },
+    "questions": 55,
+    "topics_lv": {
+     "Bernoulli's Equation": {
+      "L1": 2,
+      "L2": 1,
+      "L3": 1,
+      "n": 4
+     },
+     "Cauchy-Euler Equation": {
+      "L1": 1,
+      "L2": 5,
+      "L3": 1,
+      "n": 7
+     },
+     "Exact Differential Equations and Integrating Factors": {
+      "L1": 7,
+      "L2": 8,
+      "L3": 0,
+      "n": 15
+     },
+     "Homogeneous Differential Equations": {
+      "L1": 3,
+      "L2": 2,
+      "L3": 0,
+      "n": 5
+     },
+     "Method of Separation of Variables": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 0,
+      "n": 5
+     },
+     "Method of Variation of Parameters": {
+      "L1": 1,
+      "L2": 0,
+      "L3": 0,
+      "n": 1
+     },
+     "Orthogonal Trajectories": {
+      "L1": 2,
+      "L2": 4,
+      "L3": 0,
+      "n": 6
+     },
+     "Second Order Linear Equations with Constant Coefficients": {
+      "L1": 5,
+      "L2": 5,
+      "L3": 2,
+      "n": 12
+     }
+    }
+   },
+   "JAM6": {
+    "by_level": {
+     "L1": 0,
+     "L2": 4,
+     "L3": 0
+    },
+    "by_topic": {
+     "Binomial Theorem": 3,
+     "Permutations and Combinations": 1
+    },
+    "by_year": {
+     "2024": 1,
+     "2026": 3
+    },
+    "by_year_lv": {
+     "2024": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "2026": {
+      "L1": 0,
+      "L2": 3,
+      "L3": 0,
+      "n": 3
+     }
+    },
+    "questions": 4,
+    "topics_lv": {
+     "Binomial Theorem": {
+      "L1": 0,
+      "L2": 3,
+      "L3": 0,
+      "n": 3
+     },
+     "Permutations and Combinations": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     }
+    }
+   },
+   "JAM7": {
+    "by_level": {
+     "L1": 9,
+     "L2": 21,
+     "L3": 7
+    },
+    "by_topic": {
+     "Determinant": 6,
+     "Eigenvalues and Eigenvectors": 15,
+     "Inverse of a Matrix": 4,
+     "Rank, Nullity and Rank-Nullity Theorem": 2,
+     "Systems of Linear Equations": 10
+    },
+    "by_year": {
+     "2020": 5,
+     "2021": 6,
+     "2022": 6,
+     "2023": 4,
+     "2024": 5,
+     "2025": 4,
+     "2026": 7
+    },
+    "by_year_lv": {
+     "2020": {
+      "L1": 0,
+      "L2": 5,
+      "L3": 0,
+      "n": 5
+     },
+     "2021": {
+      "L1": 1,
+      "L2": 4,
+      "L3": 1,
+      "n": 6
+     },
+     "2022": {
+      "L1": 1,
+      "L2": 5,
+      "L3": 0,
+      "n": 6
+     },
+     "2023": {
+      "L1": 1,
+      "L2": 3,
+      "L3": 0,
+      "n": 4
+     },
+     "2024": {
+      "L1": 3,
+      "L2": 1,
+      "L3": 1,
+      "n": 5
+     },
+     "2025": {
+      "L1": 1,
+      "L2": 0,
+      "L3": 3,
+      "n": 4
+     },
+     "2026": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 2,
+      "n": 7
+     }
+    },
+    "questions": 37,
+    "topics_lv": {
+     "Determinant": {
+      "L1": 1,
+      "L2": 3,
+      "L3": 2,
+      "n": 6
+     },
+     "Eigenvalues and Eigenvectors": {
+      "L1": 3,
+      "L2": 10,
+      "L3": 2,
+      "n": 15
+     },
+     "Inverse of a Matrix": {
+      "L1": 2,
+      "L2": 2,
+      "L3": 0,
+      "n": 4
+     },
+     "Rank, Nullity and Rank-Nullity Theorem": {
+      "L1": 1,
+      "L2": 1,
+      "L3": 0,
+      "n": 2
+     },
+     "Systems of Linear Equations": {
+      "L1": 2,
+      "L2": 5,
+      "L3": 3,
+      "n": 10
+     }
+    }
+   },
+   "JAM8": {
+    "by_level": {
+     "L1": 15,
+     "L2": 25,
+     "L3": 6
+    },
+    "by_topic": {
+     "Basis and Dimension": 18,
+     "Linear Independence of Vectors": 3,
+     "Linear Transformations": 9,
+     "Matrix Representation of a Linear Transformation": 3,
+     "Range Space and Null Space": 7,
+     "Rank-Nullity Theorem": 6
+    },
+    "by_year": {
+     "2020": 4,
+     "2021": 5,
+     "2022": 7,
+     "2023": 8,
+     "2024": 7,
+     "2025": 9,
+     "2026": 6
+    },
+    "by_year_lv": {
+     "2020": {
+      "L1": 2,
+      "L2": 1,
+      "L3": 1,
+      "n": 4
+     },
+     "2021": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 0,
+      "n": 5
+     },
+     "2022": {
+      "L1": 2,
+      "L2": 5,
+      "L3": 0,
+      "n": 7
+     },
+     "2023": {
+      "L1": 2,
+      "L2": 6,
+      "L3": 0,
+      "n": 8
+     },
+     "2024": {
+      "L1": 2,
+      "L2": 4,
+      "L3": 1,
+      "n": 7
+     },
+     "2025": {
+      "L1": 4,
+      "L2": 3,
+      "L3": 2,
+      "n": 9
+     },
+     "2026": {
+      "L1": 1,
+      "L2": 3,
+      "L3": 2,
+      "n": 6
+     }
+    },
+    "questions": 46,
+    "topics_lv": {
+     "Basis and Dimension": {
+      "L1": 7,
+      "L2": 8,
+      "L3": 3,
+      "n": 18
+     },
+     "Linear Independence of Vectors": {
+      "L1": 0,
+      "L2": 3,
+      "L3": 0,
+      "n": 3
+     },
+     "Linear Transformations": {
+      "L1": 3,
+      "L2": 5,
+      "L3": 1,
+      "n": 9
+     },
+     "Matrix Representation of a Linear Transformation": {
+      "L1": 2,
+      "L2": 1,
+      "L3": 0,
+      "n": 3
+     },
+     "Range Space and Null Space": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 2,
+      "n": 7
+     },
+     "Rank-Nullity Theorem": {
+      "L1": 1,
+      "L2": 5,
+      "L3": 0,
+      "n": 6
+     }
+    }
+   },
+   "JAM9": {
+    "by_level": {
+     "L1": 18,
+     "L2": 29,
+     "L3": 5
+    },
+    "by_topic": {
+     "Cyclic Groups": 8,
+     "Group Homomorphisms": 14,
+     "Groups: Abelian and Non-abelian": 6,
+     "Normal Subgroups and Quotient Groups": 6,
+     "Permutation Groups": 12,
+     "Subgroups and Lagrange's Theorem for Finite Groups": 6
+    },
+    "by_year": {
+     "2020": 6,
+     "2021": 10,
+     "2022": 7,
+     "2023": 8,
+     "2024": 9,
+     "2025": 7,
+     "2026": 5
+    },
+    "by_year_lv": {
+     "2020": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 1,
+      "n": 6
+     },
+     "2021": {
+      "L1": 3,
+      "L2": 7,
+      "L3": 0,
+      "n": 10
+     },
+     "2022": {
+      "L1": 3,
+      "L2": 3,
+      "L3": 1,
+      "n": 7
+     },
+     "2023": {
+      "L1": 3,
+      "L2": 4,
+      "L3": 1,
+      "n": 8
+     },
+     "2024": {
+      "L1": 4,
+      "L2": 5,
+      "L3": 0,
+      "n": 9
+     },
+     "2025": {
+      "L1": 1,
+      "L2": 4,
+      "L3": 2,
+      "n": 7
+     },
+     "2026": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 0,
+      "n": 5
+     }
+    },
+    "questions": 52,
+    "topics_lv": {
+     "Cyclic Groups": {
+      "L1": 4,
+      "L2": 4,
+      "L3": 0,
+      "n": 8
+     },
+     "Group Homomorphisms": {
+      "L1": 4,
+      "L2": 7,
+      "L3": 3,
+      "n": 14
+     },
+     "Groups: Abelian and Non-abelian": {
+      "L1": 3,
+      "L2": 3,
+      "L3": 0,
+      "n": 6
+     },
+     "Normal Subgroups and Quotient Groups": {
+      "L1": 1,
+      "L2": 5,
+      "L3": 0,
+      "n": 6
+     },
+     "Permutation Groups": {
+      "L1": 4,
+      "L2": 8,
+      "L3": 0,
+      "n": 12
+     },
+     "Subgroups and Lagrange's Theorem for Finite Groups": {
+      "L1": 2,
+      "L2": 2,
+      "L3": 2,
+      "n": 6
+     }
+    }
+   }
+  },
+  "first": 2020,
+  "last": 2026,
+  "paper_list": [
+   {
+    "L1": 20,
+    "L2": 26,
+    "L3": 14,
+    "chapters": 9,
+    "date": "2026-02-060",
+    "n": 60,
+    "paper": "15 Feb 2026 (Forenoon)",
+    "top": [
+     [
+      "JAM2",
+      12
+     ],
+     [
+      "JAM1",
+      9
+     ],
+     [
+      "JAM5",
+      7
+     ]
+    ],
+    "types": {
+     "MCQ": 30,
+     "MSQ": 10,
+     "Numerical": 20
+    },
+    "year": 2026
+   },
+   {
+    "L1": 19,
+    "L2": 28,
+    "L3": 13,
+    "chapters": 8,
+    "date": "2025-02-060",
+    "n": 60,
+    "paper": "2 Feb 2025 (Forenoon)",
+    "top": [
+     [
+      "JAM1",
+      11
+     ],
+     [
+      "JAM5",
+      10
+     ],
+     [
+      "JAM2",
+      10
+     ]
+    ],
+    "types": {
+     "MCQ": 30,
+     "MSQ": 10,
+     "Numerical": 20
+    },
+    "year": 2025
+   },
+   {
+    "L1": 20,
+    "L2": 34,
+    "L3": 6,
+    "chapters": 9,
+    "date": "2024-02-060",
+    "n": 60,
+    "paper": "11 Feb 2024 (Forenoon)",
+    "top": [
+     [
+      "JAM5",
+      10
+     ],
+     [
+      "JAM2",
+      10
+     ],
+     [
+      "JAM9",
+      9
+     ]
+    ],
+    "types": {
+     "MCQ": 30,
+     "MSQ": 10,
+     "Numerical": 20
+    },
+    "year": 2024
+   },
+   {
+    "L1": 20,
+    "L2": 37,
+    "L3": 3,
+    "chapters": 8,
+    "date": "2023-02-060",
+    "n": 60,
+    "paper": "12 Feb 2023 (Forenoon)",
+    "top": [
+     [
+      "JAM2",
+      12
+     ],
+     [
+      "JAM1",
+      9
+     ],
+     [
+      "JAM9",
+      8
+     ]
+    ],
+    "types": {
+     "MCQ": 30,
+     "MSQ": 10,
+     "Numerical": 20
+    },
+    "year": 2023
+   },
+   {
+    "L1": 20,
+    "L2": 35,
+    "L3": 5,
+    "chapters": 8,
+    "date": "2022-02-060",
+    "n": 60,
+    "paper": "13 Feb 2022 (Afternoon)",
+    "top": [
+     [
+      "JAM2",
+      13
+     ],
+     [
+      "JAM1",
+      10
+     ],
+     [
+      "JAM5",
+      8
+     ]
+    ],
+    "types": {
+     "MCQ": 30,
+     "MSQ": 10,
+     "Numerical": 20
+    },
+    "year": 2022
+   },
+   {
+    "L1": 20,
+    "L2": 35,
+    "L3": 5,
+    "chapters": 8,
+    "date": "2021-02-060",
+    "n": 60,
+    "paper": "14 Feb 2021 (Afternoon)",
+    "top": [
+     [
+      "JAM2",
+      18
+     ],
+     [
+      "JAM9",
+      10
+     ],
+     [
+      "JAM1",
+      7
+     ]
+    ],
+    "types": {
+     "MCQ": 30,
+     "MSQ": 10,
+     "Numerical": 20
+    },
+    "year": 2021
+   },
+   {
+    "L1": 20,
+    "L2": 38,
+    "L3": 2,
+    "chapters": 8,
+    "date": "2020-02-060",
+    "n": 60,
+    "paper": "9 Feb 2020 (Afternoon)",
+    "top": [
+     [
+      "JAM2",
+      12
+     ],
+     [
+      "JAM3",
+      9
+     ],
+     [
+      "JAM1",
+      8
+     ]
+    ],
+    "types": {
+     "MCQ": 30,
+     "MSQ": 10,
+     "Numerical": 20
+    },
+    "year": 2020
+   }
+  ],
+  "papers": 7,
+  "questions": 420
+ },
  "ISC": {
   "book": {
    "by_chapter": {

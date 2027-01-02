@@ -25,7 +25,7 @@ OOS = ('12M25', '12M26', '12M27', '12M28')
 
 # Linear Programming (12M25) has no /maths page (it left the JEE syllabus). In the board exams and CUET-UG, KCET, NDA, IAT it is a chapter of its own (owner, 26 Dec 2026):
 # such a question says "Linear Programming" and links to that exam's page of the chapter (/exams/<exam>/maths-pyqs?chapter=linear-programming-problem).
-LPP_EXAMS = {'JEE Main': 'jee-main', 'JEE Advanced': 'jee-advanced', 'IIT': 'iit-jee', 'AIEEE': 'aieee', 'CUET-UG': 'cuet', 'CBSE': 'cbse', 'ISC': 'isc', 'KCET': 'kcet', 'IAT': 'iat', 'NDA': 'nda'}
+LPP_EXAMS = {'JEE Main': 'jee-main', 'JEE Advanced': 'jee-advanced', 'IIT': 'iit-jee', 'AIEEE': 'aieee', 'CUET-UG': 'cuet', 'CBSE': 'cbse', 'ISC': 'isc', 'KCET': 'kcet', 'IAT': 'iat', 'NDA': 'nda', **B.PGS.EXAMS}
 # CUET-UG also asks Linear Programming and the four Applied Mathematics chapters, which have no /maths page: their CUET-UG questions get pages too (owner's order for CUET-UG SEO,
 # 26 Dec 2026), shown under the CUET-UG page of that chapter (/exams/cuet-ug/maths-pyqs?chapter=<chapter>)
 CUET_ONLY = ['12M25'] + [c for c, _, _ in B.APPLIED]
@@ -40,6 +40,7 @@ def own_book(r):
 
 
 def chapter_of(code):
+    if code in B.PGS.CH: return B.PGS.CH[code]
     if code in CUET_ONLY and code != '12M25': return {'code': code, 'no': re.sub(r'^\d+M', '', code), 'name': B.CH_NAME[code]}
     if code in OOS: return {'code': code, 'no': code[3:], 'name': B.CH_NAME[code]}
     no = int(re.sub(r'^\d+M', '', code))
@@ -419,6 +420,7 @@ def build(work, qid, man=None):
     ch_path = f"exams/cuet-ug/maths-pyqs?chapter={B.ANY_SLUG[r['chapter_code']]}" if cuet and r['chapter_code'] in CUET_ONLY else f"exams/{B.SLUG_OF.get(LPP_EXAMS.get(r.get('exam'), 'jee-main'), LPP_EXAMS.get(r.get('exam'), 'jee-main'))}/maths-pyqs?chapter={B.ANY_SLUG[c['code']]}" if c['code'] in OOS else f'maths/{B.slug(c)}'
     own = own_book(r)
     if own: c, ch_path, _ = own
+    pg = r['chapter_code'] in B.PGS.CH   # an exam after graduation: its chapters never stand among the maths chapters of the school exams
     is_pyq = bool(r.get('year'))
     exam_h, where = paper_label(r)
     ps = paper_short(r) if is_pyq else ''
@@ -477,7 +479,8 @@ def build(work, qid, man=None):
     canon_u = f"{B.SITE}/q/{make_slug(*canon)}/" if canon and canon[0] != qid else cu   # a copy points to the oldest copy's page
     pp = B.paper_path(r) if is_pyq else ''
     where_h = f'<a href="/{pp}">{E(paper_name(r))}</a>, Q{E(str(r["qno"]) + isc_part(qid))}' if pp else E(where)   # the paper's own page
-    crumbs = f'<a href="../../">Home</a> &rsaquo; <a href="/maths">Maths chapters</a> &rsaquo; <a href="/{ch_path}">{E(c["name"])}</a>'
+    up_n, up_u = (exam_h.rsplit(' ', 1)[0], f"exams/{LPP_EXAMS[r['exam']]}") if pg else ('Maths chapters', 'maths')
+    crumbs = f'<a href="../../">Home</a> &rsaquo; <a href="/{up_u}">{E(up_n)}</a> &rsaquo; <a href="/{ch_path}">{E(c["name"])}</a>'
     ex_dir = B.SLUG_OF.get(LPP_EXAMS.get(r.get('exam'), 'jee-main'), LPP_EXAMS.get(r.get('exam'), 'jee-main'))
     ex_row = next(x for x in B.ALL_EXAMS if x[2] == LPP_EXAMS.get(r.get('exam'), 'jee-main'))
     more = B.more_box(ex_row, c['code'], c['name'], topic, pp, store=r['chapter_code'], name=chapter_of(r['chapter_code'])['name'])   # six buttons (owner's order, 30 Dec 2026, v1291)
@@ -516,7 +519,7 @@ def build(work, qid, man=None):
 </main>{side}</div>'''
     ld = [{'@context': 'https://schema.org', '@type': 'WebPage', 'name': title, 'url': cu, 'description': desc, 'inLanguage': B.LANG, 'isPartOf': {'@type': 'WebSite', 'name': 'अंक-IT Mathematics Dashboard', 'url': B.SITE + '/'}},
           {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u} for i, (n, u) in enumerate(
-              [('Home', B.SITE + '/'), ('Maths chapters', B.SITE + '/maths'), (c['name'], f'{B.SITE}/{ch_path}'), (f'{exam_h} Q{r["qno"]}', cu)])]}]
+              [('Home', B.SITE + '/'), (up_n, f'{B.SITE}/{up_u}'), (c['name'], f'{B.SITE}/{ch_path}'), (f'{exam_h} Q{r["qno"]}', cu)])]}]
     out = lean_page(title, desc, canon_u, body, ld, not INDEX, widget=widget)
     B.write(f'q/{slug}/index.html', out, keep=True)
     print('wrote', f'q/{slug}/index.html', '|', title, '|', len(desc), 'char description', '| figures:', ', '.join(figs) or 'none')
@@ -688,7 +691,7 @@ if __name__ == '__main__':
         sitemap([], json.load(open('.github/scripts/q-manifest.json', encoding='utf-8'))); raise SystemExit
     work, ids = sys.argv[1], sys.argv[2:]
     full = bool(ids) and ids[0] == '--all'   # every chapter in one run; pages, manifest rows and figures no longer made are removed
-    if full: ids = [i for fn in sorted(os.listdir(os.path.join(work, 'pyq'))) if fn.endswith('.json') and re.match(r'^\d+M\d+$', fn[:-5]) and any(int(c['no']) == int(re.sub(r'^\d+M', '', fn[:-5])) for c in B.CH) for i in select_ids(work, fn[:-5])]
+    if full: ids = [i for fn in sorted(os.listdir(os.path.join(work, 'pyq'))) if fn.endswith('.json') and (fn[:-5] in B.PGS.CH or re.match(r'^\d+M\d+$', fn[:-5]) and any(int(c['no']) == int(re.sub(r'^\d+M', '', fn[:-5])) for c in B.CH)) for i in select_ids(work, fn[:-5])]
     elif ids and ids[0] == '--chapter': ids = select_ids(work, ids[1])
     man = load_manifest(); imp = importance(work)
     if full: ids += [i for c in OOS for i in select_ids(work, c)]
