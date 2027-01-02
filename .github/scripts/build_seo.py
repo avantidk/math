@@ -333,6 +333,8 @@ SHARE_FOOT = '<div class="sf-share"><span>Share अंक-IT</span><div class="s
 def exlogo(e, up, size=40):
     return f'<img class="exlogo" src="{up}img/exams/{e[2]}.webp?v={VER}" alt="{E(e[1])} exam logo" width="{size}" height="{size}" loading="lazy">'
 
+STUDY = re.findall(r"^  \['(\w)', '([^']*)', '([^']*)', '([^']*)', '([^']*)'\]", open('chrome.js', encoding='utf-8').read(), re.M)   # the cards of the Study menu: one list for the whole site
+assert len(STUDY) == 4
 MOON = '<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>'
 def header(depth, up=None):
     up = '../' * depth if up is None else up
@@ -357,12 +359,10 @@ def header(depth, up=None):
                  + '</div></div>')
     dash = f'<a class="sh-dash" href="{up}dashboard">{grid_ico}<span>Dashboard</span></a>'   # on the right, beside Login / the round profile icon (owner's order, 27 Dec 2026)
     # Study (owner's order, 1 Jan 2027): like Resources a button without a link
-    study_panel = ('<div class="sh-panel" role="menu"><div class="pn-in pn-res">'
-                   + ritem('learn', 'Learn (Tutorials)', 'Lecture-wise notes with DPPs, topic by topic', 'sy', '<path d="M12 6.5C10 5 7 4.5 3.5 4.5v13c3.5 0 6.5.5 8.5 2 2-1.5 5-2 8.5-2v-13c-3.5 0-6.5.5-8.5 2zM12 6.5v13"/>')
-                   + ritem('textbook-solutions', 'Textbook Solutions', 'NCERT and NCERT Exemplar, question by question', 'ms', '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4zM9 9h6M9 13h4"/>')
-                   + '</div></div>')
+    study_panel = ('<div class="sh-panel" role="menu"><div class="pn-in sm">' + ''.join(
+        f'<a role="menuitem" class="sm-a sm-{k}" href="{"/" + u[1:] if "#" in u else up + u[1:]}"><i class="sm-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="29" height="29" fill="none">{d}</svg></i><span><b>{E(n)}</b><small>{E(t)}</small></span></a>' for k, n, u, t, d in STUDY) + '</div></div>')
     nav = (dd('Exams', f'{up}exams/', exams_panel) + dd('Study', '', study_panel, 'rel study') + dd('Resources', '', res_panel, 'rel')
-           + f'<a href="{up}games/">Games</a><a href="/#plans">Plans</a><a href="/i-am-with-you">I am with you</a><a href="{up}contact/">Contact Us</a>')
+           + f'<a href="/#plans">Plans</a><a href="/i-am-with-you">I am with you</a><a href="{up}contact/">Contact Us</a>')
     theme = f'<button type="button" class="sh-theme" data-theme-btn aria-label="Dark mode" title="Dark mode">{svg(MOON, 20)}</button>'
     login = f'<a class="sb sb-pri when-out" data-login href="#login" rel="nofollow">Login</a>'
     user = (f'<div class="sh-user when-in"><div class="sh-pf"><a class="sh-av" data-av data-profile href="{up}dashboard#/profile" aria-label="Your account" aria-haspopup="true" aria-expanded="false">&nbsp;</a><div class="pfm" role="menu"></div></div></div>')

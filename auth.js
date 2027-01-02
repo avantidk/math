@@ -165,7 +165,7 @@ A.signInWithAvantiId = async function (avantiId, dob) {
   const { error } = await sb.auth.verifyOtp({ token_hash: body.token_hash, type: 'magiclink' });
   if (error) throw new Error('Sign-in failed: ' + error.message);
 };
-function rememberNext() { if (/^#(\/(t\/|(membership|care)$)|d\/handouts\/1[12]M\d+$)/.test(location.hash)) store.set(NEXT_KEY, location.hash); }
+function rememberNext() { if (/^#(\/(t\/|(membership|care)$)|d\/handouts(\/1[12]M\d+)?$)/.test(location.hash)) store.set(NEXT_KEY, location.hash); }
 
 /* ---------- login page ---------- */
 

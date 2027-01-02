@@ -663,9 +663,7 @@ html:not(.is-admin) .qb-sstat-link, html:not(.is-admin) #appFootLink, html:not(.
   html body .tb-sub { margin-top: 3px; font-size: 9px; letter-spacing: .12em; }
   html body .tb-sub::after { display: none; }
   html body .tb-menu { margin: 10px auto 12px !important; padding: 4px !important; }
-  html body .tb-menu { grid-template-columns: repeat(24, 1fr); }   /* 4 + 4: Learn is the sixth item, Games the seventh, the profile icon the eighth */
-  html body .tb-menu > :nth-child(1), html body .tb-menu > :nth-child(4) { grid-column: span 6; } html body .tb-menu > :nth-child(2) { grid-column: span 4; } html body .tb-menu > :nth-child(3) { grid-column: span 8; }
-  html body .tb-menu > :nth-child(n+5) { grid-column: span 6; } html body .tb-menu > a.tb { padding-inline: 2px; letter-spacing: -.01em; }
+  html body .tb-menu > :nth-child(n) { grid-column: span 2; }   /* 3 + 3: Study is the fifth item, the profile icon the sixth */
   html body .tb-menu .tb { padding: 9px 6px; }
   html body .tb-menu .tb-prof { justify-self: center; }
   html body .tb-pop { top: 52px; }
@@ -1394,9 +1392,39 @@ a, a:hover, a:focus, button, [role=button] { text-decoration: none !important; }
 html body .tb-menu .tb-dd { position: relative; } html body .tb-menu .tb-dd > summary { list-style: none; cursor: pointer; } .tb-dd > summary::-webkit-details-marker { display: none; }
 .tb-dd > summary::after { content: ""; display: inline-block; width: 6px; height: 6px; margin: 0 0 3px 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); }
 .tb-dd[open] > summary::after { transform: rotate(-135deg); margin-bottom: -1px; }
-.tb-pm { position: absolute; z-index: 70; top: calc(100% + 8px); left: 50%; transform: translateX(-50%); min-width: 190px; text-align: left; padding: 6px; border-radius: 12px; background: var(--panel, #fff); border: 1px solid var(--rule, #d5dcea); box-shadow: 0 16px 40px rgba(5, 12, 32, .3); }
-.tb-pm a { display: block; padding: 11px 14px; border-radius: 8px; font: 600 14.5px/1.3 var(--font-body, Inter, sans-serif); color: var(--ink, #13203f); text-decoration: none; white-space: nowrap; }
-.tb-pm a:hover, .tb-pm a:focus-visible { background: var(--accent-soft, #eef2fb); text-decoration: none; }
+.tb-pm { position: absolute; z-index: 70; top: calc(100% + 8px); left: 50%; margin-left: -274px; text-align: left; border-radius: 18px; background: var(--panel, #fff); border: 1px solid var(--rule, #d5dcea); box-shadow: 0 22px 50px rgba(5, 12, 32, .34); }
+.tb-pm::before { content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 12px; }   /* the mouse may cross the gap */
+.tb-pm.sm { font-family: var(--font-body, Inter, sans-serif); }
+@media (max-width: 1199px) { html body .tb-menu .tb-dd { position: static; } .tb-pm { left: auto; right: 0; margin: 0; } }
+@media (max-width: 350px) { html body .tb-logo { height: 32px; top: 13px; } }
+@media (max-width: 760px) { html body .tb-menu .tb-dd { position: static; } .tb-pm.sm { left: 0; right: 0; margin: 0; width: auto; } }
+@media (max-width: 420px) { .tb-pm.sm a.sm-a { flex-direction: column; align-items: flex-start; gap: 9px; } }
+/* STUDY MENU (owner's order, 2 Jan 2027, v1306): four cards with moving icons (STUDY in chrome.js); the same block stands in site.css and portal.css, change both. Each icon plays once when the menu opens and again under the mouse. */
+.sm { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 548px; padding: 10px; box-sizing: border-box; }
+.sm a.sm-a { display: flex; flex-direction: row; align-items: center; gap: 13px; padding: 13px 12px; border-radius: 14px; text-decoration: none; white-space: normal; animation: sm-in .32s both cubic-bezier(.2, .8, .3, 1); transition: transform .18s ease, box-shadow .18s ease; }
+.sm a.sm-a:nth-child(2) { animation-delay: .05s; } .sm a.sm-a:nth-child(3) { animation-delay: .1s; } .sm a.sm-a:nth-child(4) { animation-delay: .15s; }
+.sm a.sm-a:hover, .sm a.sm-a:focus-visible { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(12, 26, 61, .16); }
+.sm a.sm-l { background: #e9f0ff; } .sm a.sm-t { background: #e2f6ec; } .sm a.sm-h { background: #fff3d9; } .sm a.sm-g { background: #fbe8f6; }
+.sm-a > span { display: flex; flex-direction: column; gap: 2px; min-width: 0; } .sm a.sm-a b { font-size: 15px; line-height: 1.3; color: #0c1a3d; } .sm a.sm-a small { font-size: 13px; line-height: 1.35; font-weight: 400; color: #4b5a78; }
+.sm-ic { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; box-shadow: 0 5px 12px rgba(12, 26, 61, .22); transition: transform .25s cubic-bezier(.3, 1.6, .5, 1); } .sm-ic svg { display: block; overflow: visible; }
+.sm-a:hover .sm-ic, .sm-a:focus-visible .sm-ic { transform: scale(1.08) rotate(-4deg); }
+.sm-l .sm-ic { background: linear-gradient(135deg, #5b8cff, #2450c8); color: #2450c8; } .sm-t .sm-ic { background: linear-gradient(135deg, #2fc28b, #0b7a55); color: #0b7a55; } .sm-h .sm-ic { background: linear-gradient(135deg, #ffb938, #d97706); color: #b45f04; } .sm-g .sm-ic { background: linear-gradient(135deg, #f26fc4, #9d2fb8); color: #9d2fb8; }
+.sm-flip { transform-origin: 12px 12px; animation: sm-flip 1.3s .3s ease-in-out 1 both; }
+.sm-tick { stroke-dasharray: 14; animation: sm-draw 1.3s .35s ease-out 1 both; }
+.sm-ln { stroke-dasharray: 9; animation: sm-line 1.5s .35s linear 1 both; } .sm-ln2 { animation-name: sm-line2; } .sm-pen { animation: sm-pen 1.5s .35s linear 1 both; }
+.sm-pad { transform-origin: 12px 13px; animation: sm-pad 1s .4s ease-in-out 1 both; } .sm-b1, .sm-b2 { animation: sm-blink .6s .4s steps(1) 2 both; } .sm-b2 { animation-delay: .7s; }
+.sm-a:hover :is(.sm-flip, .sm-tick, .sm-ln, .sm-pen, .sm-pad, .sm-b1, .sm-b2), .sm-a:focus-visible :is(.sm-flip, .sm-tick, .sm-ln, .sm-pen, .sm-pad, .sm-b1, .sm-b2) { animation-iteration-count: infinite; }
+@keyframes sm-in { from { opacity: 0; transform: translateY(10px); } }
+@keyframes sm-flip { 0%, 15% { transform: scaleX(1); } 75%, 100% { transform: scaleX(-1); } }
+@keyframes sm-draw { 0%, 10% { stroke-dashoffset: 14; } 60%, 100% { stroke-dashoffset: 0; } }
+@keyframes sm-line { 0% { stroke-dashoffset: 9; } 40%, 100% { stroke-dashoffset: 0; } }
+@keyframes sm-line2 { 0%, 48% { stroke-dashoffset: 9; } 88%, 100% { stroke-dashoffset: 0; } }
+@keyframes sm-pen { 0% { transform: translate(-8px, -4px); } 40% { transform: translate(0, -4px); } 48% { transform: translate(-8px, 0); } 88%, 100% { transform: none; } }
+@keyframes sm-pad { 0%, 100% { transform: none; } 20% { transform: rotate(-11deg); } 45% { transform: rotate(10deg); } 70% { transform: rotate(-6deg); } }
+@keyframes sm-blink { 0% { opacity: 1; } 50% { opacity: .25; } 100% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .sm *, .sm a.sm-a { animation: none !important; transition: none !important; } }
+:root[data-theme="dark"] .sm a.sm-l { background: #17233f; } :root[data-theme="dark"] .sm a.sm-t { background: #13301f; } :root[data-theme="dark"] .sm a.sm-h { background: #33280f; } :root[data-theme="dark"] .sm a.sm-g { background: #34182e; }
+:root[data-theme="dark"] .sm a.sm-a b { color: #eef3ff; } :root[data-theme="dark"] .sm a.sm-a small { color: #b9c5de; }
 
 /* ---------- v1301: one learner account, admin tables, "I am with you" ---------- */
 .pf-new { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: #c8321f; color: #fff !important; font: 700 12px/1 var(--font-body); font-style: normal; }

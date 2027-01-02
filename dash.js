@@ -807,7 +807,7 @@ async function route() {
     if (pr[1] === 'qb') { location.replace(A().perm.isAdmin ? 'qbank#/qb' : 'dashboard'); return; }
     return viewPortalPage(hs, pr[1]);
   }
-  const navK = /^#d\/dpp/.test(hs) ? 'lib' : /^#d\/(pyq|ch\/pyq)/.test(hs) ? 'pyq' : /^#d\/handouts/.test(hs) ? 'ho' : 'dash'; document.querySelectorAll('.tb-menu .tb').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.k === navK)));
+  const navK = /^#d\/dpp/.test(hs) ? 'lib' : /^#d\/(pyq|ch\/pyq)/.test(hs) ? 'pyq' : /^#d\/handouts/.test(hs) ? 'study' : 'dash'; document.querySelectorAll('.tb-menu .tb').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.k === navK)));
   const parts = hs.replace(/^#d\/?/, '').split('/').filter(Boolean).map(x => { try { return decodeURIComponent(x); } catch (e) { return x; } });
   main(loadingBox('Loading your dashboard…'));
   try { await Promise.all([load(), loadMine(false)]); } catch (e) {

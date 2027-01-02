@@ -1,5 +1,5 @@
 /* The top bar and the footer of the two apps (/dashboard and /qbank) come from here, so they are always the same.
-   Menu: Dashboard, DPPs, PYPs, Tests/Exams, Handouts, Study (Learn, Textbook Solutions), Games (the public page /games). Question Bank lives in the profile menu (the round icon on the right). */
+   Menu: Dashboard, DPPs, PYPs, Tests/Exams, Study (Learn, Textbook Solutions, Handouts, Games). Question Bank lives in the profile menu (the round icon on the right). */
 (function () {
 'use strict';
 const { h } = window.AvantiUtil;
@@ -8,8 +8,16 @@ const ICON = {
   sun: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
   moon: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>'
 };
+/* the cards of the Study menu, here and on the public pages (build_seo.py reads them from this file): [letter, name, address, short line, icon] */
+const STUDY = [
+  ['l', 'Learn (Tutorials)', '/learn', 'Lectures with proofs and moving graphics', '<path fill="#fff" d="M11.5 6.6C9.6 5.3 6.8 4.8 3.4 4.8v12.6c3.4 0 6.2.5 8.1 1.8z"/><path fill="#fff" opacity=".72" d="M12.5 6.6c1.9-1.3 4.7-1.8 8.1-1.8v12.6c-3.4 0-6.2.5-8.1 1.8z"/><path class="sm-flip" fill="#dbe7ff" d="M12.3 6.6c1.9-1.3 4.7-1.8 8.1-1.8v12.6c-3.4 0-6.2.5-8.1 1.8z"/>'],
+  ['t', 'Textbook Solutions', '/textbook-solutions', 'NCERT and Exemplar, step by step', '<rect x="4.5" y="3" width="15" height="18" rx="2.6" fill="#fff"/><path d="M8 3v18" stroke="currentColor" stroke-width="1.5" opacity=".45"/><path class="sm-tick" d="M10.6 12.4l2.3 2.3 4.1-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'],
+  ['h', 'Handouts', '/dashboard#d/handouts', 'Handwritten revision notes', '<path d="M5 3.4h9.4L18.6 7.6V20.6H5z" fill="#fff"/><path d="M14.4 3.4v4.2h4.2" fill="none" stroke="currentColor" stroke-width="1.3" opacity=".5"/><path class="sm-ln" d="M7.6 11.4h8" stroke="currentColor" stroke-width="1.7"/><path class="sm-ln sm-ln2" d="M7.6 15.4h8" stroke="currentColor" stroke-width="1.7"/><g class="sm-pen"><path d="M15.6 15.4l.8-2.9 5-5 2.1 2.1-5 5z" fill="#3b2500" stroke="#fff" stroke-width=".8"/></g>'],
+  ['g', 'Games', '/games', 'Play maths with your class', '<g class="sm-pad"><path d="M7.3 6.6h9.4a5.2 5.2 0 0 1 5.2 5.6l-.4 3.6a2.8 2.8 0 0 1-5 1.2L15 15.2H9L7.5 17a2.8 2.8 0 0 1-5-1.2l-.4-3.6a5.2 5.2 0 0 1 5.2-5.6z" fill="#fff"/><path d="M8 9v4M6 11h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle class="sm-b1" cx="15.4" cy="12.2" r="1.25" fill="#e11d74"/><circle class="sm-b2" cx="18" cy="9.9" r="1.25" fill="#2563eb"/></g>']
+];
+const card = ([k, n, u, s, d]) => h('a', { class: 'sm-a sm-' + k, href: u.replace('/dashboard#', 'dashboard#'), html: '<i class="sm-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="29" height="29" fill="none">' + d + '</svg></i><span><b>' + n + '</b><small>' + s + '</small></span>' });
 /* [key, label, link]. Every item opens a dashboard page, on /dashboard and on /qbank alike; /qbank itself is only the Question Bank (profile menu). */
-const NAV = [['dash', 'Dashboard', 'dashboard#d/'], ['pyq', 'PYQs', 'dashboard#d/pyq'], ['lib', 'DPPs/Exercises', 'dashboard#d/dpp'], ['tests', 'Tests/Exams', 'dashboard#/modes'], ['ho', 'Handouts', 'dashboard#d/handouts'], ['study', 'Study', [['Learn (Tutorials)', '/learn'], ['Textbook Solutions', '/textbook-solutions']]], ['games', 'Games', '/games']];
+const NAV = [['dash', 'Dashboard', 'dashboard#d/'], ['pyq', 'PYQs', 'dashboard#d/pyq'], ['lib', 'DPPs/Exercises', 'dashboard#d/dpp'], ['tests', 'Tests/Exams', 'dashboard#/modes'], ['study', 'Study', STUDY]];
 /* the Guide and Question Bank overview buttons, in the top bar of both apps */
 const QB_ITEMS = [['heroov', 'Mathematics Bank: Question Counts'], ['overview', 'Chapter-wise Count'], ['syl', 'Syllabus Priority'], ['wchart', 'Chapter Weightage']];
 /* on /dashboard (dash = true) the chart button opens the public page /maths; the menu of four panels is only for the Question Bank (/qbank) */
@@ -24,12 +32,22 @@ const themeBtn = () => h('button', { type: 'button', class: 'tb-theme', id: 'the
 /* mode 'qbank': tab buttons handled by teacher.b870.js; mode 'dash': plain links. active = the key that is lit. */
 function nav(mode, active) {
   return h('nav', { class: 'tb-menu' }, NAV.map(([k, t, to]) => {
-    if (Array.isArray(to)) return h('details', { class: 'tb-dd', 'data-k': k }, h('summary', { class: 'tb', text: t }), h('div', { class: 'tb-pm' }, to.map(([n, u]) => h('a', { href: u, text: n }))));   /* Study: opens with a click, a tap or the keyboard */
+    if (Array.isArray(to)) return h('details', { class: 'tb-dd', 'data-k': k }, h('summary', { class: 'tb', 'data-k': k, text: t }), h('div', { class: 'tb-pm sm' }, to.map(card)));   /* Study: opens under the mouse, with a tap or the keyboard */
     return h('a', { class: 'tb', href: to, 'data-k': k, 'aria-pressed': String(k === active), text: t });
   }), h('div', { class: 'tb-prof', id: 'tbProfile' }));
 }
 /* light / dark switch for the dashboard (on /qbank teacher.b870.js does the same job) */
 function themeInit() {
+  const can = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  document.querySelectorAll('.tb-dd').forEach(d => {
+    let t = 0;
+    if (can) {   /* the menu follows the mouse, like the menus of the public pages; a click on the word changes nothing */
+      d.addEventListener('mouseenter', () => { clearTimeout(t); d.open = true; });
+      d.addEventListener('mouseleave', () => { clearTimeout(t); t = setTimeout(() => { d.open = false; }, 160); });
+      d.firstChild.addEventListener('click', e => { if (e.detail > 0) e.preventDefault(); });
+    }
+    d.lastChild.addEventListener('click', e => { if (e.target.closest('a')) d.open = false; });
+  });
   document.addEventListener('click', e => { document.querySelectorAll('.tb-dd[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; }); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.tb-dd[open]').forEach(d => { d.open = false; d.firstChild.focus(); }); });
   const now = () => { const a = document.documentElement.getAttribute('data-theme'); if (a === 'dark' || a === 'light') return a; try { return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; } catch (e) { return 'light'; } };
