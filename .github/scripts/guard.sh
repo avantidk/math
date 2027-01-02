@@ -167,6 +167,10 @@ for b in bad[:40]: print('GUARD:', b)
 raise SystemExit(1 if bad else 0)
 PY
 
+# Ad blockers hide everything whose class or id begins with "ad-" / "ads-" (2 Jan 2027: the tables of All Users were invisible for the owner)
+if grep -nE "(class|id)[\"']?[:=] *[\"'][^\"']*\bads?-[a-z]" *.js *.html games/*.js | grep -v "aria-" | cut -c1-160 | grep .; then echo "GUARD: a class or id begins with ad- : ad blockers hide it. Choose another name."; fail=1; fi
+if grep -nE "[.#]ads?-[a-z]" *.css games/*.css | cut -c1-120 | grep .; then echo "GUARD: a style name begins with ad- : ad blockers hide it."; fail=1; fi
+
 if [ "$fail" = 1 ]; then
   echo "Guard FAILED: this version is not published. See SETUP.md, section 'Protecting the live site'."
   exit 1

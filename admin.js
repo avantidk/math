@@ -20,7 +20,7 @@ window.AvantiAdmin = (() => {
       return l.sort((a, b) => { const p = val(c, a), r = val(c, b); if (p == null || p === '') return r == null || r === '' ? 0 : 1; if (r == null || r === '') return -1;
         return S.dir * (c.num ? p - r : c.date ? new Date(p) - new Date(r) : String(p).localeCompare(String(r), 'en', { numeric: true, sensitivity: 'base' })); });
     };
-    const ths = o.cols.map(c => h('th', { 'aria-sort': 'none' }, h('button', { type: 'button', class: 'ad-th', onclick: () => { if (S.by === c.k) S.dir = -S.dir; else { S.by = c.k; S.dir = c.num || c.date ? -1 : 1; } S.page = 0; draw(); } }, c.t, h('i', { 'aria-hidden': 'true' }))));
+    const ths = o.cols.map(c => h('th', { 'aria-sort': 'none' }, h('button', { type: 'button', class: 'um-th', onclick: () => { if (S.by === c.k) S.dir = -S.dir; else { S.by = c.k; S.dir = c.num || c.date ? -1 : 1; } S.page = 0; draw(); } }, c.t, h('i', { 'aria-hidden': 'true' }))));
     const draw = () => {
       const l = shown(), pages = Math.max(1, Math.ceil(l.length / PAGE)); S.page = Math.min(S.page, pages - 1);
       ths.forEach((t, i) => { const on = o.cols[i].k === S.by; t.setAttribute('aria-sort', on ? (S.dir > 0 ? 'ascending' : 'descending') : 'none'); t.querySelector('i').textContent = on ? (S.dir > 0 ? '▲' : '▼') : '↕'; });
@@ -32,8 +32,8 @@ window.AvantiAdmin = (() => {
     const fs = (o.filters || []).map(f => { const vals = [...new Set(list.map(x => String(f.get ? f.get(x) : x[f.k] || '')).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'en', { numeric: true })); if (vals.length < 2) return null;
       return h('select', { class: 'pt-in', 'aria-label': f.t, onchange: e => { S.f[f.k] = e.target.value; S.page = 0; draw(); } }, h('option', { value: '', text: f.t + ': all' }), vals.map(v => h('option', { value: v, text: f.name ? f.name(v) : v }))); });
     const excel = h('button', { type: 'button', class: 'btn', text: 'Export to Excel', onclick: async () => { excel.disabled = true; try { const l = shown(); await K.saveXlsx('ankit_' + o.name, o.cols.map(c => c.t), l.map(x => o.cols.map(c => { const v = val(c, x); return v == null || v === '' ? '' : c.num ? +v : c.date ? dt(v) : typeof v === 'number' ? v : String(v); }))); } catch (e) { K.toast(e.message); } excel.disabled = false; } });
-    const el = h('div', { class: 'ad-tab' }, h('div', { class: 'pt-frow' }, h('input', { type: 'search', class: 'pt-in pt-search', placeholder: 'Search in this table', 'aria-label': 'Search in this table', oninput: e => { S.q = e.target.value.trim(); S.page = 0; draw(); } }), fs, excel), count,
-      h('div', { class: 'pt-tw' }, h('table', { class: 'pt-t ad-t' }, h('thead', {}, h('tr', {}, ths, o.act ? h('th', {}) : null)), tbody)), nav);
+    const el = h('div', { class: 'um-tab' }, h('div', { class: 'pt-frow' }, h('input', { type: 'search', class: 'pt-in pt-search', placeholder: 'Search in this table', 'aria-label': 'Search in this table', oninput: e => { S.q = e.target.value.trim(); S.page = 0; draw(); } }), fs, excel), count,
+      h('div', { class: 'pt-tw' }, h('table', { class: 'pt-t um-t' }, h('thead', {}, h('tr', {}, ths, o.act ? h('th', {}) : null)), tbody)), nav);
     draw(); return el;
   }
 
@@ -57,7 +57,7 @@ window.AvantiAdmin = (() => {
   async function users(tab) {
     tab = TABS[tab] ? tab : 'accounts';
     const { h } = K, T = TABS[tab], list = await K.fresh(tab === 'accounts' ? everybody() : rows(tab));
-    const tabs = h('div', { class: 'ad-tabs', role: 'tablist' }, Object.keys(TABS).map(k => h('a', { role: 'tab', 'aria-selected': String(k === tab), href: '#/users/' + k, text: TABS[k].t })));
+    const tabs = h('div', { class: 'um-tabs', role: 'tablist' }, Object.keys(TABS).map(k => h('a', { role: 'tab', 'aria-selected': String(k === tab), href: '#/users/' + k, text: TABS[k].t })));
     const acc = tab === 'accounts' ? h('div', { class: 'pt-stats pt-stats-c' }, K.stat('All people', list.length), K.stat('Have signed in', list.filter(x => x.id).length), K.stat('Not signed in yet', list.filter(x => !x.id).length), K.stat('Free week', list.filter(x => x.plan === 'trial').length), K.stat('Premium', list.filter(x => x.plan === 'premium').length), K.stat('Paid by themselves', list.filter(x => +x.paid > 0).length), K.stat('Seen in the last 7 days', list.filter(x => x.last_seen && Date.now() - new Date(x.last_seen) < 7 * 864e5).length)) : null;
     K.show(K.head('All Users', 'Everything about all accounts. Only you can open this page.'), tabs, acc,
       K.card(tab === 'avanti' ? avantiTools() : null, T.note ? h('p', { class: 'pt-hint', text: T.note }) : null, table(list.slice(), { name: tab, cols: T.cols(), filters: T.filters, sort: T.sort, open: T.open })));
@@ -81,8 +81,8 @@ window.AvantiAdmin = (() => {
         if (await K.confirmBox('Add ' + out.length + ' students?', 'They can sign in with their Avanti ID and date of birth and have Premium free.', 'Add')) await add(out);
       } catch (x) { msg.replaceChildren(h('p', { class: 'pt-msg bad', text: x.message })); } } });
     const sample = () => K.saveXlsx('avanti_students', ['Avanti ID', 'Date of birth', 'Full name', 'School', 'Class'], [['1234567890', '15-08-2009', 'Asha Kumari', 'JNV Example', '11']]).catch(x => K.toast(x.message));
-    const locked = h('div'); K.rpc('admin_locked_avanti').then(l => { if (!l || !l.length) return; locked.replaceChildren(h('h3', { text: 'Blocked after too many wrong tries' }), h('ul', { class: 'ad-lock' }, l.map(x => { const id = x.avanti_id || x; return h('li', {}, h('span', { text: id + (x.full_name ? ' · ' + x.full_name : '') }), h('button', { type: 'button', class: 'btn', text: 'Unblock', onclick: async () => { try { await K.rpc('admin_unlock_avanti', { p_id: id }); K.toast('Unblocked.'); users('avanti'); } catch (e) { K.toast(e.message); } } })); }))); }).catch(() => {});
-    return h('details', { class: 'ad-add' }, h('summary', { text: 'Add Avanti students' }), h('p', { class: 'pt-hint', text: 'They sign in with ID and date of birth and have Premium free.' }),
+    const locked = h('div'); K.rpc('admin_locked_avanti').then(l => { if (!l || !l.length) return; locked.replaceChildren(h('h3', { text: 'Blocked after too many wrong tries' }), h('ul', { class: 'um-lock' }, l.map(x => { const id = x.avanti_id || x; return h('li', {}, h('span', { text: id + (x.full_name ? ' · ' + x.full_name : '') }), h('button', { type: 'button', class: 'btn', text: 'Unblock', onclick: async () => { try { await K.rpc('admin_unlock_avanti', { p_id: id }); K.toast('Unblocked.'); users('avanti'); } catch (e) { K.toast(e.message); } } })); }))); }).catch(() => {});
+    return h('details', { class: 'um-add' }, h('summary', { text: 'Add Avanti students' }), h('p', { class: 'pt-hint', text: 'They sign in with ID and date of birth and have Premium free.' }),
       h('form', { class: 'pt-frow', onsubmit: e => { e.preventDefault(); add([Object.fromEntries(F.map(([k, i]) => [k, i.value.trim()]))]); } }, F.map(x => x[1]), h('button', { type: 'submit', class: 'btn pri', text: 'Add' })),
       h('div', { class: 'pt-actions' }, h('button', { type: 'button', class: 'btn', text: 'Add from an Excel file', onclick: () => file.click() }), file, h('button', { type: 'button', class: 'btn', text: 'Sample file', onclick: sample })), msg, locked);
   }
@@ -97,7 +97,7 @@ window.AvantiAdmin = (() => {
     const save = h('button', { type: 'button', class: 'btn pri', text: 'Save plan', onclick: async () => { save.disabled = true; try { await K.rpc('admin_set_plan', { p_user: x.id, p_plan: sel.value, p_until: sel.value === 'premium' ? until.value : null }); delete cache.accounts; K.toast('Saved.'); const r = (await rows('accounts')).find(y => y.id === x.id); await person(r || x); } catch (e) { K.toast(e.message); save.disabled = false; } } });
     const kv = [['Phone', x.mobile], ['Mail', MAIL(x)], ['What they do', x.occupation], ['School / College', x.institute], ['Class', x.class], ['Joined', dd(x.registered_at)], ['Last seen', dt(x.last_seen)], ['Practised questions', x.practice], ['Downloads', x.downloads], ['Games', x.games], ['Paid', x.paid ? 'Rs. ' + K.num(x.paid, 0) : '']];
     K.show(h('div', { class: 'pt-rep-top' }, h('a', { class: 'pt-back', href: '#/users', text: '‹ All Users', onclick: e => { e.preventDefault(); if (location.hash === '#/users' || location.hash === '#/users/accounts') users('accounts'); else location.hash = '#/users'; } }), K.head(x.full_name || MAIL(x), 'Plan: ' + (PLAN[x.plan] || x.plan) + (x.plan_until ? ' until ' + dd(x.plan_until) : ''), l.length ? shareBtn(x, true) : null)),
-      h('div', { class: 'pt-grid2' }, K.card(h('h2', { text: 'Details' }), h('dl', { class: 'ad-kv' }, kv.flatMap(([a, b]) => [h('dt', { text: a }), h('dd', { text: b == null || b === '' ? '—' : String(b) })]))),
+      h('div', { class: 'pt-grid2' }, K.card(h('h2', { text: 'Details' }), h('dl', { class: 'um-kv' }, kv.flatMap(([a, b]) => [h('dt', { text: a }), h('dd', { text: b == null || b === '' ? '—' : String(b) })]))),
         x.plan === 'staff' ? K.card(h('h2', { text: 'Plan' }), h('p', { class: 'pt-hint', text: 'Avanti staff: Premium is included.' })) : K.card(h('h2', { text: 'Give or end Premium' }), sel, until, h('div', { class: 'pt-actions' }, save))),
       K.card(h('h2', { text: 'Tests' }), tests(l)));
   }
