@@ -832,3 +832,14 @@ html:not(.pt-printing) .pt-tw.pt-tw-more { -webkit-mask-image: linear-gradient(t
 }
 /* a small graph inside an option (CBSE linear programming) */
 .opt-fig { display: block; width: 230px; max-width: 100%; height: auto; margin: 6px 0 2px; border-radius: 6px; background: #fff; }
+
+/* v1308 (owner's order, 2 Jan 2027): "Only PYQs" and "Only Non-PYQs" have no PYQ / practice slider; the filters stand in equal columns with their names, then the toughness and what the sheet shows side by side */
+.dmk-one .fld:has(#mixSl) { display: none; }
+.dmk.dmk-one #viewLib > .rail:first-child .card { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 16px 14px; padding: 18px 20px; align-items: end !important; }
+.dmk-one #viewLib .card > .fld:has(.msel) { grid-column: span 4; align-self: end; } .dmk-one #viewLib .card:has(#fldYear[hidden]) > .fld:has(.msel) { grid-column: span 5; }
+.dmk.dmk-one .fld:has(.msel) > .lbl { display: block; margin: 0 0 6px 2px; font: 600 13px/1.3 var(--font-body); color: var(--muted); text-transform: none; letter-spacing: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dmk-one .msel { width: 100%; } .dmk.dmk-one .mbtn { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-width: 0; max-width: none; min-height: 46px; border-radius: 12px; text-align: left; } .dmk-one .mbtn .mt { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dmk-one #viewLib .card > .fld:has(#toughSl) { grid-column: span 12; align-self: stretch !important; padding: 14px 18px; } .dmk.dmk-one .tglrow { order: 3; grid-column: span 8; align-self: stretch !important; flex-direction: column; flex-wrap: nowrap; align-items: stretch; justify-content: center; gap: 12px; padding: 14px 18px; border-radius: 14px; background: var(--accent-soft); box-sizing: border-box; }
+.dmk-one .tglrow .tgl { margin: 0; }
+@media (max-width: 1250px) { .dmk-one #viewLib .card > .fld:has(.msel), .dmk-one #viewLib .card:has(#fldYear[hidden]) > .fld:has(.msel) { grid-column: span 10; } .dmk-one #viewLib .card:not(:has(#fldYear[hidden])) > .fld:has(#libCh) { grid-column: 1 / -1; } }
+@media (max-width: 700px) { .dmk.dmk-one #viewLib > .rail:first-child .card { padding: 14px; gap: 12px; } .dmk-one #viewLib .card > .fld:not([hidden]), .dmk-one #viewLib .card:has(#fldYear[hidden]) > .fld:has(.msel), .dmk.dmk-one .tglrow { grid-column: 1 / -1 !important; } }

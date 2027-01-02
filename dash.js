@@ -325,11 +325,12 @@ async function viewDppMaker(preset) {
     try { await window.AvantiPortal.saved(); } catch (e) { const v = document.getElementById('viewPortal'); if (v) v.textContent = e.message || 'The saved sheets did not load.'; }
     return;
   }
-  const host = h('div', { class: 'dmk' }), tok = NAV;
-  main(h('div', { class: 'd-head' }, crumb('DPPs/Exercises', 'Mix DPP Maker'), h('h2', { text: NAMES[preset] }), h('p', { text: 'Choose chapters, subtopics and sources, then set the toughness. Your sheet is made below: download it as a PDF or print it.' })), tabs,
+  const host = h('div', { class: 'dmk' + (preset ? ' dmk-one' : '') }), tok = NAV;
+  main(h('div', { class: 'd-head' }, crumb('DPPs/Exercises', 'Mix DPP Maker'), h('h2', { text: NAMES[preset] }), h('p', { text: (preset === 'pyq' ? 'Only previous year questions. ' : preset === 'np' ? 'Only practice questions of the books. ' : '') + 'Choose chapters, subtopics and sources, then set the toughness. Your sheet is made below: download it as a PDF or print it.' })), tabs,
     h('div', { class: 'dmk-note', role: 'note' }, h('span', { class: 'dmk-note-ic', html: svg('<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4"/>') }), h('div', {}, h('b', { text: 'Your DPP is 2 pages (A4 size)' }), h('small', { text: 'The maker fits as many questions as will go on 2 A4 pages, at a readable 11 to 12 pt, in topic order. A short list stays on 1 page. Every question shows its level (L1, L2 or L3).' }))), loadingBox('Loading the question bank…'));
   try {
     const t = await realTE(true); if (tok !== NAV) return;
+    host.style.display = 'none'; MAIN.append(host);   /* in the page BEFORE the builder draws: it finds its filters with document.querySelector (until v1307 "only PYQs" was skipped) */
     await t.mountMaker(host, preset === 'pyq' ? 'P' : preset === 'np' ? 'N' : ''); if (tok !== NAV) return;
     const P = window.AvantiPortal;
     const ic = { docx: P.icons.docx, pdf: P.icons.pdf, pptx: P.icons.pptx };
@@ -342,7 +343,7 @@ async function viewDppMaker(preset) {
       const cb = h('input', { type: 'checkbox', role: 'switch', checked: inc.getAttribute('aria-pressed') === 'true', onchange: e => (e.target.checked ? inc : exc).click() });
       row.append(h('label', { class: 'pick1 tgl tgl-hl dmk-oos', title: tip }, cb, h('span', { class: 'tgl-track', 'aria-hidden': 'true' }), h('span', { text: 'Out-of-syllabus questions' })));
     }
-    const ld = MAIN.querySelector('.pt-state'); if (ld) ld.replaceWith(host); else MAIN.append(host);
+    const ld = MAIN.querySelector('.pt-state'); if (ld) ld.remove(); host.style.display = '';
     if (preset !== 'pyq') host.querySelectorAll('.statbar').forEach(b => { const o = host.querySelector('.np-left'); if (!o && b.querySelector('#libMsg')) b.after(window.AvantiPortal.npNote()); });
     setTimeout(() => window.dispatchEvent(new Event('resize')), 80);
   } catch (e) { if (tok === NAV) MAIN.append(h('div', { class: 'pt-state' }, h('p', { class: 'pt-st-t', text: 'The maker did not load' }), h('p', { text: (e && e.message) || 'Check your connection and try again.' }), h('button', { type: 'button', class: 'btn', text: 'Try again', onclick: () => route() }))); }

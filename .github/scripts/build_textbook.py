@@ -79,15 +79,19 @@ def build(B):
     import build_learn; BL = build_learn.BOARD; sec = ''; total = 0
     for key, name, what, _ in BOOKS:
         for cl, n in ((12, 13), (11, 14)):
-            li = ''
+            li = ''; here = 0
             for i in range(1, n + 1):
                 code = f'{cl}N{i}'; nm = BS.NAME[code]; done = os.path.exists(f'{HERE}/textbook/{key}-{code}.txt')
-                if done: u, k = chapter(B, key, name, code, cl, i, nm, (lambda n, c=code: BL.get((c, n))) if (code, 1) in BL else None); urls.append(u); total += k
+                if done: u, k = chapter(B, key, name, code, cl, i, nm, (lambda n, c=code: BL.get((c, n))) if (code, 1) in BL else None); urls.append(u); total += k; here += 1
                 a = f'<span class="ln-no">{i}</span><span class="ln-cn"><b>{B.E(nm)}</b><small>{f"{k} examples and questions solved" if done else "Coming later"}</small></span>'
                 li += f'<li><a href="/{u}">{a}<em>Open</em></a></li>' if done else f'<li><div class="off">{a}</div></li>'
-            sec += B.an_sec(f'{key}-class-{cl}', f'{name} Class {cl}', what + '.', f'<ol class="ln-chs">{li}</ol>')
+            sec += B.fold(f'{key}-class-{cl}', f'<span class="ln-no">{cl}</span><span class="tb-bk">{name} Class {cl}<small>{n} chapters, {f"{here} ready" if here else "coming later"}<i>. {what}.</i></small></span>', f'<ol class="ln-chs">{li}</ol>', cls='tb-book')
+    # owner's order, 2 Jan 2027: all books on one screen, closed; a click opens the chapters. Beside them: share and the Learn pages.
+    done_ = lambda d: [(f'{d}/{x[:-5]}', B.E(open(f'{HERE}/../../learn/{d}/{x}', encoding='utf-8').read().split('<h1>')[1].split('</h1>')[0].split(':')[0])) for x in sorted(os.listdir(f'{HERE}/../../learn/{d}'), key=lambda x: x[:-5]) if x.endswith('.html')]
+    lk = ''.join(f'<h3><a href="/learn/{h}">{t}</a></h3><ul>' + ''.join(f'<li><a href="/learn/{u}">{x}</a></li>' for u, x in done_(d)) + '</ul>' for t, h, d in (('JEE Main and Advanced', 'jee-main', 'jee'), ('CBSE and NCERT exams', 'ncert', 'ncert'), ('ISC', 'isc', 'isc')))
+    side = f'<aside class="pg-side pq-side tb-side" aria-label="Sidebar"><div class="side-box side-share"><h2 class="side-title">Share this page</h2><div class="share" data-share></div></div><div class="side-box"><h2 class="side-title">Learn (Tutorials)</h2><p>Full class notes with solved examples and DPPs.</p>{lk}<a class="side-more" href="/learn">All chapters of Learn &rarr;</a></div></aside>'
     body = B.band(crumbs, 'Textbook Solutions', 'NCERT and NCERT Exemplar maths, question by question in the numbering of the book. Our own solutions, with every step.', ((total, 'questions solved'), (len(BOOKS), 'books'), ('Free', 'no login needed')))
-    body += f'<div class="swrap"><main id="main" class="pg-main">{sec}</main></div>'
+    body += f'<div class="swrap tb-hub"><main id="main" class="pg-main">{sec}</main>{side}</div>'
     B.write('textbook-solutions.html', B.page(B.pick_title('NCERT and Exemplar Maths Solutions, Class 11 and 12', 'NCERT and Exemplar Maths Solutions', 'NCERT Maths Solutions'), desc, f'{B.SITE}/textbook-solutions', body, 0, [ld], up='/', wide=True))
     return urls
 
