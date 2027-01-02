@@ -149,7 +149,7 @@
       } }));
     var dialog = h('div', { class: 'lm-dialog' },
       h('button', { type: 'button', class: 'lm-x', 'aria-label': 'Close', text: '×', onclick: close }),
-      h('img', { class: 'lm-logo', src: base + 'img/ankit-logo-light.png?v=1311', alt: 'अंक-IT Mathematics', width: 220, height: 81 }),
+      h('img', { class: 'lm-logo', src: base + 'img/ankit-logo-light.png?v=1312', alt: 'अंक-IT Mathematics', width: 220, height: 81 }),
       h('h2', { id: 'lmTitle', text: 'Log in or sign up' }),
       h('p', { class: 'lm-sub', text: 'One account for everybody, free of charge. New here? Continue with Google' + (DISCORD_ON ? ', Discord' : '') + (TELEGRAM_BOT_ID ? ' or Telegram' : '') + ' and your account is created for you.' }),
       /* what is free, what Premium gives and the free week (owner's order, 1 Jan 2027) */

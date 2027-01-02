@@ -731,7 +731,8 @@ DATES = {'jee-main': {
 NEXT_DATE = {'jee-main': ('2027-01-20', 'JEE Main 2027 · Session 1', 'Wednesday, 20 January 2027'),
              'jee-advanced': ('2027-05-23', 'JEE Advanced 2027', 'Sunday, 23 May 2027'),
              'nda': ('2027-04-11', 'NDA & NA (I) 2027', 'Sunday, 11 April 2027'),
-             'kcet': ('2027-04-16', 'KCET 2027', 'Friday, 16 April 2027')}   # exam day (Indian time)
+             'kcet': ('2027-04-16', 'KCET 2027', 'Friday, 16 April 2027'),
+             'iat': ('2027-06-06', 'IAT 2027', 'Sunday, 6 June 2027')}   # exam day (Indian time)
 BULLETIN = {'jee-main': ('NTA JEE Main', 'https://jeemain.nta.nic.in/'), 'jee-advanced': ('JEE Advanced', 'https://jeeadv.ac.in/'),
             'kcet': ('Karnataka Examinations Authority', 'https://cetonline.karnataka.gov.in/kea/'), 'nda': ('UPSC', 'https://upsc.gov.in/'),
             'iat': ('IISER admissions', 'https://iiseradmission.in/'), 'cuet': ('NTA CUET-UG', 'https://cuet.nta.nic.in/')}
