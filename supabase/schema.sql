@@ -1489,7 +1489,7 @@ begin
     'personal', (select count(*) from public.attempts a where a.user_id = me.id and a.status = 'submitted'),
     'others', case when v_ad then (select count(*) from public.attempts a where a.user_id <> me.id and a.status = 'submitted') end,
     'users', case when v_ad then (select count(*) from public.profiles) end,
-    'care', case when v_ad then (select count(*) from public.care_threads c where c.last_from = 'learner')
+    'care', case when v_ad then (select count(*) from public.care_threads c where c.last_from = 'learner') + (select count(*) from public.care_guests g where g.last_from = 'learner')
                  else (select count(*) from public.care_threads c where c.user_id = me.id and c.last_from = 'admin' and (c.seen_at is null or c.seen_at < c.last_at)) end);
 end $$;
 
@@ -2345,6 +2345,23 @@ alter table public.care_threads enable row level security;
 alter table public.care_messages enable row level security;
 revoke all on public.care_threads, public.care_messages from anon, authenticated;   -- only through the functions below
 
+-- Guests (owner's order, 2 Jan 2027): a visitor without an account writes once in a pop-up and leaves a mail address or a mobile number; the admin answers there.
+create table if not exists public.care_guests (
+  id         uuid primary key default gen_random_uuid(),
+  name       text not null check (char_length(name) between 1 and 80),
+  email      text check (char_length(email) <= 120),
+  mobile     text check (char_length(mobile) <= 20),
+  topic      text not null check (topic in ('studies', 'stress', 'low', 'family', 'career', 'other')),
+  body       text not null check (char_length(body) between 1 and 5000),
+  care       boolean not null default false,
+  last_from  text not null default 'learner' check (last_from in ('learner', 'admin', 'closed')),
+  net        text,   -- a fingerprint of the network, only for the limit; emptied after a day
+  created_at timestamptz not null default now()
+);
+create index if not exists care_guests_time on public.care_guests (created_at desc);
+alter table public.care_guests enable row level security;
+revoke all on public.care_guests from anon, authenticated;
+
 -- English, Hindi and Hinglish words of hopelessness or self-harm. Wide on purpose: a false alarm only shows the helplines.
 -- The same list is in care.js (to show the helplines at once): change both together.
 create or replace function public.care_words(p text) returns boolean
@@ -2388,10 +2405,43 @@ begin
   return json_build_object('ok', true, 'id', v_id, 'care', v_care);
 end $$;
 
+-- A guest's message. Limits: 30 an hour from one network (a school shares one address), 400 a day in all; words of distress pass both (only 2,000 a day in all stop everything).
+create or replace function public.care_guest(p_name text, p_email text, p_mobile text, p_topic text, p_body text) returns json
+language plpgsql security definer set search_path = public as $$
+declare v_body text := trim(coalesce(p_body, '')); v_name text := trim(regexp_replace(coalesce(p_name, ''), '\s+', ' ', 'g')); v_mail text := nullif(lower(trim(coalesce(p_email, ''))), '');
+        v_mob text := regexp_replace(coalesce(p_mobile, ''), '\D', '', 'g'); v_care boolean; v_net text; v_day integer;
+begin
+  if v_name = '' then raise exception 'Please write your name.'; end if;
+  if v_body = '' then raise exception 'Please write something first.'; end if;
+  if char_length(v_body) > 5000 then raise exception 'This is a little too long. Please make it shorter.'; end if;
+  if p_topic is null or p_topic not in ('studies', 'stress', 'low', 'family', 'career', 'other') then raise exception 'Please choose a topic'; end if;
+  if v_mail is not null and (char_length(v_mail) > 120 or v_mail !~ '^[^@\s<>"]+@[^@\s<>"]+\.[a-z]{2,}$') then raise exception 'Please check your mail address.'; end if;
+  v_mob := regexp_replace(v_mob, '^(0|91)(?=[6-9]\d{9}$)', '');
+  if v_mob <> '' and v_mob !~ '^[6-9]\d{9}$' then raise exception 'Please check your mobile number: 10 digits.'; end if;
+  if v_mail is null and v_mob = '' then raise exception 'Please give your mail address or your mobile number, so that the answer finds you.'; end if;
+  v_care := p_topic = 'low' or public.care_words(v_body);
+  v_net := md5('care' || coalesce(nullif(current_setting('request.headers', true), '')::json ->> 'cf-connecting-ip', split_part(coalesce(nullif(current_setting('request.headers', true), '')::json ->> 'x-forwarded-for', ''), ',', 1)));
+  update public.care_guests set net = null where net is not null and created_at < now() - interval '1 day';
+  select count(*) into v_day from public.care_guests where created_at > now() - interval '1 day';
+  if v_day >= 2000 or (not v_care and (v_day >= 400 or (select count(*) from public.care_guests where net = v_net and created_at > now() - interval '1 hour') >= 30)) then
+    return json_build_object('ok', false, 'reason', 'many', 'care', v_care);
+  end if;
+  insert into public.care_guests (name, email, mobile, topic, body, care, net)
+  values (left(v_name, 80), v_mail, case when v_mob <> '' then '+91' || v_mob end, p_topic, v_body, v_care, v_net);
+  return json_build_object('ok', true, 'care', v_care);
+end $$;
+
 create or replace function public.care_thread(p_id uuid) returns json
 language plpgsql security definer set search_path = public as $$
-declare c public.care_threads; p public.profiles; v_ad boolean := public.is_admin();
+declare c public.care_threads; p public.profiles; g public.care_guests; v_ad boolean := public.is_admin();
 begin
+  if v_ad then
+    select * into g from public.care_guests where id = p_id;
+    if g.id is not null then
+      return json_build_object('id', g.id, 'topic', g.topic, 'guest', true, 'mine', false, 'last_from', g.last_from, 'created_at', g.created_at, 'care', g.care, 'name', g.name, 'email', g.email, 'mobile', g.mobile,
+        'plan', 'Guest', 'messages', json_build_array(json_build_object('from_admin', false, 'body', g.body, 'at', g.created_at)));
+    end if;
+  end if;
   select * into c from public.care_threads where id = p_id;
   if c.id is null or not (c.user_id = auth.uid() or v_ad) then raise exception 'This conversation was not found.'; end if;
   if c.user_id = auth.uid() then update public.care_threads set seen_at = now() where id = c.id; end if;
@@ -2434,20 +2484,26 @@ create or replace function public.admin_care_list() returns json
 language plpgsql stable security definer set search_path = public as $$
 begin
   if not public.is_admin() then raise exception 'Only the admin can see this'; end if;
-  return (select coalesce(json_agg(json_build_object('id', c.id, 'topic', c.topic, 'care', c.care, 'state', case c.last_from when 'learner' then 'new' when 'admin' then 'answered' else 'closed' end,
-      'name', p.full_name, 'email', p.email, 'mobile', p.mobile, 'plan', public.plan_label(p), 'created_at', c.created_at, 'last_at', c.last_at,
-      'messages', (select count(*) from public.care_messages m where m.thread_id = c.id),
-      'last', (select left(m.body, 200) from public.care_messages m where m.thread_id = c.id order by m.id desc limit 1))
+  return (select coalesce(json_agg(json_build_object('id', c.id, 'topic', c.topic, 'care', c.care, 'guest', c.guest, 'state', case c.last_from when 'learner' then 'new' when 'admin' then 'answered' else 'closed' end,
+      'name', c.name, 'email', c.email, 'mobile', c.mobile, 'plan', c.plan, 'created_at', c.created_at, 'last_at', c.last_at,
+      'messages', c.n, 'last', c.last)
       order by (c.care and c.last_from = 'learner') desc, (c.last_from = 'learner') desc, c.last_at desc), '[]'::json)
-    from public.care_threads c join public.profiles p on p.id = c.user_id);
+    from (select t.id, t.topic, t.care, false as guest, t.last_from, p.full_name as name, p.email, p.mobile, public.plan_label(p) as plan, t.created_at, t.last_at,
+                 (select count(*) from public.care_messages m where m.thread_id = t.id) as n, (select left(m.body, 200) from public.care_messages m where m.thread_id = t.id order by m.id desc limit 1) as last
+            from public.care_threads t join public.profiles p on p.id = t.user_id
+          union all
+          select g.id, g.topic, g.care, true, g.last_from, g.name, g.email, g.mobile, 'Guest', g.created_at, g.created_at, 1, left(g.body, 200) from public.care_guests g) c);
 end $$;
 
--- Admin: 'closed' (no answer needed), 'care' / 'nocare' (the mark "needs care").
+-- Admin: 'closed' (no answer needed), 'care' / 'nocare' (the mark "needs care"); for a guest also 'answered' (by mail or phone) and 'delete'.
 create or replace function public.admin_care_mark(p_id uuid, p_mark text) returns json
 language plpgsql security definer set search_path = public as $$
 begin
   if not public.is_admin() then raise exception 'Only the admin can do this'; end if;
   update public.care_threads set last_from = case when p_mark = 'closed' then 'closed' else last_from end,
+         care = case p_mark when 'care' then true when 'nocare' then false else care end where id = p_id;
+  if p_mark = 'delete' then delete from public.care_guests where id = p_id; return json_build_object('ok', true); end if;
+  update public.care_guests set last_from = case p_mark when 'closed' then 'closed' when 'answered' then 'admin' else last_from end,
          care = case p_mark when 'care' then true when 'nocare' then false else care end where id = p_id;
   return json_build_object('ok', true);
 end $$;
@@ -2579,7 +2635,7 @@ end $$;
 -- 12. Who may call which function
 -- -------------------------------------------------------------------------------------
 revoke execute on all functions in schema public from public, anon, authenticated;
-grant execute on function public.ping(), public.support_contact() to anon, authenticated;
+grant execute on function public.ping(), public.support_contact(), public.care_guest(text, text, text, text, text) to anon, authenticated;
 grant execute on function public.plan_of(public.profiles), public.plan_label(public.profiles), public.my_plan(), public.is_staff(), public.has_premium(), public.is_admin(),
   public.price_paise(), public.my_profile(), public.save_my_profile(jsonb), public.set_my_mobile(text),
   public.admin_tests(), public.test_info(text), public.start_attempt(text), public.save_attempt(uuid, jsonb, integer), public.submit_attempt(uuid, jsonb, integer), public.skip_reading(uuid),

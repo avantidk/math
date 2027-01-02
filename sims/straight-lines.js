@@ -31,7 +31,7 @@
     var p = P.P, q = P.Q; if (p[1] < .4) p[1] = .4; if (q[1] < .4) q[1] = .4; var i = [p[0], -p[1]], A0 = [v.a, 0], s = H(p[0] - v.a, p[1]) + H(q[0] - v.a, q[1]), m = H(q[0] - i[0], q[1] - i[1]), b = p[0] + (q[0] - p[0]) * p[1] / (p[1] + q[1]);
     g.seg([-1, 0], [11, 0], 'k', 4).seg(p, A0, 'b', 3).seg(A0, q, 'b', 3).seg(i, A0, 'b', 1.8, true).seg(i, q, 'g', 1.6, true).dot([b, 0], '', 'g').dot(p, 'P', 'k', 14, -10).dot(q, 'Q', 'k', 14, -10).dot(i, "P'", 'y', 10, 16).dot(A0, 'A', 'r', -4, 22);
     return ['PA + AQ = *' + n(s) + '*,  least value P\'Q = *' + n(m) + '*', s - m < .02 ? '*This is the shortest way.* Here both parts make equal angles with the mirror, like light.' : 'The green point shows where A should be.']; } });
-  A.add('family', { w: [-5, 5, -3.6, 3.9], s: [['k', 'λ', -6, 6, .5, .1, 1]], play: ['k', 10, 'swing'], draw: function (g, v) {
+  A.add('family', { full: 1, w: [-5, 5, -3.6, 3.9], s: [['k', 'λ', -6, 6, .5, .1, 1]], play: ['k', 10, 'swing'], draw: function (g, v) {
     var k = v.k, a = 1 + k, b = 1 - 2 * k, c = -2 + k; g.axes(); [-4, -2, -1, 0, .3, 1, 2, 5].forEach(function (l) { g.lin(1 + l, 1 - 2 * l, -2 + l, '#d5deec', 1.4); }); g.lin(1, 1, -2, 'b', 2.4).lin(1, -2, 1, 'g', 2.4).lin(a, b, c, 'r', 3.2).dot([1, 1], 'P', 'k', 10, -12).txt([-1.6, 3.5], 'L_1', 'b').txt([3.6, 2.9], 'L_2', 'g');
     return ['(x + y − 2) + λ(x − 2y + 1) = 0 with λ = ' + n(k, 1), 'Red line: *' + (tm(a, 'x') + tm(b, 'y') + tm(c, '')).replace(/^ \+ /, '').replace(/^ − /, '−') + ' = 0*.  It always passes through P (1, 1).']; } });
 })();

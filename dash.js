@@ -448,7 +448,7 @@ function viewHome() {
   /* the admin's tests for everybody: highlighted, at the top (nothing when there are none) */
   const made = h('div'); A().rpc('admin_tests').then(l => { const b = window.AvantiPortal.adminTests(l); if (b) made.replaceChildren(b); }).catch(() => {});
   const week = A().dayOf && p.plan_label === 'trial' ? h('a', { class: 'dh-week', href: '#/membership' }, h('b', { text: 'Your free week' }), ' All Premium features are open until ' + A().dayOf(p.trial_until) + '.') : null;
-  const care = h('a', { class: 'dh-care', href: '#/care' }, h('span', {}, h('b', { text: 'I am with you' }), h('small', { text: A().careNew ? (A().perm.isAdmin ? A().careNew + ' waiting for your answer' : 'You have a new answer') : 'Studies, stress, career, or a hard day: write to Ankit' })), A().careNew ? h('i', { class: 'pf-new', text: String(A().careNew) }) : h('i', { html: IC.chev }));
+  const care = h('a', { class: 'dh-care', href: '#/care' }, h('span', {}, h('b', { text: 'I am with you 🤗' }), h('small', { text: A().careNew ? (A().perm.isAdmin ? A().careNew + ' waiting for your answer' : 'You have a new answer') : 'Studies, stress, career, or a hard day: write to Ankit' })), A().careNew ? h('i', { class: 'pf-new', text: String(A().careNew) }) : h('i', { html: IC.chev }));
   main(hero, week, made, strip, h('h3', { class: 'dh-h', text: 'Special picks' }), car, h('h3', { class: 'dh-h', text: 'Practise' }), cards, h('h3', { class: 'dh-h', text: 'Downloads' }), promo, care, h('div', { class: 'dh-two' }, prog, rec));
 }
 
@@ -478,7 +478,7 @@ function viewPortalPage(hs, r) {
     { label: 'My Performance', icon: IC.list, hash: '/personal', active: on('#/personal') },
     A().perm.isAdmin ? { label: 'Other Tests Results', icon: IC.test, hash: '/others', active: on('#/others') } : null,
     A().perm.isAdmin ? { label: 'All Users', icon: IC.all, hash: '/users', active: on('#/users') } : { label: 'Membership', icon: IC.mark, hash: '/membership', active: on('#/membership') },
-    { label: 'I am with you', icon: IC.mark, hash: '/care', active: on('#/care'), badge: A().careNew ? String(A().careNew) : null },
+    { label: 'I am with you 🤗', icon: IC.mark, hash: '/care', active: on('#/care'), badge: A().careNew ? String(A().careNew) : null },
     { label: 'Contact Us', icon: IC.test, hash: '/help', active: on('#/help') }].filter(Boolean) });
   MAIN.textContent = ''; MAIN.append(h('div', { id: 'viewPortal', class: 'pt-wrap' }));
   window.scrollTo(0, 0);

@@ -378,7 +378,7 @@ def header(depth, up=None):
     study_panel = ('<div class="sh-panel" role="menu"><div class="pn-in sm">' + ''.join(
         f'<a role="menuitem" class="sm-a sm-{k}" href="{"/" + u[1:] if "#" in u else up + u[1:]}"><i class="sm-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="29" height="29" fill="none">{d}</svg></i><span><b>{E(n)}</b><small>{E(t)}</small></span></a>' for k, n, u, t, d in STUDY) + '</div></div>')
     nav = (dd('Exams', f'{up}exams/', exams_panel) + dd('Study', '', study_panel, 'rel study') + dd('Resources', '', res_panel, 'rel')
-           + f'<a href="/#plans">Plans</a><a href="/i-am-with-you">I am with you</a><a href="{up}contact/">Contact Us</a>')
+           + f'<a href="/#plans">Plans</a><a href="/i-am-with-you">I am with you 🤗</a><a href="{up}contact/">Contact Us</a>')
     theme = f'<button type="button" class="sh-theme" data-theme-btn aria-label="Dark mode" title="Dark mode">{svg(MOON, 20)}</button>'
     login = f'<a class="sb sb-pri when-out" data-login href="#login" rel="nofollow">Login</a>'
     user = (f'<div class="sh-user when-in"><div class="sh-pf"><a class="sh-av" data-av data-profile href="{up}dashboard#/profile" aria-label="Your account" aria-haspopup="true" aria-expanded="false">&nbsp;</a><div class="pfm" role="menu"></div></div></div>')
@@ -399,22 +399,28 @@ def footer(depth, up=None, share=False):
 <div class="sf-grid">
 <div><img src="{up}img/ankit-logo-dark-sm.png?v={VER}" alt="अंक-IT Mathematics Dashboard logo" width="139" height="52"><p>Maths practice for Class 11 and 12 and for JEE, CBSE, ISC, CUET-UG, KCET, NDA, IAT, IIT JAM, CSIR-NET and GATE: a {BANK_N} question bank with full solutions, past papers from 2000, DPPs, handwritten handouts and NTA-style online tests.</p><p class="sf-h sf-fh">Follow us</p>{social_row('soc soc-foot')}{SHARE_FOOT if share else ''}</div>
 <div><p class="sf-h">Explore</p><ul><li><a href="{up}learn">Learn (Tutorials)</a></li><li><a href="{up}textbook-solutions">Textbook Solutions</a></li><li><a href="{up}maths-pyqs">Chapterwise previous year questions (PYQs)</a></li><li><a href="{up}maths-pyps">Previous year papers (PYPs)</a></li><li><a href="{up}syllabus/">Maths syllabus</a></li><li><a href="{up}marking-scheme/">Marking scheme</a></li><li><a href="{up}maths">Chapterwise analysis</a></li><li><a href="{up}exams/">All exams</a></li><li><a href="{up}games/">Maths games</a></li><li><a href="{up}resources/important-exams/">Important exams after Class 12</a></li><li><a href="{a("#features")}">Feature overview</a></li><li><a href="{a("#plans")}">Plans and pricing</a></li><li><a href="{a("#faq")}">Common questions</a></li></ul></div>
-<div><p class="sf-h">Company</p><ul><li><a href="{up}about/">About us</a></li><li><a href="/i-am-with-you">I am with you</a></li><li><a href="{up}contact/">Contact us</a></li><li><a href="{up}privacy/">Privacy policy</a></li><li><a href="{up}terms/">Terms of use</a></li><li><a href="{up}refund-policy/">Refund policy</a></li></ul></div>
+<div><p class="sf-h">Company</p><ul><li><a href="{up}about/">About us</a></li><li><a href="/i-am-with-you">I am with you 🤗</a></li><li><a href="{up}contact/">Contact us</a></li><li><a href="{up}privacy/">Privacy policy</a></li><li><a href="{up}terms/">Terms of use</a></li><li><a href="{up}refund-policy/">Refund policy</a></li></ul></div>
 </div>
 <div class="sf-base"><span>&copy; 2027 अंक-IT Mathematics Dashboard</span><span>JEE Main · JEE Advanced · CBSE · ISC · CUET-UG · KCET · NDA · IAT · IIT JAM · CSIR-NET · GATE</span></div>
 </div></footer>"""
 
 def aside(depth, current=None, up=None):
+    """Owner's order, 2 Jan 2027: share, popular chapters OF THE EXAM of the page, then the exams of the same level (after Class 12, or after graduation). No selection ratio, no help box, no social box."""
     up = '../' * depth if up is None else up
-    cur = ' aria-current="page"'
-    ex = ''.join(f'<li><a href="{up}{info_url(e)}"{cur if e[2] == current else ""}>{exlogo(e, up, 34)}<span><b>{E(e[1])}</b><small>{f"{STATS[e[0]]['questions']:,} questions" if e[0] in STATS else "Date, pattern and syllabus"}</small></span></a></li>' for e in EXAMS + CUET_IN + [CBSE] + PG) + (f'<li><a href="{up}exams/isc/"{cur if current == "isc" else ""}>{exlogo(ISC, up, 34)}<span><b>{ISC[1]}</b><small>{f"{STATS['ISC']['questions']:,} questions" if "ISC" in STATS else "Date, pattern and marks"}</small></span></a></li>')
-    pop = sorted(CH, key=lambda c: -c['m'])[:8]
-    chs = ''.join(f'<li><a href="{up}maths/{slug(c)}/"><span>{E(short(c))}</span><small>{c["m"]} Main</small></a></li>' for c in pop)
-    return (f'<aside class="pg-side" aria-label="Sidebar"><div class="side-box side-share"><p class="side-title">Share this page</p><div class="share" data-share></div></div><div class="side-cta"><p class="side-title">Practise free</p><p>Question bank, DPPs, past papers and tests, with full solutions.</p>'
+    cur = ' aria-current="page"'; pg = current in [e[2] for e in PG]
+    def sub(e): return f"{STATS[e[0]]['questions']:,} questions" if e[0] in STATS else 'Date, pattern and syllabus'
+    ex = ''.join(f'<li><a href="{up}{info_url(e)}"{cur if e[2] == current else ""}>{exlogo(e, up, 34)}<span><b>{E(e[1])}</b><small>{sub(e)}</small></span></a></li>' for e in (PG if pg else EXAMS + CUET_IN + BOARDS))
+    me = next((e for e in EXAMS + CUET_IN + BOARDS + PG if e[2] == current and e[0] in STATS), None)
+    if me:
+        bc = book(me[0])['by_chapter']; top = [c for c in sorted(bc, key=lambda c: -bc[c]) if c != 'PGA'][:8]
+        chs, more = ''.join(f'<li><a href="/{pyqs_url(me, c)}"><span>{E(SY_SHORT.get(c, CH_NAME[c]))}</span><small>{bc[c]} Qs</small></a></li>' for c in top), ('/' + pyqs_url(me), f'All chapters of {E(me[1])}')
+    else:
+        chs, more = ''.join(f'<li><a href="{up}maths/{slug(c)}/"><span>{E(short(c))}</span><small>{c["m"]} Main</small></a></li>' for c in sorted(CH, key=lambda c: -c['m'])[:8]), (f'{up}maths', 'All chapters')
+    pop = '' if pg and not me else f'<div class="side-box"><p class="side-title">{f"Popular chapters in {E(me[1])}" if me else "Popular chapters"}</p><ul class="side-list side-ch">{chs}</ul><a class="side-more" href="{more[0]}">{more[1]} &rarr;</a></div>'
+    return (f'<aside class="pg-side" aria-label="Sidebar"><div class="side-box side-share"><p class="side-title">Share this page</p><div class="share" data-share></div></div>{pop}'
+            f'<div class="side-cta"><p class="side-title">Practise free</p><p>Question bank, DPPs, past papers and tests, with full solutions.</p>'
             f'<a class="sb sb-gold when-out" data-login href="#login" rel="nofollow">Login or register</a><a class="sb sb-gold when-in" href="{up}dashboard">Open your dashboard</a></div>'
-            f'{sel_side(current)}<div class="side-box"><p class="side-title">Exams</p><ul class="side-list">{ex}</ul></div>'
-            f'<div class="side-box"><p class="side-title">Popular chapters</p><ul class="side-list side-ch">{chs}</ul><a class="side-more" href="{up}maths">All chapters &rarr;</a></div>'
-            f'<div class="side-box side-help"><p class="side-title">Need help?</p><p>Questions about signing in, plans or a question in the bank?</p><a href="{up}contact/">Contact us &rarr;</a></div><div class="side-box"><p class="side-title">Follow us</p>{social_row('soc soc-side')}</div></aside>')
+            f'<div class="side-box"><p class="side-title">{"Exams after graduation" if pg else "Exams after Class 12"}</p><ul class="side-list">{ex}</ul><a class="side-more" href="{up}exams/">All exams &rarr;</a></div></aside>')
 
 def grid(main_html, depth, current=None, cls_='', up=None):
     return f'<div class="swrap pg-grid"><main id="main" class="pg-main {cls_}">{main_html}</main>{aside(depth, current, up)}</div>'
@@ -668,7 +674,7 @@ def pyqs_hub():
 {related('/', ('maths-pyps', 'Maths previous year papers (PYPs)'), ('maths', 'Chapterwise analysis of all exams'), ('syllabus', 'Maths syllabus of each exam'), ('exams', 'All exams we cover'))}"""
     kp = ((f'{total:,}', 'questions'), (len(Q_EXAMS), 'exams'), (sum(STATS[e[0]]['papers'] for e in Q_EXAMS), 'past papers'), (len(CH), 'chapters'))
     ld = [bc, {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': title, 'url': f'{SITE}/maths-pyqs', 'description': desc, 'inLanguage': LANG}]
-    body = re.sub(r'<div class="side-box"><p class="side-title">Popular chapters</p>.*?</div>', '', grid(main, 1), flags=re.S)   # no chapter names on this page, not even in the sidebar
+    body = re.sub(r'<div class="side-box"><p class="side-title">Popular chapters[^<]*</p>.*?</div>', '', grid(main, 1), flags=re.S)   # no chapter names on this page, not even in the sidebar
     return page(title, desc, f'{SITE}/maths-pyqs', band(crumbs, 'Maths Chapterwise Previous Year Questions (PYQs)', 'Every past-paper question with its answer and full solution, free to read.', kp) + '\n' + body, 1, ld, wide=True)
 
 # ---------- exam pages ----------
@@ -701,9 +707,6 @@ def sel_body(sl):
         c = x.get('cols', ['Level', 'Colleges', 'Seats']); r0 = x['col'][0]
         h += f'<h3>{x.get("h2", "To get into a college")}</h3><p>Counted from {ab(r0[2], (r0[4] if len(r0) > 4 else 0) & 2)} candidates who wrote the exam.</p>' + tbl([c[1], *num(c[2], 'Ratio')], ''.join(row(*(r + [0])[:5], of=False) for r in x['col']), 'sel')
     return h + f'<p>{E(x["note"])}</p>' + ('<p class="pg-fine">Seats are also divided by category (OPEN, OBC-NCL, SC, ST, EWS), so your own ratio can be different. Compiled from official results and public reports.</p>' if x['col'] and 'cols' not in x and sl != 'nda' else '<p class="pg-fine">Compiled from official results and public reports.</p>')
-def sel_lines(sl):
-    x = SEL[sl]; o = [(x['clear'][0][0], one_in(*x['clear'][0][1:3]))] if x['clear'] else []
-    c = x['col']; return o + [(t, one_in(a, b)) for l, t, a, b, *_ in ([c[0], c[-1]] if len(c) > 1 else c)]
 def sel_all(order):
     """The comparison table of /exams."""
     def cell(l, v): return f'<td data-l="{l}"><b>{one_in(*v[1:3])}</b><small>{E(v[0])}</small></td>' if v else f'<td class="sel-no" data-l="{l}">&ndash;</td>'
@@ -711,10 +714,6 @@ def sel_all(order):
         x = SEL[e[2]]; c = [v[1:] for v in x['col']]; no = '<td data-l="To clear the exam"><b>No pass mark</b><small>Everybody gets a rank or a score</small></td>'
         return f'<tr>{ex_cell(e, info_url(e) + "#selection-ratio")}{cell("To clear the exam", x["clear"][0]) if x["clear"] else no}{cell("Top or good colleges", c[0] if c and "cols" not in x else None)}{cell("Any seat", c[-1] if len(c) > 1 and "cols" not in x else None)}</tr>'
     return an_tbl((('Exam', ''), ('To clear the exam', ''), ('Top or good colleges', ''), ('Any seat', '')), ''.join(row(e) for e in order if SEL.get(e[2], {}).get('clear') or SEL.get(e[2], {}).get('col')), 'sel-t')
-def sel_side(sl):
-    """The small box in the sidebar of every page of an exam."""
-    li = ''.join(f'<li><span>{E(t)}</span><b>{r_}</b></li>' for t, r_ in sel_lines(sl)) if sl in SEL else ''
-    return f'<div class="side-box"><p class="side-title">Selection ratio</p><ul class="sel-l">{li}</ul><a class="side-more" href="/exams/{"cuet-ug" if sl == "cuet" else sl}#selection-ratio">See the full table &rarr;</a></div>' if li else ''
 
 def trail(*items):
     """The line "Home > Exams > JEE Main > Chapterwise (PYQs)" above a heading and the same trail for search engines. items: (name, address without the site); the last one is the open page.
@@ -1475,7 +1474,7 @@ def privacy_page():
 <li><b>Account details:</b> your name and email from Google sign-in, your mobile number if you choose to give it, or your Avanti ID if you are an Avanti student.</li>
 <li><b>Profile details:</b> what you are doing (studying, teaching, working or other), your school or college and your class, if you choose to fill them in. Every field is optional. For Avanti students, the details in the Avanti list.</li>
 <li><b>Practice and test data:</b> the tests you attempt, your answers, scores, time taken, ranks and reports, the questions you practise, bookmarks, saved sheets, game scores, and how many questions you put into PDFs and other files.</li>
-<li><b>I am with you:</b> what you write there and the answers.</li>
+<li><b>I am with you:</b> what you write there and the answers. If you write as a guest: your name, the mail address or mobile number you give, and your message.</li>
 <li><b>What you post:</b> comments, error reports and photos of your own solutions that you add to a question. Please do not write personal details in them.</li>
 <li><b>Payment records:</b> for Premium, the order and payment reference, the amount and the status. Card, UPI and bank details are entered on Razorpay’s payment window and are never seen or stored by us.</li>
 <li><b>Security information:</b> the IP address and time of Avanti ID sign-in attempts, used to block guessing of IDs. For Avanti ID sign-in we check the date of birth you enter against the school record; we do not display it.</li>
@@ -1491,7 +1490,7 @@ def privacy_page():
 <h2>Who can see it</h2>
 <ul><li><b>You</b> can see your own profile, results and payments.</li>
 <li><b>The administrator</b> (Ankit Kamboj) sees what every learner does here: account and profile details, all tests with their reports, practice, downloads, games and payments. Ankit may share your test results as a PDF, for example with you or your parents; the file never holds your phone number or email address.</li>
-<li><b>“I am with you”</b> is private: only you and Ankit can read it. No email is sent about it, and the administrator’s tables show only how many questions you asked, never the text. You can delete a conversation at any time, and it is then gone for both.</li>
+<li><b>“I am with you”</b> is private: only you and Ankit can read it. No email is sent about it, and the administrator’s tables show only how many questions you asked, never the text. You can delete a conversation at any time, and it is then gone for both. Ankit answers a guest by mail or phone, uses these details only for that, and deletes them when the guest asks.</li>
 <li><b>Other students and the public</b> cannot see your results. Ranks compare scores without showing other students’ names.</li>
 <li><b>Comments and own solutions</b> that you add to a question can be seen by other signed-in members with Premium, and by administrators.</li></ul>
 <h2>Services we rely on</h2>
@@ -1799,7 +1798,7 @@ def home_block():
 <section class="sec" id="exams"><div class="swrap"><div class="sec-head"><span class="kick">Exams</span><h2>Built for the exams you are preparing for</h2><p>{sum(STATS[e[0]]["questions"] for e in Q_EXAMS):,} previous-year maths questions, paper by paper. Open an exam to see its questions by chapter and year.</p></div><div class="exc-grid">{exam_cards}</div><p class="home-more"><a href="exams/#dates">All exam dates and countdowns</a> &middot; <a href="/maths-pyps">Previous year papers with answer key (PDF)</a> &middot; <a href="/maths-pyqs">Chapterwise previous year questions</a> &middot; <a href="resources/important-exams/">Important exams after Class 12</a> &middot; <a href="exams/cuet-ug">CUET-UG guide</a></p></div></section>
 <section class="sec sec-alt" id="with-you"><div class="swrap split"><div><span class="kick">I am with you</span><h2>A bad day is easier with someone beside you.</h2><p>Studies, exam stress, family, the future: write to Ankit in your own words, in Hindi, Hinglish or English. A real person reads it and answers.</p>
 <ul class="ticks">{tick(['Private: only you and Ankit can read it', 'Three questions free, and help on a heavy day is always free', 'Short pages for a bad test, exam fear, sleep and a plan for today'])}</ul>
-<a class="sb sb-pri" href="/i-am-with-you">Open I am with you</a></div>
+<a class="sb sb-pri" href="/i-am-with-you">Open I am with you</a> <button type="button" class="sb sb-line when-out" data-guest>Write as a guest</button></div>
 {care_box('h3')}</div></section>
 <section class="sec sec-promo"><div class="swrap"><div class="sec-head"><span class="kick">Downloads</span><h2>Free PDFs of every past paper</h2><p>Each paper on one page with its answer key. Chapterwise, topicwise and yearwise PDFs are in your dashboard.</p></div>{promo_band('')}</div></section>
 <section class="sec" id="plans"><div class="swrap"><div class="sec-head"><span class="kick">Plans</span><h2>Start free. Upgrade when you are ready.</h2><p>One plan for everybody, one price for a year.</p></div>{plans}</div></section>

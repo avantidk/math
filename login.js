@@ -64,16 +64,29 @@
     else if (!e.shiftKey && act === last) { e.preventDefault(); first.focus(); }
   }
 
-  function open(opts) {
-    opts = opts || {};
+  function mount() {
     if (!root) {
       root = h('div', { class: 'lm', id: 'loginModal', hidden: true, role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'lmTitle' });
       root.addEventListener('mousedown', function (e) { if (e.target === root) close(); });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && root && !root.hidden) close(); else trap(e); });
       document.body.append(root);
     }
-    var testLink = /^#\/t\//.test(location.hash) || /^#\/t\//.test(store.get(NEXT_KEY) || '');
     if (!lastFocus && document.activeElement && document.activeElement !== document.body) lastFocus = document.activeElement;
+  }
+  /* "I am with you" for visitors without an account (owner's order, 2 Jan 2027): any element with data-guest; the form is guest() in care.js */
+  function guest() {
+    var box = h('div', { class: 'lm-dialog cg-d' }, h('button', { type: 'button', class: 'lm-x', 'aria-label': 'Close', text: '×', onclick: close }));
+    function go() {
+      box.append(window.AvantiCare.guest(h, async function (fn, a) { var r, sb = await getSb(); r = await sb.rpc(fn, a); if (r.error) throw new Error(/fetch|network/i.test(r.error.message) ? 'No connection. Your text is still here: please try again.' : /could not find|does not exist/i.test(r.error.message) ? 'This form is not ready yet. Please log in and write there.' : r.error.message); return r.data; }, close));
+      mount(); root.textContent = ''; root.append(box); root.hidden = false; document.body.classList.add('lm-open'); setTimeout(function () { var i = box.querySelector('input'); if (i) i.focus(); }, 30);
+    }
+    if (window.AvantiCare) return go();
+    var s = document.createElement('script'); s.src = base + 'care.js?v=1317'; s.onload = go; s.onerror = function () { toast('The form could not be loaded. Please try again.'); }; document.head.append(s);
+  }
+
+  function open(opts) {
+    opts = opts || {}; mount();
+    var testLink = /^#\/t\//.test(location.hash) || /^#\/t\//.test(store.get(NEXT_KEY) || '');
     var msg = opts.msg || '';
     var err = h('p', { class: 'lm-err', role: 'alert', hidden: !msg, text: msg });
     var avBox = h('section', { class: 'lm-av', hidden: true });   /* opened by the small link "Avanti student? Use your ID" */
@@ -149,7 +162,7 @@
       } }));
     var dialog = h('div', { class: 'lm-dialog' },
       h('button', { type: 'button', class: 'lm-x', 'aria-label': 'Close', text: '×', onclick: close }),
-      h('img', { class: 'lm-logo', src: base + 'img/ankit-logo-light.png?v=1316', alt: 'अंक-IT Mathematics', width: 220, height: 81 }),
+      h('img', { class: 'lm-logo', src: base + 'img/ankit-logo-light.png?v=1317', alt: 'अंक-IT Mathematics', width: 220, height: 81 }),
       h('h2', { id: 'lmTitle', text: 'Log in or sign up' }),
       h('p', { class: 'lm-sub', text: 'One account for everybody, free of charge. New here? Continue with Google' + (DISCORD_ON ? ', Discord' : '') + (TELEGRAM_BOT_ID ? ' or Telegram' : '') + ' and your account is created for you.' }),
       /* what is free, what Premium gives and the free week (owner's order, 1 Jan 2027) */
@@ -159,6 +172,7 @@
           h('li', {}, h('b', { text: 'Premium:' }), ' practice questions (Non-PYQs) and their DPPs, handouts, PDFs with worked solutions.'))),
       testLink ? h('p', { class: 'lm-note', text: 'Sign in to open your test.' }) : null,
       gBtn, dBtn, tBtn, err, avLink, avBox,
+      store.get(NEXT_KEY) === '#/care' ? h('p', { class: 'lm-note cg-l' }, 'No account? ', h('button', { type: 'button', class: 'lm-link', text: 'Write to Ankit as a guest', onclick: function () { store.set(NEXT_KEY, null); guest(); } })) : null,
       helpBox);
     root.textContent = ''; root.append(dialog); root.hidden = false; document.body.classList.add('lm-open');
     setTimeout(function () { try { gBtn.focus(); } catch (e) { /* optional */ } }, 30);
@@ -225,6 +239,8 @@
   };
   api.open = open; api.close = close; api.client = getSb;   /* client: the games save scores with it (games/games.js) */
   window.AvantiLogin = api;
+  function byHash() { if (location.hash === '#guest' && /^\/i-am-with-you/.test(location.pathname)) guest(); }
+  window.addEventListener('hashchange', byHash); if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', byHash); else byHash();
   /* /?login=1 (sent by the dashboard when nobody is signed in) and test links open the pop-up straight away */
   (function () {
     var qs = new URLSearchParams(location.search), m = qs.get('loginmsg') || '';
@@ -256,6 +272,7 @@
     })();
   })();
   document.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('[data-guest]')) { e.preventDefault(); return guest(); }
     var l = e.target.closest && e.target.closest('[data-login]');
     if (l && document.documentElement.classList.contains('signed-in')) {   /* already signed in: no sign-in pop-up, just say so */
       e.preventDefault(); var t = document.querySelector('.lg-toast') || document.body.appendChild(Object.assign(document.createElement('div'), { className: 'lg-toast', role: 'status' }));

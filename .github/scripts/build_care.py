@@ -39,16 +39,16 @@ def build(g):
         nav = ' &rsaquo; '.join([f'<a href="{u}">{E(n)}</a>' for n, u in crumbs[:-1]] + [f'<span aria-current="page">{E(crumbs[-1][0])}</span>'])
         html = f'<main id="main" class="swrap cwp"><nav class="pg-crumbs cw-cr" aria-label="Breadcrumb">{nav}</nav>{hero}{body}</main>'
         g.write(path + '.html', g.page(title + ' | अंक-IT', desc, f'{g.SITE}/{path}', html, 1 if '/' in path else 0, ld, wide=True)); out.append(path)
-    act = '<div class="cw-acts"><a class="when-out" href="#login" rel="nofollow" data-login data-next="#/care">Write to Ankit</a><a class="when-in" href="/dashboard#/care">Write to Ankit</a><a href="#help">Helplines</a></div>'
+    act = '<div class="cw-acts"><a class="when-out" href="#login" rel="nofollow" data-login data-next="#/care">Write to Ankit</a><button type="button" class="when-out" data-guest>Write as a guest</button><a class="when-in" href="/dashboard#/care">Write to Ankit</a><a href="#help">Helplines</a></div>'
     trust = '<section class="cw-trust"><h2>Talk to someone you trust</h2><p>{}</p><p>A parent, an older brother or sister, a teacher, a friend, a neighbour: choose the person who listens best. You can start with “Can I tell you something? I am not feeling well these days.”</p></section>'
     links = lambda cur='': '<section class="cw-more"><h2>Short pages that help</h2><ul>' + ''.join(f'<li><a href="/i-am-with-you/{s}"><b>{E(n)}</b><span>{E(q)}</span></a></li>' for s, n, _, _, q, _, _ in PAGES if s != cur) + '</ul></section>'
     for s, n, title, desc, quote, parts, end in PAGES:
         secs = ''.join(f'<section class="cw-sec"><h2>{E(h)}</h2><ul class="cw-steps">{"".join(f"<li>{E(x)}</li>" for x in xs)}</ul></section>' for h, xs in parts)
         shell('i-am-with-you/' + s, title, desc, (('Home', '/'), ('I am with you', '/i-am-with-you'), (n, '/i-am-with-you/' + s)),
               f'<header class="cw-hero"><h1>{E(n)}</h1><p>{E(quote)}</p>{act}</header>', f'<div class="cw-cols">{secs}</div>{trust.format(E(end))}<div id="help">{g.care_box()}</div>{links(s)}')
-    how = [('You write', 'Choose a topic, or just start: studies, exam stress, feeling low, family, career, anything. In Hindi, Hinglish or English. You need a free login so that the answer finds you.'),
+    how = [('You write', 'Choose a topic, or just start: studies, exam stress, feeling low, family, career, anything. In Hindi, Hinglish or English. With a free login the whole conversation stays in one place. As a guest you leave your mail address or mobile number.'),
            ('Ankit reads it', 'A real person, no machine. It can take a day or two, so please use the helplines above when something cannot wait.'),
-           ('The answer comes to you', 'It appears in the same conversation, and a small number in your menu tells you. No email is sent.')]
+           ('The answer comes to you', 'It appears in the same conversation, and a small number in your menu tells you. A guest gets the answer by mail or phone.')]
     body = (f'<div id="help">{g.care_box()}</div><section class="cw-sec"><h2>How it works</h2><ol class="cw-steps">{"".join(f"<li><b>{E(a)}.</b> {E(b)}</li>" for a, b in how)}</ol></section>{links()}'
             '<section class="cw-sec"><h2>Good to know</h2><ul class="cw-steps"><li><b>Private.</b> Only you and Ankit can read it. You can delete a conversation at any time. More in the <a href="/privacy">privacy policy</a>.</li>'
             '<li><b>Free to begin.</b> Your first three questions are free, and writing on in a conversation is not a new question. Later questions need Premium.</li><li><b>A heavy day is always free.</b> If you feel low, choose “Feeling low”: it never counts and is never stopped.</li>'

@@ -1138,9 +1138,9 @@ button.sh-ddb { cursor: default; } .an-go { display: flex; flex-wrap: wrap; gap:
 @media (max-width:640px){.ln-pf>li{padding-left:32px}.ln-pf>li:before{width:22px;height:22px;line-height:22px}}
 /* simulations of Learn (sims/engine.js; owner's order, 1 Jan 2027): the drawing area stays white in the dark theme, like every figure */
 .sim{margin:20px 0 24px;padding:16px 18px 18px;border:1px solid var(--line);border-left:5px solid #be185d;border-radius:14px;background:#fff}.sim h3{margin:0 0 6px;font-size:18px;line-height:1.4}.sim h3 span{display:inline-block;margin-right:10px;padding:2px 10px;border-radius:999px;background:#be185d;color:#fff;font-size:12.5px;font-weight:700;vertical-align:1px}
-.sim[id]{scroll-margin-top:84px}.ln-art .sim h2{margin-top:0}.sim>p{margin:0 0 10px}.sim-f{overflow:hidden;max-width:820px;margin:0 auto;border:1px solid var(--line);border-radius:10px;background:#fff}.sim-f svg{display:block;max-width:100%;touch-action:pan-y;user-select:none;-webkit-user-select:none}.sim-f text{font:600 15px/1 var(--body)}.sim-f .sim-3{cursor:grab;touch-action:pan-y}.sim-h{cursor:grab;touch-action:none}.sim-h circle{touch-action:none}
+.sim[id]{scroll-margin-top:84px}.ln-art .sim h2{margin-top:0}.sim>p{margin:0 0 10px}.sim-f{overflow:hidden;margin:0;border:1px solid var(--line);border-radius:10px;background:#fff}.sim-f svg{display:block;max-width:100%;touch-action:pan-y;user-select:none;-webkit-user-select:none}.sim-f text{font:600 15px/1 var(--body)}.sim-f .sim-3{cursor:grab;touch-action:pan-y}.sim-h{cursor:grab;touch-action:none}.sim-h circle{touch-action:none}
 .sim-o{margin:10px 0;padding:8px 14px;border-radius:10px;background:#f6f8fd;min-height:58px}.sim-o p{margin:2px 0;font-size:16px;line-height:1.55}.sim-c{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:6px 22px}.sim-c label{display:grid;grid-template-columns:minmax(0,auto) minmax(90px,1fr) 56px;align-items:center;gap:10px;min-height:40px;font-size:15px;font-weight:600}.sim-c .sim-t{display:flex}.sim-c input[type=range]{width:100%;height:30px;margin:0;accent-color:#be185d}.sim-c input[type=checkbox]{width:20px;height:20px;accent-color:#be185d}.sim-c output{font-variant-numeric:tabular-nums}
-.sim-b{display:flex;gap:10px;margin:10px 0 0}.sim-try{margin-top:12px}.sim-try ol{margin:4px 0 8px}@media (max-width:640px){.sim{padding:14px 10px}.sim-f text{font-size:13px}.sim-c label{grid-template-columns:minmax(0,auto) minmax(80px,1fr) 48px}}@media print{.sim{display:none}}
+.sim-b{display:flex;gap:10px;margin:10px 0 0}.sim-try{margin-top:12px}.sim-try ol{margin:4px 0 8px}.sim-s{min-width:0}@media (min-width:900px){.sim-in{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,1fr);gap:0 20px;align-items:center}.sim-in .sim-o{margin-top:0}.sim-in .sim-c{grid-template-columns:1fr}}@media (max-width:640px){.sim{padding:14px 8px;margin-inline:-8px}.sim-f text{font-size:13px}.sim-c label{grid-template-columns:minmax(0,auto) minmax(80px,1fr) 48px}}@media print{.sim{display:none}}
 .tb-q{scroll-margin-top:90px;background:#fff}.tb-q .ln-src{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;margin:0 0 8px}.tb-q .ln-src b{color:var(--navy)}.pg .tb-q .ln-src a{font-weight:600;font-size:13.5px}
 .tb-note{padding:8px 12px;border-left:3px solid #d97706;background:#fff8e6;border-radius:8px}.ln-art .tb-src{margin:22px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}.ln-art>.fold{margin:14px 0}.tb-s .ln-l{margin-bottom:7px}.tb-q .ln-a{margin-top:10px}.tb-q .qp-fig{display:block;margin:8px auto}
 @media (max-width:640px){.ln-art>.fold .fold-b{padding-left:4px;padding-right:4px}.ln-art:has(>.fold){padding-left:8px;padding-right:8px}.tb-q{padding:12px 11px 4px}}
@@ -1210,6 +1210,10 @@ button.sh-ddb { cursor: default; } .an-go { display: flex; flex-wrap: wrap; gap:
 @media(max-width:640px){.ln-dr .ln-bar{display:flex;flex-wrap:nowrap;width:100%;gap:8px}.ln-dpp .ln-dr .ln-btn{flex:1 1 auto;white-space:nowrap;gap:7px}}
 @media(max-width:359px){.ln-dpp .ln-dr .ln-btn{font-size:12.5px;padding:7px 5px;gap:4px}}
 .mega-h2 { margin-top: 14px !important; padding-top: 12px; border-top: 1px solid #e6ebf3; }   /* the exams after graduation (v1313) */
+/* guest form of "I am with you" (v1317) */
+.cg .cg-f{margin:0 0 10px;min-width:0}.cg label{display:block;margin:0 0 4px;font-size:14px;font-weight:600}.cg :is(input,select,textarea){width:100%;min-height:46px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:400 16px/1.45 var(--body)}.cg textarea{resize:vertical}.cg-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 12px}.cg-s{margin:0 0 10px;font-size:14px;color:var(--mute)}.cg-l{margin-top:14px}
+.cg-d .cw-help{margin:6px 0 14px;padding:12px 14px;border:1px solid #cfe5d8;border-radius:12px;background:#eef6f1}.cg-d .cw-help.on{background:#fff7e6;border-color:#f0c66b}.cg-d .cw-help h2{margin:0 0 6px;font:600 16px/1.35 var(--body)}.cg-d .cw-help p{margin:0 0 8px;font-size:14px;color:var(--ink)}.cg-d h2{padding-right:44px}.cg-d .lm-btn{padding-inline:22px}.cg-d .cw-help ul{list-style:none;margin:0;padding:0}.cg-d .cw-help li{margin:0 0 6px;font-size:14px}.cg-d .cw-help li a{display:inline-flex;gap:8px;min-height:30px;align-items:center;font-weight:600}.cg-d .cw-help li small{display:block;color:var(--mute)}
+.cwp .cw-acts button{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;border:1.5px solid #14532d;background:#fff;color:#14532d;font:600 16px var(--body);cursor:pointer}
 /* ===== DARK, made by .github/scripts/dark_css.py: never edit below this line ===== */
 @media screen{
 html[data-theme="dark"] .site{background-color:#172137}
@@ -2063,6 +2067,13 @@ html[data-theme="dark"] .ln-cont .ln-lc>.ln-th{background-color:#151d31}
 html[data-theme="dark"] .ln-cont .ln-lc .ln-no{background-color:var(--c);color:#ffffff}
 html[data-theme="dark"] .ln-lc .ln-meta span{background-color:var(--k);color:#cfd8ed}
 html[data-theme="dark"] .mega-h2{border-top-color:#2f405b}
+html[data-theme="dark"] .cg :is(input,select,textarea){border-color:#2f3e5b;background-color:#151d31;color:#cfd8ed}
+html[data-theme="dark"] .cg-s{color:#bfc6d4}
+html[data-theme="dark"] .cg-d .cw-help{border-color:#305941;background-color:#14321f}
+html[data-theme="dark"] .cg-d .cw-help.on{background-color:#372c16;border-color:#f0c66b}
+html[data-theme="dark"] .cg-d .cw-help p{color:#cfd8ed}
+html[data-theme="dark"] .cg-d .cw-help li small{color:#bfc6d4}
+html[data-theme="dark"] .cwp .cw-acts button{border-color:#6ecf94;background-color:#151d31;color:#cbd5eb}
 html[data-theme="dark"]{color-scheme:dark;background:#0c1322}
 html[data-theme="dark"] body,html[data-theme="dark"] .site{background-color:#0c1322}
 html[data-theme="dark"] .pq-sheet,html[data-theme="dark"] .pq-a4{background:#fff;color:#111;color-scheme:light}

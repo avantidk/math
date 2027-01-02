@@ -202,8 +202,8 @@ function renderMenu() {
   /* the Question Bank (/qbank) is for the admin only; everyone else uses the dashboard */
   if (!perm.isAdmin && /\/qbank(\.html)?\/?$/.test(location.pathname)) { location.replace('dashboard' + location.hash); return; }
   /* only what is needed (owner's order, 1 Jan 2027) */
-  const items = perm.isAdmin ? [['#/qb', 'Question Bank'], ['#/profile', 'Edit Profile'], ['#/personal', 'My Performance'], ['#/others', 'Other Tests Results'], ['#/users', 'All Users'], ['#/care', 'I am with you'], ['#/help', 'Contact Us']]
-    : [['#/profile', 'Edit Profile'], ['#/personal', 'My Performance'], ['#/membership', 'Membership'], ['#/care', 'I am with you'], ['#/help', 'Contact Us']];
+  const items = perm.isAdmin ? [['#/qb', 'Question Bank'], ['#/profile', 'Edit Profile'], ['#/personal', 'My Performance'], ['#/others', 'Other Tests Results'], ['#/users', 'All Users'], ['#/care', 'I am with you 🤗'], ['#/help', 'Contact Us']]
+    : [['#/profile', 'Edit Profile'], ['#/personal', 'My Performance'], ['#/membership', 'Membership'], ['#/care', 'I am with you 🤗'], ['#/help', 'Contact Us']];
   const planLabel = perm.isAdmin ? 'Admin · Full access' : perm.staff ? 'Avanti staff · Premium' : p.is_avanti ? 'Avanti · Premium' : perm.trial ? 'Premium free until ' + dayOf(p.trial_until) : perm.plan === 'premium' ? 'Premium' : 'Free';
   const up = perm.trial ? { t: 'All Premium features are open', s: 'Free until ' + dayOf(p.trial_until) + '. Then ' + rupees(p.price_paise) + ' a year, if you like it' }
     : perm.plan === 'free' ? { t: 'Upgrade to Premium', s: rupees(p.price_paise) + ' a year · Practice questions, DPPs, handouts' } : null;
