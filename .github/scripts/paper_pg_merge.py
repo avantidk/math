@@ -35,8 +35,8 @@ for x, (tc, lv) in zip(raw, tags):
     if x.get('fig'): figs[i] = {'svg': x['fig']}
     if x.get('figs'): figs[i + '#sol'] = {'svg': x['figs']}
     a = ','.join('ABCD'[int(c) - 1] for c in (re.findall(r'\(([1-4])\)', str(x['a'])) or re.findall(r'[1-4]', str(x['a'])))[:1 if sec != 'C' else 4]) if NET else x['a']   # "(3) 2022": the option is 3, never the digits of its text
-    ty = ('MSQ' if sec == 'C' else 'MCQ') if NET else x['t']; assert re.fullmatch({'MCQ': '[A-D]', 'MSQ': '[A-D](,[A-D])*', 'Numerical': r'-?[\d.]+( to -?[\d.]+)?'}[ty], a) and len(set(a.split(','))) == len(a.split(',')), (n, a)
-    s = re.sub(r'\b(True|False)\.\s*\(([A-D])\)', r'\1.**\n**(\2)', s)
+    ty = ('MSQ' if sec == 'C' else 'MCQ') if NET else x['t']; assert a == 'BONUS' or re.fullmatch({'MCQ': '[A-D]', 'MSQ': '[A-D](,[A-D])*', 'Numerical': r'-?[\d.]+( to -?[\d.]+)?'}[ty], a) and len(set(a.split(','))) == len(a.split(',')), (n, a)
+    if NET: s = re.sub(r'\b(True|False)\.\s*\(([A-D])\)', r'\1.**\n**(\2)', s)
     r = {'id': i, 'source': 'PYQ', 'exam': 'CSIR-NET' if NET else 'GATE', 'year': int(YEAR), 'session': SESSION, 'paper': PAPER, 'qno': n, 'type': ('MSQ' if sec == 'C' else 'MCQ') if NET else x['t'], 'section': sec, 'section_name': SEC[sec][0],
          'class': 'PG', 'chapter_code': cc, 'chapter': PGS.CH[cc]['name'], 'difficulty': 'L' + lv, 'question': q, 'options': x['o'] or [], 'answer': a, 'topic_code': tc, 'topic': PGS.TOPICS[tc][0], 'topic_status': 'mapped', 'sort_date': f'{YEAR}-{n:03d}'}
     if sec not in seen:

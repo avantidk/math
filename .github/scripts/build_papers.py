@@ -381,6 +381,8 @@ def main(work):
         for fn in os.listdir(path):
             if f'{path}/{fn[:-5]}' not in keep: print('removed old page', f'{path}/{fn}'); os.remove(f'{path}/{fn}')
     rows = [{'ex': EXAMS[p['exam']][2] or p['exam'], 'e': p['exam'], 'dir': EXAMS[p['exam']][0], 'p': p['rs'][0]['paper'], 'y': p['y'], 'path': p['path'], 'old': p['old'], 'head': p['head'], 'n': p['n'], 'q': len(p['rs']), 'L1': p['L1'], 'L2': p['L2'], 'L3': p['L3'], 'key': p['key']} for p in allp]
+    if only:   # the rows of the other exams stay as they are
+        old = json.load(open(B.PAPERS_FILE, encoding='utf-8')); at = next((i for i, r in enumerate(old) if r['e'] in only), len(old)); k = sum(r['e'] not in only for r in old[:at]); old = [r for r in old if r['e'] not in only]; rows = old[:k] + rows + old[k:]
     json.dump(rows, open(B.PAPERS_FILE, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     B.PAPERS[:] = rows; Q.sitemap([], Q.load_manifest()); B.stamp_sitemaps()
     print(len(allp), 'paper pages,', len(exs), 'exam lists')
