@@ -1,0 +1,315 @@
+{
+ "jee-main": {
+  "year": "2026",
+  "clear": [
+   [
+    "Qualify for JEE Advanced",
+    1538468,
+    250182
+   ]
+  ],
+  "col": [
+   [
+    "Top",
+    "Computer Science in the 31 NITs",
+    1538468,
+    3744
+   ],
+   [
+    "Good",
+    "NITs, all branches",
+    1538468,
+    25162
+   ],
+   [
+    "Medium",
+    "NITs and IIITs",
+    1538468,
+    36680
+   ],
+   [
+    "All central",
+    "NITs, IIITs and GFTIs (JoSAA)",
+    1538468,
+    48372
+   ],
+   [
+    "Any",
+    "These and the state and private universities that take JEE Main",
+    1538468,
+    248000,
+    1
+   ]
+  ],
+  "note": "Every candidate gets a percentile and a rank, so the exam has no pass mark. About half of the NIT seats are kept for students of the same state."
+ },
+ "jee-advanced": {
+  "year": "2026",
+  "clear": [
+   [
+    "Get a rank in JEE Advanced",
+    179694,
+    56880
+   ]
+  ],
+  "col": [
+   [
+    "Top",
+    "The 7 older IITs (Bombay, Delhi, Guwahati, Kanpur, Kharagpur, Madras, Roorkee)",
+    179694,
+    9160,
+    1
+   ],
+   [
+    "All",
+    "All 23 IITs",
+    179694,
+    18951
+   ]
+  ],
+  "note": "Counted from everybody who wrote JEE Main (15,38,468), one in about 81 gets a seat in an IIT."
+ },
+ "iit-jee": {
+  "year": "2012, the last one",
+  "clear": [
+   [
+    "Get a rank in IIT-JEE",
+    479651,
+    24112
+   ]
+  ],
+  "col": [
+   [
+    "All",
+    "IITs and the institutes with them (17)",
+    479651,
+    9647
+   ]
+  ],
+  "note": "This exam has ended. Today the IITs take JEE Advanced."
+ },
+ "aieee": {
+  "year": "2012, the last one",
+  "clear": [],
+  "col": [
+   [
+    "All",
+    "NITs, IIITs and GFTIs",
+    1064000,
+    33000,
+    3
+   ]
+  ],
+  "note": "Everybody got a rank, there was no pass mark. This exam has ended: today it is JEE Main."
+ },
+ "kcet": {
+  "year": "2026",
+  "clear": [
+   [
+    "Get an engineering rank",
+    309014,
+    302384
+   ]
+  ],
+  "col": [
+   [
+    "Good",
+    "Government, university and aided engineering colleges",
+    309014,
+    9703
+   ],
+   [
+    "Any",
+    "All engineering seats filled through KCET",
+    309014,
+    66000,
+    1
+   ]
+  ],
+  "note": "The first number of seats is from the draft seat matrix. Many candidates write KCET for other courses, so the real race for engineering is easier than this."
+ },
+ "iat": {
+  "year": "2026",
+  "clear": [],
+  "col": [
+   [
+    "Top",
+    "IISER Pune",
+    186000,
+    288,
+    2
+   ],
+   [
+    "Good",
+    "IISER Pune, Kolkata and Mohali",
+    186000,
+    868,
+    2
+   ],
+   [
+    "All",
+    "All 7 IISERs",
+    186000,
+    2343,
+    2
+   ]
+  ],
+  "note": "There is no pass mark: everybody with more than 0 marks gets a rank. IISc and IIT Madras also take a few students with IAT ranks."
+ },
+ "nda": {
+  "year": "NDA (I) 2026",
+  "clear": [
+   [
+    "Clear the written exam",
+    500000,
+    7900,
+    3
+   ],
+   [
+    "Clear the SSB interview after it",
+    7900,
+    617,
+    2
+   ]
+  ],
+  "col": [
+   [
+    "Final",
+    "Seats in the NDA and the Naval Academy",
+    500000,
+    394,
+    2
+   ]
+  ],
+  "h2": "To get a seat in the academy",
+  "note": "The number of candidates is an estimate: UPSC does not print it with the result. Some selected candidates leave or fail the medical test, so the merit list is longer than the seats."
+ },
+ "cuet": {
+  "year": "2026",
+  "clear": [],
+  "col": [
+   [
+    "Good",
+    "Delhi University, all colleges",
+    1164098,
+    71624
+   ],
+   [
+    "Any",
+    "All universities that take CUET-UG",
+    1164098,
+    320000,
+    1
+   ]
+  ],
+  "note": "There is no pass mark: each university makes its own list. Delhi University alone: 2,73,751 students applied there, and 93,039 got a seat offer in the first round (1 in 3)."
+ },
+ "cbse": {
+  "year": "2026, all subjects",
+  "clear": [
+   [
+    "Pass Class 12",
+    1768968,
+    1507109
+   ]
+  ],
+  "col": [
+   [
+    "Good",
+    "90% or more",
+    1768968,
+    94028
+   ],
+   [
+    "Top",
+    "95% or more",
+    1768968,
+    17113
+   ]
+  ],
+  "h2": "To get high marks",
+  "cols": [
+   "Level",
+   "Marks",
+   "Students"
+  ],
+  "note": "For engineering colleges the entrance exam decides, not these marks. NITs and IITs ask for 75% in Class 12 (65% for SC and ST) or a place in the top 20 percentile of the board."
+ },
+ "isc": {
+  "year": "2026, all subjects",
+  "clear": [
+   [
+    "Pass Class 12",
+    103316,
+    102414
+   ]
+  ],
+  "col": [],
+  "note": "CISCE does not print how many students got 90% or 95%. For engineering colleges the entrance exam decides; NITs and IITs ask for 75% in Class 12 (65% for SC and ST) or a place in the top 20 percentile of the board."
+ },
+ "iit-jam": {
+  "year": "Mathematics; candidates of 2025, seats of 2026",
+  "clear": [
+   [
+    "Qualify in Mathematics (MA)",
+    12079,
+    4142
+   ]
+  ],
+  "col": [
+   [
+    "Top",
+    "M.Sc. Mathematics at IIT Bombay",
+    12079,
+    38
+   ],
+   [
+    "Good",
+    "M.Sc. Mathematics at the 7 older IITs",
+    12079,
+    342
+   ],
+   [
+    "All",
+    "M.Sc. Mathematics at all IITs",
+    12079,
+    708
+   ]
+  ],
+  "note": "NITs and other institutes give more seats through CCMN, so the chance of a good M.Sc. is better than this table."
+ },
+ "csir-net": {
+  "year": "December 2025, all five subjects together",
+  "clear": [
+   [
+    "Junior Research Fellowship (JRF)",
+    154080,
+    3388
+   ],
+   [
+    "Assistant Professor (with the JRF holders)",
+    154080,
+    6287
+   ],
+   [
+    "Any result, also Ph.D. only",
+    154080,
+    14364
+   ]
+  ],
+  "col": [],
+  "note": "CSIR decides the cutoffs subject by subject after each exam and does not print the count for Mathematical Sciences alone. In June 2026, 24,964 candidates wrote Mathematical Sciences (31,574 had registered)."
+ },
+ "gate": {
+  "year": "2026",
+  "clear": [
+   [
+    "Qualify in Mathematics (MA)",
+    11561,
+    2559
+   ]
+  ],
+  "col": [],
+  "note": "There is no common seat list for Mathematics. IITs, IISc and NITs call candidates by their GATE score and then hold a test or an interview. A qualified candidate still needs a good rank for the older IITs."
+ }
+}

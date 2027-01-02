@@ -365,6 +365,9 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:76px}
 .side-list small{display:block;color:var(--mute);font-size:12.5px}
 .side-ch a{justify-content:space-between;font-size:14.5px}.side-ch small{flex:none}
 .side-more,.side-help a{display:inline-block;margin-top:8px;font-weight:600;text-decoration:none}
+.sel-l{list-style:none;margin:0;padding:0}.sel-l li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.4}.sel-l b{white-space:nowrap;color:var(--navy)}
+.pg-table.sel{margin-bottom:16px}.sel table{min-width:0}.sel th[scope=row]{white-space:normal}.sel em{display:inline-block;margin-right:8px;padding:1px 9px;border-radius:99px;background:#e6edff;color:#1d3f99;font:600 12px var(--body,inherit)}.sel small{display:block;font-weight:400;font-size:13px;color:var(--muted)}.sel td.num{white-space:nowrap}@media (max-width:640px){.sel th,.sel td{padding-left:10px!important;padding-right:10px!important}.sel td.num:not(:last-child){white-space:normal}.sel-t .sel-no{display:none!important}}
+.sel-t td b{display:block;font-size:16px}.sel-t td small{display:block;color:var(--muted);line-height:1.35}
 .side-help p{color:var(--mute)!important;font-size:14.5px}
 @media (max-width:980px){.pg-grid{grid-template-columns:1fr;gap:0}.pg-side{position:static;padding-top:6px}}
 /* ---------- fact tables ---------- */
@@ -1419,6 +1422,11 @@ html[data-theme="dark"] .side-list a:hover,html[data-theme="dark"] .side-list a[
 html[data-theme="dark"] .side-list a[aria-current=page]{box-shadow:inset 3px 0 0 #2450c8}
 html[data-theme="dark"] .side-list b{color:#d0d9ed}
 html[data-theme="dark"] .side-list small{color:#bfc6d4}
+html[data-theme="dark"] .sel-l li{border-bottom-color:#2f3e5b}
+html[data-theme="dark"] .sel-l b{color:#d0d9ed}
+html[data-theme="dark"] .sel em{background-color:#1b253e;color:#b6c6f1}
+html[data-theme="dark"] .sel small{color:var(--muted)}
+html[data-theme="dark"] .sel-t td small{color:var(--muted)}
 html[data-theme="dark"] .side-help p{color:#bfc6d4 !important}
 html[data-theme="dark"] .pg-facts th:not(.pq-sheet *,.pq-a4 *){background-color:#182137;color:#d0d9ed}
 html[data-theme="dark"] .exlogo{background-color:#151d31;border-color:#2f3e5b}

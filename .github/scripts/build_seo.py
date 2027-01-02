@@ -409,7 +409,7 @@ def aside(depth, current=None, up=None):
     chs = ''.join(f'<li><a href="{up}maths/{slug(c)}/"><span>{E(short(c))}</span><small>{c["m"]} Main</small></a></li>' for c in pop)
     return (f'<aside class="pg-side" aria-label="Sidebar"><div class="side-box side-share"><p class="side-title">Share this page</p><div class="share" data-share></div></div><div class="side-cta"><p class="side-title">Practise free</p><p>Question bank, DPPs, past papers and tests, with full solutions.</p>'
             f'<a class="sb sb-gold when-out" data-login href="#login" rel="nofollow">Login or register</a><a class="sb sb-gold when-in" href="{up}dashboard">Open your dashboard</a></div>'
-            f'<div class="side-box"><p class="side-title">Exams</p><ul class="side-list">{ex}</ul></div>'
+            f'{sel_side(current)}<div class="side-box"><p class="side-title">Exams</p><ul class="side-list">{ex}</ul></div>'
             f'<div class="side-box"><p class="side-title">Popular chapters</p><ul class="side-list side-ch">{chs}</ul><a class="side-more" href="{up}maths">All chapters &rarr;</a></div>'
             f'<div class="side-box side-help"><p class="side-title">Need help?</p><p>Questions about signing in, plans or a question in the bank?</p><a href="{up}contact/">Contact us &rarr;</a></div><div class="side-box"><p class="side-title">Follow us</p>{social_row('soc soc-side')}</div></aside>')
 
@@ -678,7 +678,40 @@ def fold_h2(h, first=True):
     """Every <h2 id="..."> part of some HTML becomes a fold; the first one is open."""
     p = re.split(r'<h2 id="([^"]+)">(.*?)</h2>', h, flags=re.S)
     return p[0] + ''.join(fold(p[i], p[i + 1], p[i + 2], first and i == 1) for i in range(1, len(p), 3))
-def gd_fold(i, head, body): return fold(f'sec{i}', f'<span class="gd-ico">{svg(GD_ICONS[(i - 1) % len(GD_ICONS)], 20)}</span><span class="gd-t">{E(head)}</span>', body, i == 1, 'gd-f')
+def gd_fold(i, head, body): return fold('selection-ratio' if 'Selection Ratio' in head else f'sec{i}', f'<span class="gd-ico">{svg(GD_ICONS[(i - 1) % len(GD_ICONS)], 20)}</span><span class="gd-t">{E(head)}</span>', body, i == 1, 'gd-f')
+
+# ---------- selection ratio (owner's order, 2 Jan 2027): how many clear the exam, how many get a seat. Numbers in selection.json (change them every season); the ratios are counted here ----------
+SEL = json.load(open('.github/scripts/selection.json', encoding='utf-8'))
+def inr(n): s = str(int(n)); return s if len(s) < 4 else re.sub(r'(?<=\d)(?=(\d\d)+$)', ',', s[:-3]) + ',' + s[-3:]
+def one_in(a, b):
+    x = a / b; return f'1 in {inr(round(x, -1 if x >= 1000 else None))}' if x >= 9.5 else f'1 in {x:.1f}'.replace('.0', '') if x >= 1.5 else f'{100 * b / a:.0f} in 100'
+def sel_body(sl):
+    """A row of selection.json: words, candidates, selected, flag (1 = the second number is an estimate, 2 = the first, 3 = both). Three columns only, so the ratio is seen on a phone without swiping."""
+    x = SEL[sl]; ab = lambda n, on: ('about ' if on else '') + inr(n)
+    def row(lv, t, a, b, f=0, of=True):
+        p = 100 * b / a
+        return (f'<tr><th scope="row">{f"<em>{E(lv)}</em>" if lv else ""}{E(t)}{f"<small>of {ab(a, f & 2)} candidates</small>" if of else ""}</th><td class="num">{ab(b, f & 1)}</td><td class="num"><b>{one_in(a, b)}</b><small>{p:.{2 if p < 1 else 1 if p < 10 else 0}f}%</small></td></tr>')
+    num = lambda *a: [f'<th scope="col" class="num">{t}</th>' for t in a]
+    h = f'<p>The selection ratio says how many candidates compete for one place. Numbers of {E(x["year"])}.</p>'
+    if x['clear']: h += '<h3>To clear the exam</h3>' + tbl(['Step', *num('Cleared', 'Ratio')], ''.join(row('', *r) for r in x['clear']), 'sel')
+    if x['col']:
+        c = x.get('cols', ['Level', 'Colleges', 'Seats']); r0 = x['col'][0]
+        h += f'<h3>{x.get("h2", "To get into a college")}</h3><p>Counted from {ab(r0[2], (r0[4] if len(r0) > 4 else 0) & 2)} candidates who wrote the exam.</p>' + tbl([c[1], *num(c[2], 'Ratio')], ''.join(row(*(r + [0])[:5], of=False) for r in x['col']), 'sel')
+    return h + f'<p>{E(x["note"])}</p>' + ('<p class="pg-fine">Seats are also divided by category (OPEN, OBC-NCL, SC, ST, EWS), so your own ratio can be different. Compiled from official results and public reports.</p>' if x['col'] and 'cols' not in x and sl != 'nda' else '<p class="pg-fine">Compiled from official results and public reports.</p>')
+def sel_lines(sl):
+    x = SEL[sl]; o = [(x['clear'][0][0], one_in(*x['clear'][0][1:3]))] if x['clear'] else []
+    c = x['col']; return o + [(t, one_in(a, b)) for l, t, a, b, *_ in ([c[0], c[-1]] if len(c) > 1 else c)]
+def sel_all(order):
+    """The comparison table of /exams."""
+    def cell(l, v): return f'<td data-l="{l}"><b>{one_in(*v[1:3])}</b><small>{E(v[0])}</small></td>' if v else f'<td class="sel-no" data-l="{l}">&ndash;</td>'
+    def row(e):
+        x = SEL[e[2]]; c = [v[1:] for v in x['col']]; no = '<td data-l="To clear the exam"><b>No pass mark</b><small>Everybody gets a rank or a score</small></td>'
+        return f'<tr>{ex_cell(e, info_url(e) + "#selection-ratio")}{cell("To clear the exam", x["clear"][0]) if x["clear"] else no}{cell("Top or good colleges", c[0] if c and "cols" not in x else None)}{cell("Any seat", c[-1] if len(c) > 1 and "cols" not in x else None)}</tr>'
+    return an_tbl((('Exam', ''), ('To clear the exam', ''), ('Top or good colleges', ''), ('Any seat', '')), ''.join(row(e) for e in order if SEL.get(e[2], {}).get('clear') or SEL.get(e[2], {}).get('col')), 'sel-t')
+def sel_side(sl):
+    """The small box in the sidebar of every page of an exam."""
+    li = ''.join(f'<li><span>{E(t)}</span><b>{r_}</b></li>' for t, r_ in sel_lines(sl)) if sl in SEL else ''
+    return f'<div class="side-box"><p class="side-title">Selection ratio</p><ul class="sel-l">{li}</ul><a class="side-more" href="/exams/{"cuet-ug" if sl == "cuet" else sl}#selection-ratio">See the full table &rarr;</a></div>' if li else ''
 
 def trail(*items):
     """The line "Home > Exams > JEE Main > Chapterwise (PYQs)" above a heading and the same trail for search engines. items: (name, address without the site); the last one is the open page.
@@ -909,6 +942,7 @@ def exam_page(e):
         tl = [x for x in secs if re.search(r'timeline', x['h'], re.I)]
         head_secs = secs[:pi + 1]; rest = [x for x in secs[pi + 1:] if x not in tl]
         items += [(x['h'], gsec(x)) for x in head_secs]
+        if sl in SEL: items.insert(1, (f'{name} Selection Ratio', sel_body(sl)))
         if items: items[-1] = (items[-1][0], items[-1][1] + related('/', *([(pyqs_url(e), f'{name}: chapterwise questions (PYQs)')] if s else []) + ([(papers_url(e), f'{name}: previous year papers (PYPs)')] if s else []) + [(ana_url(e) if e in Q_EXAMS else 'maths', f'{name}: chapterwise analysis' if e in Q_EXAMS else 'All maths chapters')] + ([('exams/isc' if sl == 'cbse' else 'exams/cbse', 'ISC Class 12' if sl == 'cbse' else 'CBSE Class 12')] if e in BOARDS else [])))
         d = dates_block(e, cd=False) if has_dates else ''
         if d and ('<table' in d or 'bulletin' in d): items.append((f'{name}: important dates', d.split('</h2>', 1)[1]))
@@ -1315,6 +1349,7 @@ def exams_hub():
     cds = ''.join(f'<div class="cd-card"><h3><a href="/{info_url(e)}#dates">{exlogo(e, "/", 30)} {E(e[1])}</a></h3>{countdown(e)}</div>' for e in dated)
     crumbs = '<a href="/">Home</a> &rsaquo; <span aria-current="page">Exams</span>'
     main = f"""{an_sec('compare', 'Compare the exams', 'Open an exam for its dates, pattern, safe scores, fees, seats and colleges; its other tabs hold the past questions, the papers, the syllabus and the marking scheme.', an_tbl((('Exam', ''), ('For admission to', ''), ('Past questions', 'an-w'), ('Years', 'nw'), ('Next exam', 'nw'), ('', '')), rows, 'an-ex'))}
+{an_sec('selection-ratio', 'Selection ratio of each exam', 'How many candidates compete for one place: to clear the exam, and to get a seat. The exam page has the full table with good, medium and other colleges.', sel_all(order))}
 {an_sec('dates', 'Next exam dates', 'The nearest exam stands first. For CBSE and ISC it is the day of the Mathematics paper.', f'<div class="cd-grid">{cds}</div>' + (f'<p class="pg-fine">{E(" and ".join(e[1] for e in wait))}: the date of 2027 is not announced yet. Dates can change, so confirm them on the official website of the exam.</p>' if wait else ''))}
 {cta(1, "Pick an exam, open its papers shift by shift and practise with full solutions. Starting is free.", cur='exams/')}"""
     body = band(crumbs, 'Exams We Cover', 'Every exam with its date, pattern, colleges and all of its past maths questions.', ((len(ALL_EXAMS), 'exams'), (f'{total:,}', 'past questions'), (sum(STATS[e[0]]['papers'] for e in Q_EXAMS), 'past papers'), (f'{min(STATS[e[0]]["first"] for e in Q_EXAMS)}&ndash;{max(STATS[e[0]]["last"] for e in Q_EXAMS)}', 'years'))) + '\n' + grid(main, 1)

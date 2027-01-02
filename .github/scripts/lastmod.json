@@ -8,11 +8,11 @@
 "2027-01-02"
 ],
 "exams": [
-"edc64731f5e4",
+"612fdf67780e",
 "2027-01-02"
 ],
 "exams/aieee": [
-"faee0926dcda",
+"4b125e04337a",
 "2027-01-02"
 ],
 "exams/aieee/chapterwise-analysis": [
@@ -92,7 +92,7 @@
 "2026-12-29"
 ],
 "exams/cbse": [
-"28fc9ed3cc27",
+"695040e81307",
 "2027-01-02"
 ],
 "exams/cbse/chapterwise-analysis": [
@@ -320,7 +320,7 @@
 "2026-12-29"
 ],
 "exams/csir-net": [
-"d7c326af2975",
+"06cfb103156d",
 "2027-01-02"
 ],
 "exams/csir-net/chapterwise-analysis": [
@@ -348,7 +348,7 @@
 "2027-01-02"
 ],
 "exams/cuet-ug": [
-"40a28e86a97f",
+"7b962ef94037",
 "2027-01-02"
 ],
 "exams/cuet-ug/chapterwise-analysis": [
@@ -440,7 +440,7 @@
 "2026-12-29"
 ],
 "exams/gate": [
-"fc707593c096",
+"e8ee1322a4ad",
 "2027-01-02"
 ],
 "exams/gate/chapterwise-analysis": [
@@ -456,7 +456,7 @@
 "2027-01-02"
 ],
 "exams/gate/maths-pyps/gate-2026": [
-"dadbfdea662f",
+"bce926e5070d",
 "2027-01-02"
 ],
 "exams/gate/maths-pyqs": [
@@ -468,7 +468,7 @@
 "2027-01-02"
 ],
 "exams/iat": [
-"45f4219659be",
+"3e33f1982be1",
 "2027-01-02"
 ],
 "exams/iat/chapterwise-analysis": [
@@ -532,7 +532,7 @@
 "2026-12-29"
 ],
 "exams/iit-jam": [
-"97c8ec3f07ad",
+"bd95288ec046",
 "2027-01-02"
 ],
 "exams/iit-jam/chapterwise-analysis": [
@@ -584,7 +584,7 @@
 "2027-01-02"
 ],
 "exams/iit-jee": [
-"79048ede4225",
+"cad422e6c46c",
 "2027-01-02"
 ],
 "exams/iit-jee/chapterwise-analysis": [
@@ -700,7 +700,7 @@
 "2026-12-29"
 ],
 "exams/isc": [
-"ad339fcbf03f",
+"b4759b8c3686",
 "2027-01-02"
 ],
 "exams/isc/chapterwise-analysis": [
@@ -752,7 +752,7 @@
 "2026-12-29"
 ],
 "exams/jee-advanced": [
-"f884be957cd1",
+"3e350403563b",
 "2027-01-02"
 ],
 "exams/jee-advanced/chapterwise-analysis": [
@@ -888,7 +888,7 @@
 "2026-12-29"
 ],
 "exams/jee-main": [
-"862dc84be07a",
+"8a01146f9c6c",
 "2027-01-02"
 ],
 "exams/jee-main/chapterwise-analysis": [
@@ -1676,7 +1676,7 @@
 "2026-12-29"
 ],
 "exams/kcet": [
-"8a8312150403",
+"ba67bd797329",
 "2027-01-02"
 ],
 "exams/kcet/chapterwise-analysis": [
@@ -1740,7 +1740,7 @@
 "2026-12-29"
 ],
 "exams/nda": [
-"28cb3688ded1",
+"aef66bd404bb",
 "2027-01-02"
 ],
 "exams/nda/chapterwise-analysis": [
@@ -2780,7 +2780,7 @@
 "2027-01-02"
 ],
 "q/consider-the-differential-equation-with-the-initial-to-two-decimal-places-03ffa4": [
-"0c6d06168a5f",
+"eade18abd221",
 "2027-01-02"
 ],
 "q/consider-the-ellipse-given-by-let-be-the-hyperbola-then-the-value-of-is-3f4e5c": [

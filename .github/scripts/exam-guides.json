@@ -1423,8 +1423,8 @@
        ],
        [
         "CUET UG 2026",
-        "~13,60,000+",
-        "~11,20,000+",
+        "15,68,867",
+        "11,64,098",
         "300+ Universities",
         "~3,20,000+ (71,000+ in DU alone)"
        ],
@@ -3337,10 +3337,10 @@
        ],
        [
         "JEE Advanced 2026",
-        "~1,90,000+",
-        "~1,83,000+",
-        "~50,000+",
-        "~18,160+ (23 IITs)"
+        "1,87,389",
+        "1,79,694",
+        "56,880",
+        "18,951 (23 IITs)"
        ],
        [
         "JEE Advanced 2025",
@@ -3944,7 +3944,7 @@
    {
     "blocks": [
      {
-      "p": "Every candidate who writes JEE Main receives an NTA Percentile Score and an All India Rank (AIR). Selection happens at two levels: (1) qualifying for JEE Advanced (top ~2,50,000 candidates), and (2) securing a seat in NITs, IIITs, and GFTIs via JoSAA counselling (~60,000+ central seats)."
+      "p": "Every candidate who writes JEE Main receives an NTA Percentile Score and an All India Rank (AIR). Selection happens at two levels: (1) qualifying for JEE Advanced (top ~2,50,000 candidates), and (2) securing a seat in NITs, IIITs, and GFTIs via JoSAA counselling (48,372 seats in 2026, without the IITs)."
      },
      {
       "table": [
@@ -3953,42 +3953,42 @@
         "Unique Registered",
         "Appeared (Wrote Exam)",
         "Qualified for JEE Adv",
-        "JoSAA Central Seats"
+        "JoSAA Seats (with IITs)"
        ],
        [
         "JEE Main 2026",
-        "~15,40,000+",
-        "~14,75,000+",
-        "~2,50,000",
-        "~61,500+ (NIT/IIIT/GFTI)"
+        "16,04,854",
+        "15,38,468",
+        "2,50,182",
+        "67,323"
        ],
        [
         "JEE Main 2025",
         "15,39,848",
         "14,75,103",
         "2,50,236",
-        "~60,500 (NIT/IIIT/GFTI)"
+        "62,853"
        ],
        [
         "JEE Main 2024",
         "14,76,557",
         "14,15,110",
         "2,50,284",
-        "~59,900 (NIT/IIIT/GFTI)"
+        "~59,900"
        ],
        [
         "JEE Main 2023",
         "11,62,398",
         "11,13,325",
         "2,50,255",
-        "~57,100 (NIT/IIIT/GFTI)"
+        "~57,100"
        ],
        [
         "JEE Main 2022",
         "10,26,799",
         "9,05,590",
         "2,62,179",
-        "~54,400 (NIT/IIIT/GFTI)"
+        "~54,400"
        ]
       ]
      }
@@ -4210,19 +4210,19 @@
          [
           "NITs (National Institutes of Technology)",
           "31 + IIEST Shibpur",
-          "~24,500+",
+          "25,162",
           "50% Home State (HS) + 50% Other State (OS)"
          ],
          [
           "IIITs (Indian Institutes of Information Technology)",
           "26",
-          "~9,900+",
+          "11,518",
           "100% All India (AI) quota (no Home State quota)"
          ],
          [
           "GFTIs (Govt-Funded Technical Institutes)",
           "40+",
-          "~9,400+",
+          "~11,700",
           "Mix of All India & Home State quotas depending on institute"
          ],
          [
