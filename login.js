@@ -81,7 +81,7 @@
       mount(); root.textContent = ''; root.append(box); root.hidden = false; document.body.classList.add('lm-open'); box.setAttribute('tabindex', '-1'); var i = box.querySelector('input'), touch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches; root.scrollTop = box.scrollTop = 0; setTimeout(function () { (touch || !i ? box : i).focus({ preventScroll: true }); }, 30);   /* on a phone the first field is never focused by itself: the keyboard would open and scroll the heading away */
     }
     if (window.AvantiCare) return go();
-    var s = document.createElement('script'); s.src = base + 'care.js?v=1321'; s.onload = go; s.onerror = function () { toast('The form could not be loaded. Please try again.'); }; document.head.append(s);
+    var s = document.createElement('script'); s.src = base + 'care.js?v=1322'; s.onload = go; s.onerror = function () { toast('The form could not be loaded. Please try again.'); }; document.head.append(s);
   }
 
   function open(opts) {
@@ -162,7 +162,7 @@
       } }));
     var dialog = h('div', { class: 'lm-dialog' },
       h('button', { type: 'button', class: 'lm-x', 'aria-label': 'Close', text: '×', onclick: close }),
-      h('img', { class: 'lm-logo', src: base + 'img/ankit-logo-light.png?v=1321', alt: 'अंक-IT Mathematics', width: 220, height: 81 }),
+      h('img', { class: 'lm-logo', src: base + 'img/ankit-logo-light.png?v=1322', alt: 'अंक-IT Mathematics', width: 220, height: 81 }),
       h('h2', { id: 'lmTitle', text: 'Log in or sign up' }),
       h('p', { class: 'lm-sub', text: 'One account for everybody, free of charge. New here? Continue with Google' + (DISCORD_ON ? ', Discord' : '') + (TELEGRAM_BOT_ID ? ' or Telegram' : '') + ' and your account is created for you.' }),
       /* what is free, what Premium gives and the free week (owner's order, 1 Jan 2027) */

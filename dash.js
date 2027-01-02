@@ -24,6 +24,8 @@ const EXAMS = [
   { slug: 'cuet', name: 'CUET-UG', short: 'CUET-UG', tone: '#0891b2', banks: ['CUET', 'CUET-UG', 'CUET UG'], logo: 'img/exams/cuet-ug.webp' },
   /* IIT JAM Mathematics (MA): a masters-level exam with its OWN syllabus (chapters JAM1 to JAM9, qb/data/jam/), kept apart from every other exam */
   { slug: 'iit-jam', name: 'IIT JAM', label: 'IIT JAM (Mathematics)', short: 'JAM', tone: '#3b2f8f', banks: ['IIT JAM', 'JAM'], logo: 'img/exams/iit-jam.webp', note: 'Mathematics (MA)', own: true },
+  /* CUET-PG Mathematics (SCQP19): the JAM chapters it shares with IIT JAM and CPG1 to CPG6 (qb/data/pg/) */
+  { slug: 'cuet-pg', name: 'CUET-PG', label: 'CUET-PG Mathematics (SCQP19)', short: 'CUET-PG', tone: '#0e7490', banks: ['CUET-PG', 'CPG'], logo: 'img/exams/cuet-pg.webp', note: 'Mathematics (SCQP19)', own: true },
   /* CSIR-NET and GATE share one chapter list of their own (PG1 to PG16 and PGA, qb/data/pg/) */
   { slug: 'csir-net', name: 'CSIR-NET', label: 'CSIR-NET Mathematical Sciences', short: 'NET', tone: '#0f766e', banks: ['CSIR-NET', 'NET'], logo: 'img/exams/csir-net.webp', note: 'Mathematical Sciences (704)', own: true },
   { slug: 'gate', name: 'GATE', label: 'GATE Mathematics (MA)', short: 'GATE', tone: '#9a3412', banks: ['GATE'], logo: 'img/exams/gate.webp', note: 'Mathematics (MA)', own: true }
@@ -838,7 +840,7 @@ async function route() {
 }
 /* The Tests pages (portal.js) ask the Question Bank engine for the questions. On the dashboard that engine is not loaded, so the same list is built here from
    the dashboard's own data. Downloads (PDF of a paper or an answer sheet) are made by the Question Bank, so those open there. */
-const QB_EXAM = { 'JEE Main': 'Main', 'AIEEE': 'Main', 'JEE Advanced': 'Adv', 'IIT': 'Adv', 'KCET': 'KCET', 'IAT': 'IAT', 'NDA': 'NDA', 'CBSE': 'CBSE', 'CBSE 12': 'CBSE', 'ISC': 'ISC', 'CUET-UG': 'CUET', 'CUET UG': 'CUET', 'CUET': 'CUET', 'IIT JAM': 'JAM', 'JAM': 'JAM', 'CSIR-NET': 'NET', 'GATE': 'GATE' };
+const QB_EXAM = { 'JEE Main': 'Main', 'AIEEE': 'Main', 'JEE Advanced': 'Adv', 'IIT': 'Adv', 'KCET': 'KCET', 'IAT': 'IAT', 'NDA': 'NDA', 'CBSE': 'CBSE', 'CBSE 12': 'CBSE', 'ISC': 'ISC', 'CUET-UG': 'CUET', 'CUET UG': 'CUET', 'CUET': 'CUET', 'IIT JAM': 'JAM', 'JAM': 'JAM', 'CUET-PG': 'CPG', 'CSIR-NET': 'NET', 'GATE': 'GATE' };
 const TE_EXAMS = { Main: 1, Adv: 1, KCET: 1, IAT: 1, NDA: 1 };   /* the exams of the Question Bank engine (teacher.b870.js) */
 /* one question of the test pages, from its index entry: no text yet (q, o, a, f are filled in by AvantiContent.fill when needed) */
 function qbLight(x) {
@@ -858,14 +860,14 @@ const dashBank = () => BANKP || (BANKP = (async () => {
   D.rows.forEach(r => { if (lk && !r.P) return; const x = D.ix.byId.get(r.id), q = x && qbLight(x); if (q) { qs.push(q); byId.set(q.i, q); } });
   /* the IIT JAM chapters (own syllabus) are added for the tests and the downloads; JAM is not one of TE_EXAMS, so they never appear in the DPP maker */
   const known = new Set((meta.chapters || []).map(c => c.c)), more = D.chapters.filter(c => !known.has(c.chapter_code));   /* also CUET-UG's Applied Mathematics chapters (12M29 to 12M32), which bank-meta.json does not have */
-  meta.chapters = (meta.chapters || []).concat(more.map(c => ({ c: c.chapter_code, n: c.chapter, t: c.board ? (D.topics[c.chapter_code] || []).map(t => t.topic) : null, cl: /^(JAM|PG)/.test(c.chapter_code) ? 'JAM' : c.class, o: c.order })));
+  meta.chapters = (meta.chapters || []).concat(more.map(c => ({ c: c.chapter_code, n: c.chapter, t: c.board ? (D.topics[c.chapter_code] || []).map(t => t.topic) : null, cl: /^(JAM|PG|CPG)/.test(c.chapter_code) ? 'JAM' : c.class, o: c.order })));
   meta.syl = Object.assign({}, meta.syl); more.forEach(c => { if (!meta.syl[c.chapter_code]) meta.syl[c.chapter_code] = (D.topics[c.chapter_code] || []).map((t, k) => [k + 1, t.topic, t.topic_code]); });
   meta.chapters.forEach(c => chapters.set(c.c, c));
   if (C.mode() === 'full') await C.fill(qs);   /* the admin has the whole bank already: everything is filled in at once, as before */
   BANKQ = qs;
   /* the Question Bank engine (Own DPP Maker, PDF / Word / PowerPoint) uses the same light questions */
   window.__BANK = { chapters: meta.chapters, syl: meta.syl, qs: qs.filter(q => TE_EXAMS[q.e]) };
-  window.__BANK.extra = qs.filter(q => q.e === 'CBSE' || q.e === 'ISC' || q.e === 'CUET' || q.e === 'JAM' || q.e === 'NET' || q.e === 'GATE');   /* board-paper questions: not in the engine's own lists, but exports (PDF, Word, PowerPoint) must find them */
+  window.__BANK.extra = qs.filter(q => q.e === 'CBSE' || q.e === 'ISC' || q.e === 'CUET' || q.e === 'JAM' || q.e === 'CPG' || q.e === 'NET' || q.e === 'GATE');   /* board-paper questions: not in the engine's own lists, but exports (PDF, Word, PowerPoint) must find them */
   return { qs, byId, chapters };
 })().catch(e => { BANKP = null; throw e; }));
 /* PDF / Word / PowerPoint exports are made by the Question Bank engine: it is loaded here, in the background, the first time a download is asked for */

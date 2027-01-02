@@ -3,7 +3,7 @@ TOTALLY SEPARATE from the JEE / school chapters: never in /maths/<chapter>, neve
 written below; each exam shows only its own topics (N = CSIR-NET, G = GATE, B = both). PGA = General Aptitude, the first part of both papers: the last chapter of both exams.
 `python3 .github/scripts/pg_syllabus.py` writes bank/meta/pg-chapters.json and pg-topics.json (for the dashboard). A new subtopic goes at the END of its chapter: the codes are stored in the questions."""
 import json, os, re
-EXAMS = {'IIT JAM': 'iit-jam', 'CSIR-NET': 'csir-net', 'GATE': 'gate'}   # exam field of the records -> address
+EXAMS = {'IIT JAM': 'iit-jam', 'CSIR-NET': 'csir-net', 'GATE': 'gate', 'CUET-PG': 'cuet-pg'}   # exam field of the records -> address
 APT = 'PGA'
 _PG = """
 Calculus of Several Variables and Vector Calculus
@@ -55,7 +55,8 @@ CH = {c['code']: c for c in CHAPTERS}
 def slug(code): return re.sub(r'[^a-z0-9]+', '-', CH[code]['name'].lower()).strip('-')
 def topics_of(exam, code): l = {'CSIR-NET': 'N', 'GATE': 'G'}[exam]; return [n for k, (n, w) in TOPICS.items() if k.split('.')[0] == code and w in (l, 'B')]
 # IIT JAM and CUET-PG: the two M.Sc. entrance exams share ONE Learn link (owner's order, 2 Jan 2027). JAM<n> = a chapter of the JAM list above, CPG<n> = only in CUET-PG (SCQP19).
-# The topics are those of NTA's syllabus of SCQP19; "+" = not in the syllabus of IIT JAM. CPG is not in bank/meta yet: add it there with the first CUET-PG paper.
+# The topics are those of NTA's syllabus of SCQP19; "+" = not in the syllabus of IIT JAM. The questions of CUET-PG are stored under these codes
+# and under the subtopics of the JAM list (bank/meta/jam-topics.json); MORE = subtopics only CUET-PG uses, Q_ONLY = a last chapter for questions outside NTA's syllabus.
 _CPG = """
 JAM1 Sequences and Series of Real Numbers
  Convergence and Divergence of a Sequence | Bounded and Monotone Sequences | Cauchy Sequences | Absolute and Conditional Convergence | Comparison, Ratio and Root Tests | Leibnitz Test for Alternating Series | Power Series and Domain of Convergence | Taylor's and Maclaurin's Series | Term-wise Differentiation and Integration
@@ -86,6 +87,14 @@ CPG5 Linear Programming
 """
 _c = _CPG.strip().split('\n')
 CPG = [{'c': n.split(' ', 1)[0], 'n': n.split(' ', 1)[1], 't': [[x.strip().lstrip('+ ')] for x in t.split('|')], 'own': t.strip()[0] == '+'} for n, t in zip(_c[::2], _c[1::2])]   # chapters of CUET-PG, in the order of exam-refs.json
+MORE = {'JAM3.6': "Homogeneous Functions and Euler's Theorem", 'JAM7.6': 'Symmetric, Hermitian, Orthogonal and Unitary Matrices', 'CPG3.8': 'Singularities and Residues', 'CPG3.9': 'Complex Numbers and Elementary Functions', 'CPG3.10': 'Möbius Transformations', 'CPG4.5': 'Vectors and Their Products'}
+Q_ONLY = {'CPG6': ('Other Topics', ['Partial Differential Equations', 'Sets, Relations and Functions', 'Number Theory and Algebra'])}
+CPG_IN = [c['c'] for c in CPG] + list(Q_ONLY)   # the chapters of the questions of CUET-PG, in this order
+for _c in CPG: CH.get(_c['c'], {'in': set()})['in'].add('CUET-PG')
+for _i, _k in enumerate(k for k in CPG_IN if k[0] == 'C'):
+    _n, _t = Q_ONLY.get(_k) or next((c['n'], [t[0] for t in c['t']]) for c in CPG if c['c'] == _k)
+    CHAPTERS.append({'code': _k, 'no': 21 + _i, 'cls': 13, 'name': _n, 'in': {'CUET-PG'}}); TOPICS.update({f'{_k}.{j}': (t, 'C') for j, t in enumerate(_t, 1)})
+TOPICS.update({k: (n, 'C') for k, n in MORE.items()}); CH = {c['code']: c for c in CHAPTERS}
 def learn_list(key):
     """The chapters of a shared Learn link: [(name, which exam asks it, chapter code)]."""
     if key == 'iit-jam-cuet-pg':
@@ -94,7 +103,7 @@ def learn_list(key):
         out.insert(6, (CH['JAM6']['name'] if 'JAM6' in CH else 'Basic Algebra', 'IIT JAM only', 'JAM6')); return out
     return [(c['name'], 'CSIR-NET and GATE' if len(c['in']) == 2 else f"{next(iter(c['in']))} only", c['code']) for c in CHAPTERS if c['cls'] == 14]
 if __name__ == '__main__':
-    pg = [c for c in CHAPTERS if c['cls'] > 13]
-    json.dump([{'chapter_code': c['code'], 'chapter': c['name'], 'exam': 'CSIR-NET, GATE', 'in': sorted(c['in']), 'order': c['no']} for c in pg], open(os.path.join(_meta, 'pg-chapters.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+    pg = [c for c in CHAPTERS if c['code'][:3] != 'JAM']
+    json.dump([{'chapter_code': c['code'], 'chapter': c['name'], 'exam': 'CUET-PG' if c['cls'] == 13 else 'CSIR-NET, GATE', 'in': sorted(c['in']), 'order': c['no']} for c in pg], open(os.path.join(_meta, 'pg-chapters.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     json.dump([{'chapter_code': k.split('.')[0], 'topic_code': k, 'topic': n, 'in': w} for k, (n, w) in TOPICS.items()], open(os.path.join(_meta, 'pg-topics.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     print(len(pg), 'chapters', len(TOPICS), 'topics')

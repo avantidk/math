@@ -30,6 +30,7 @@ EXAMS = {
     'AIEEE': ('aieee', 'AIEEE', 'AIEEE', 'aieee', 'aieee', 75, True),
     'IIT': ('iit-jee', 'IIT-JEE', 'IIT', 'iit-jee', 'iit-jee', 65, True),
     'IIT JAM': ('iit-jam', 'IIT JAM', 'IIT JAM', 'iit-jam', 'iit-jam', 180, False),
+    'CUET-PG': ('cuet-pg', 'CUET-PG', 'CUET-PG', 'cuet-pg', 'cuet-pg', 90, False),
     'CSIR-NET': ('csir-net', 'CSIR-NET', 'CSIR-NET', 'csir-net', 'csir-net', 180, False),
     'GATE': ('gate', 'GATE', 'GATE', 'gate', 'gate', 180, False),
 }

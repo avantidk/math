@@ -418,7 +418,7 @@ def build(work, qid, man=None):
     if isinstance(sol, dict):   # a solution stored with its own picture: {"t": text, "f": {"svg": ...}}
         sol_svg = (sol.get('f') or {}).get('svg'); sol = sol.get('t') or ''
     c = chapter_of(r['chapter_code']); cuet = r.get('exam') == 'CUET-UG'
-    ch_path = f"exams/cuet-ug/maths-pyqs?chapter={B.ANY_SLUG[r['chapter_code']]}" if cuet and r['chapter_code'] in CUET_ONLY else f"exams/{B.SLUG_OF.get(LPP_EXAMS.get(r.get('exam'), 'jee-main'), LPP_EXAMS.get(r.get('exam'), 'jee-main'))}/maths-pyqs?chapter={B.ANY_SLUG[c['code']]}" if c['code'] in OOS else f'maths/{B.slug(c)}'
+    ch_path = f"exams/cuet-ug/maths-pyqs?chapter={B.ANY_SLUG[r['chapter_code']]}" if cuet and r['chapter_code'] in CUET_ONLY else f"exams/{B.SLUG_OF.get(LPP_EXAMS.get(r.get('exam'), 'jee-main'), LPP_EXAMS.get(r.get('exam'), 'jee-main'))}/maths-pyqs?chapter={B.ANY_SLUG[c['code']]}" if c['code'] in OOS else f"exams/{B.PGS.EXAMS[r['exam']]}/maths-pyqs?chapter={B.ANY_SLUG[c['code']]}" if c['code'] in B.PGS.CH else f'maths/{B.slug(c)}'
     own = own_book(r)
     if own: c, ch_path, _ = own
     pg = r['chapter_code'] in B.PGS.CH   # an exam after graduation: its chapters never stand among the maths chapters of the school exams
@@ -563,7 +563,7 @@ def lean_page(title, desc, canon, body, ld, noindex, widget='', og=False):
 '''
 
 
-SITEMAP_TOP = 1500   # owner's order, 26 Dec 2026: Google reads about 100 addresses a day here, so sitemap-q.xml offers only the best pages; raise this number step by step once they are indexed
+SITEMAP_TOP = 1600   # owner's order, 26 Dec 2026: Google reads about 100 addresses a day here, so sitemap-q.xml offers only the best pages; raise this number step by step once they are indexed
 def best_pages(slugs, man):
     """The SITEMAP_TOP best question pages: (1) the 10 most important of every chapter page, (2) questions asked again in 3 or more papers,
     (3) the newest JEE Main and JEE Advanced year, (4) the newest paper of every other running exam, (5) questions asked in 2 papers, (6) then JEE Main / JEE Advanced, newest first."""

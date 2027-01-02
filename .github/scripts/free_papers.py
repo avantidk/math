@@ -25,6 +25,7 @@ PAPERS = [
     ('isc', 'ISC Class 12', 'ISC-2026-2026-Improvement-908496', '2026 Improvement', 24),
     ('cuet-ug', 'CUET-UG', 'CUET-2026-14-May-2026-Shift-2-Slot-2-62ea55', '14 May 2026, Shift 2', 60),
     ('iit-jam', 'IIT JAM', 'JAM-2026-15-Feb-2026-Forenoon-2333dd', '15 Feb 2026, Forenoon', 180),
+    ('cuet-pg', 'CUET-PG', 'CPG-2026-18-Mar-2026-Shift-2-c33c9b', '18 Mar 2026, Shift 2', 90),
     ('csir-net', 'CSIR-NET', 'NET-2026-17-Jul-2026-Shift-2-78cac7', 'June 2026', 180),
     ('gate', 'GATE', 'GATE-2026-7-Feb-2026-39aae5', '7 Feb 2026', 180),
 ]

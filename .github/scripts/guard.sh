@@ -76,7 +76,7 @@ for f in glob.glob('maths/list/*.json'):
     if n != len(d['r']): no.append(f'{f} has {len(d["r"])} questions, the bank {n}')
 if len(glob.glob('maths/list/*.json')) != 24: no.append('maths/list must hold the 24 chapters')
 ex = sorted(glob.glob('exams/list/*.json')); rows = [r[0] for f in ex for r in json.load(open(f))['r']]; bank = sum(len(json.load(open(f))) for f in glob.glob('bank/pyq/*.json'))
-if len(ex) != 13 or len(rows) != bank or len(set(rows)) != bank: no.append(f'exams/list: {len(rows)} questions in {len(ex)} exams, the bank has {bank}')
+if len(ex) != 14 or len(rows) != bank or len(set(rows)) != bank: no.append(f'exams/list: {len(rows)} questions in {len(ex)} exams, the bank has {bank}')
 bad = [k for k in rows if k not in man or not os.path.exists(f'q/{k}.html')]
 if bad: no.append(f'exams/list: {len(bad)} questions without a page, for example {bad[0]}')
 print('\n'.join(no)); sys.exit(1 if no else 0)
@@ -87,7 +87,7 @@ PY
 python3 - <<'PY' || bad "a question paper page breaks the rules (see above)."
 import json, re, os, sys, glob
 P = json.load(open('.github/scripts/papers.json')); known = {x['path'] + '.html' for x in P}; olds = {f"exams/{x['dir']}/maths-pyps/{x['old']}.html" for x in P}; no = []
-for d in sorted({x['dir'] for x in P} | {'jee-main', 'jee-advanced', 'iit-jee', 'aieee', 'kcet', 'nda', 'iat', 'cuet-ug', 'cbse', 'isc', 'iit-jam', 'csir-net', 'gate'}):
+for d in sorted({x['dir'] for x in P} | {'jee-main', 'jee-advanced', 'iit-jee', 'aieee', 'kcet', 'nda', 'iat', 'cuet-ug', 'cbse', 'isc', 'iit-jam', 'cuet-pg', 'csir-net', 'gate'}):
     for f in glob.glob(d + '/*.html'):   # the old addresses (until v1285): only redirects
         if 'http-equiv="refresh"' not in open(f, encoding='utf-8').read(): no.append(f + ' must only lead to the new address')
     for f in glob.glob(f'exams/{d}/maths-pyps/*.html'):

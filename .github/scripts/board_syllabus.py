@@ -142,7 +142,7 @@ def isc(r):
 def topic(r):
     """'12N5.3' (NCERT subtopic), '12I8' (chapter of the ISC book) or ''. JEE and practice questions get their NCERT subtopic too: it is used only where a test is made for an NCERT exam."""
     e = r.get('exam')
-    return '' if e in ('IIT JAM', 'JAM', 'CSIR-NET', 'GATE') else isc(r) if e == 'ISC' else ncert(r)
+    return '' if e in ('IIT JAM', 'JAM', 'CUET-PG', 'CSIR-NET', 'GATE') else isc(r) if e == 'ISC' else ncert(r)
 def shown(r):
     """(chapter code, topic name) under which the question stands in the pages of its own exam."""
     b = topic(r) if r.get('exam') in EXAMS else ''

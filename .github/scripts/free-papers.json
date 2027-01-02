@@ -1075,6 +1075,86 @@
   ]
  },
  {
+  "slug": "cuet-pg",
+  "exam": "CUET-PG",
+  "when": "18 Mar 2026, Shift 2",
+  "mins": 90,
+  "n": 75,
+  "max": 300,
+  "lv": [
+   42,
+   32,
+   1
+  ],
+  "ch": [
+   [
+    "CPG3",
+    "Complex Analysis",
+    11
+   ],
+   [
+    "JAM5",
+    "Differential Equations",
+    11
+   ],
+   [
+    "CPG4",
+    "Vector Calculus",
+    9
+   ],
+   [
+    "JAM7",
+    "Matrices",
+    8
+   ],
+   [
+    "JAM1",
+    "Sequences and Series of Real Numbers",
+    7
+   ],
+   [
+    "JAM8",
+    "Finite Dimensional Vector Spaces",
+    7
+   ],
+   [
+    "CPG1",
+    "Topology of the Real Line",
+    5
+   ],
+   [
+    "JAM4",
+    "Integral Calculus",
+    5
+   ],
+   [
+    "JAM9",
+    "Groups",
+    4
+   ],
+   [
+    "CPG5",
+    "Linear Programming",
+    2
+   ],
+   [
+    "CPG6",
+    "Other Topics",
+    2
+   ],
+   [
+    "JAM2",
+    "Functions of One Real Variable",
+    2
+   ],
+   [
+    "JAM3",
+    "Functions of Two or Three Real Variables",
+    2
+   ]
+  ]
+ },
+ {
   "slug": "csir-net",
   "exam": "CSIR-NET",
   "when": "June 2026",

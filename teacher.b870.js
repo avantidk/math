@@ -167,7 +167,7 @@ function pyqLabel(q) {
   if (q.e === 'Adv') { const m = /Paper\s*(\d)/i.exec(p); return (exOf(q) === 'IIT' ? 'IIT-JEE' : 'JEE ADV') + (m ? ' P' + m[1] : '') + (y ? ' ' + y : ''); }
   if (q.e === 'NDA') { const m = /\((NDA[^)]*)\)/.exec(p); return (m ? m[1] : 'NDA') + (y ? ' ' + y : ''); }
   if (q.e === 'CBSE') return 'CBSE Class 12 ' + (y || '') + (p ? ' (' + p.replace(/^CBSE\.12\.\d{4}\./, '') + ')' : '');
-  return ({ CUET: 'CUET-UG', JAM: 'IIT JAM', NET: 'CSIR-NET', ISC: 'ISC Class 12' }[q.e] || q.e) + (y ? ' ' + y : '');
+  return ({ CUET: 'CUET-UG', JAM: 'IIT JAM', CPG: 'CUET-PG', NET: 'CSIR-NET', ISC: 'ISC Class 12' }[q.e] || q.e) + (y ? ' ' + y : '');
 }
 function tagText(q) { if (q._srcOnly && q.s !== 'P') return '';   /* dashboard list exports: only past-paper questions carry their paper (exam, date, shift) */
   if (q._lvOnly) return '[L' + practiceLevel(q) + ']';   /* PYQ question paper: every question is from the same paper, so only the level is shown */
@@ -761,7 +761,7 @@ function paraGroups(all) {
 /* the exam's logo for the paper header, when every question is from one exam (img/exams/<exam>.webp) */
 function examLogoOf(qs) {
   if (qs.some(q => q && q.s !== 'P')) return '';   /* practice sheets (Cengage, BB, Ln ...) carry no exam logo */
-  const ex = new Set(qs.filter(Boolean).map(q => q.e === 'Main' ? (q.y && q.y < 2013 ? 'aieee' : 'jee-main') : q.e === 'Adv' ? (q.y && q.y < 2013 ? 'iit-jee' : 'jee-advanced') : q.e === 'CBSE' ? 'cbse' : q.e === 'ISC' ? 'isc' : /^CUET/i.test(q.e || '') ? 'cuet-ug' : q.e === 'KCET' ? 'kcet' : q.e === 'IAT' ? 'iat' : q.e === 'NDA' ? 'nda' : q.e === 'JAM' ? 'iit-jam' : q.e === 'NET' ? 'csir-net' : q.e === 'GATE' ? 'gate' : ''));
+  const ex = new Set(qs.filter(Boolean).map(q => q.e === 'Main' ? (q.y && q.y < 2013 ? 'aieee' : 'jee-main') : q.e === 'Adv' ? (q.y && q.y < 2013 ? 'iit-jee' : 'jee-advanced') : q.e === 'CBSE' ? 'cbse' : q.e === 'ISC' ? 'isc' : /^CUET/i.test(q.e || '') ? 'cuet-ug' : q.e === 'KCET' ? 'kcet' : q.e === 'IAT' ? 'iat' : q.e === 'NDA' ? 'nda' : q.e === 'JAM' ? 'iit-jam' : q.e === 'CPG' ? 'cuet-pg' : q.e === 'NET' ? 'csir-net' : q.e === 'GATE' ? 'gate' : ''));
   return ex.size === 1 && !ex.has('') ? 'img/exams/' + [...ex][0] + '.webp' : '';
 }
 const imgData = async src => { const rs = await fetch(src); if (!rs.ok) throw new Error(src); const bl = await rs.blob(), bm = await createImageBitmap(bl), c = document.createElement('canvas'); c.width = bm.width; c.height = bm.height; c.getContext('2d').drawImage(bm, 0, 0);
@@ -1157,7 +1157,7 @@ function exportLib(kind) {
 }
 /* ---------- "PYQ ChapterWise PDF" and "Shift Wise PDF" tabs ---------- */
 const PDFT = { cw: { bucket: 'Main', sel: null, page: 0, v: 0, years: [], key: false }, sw: { bucket: 'Main', sel: null, page: 0, v: 0, year: 'all', key: false } };
-const BUCKET_NAME = { Main: 'JEE Main', Adv: 'JEE Advanced', KCET: 'KCET', IAT: 'IAT', NDA: 'NDA', CBSE: 'CBSE Class 12', ISC: 'ISC Class 12', CUET: 'CUET-UG', JAM: 'IIT JAM', NET: 'CSIR-NET', GATE: 'GATE' };
+const BUCKET_NAME = { Main: 'JEE Main', Adv: 'JEE Advanced', KCET: 'KCET', IAT: 'IAT', NDA: 'NDA', CBSE: 'CBSE Class 12', ISC: 'ISC Class 12', CUET: 'CUET-UG', JAM: 'IIT JAM', CPG: 'CUET-PG', NET: 'CSIR-NET', GATE: 'GATE' };
 const chOrder = cc => { const c = CHMAP.get(cc); return c.cl * 100 + c.o; };
 function pyqOf(bucket) { return BANK.qs.filter(q => q.s === 'P' && q.e === bucket); }
 const cwYearOk = q => !PDFT.cw.years.length || PDFT.cw.years.includes(String(q.y));
@@ -1242,7 +1242,7 @@ function qbJson(n) {
   }
   return QBJ[n];
 }
-const QB_EXAM = { 'JEE Main': 'Main', 'AIEEE': 'Main', 'JEE Advanced': 'Adv', 'IIT': 'Adv', 'KCET': 'KCET', 'IAT': 'IAT', 'NDA': 'NDA', 'CBSE': 'CBSE', 'CBSE 12': 'CBSE', 'ISC': 'ISC', 'CUET-UG': 'CUET', 'CUET UG': 'CUET', 'CUET': 'CUET', 'IIT JAM': 'JAM', 'JAM': 'JAM', 'CSIR-NET': 'NET', 'GATE': 'GATE' };   /* same list as split_content.py and dash.js */
+const QB_EXAM = { 'JEE Main': 'Main', 'AIEEE': 'Main', 'JEE Advanced': 'Adv', 'IIT': 'Adv', 'KCET': 'KCET', 'IAT': 'IAT', 'NDA': 'NDA', 'CBSE': 'CBSE', 'CBSE 12': 'CBSE', 'ISC': 'ISC', 'CUET-UG': 'CUET', 'CUET UG': 'CUET', 'CUET': 'CUET', 'IIT JAM': 'JAM', 'JAM': 'JAM', 'CUET-PG': 'CPG', 'CSIR-NET': 'NET', 'GATE': 'GATE' };   /* same list as split_content.py and dash.js */
 function qbCompact(r, withKcet) {
   const e = QB_EXAM[r.exam]; if (!e) return null;
   const P = r.source === 'PYQ';
@@ -2032,7 +2032,7 @@ const THEME_ICONS = {
 function themeInit() { let m = null; try { m = localStorage.getItem(THEME_KEY); } catch (e) { m = null; } if (m === 'dark' || m === 'light') document.documentElement.setAttribute('data-theme', m); themeApply(themeNow()); }
 function themeToggle() { const m = themeNow() === 'dark' ? 'light' : 'dark'; themeApply(m); try { localStorage.setItem(THEME_KEY, m); } catch (e) { /* optional */ } }
 const GUIDE_HTML = () => `
-<p class="gd-lead">The Mathematics Dashboard is अंक-IT's one place for JEE Maths practice: previous year questions (PYQs) with solutions, practice questions, DPPs, handwritten handouts and online tests with reports. It also covers CBSE and ISC Class 12, CUET-UG, KCET, NDA, IAT, IIT JAM, CSIR-NET and GATE papers.</p>
+<p class="gd-lead">The Mathematics Dashboard is अंक-IT's one place for JEE Maths practice: previous year questions (PYQs) with solutions, practice questions, DPPs, handwritten handouts and online tests with reports. It also covers CBSE and ISC Class 12, CUET-UG, KCET, NDA, IAT, IIT JAM, CUET-PG, CSIR-NET and GATE papers.</p>
 <nav class="gd-toc" aria-label="Guide sections"><a href="#gd-start">Getting started</a><a href="#gd-plans">Free and Premium</a><a href="#gd-home">Dashboard</a><a href="#gd-pyq">PYQs</a><a href="#gd-np">Non-PYQs</a><a href="#gd-dpp">DPPs</a><a href="#gd-games">Games</a><a href="#gd-test">Tests/Exams</a><a href="#gd-take">Taking a test</a><a href="#gd-rep">Reports and answers</a><a href="#gd-ho">Handouts</a><a href="#gd-dates">Exam dates</a><a href="#gd-exp">Downloads</a><a href="#gd-tips">Tips</a></nav>
 <h3 id="gd-start">Getting started</h3>
 <ul>
@@ -2044,7 +2044,7 @@ const GUIDE_HTML = () => `
 <h3 id="gd-plans">Free, Premium and Avanti</h3>
 <p>Free is open to every account that signs in. <b>Every new account can use all Premium features free for 7 days.</b> If you like it, buy Premium: one plan for everybody, Rs. 365 a year, no auto-renewal. Nothing is charged by itself. Students on the Avanti list and Avanti staff have Premium without paying. A payment is not refunded once made, so try the free week first.</p>
 <div class="gd-tw"><table class="gd-t"><thead><tr><th>What you get</th><th>Free</th><th>Premium / Avanti</th></tr></thead><tbody>
-<tr><td>All PYQs of every exam (JEE, CBSE, ISC, CUET-UG, KCET, NDA, IAT, IIT JAM, CSIR-NET, GATE) with answers and solutions</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>All PYQs of every exam (JEE, CBSE, ISC, CUET-UG, KCET, NDA, IAT, IIT JAM, CUET-PG, CSIR-NET, GATE) with answers and solutions</td><td>Yes</td><td>Yes</td></tr>
 <tr><td>Every kind of test: past papers, chapter-wise and full-length mocks, must-solve tests, your own tests (from PYQs)</td><td>Yes</td><td>Yes</td></tr>
 <tr><td>Report with topic analysis</td><td>Yes</td><td>Yes</td></tr>
 <tr><td>PDF download of PYQs</td><td>Yes</td><td>Yes</td></tr>
@@ -2085,7 +2085,7 @@ const GUIDE_HTML = () => `
 <p>Open Tests/Exams. Every test has marks and instructions shown before you start, and your result stays in your own account.</p>
 <ul>
 <li><b>Tests by अंक-IT:</b> when a test is made for everybody, it stands in a highlighted box at the top of Tests/Exams and on your dashboard.</li>
-<li><b>Previous Year Papers:</b> sit a real paper, shift by shift (JEE Main, JEE Advanced, IIT-JEE, AIEEE, KCET, NDA, IAT, CBSE, ISC, CUET-UG, IIT JAM, CSIR-NET, GATE), with the real time and real marking.</li>
+<li><b>Previous Year Papers:</b> sit a real paper, shift by shift (JEE Main, JEE Advanced, IIT-JEE, AIEEE, KCET, NDA, IAT, CBSE, ISC, CUET-UG, IIT JAM, CUET-PG, CSIR-NET, GATE), with the real time and real marking.</li>
 <li><b>Chapter Wise Mock:</b> pick a chapter for a mixed test.</li>
 <li><b>Must Solve / Similar Questions:</b> only the high-yield similar questions.</li>
 <li><b>Full Length Mock:</b> a whole exam with its official duration, question count and marking, chapters mixed. <b>JEE Advanced</b> has Paper 1 (Sections 1 to 4: MCQ, MSQ, Numerical, Matching; Match the following is +4 for correct and −1 for incorrect) and Paper 2 (MCQ, MSQ, Numerical and Section 4 with 2 Para questions of 2 parts each), 65 minutes each. <b>NDA</b> questions come chapter by chapter (4 to 5 of a chapter in a row). Sections stay in order and questions are shuffled only inside a section. <b>CBSE Class 12</b> (board papers of 2024 to 2026): the 20 MCQs of Section A, 30 minutes, 20 marks, no negative marking. Sections B to E are written answers: they are not part of any online test. Download the whole paper under Previous Year Papers. The same holds for ISC Class 12.</li>

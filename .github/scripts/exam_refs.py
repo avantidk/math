@@ -19,7 +19,7 @@ PG_MK = {   # CSIR-NET: official information bulletin of December 2026; GATE: th
                   ['Mathematics, Q.36 to Q.65', '30', 'MCQ', '+2', '−2/3'], ['Mathematics, Q.36 to Q.65', '', 'one or more correct, numerical', '+2', '0, no partial marks']]])}
 
 CPG_MK = ['CUET-PG (SCQP19)', '75, all compulsory', '300', '90 minutes', '+4', '−1', 'No, same as 2026']   # NTA: syllabus of SCQP19; the question papers of 2023 and 2024 on nta.ac.in
-CPG_YEARS = [['Year', 'Questions', 'Marks', 'Time', 'Correct', 'Wrong'], [['2025 and 2026', '75', '300', '90 minutes', '+4', '−1'], ['2024', '75', '300', '105 minutes', '+4', '−1'], ['2023', '100', '400', '120 minutes', '+4', '−1']]]
+CPG_YEARS = [['Year', 'Questions', 'Marks', 'Time', 'Correct', 'Wrong'], [['2025 and 2026', '75', '300', '90 minutes', '+4', '−1'], ['2024', '75', '300', '105 minutes', '+4', '−1'], ['2022 and 2023', '100 (75 of Mathematics)', '400', '120 minutes', '+4', '−1']]]
 
 
 def pg(d):
