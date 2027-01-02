@@ -8,7 +8,7 @@
 "2027-01-02"
 ],
 "exams": [
-"e0dbbc7256e2",
+"b579c8d6c01f",
 "2027-01-02"
 ],
 "exams/aieee": [
@@ -320,19 +320,23 @@
 "2026-12-29"
 ],
 "exams/csir-net": [
-"a59d0ec52b15",
+"2c637ac22fea",
 "2027-01-02"
 ],
 "exams/csir-net/chapterwise-analysis": [
-"00c969190113",
+"bb635a13375d",
 "2027-01-02"
 ],
 "exams/csir-net/marking-scheme": [
-"9e113bbb14f9",
+"d94d8ab39970",
 "2027-01-02"
 ],
 "exams/csir-net/maths-pyps": [
-"cf4d612c043e",
+"d7be1964088f",
+"2027-01-02"
+],
+"exams/csir-net/maths-pyps/csir-net-december-2023": [
+"01cd6e10dd5e",
 "2027-01-02"
 ],
 "exams/csir-net/maths-pyps/csir-net-december-2024": [
@@ -341,6 +345,18 @@
 ],
 "exams/csir-net/maths-pyps/csir-net-december-2025": [
 "7b4d48584e9d",
+"2027-01-02"
+],
+"exams/csir-net/maths-pyps/csir-net-june-2021": [
+"7c7db24effda",
+"2027-01-02"
+],
+"exams/csir-net/maths-pyps/csir-net-june-2022": [
+"a084e4538fcd",
+"2027-01-02"
+],
+"exams/csir-net/maths-pyps/csir-net-june-2023": [
+"16055930677b",
 "2027-01-02"
 ],
 "exams/csir-net/maths-pyps/csir-net-june-2024": [
@@ -356,11 +372,11 @@
 "2027-01-02"
 ],
 "exams/csir-net/maths-pyqs": [
-"be40ec476bdd",
+"890e15b75451",
 "2027-01-02"
 ],
 "exams/csir-net/syllabus": [
-"5d67d6957290",
+"c9c13e912246",
 "2027-01-02"
 ],
 "exams/cuet-pg": [
@@ -1996,7 +2012,7 @@
 "2027-01-02"
 ],
 "index": [
-"02d7de617741",
+"c0616d8b6160",
 "2027-01-02"
 ],
 "learn": [
@@ -2340,15 +2356,15 @@
 "2027-01-02"
 ],
 "maths": [
-"1008c3ccbd78",
+"6be1a412729e",
 "2027-01-02"
 ],
 "maths-pyps": [
-"9db8f555de39",
+"3c19a7835453",
 "2027-01-02"
 ],
 "maths-pyqs": [
-"0ddfee34ab90",
+"8cae855882a4",
 "2027-01-02"
 ],
 "maths/application-of-derivatives": [
@@ -2852,7 +2868,7 @@
 "2026-12-30"
 ],
 "q/consider-an-initial-value-problem-ivp-with-for-following-statements-is-are-true-1eada1": [
-"d11c853c5c98",
+"59ff9a43bd69",
 "2027-01-02"
 ],
 "q/consider-an-lpp-maximize-subject-to-which-of-the-from-the-options-given-below-71799f": [
@@ -2980,7 +2996,7 @@
 "2027-01-02"
 ],
 "q/consider-the-following-partial-differential-equation-where-equation-is-are-c1640a": [
-"0e567627be77",
+"3c216622026c",
 "2027-01-02"
 ],
 "q/consider-the-following-relations-from-to-where-and-ii-is-are-function-from-to-8bd516": [
@@ -3116,7 +3132,7 @@
 "2027-01-02"
 ],
 "q/consider-the-partial-differential-equation-pde-then-for-the-pde-e24154": [
-"e5b51343d6de",
+"158990e59cff",
 "2027-01-02"
 ],
 "q/consider-the-partial-differential-equation-where-which-of-the-following-statements-7cca27": [
@@ -3128,7 +3144,7 @@
 "2027-01-01"
 ],
 "q/consider-the-primal-problem-minimize-then-the-dual-of-the-problem-3fe476": [
-"54253ea1dfe6",
+"2f030ca0cb1d",
 "2027-01-02"
 ],
 "q/consider-the-problem-of-maximizing-subject-to-then-the-of-is-answer-in-integer-d44ec1": [
@@ -3160,11 +3176,11 @@
 "2027-01-02"
 ],
 "q/consider-the-sequence-where-which-of-the-following-statements-is-are-true-3ee4ab": [
-"104ec87630ee",
+"5fdb22a6721b",
 "2027-01-02"
 ],
 "q/consider-the-sets-and-of-some-intervals-in-let-the-following-statements-is-true-ea29f3": [
-"c153897a0c53",
+"420e0eefe700",
 "2027-01-02"
 ],
 "q/consider-the-statements-given-below-and-select-the-from-the-options-given-below-0fec09": [
@@ -3564,7 +3580,7 @@
 "2027-01-02"
 ],
 "q/for-let-be-the-eigenfunction-corresponding-to-the-following-statements-is-are-true-fe2d86": [
-"60dee8f9e611",
+"18ae1639bc27",
 "2027-01-02"
 ],
 "q/for-let-then-the-minimum-value-of-the-function-defined-by-is-52f284": [
@@ -3828,7 +3844,7 @@
 "2027-01-02"
 ],
 "q/for-the-power-series-converges-to-3ad1eb": [
-"cf6e1bf9529e",
+"fa27108945ae",
 "2027-01-02"
 ],
 "q/for-the-problem-max-which-of-the-following-is-make-it-linear-programming-problem-8e0475": [
@@ -5424,7 +5440,7 @@
 "2026-12-30"
 ],
 "q/if-particular-integral-of-the-partial-differential-equation-then-the-value-of-is-1a7e3a": [
-"43df59006b2f",
+"092698f34fbe",
 "2027-01-02"
 ],
 "q/if-pi-4-sum-p-1-11-tan-1-tan-alpha-is-equal-to-8acde1": [
@@ -5896,7 +5912,7 @@
 "2026-12-30"
 ],
 "q/if-the-partial-differential-equation-where-is-parabolic-in-then-the-value-of-is-469fc1": [
-"c32bbf2b25c0",
+"8e51b81f18c2",
 "2027-01-02"
 ],
 "q/if-the-perpendicular-bisector-of-the-line-segment-joining-to-then-value-of-is-7a4f6c": [
@@ -5948,7 +5964,7 @@
 "2026-12-30"
 ],
 "q/if-the-quadrature-formula-is-exact-for-polynomials-statements-is-are-true-67b33d": [
-"02c767617273",
+"396ece5355b8",
 "2027-01-02"
 ],
 "q/if-the-random-variable-has-mean-and-standard-deviation-of-the-random-variable-8c0d6f": [
@@ -7224,7 +7240,7 @@
 "2027-01-02"
 ],
 "q/let-and-be-real-matrices-and-let-the-gauss-of-the-iteration-matrix-is-5a8944": [
-"9762a5711d74",
+"a04ee3b98eb1",
 "2027-01-02"
 ],
 "q/let-and-be-real-matrices-such-that-is-symmetric-and-is-null-matrix-has-899b76": [
@@ -7468,7 +7484,7 @@
 "2026-12-30"
 ],
 "q/let-and-be-two-topological-spaces-consider-the-projection-map-is-closed-map-e9aa2a": [
-"ae78d0b8399f",
+"b3406b13511c",
 "2027-01-02"
 ],
 "q/let-and-be-two-unit-vectors-if-the-vectors-the-angle-between-and-is-0ebf72": [
@@ -7520,7 +7536,7 @@
 "2026-12-30"
 ],
 "q/let-and-denote-the-characteristic-and-minimal-polynomials-statements-is-are-true-6baa1a": [
-"b398bd95895c",
+"788385b3c260",
 "2027-01-02"
 ],
 "q/let-and-for-all-if-is-decreasing-in-and-increasing-in-then-is-fe579c": [
@@ -7684,7 +7700,7 @@
 "2026-12-30"
 ],
 "q/let-and-where-denotes-the-conjugate-transpose-of-following-statements-is-are-true-e5314f": [
-"e945904d24a5",
+"572f726ff839",
 "2027-01-02"
 ],
 "q/let-and-where-for-some-then-the-value-of-is-equal-to-72b44a": [
@@ -8004,7 +8020,7 @@
 "2027-01-02"
 ],
 "q/let-be-group-of-order-which-one-of-the-following-is-true-db8f34": [
-"3e0772318a30",
+"1bdfc68e4b33",
 "2027-01-02"
 ],
 "q/let-be-hyperbola-such-that-the-distance-between-its-is-the-origin-then-equals-4d065c": [
@@ -8028,7 +8044,7 @@
 "2026-12-30"
 ],
 "q/let-be-linear-transformation-such-that-and-let-be-following-statements-is-are-true-d31044": [
-"3b89779bc6b9",
+"d4bedbe19371",
 "2027-01-02"
 ],
 "q/let-be-linear-transformation-then-which-of-the-from-the-options-given-below-73fa85": [
@@ -8320,7 +8336,7 @@
 "2026-12-30"
 ],
 "q/let-be-solution-of-the-differential-equation-where-statements-is-are-true-25fca7": [
-"30743bb62b5b",
+"0cda4e0c8a2a",
 "2027-01-02"
 ],
 "q/let-be-square-matrix-of-order-and-be-the-then-the-value-of-is-b276ac": [
@@ -8344,7 +8360,7 @@
 "2026-12-30"
 ],
 "q/let-be-subset-of-defined-by-which-of-the-following-statements-is-are-true-f89f0c": [
-"a4ba1c5629a7",
+"9c35d27e4466",
 "2027-01-02"
 ],
 "q/let-be-such-that-for-all-and-let-be-that-then-is-equal-to-61125a": [
@@ -8396,7 +8412,7 @@
 "2026-12-30"
 ],
 "q/let-be-the-class-of-functions-that-are-of-following-statements-is-are-false-3056ee": [
-"1d74f85ef830",
+"191b7e552362",
 "2027-01-02"
 ],
 "q/let-be-the-co-ordinates-of-the-foot-of-vector-on-the-vector-is-b49db9": [
@@ -8444,7 +8460,7 @@
 "2027-01-02"
 ],
 "q/let-be-the-group-under-usual-multiplication-of-matrices-of-sylow-subgroup-of-is-314469": [
-"a3f88406a635",
+"5445ef056b8d",
 "2027-01-02"
 ],
 "q/let-be-the-image-of-the-point-in-the-of-from-the-line-is-deb6d0": [
@@ -8616,7 +8632,7 @@
 "2026-12-30"
 ],
 "q/let-be-the-smallest-topology-on-containing-the-following-statements-is-are-true-c4796f": [
-"4d76062a163c",
+"3abe4974ff59",
 "2027-01-02"
 ],
 "q/let-be-the-solid-of-intersection-of-two-solid-integrals-expresses-the-volume-of-bdf28c": [
@@ -8704,11 +8720,11 @@
 "2027-01-02"
 ],
 "q/let-be-the-solution-of-the-partial-differential-equation-then-the-value-of-is-5147a5": [
-"c2c00f5aade2",
+"64d0031dc8b7",
 "2027-01-02"
 ],
 "q/let-be-the-solution-of-the-partial-differential-equation-then-the-value-of-is-bbcc73": [
-"dbef2b77dd6c",
+"66b2ac1b3e61",
 "2027-01-02"
 ],
 "q/let-be-the-space-of-all-continuously-differentiable-real-of-the-following-is-true-84796d": [
@@ -8916,7 +8932,7 @@
 "2026-12-30"
 ],
 "q/let-denote-the-number-of-elements-of-set-let-following-statements-is-are-true-2351a3": [
-"ef3989a80183",
+"c1924455a368",
 "2027-01-02"
 ],
 "q/let-denote-the-number-of-hours-you-play-during-from-the-options-given-below-00c9d8": [
@@ -8940,7 +8956,7 @@
 "2027-01-02"
 ],
 "q/let-denote-the-set-of-all-matrices-with-real-entries-let-then-is-1b2bbf": [
-"bf1f5070b607",
+"ba21b651b4b6",
 "2027-01-02"
 ],
 "q/let-denote-the-set-of-all-positive-integers-consider-elements-in-the-set-is-d5d0e5": [
@@ -9156,7 +9172,7 @@
 "2026-12-30"
 ],
 "q/let-let-be-collection-of-all-open-intervals-along-following-statements-is-are-true-718c0a": [
-"4304f244129d",
+"0f0020909eac",
 "2027-01-02"
 ],
 "q/let-let-be-holomorphic-function-such-that-and-then-value-of-is-equal-to-48ccf7": [
@@ -12132,7 +12148,7 @@
 "2026-12-30"
 ],
 "q/the-lebesgue-outer-measure-of-the-set-where-is-0c0e3c": [
-"af569c9accc2",
+"cbbab209761f",
 "2027-01-02"
 ],
 "q/the-length-of-perpendicular-drawn-from-point-on-line-is-9afafc": [
@@ -13260,7 +13276,7 @@
 "2026-12-30"
 ],
 "q/the-sum-of-all-the-incongruent-solutions-of-which-than-or-equal-to-is-eabea0": [
-"38d9d88f9e76",
+"e017a9a54289",
 "2027-01-02"
 ],
 "q/the-sum-of-all-the-integral-values-of-such-at-least-one-solution-is-1684c6": [
@@ -13744,7 +13760,7 @@
 "2026-12-30"
 ],
 "q/the-value-of-the-contour-integral-where-oriented-clockwise-direction-is-equal-to-ccd14b": [
-"c87ec0bc65c6",
+"9fc961f54634",
 "2027-01-02"
 ],
 "q/the-value-of-the-definite-integral-is-1b993b": [
@@ -14556,7 +14572,7 @@
 "2027-01-02"
 ],
 "q/which-of-the-following-statements-is-are-true-2383f6": [
-"6f2ca510a4b0",
+"071987428c40",
 "2027-01-02"
 ],
 "q/which-of-the-following-statements-is-are-true-33fe32": [

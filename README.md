@@ -13,7 +13,7 @@ Previous year questions and papers with full solutions, practice questions, DPPs
 |---|---|
 | **Study: Learn** | Lecture-wise class notes with figures, solved examples from past papers, a PDF of every lecture and two DPPs with answer keys. Ready: Straight Lines, Circle, Conic Sections, Three Dimensional Geometry |
 | **PYQs** | 13,600+ previous year questions of 10 exams, 2000 to 2026, chapterwise and topicwise, each with its answer and full solution |
-| **Past papers** | 389 whole papers with answer keys and free PDFs: JEE Main, JEE Advanced, IIT-JEE, AIEEE, CBSE Class 12, ISC Class 12, CUET-UG, KCET, NDA, IAT, IIT JAM, CUET-PG, CSIR-NET and GATE |
+| **Past papers** | 393 whole papers with answer keys and free PDFs: JEE Main, JEE Advanced, IIT-JEE, AIEEE, CBSE Class 12, ISC Class 12, CUET-UG, KCET, NDA, IAT, IIT JAM, CUET-PG, CSIR-NET and GATE |
 | **Non-PYQs** | 10,000+ practice questions from books and sheets, by chapter, subtopic and level (L1 easy, L2 medium, L3 hard) |
 | **DPPs/Exercises** | Ready-made practice sheets, or your own from the Mix DPP Maker (PYQs, Non-PYQs or both) |
 | **Handouts** | Handwritten-style revision notes for Class 11 and 12 |
