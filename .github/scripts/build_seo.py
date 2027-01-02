@@ -1230,7 +1230,7 @@ def marking_page(e):
     if sl == 'cbse': body += '<h2 id="years">Earlier years</h2><p>The papers of 2024, 2025 and 2026 (all sets) have the same pattern: 38 questions, 80 marks, 3 hours and 15 minutes to read.</p>'
     elif sl == 'iit-jam': body += '<h2 id="years">Earlier years</h2><p>The scheme has been the same in every paper from 2020 to 2026.</p>'
     elif sl == 'gate': body += '<h2 id="years">Earlier years</h2><p>The scheme has been the same in every paper from 2021 to 2026.</p>'
-    elif sl == 'csir-net': body += '<h2 id="years">Earlier years</h2><p>Our bank has the paper of 2026, and this is its scheme. Earlier papers follow.</p>'
+    elif sl == 'csir-net': body += '<h2 id="years">Earlier years</h2><p>The papers from June 2024 on have this scheme: answer 60 of the 120 questions for 200 marks. All of them are in our bank.</p>'
     elif sl in ('isc', 'cuet', 'cuet-pg'):
         t = [ys[0], [[c.replace(': see "Current patterns"', '') for c in r] for r in ys[1]]]; body += '<h2 id="years">Year by year</h2>' + mk_tbl(t)
     elif sl in ('jee-advanced', 'iit-jee'):

@@ -54,7 +54,7 @@ def label_of(r, alone):
         return f'{k} {y}', f'{k} {y} ({d[1]} {MON[d[2]]} {y})', f'{y}-nda-' + k.replace(' & ', '-and-')
     if e == 'JEE Advanced' or (e == 'IIT' and re.search(r'Paper|Screening|Mains', rest)):
         return f'{y} {rest}', f'{y} {rest}' + (f' ({d[1]} {MON[d[2]]} {y})' if d else ''), f'{y}-' + re.sub(r'\W+', '-', rest).lower()
-    if e == 'CSIR-NET': c = r['session']; return c, f'{c} ({d[1]} {MON[d[2]]} {y}{", " + rest if rest else ""})', c.lower().replace(' ', '-')   # named by its cycle: "June 2026"
+    if e == 'CSIR-NET': c = r['session']; hy = re.search(r'\b(20\d\d)\b', p)[1]; return c, f'{c} ({d[1]} {MON[d[2]]} {hy}{", " + rest if rest else ""})', c.lower().replace(' ', '-')   # named by its cycle: "June 2026"; the December cycle is often held in the next year
     if e == 'ISC': return p, p, p.lower().replace(' ', '-')   # "2025", "2025 Improvement"
     if alone and e in ('IIT', 'AIEEE', 'KCET', 'IAT', 'IIT JAM', 'GATE'):
         return y, y + (f' ({d[1]} {MON[d[2]]} {y})' if d else ''), y

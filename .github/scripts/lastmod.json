@@ -8,7 +8,7 @@
 "2027-01-02"
 ],
 "exams": [
-"4f3d61e92944",
+"e0dbbc7256e2",
 "2027-01-02"
 ],
 "exams/aieee": [
@@ -320,19 +320,35 @@
 "2026-12-29"
 ],
 "exams/csir-net": [
-"fdb6b4cdc6d7",
+"a59d0ec52b15",
 "2027-01-02"
 ],
 "exams/csir-net/chapterwise-analysis": [
-"1996db75aa2c",
+"00c969190113",
 "2027-01-02"
 ],
 "exams/csir-net/marking-scheme": [
-"637bbbce0440",
+"9e113bbb14f9",
 "2027-01-02"
 ],
 "exams/csir-net/maths-pyps": [
-"43fdaefa66fa",
+"cf4d612c043e",
+"2027-01-02"
+],
+"exams/csir-net/maths-pyps/csir-net-december-2024": [
+"2da1db7260aa",
+"2027-01-02"
+],
+"exams/csir-net/maths-pyps/csir-net-december-2025": [
+"7b4d48584e9d",
+"2027-01-02"
+],
+"exams/csir-net/maths-pyps/csir-net-june-2024": [
+"ef7f4c88c679",
+"2027-01-02"
+],
+"exams/csir-net/maths-pyps/csir-net-june-2025": [
+"7e0da86f0310",
 "2027-01-02"
 ],
 "exams/csir-net/maths-pyps/csir-net-june-2026": [
@@ -340,11 +356,11 @@
 "2027-01-02"
 ],
 "exams/csir-net/maths-pyqs": [
-"175cb5cb3b24",
+"be40ec476bdd",
 "2027-01-02"
 ],
 "exams/csir-net/syllabus": [
-"2393ae39608e",
+"5d67d6957290",
 "2027-01-02"
 ],
 "exams/cuet-pg": [
@@ -1980,7 +1996,7 @@
 "2027-01-02"
 ],
 "index": [
-"726607ef036d",
+"02d7de617741",
 "2027-01-02"
 ],
 "learn": [
@@ -2324,15 +2340,15 @@
 "2027-01-02"
 ],
 "maths": [
-"5c7502de5566",
+"1008c3ccbd78",
 "2027-01-02"
 ],
 "maths-pyps": [
-"d481ba8bd09d",
+"9db8f555de39",
 "2027-01-02"
 ],
 "maths-pyqs": [
-"59864d5dda9b",
+"0ddfee34ab90",
 "2027-01-02"
 ],
 "maths/application-of-derivatives": [
@@ -2836,7 +2852,7 @@
 "2026-12-30"
 ],
 "q/consider-an-initial-value-problem-ivp-with-for-following-statements-is-are-true-1eada1": [
-"a4eed69e1607",
+"d11c853c5c98",
 "2027-01-02"
 ],
 "q/consider-an-lpp-maximize-subject-to-which-of-the-from-the-options-given-below-71799f": [
@@ -2844,11 +2860,11 @@
 "2026-12-30"
 ],
 "q/consider-an-queue-system-the-customers-arrival-rate-statements-is-are-true-823901": [
-"77540236ec65",
+"d10a07104914",
 "2027-01-02"
 ],
 "q/consider-an-queueing-system-with-the-arrival-rate-following-statements-is-are-true-b3edcd": [
-"9e9868b99c70",
+"4e5cd979c958",
 "2027-01-02"
 ],
 "q/consider-data-consisting-of-observations-whose-mean-is-and-then-the-value-of-is-0d824b": [
@@ -2856,7 +2872,7 @@
 "2026-12-30"
 ],
 "q/consider-design-with-the-following-arrangements-which-of-the-following-statements-5ca882": [
-"6a06d9f07b4f",
+"79569650d468",
 "2027-01-02"
 ],
 "q/consider-function-given-by-and-given-by-where-is-from-the-options-given-below-0d098a": [
@@ -2912,7 +2928,7 @@
 "2026-12-30"
 ],
 "q/consider-the-following-anova-table-for-balanced-one-or-treatment-group-is-ef5635": [
-"0b3b2b973272",
+"f41c37a31258",
 "2027-01-02"
 ],
 "q/consider-the-following-assignment-problem-where-are-for-an-optimal-assignment-08f9d4": [
@@ -2956,7 +2972,7 @@
 "2027-01-02"
 ],
 "q/consider-the-following-linear-regression-models-where-and-of-is-are-estimable-80c0ad": [
-"d93b2b33d367",
+"eabc6c5434d7",
 "2027-01-02"
 ],
 "q/consider-the-following-logistic-regression-model-with-the-estimation-of-and-is-aba303": [
@@ -3044,11 +3060,11 @@
 "2026-12-30"
 ],
 "q/consider-the-following-three-statements-the-initial-dependent-solutions-of-then-a22c68": [
-"f6286e9f306d",
+"77fca6bad34f",
 "2027-01-02"
 ],
 "q/consider-the-following-two-statements-let-be-twice-and-for-some-then-then-1658aa": [
-"bde1b72c6ad4",
+"d1f48651d722",
 "2027-01-02"
 ],
 "q/consider-the-function-defined-by-where-denotes-the-greatest-then-the-value-of-is-16eb35": [
@@ -3072,7 +3088,7 @@
 "2027-01-02"
 ],
 "q/consider-the-linear-programming-problem-lpp-maximize-statements-is-are-true-935b70": [
-"fc1d87a5bdc3",
+"cb43b01a5196",
 "2027-01-02"
 ],
 "q/consider-the-linear-programming-problem-subject-to-the-the-optimal-solution-is-bb6e32": [
@@ -3096,7 +3112,7 @@
 "2026-12-30"
 ],
 "q/consider-the-partial-differential-equation-pde-if-is-statements-is-are-true-6930f0": [
-"a0ed4d7490ac",
+"ebeac79340aa",
 "2027-01-02"
 ],
 "q/consider-the-partial-differential-equation-pde-then-for-the-pde-e24154": [
@@ -3104,7 +3120,7 @@
 "2027-01-02"
 ],
 "q/consider-the-partial-differential-equation-where-which-of-the-following-statements-7cca27": [
-"4fcdfcc79431",
+"bf93886221f8",
 "2027-01-02"
 ],
 "q/consider-the-points-and-which-of-the-following-statements-is-true-02c1f1": [
@@ -3116,11 +3132,11 @@
 "2027-01-02"
 ],
 "q/consider-the-problem-of-maximizing-subject-to-then-the-of-is-answer-in-integer-d44ec1": [
-"86ba422d3699",
+"237fd86c6285",
 "2027-01-02"
 ],
 "q/consider-the-problem-of-predicting-using-the-linear-statements-is-are-true-9b0959": [
-"749774be6499",
+"3492e3e81267",
 "2027-01-02"
 ],
 "q/consider-the-quadratic-equation-let-be-the-minimum-value-the-common-ratio-is-is-2a7cf7": [
@@ -3140,15 +3156,15 @@
 "2027-01-02"
 ],
 "q/consider-the-sequence-of-functions-on-given-by-the-following-statements-is-true-dba0c9": [
-"115d5b8a00bb",
+"e41f335363c4",
 "2027-01-02"
 ],
 "q/consider-the-sequence-where-which-of-the-following-statements-is-are-true-3ee4ab": [
-"688d7473a2a5",
+"104ec87630ee",
 "2027-01-02"
 ],
 "q/consider-the-sets-and-of-some-intervals-in-let-the-following-statements-is-true-ea29f3": [
-"ab53045b9d68",
+"c153897a0c53",
 "2027-01-02"
 ],
 "q/consider-the-statements-given-below-and-select-the-from-the-options-given-below-0fec09": [
@@ -3180,11 +3196,11 @@
 "2026-12-30"
 ],
 "q/consider-the-transition-probability-matrix-of-homogeneous-statements-is-true-421e70": [
-"f3f1de8e5181",
+"5594ecab95e1",
 "2027-01-02"
 ],
 "q/consider-two-populations-and-with-associated-densities-and-statements-is-are-true-620fae": [
-"6f00e3fcc9e5",
+"b3092e78411a",
 "2027-01-02"
 ],
 "q/consider-two-sets-and-then-the-number-of-onto-functions-is-equal-to-3acc22": [
@@ -3332,7 +3348,7 @@
 "2026-12-30"
 ],
 "q/during-the-interaction-of-population-of-two-different-to-the-other-species-73cb9a": [
-"74e617fc2395",
+"0ef7d9c1ebbc",
 "2027-01-02"
 ],
 "q/evaluate-int-0-1-x-tan-1-x-dx-642f66": [
@@ -3544,11 +3560,11 @@
 "2026-12-30"
 ],
 "q/for-let-be-defined-as-which-of-the-following-statements-is-are-true-da10ad": [
-"e93a8caeb829",
+"2a424027a97d",
 "2027-01-02"
 ],
 "q/for-let-be-the-eigenfunction-corresponding-to-the-following-statements-is-are-true-fe2d86": [
-"46e23061a261",
+"60dee8f9e611",
 "2027-01-02"
 ],
 "q/for-let-then-the-minimum-value-of-the-function-defined-by-is-52f284": [
@@ -3812,7 +3828,7 @@
 "2027-01-02"
 ],
 "q/for-the-power-series-converges-to-3ad1eb": [
-"7fd2059b41c3",
+"cf6e1bf9529e",
 "2027-01-02"
 ],
 "q/for-the-problem-max-which-of-the-following-is-make-it-linear-programming-problem-8e0475": [
@@ -3876,7 +3892,7 @@
 "2026-12-30"
 ],
 "q/for-two-square-matrices-and-let-and-denote-is-the-following-statements-is-true-6f3828": [
-"8d07cf33d1ef",
+"a17e57b1efd6",
 "2027-01-02"
 ],
 "q/for-vector-and-then-is-equal-to-033120": [
@@ -5932,7 +5948,7 @@
 "2026-12-30"
 ],
 "q/if-the-quadrature-formula-is-exact-for-polynomials-statements-is-are-true-67b33d": [
-"9d71bf6e63a9",
+"02c767617273",
 "2027-01-02"
 ],
 "q/if-the-random-variable-has-mean-and-standard-deviation-of-the-random-variable-8c0d6f": [
@@ -6960,7 +6976,7 @@
 "2026-12-30"
 ],
 "q/in-which-of-the-following-entropy-will-decrease-bd719a": [
-"c206a70cc0b3",
+"3fc2a3ec451d",
 "2027-01-02"
 ],
 "q/int-0-pi-2-1-cot-x-cosec-x-cos-x-d-x-7f985f": [
@@ -7204,11 +7220,11 @@
 "2026-12-30"
 ],
 "q/let-and-be-random-variables-on-probability-space-following-statements-is-are-true-332cd9": [
-"d29b8aadee61",
+"93a36f4b423a",
 "2027-01-02"
 ],
 "q/let-and-be-real-matrices-and-let-the-gauss-of-the-iteration-matrix-is-5a8944": [
-"1df00554e644",
+"9762a5711d74",
 "2027-01-02"
 ],
 "q/let-and-be-real-matrices-such-that-is-symmetric-and-is-null-matrix-has-899b76": [
@@ -7244,7 +7260,7 @@
 "2026-12-30"
 ],
 "q/let-and-be-subsets-of-normed-linear-space-and-the-following-is-not-true-0c9c38": [
-"058ce8b84cce",
+"05758766f5ff",
 "2027-01-02"
 ],
 "q/let-and-be-symmetric-matrices-of-the-same-order-the-following-statements-is-true-cbf86b": [
@@ -7352,7 +7368,7 @@
 "2026-12-30"
 ],
 "q/let-and-be-topological-spaces-and-be-continuous-the-following-statements-is-true-6a0ab4": [
-"38427d04d096",
+"a4f243f3c589",
 "2027-01-02"
 ],
 "q/let-and-be-twice-differentiable-functions-satisfying-for-all-and-then-is-equal-to-1feaed": [
@@ -7392,7 +7408,7 @@
 "2026-12-30"
 ],
 "q/let-and-be-two-linearly-independent-solutions-of-the-is-are-true-for-all-52a975": [
-"9e20ebc745b6",
+"06a27f35f8d6",
 "2027-01-02"
 ],
 "q/let-and-be-two-lines-which-intersect-at-the-then-the-value-of-is-d2878b": [
@@ -7420,7 +7436,7 @@
 "2026-12-30"
 ],
 "q/let-and-be-two-random-variables-having-the-joint-following-statements-is-are-true-6a06d9": [
-"54d4ef3e10f8",
+"7718a24c0d55",
 "2027-01-02"
 ],
 "q/let-and-be-two-real-matrices-such-that-is-the-matrix-is-equal-to-53f15e": [
@@ -7452,7 +7468,7 @@
 "2026-12-30"
 ],
 "q/let-and-be-two-topological-spaces-consider-the-projection-map-is-closed-map-e9aa2a": [
-"e520ac053534",
+"ae78d0b8399f",
 "2027-01-02"
 ],
 "q/let-and-be-two-unit-vectors-if-the-vectors-the-angle-between-and-is-0ebf72": [
@@ -7504,7 +7520,7 @@
 "2026-12-30"
 ],
 "q/let-and-denote-the-characteristic-and-minimal-polynomials-statements-is-are-true-6baa1a": [
-"69f33b9db56a",
+"b398bd95895c",
 "2027-01-02"
 ],
 "q/let-and-for-all-if-is-decreasing-in-and-increasing-in-then-is-fe579c": [
@@ -7668,7 +7684,7 @@
 "2026-12-30"
 ],
 "q/let-and-where-denotes-the-conjugate-transpose-of-following-statements-is-are-true-e5314f": [
-"90b39ad84a7e",
+"e945904d24a5",
 "2027-01-02"
 ],
 "q/let-and-where-for-some-then-the-value-of-is-equal-to-72b44a": [
@@ -7692,7 +7708,7 @@
 "2026-12-30"
 ],
 "q/let-and-which-of-the-following-statements-is-are-true-39e723": [
-"81a9a3e85776",
+"926c880c2387",
 "2027-01-02"
 ],
 "q/let-be-an-and-be-an-increasing-if-and-then-is-equal-to-c7d6da": [
@@ -7700,7 +7716,7 @@
 "2026-12-30"
 ],
 "q/let-be-an-entire-function-such-that-for-all-following-statements-is-are-true-278370": [
-"06d3d20e88c7",
+"0c2ac8057117",
 "2027-01-02"
 ],
 "q/let-be-an-equilateral-triangle-with-orthocentre-at-the-than-or-equal-to-is-bfe4cc": [
@@ -7716,7 +7732,7 @@
 "2027-01-02"
 ],
 "q/let-be-an-matrix-with-real-entries-and-be-following-statements-is-are-true-47b0bc": [
-"ee90e3055ca4",
+"a45f6a615822",
 "2027-01-02"
 ],
 "q/let-be-an-of-four-terms-such-that-each-of-the-is-equal-to-91d190": [
@@ -7784,7 +7800,7 @@
 "2026-12-30"
 ],
 "q/let-be-defined-as-consider-the-following-two-statements-is-convergent-is-divergent-f3a4e6": [
-"720086c79d5d",
+"13a9059b95f5",
 "2027-01-02"
 ],
 "q/let-be-defined-as-then-is-efd5bb": [
@@ -7792,7 +7808,7 @@
 "2026-12-30"
 ],
 "q/let-be-defined-as-which-one-of-the-following-is-true-c4db76": [
-"237ff7a1ecbb",
+"38ac479d88c9",
 "2027-01-02"
 ],
 "q/let-be-defined-by-for-every-then-is-d41454": [
@@ -7804,7 +7820,7 @@
 "2026-12-30"
 ],
 "q/let-be-defined-by-let-the-directional-derivatives-of-value-of-is-equal-to-fe200a": [
-"3b31d198a106",
+"4932a474d87c",
 "2027-01-02"
 ],
 "q/let-be-defined-by-then-is-3217d4": [
@@ -7812,7 +7828,7 @@
 "2027-01-02"
 ],
 "q/let-be-defined-by-which-one-of-the-following-is-true-4478e3": [
-"159432b8b03b",
+"ca02c39d41cf",
 "2027-01-02"
 ],
 "q/let-be-defined-such-that-which-of-the-following-from-the-options-given-below-c3b7f9": [
@@ -8004,7 +8020,7 @@
 "2026-12-30"
 ],
 "q/let-be-independent-random-variables-following-exponential-statements-is-true-1801fb": [
-"2026d3c561f9",
+"fd769f0be88b",
 "2027-01-02"
 ],
 "q/let-be-invertible-matrix-if-then-is-equal-to-b1fb55": [
@@ -8012,7 +8028,7 @@
 "2026-12-30"
 ],
 "q/let-be-linear-transformation-such-that-and-let-be-following-statements-is-are-true-d31044": [
-"5605f21bd4a3",
+"3b89779bc6b9",
 "2027-01-02"
 ],
 "q/let-be-linear-transformation-then-which-of-the-from-the-options-given-below-73fa85": [
@@ -8168,7 +8184,7 @@
 "2026-12-30"
 ],
 "q/let-be-positive-definite-matrix-with-and-then-the-adjoint-of-the-matrix-is-5721b9": [
-"5b8447f1c2a7",
+"385e6f41cce5",
 "2027-01-02"
 ],
 "q/let-be-positive-integers-in-arithmetic-progression-such-statements-is-are-true-db03d1": [
@@ -8176,7 +8192,7 @@
 "2026-12-30"
 ],
 "q/let-be-probability-space-for-consider-sequence-of-following-statements-is-are-true-7e3e42": [
-"553f0f34f9e6",
+"b0c55003c035",
 "2027-01-02"
 ],
 "q/let-be-quadratic-polynomial-such-that-what-is-the-coefficient-of-in-f0bd00": [
@@ -8184,27 +8200,27 @@
 "2026-12-30"
 ],
 "q/let-be-random-sample-from-and-is-an-unknown-the-following-statements-is-false-f962e9": [
-"8aa331f74c50",
+"9bd7a06bef4f",
 "2027-01-02"
 ],
 "q/let-be-random-sample-of-size-from-an-absolutely-following-statements-is-are-true-55c517": [
-"aaa92879344d",
+"3eb2b78c57a2",
 "2027-01-02"
 ],
 "q/let-be-random-sample-of-size-from-distribution-following-statements-is-are-true-55cb03": [
-"80f4a7886023",
+"2305a2fc6dd6",
 "2027-01-02"
 ],
 "q/let-be-random-variable-that-takes-values-and-only-following-statements-is-are-true-d17792": [
-"6a188eb3c451",
+"75beb453f713",
 "2027-01-02"
 ],
 "q/let-be-random-variable-with-probability-density-function-against-has-the-power-d2c191": [
-"ff2cea1a53eb",
+"2f436ae0c9ec",
 "2027-01-02"
 ],
 "q/let-be-random-vector-with-covariance-matrix-and-following-statements-is-are-true-4c5dce": [
-"bc41751f6964",
+"5c60b851ef5d",
 "2027-01-02"
 ],
 "q/let-be-real-matrix-and-be-the-identity-matrix-elements-of-the-matrix-is-e43172": [
@@ -8244,11 +8260,11 @@
 "2026-12-30"
 ],
 "q/let-be-real-symmetric-positive-definite-matrix-which-statements-is-are-true-7dab8c": [
-"8630f432ad7c",
+"08869d580cfa",
 "2027-01-02"
 ],
 "q/let-be-real-valued-random-variable-having-the-density-function-of-if-then-d4deee": [
-"71682ca00a51",
+"b1f5338ec08a",
 "2027-01-02"
 ],
 "q/let-be-relation-defined-on-the-set-by-then-number-of-elements-in-is-2856aa": [
@@ -8304,7 +8320,7 @@
 "2026-12-30"
 ],
 "q/let-be-solution-of-the-differential-equation-where-statements-is-are-true-25fca7": [
-"8fa6015fc584",
+"30743bb62b5b",
 "2027-01-02"
 ],
 "q/let-be-square-matrix-of-order-and-be-the-then-the-value-of-is-b276ac": [
@@ -8328,7 +8344,7 @@
 "2026-12-30"
 ],
 "q/let-be-subset-of-defined-by-which-of-the-following-statements-is-are-true-f89f0c": [
-"5aa1e40e3fa8",
+"a4ba1c5629a7",
 "2027-01-02"
 ],
 "q/let-be-such-that-for-all-and-let-be-that-then-is-equal-to-61125a": [
@@ -8380,7 +8396,7 @@
 "2026-12-30"
 ],
 "q/let-be-the-class-of-functions-that-are-of-following-statements-is-are-false-3056ee": [
-"5c85e37c293d",
+"1d74f85ef830",
 "2027-01-02"
 ],
 "q/let-be-the-co-ordinates-of-the-foot-of-vector-on-the-vector-is-b49db9": [
@@ -8464,7 +8480,7 @@
 "2026-12-30"
 ],
 "q/let-be-the-number-of-ring-homomorphisms-from-to-following-statements-is-are-true-81dfba": [
-"287848fe9c10",
+"6f357575f3b9",
 "2027-01-02"
 ],
 "q/let-be-the-objective-function-of-linear-programming-problem-at-both-points-and-is-32c453": [
@@ -8508,7 +8524,7 @@
 "2027-01-02"
 ],
 "q/let-be-the-probability-density-function-pdf-of-the-following-statements-is-false-c2a816": [
-"714d72a1d1b2",
+"129d9f1f8b02",
 "2027-01-02"
 ],
 "q/let-be-the-real-valued-function-defined-on-the-following-statements-is-are-true-9a83d1": [
@@ -8532,7 +8548,7 @@
 "2027-01-02"
 ],
 "q/let-be-the-ring-of-integers-modulo-let-be-following-statements-is-are-true-9b7764": [
-"2292c1f19ff0",
+"2c77bf1a74df",
 "2027-01-02"
 ],
 "q/let-be-the-roots-of-the-equation-and-be-and-then-is-equal-to-5365c5": [
@@ -8600,7 +8616,7 @@
 "2026-12-30"
 ],
 "q/let-be-the-smallest-topology-on-containing-the-following-statements-is-are-true-c4796f": [
-"cb5e16a94abd",
+"4d76062a163c",
 "2027-01-02"
 ],
 "q/let-be-the-solid-of-intersection-of-two-solid-integrals-expresses-the-volume-of-bdf28c": [
@@ -8628,7 +8644,7 @@
 "2026-12-30"
 ],
 "q/let-be-the-solution-of-the-differential-equation-integral-equation-is-given-by-8ef577": [
-"c694f155ac06",
+"a25c13f73682",
 "2027-01-02"
 ],
 "q/let-be-the-solution-of-the-differential-equation-represents-circle-of-radius-is-f1ffe6": [
@@ -8684,7 +8700,7 @@
 "2027-01-02"
 ],
 "q/let-be-the-solution-of-the-integral-equation-then-following-statements-is-are-true-2babf0": [
-"e0c17eca9462",
+"a3a6e4c825c1",
 "2027-01-02"
 ],
 "q/let-be-the-solution-of-the-partial-differential-equation-then-the-value-of-is-5147a5": [
@@ -8696,7 +8712,7 @@
 "2027-01-02"
 ],
 "q/let-be-the-space-of-all-continuously-differentiable-real-of-the-following-is-true-84796d": [
-"77ab5eca9329",
+"c35f1995b16a",
 "2027-01-02"
 ],
 "q/let-be-the-straight-line-joining-the-points-and-following-statements-is-are-true-743317": [
@@ -8724,7 +8740,7 @@
 "2027-01-02"
 ],
 "q/let-be-the-vector-space-of-all-matrices-over-following-statements-is-are-true-c75091": [
-"3e7695814e56",
+"a9f21f22d7e0",
 "2027-01-02"
 ],
 "q/let-be-the-vector-space-of-all-polynomials-of-equal-to-answer-in-integer-c62ec9": [
@@ -8732,11 +8748,11 @@
 "2027-01-02"
 ],
 "q/let-be-the-vector-space-of-all-real-matrices-of-the-following-is-true-1c7961": [
-"2bb874f6c746",
+"a9f70513a7e2",
 "2027-01-02"
 ],
 "q/let-be-the-vector-space-of-all-real-polynomials-maximum-possible-value-of-is-da4d93": [
-"f4c16bb231f6",
+"deef20563568",
 "2027-01-02"
 ],
 "q/let-be-the-vertex-of-the-parabola-and-be-bisected-at-the-point-is-92041e": [
@@ -8800,7 +8816,7 @@
 "2026-12-30"
 ],
 "q/let-be-wishart-distributed-with-and-be-idempotent-the-following-statements-is-true-3e6f00": [
-"9a9d19e31e5f",
+"f8e90b87a16b",
 "2027-01-02"
 ],
 "q/let-chord-of-length-of-the-parabola-be-such-parabola-then-is-equal-to-017455": [
@@ -8828,7 +8844,7 @@
 "2026-12-30"
 ],
 "q/let-converge-at-and-diverge-at-if-is-the-the-following-statements-is-true-0101c8": [
-"492725300d78",
+"02ac351426dc",
 "2027-01-02"
 ],
 "q/let-cos-alpha-beta-4-5-and-sin-alpha-then-tan-2-alpha-equals-eadd0e": [
@@ -8900,7 +8916,7 @@
 "2026-12-30"
 ],
 "q/let-denote-the-number-of-elements-of-set-let-following-statements-is-are-true-2351a3": [
-"9fbd7883a1f3",
+"ef3989a80183",
 "2027-01-02"
 ],
 "q/let-denote-the-number-of-hours-you-play-during-from-the-options-given-below-00c9d8": [
@@ -8916,15 +8932,15 @@
 "2027-01-02"
 ],
 "q/let-denote-the-ratio-estimator-of-the-population-mean-then-the-value-of-is-ad283d": [
-"5d627b6bfb08",
+"7cedbb063547",
 "2027-01-02"
 ],
 "q/let-denote-the-real-vector-space-of-all-polynomials-dimension-of-the-subspace-is-204c23": [
-"c11fbe924472",
+"b0bc24d0c268",
 "2027-01-02"
 ],
 "q/let-denote-the-set-of-all-matrices-with-real-entries-let-then-is-1b2bbf": [
-"1de83fc71632",
+"bf1f5070b607",
 "2027-01-02"
 ],
 "q/let-denote-the-set-of-all-positive-integers-consider-elements-in-the-set-is-d5d0e5": [
@@ -8968,7 +8984,7 @@
 "2027-01-02"
 ],
 "q/let-denote-the-vector-space-of-all-matrices-two-statements-is-diagonalizable-then-bb60d9": [
-"c5cf6040fe7e",
+"9c4795daba63",
 "2027-01-02"
 ],
 "q/let-differentiable-function-satisfy-the-equation-if-is-and-then-is-equal-to-2ca5a9": [
@@ -9024,7 +9040,7 @@
 "2026-12-30"
 ],
 "q/let-for-each-define-which-of-the-following-statements-is-true-44e69a": [
-"af919d444c42",
+"9b9ad9fbd5f2",
 "2027-01-02"
 ],
 "q/let-for-if-then-is-equal-to-244614": [
@@ -9140,11 +9156,11 @@
 "2026-12-30"
 ],
 "q/let-let-be-collection-of-all-open-intervals-along-following-statements-is-are-true-718c0a": [
-"b3eab6a4093b",
+"4304f244129d",
 "2027-01-02"
 ],
 "q/let-let-be-holomorphic-function-such-that-and-then-value-of-is-equal-to-48ccf7": [
-"1ecc3ca426bf",
+"e608c0647896",
 "2027-01-02"
 ],
 "q/let-let-be-relation-on-defined-by-if-and-from-the-options-given-below-e8325b": [
@@ -9368,7 +9384,7 @@
 "2026-12-30"
 ],
 "q/let-the-function-be-defined-as-which-of-the-following-statements-is-are-true-39cc52": [
-"2dcc4314df1d",
+"010262b26400",
 "2027-01-02"
 ],
 "q/let-the-function-be-defined-by-then-the-value-of-is-2f6c04": [
@@ -10636,7 +10652,7 @@
 "2026-12-30"
 ],
 "q/process-is-used-to-separate-substances-in-chemical-is-this-process-known-as-e8cd76": [
-"6a24cf172f19",
+"f0a15af569d5",
 "2027-01-02"
 ],
 "q/product-costs-the-manufacturer-per-unit-the-demand-quantity-for-maximum-profit-is-c1de4e": [
@@ -10932,7 +10948,7 @@
 "2026-12-30"
 ],
 "q/suppose-is-the-extremal-for-the-variational-problem-statements-is-are-true-037214": [
-"035f533c9464",
+"cb1b5c5f8f2c",
 "2027-01-02"
 ],
 "q/suppose-person-invested-in-mutual-fund-and-the-value-amount-was-invested-is-use-b34e5c": [
@@ -11760,7 +11776,7 @@
 "2026-12-30"
 ],
 "q/the-following-chart-shows-the-sector-wise-percentage-lowest-contribution-to-gdp-967d88": [
-"da0ed5c16b6b",
+"4061f07bee41",
 "2027-01-02"
 ],
 "q/the-following-data-are-available-for-two-independent-value-of-the-statistic-is-362e65": [
@@ -11924,7 +11940,7 @@
 "2026-12-30"
 ],
 "q/the-graph-represents-investment-on-raw-material-and-as-compared-the-previous-year-be0adc": [
-"ec6f73c7155f",
+"3bac7f059ca9",
 "2027-01-02"
 ],
 "q/the-greatest-integer-function-is-discontinuous-at-d10757": [
@@ -12084,7 +12100,7 @@
 "2026-12-30"
 ],
 "q/the-largest-possible-triangle-is-inscribed-in-semi-not-occupied-by-the-triangle-57f8c7": [
-"dea77d1854d7",
+"dd3451c79cb3",
 "2027-01-02"
 ],
 "q/the-largest-value-of-for-which-divides-is-ca005f": [
@@ -12308,7 +12324,7 @@
 "2026-12-30"
 ],
 "q/the-minimum-number-of-subsets-of-the-set-to-will-become-field-on-is-b938b9": [
-"a21d6f0640ed",
+"1135d018929e",
 "2027-01-02"
 ],
 "q/the-minimum-value-of-f-x-2-x-1-is-20212e": [
@@ -12496,7 +12512,7 @@
 "2026-12-30"
 ],
 "q/the-number-of-solutions-of-where-and-is-a85719": [
-"7d77674a07b9",
+"855955490416",
 "2027-01-02"
 ],
 "q/the-number-of-solutions-of-where-is-equal-to-5ec568": [
@@ -12620,7 +12636,7 @@
 "2026-12-30"
 ],
 "q/the-pie-chart-shows-the-percentage-of-employees-admin-and-non-teaching-departments-88bdf0": [
-"8a88d422bfd5",
+"d66d824a06ea",
 "2027-01-02"
 ],
 "q/the-point-at-which-the-function-given-by-is-continuous-is-are-2c382c": [
@@ -13244,7 +13260,7 @@
 "2026-12-30"
 ],
 "q/the-sum-of-all-the-incongruent-solutions-of-which-than-or-equal-to-is-eabea0": [
-"7d30f57dbba7",
+"38d9d88f9e76",
 "2027-01-02"
 ],
 "q/the-sum-of-all-the-integral-values-of-such-at-least-one-solution-is-1684c6": [
@@ -13728,7 +13744,7 @@
 "2026-12-30"
 ],
 "q/the-value-of-the-contour-integral-where-oriented-clockwise-direction-is-equal-to-ccd14b": [
-"9763673ef802",
+"c87ec0bc65c6",
 "2027-01-02"
 ],
 "q/the-value-of-the-definite-integral-is-1b993b": [
@@ -14536,7 +14552,7 @@
 "2026-12-30"
 ],
 "q/which-of-the-following-statements-is-are-true-1d3f15": [
-"9b4177babef1",
+"53bc17a10ed0",
 "2027-01-02"
 ],
 "q/which-of-the-following-statements-is-are-true-2383f6": [
@@ -14544,11 +14560,11 @@
 "2027-01-02"
 ],
 "q/which-of-the-following-statements-is-are-true-33fe32": [
-"106f8ae2d197",
+"6b36c2d78fc4",
 "2027-01-02"
 ],
 "q/which-of-the-following-statements-is-are-true-7b9570": [
-"70b9e1162b65",
+"9a23c36fba53",
 "2027-01-02"
 ],
 "q/which-of-the-following-statements-is-are-true-e3a403": [
@@ -14556,7 +14572,7 @@
 "2027-01-02"
 ],
 "q/which-of-the-following-statements-is-are-true-ea73fa": [
-"fd74aeb4cbac",
+"5c109f468227",
 "2027-01-02"
 ],
 "q/which-of-the-following-statements-is-are-true-the-from-the-options-given-below-e3299b": [

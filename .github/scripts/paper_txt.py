@@ -20,6 +20,7 @@ import json, os, re, sys
 def tex(s):
     for k in 'RCQZN': s = re.sub(rf'\\{k}(?![A-Za-z])', rf'\\mathbb{{{k}}}', s)
     s = re.sub(r'\\pdd\{([^{}]*)\}\{([^{}]*)\}', r'\\frac{\\partial^2 \1}{\\partial \2^2}', s); s = re.sub(r'\\pd\{([^{}]*)\}\{([^{}]*)\}', r'\\frac{\\partial \1}{\\partial \2}', s)
+    s = re.sub(r'\\pd(?![A-Za-z])\s*(?:\{([^{}]*)\}|(\\[A-Za-z]+|\w))\s*(?:\{([^{}]*)\}|(\\[A-Za-z]+|\w))', lambda m: f'\\frac{{\\partial {m[1] or m[2]}}}{{\\partial {m[3] or m[4]}}}', s)   # \pd ux = \pd{u}{x}
     for a, b in (('mat', 'pmatrix'), ('bmat', 'bmatrix'), ('dt', 'vmatrix')):
         while (i := s.find('\\' + a + '{')) >= 0:
             j = i + len(a) + 2; d = 1

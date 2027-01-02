@@ -3,7 +3,7 @@
     python3 .github/scripts/paper_pg_merge.py <folder> <net|gate|cuetpg> <raw.json> <tags.txt> <media folder or -> <id prefix> "<paper label>" <year> "<paper note>" ["June 2026"]
 raw.json: [{n, q, o, a, s}] (CSIR-NET: paper_net_from_docx.py, options 1 to 4 become A to D; GATE: also `t` MCQ / MSQ / Numerical and `sec`). Pictures: {{IMG:<file>}} in the media folder, or `fig` / `figs` = SVG text.
 tags.txt: for every question its subtopic of pg_syllabus.py (4.6 = PG4.6, A.1 = PGA.1) and its level 1 to 3, judged by reading it.
-CUET-PG: no sections, subtopics written in full (JAM7.5, CPG3.1).
+CSIR-NET papers typed for paper_txt.py (raw.json has `t`) keep their answer letters. CUET-PG: no sections, subtopics written in full (JAM7.5, CPG3.1).
 After it: split_content.py <folder> --from <folder>, bank.py publish <folder>, the paper_marking row, build_papers.py, build_questions.py --all, build_papers.py, build_seo.py."""
 import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -32,16 +32,16 @@ for k in [k for k in figs if drop(k)]: del figs[k]
 seen = set(); new = []
 for x, (tc, lv) in zip(raw, tags):
     n = x['n']; i = f'{PFX}-{n:03d}'; tc = tc if CPG else 'PGA.' + tc[2:] if tc[0] == 'A' else 'PG' + tc; cc = tc.split('.')[0]; sec = ('A' if n <= 20 else 'B' if n <= 60 else 'C') if NET else '' if CPG else x['sec']
-    q, s = x['q'], letters(x['s']) if NET and not x.get('raw') else x['s']
+    q, s = x['q'], letters(x['s']) if NET and not x.get('t') else x['s']
     for m in re.findall(r'\{\{IMG:([^}]+)\}\}', q): figs[i] = ns['fig_of'](os.path.join(MEDIA, m)); q = q.replace('{{IMG:' + m + '}}', '{{figure}}')
     for m in re.findall(r'\{\{IMG:([^}]+)\}\}', s): figs[i + '#sol'] = ns['fig_of'](os.path.join(MEDIA, m)); s = s.replace('{{IMG:' + m + '}}', '{{solfig}}')
     if x.get('fig'): figs[i] = {'svg': x['fig']}
     if x.get('figs'): figs[i + '#sol'] = {'svg': x['figs']}
-    a = ','.join('ABCD'[int(c) - 1] for c in (re.findall(r'\(([1-4])\)', str(x['a'])) or re.findall(r'[1-4]', str(x['a'])))[:1 if sec != 'C' else 4]) if NET else x['a']   # "(3) 2022": the option is 3, never the digits of its text
+    a = x['a'] if x.get('t') else ','.join('ABCD'[int(c) - 1] for c in (re.findall(r'\(([1-4])\)', str(x['a'])) or re.findall(r'[1-4]', str(x['a'])))[:1 if sec != 'C' else 4]) if NET else x['a']   # "(3) 2022": the option is 3, never the digits of its text
     ty = ('MSQ' if sec == 'C' else 'MCQ') if NET else x['t']; assert a == 'BONUS' or re.fullmatch({'MCQ': '[A-D]', 'MSQ': '[A-D](,[A-D])*', 'Numerical': r'-?[\d.]+( to -?[\d.]+)?'}[ty], a) and len(set(a.split(','))) == len(a.split(',')), (n, a)
     if NET: s = re.sub(r'\b(True|False)\.\s*\(([A-D])\)', r'\1.**\n**(\2)', s)
     r = {'id': i, 'source': 'PYQ', 'exam': 'CSIR-NET' if NET else 'CUET-PG' if CPG else 'GATE', 'year': int(YEAR), 'session': SESSION, 'paper': PAPER, 'qno': n, 'type': ('MSQ' if sec == 'C' else 'MCQ') if NET else x['t'], 'section': sec, 'section_name': SEC.get(sec, ' ')[0],
-         'class': 'PG', 'chapter_code': cc, 'chapter': PGS.CH[cc]['name'], 'difficulty': 'L' + lv, 'question': q, 'options': x['o'] or [], 'answer': a, 'topic_code': tc, 'topic': TN[tc], 'topic_status': 'mapped', 'sort_date': f'{YEAR}-{n:03d}'}
+         'class': 'PG', 'chapter_code': cc, 'chapter': PGS.CH[cc]['name'], 'difficulty': 'L' + lv, 'question': q, 'options': x['o'] or [], 'answer': a, 'topic_code': tc, 'topic': TN[tc], 'topic_status': 'mapped', 'sort_date': f'{YEAR}-' + (('12-' if SESSION.startswith('Dec') else '06-') if NET else '') + f'{n:03d}'}
     if CPG: del r['section'], r['section_name']
     if sec and sec not in seen:
         seen.add(sec)
