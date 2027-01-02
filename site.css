@@ -1203,6 +1203,9 @@ button.sh-ddb { cursor: default; } .an-go { display: flex; flex-wrap: wrap; gap:
 @media(max-width:900px){.ln-ab{grid-template-columns:minmax(0,1fr);padding:18px 16px}}
 @media(max-width:640px){.ln-ph{padding:14px;gap:12px}.ln-cont .ln-lc>*{margin-left:14px;margin-right:14px}.ln-art .ln-cq,.ln-art .ln-path{gap:10px}.ln-cq li,.ln-path li{flex-basis:40%}.ln-lc .ln-bar .ln-btn{font-size:12.5px}.pg .ln-path a{padding:12px 10px}.ln-path b{font-size:14.5px}}
 @media(prefers-reduced-motion:reduce){.ln-path a,.ln-path a:hover{transition:none;transform:none}}
+/* v1311: the two buttons of a DPP stand in one line on phones */
+@media(max-width:640px){.ln-dr .ln-bar{display:flex;flex-wrap:nowrap;width:100%;gap:8px}.ln-dpp .ln-dr .ln-btn{flex:1 1 auto;white-space:nowrap;gap:7px}}
+@media(max-width:359px){.ln-dpp .ln-dr .ln-btn{font-size:12.5px;padding:7px 5px;gap:4px}}
 /* ===== DARK, made by .github/scripts/dark_css.py: never edit below this line ===== */
 @media screen{
 html[data-theme="dark"] .site{background-color:#172137}

@@ -179,7 +179,7 @@ def sims(code):
     return o
 def sim_box(B, z, root):
     """A moving graphic inside a lecture; learn_pdf.py never sees it (the PDF keeps the still figure)."""
-    return f'<details class="sim" data-sim="{z["name"]}" data-auto><summary><h3><span>Try it</span>{B.E(z["title"])}</h3></summary><p>{B.E(z["text"])}</p><p class="sim-try"><a href="/{root}/simulations#{z["name"]}">Tasks for this simulation</a></p></details>'
+    return f'<details class="sim" data-sim="{z["name"]}" data-auto><summary><h3><span>Play it</span>{B.E(z["title"])}</h3></summary><p>{B.E(z["text"])}</p><p class="sim-try"><a href="/{root}/simulations#{z["name"]}">Tasks for this simulation</a></p></details>'
 def flat(h):
     """For the PDF: no simulation, every proof open."""
     h = re.sub(r'<details class="sim".*?</details>', '', h, flags=re.S)
