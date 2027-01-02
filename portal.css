@@ -1451,6 +1451,8 @@ html body .tb-menu .tb-dd { position: relative; } html body .tb-menu .tb-dd > su
 .dmk-tabs a[aria-current], .ad-tabs a[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); } .dmk-tabs a.off { opacity: .55; }
 .np-left { margin: 6px 0; font-size: 13px; line-height: 1.45; color: var(--muted); } .np-left b { color: var(--ink); } .np-left:empty { display: none; }
 /* admin tables */
+/* parts that scroll sideways must never be squeezed: some browsers shrink them to nothing in a column (the admin tables were empty, 2 Jan 2027) */
+.d-main > *, .pt-wrap > *, .ad-tab > *, .pt-card > :is(.pt-tw, .ad-tab, .ad-tabs, .dmk-tabs) { flex-shrink: 0; }
 .ad-tab { display: flex; flex-direction: column; gap: 10px; min-width: 0; } .ad-tab .pt-frow > .btn { flex: none; } .ad-t td { white-space: nowrap; max-width: 340px; overflow: hidden; text-overflow: ellipsis; } .ad-t td:first-child { min-width: 130px; }
 .ad-th { display: inline-flex; align-items: center; gap: 5px; padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; text-transform: none; color: inherit; cursor: pointer; white-space: nowrap; } .ad-th i { font-style: normal; font-size: 10px; opacity: .6; } .ad-t th[aria-sort$="ending"] { color: var(--accent); }
 .ad-kv { display: grid; grid-template-columns: auto 1fr; gap: 7px 16px; margin: 0; font-size: 14.5px; } .ad-kv dt { color: var(--muted); } .ad-kv dd { margin: 0; color: var(--ink); overflow-wrap: anywhere; }

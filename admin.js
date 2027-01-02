@@ -5,7 +5,7 @@ window.AvantiAdmin = (() => {
   'use strict';
   let K = null;
   const PAGE = 25, MAIL = x => x.email || (x.avanti_id ? 'Avanti ID ' + x.avanti_id : '—');
-  const PLAN = { free: 'Free', trial: 'Free week', premium: 'Premium', staff: 'Staff', avanti: 'Avanti' };
+  const PLAN = { free: 'Free', trial: 'Free week', premium: 'Premium', staff: 'Staff', avanti: 'Avanti', notyet: 'Not signed in yet' };
   const dt = v => (v ? K.when(v) : '—'), dd = v => (v ? K.day(v) : '—');
   const cache = {}; const rows = async kind => cache[kind] || (cache[kind] = (await K.rpc('admin_rows', { p_kind: kind })) || []);
 
@@ -38,12 +38,12 @@ window.AvantiAdmin = (() => {
   }
 
   const who = [{ k: 'full_name', t: 'Name', show: x => K.h('b', { text: x.full_name || '—' }) }, { k: 'mobile', t: 'Phone' }, { k: 'email', t: 'Mail', get: MAIL }];
-  const planCol = { k: 'plan', t: 'Plan', get: x => PLAN[x.plan] || x.plan, show: x => K.badge(PLAN[x.plan] || x.plan, x.plan === 'free' ? '' : x.plan === 'trial' ? 'mid' : 'ok') };
+  const planCol = { k: 'plan', t: 'Plan', get: x => PLAN[x.plan] || x.plan, show: x => K.badge(PLAN[x.plan] || x.plan, x.plan === 'free' || x.plan === 'notyet' ? '' : x.plan === 'trial' ? 'mid' : 'ok') };
   const n = (k, t, show) => ({ k, t, num: true, show });
   const TABS = {
     accounts: { t: 'Accounts', sort: 'registered_at', cols: () => [...who, { k: 'occupation', t: 'What they do' }, { k: 'institute', t: 'School / College' }, { k: 'class', t: 'Class' }, planCol, { k: 'plan_until', t: 'Plan ends', date: true, show: x => dd(x.plan_until) },
       { k: 'registered_at', t: 'Joined', date: true, show: x => dd(x.registered_at) }, { k: 'last_seen', t: 'Last seen', date: true }, n('tests', 'Tests'), n('avg_pct', 'Average %'), n('practice', 'Practised'), n('downloads', 'Downloads'), n('games', 'Games'), n('paid', 'Paid (Rs.)'), n('asked', 'Asked'), { k: 'heard_from', t: 'Heard from' }, { k: 'login', t: 'Sign-in' }],
-      filters: [{ k: 'plan', t: 'Plan', name: v => PLAN[v] || v }, { k: 'occupation', t: 'What they do' }, { k: 'class', t: 'Class', name: v => (/^\d/.test(v) ? 'Class ' + v : v) }, { k: 'login', t: 'Sign-in' }, { k: 'heard_from', t: 'Heard from' }], open: x => person(x), note: 'Click a row to see the tests of this person and to give or end Premium.' },
+      filters: [{ k: 'plan', t: 'Plan', name: v => PLAN[v] || v }, { k: 'occupation', t: 'What they do' }, { k: 'class', t: 'Class', name: v => (/^\d/.test(v) ? 'Class ' + v : v) }, { k: 'login', t: 'Sign-in' }, { k: 'heard_from', t: 'Heard from' }], open: x => person(x), note: 'Click a row to see the tests of this person and to give or end Premium. People of your Avanti list who have never signed in stand at the end.' },
     tests: { t: 'Tests', sort: 'submitted_at', cols: () => [...who, { k: 'title', t: 'Test' }, { k: 'by', t: 'Made by', get: x => (x.by_admin ? 'You (for everybody)' : 'The learner') }, n('score', 'Score'), n('max_score', 'Out of'), n('pct', '%'), n('correct', 'Correct'), n('wrong', 'Wrong'), n('skipped', 'Skipped'), { k: 'time_taken_sec', t: 'Time', num: true, show: x => K.mmss(x.time_taken_sec) }, { k: 'submitted_at', t: 'Submitted', date: true }],
       filters: [{ k: 'by', t: 'Made by', get: x => (x.by_admin ? 'You (for everybody)' : 'The learner') }], open: x => { location.hash = '#/report/' + x.id; } },
     practice: { t: 'Practice', sort: 'last_at', cols: () => [...who, n('questions', 'Questions'), n('correct', 'Correct'), n('tries', 'Tries'), n('pct', '% correct'), { k: 'last_at', t: 'Last time', date: true }] },
@@ -52,11 +52,13 @@ window.AvantiAdmin = (() => {
     payments: { t: 'Payments', sort: 'created_at', cols: () => [...who, n('amount', 'Rs.'), { k: 'status', t: 'Status' }, { k: 'payment_id', t: 'Payment' }, { k: 'order_id', t: 'Order' }, { k: 'error', t: 'Problem' }, { k: 'created_at', t: 'Started', date: true }, { k: 'paid_at', t: 'Paid', date: true }], filters: [{ k: 'status', t: 'Status' }] },
     avanti: { t: 'Avanti list', sort: 'created_at', cols: () => [{ k: 'avanti_id', t: 'Avanti ID' }, { k: 'full_name', t: 'Name', show: x => K.h('b', { text: x.full_name || '—' }) }, { k: 'dob', t: 'Date of birth', date: true, show: x => dd(x.dob) }, { k: 'institute', t: 'School / College' }, { k: 'class', t: 'Class' }, { k: 'used', t: 'Signed in', get: x => (x.user_id ? 'Yes' : 'Not yet') }, { k: 'last_seen', t: 'Last seen', date: true }, { k: 'created_at', t: 'Added', date: true }], filters: [{ k: 'used', t: 'Signed in', get: x => (x.user_id ? 'Yes' : 'Not yet') }, { k: 'class', t: 'Class' }] }
   };
+  /* all people: the accounts, then those of the Avanti list who have never signed in (owner's order, 2 Jan 2027: the number must hold both) */
+  const everybody = async () => { const [a, l] = await Promise.all([rows('accounts'), rows('avanti')]); return a.concat(l.filter(x => !x.user_id).map(x => ({ id: null, full_name: x.full_name, avanti_id: x.avanti_id, institute: x.institute, class: x.class, plan: 'notyet', login: 'Not signed in yet' }))); };
   async function users(tab) {
     tab = TABS[tab] ? tab : 'accounts';
-    const { h } = K, T = TABS[tab], list = await K.fresh(rows(tab));
+    const { h } = K, T = TABS[tab], list = await K.fresh(tab === 'accounts' ? everybody() : rows(tab));
     const tabs = h('div', { class: 'ad-tabs', role: 'tablist' }, Object.keys(TABS).map(k => h('a', { role: 'tab', 'aria-selected': String(k === tab), href: '#/users/' + k, text: TABS[k].t })));
-    const acc = tab === 'accounts' ? h('div', { class: 'pt-stats pt-stats-c' }, K.stat('Accounts', list.length), K.stat('Free week', list.filter(x => x.plan === 'trial').length), K.stat('Paid Premium', list.filter(x => x.plan === 'premium').length), K.stat('Seen in the last 7 days', list.filter(x => x.last_seen && Date.now() - new Date(x.last_seen) < 7 * 864e5).length)) : null;
+    const acc = tab === 'accounts' ? h('div', { class: 'pt-stats pt-stats-c' }, K.stat('All people', list.length), K.stat('Have signed in', list.filter(x => x.id).length), K.stat('Not signed in yet', list.filter(x => !x.id).length), K.stat('Free week', list.filter(x => x.plan === 'trial').length), K.stat('Premium', list.filter(x => x.plan === 'premium').length), K.stat('Paid by themselves', list.filter(x => +x.paid > 0).length), K.stat('Seen in the last 7 days', list.filter(x => x.last_seen && Date.now() - new Date(x.last_seen) < 7 * 864e5).length)) : null;
     K.show(K.head('All Users', 'Everything about all accounts. Only you can open this page.'), tabs, acc,
       K.card(tab === 'avanti' ? avantiTools() : null, T.note ? h('p', { class: 'pt-hint', text: T.note }) : null, table(list.slice(), { name: tab, cols: T.cols(), filters: T.filters, sort: T.sort, open: T.open })));
     const on = tabs.querySelector('[aria-selected="true"]'); if (on) tabs.scrollLeft = on.offsetLeft - 20;
@@ -87,6 +89,7 @@ window.AvantiAdmin = (() => {
 
   /* ---------- one person ---------- */
   async function person(x) {
+    if (!x.id) { K.toast((x.full_name || 'This person') + ' has not signed in yet. Results appear here after the first login.'); return; }
     const { h } = K; K.show(K.loading());
     let l; try { l = (await K.rpc('learner_attempts', { p_user: x.id })) || []; } catch (e) { K.show(K.errorBox(e.message)); return; }
     const sel = h('select', { class: 'pt-in', 'aria-label': 'Plan' }, [['free', 'Free'], ['premium', 'Premium until the date'], ['avanti', 'Premium free, without an end (Avanti)']].map(([v, t]) => h('option', { value: v, text: t }))); sel.value = x.plan === 'avanti' ? 'avanti' : x.plan === 'premium' ? 'premium' : 'free';
