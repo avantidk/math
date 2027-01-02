@@ -1073,5 +1073,180 @@
     3
    ]
   ]
+ },
+ {
+  "slug": "csir-net",
+  "exam": "CSIR-NET",
+  "when": "June 2026",
+  "mins": 180,
+  "n": 120,
+  "max": 200.0,
+  "lv": [
+   20,
+   76,
+   24
+  ],
+  "ch": [
+   [
+    "PGA",
+    "General Aptitude",
+    20
+   ],
+   [
+    "PG15",
+    "Statistics",
+    19
+   ],
+   [
+    "PG4",
+    "Linear Algebra",
+    12
+   ],
+   [
+    "PG2",
+    "Real Analysis",
+    10
+   ],
+   [
+    "PG6",
+    "Algebra",
+    9
+   ],
+   [
+    "PG14",
+    "Probability and Stochastic Processes",
+    7
+   ],
+   [
+    "PG5",
+    "Complex Analysis",
+    7
+   ],
+   [
+    "PG9",
+    "Partial Differential Equations",
+    7
+   ],
+   [
+    "PG7",
+    "Topology",
+    5
+   ],
+   [
+    "PG8",
+    "Ordinary Differential Equations",
+    5
+   ],
+   [
+    "PG10",
+    "Numerical Analysis",
+    4
+   ],
+   [
+    "PG16",
+    "Linear Programming and Queueing",
+    4
+   ],
+   [
+    "PG1",
+    "Calculus of Several Variables and Vector Calculus",
+    3
+   ],
+   [
+    "PG3",
+    "Measure Theory and Functional Analysis",
+    3
+   ],
+   [
+    "PG12",
+    "Linear Integral Equations",
+    2
+   ],
+   [
+    "PG13",
+    "Classical Mechanics",
+    2
+   ],
+   [
+    "PG11",
+    "Calculus of Variations",
+    1
+   ]
+  ]
+ },
+ {
+  "slug": "gate",
+  "exam": "GATE",
+  "when": "7 Feb 2026",
+  "mins": 180,
+  "n": 65,
+  "max": 100,
+  "lv": [
+   15,
+   42,
+   8
+  ],
+  "ch": [
+   [
+    "PGA",
+    "General Aptitude",
+    10
+   ],
+   [
+    "PG3",
+    "Measure Theory and Functional Analysis",
+    8
+   ],
+   [
+    "PG4",
+    "Linear Algebra",
+    8
+   ],
+   [
+    "PG5",
+    "Complex Analysis",
+    7
+   ],
+   [
+    "PG6",
+    "Algebra",
+    6
+   ],
+   [
+    "PG1",
+    "Calculus of Several Variables and Vector Calculus",
+    5
+   ],
+   [
+    "PG7",
+    "Topology",
+    5
+   ],
+   [
+    "PG9",
+    "Partial Differential Equations",
+    5
+   ],
+   [
+    "PG16",
+    "Linear Programming and Queueing",
+    4
+   ],
+   [
+    "PG8",
+    "Ordinary Differential Equations",
+    4
+   ],
+   [
+    "PG10",
+    "Numerical Analysis",
+    2
+   ],
+   [
+    "PG2",
+    "Real Analysis",
+    1
+   ]
+  ]
  }
 ]

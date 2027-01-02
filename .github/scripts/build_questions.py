@@ -254,6 +254,7 @@ def isc_part(qid):
 
 def paper_short(r):
     """The paper in a few characters for titles: "10 Apr 2019 Shift 1" -> "10 Apr S1", "Paper 2" -> "P2", "16 Apr 2023 (NDA I)" -> "16 Apr NDA I", "CBSE.12.2026.65/1/1" -> "65/1/1"."""
+    if r.get('exam') == 'CSIR-NET': return str(r.get('session') or '').split(' ')[0]   # June / December
     if r.get('exam') == 'ISC': return 'Improvement' if 'Improvement' in str(r.get('paper')) else 'Class 12'   # the main paper and the Improvement paper of a year
     p = str(r.get('paper') or '')
     m = re.match(r'^CBSE\.\d+\.\d{4}\.(.+)$', p)

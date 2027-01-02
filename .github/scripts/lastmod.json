@@ -8,11 +8,11 @@
 "2027-01-02"
 ],
 "exams": [
-"f52b9fc51356",
+"edc64731f5e4",
 "2027-01-02"
 ],
 "exams/aieee": [
-"c447d8d27903",
+"faee0926dcda",
 "2027-01-02"
 ],
 "exams/aieee/chapterwise-analysis": [
@@ -92,7 +92,7 @@
 "2026-12-29"
 ],
 "exams/cbse": [
-"fd41efa335b6",
+"28fc9ed3cc27",
 "2027-01-02"
 ],
 "exams/cbse/chapterwise-analysis": [
@@ -319,8 +319,36 @@
 "1d67ac85c370",
 "2026-12-29"
 ],
+"exams/csir-net": [
+"d7c326af2975",
+"2027-01-02"
+],
+"exams/csir-net/chapterwise-analysis": [
+"1996db75aa2c",
+"2027-01-02"
+],
+"exams/csir-net/marking-scheme": [
+"637bbbce0440",
+"2027-01-02"
+],
+"exams/csir-net/maths-pyps": [
+"43fdaefa66fa",
+"2027-01-02"
+],
+"exams/csir-net/maths-pyps/csir-net-june-2026": [
+"752607b5f7aa",
+"2027-01-02"
+],
+"exams/csir-net/maths-pyqs": [
+"175cb5cb3b24",
+"2027-01-02"
+],
+"exams/csir-net/syllabus": [
+"2393ae39608e",
+"2027-01-02"
+],
 "exams/cuet-ug": [
-"3a1afdf3dfa8",
+"40a28e86a97f",
 "2027-01-02"
 ],
 "exams/cuet-ug/chapterwise-analysis": [
@@ -411,8 +439,36 @@
 "b36005b7c750",
 "2026-12-29"
 ],
+"exams/gate": [
+"fc707593c096",
+"2027-01-02"
+],
+"exams/gate/chapterwise-analysis": [
+"47f756619a7a",
+"2027-01-02"
+],
+"exams/gate/marking-scheme": [
+"5003ca28023a",
+"2027-01-02"
+],
+"exams/gate/maths-pyps": [
+"35ab33a5f03e",
+"2027-01-02"
+],
+"exams/gate/maths-pyps/gate-2026": [
+"dadbfdea662f",
+"2027-01-02"
+],
+"exams/gate/maths-pyqs": [
+"9b2bff4859c2",
+"2027-01-02"
+],
+"exams/gate/syllabus": [
+"55c971cd292f",
+"2027-01-02"
+],
 "exams/iat": [
-"b429cce00e8c",
+"45f4219659be",
 "2027-01-02"
 ],
 "exams/iat/chapterwise-analysis": [
@@ -476,7 +532,7 @@
 "2026-12-29"
 ],
 "exams/iit-jam": [
-"fe355a72de5c",
+"97c8ec3f07ad",
 "2027-01-02"
 ],
 "exams/iit-jam/chapterwise-analysis": [
@@ -528,7 +584,7 @@
 "2027-01-02"
 ],
 "exams/iit-jee": [
-"ca4018b4f040",
+"79048ede4225",
 "2027-01-02"
 ],
 "exams/iit-jee/chapterwise-analysis": [
@@ -644,7 +700,7 @@
 "2026-12-29"
 ],
 "exams/isc": [
-"9e3b0338b382",
+"ad339fcbf03f",
 "2027-01-02"
 ],
 "exams/isc/chapterwise-analysis": [
@@ -696,7 +752,7 @@
 "2026-12-29"
 ],
 "exams/jee-advanced": [
-"fffecf2a2930",
+"f884be957cd1",
 "2027-01-02"
 ],
 "exams/jee-advanced/chapterwise-analysis": [
@@ -832,7 +888,7 @@
 "2026-12-29"
 ],
 "exams/jee-main": [
-"9908c3dc9145",
+"862dc84be07a",
 "2027-01-02"
 ],
 "exams/jee-main/chapterwise-analysis": [
@@ -1620,7 +1676,7 @@
 "2026-12-29"
 ],
 "exams/kcet": [
-"c628011beded",
+"8a8312150403",
 "2027-01-02"
 ],
 "exams/kcet/chapterwise-analysis": [
@@ -1684,7 +1740,7 @@
 "2026-12-29"
 ],
 "exams/nda": [
-"6a438ea806bd",
+"28cb3688ded1",
 "2027-01-02"
 ],
 "exams/nda/chapterwise-analysis": [
@@ -1760,52 +1816,60 @@
 "2026-12-29"
 ],
 "free-paper": [
-"f3a0595e17c0",
-"2026-12-29"
+"930d50d39556",
+"2027-01-02"
 ],
 "free-paper/aieee": [
-"5682fbb08d61",
-"2026-12-29"
+"2595e874b4a5",
+"2027-01-02"
 ],
 "free-paper/cbse": [
-"fd6b127d9058",
-"2026-12-29"
+"c164ac37ccda",
+"2027-01-02"
+],
+"free-paper/csir-net": [
+"3166652ad7e7",
+"2027-01-02"
 ],
 "free-paper/cuet-ug": [
-"3a9206b88b08",
-"2026-12-29"
+"f41a523356e5",
+"2027-01-02"
+],
+"free-paper/gate": [
+"bd44823fd6af",
+"2027-01-02"
 ],
 "free-paper/iat": [
-"be568c9e1c62",
-"2026-12-29"
+"9176ff831a93",
+"2027-01-02"
 ],
 "free-paper/iit-jam": [
-"8f7ba589f6f2",
+"866565b93209",
 "2027-01-02"
 ],
 "free-paper/iit-jee": [
-"3d11e1ada333",
-"2026-12-29"
+"269dc4c67cf9",
+"2027-01-02"
 ],
 "free-paper/isc": [
-"47f704cb2f09",
-"2026-12-29"
+"e930750863d5",
+"2027-01-02"
 ],
 "free-paper/jee-advanced": [
-"2718b585da45",
-"2026-12-29"
+"0fd073373f0c",
+"2027-01-02"
 ],
 "free-paper/jee-main": [
-"452943d76755",
-"2026-12-29"
+"18682d68733d",
+"2027-01-02"
 ],
 "free-paper/kcet": [
-"10a29e453f9f",
-"2026-12-29"
+"1fff89af513e",
+"2027-01-02"
 ],
 "free-paper/nda": [
-"a138a811c6bf",
-"2026-12-29"
+"d59eea29e8fe",
+"2027-01-02"
 ],
 "games": [
 "890dbc9dc048",
@@ -1848,11 +1912,11 @@
 "2027-01-02"
 ],
 "index": [
-"b89f9330c9a0",
+"1e4118986ca8",
 "2027-01-02"
 ],
 "learn": [
-"0628c8243ed2",
+"9a8f5def6471",
 "2027-01-02"
 ],
 "learn/isc": [
@@ -2148,19 +2212,19 @@
 "2027-01-02"
 ],
 "marking-scheme": [
-"881d17d15f95",
-"2026-12-30"
+"9f927e1df250",
+"2027-01-02"
 ],
 "maths": [
-"a1f294216aea",
+"c378f480025b",
 "2027-01-02"
 ],
 "maths-pyps": [
-"3cb7bc703a81",
+"3ab270a20578",
 "2027-01-02"
 ],
 "maths-pyqs": [
-"23f6606e108b",
+"bd12f6b643c5",
 "2027-01-02"
 ],
 "maths/application-of-derivatives": [
@@ -2289,10 +2353,6 @@
 ],
 "q/6-int-0-pi-sin-3-x-sin-2-x-dx-is-equal-to-08c713": [
 "114ce51defcc",
-"2026-12-30"
-],
-"q/96-cos-pi-33-cos-2-pi-33-cos-pi-33-is-equal-to-10c4d2": [
-"1a210f93e947",
 "2026-12-30"
 ],
 "q/a-row-matrix-has-only-0e8c18": [
@@ -2447,10 +2507,6 @@
 "3541ecc0531e",
 "2026-12-30"
 ],
-"q/bag-contains-unbiased-coins-and-one-coin-with-head-is-then-is-equal-to-eb8400": [
-"9a3ca2636e44",
-"2026-12-30"
-],
 "q/bag-contains-white-and-black-balls-and-another-bag-in-the-second-bag-is-3ffa03": [
 "d9904b8c3c63",
 "2026-12-30"
@@ -2503,10 +2559,6 @@
 "3601d736f544",
 "2026-12-30"
 ],
-"q/box-contains-pens-of-which-are-defective-sample-of-then-the-variance-of-is-29c54b": [
-"4d57a4f8deff",
-"2026-12-30"
-],
 "q/box-open-from-top-is-made-from-rectangular-sheet-maximum-then-is-equal-to-70f14f": [
 "5c28bcf0b349",
 "2026-12-30"
@@ -2534,6 +2586,10 @@
 "q/candidate-has-to-go-to-the-examination-centre-to-candidate-travelled-by-bus-is-98f915": [
 "1532e88aaa7d",
 "2026-12-30"
+],
+"q/candidate-in-competitive-examination-consisted-of-men-statement-is-correct-8e4c94": [
+"2deae534edf1",
+"2027-01-02"
 ],
 "q/car-costing-has-scrap-value-of-if-the-annual-life-of-the-car-is-044d2c": [
 "eb6cc8ad7049",
@@ -2563,6 +2619,10 @@
 "983cedc67f79",
 "2026-12-30"
 ],
+"q/certain-sum-of-money-becomes-double-of-itself-in-same-rate-of-simple-interest-2bf39a": [
+"ff789370c9ca",
+"2027-01-02"
+],
 "q/check-whether-the-function-defined-as-is-continuous-at-or-not-156628": [
 "a613686d3345",
 "2026-12-30"
@@ -2578,6 +2638,10 @@
 "q/circle-touches-each-of-the-lines-and-at-unit-the-circle-may-be-at-8268a3": [
 "c90497a7cf2b",
 "2026-12-30"
+],
+"q/circles-and-with-centers-and-and-radii-and-respectively-and-the-angle-is-cm-7b74ee": [
+"56695e34ce10",
+"2027-01-02"
 ],
 "q/coin-is-biased-so-that-head-is-times-as-the-number-of-tails-is-0d9dd1": [
 "cbce59bd9bb4",
@@ -2610,6 +2674,10 @@
 "q/coin-is-tossed-until-head-appears-or-tail-appears-the-number-of-tosses-is-a3e736": [
 "a62b4222b035",
 "2026-12-30"
+],
+"q/coin-with-heads-facing-up-is-shown-as-and-shown-in-the-figure-is-a94064": [
+"51fd83e7ba19",
+"2027-01-02"
 ],
 "q/committee-has-men-and-women-one-member-is-selected-to-subgroup-of-senior-women-baae8f": [
 "4fa599412f77",
@@ -2651,6 +2719,10 @@
 "cf4726f9faa3",
 "2026-12-30"
 ],
+"q/consider-an-art-gallery-whose-walkways-are-shown-as-watch-all-the-walkways-is-c43f75": [
+"c755fb141239",
+"2027-01-02"
+],
 "q/consider-an-if-and-then-is-equal-to-06def3": [
 "8fd8a3d9d116",
 "2026-12-30"
@@ -2659,9 +2731,17 @@
 "2e048db46783",
 "2026-12-30"
 ],
+"q/consider-an-queue-system-the-customers-arrival-rate-statements-is-are-true-823901": [
+"77540236ec65",
+"2027-01-02"
+],
 "q/consider-data-consisting-of-observations-whose-mean-is-and-then-the-value-of-is-0d824b": [
 "7252f410c966",
 "2026-12-30"
+],
+"q/consider-design-with-the-following-arrangements-which-of-the-following-statements-5ca882": [
+"6a06d9f07b4f",
+"2027-01-02"
 ],
 "q/consider-function-given-by-and-given-by-where-is-from-the-options-given-below-0d098a": [
 "2be1d69c723e",
@@ -2699,6 +2779,10 @@
 "e5fbec751794",
 "2027-01-02"
 ],
+"q/consider-the-differential-equation-with-the-initial-to-two-decimal-places-03ffa4": [
+"0c6d06168a5f",
+"2027-01-02"
+],
 "q/consider-the-ellipse-given-by-let-be-the-hyperbola-then-the-value-of-is-3f4e5c": [
 "788338c5eec3",
 "2026-12-30"
@@ -2707,9 +2791,21 @@
 "a2cb6b3b30cb",
 "2026-12-30"
 ],
+"q/consider-the-following-anova-table-for-balanced-one-or-treatment-group-is-ef5635": [
+"0b3b2b973272",
+"2027-01-02"
+],
+"q/consider-the-following-assignment-problem-where-are-for-an-optimal-assignment-08f9d4": [
+"8e2c24609700",
+"2027-01-02"
+],
 "q/consider-the-following-data-the-equation-of-the-method-of-least-squares-is-9d311c": [
 "419c2c5b2c26",
 "2026-12-30"
+],
+"q/consider-the-following-differential-equation-which-of-the-following-statements-is-f04a48": [
+"85ae31529284",
+"2027-01-02"
 ],
 "q/consider-the-following-feasible-region-which-of-the-from-the-options-given-below-86501d": [
 "f9296d5a4b16",
@@ -2734,6 +2830,18 @@
 "q/consider-the-following-in-which-the-objective-function-of-the-maximum-profit-is-90f4a9": [
 "159227025491",
 "2026-12-30"
+],
+"q/consider-the-following-linear-programming-problem-lpp-to-answer-in-integer-778ce2": [
+"44a73bec58e9",
+"2027-01-02"
+],
+"q/consider-the-following-logistic-regression-model-with-the-estimation-of-and-is-aba303": [
+"999cc6983b73",
+"2027-01-02"
+],
+"q/consider-the-following-partial-differential-equation-where-equation-is-are-c1640a": [
+"0e567627be77",
+"2027-01-02"
 ],
 "q/consider-the-following-relations-from-to-where-and-ii-is-are-function-from-to-8bd516": [
 "1a9a3cc6c9da",
@@ -2779,24 +2887,12 @@
 "4b4f4de5d2ee",
 "2026-12-30"
 ],
-"q/consider-the-following-statements-in-respect-of-the-statements-is-are-correct-4d6536": [
-"175b482c9853",
-"2026-12-30"
-],
 "q/consider-the-following-statements-regarding-an-lpp-with-the-options-given-below-0bc46d": [
 "6a9ba3a09ae5",
 "2026-12-30"
 ],
 "q/consider-the-following-statements-statement-if-is-non-choose-the-correct-option-3cbfdb": [
 "dd1e39ddf8bd",
-"2026-12-30"
-],
-"q/consider-the-following-statements-the-set-of-all-given-above-is-are-correct-0207ba": [
-"ee3ec230202c",
-"2026-12-30"
-],
-"q/consider-the-following-statements-the-set-of-all-given-above-is-are-correct-39439a": [
-"f4586a138221",
 "2026-12-30"
 ],
 "q/consider-the-following-statements-which-of-them-are-from-the-options-given-below-8d142a": [
@@ -2819,6 +2915,14 @@
 "a4c4ea709878",
 "2026-12-30"
 ],
+"q/consider-the-following-three-statements-the-initial-dependent-solutions-of-then-a22c68": [
+"ddc9cbf5464b",
+"2027-01-02"
+],
+"q/consider-the-following-two-statements-let-be-twice-and-for-some-then-then-1658aa": [
+"bde1b72c6ad4",
+"2027-01-02"
+],
 "q/consider-the-function-defined-by-where-denotes-the-greatest-then-the-value-of-is-16eb35": [
 "9c3c94e2d40c",
 "2026-12-30"
@@ -2831,13 +2935,17 @@
 "9da93de22935",
 "2026-12-30"
 ],
-"q/consider-the-function-where-denotes-the-greatest-integer-number-of-elements-in-is-507e92": [
-"a8f07fb06b28",
-"2026-12-30"
-],
 "q/consider-the-graph-given-below-of-the-function-and-of-the-following-is-correct-556615": [
 "447d4c1974d7",
 "2026-12-30"
+],
+"q/consider-the-laplace-equation-with-the-boundary-conditions-value-of-is-equal-to-572ed0": [
+"1fda18d6f9c3",
+"2027-01-02"
+],
+"q/consider-the-linear-programming-problem-lpp-maximize-statements-is-are-true-935b70": [
+"85e56bdaddf3",
+"2027-01-02"
 ],
 "q/consider-the-matrices-and-if-matrices-and-are-such-the-diagonal-elements-of-is-c34622": [
 "e62c984b24fa",
@@ -2855,9 +2963,25 @@
 "d4c62e8dcb4c",
 "2026-12-30"
 ],
+"q/consider-the-partial-differential-equation-pde-then-for-the-pde-e24154": [
+"ffc6d86c8527",
+"2027-01-02"
+],
 "q/consider-the-points-and-which-of-the-following-statements-is-true-02c1f1": [
 "349869782b0c",
 "2027-01-01"
+],
+"q/consider-the-primal-problem-minimize-then-the-dual-of-the-problem-3fe476": [
+"6fa1bdfe988d",
+"2027-01-02"
+],
+"q/consider-the-problem-of-maximizing-subject-to-then-the-of-is-answer-in-integer-d44ec1": [
+"91fb97f35d2d",
+"2027-01-02"
+],
+"q/consider-the-problem-of-predicting-using-the-linear-statements-is-are-true-9b0959": [
+"749774be6499",
+"2027-01-02"
 ],
 "q/consider-the-quadratic-equation-let-be-the-minimum-value-the-common-ratio-is-is-2a7cf7": [
 "b29656caeb3e",
@@ -2870,6 +2994,18 @@
 "q/consider-the-relation-on-the-set-defined-by-if-ii-is-an-equivalence-relation-666921": [
 "4f917c1547aa",
 "2026-12-30"
+],
+"q/consider-the-relationship-statement-between-two-natural-of-these-two-numbers-5ca0d5": [
+"3b582403e775",
+"2027-01-02"
+],
+"q/consider-the-sequence-of-functions-on-given-by-the-following-statements-is-true-dba0c9": [
+"2a50e6bfec28",
+"2027-01-02"
+],
+"q/consider-the-sets-and-of-some-intervals-in-let-the-following-statements-is-true-ea29f3": [
+"fe44c31ba6d0",
+"2027-01-02"
 ],
 "q/consider-the-statements-given-below-and-select-the-from-the-options-given-below-0fec09": [
 "316560b8370b",
@@ -2899,9 +3035,21 @@
 "35767c206937",
 "2026-12-30"
 ],
+"q/consider-the-transition-probability-matrix-of-homogeneous-statements-is-true-421e70": [
+"f3f1de8e5181",
+"2027-01-02"
+],
+"q/consider-two-populations-and-with-associated-densities-and-statements-is-are-true-620fae": [
+"6f00e3fcc9e5",
+"2027-01-02"
+],
 "q/consider-two-sets-and-then-the-number-of-onto-functions-is-equal-to-3acc22": [
 "9978bdb42338",
 "2026-12-30"
+],
+"q/consider-with-the-topology-which-of-the-following-statements-is-are-true-3e615b": [
+"9ae01a4c4254",
+"2027-01-02"
 ],
 "q/considering-only-the-principal-values-of-inverse-functions-the-set-994673": [
 "a180424d383c",
@@ -2945,10 +3093,6 @@
 ],
 "q/corner-points-of-the-bounded-feasible-region-determined-by-occurs-at-both-and-is-a03d98": [
 "ce4ef86ad0e9",
-"2026-12-30"
-],
-"q/corner-points-of-the-feasible-region-for-an-lpp-minimum-value-of-occurs-at-bf62ed": [
-"29aa765e7ebc",
 "2026-12-30"
 ],
 "q/cylinder-with-height-and-base-radius-which-is-open-the-cylinder-is-maximum-if-064848": [
@@ -2995,10 +3139,6 @@
 "cded4e7d47da",
 "2026-12-30"
 ],
-"q/die-is-thrown-times-the-probability-that-an-odd-up-at-least-once-is-710a2f": [
-"dada6c431098",
-"2026-12-30"
-],
 "q/die-is-thrown-twice-and-the-sum-of-the-appeared-at-least-once-is-791bb2": [
 "fde14bc21721",
 "2026-12-30"
@@ -3043,6 +3183,10 @@
 "7c294be1ae86",
 "2026-12-30"
 ],
+"q/during-the-interaction-of-population-of-two-different-to-the-other-species-73cb9a": [
+"74e617fc2395",
+"2027-01-02"
+],
 "q/evaluate-int-0-1-x-tan-1-x-dx-642f66": [
 "4a6ab79802a9",
 "2026-12-30"
@@ -3062,6 +3206,10 @@
 "q/evaluate-tan-sin-1-1-cos-1-1-2-e05424": [
 "eda6897c3387",
 "2026-12-30"
+],
+"q/exacerbate-mitigate-choose-the-option-with-the-correct-words-to-fill-the-blank-9a9271": [
+"bc6ce6e4ffec",
+"2027-01-02"
 ],
 "q/factory-has-total-of-three-manufacturing-units-and-which-that-it-is-defective-is-dabc90": [
 "68e3b064321f",
@@ -3163,10 +3311,6 @@
 "2414527747ec",
 "2026-12-30"
 ],
-"q/for-any-let-and-then-the-sum-of-all-equation-for-is-equal-to-9fb2aa": [
-"e947510ed7a8",
-"2026-12-30"
-],
 "q/for-any-positive-integer-define-as-for-all-here-following-statement-is-are-true-844520": [
 "707ef248d19e",
 "2026-12-30"
@@ -3197,10 +3341,6 @@
 ],
 "q/for-certain-data-the-test-statistic-is-calculated-as-select-the-correct-option-33c372": [
 "38a233c28c4a",
-"2026-12-30"
-],
-"q/for-differentiable-function-suppose-where-and-then-is-equal-to-2d83fc": [
-"ee014abb3420",
 "2026-12-30"
 ],
 "q/for-each-let-be-the-greatest-integer-less-than-or-equal-to-then-258bba": [
@@ -3239,10 +3379,6 @@
 "93b6d58b6a95",
 "2026-12-30"
 ],
-"q/for-if-where-and-is-constant-of-integration-then-is-equal-to-4556cf": [
-"f0a9c4ca0678",
-"2026-12-30"
-],
 "q/for-in-the-critical-points-of-the-function-are-from-the-options-given-below-7483a5": [
 "ebb3e4e929fb",
 "2026-12-30"
@@ -3255,9 +3391,9 @@
 "8a6305a64792",
 "2026-12-30"
 ],
-"q/for-let-be-solution-of-the-differential-equation-such-value-of-the-function-is-2edbf6": [
-"afd1f5670d5b",
-"2026-12-30"
+"q/for-let-be-the-eigenfunction-corresponding-to-the-following-statements-is-are-true-fe2d86": [
+"eca3f52e95a1",
+"2027-01-02"
 ],
 "q/for-let-then-the-minimum-value-of-the-function-defined-by-is-52f284": [
 "36f07390139d",
@@ -3511,6 +3647,14 @@
 "0849eee99162",
 "2026-12-30"
 ],
+"q/for-the-power-series-converges-at-and-diverges-at-equal-to-answer-in-integer-49ed50": [
+"38d399deda4c",
+"2027-01-02"
+],
+"q/for-the-power-series-converges-to-3ad1eb": [
+"afd38cc70255",
+"2027-01-02"
+],
 "q/for-the-problem-max-which-of-the-following-is-make-it-linear-programming-problem-8e0475": [
 "85fb99b2c7a3",
 "2026-12-30"
@@ -3555,6 +3699,10 @@
 "11588b282376",
 "2026-12-30"
 ],
+"q/for-transportation-problem-let-denote-the-unit-cost-of-of-the-following-is-true-267b37": [
+"53c826e97442",
+"2027-01-02"
+],
 "q/for-trials-of-an-experiment-let-be-binomial-variate-the-probability-of-success-is-415921": [
 "0c839c7562aa",
 "2026-12-30"
@@ -3566,6 +3714,10 @@
 "q/for-two-real-valued-functions-and-are-such-that-and-then-is-equal-to-0faf3a": [
 "d53bfba80f5f",
 "2026-12-30"
+],
+"q/for-two-square-matrices-and-let-and-denote-is-the-following-statements-is-true-6f3828": [
+"30f58e2d3bf3",
+"2027-01-02"
 ],
 "q/for-vector-and-then-is-equal-to-033120": [
 "326dc082a1ca",
@@ -3618,6 +3770,10 @@
 "q/four-dice-are-rolled-what-is-the-probability-of-numbers-on-the-dice-as-afca83": [
 "6c28d4508cfe",
 "2026-12-30"
+],
+"q/four-people-and-of-different-ages-make-the-observations-the-youngest-person-is-3f52f4": [
+"a37bae1dacc8",
+"2027-01-02"
 ],
 "q/from-different-novels-and-different-dictionaries-novels-of-such-arrangements-is-c63316": [
 "19f1827d219d",
@@ -3731,14 +3887,6 @@
 "9426fe22092e",
 "2026-12-30"
 ],
-"q/how-many-digit-numbers-are-there-having-all-digits-as-odd-41c91d": [
-"bf0c89ccc500",
-"2026-12-30"
-],
-"q/how-many-four-digit-natural-numbers-are-there-such-of-the-digits-are-odd-e7a958": [
-"77064f404058",
-"2026-12-30"
-],
 "q/how-many-matrices-with-entries-from-are-there-for-the-diagonal-entries-of-is-7624e9": [
 "3be052cdd37c",
 "2026-12-30"
@@ -3825,10 +3973,6 @@
 ],
 "q/if-a-1-1-0-1-then-a-26-is-equal-to-dd5751": [
 "ea83a2f83627",
-"2026-12-30"
-],
-"q/if-a-1-1-1-1-then-a-10-is-equal-to-085343": [
-"cae993a3312d",
 "2026-12-30"
 ],
 "q/if-a-1-2-1-1-1-2-2-adj-a-is-equal-to-8c716d": [
@@ -3939,10 +4083,6 @@
 "f66650d60c9c",
 "2026-12-30"
 ],
-"q/if-and-are-events-such-that-and-then-is-46aaa5": [
-"b6aee437ffbc",
-"2026-12-30"
-],
 "q/if-and-are-events-such-that-and-then-the-value-of-is-2cc267": [
 "dc98529ce371",
 "2026-12-30"
@@ -4033,10 +4173,6 @@
 ],
 "q/if-and-are-the-degree-and-the-order-of-then-the-value-of-is-369c08": [
 "38c40cdf9e70",
-"2026-12-30"
-],
-"q/if-and-are-the-end-points-of-diameter-of-then-what-is-equal-to-3dbea6": [
-"af9037764cfb",
 "2026-12-30"
 ],
 "q/if-and-are-the-minimum-and-the-maximum-values-of-then-is-equal-to-7842db": [
@@ -4343,20 +4479,12 @@
 "48faaa38844c",
 "2027-01-01"
 ],
-"q/if-and-then-value-of-is-633bc6": [
-"c9f147492d93",
-"2026-12-30"
-],
 "q/if-and-then-what-is-equal-to-187548": [
 "8236447373d3",
 "2027-01-01"
 ],
 "q/if-and-then-what-is-equal-to-2887b0": [
 "6c28de444733",
-"2026-12-30"
-],
-"q/if-and-then-what-is-equal-to-d29c95": [
-"5b2f07b2c255",
 "2026-12-30"
 ],
 "q/if-and-then-what-is-the-value-of-36f8cf": [
@@ -4423,16 +4551,8 @@
 "85ee8ccc5bab",
 "2026-12-30"
 ],
-"q/if-are-continuous-on-then-is-equal-to-bbdd25": [
-"33f2cb3cfa96",
-"2026-12-30"
-],
 "q/if-are-different-and-then-the-value-of-is-4b5860": [
 "768d81fa8449",
-"2026-12-30"
-],
-"q/if-are-in-ap-then-what-is-equal-to-e27412": [
-"a0968970357a",
 "2026-12-30"
 ],
 "q/if-are-in-arithmetic-progression-with-common-difference-and-then-the-value-of-is-4eaaba": [
@@ -4441,14 +4561,6 @@
 ],
 "q/if-are-in-gp-then-what-is-the-value-of-the-following-determinant-2c072a": [
 "db473b61a26e",
-"2026-12-30"
-],
-"q/if-are-in-hp-then-which-one-of-the-following-is-correct-0161b5": [
-"961302d89a38",
-"2026-12-30"
-],
-"q/if-are-in-hp-then-which-one-of-the-following-is-correct-d60233": [
-"08ed0e70c018",
 "2026-12-30"
 ],
 "q/if-are-in-then-the-determinant-is-equal-to-9acfa5": [
@@ -4479,10 +4591,6 @@
 "122f22abe7a8",
 "2026-12-30"
 ],
-"q/if-be-defined-by-then-is-96c3d8": [
-"556fd71f0ba2",
-"2026-12-30"
-],
 "q/if-be-polynomial-of-degree-three-that-has-local-at-then-is-equal-to-ce09d3": [
 "0e698cb903d4",
 "2026-12-30"
@@ -4509,10 +4617,6 @@
 ],
 "q/if-discrete-random-variable-has-the-following-probability-distribution-then-is-32e5c9": [
 "ad6dd520b15d",
-"2026-12-30"
-],
-"q/if-domain-of-the-function-is-then-is-equal-to-d75b57": [
-"fe9f83cd4cf1",
 "2026-12-30"
 ],
 "q/if-each-side-of-cube-is-then-the-angle-diagonals-of-the-cube-is-0d2327": [
@@ -4775,10 +4879,6 @@
 "a7e1e059f405",
 "2026-12-30"
 ],
-"q/if-is-matrix-of-order-is-matrix-of-order-using-the-code-given-below-3dac83": [
-"8c0b11e1e594",
-"2026-12-30"
-],
 "q/if-is-matrix-satisfying-the-equation-where-is-the-ordered-pair-is-equal-to-5503ea": [
 "95e0d35144d8",
 "2026-12-30"
@@ -4789,10 +4889,6 @@
 ],
 "q/if-is-natural-number-then-is-equal-to-d59cbc": [
 "87eef7dda7bb",
-"2026-12-30"
-],
-"q/if-is-non-real-cube-root-of-unity-then-root-of-the-following-equation-5f025d": [
-"ac870bd3d8af",
 "2026-12-30"
 ],
 "q/if-is-non-singular-matrix-match-list-with-list-from-the-options-given-below-33b75b": [
@@ -4919,14 +5015,6 @@
 "bb02bbc99f3e",
 "2026-12-30"
 ],
-"q/if-is-square-matrix-such-that-then-is-e7c683": [
-"25288cc38ee7",
-"2026-12-30"
-],
-"q/if-is-square-matrix-such-that-then-is-equal-to-6bb28e": [
-"03873c26dc3b",
-"2026-12-30"
-],
 "q/if-is-square-matrix-such-that-then-is-equal-to-9caa54": [
 "48b9d951f437",
 "2026-12-30"
@@ -4995,10 +5083,6 @@
 "2f77489989fe",
 "2026-12-30"
 ],
-"q/if-is-the-solution-of-the-differential-equation-for-then-the-value-of-is-dabfbe": [
-"2affb209e4c0",
-"2026-12-30"
-],
 "q/if-is-the-solution-of-the-differential-equation-with-then-is-equal-to-dc71fe": [
 "1efdfcb08400",
 "2026-12-30"
@@ -5011,13 +5095,9 @@
 "64324828cad5",
 "2026-12-30"
 ],
-"q/if-is-triangle-then-what-is-the-value-of-the-determinant-a66d07": [
-"fbb466a38722",
-"2026-12-30"
-],
-"q/if-lim-n-sqrt-n-2-n-1-n-alpha-beta-is-equal-to-b43618": [
-"1b4849d62a83",
-"2026-12-30"
+"q/if-jacobi-method-is-used-to-solve-the-following-equal-to-answer-in-integer-a70baa": [
+"2da7b27cdb42",
+"2027-01-02"
 ],
 "q/if-lim-x-0-3-alpha-sin-x-beta-alpha-beta-is-equal-to-8a930d": [
 "87232c75e08a",
@@ -5047,10 +5127,6 @@
 "cc2d5fea7390",
 "2026-12-30"
 ],
-"q/if-line-makes-an-angle-of-with-each-and-angle-made-by-axis-is-d99881": [
-"36f8a6dcf13c",
-"2026-12-30"
-],
 "q/if-machine-is-correctly-set-up-it-produces-acceptable-was-correctly-set-up-is-5cffaf": [
 "cb1e3b74f5a5",
 "2026-12-30"
@@ -5065,10 +5141,6 @@
 ],
 "q/if-matrix-is-expressed-as-the-sum-of-symmetric-the-symmetric-matrix-will-be-2b2581": [
 "491a68acb371",
-"2026-12-30"
-],
-"q/if-matrix-satisfies-then-the-value-of-is-748a1f": [
-"e86f1175b888",
 "2026-12-30"
 ],
 "q/if-mr-ravi-borrows-sum-of-at-an-interest-his-emi-in-is-approximately-51f3b7": [
@@ -5110,6 +5182,10 @@
 "q/if-paasche-index-number-is-and-laspeyre-index-number-then-fisher-index-number-is-07920b": [
 "789abaab7680",
 "2026-12-30"
+],
+"q/if-particular-integral-of-the-partial-differential-equation-then-the-value-of-is-1a7e3a": [
+"43df59006b2f",
+"2027-01-02"
 ],
 "q/if-pi-4-sum-p-1-11-tan-1-tan-alpha-is-equal-to-8acde1": [
 "ef869fed22c5",
@@ -5195,10 +5271,6 @@
 "6d136030980a",
 "2026-12-30"
 ],
-"q/if-sum-r-1-13-1-sin-pi-4-b-2-is-equal-to-bdb380": [
-"6ed280f4087f",
-"2026-12-30"
-],
 "q/if-t-e-2-x-and-y-log-e-y-d-x-2-is-5306d5": [
 "e85853621109",
 "2026-12-30"
@@ -5253,10 +5325,6 @@
 ],
 "q/if-the-coefficient-of-in-the-expansion-of-is-zero-then-is-equal-to-114ff1": [
 "b8cdd9791795",
-"2026-12-30"
-],
-"q/if-the-coefficients-of-and-in-are-and-respectively-then-is-equal-to-68342e": [
-"bf598bcf57ad",
 "2026-12-30"
 ],
 "q/if-the-coefficients-of-the-middle-terms-in-the-then-the-value-of-is-a4cf71": [
@@ -5335,10 +5403,6 @@
 "2caa4435acb6",
 "2026-12-30"
 ],
-"q/if-the-domain-of-the-function-is-then-is-equal-to-7753e7": [
-"94156e38bc13",
-"2026-12-30"
-],
 "q/if-the-domain-of-the-function-is-then-is-equal-to-c5a09d": [
 "464962f6b152",
 "2026-12-30"
@@ -5353,10 +5417,6 @@
 ],
 "q/if-the-domain-of-the-function-is-then-the-value-of-is-c9dc2c": [
 "cd5d4a644196",
-"2026-12-30"
-],
-"q/if-the-domain-of-the-function-is-then-the-value-of-is-equal-to-6c47f7": [
-"bb9c1bd40c25",
 "2026-12-30"
 ],
 "q/if-the-eccentricity-of-the-hyperbola-passing-through-rectum-of-the-hyperbola-is-1017c9": [
@@ -5387,10 +5447,6 @@
 "67aba9d6c95f",
 "2026-12-30"
 ],
-"q/if-the-function-is-continuous-at-then-is-equal-to-a1660c": [
-"cab2ff491f85",
-"2026-12-30"
-],
 "q/if-the-function-is-continuous-at-then-the-value-of-is-equal-to-6a37aa": [
 "600de193bb7b",
 "2026-12-30"
@@ -5409,10 +5465,6 @@
 ],
 "q/if-the-function-is-differentiable-at-then-the-relation-between-and-is-d013e8": [
 "c4157d51aefb",
-"2026-12-30"
-],
-"q/if-the-function-is-differentiable-on-then-is-equal-to-34d3dd": [
-"cbb5f291769a",
 "2026-12-30"
 ],
 "q/if-the-function-is-differentiable-then-the-value-of-is-479ffd": [
@@ -5481,10 +5533,6 @@
 ],
 "q/if-the-lines-and-intersect-then-the-value-of-is-f6bd32": [
 "4d9469999369",
-"2026-12-30"
-],
-"q/if-the-local-maximum-value-of-the-function-is-then-is-equal-to-2d9115": [
-"34a01d33969d",
 "2026-12-30"
 ],
 "q/if-the-matrix-is-singular-matrix-then-the-value-of-is-4264fe": [
@@ -5607,6 +5655,10 @@
 "e95ea66931ca",
 "2026-12-30"
 ],
+"q/if-the-partial-differential-equation-where-is-parabolic-in-then-the-value-of-is-469fc1": [
+"ab3941593559",
+"2027-01-02"
+],
 "q/if-the-perpendicular-bisector-of-the-line-segment-joining-to-then-value-of-is-7a4f6c": [
 "d455ea02c0b9",
 "2026-12-30"
@@ -5679,20 +5731,12 @@
 "8438283431c1",
 "2026-12-30"
 ],
-"q/if-the-set-of-all-values-of-for-which-interval-then-is-equal-to-81ea73": [
-"99fc27ee97a8",
-"2026-12-30"
-],
 "q/if-the-set-of-natural-numbers-and-then-the-value-of-is-8f0e72": [
 "a9b1c283c5c0",
 "2026-12-30"
 ],
 "q/if-the-shortest-distance-between-the-lines-and-given-the-values-of-can-be-84d55b": [
 "19bc31991f0c",
-"2026-12-30"
-],
-"q/if-the-shortest-distance-of-the-parabola-from-the-is-then-is-equal-to-00ef37": [
-"e8783c693a03",
 "2026-12-30"
 ],
 "q/if-the-solution-curve-of-the-differential-equation-local-maximum-value-of-is-d17c9f": [
@@ -5703,16 +5747,8 @@
 "e9d17f7b0a9d",
 "2026-12-30"
 ],
-"q/if-the-straight-line-is-perpendicular-to-the-line-the-points-and-then-equals-fc8aaa": [
-"af1719386109",
-"2026-12-30"
-],
 "q/if-the-straight-lines-and-with-parameters-and-coplanar-then-is-equal-to-4f4860": [
 "997eb382d48b",
-"2026-12-30"
-],
-"q/if-the-sum-of-all-the-solutions-of-is-then-is-equal-to-abc7a7": [
-"b3723708c312",
 "2026-12-30"
 ],
 "q/if-the-sum-of-the-coefficients-of-and-in-then-the-value-of-is-2c7815": [
@@ -5813,10 +5849,6 @@
 ],
 "q/if-the-system-of-equations-has-no-solution-then-value-of-is-equal-to-de3e05": [
 "68ff35ead5ed",
-"2026-12-30"
-],
-"q/if-the-system-of-equations-has-non-trivial-solution-then-is-equal-to-39a725": [
-"073811f48bf6",
 "2026-12-30"
 ],
 "q/if-the-system-of-equations-has-non-zero-solution-the-possible-values-of-are-477d7b": [
@@ -5995,16 +6027,8 @@
 "18518341559f",
 "2026-12-30"
 ],
-"q/if-then-the-number-of-solutions-of-is-equal-to-bec9bb": [
-"da8474eedd3f",
-"2026-12-30"
-],
 "q/if-then-the-number-of-solutions-of-the-equation-is-d01f6d": [
 "bbbb3647aa12",
-"2026-12-30"
-],
-"q/if-then-the-number-of-subsets-of-containing-only-odd-numbers-is-8a4147": [
-"a02d25e5dcc7",
 "2026-12-30"
 ],
 "q/if-then-the-number-of-subsets-of-which-contain-at-least-elements-is-bca45a": [
@@ -6169,10 +6193,6 @@
 ],
 "q/if-then-what-is-at-equal-to-def56a": [
 "f10445c32778",
-"2026-12-30"
-],
-"q/if-then-what-is-equal-to-3ee0b9": [
-"3b378620be4d",
 "2026-12-30"
 ],
 "q/if-then-what-is-equal-to-8e4e02": [
@@ -6357,10 +6377,6 @@
 ],
 "q/if-where-then-match-list-with-list-ii-list-from-the-options-given-below-cb7e3e": [
 "a0ed335d6777",
-"2026-12-30"
-],
-"q/if-where-then-what-is-equal-to-1a5cb2": [
-"8b877c4969d5",
 "2026-12-30"
 ],
 "q/if-where-then-what-is-equal-to-e1c50e": [
@@ -6571,6 +6587,10 @@
 "324edbfb4b26",
 "2026-12-30"
 ],
+"q/in-certain-code-if-is-written-as-and-is-code-will-be-written-as-507aa8": [
+"c00e6a4e04e1",
+"2027-01-02"
+],
 "q/in-class-the-probability-of-passing-students-in-the-student-passed-mathematics-8a5544": [
 "820b038464fd",
 "2026-12-30"
@@ -6622,6 +6642,10 @@
 "q/in-partnership-invests-one-fourth-of-the-capital-for-of-profit-of-share-is-36090c": [
 "d6e4a644a728",
 "2026-12-30"
+],
+"q/in-population-patients-who-have-high-cholesterol-also-have-diabetes-and-high-bp-is-dc5fb0": [
+"3c4fe3be4e22",
+"2027-01-02"
 ],
 "q/in-race-amit-reaches-the-finish-point-in-seconds-beats-rahul-by-distance-of-1bb58d": [
 "84711398f972",
@@ -6707,9 +6731,9 @@
 "ad4682367f53",
 "2026-12-30"
 ],
-"q/int-0-1-log-1-x-1-dx-is-e1b84a": [
-"ae67e5a77733",
-"2026-12-30"
+"q/in-which-of-the-following-entropy-will-decrease-bd719a": [
+"c206a70cc0b3",
+"2027-01-02"
 ],
 "q/int-0-pi-2-1-cot-x-cosec-x-cos-x-d-x-7f985f": [
 "f13bb42993e0",
@@ -6723,24 +6747,12 @@
 "7744897e31dd",
 "2026-12-30"
 ],
-"q/int-2-0-x-3-3-x-2-3-1-dx-is-equal-to-1ba5fb": [
-"bf0e4236c54b",
-"2026-12-30"
-],
 "q/int-2-2-x-4-1-5-x-dx-is-equal-to-be46c8": [
 "add8e418882c",
 "2026-12-30"
 ],
 "q/int-a-6-b-6-f-x-6-dx-is-equal-to-9399d8": [
 "8e88795e6949",
-"2026-12-30"
-],
-"q/int-cos-2-x-cos-2-alpha-cos-x-alpha-dx-is-equal-to-419758": [
-"ae7e39c08d6f",
-"2026-12-30"
-],
-"q/int-dx-x-2-x-4-1-3-4-equals-5dac87": [
-"a5ec8ba2f855",
 "2026-12-30"
 ],
 "q/int-e-7-log-x-e-6-log-x-log-x-log-e-x-6f5b70": [
@@ -6927,14 +6939,6 @@
 "3a071caa762e",
 "2026-12-30"
 ],
-"q/let-and-be-defined-as-and-then-is-113cea": [
-"4d67a9c835be",
-"2026-12-30"
-],
-"q/let-and-be-defined-by-and-which-one-of-the-following-is-not-true-f23aa7": [
-"c4381fd404c0",
-"2026-12-30"
-],
 "q/let-and-be-defined-by-then-is-058407": [
 "52213fd6f44f",
 "2026-12-30"
@@ -6959,9 +6963,17 @@
 "72f400c4a152",
 "2026-12-30"
 ],
+"q/let-and-be-nonzero-real-matrices-assume-that-following-statements-is-are-true-7b8601": [
+"45c52d18f329",
+"2027-01-02"
+],
 "q/let-and-be-positive-real-numbers-such-that-the-all-then-is-equal-to-e916f3": [
 "e784e3eef661",
 "2026-12-30"
+],
+"q/let-and-be-real-matrices-and-let-the-gauss-of-the-iteration-matrix-is-5a8944": [
+"60f9763b874d",
+"2027-01-02"
 ],
 "q/let-and-be-real-matrices-such-that-is-symmetric-and-is-null-matrix-has-899b76": [
 "c788dd240232",
@@ -6969,10 +6981,6 @@
 ],
 "q/let-and-be-real-numbers-consider-matrix-such-that-if-then-805e43": [
 "5d6b0e792960",
-"2026-12-30"
-],
-"q/let-and-be-real-numbers-consider-the-following-system-as-solution-and-as-solution-ac2d6f": [
-"bdcc1c9cea68",
 "2026-12-30"
 ],
 "q/let-and-be-real-numbers-such-that-the-differential-off-to-one-decimal-place-5c9fd4": [
@@ -6999,16 +7007,16 @@
 "b9eb49b55be5",
 "2026-12-30"
 ],
+"q/let-and-be-subsets-of-normed-linear-space-and-the-following-is-not-true-0c9c38": [
+"bd0a89691fda",
+"2027-01-02"
+],
 "q/let-and-be-symmetric-matrices-of-the-same-order-the-following-statements-is-true-cbf86b": [
 "470303eeecc5",
 "2026-12-30"
 ],
 "q/let-and-be-symmetric-matrices-of-the-same-order-using-the-code-given-below-381af7": [
 "d58890682236",
-"2026-12-30"
-],
-"q/let-and-be-the-feet-of-perpendiculars-from-the-angle-then-is-equal-to-715e38": [
-"d59585d21851",
 "2026-12-30"
 ],
 "q/let-and-be-the-foci-of-the-ellipse-and-if-then-is-equal-to-d5a61e": [
@@ -7042,6 +7050,10 @@
 "q/let-and-be-the-roots-of-the-equation-what-is-equal-to-11673f": [
 "236a315b9de8",
 "2026-12-30"
+],
+"q/let-and-be-the-roots-of-the-indicial-equation-following-statements-is-are-true-06c5ca": [
+"a419731b2297",
+"2027-01-02"
 ],
 "q/let-and-be-the-set-of-natural-numbers-the-from-the-options-given-below-1ddb66": [
 "45e487c861d6",
@@ -7099,6 +7111,10 @@
 "4660b02fa0cc",
 "2026-12-30"
 ],
+"q/let-and-be-topological-spaces-and-be-continuous-the-following-statements-is-true-6a0ab4": [
+"b74a0fc94bf3",
+"2027-01-02"
+],
 "q/let-and-be-twice-differentiable-functions-satisfying-for-all-and-then-is-equal-to-1feaed": [
 "8527911ae3e8",
 "2026-12-30"
@@ -7106,6 +7122,10 @@
 "q/let-and-be-two-arbitrary-non-zero-skew-symmetric-matrices-is-are-skew-symmetric-3e4786": [
 "8c00d82f22ac",
 "2026-12-30"
+],
+"q/let-and-be-two-bius-transformations-defined-on-following-statements-is-are-correct-f6ea35": [
+"c60728d547e8",
+"2027-01-02"
 ],
 "q/let-and-be-two-complex-numbers-satisfying-and-then-the-minimum-value-of-is-673014": [
 "cc4639df3deb",
@@ -7179,6 +7199,10 @@
 "fc91903509ef",
 "2026-12-30"
 ],
+"q/let-and-be-two-topological-spaces-consider-the-projection-map-is-closed-map-e9aa2a": [
+"2feb06250b49",
+"2027-01-02"
+],
 "q/let-and-be-two-unit-vectors-if-the-vectors-the-angle-between-and-is-0ebf72": [
 "6f39dad528b2",
 "2026-12-30"
@@ -7227,6 +7251,10 @@
 "78e8e6b2da51",
 "2026-12-30"
 ],
+"q/let-and-denote-the-characteristic-and-minimal-polynomials-statements-is-are-true-6baa1a": [
+"ad0d94d2151e",
+"2027-01-02"
+],
 "q/let-and-for-all-if-is-decreasing-in-and-increasing-in-then-is-fe579c": [
 "274ea4d9eb56",
 "2026-12-30"
@@ -7257,10 +7285,6 @@
 ],
 "q/let-and-if-is-decreasing-in-the-interval-and-interval-then-is-equal-to-c830c0": [
 "77ad658c596c",
-"2026-12-30"
-],
-"q/let-and-if-is-vector-such-that-and-the-is-then-is-equal-to-42ac2e": [
-"5154b4e4be3e",
 "2026-12-30"
 ],
 "q/let-and-if-is-vector-such-that-and-then-is-equal-to-4ec85c": [
@@ -7307,6 +7331,10 @@
 "608226faea8f",
 "2026-12-30"
 ],
+"q/let-and-let-denote-the-smallest-integer-greater-than-integral-is-answer-in-integer-faf0dd": [
+"40cea32b2d6f",
+"2027-01-02"
+],
 "q/let-and-let-the-minimum-value-of-the-function-be-then-is-equal-to-ec82e5": [
 "803c7a9c7744",
 "2026-12-30"
@@ -7321,10 +7349,6 @@
 ],
 "q/let-and-such-that-and-then-the-value-of-is-equal-to-67e556": [
 "691acc5acbe3",
-"2026-12-30"
-],
-"q/let-and-the-sum-of-the-prime-factors-of-is-equal-to-ebf76e": [
-"d037000e6173",
 "2026-12-30"
 ],
 "q/let-and-then-is-equal-to-31d221": [
@@ -7343,20 +7367,8 @@
 "6991fac7cb37",
 "2026-12-30"
 ],
-"q/let-and-then-the-minimum-value-of-is-707251": [
-"9e98e3d9fe48",
-"2026-12-30"
-],
 "q/let-and-then-the-number-of-elements-in-the-relation-is-79407f": [
 "fce9147f262b",
-"2026-12-30"
-],
-"q/let-and-then-the-number-of-elements-in-the-set-is-88a8e5": [
-"1492b5ad873f",
-"2026-12-30"
-],
-"q/let-and-then-the-number-of-functions-satisfying-is-equal-to-b03de5": [
-"c009c45cf6ef",
 "2026-12-30"
 ],
 "q/let-and-then-the-number-of-points-where-the-function-is-discontinuous-is-b609cf": [
@@ -7365,10 +7377,6 @@
 ],
 "q/let-and-then-the-square-of-the-area-of-by-the-vectors-and-is-8e33f3": [
 "4d2c99a62cae",
-"2026-12-30"
-],
-"q/let-and-then-the-sum-of-all-the-elements-of-the-matrix-is-dc6015": [
-"a5c819b16203",
 "2026-12-30"
 ],
 "q/let-and-then-the-value-of-is-equal-to-09e3a4": [
@@ -7403,10 +7411,6 @@
 "5633c83e9a2a",
 "2026-12-30"
 ],
-"q/let-and-where-if-then-the-inverse-of-the-matrix-is-09f32e": [
-"37a25201d5fe",
-"2026-12-30"
-],
 "q/let-and-where-inverse-trigonometric-functions-take-only-the-options-given-below-b1f62e": [
 "141ebb3236db",
 "2026-12-30"
@@ -7423,13 +7427,17 @@
 "bfdd44793b5a",
 "2026-12-30"
 ],
-"q/let-and-where-then-value-of-is-e544ed": [
-"918bc0b18d94",
-"2026-12-30"
+"q/let-and-which-of-the-following-statements-is-are-true-39e723": [
+"60d7ec367390",
+"2027-01-02"
 ],
 "q/let-be-an-and-be-an-increasing-if-and-then-is-equal-to-c7d6da": [
 "7062699d2ec7",
 "2026-12-30"
+],
+"q/let-be-an-entire-function-such-that-for-all-following-statements-is-are-true-278370": [
+"7138db2ef424",
+"2027-01-02"
 ],
 "q/let-be-an-equilateral-triangle-with-orthocentre-at-the-than-or-equal-to-is-bfe4cc": [
 "305cac9cf0e9",
@@ -7439,12 +7447,12 @@
 "f0ee783e4358",
 "2026-12-30"
 ],
-"q/let-be-an-integer-such-that-exists-where-is-integer-then-is-equal-to-a2dad3": [
-"676a3c3d8a49",
-"2026-12-30"
-],
 "q/let-be-an-invertible-real-matrix-let-be-the-the-following-statements-is-true-f01ee9": [
 "e851e6fcb9b8",
+"2027-01-02"
+],
+"q/let-be-an-matrix-with-real-entries-and-be-following-statements-is-are-true-47b0bc": [
+"943d83d3fd1c",
 "2027-01-02"
 ],
 "q/let-be-an-of-four-terms-such-that-each-of-the-is-equal-to-91d190": [
@@ -7454,6 +7462,10 @@
 "q/let-be-any-matrix-with-entries-from-the-set-elements-of-is-seven-is-45ff45": [
 "a40fdc56ba0b",
 "2026-12-30"
+],
+"q/let-be-any-normed-linear-space-and-be-the-following-statements-is-are-true-da98c9": [
+"9e0bade5089f",
+"2027-01-02"
 ],
 "q/let-be-arithmetic-means-between-the-numbers-and-then-of-and-is-equal-to-3f0f7f": [
 "e6219b051dff",
@@ -7499,13 +7511,17 @@
 "806ed57dbf98",
 "2026-12-30"
 ],
-"q/let-be-defined-as-and-then-the-function-is-8877d2": [
-"a8bd0d3629a0",
-"2026-12-30"
+"q/let-be-defined-as-consider-the-following-two-statements-is-convergent-is-divergent-f3a4e6": [
+"5e24896a91fb",
+"2027-01-02"
 ],
 "q/let-be-defined-as-then-is-efd5bb": [
 "6298c24080fb",
 "2026-12-30"
+],
+"q/let-be-defined-as-which-one-of-the-following-is-true-c4db76": [
+"0b656bc2e8a8",
+"2027-01-02"
 ],
 "q/let-be-defined-by-for-every-then-is-d41454": [
 "3b3b5681ecaf",
@@ -7514,6 +7530,14 @@
 "q/let-be-defined-by-for-then-is-one-one-from-the-options-given-below-6fd860": [
 "beac9c931cc7",
 "2026-12-30"
+],
+"q/let-be-defined-by-let-the-directional-derivatives-of-value-of-is-equal-to-fe200a": [
+"0e66a88b2f57",
+"2027-01-02"
+],
+"q/let-be-defined-by-which-one-of-the-following-is-true-4478e3": [
+"4f52972c9c93",
+"2027-01-02"
 ],
 "q/let-be-defined-such-that-which-of-the-following-from-the-options-given-below-c3b7f9": [
 "5c6476034bbe",
@@ -7583,9 +7607,17 @@
 "32424ff978be",
 "2026-12-30"
 ],
+"q/let-be-equipped-with-the-topology-then-the-number-closed-is-answer-in-integer-d507b3": [
+"4e282216ac23",
+"2027-01-02"
+],
 "q/let-be-fixed-real-number-suppose-is-continuous-function-then-the-value-of-is-445ee3": [
 "9f7a1246b142",
 "2026-12-30"
+],
+"q/let-be-function-defined-as-follows-which-of-the-following-statements-is-are-true-3da4dd": [
+"9666a82924b1",
+"2027-01-02"
 ],
 "q/let-be-function-defined-as-if-is-continuous-at-value-of-is-equal-to-a8fec2": [
 "7fadfe74a0ae",
@@ -7621,10 +7653,6 @@
 ],
 "q/let-be-function-defined-by-then-is-equal-to-90aee7": [
 "fe9ccb15933c",
-"2026-12-30"
-],
-"q/let-be-function-defined-on-then-the-range-of-the-function-is-equal-to-c5da72": [
-"d15df48438bc",
 "2026-12-30"
 ],
 "q/let-be-function-such-that-for-all-if-and-then-the-value-of-is-6867c2": [
@@ -7683,6 +7711,10 @@
 "99761ce53c7c",
 "2027-01-02"
 ],
+"q/let-be-group-of-order-which-one-of-the-following-is-true-db8f34": [
+"6498e396feb9",
+"2027-01-02"
+],
 "q/let-be-hyperbola-such-that-the-distance-between-its-is-the-origin-then-equals-4d065c": [
 "d2152242318a",
 "2026-12-30"
@@ -7694,6 +7726,10 @@
 "q/let-be-in-arithmetic-progression-with-common-difference-if-value-of-is-equal-to-af02f6": [
 "48d3f89744b4",
 "2026-12-30"
+],
+"q/let-be-independent-random-variables-following-exponential-statements-is-true-1801fb": [
+"2026d3c561f9",
+"2027-01-02"
 ],
 "q/let-be-invertible-matrix-if-then-is-equal-to-b1fb55": [
 "b4009bf982b9",
@@ -7713,10 +7749,6 @@
 ],
 "q/let-be-matrix-of-order-and-then-is-equal-to-e0beae": [
 "b29e3f8b6328",
-"2026-12-30"
-],
-"q/let-be-matrix-of-order-be-matrix-of-order-using-the-code-given-below-fbdcb5": [
-"57c7ad3a61bc",
 "2026-12-30"
 ],
 "q/let-be-matrix-such-that-and-if-and-then-ordered-pair-is-equal-to-331a34": [
@@ -7783,17 +7815,9 @@
 "268a211f4fe8",
 "2026-12-30"
 ],
-"q/let-be-non-zero-real-number-suppose-is-differentiable-all-then-is-equal-to-a4e33b": [
-"04448a3c3c40",
-"2026-12-30"
-],
 "q/let-be-nonzero-complex-matrix-such-that-for-statements-is-necessarily-true-842145": [
 "74b13ac9025c",
 "2027-01-02"
-],
-"q/let-be-nonzero-real-numbers-that-are-respectively-solution-at-least-one-solution-12f49f": [
-"2f8e7c216b9b",
-"2026-12-30"
 ],
 "q/let-be-of-common-ratio-if-then-is-equal-to-e7e7fc": [
 "a061a4f1f3e0",
@@ -7859,6 +7883,10 @@
 "5645b06d1581",
 "2026-12-30"
 ],
+"q/let-be-positive-definite-matrix-with-and-then-the-adjoint-of-the-matrix-is-5721b9": [
+"20e1aea733e3",
+"2027-01-02"
+],
 "q/let-be-positive-integers-in-arithmetic-progression-such-statements-is-are-true-db03d1": [
 "b7090cbace60",
 "2026-12-30"
@@ -7866,6 +7894,14 @@
 "q/let-be-quadratic-polynomial-such-that-what-is-the-coefficient-of-in-f0bd00": [
 "260696073682",
 "2026-12-30"
+],
+"q/let-be-random-sample-from-and-is-an-unknown-the-following-statements-is-false-f962e9": [
+"8aa331f74c50",
+"2027-01-02"
+],
+"q/let-be-random-variable-with-probability-density-function-against-has-the-power-d2c191": [
+"ff2cea1a53eb",
+"2027-01-02"
 ],
 "q/let-be-real-matrix-and-be-the-identity-matrix-elements-of-the-matrix-is-e43172": [
 "31fa1649f8c1",
@@ -7882,14 +7918,6 @@
 "q/let-be-real-matrix-such-that-given-any-column-off-to-one-decimal-place-bca58d": [
 "1dedecba9ce6",
 "2027-01-02"
-],
-"q/let-be-real-matrix-such-that-if-and-is-order-then-the-system-has-947d6f": [
-"26f0bbc0862a",
-"2026-12-30"
-],
-"q/let-be-real-matrix-such-that-then-the-system-has-5a8f98": [
-"c5e3ef6d1019",
-"2026-12-30"
 ],
 "q/let-be-real-matrix-with-let-be-the-matrix-off-to-one-decimal-place-99294b": [
 "30c7b49c12b2",
@@ -7911,9 +7939,13 @@
 "d3f00492566c",
 "2026-12-30"
 ],
-"q/let-be-real-valued-function-defined-as-then-range-of-is-1bbc1c": [
-"8fddb42d6adf",
-"2026-12-30"
+"q/let-be-real-symmetric-positive-definite-matrix-which-statements-is-are-true-7dab8c": [
+"00bba26286f0",
+"2027-01-02"
+],
+"q/let-be-real-valued-random-variable-having-the-density-function-of-if-then-d4deee": [
+"71682ca00a51",
+"2027-01-02"
 ],
 "q/let-be-relation-defined-on-the-set-by-then-number-of-elements-in-is-2856aa": [
 "a4aa46ccfd61",
@@ -7955,9 +7987,17 @@
 "f0460a407b37",
 "2026-12-30"
 ],
+"q/let-be-set-with-at-least-two-elements-let-following-is-not-metric-on-7e258a": [
+"8c62cdfed13f",
+"2027-01-02"
+],
 "q/let-be-singular-matrix-let-if-and-are-respectively-in-then-is-equal-to-d2db76": [
 "641cca0f88d7",
 "2026-12-30"
+],
+"q/let-be-solution-of-the-differential-equation-where-statements-is-are-true-25fca7": [
+"8fa6015fc584",
+"2027-01-02"
 ],
 "q/let-be-square-matrix-of-order-and-be-the-then-the-value-of-is-b276ac": [
 "b0a6fad200eb",
@@ -7978,6 +8018,10 @@
 "q/let-be-square-matrix-then-which-of-the-following-from-the-options-given-below-161ac0": [
 "8561557fc563",
 "2026-12-30"
+],
+"q/let-be-subset-of-defined-by-which-of-the-following-statements-is-are-true-f89f0c": [
+"8c59f4b55942",
+"2027-01-02"
 ],
 "q/let-be-such-that-for-all-and-let-be-that-then-is-equal-to-61125a": [
 "12657eebb512",
@@ -8027,6 +8071,10 @@
 "1c9dd516ef8b",
 "2026-12-30"
 ],
+"q/let-be-the-class-of-functions-that-are-of-following-statements-is-are-false-3056ee": [
+"5c85e37c293d",
+"2027-01-02"
+],
 "q/let-be-the-co-ordinates-of-the-foot-of-vector-on-the-vector-is-b49db9": [
 "2e7f25371220",
 "2026-12-30"
@@ -8067,13 +8115,21 @@
 "e42ef35f2a85",
 "2026-12-30"
 ],
+"q/let-be-the-group-of-integers-modulo-let-be-following-statements-is-are-true-6d53b6": [
+"dc0b52383f24",
+"2027-01-02"
+],
+"q/let-be-the-group-under-usual-multiplication-of-matrices-of-sylow-subgroup-of-is-314469": [
+"3def95f411e6",
+"2027-01-02"
+],
 "q/let-be-the-image-of-the-point-in-the-of-from-the-line-is-deb6d0": [
 "e64a65623aa9",
 "2026-12-30"
 ],
-"q/let-be-the-image-of-the-point-in-the-of-the-area-of-is-228a6d": [
-"334c734f8668",
-"2026-12-30"
+"q/let-be-the-integral-defined-as-follows-if-the-is-the-correct-expression-for-baf89b": [
+"14ade901eb59",
+"2027-01-02"
 ],
 "q/let-be-the-largest-interval-in-which-the-function-value-of-the-function-is-340112": [
 "b4a3458debab",
@@ -8087,9 +8143,9 @@
 "935b67b2d0ff",
 "2026-12-30"
 ],
-"q/let-be-the-line-of-intersection-of-the-planes-following-statements-is-are-true-9af6f7": [
-"26701e3fe033",
-"2026-12-30"
+"q/let-be-the-linear-transformation-which-reflects-every-equal-to-answer-in-integer-99184f": [
+"7761b8eab0b7",
+"2027-01-02"
 ],
 "q/let-be-the-matrix-if-is-expressed-as-the-following-options-define-and-correctly-25abc5": [
 "4c13de664fc5",
@@ -8102,6 +8158,10 @@
 "q/let-be-the-objective-function-of-linear-programming-problem-at-both-points-and-is-32c453": [
 "ec10326b2f22",
 "2026-12-30"
+],
+"q/let-be-the-open-unit-disc-and-be-its-of-is-answer-in-integer-7721f7": [
+"71becf5d41f5",
+"2027-01-02"
 ],
 "q/let-be-the-origin-and-and-be-two-points-area-of-the-triangle-equals-8092e0": [
 "39a82b92d14c",
@@ -8135,12 +8195,12 @@
 "bfe3f7569e74",
 "2027-01-02"
 ],
+"q/let-be-the-probability-density-function-pdf-of-the-following-statements-is-false-c2a816": [
+"714d72a1d1b2",
+"2027-01-02"
+],
 "q/let-be-the-real-valued-function-defined-on-the-following-statements-is-are-true-9a83d1": [
 "ad10ec4d477d",
-"2026-12-30"
-],
-"q/let-be-the-reflection-of-point-with-respect-to-the-following-is-are-true-ad5d16": [
-"be86c5b25357",
 "2026-12-30"
 ],
 "q/let-be-the-region-enclosed-by-the-parabola-and-inscribed-in-the-region-is-22d720": [
@@ -8154,6 +8214,14 @@
 "q/let-be-the-relation-over-the-set-of-all-is-parallel-to-then-is-2d36c0": [
 "9d6f9a4caf5e",
 "2026-12-30"
+],
+"q/let-be-the-ring-of-all-polynomials-with-following-statements-is-are-true-499352": [
+"2267ff637544",
+"2027-01-02"
+],
+"q/let-be-the-ring-of-integers-modulo-let-be-following-statements-is-are-true-9b7764": [
+"1e24337a98a9",
+"2027-01-02"
 ],
 "q/let-be-the-roots-of-the-equation-and-be-and-then-is-equal-to-5365c5": [
 "d0c41fb9a859",
@@ -8199,10 +8267,6 @@
 "a0a87480bfc3",
 "2026-12-30"
 ],
-"q/let-be-the-set-of-all-values-of-for-solution-then-is-equal-to-d011dc": [
-"69b04706745e",
-"2026-12-30"
-],
 "q/let-be-the-set-of-first-terms-of-an-which-are-divisible-by-is-9922b1": [
 "dc132087fab6",
 "2026-12-30"
@@ -8222,6 +8286,10 @@
 "q/let-be-the-smallest-positive-integer-such-that-the-then-the-value-of-is-d4e73d": [
 "ff34ee10f174",
 "2026-12-30"
+],
+"q/let-be-the-smallest-topology-on-containing-the-following-statements-is-are-true-c4796f": [
+"d8de18672b4e",
+"2027-01-02"
 ],
 "q/let-be-the-solid-of-intersection-of-two-solid-integrals-expresses-the-volume-of-bdf28c": [
 "6f614cefbb4d",
@@ -8246,6 +8314,10 @@
 "q/let-be-the-solution-of-the-differential-equation-if-then-is-equal-to-e62d32": [
 "93141aaa4730",
 "2026-12-30"
+],
+"q/let-be-the-solution-of-the-differential-equation-integral-equation-is-given-by-8ef577": [
+"c694f155ac06",
+"2027-01-02"
 ],
 "q/let-be-the-solution-of-the-differential-equation-represents-circle-of-radius-is-f1ffe6": [
 "6a8795d12df1",
@@ -8295,6 +8367,26 @@
 "b5214928a019",
 "2026-12-30"
 ],
+"q/let-be-the-solution-of-the-initial-value-problem-to-then-is-equal-to-ccde82": [
+"6672ed0141d7",
+"2027-01-02"
+],
+"q/let-be-the-solution-of-the-integral-equation-then-following-statements-is-are-true-2babf0": [
+"e0c17eca9462",
+"2027-01-02"
+],
+"q/let-be-the-solution-of-the-partial-differential-equation-then-the-value-of-is-5147a5": [
+"c2c00f5aade2",
+"2027-01-02"
+],
+"q/let-be-the-solution-of-the-partial-differential-equation-then-the-value-of-is-bbcc73": [
+"ae5f9364b5fd",
+"2027-01-02"
+],
+"q/let-be-the-space-of-all-continuously-differentiable-real-of-the-following-is-true-84796d": [
+"e97d741e9751",
+"2027-01-02"
+],
 "q/let-be-the-straight-line-joining-the-points-and-following-statements-is-are-true-743317": [
 "12cc1e5fb5c9",
 "2026-12-30"
@@ -8313,6 +8405,22 @@
 ],
 "q/let-be-the-triangular-region-in-the-plane-with-of-over-is-equal-to-9c0632": [
 "8885f7e2085e",
+"2027-01-02"
+],
+"q/let-be-the-unit-impulse-function-defined-by-when-of-the-following-is-true-9a06c9": [
+"2bafa9be4cc7",
+"2027-01-02"
+],
+"q/let-be-the-vector-space-of-all-polynomials-of-equal-to-answer-in-integer-c62ec9": [
+"a482c9d127cb",
+"2027-01-02"
+],
+"q/let-be-the-vector-space-of-all-real-matrices-of-the-following-is-true-1c7961": [
+"f0ac2710c590",
+"2027-01-02"
+],
+"q/let-be-the-vector-space-of-all-real-polynomials-maximum-possible-value-of-is-da4d93": [
+"01452250d648",
 "2027-01-02"
 ],
 "q/let-be-the-vertex-of-the-parabola-and-be-bisected-at-the-point-is-92041e": [
@@ -8335,10 +8443,6 @@
 "7e5e5845fba6",
 "2026-12-30"
 ],
-"q/let-be-twice-differentiable-function-in-such-that-and-of-points-at-which-is-0d4186": [
-"5a7e58c95025",
-"2026-12-30"
-],
 "q/let-be-twice-differentiable-function-such-that-and-then-is-equal-to-c32549": [
 "6653b70cac31",
 "2026-12-30"
@@ -8359,10 +8463,6 @@
 "66d5d34d0ad5",
 "2027-01-02"
 ],
-"q/let-be-twice-differentiable-function-such-that-if-for-and-then-is-equal-to-c82035": [
-"ed218c0eb394",
-"2026-12-30"
-],
 "q/let-be-twice-differentiable-function-such-that-the-increasing-then-is-equal-to-176190": [
 "bbc58a6505d1",
 "2026-12-30"
@@ -8382,6 +8482,10 @@
 "q/let-be-two-vectors-and-let-and-be-the-area-of-the-triangle-is-395ccb": [
 "ba73acc3f11e",
 "2026-12-30"
+],
+"q/let-be-wishart-distributed-with-and-be-idempotent-the-following-statements-is-true-3e6f00": [
+"9a9d19e31e5f",
+"2027-01-02"
 ],
 "q/let-chord-of-length-of-the-parabola-be-such-parabola-then-is-equal-to-017455": [
 "c90c025f019e",
@@ -8407,9 +8511,17 @@
 "e47d7e2d9c8e",
 "2026-12-30"
 ],
+"q/let-converge-at-and-diverge-at-if-is-the-the-following-statements-is-true-0101c8": [
+"492725300d78",
+"2027-01-02"
+],
 "q/let-cos-alpha-beta-4-5-and-sin-alpha-then-tan-2-alpha-equals-eadd0e": [
 "eba3fd2bbc14",
 "2026-12-30"
+],
+"q/let-define-an-inner-product-on-with-respect-to-basis-of-with-respect-to-f569c1": [
+"81305d653925",
+"2027-01-02"
 ],
 "q/let-denote-cyclic-group-having-elements-if-there-surjective-group-homomorphisms-is-552114": [
 "cfb218a7936f",
@@ -8419,16 +8531,12 @@
 "6c4a2d4b05e8",
 "2026-12-30"
 ],
+"q/let-denote-the-cantor-set-and-be-defined-as-the-interval-is-equal-to-03abb7": [
+"dd47989125a1",
+"2027-01-02"
+],
 "q/let-denote-the-coefficient-of-in-the-binomial-expansion-then-the-value-of-equals-136590": [
 "0d605e608178",
-"2026-12-30"
-],
-"q/let-denote-the-fractional-part-of-and-if-and-limits-of-at-then-equals-905ef4": [
-"d163965fe9d8",
-"2026-12-30"
-],
-"q/let-denote-the-greatest-integer-function-and-let-differentiable-then-is-equal-to-953e47": [
-"9c48d2ced245",
 "2026-12-30"
 ],
 "q/let-denote-the-greatest-integer-function-and-let-let-then-equals-51e64b": [
@@ -8487,6 +8595,18 @@
 "b27d5cb82636",
 "2027-01-02"
 ],
+"q/let-denote-the-ratio-estimator-of-the-population-mean-then-the-value-of-is-ad283d": [
+"5d627b6bfb08",
+"2027-01-02"
+],
+"q/let-denote-the-real-vector-space-of-all-polynomials-dimension-of-the-subspace-is-204c23": [
+"e99b860e4615",
+"2027-01-02"
+],
+"q/let-denote-the-set-of-all-matrices-with-real-entries-let-then-is-1b2bbf": [
+"19eb5788d6d1",
+"2027-01-02"
+],
 "q/let-denote-the-set-of-all-positive-integers-consider-elements-in-the-set-is-d5d0e5": [
 "ce0c1b46321b",
 "2026-12-30"
@@ -8511,6 +8631,10 @@
 "98d63cba1c12",
 "2026-12-30"
 ],
+"q/let-denote-the-space-of-all-real-valued-lebesgue-equal-to-answer-in-integer-4fcb1b": [
+"688ed1ec6360",
+"2027-01-02"
+],
 "q/let-denote-the-standard-basis-vectors-of-the-real-the-following-statements-is-true-9d910f": [
 "d15c4dd882ca",
 "2027-01-02"
@@ -8518,6 +8642,14 @@
 "q/let-denote-the-total-number-of-triangles-formed-by-distinct-prime-divisors-of-is-04858f": [
 "057243bb2091",
 "2026-12-30"
+],
+"q/let-denote-the-unit-disc-in-the-complex-plane-following-is-possible-value-of-925339": [
+"628be696418c",
+"2027-01-02"
+],
+"q/let-denote-the-vector-space-of-all-matrices-two-statements-is-diagonalizable-then-bb60d9": [
+"7f0b9f7467d5",
+"2027-01-02"
 ],
 "q/let-differentiable-function-satisfy-the-equation-if-is-and-then-is-equal-to-2ca5a9": [
 "c0c7b5d10f76",
@@ -8543,10 +8675,6 @@
 "f365461a1aad",
 "2026-12-30"
 ],
-"q/let-f-x-x-3-x-2-f-1-f-10-is-equal-to-3a57a6": [
-"e7cab88751ba",
-"2026-12-30"
-],
 "q/let-focus-of-the-ellipse-be-and-its-eccentricity-area-of-is-equal-to-1d6018": [
 "391610145a7b",
 "2026-12-30"
@@ -8559,9 +8687,9 @@
 "afb003ec2885",
 "2026-12-30"
 ],
-"q/let-for-and-then-is-equal-to-c0617a": [
-"1b22d5cb5351",
-"2026-12-30"
+"q/let-for-each-define-which-of-the-following-statements-is-true-44e69a": [
+"af919d444c42",
+"2027-01-02"
 ],
 "q/let-for-if-then-is-equal-to-244614": [
 "e28066962cf0",
@@ -8575,10 +8703,6 @@
 "2c1d9d42ce6d",
 "2026-12-30"
 ],
-"q/let-for-some-then-the-value-of-is-eb231c": [
-"79347b396fd4",
-"2026-12-30"
-],
 "q/let-if-and-are-column-matrices-such-that-and-then-is-equal-to-cbaece": [
 "a958361a2314",
 "2026-12-30"
@@ -8589,10 +8713,6 @@
 ],
 "q/let-if-and-denote-the-number-of-points-where-respectively-then-is-equal-to-38ab19": [
 "b98e3a6509c4",
-"2026-12-30"
-],
-"q/let-if-and-for-all-then-the-value-of-is-equal-to-7962a9": [
-"8d3117a3bd8d",
 "2026-12-30"
 ],
 "q/let-if-and-respectively-are-the-maximum-and-the-minimum-values-of-then-968175": [
@@ -8618,6 +8738,10 @@
 "q/let-if-for-some-then-is-equal-to-a8826e": [
 "5f2fb28df45a",
 "2026-12-30"
+],
+"q/let-if-is-an-optimal-solution-of-the-linear-equal-to-answer-in-integer-f9f9b7": [
+"260727203885",
+"2027-01-02"
 ],
 "q/let-if-is-continuous-at-then-the-value-of-is-ce8532": [
 "a0466e030eab",
@@ -8647,10 +8771,6 @@
 "116d79163ffc",
 "2026-12-30"
 ],
-"q/let-if-then-is-equal-to-0e6dbd": [
-"9130fcbce016",
-"2026-12-30"
-],
 "q/let-if-then-is-equal-to-46446a": [
 "b3d831a134cf",
 "2026-12-30"
@@ -8663,10 +8783,6 @@
 "16df32524ca4",
 "2026-12-30"
 ],
-"q/let-if-then-is-equal-to-bcd771": [
-"803c7615a43d",
-"2026-12-30"
-],
 "q/let-if-then-is-equal-to-d482ba": [
 "dfdd0943497b",
 "2026-12-30"
@@ -8674,10 +8790,6 @@
 "q/let-if-then-is-equal-to-rounded-off-to-one-decimal-place-ecd6d5": [
 "f2fd33ec6795",
 "2027-01-02"
-],
-"q/let-if-then-the-sum-of-all-elements-of-the-matrix-is-3fd001": [
-"a8fd80a4b0b9",
-"2026-12-30"
 ],
 "q/let-if-then-the-sum-of-all-the-elements-the-matrix-is-equal-to-9cb876": [
 "46620325ee08",
@@ -8690,6 +8802,10 @@
 "q/let-if-where-is-the-identity-matrix-of-order-then-is-equal-to-682fed": [
 "3ad79637833b",
 "2026-12-30"
+],
+"q/let-let-be-holomorphic-function-such-that-and-then-value-of-is-equal-to-48ccf7": [
+"40d99d80923d",
+"2027-01-02"
 ],
 "q/let-let-be-relation-on-defined-by-if-and-from-the-options-given-below-e8325b": [
 "9f2499f06150",
@@ -8755,6 +8871,10 @@
 "85aa7009f6ab",
 "2026-12-30"
 ],
+"q/let-on-which-one-of-the-following-domains-does-represent-an-analytic-function-98c221": [
+"2cee536ac8a0",
+"2027-01-02"
+],
 "q/let-one-end-of-focal-chord-of-the-parabola-value-of-is-equal-to-b4544a": [
 "211441f75f8b",
 "2026-12-30"
@@ -8819,6 +8939,10 @@
 "8d660ba03b7b",
 "2026-12-30"
 ],
+"q/let-satisfy-the-wave-equation-with-and-by-using-maximum-value-of-for-is-036d3f": [
+"be780f894644",
+"2027-01-02"
+],
 "q/let-such-that-then-value-of-is-b50214": [
 "78cfe3f5ad92",
 "2026-12-30"
@@ -8867,10 +8991,6 @@
 "d1de25b32cf3",
 "2026-12-30"
 ],
-"q/let-the-distance-between-two-parallel-lines-be-units-other-then-is-equal-to-7a4bc0": [
-"4ac494506378",
-"2026-12-30"
-],
 "q/let-the-domain-of-the-function-be-the-interval-rectum-then-is-equal-to-2f4667": [
 "4d161b6fd660",
 "2026-12-30"
@@ -8899,10 +9019,6 @@
 "1169273c5106",
 "2026-12-30"
 ],
-"q/let-the-function-be-continuous-at-then-is-equal-to-a0e5e3": [
-"fa5721250868",
-"2026-12-30"
-],
 "q/let-the-function-be-defined-by-then-the-value-of-is-2f6c04": [
 "7c3402bd7494",
 "2026-12-30"
@@ -8921,10 +9037,6 @@
 ],
 "q/let-the-length-of-the-latus-rectum-of-an-function-then-is-equal-to-2d4a42": [
 "29db79a16488",
-"2026-12-30"
-],
-"q/let-the-lengths-of-the-transverse-and-conjugate-axes-is-then-is-equal-to-39bedf": [
-"773ba6813abf",
 "2026-12-30"
 ],
 "q/let-the-line-be-parallel-to-the-vector-and-respectively-then-is-equal-to-ea1a9c": [
@@ -8951,10 +9063,6 @@
 "bb6730cf0074",
 "2026-12-30"
 ],
-"q/let-the-line-pass-through-the-point-of-intersection-the-triangle-is-equal-to-a9beac": [
-"c0e9150a666a",
-"2026-12-30"
-],
 "q/let-the-lines-and-intersect-at-the-point-let-octant-then-is-equal-to-c929ab": [
 "7480f4ad9eb3",
 "2026-12-30"
@@ -8967,10 +9075,6 @@
 "c655fbfe545a",
 "2026-12-30"
 ],
-"q/let-the-mean-and-the-variance-of-observations-be-respectively-then-is-equal-to-a3d10b": [
-"213c3cc22194",
-"2026-12-30"
-],
 "q/let-the-mean-and-the-variance-of-seven-observations-whose-roots-are-and-is-017fa4": [
 "348bbfdcb533",
 "2026-12-30"
@@ -8981,10 +9085,6 @@
 ],
 "q/let-the-mean-and-variance-of-observations-with-be-numbers-is-less-than-is-c9065d": [
 "256cbeb2ad03",
-"2026-12-30"
-],
-"q/let-the-mean-of-observations-and-be-and-their-the-mean-is-equal-to-00abef": [
-"4afd7bba83f5",
 "2026-12-30"
 ],
 "q/let-the-midpoints-of-the-sides-of-triangle-be-is-then-is-equal-to-704c39": [
@@ -9015,20 +9115,12 @@
 "46e94c06a566",
 "2026-12-30"
 ],
-"q/let-the-range-of-the-function-be-if-and-and-then-is-equal-to-4cbc5e": [
-"479b83cad8a1",
-"2026-12-30"
-],
 "q/let-the-relation-on-the-set-be-given-by-relation-symmetric-is-equal-to-dea4e1": [
 "679077da0f54",
 "2026-12-30"
 ],
 "q/let-the-set-of-all-real-numbers-be-positive-of-lies-in-the-interval-55e5dd": [
 "1e784b4937fd",
-"2026-12-30"
-],
-"q/let-the-set-of-all-relations-on-the-set-number-of-elements-in-is-97f607": [
-"b3a0bbeb20c8",
 "2026-12-30"
 ],
 "q/let-the-set-of-all-such-that-the-equation-and-then-is-equal-to-3d0f6c": [
@@ -9079,6 +9171,10 @@
 "fde003d38ced",
 "2026-12-30"
 ],
+"q/let-the-value-of-is-equal-to-answer-in-integer-9cf79a": [
+"2c39317ccbf3",
+"2027-01-02"
+],
 "q/let-the-vectors-and-for-some-let-if-and-then-is-equal-to-0a8100": [
 "b5cf607f56de",
 "2026-12-30"
@@ -9091,16 +9187,16 @@
 "8cb2ca55e356",
 "2026-12-30"
 ],
+"q/let-then-the-geometric-multiplicity-of-the-eigenvalue-equal-to-answer-in-integer-8298c0": [
+"211f396c9b12",
+"2027-01-02"
+],
 "q/let-then-the-maximum-value-of-is-equal-to-91b751": [
 "302283c3dd2e",
 "2026-12-30"
 ],
 "q/let-then-the-minimum-number-of-elements-required-to-make-it-transitive-relation-is-8ef5f5": [
 "236e3528d6c5",
-"2026-12-30"
-],
-"q/let-then-the-number-of-possible-functions-such-that-every-with-is-equal-to-493134": [
-"b1004afdaf93",
 "2026-12-30"
 ],
 "q/let-then-the-number-of-solutions-of-the-equation-is-9efb47": [
@@ -9167,6 +9263,14 @@
 "04b7bf9e0e33",
 "2026-12-30"
 ],
+"q/let-where-and-be-linear-transformation-defined-as-then-equal-to-answer-in-integer-64ae64": [
+"b0612efbc5ea",
+"2027-01-02"
+],
+"q/let-where-and-is-the-sphere-with-centre-at-equal-to-answer-in-integer-4847ac": [
+"900ae9adf2e1",
+"2027-01-02"
+],
 "q/let-where-and-then-rounded-off-to-one-decimal-place-493a7d": [
 "4f0a809dca14",
 "2027-01-02"
@@ -9177,14 +9281,6 @@
 ],
 "q/let-where-be-the-roots-of-the-quadratic-equation-then-is-equal-to-b929b7": [
 "97dfb53ac76b",
-"2026-12-30"
-],
-"q/let-where-denotes-greatest-integer-function-if-respectively-then-equals-e63966": [
-"f474ab5efcfa",
-"2026-12-30"
-],
-"q/let-where-denotes-the-determinant-of-then-the-number-of-elements-in-is-89d1aa": [
-"2d6b81d8a5ce",
 "2026-12-30"
 ],
 "q/let-where-for-all-and-let-be-the-sum-and-then-is-equal-to-db7481": [
@@ -9219,9 +9315,9 @@
 "694598c02ee4",
 "2026-12-30"
 ],
-"q/let-where-then-the-number-of-elements-in-the-set-is-551d97": [
-"5fba9bc480a2",
-"2026-12-30"
+"q/let-where-is-the-ring-of-all-polynomials-with-equal-to-answer-in-integer-b4193e": [
+"cf2b730ae76a",
+"2027-01-02"
 ],
 "q/let-where-then-the-values-of-for-which-is-decreasing-are-0edc45": [
 "2e0ebee482d5",
@@ -9231,16 +9327,20 @@
 "23ea3bddb9e8",
 "2027-01-02"
 ],
+"q/let-with-the-supremum-norm-let-be-given-by-of-the-following-is-true-22b5b0": [
+"7ecc5016e034",
+"2027-01-02"
+],
+"q/let-with-usual-topology-which-of-the-following-statements-is-are-true-a9a690": [
+"fa2f8afcb08b",
+"2027-01-02"
+],
 "q/letter-is-known-to-have-arrived-by-post-either-letter-came-from-anantpur-is-53f6af": [
 "57854a89bfa7",
 "2026-12-30"
 ],
 "q/letter-is-selected-at-random-from-the-english-vowel-given-that-it-precedes-c49964": [
 "e522753c85e8",
-"2026-12-30"
-],
-"q/lim-n-n-n-2-1-2-n-n-5-n-is-equal-to-be61f5": [
-"e91eaa4f76d9",
 "2026-12-30"
 ],
 "q/lim-n-tan-sum-r-1-n-tan-1-r-2-is-equal-to-feaf98": [
@@ -9298,6 +9398,10 @@
 "q/line-with-direction-ratios-intersects-the-lines-and-at-is-then-is-equal-to-f35a5b": [
 "a3b6c036c1ee",
 "2026-12-30"
+],
+"q/list-contains-term-and-list-ii-supports-related-example-iv-sphere-rolling-on-plane-035a7a": [
+"d112d01c94f3",
+"2027-01-02"
 ],
 "q/litres-of-concentrated-acid-containing-of-acid-and-the-then-the-value-of-is-f62752": [
 "ac2bc9db5072",
@@ -9907,6 +10011,10 @@
 "4df332067d85",
 "2026-12-30"
 ],
+"q/paper-shown-in-panel-is-folded-along-the-dashed-of-the-options-is-correct-43520a": [
+"be9cdbb28690",
+"2027-01-02"
+],
 "q/para-an-online-delivery-company-in-city-has-which-is-increasing-and-decreasing-5ae28e": [
 "80e2edd7d347",
 "2026-12-30"
@@ -9937,10 +10045,6 @@
 ],
 "q/para-consider-the-square-in-the-figure-let-be-then-the-value-of-is-47c423": [
 "660cb1008d65",
-"2026-12-30"
-],
-"q/para-consider-the-square-in-the-figure-let-be-then-the-value-of-is-ce14cb": [
-"f92dae0f4abd",
 "2026-12-30"
 ],
 "q/para-five-numbers-are-randomly-picked-from-the-numbers-selected-what-is-equal-to-476536": [
@@ -10003,28 +10107,8 @@
 "bb4a5125400f",
 "2026-12-30"
 ],
-"q/para-let-and-be-the-end-points-of-the-sphere-what-is-equal-to-75cb45": [
-"0177497fa738",
-"2026-12-30"
-],
-"q/para-let-be-differentiable-function-with-and-let-and-what-is-equal-to-def019": [
-"ae4a31f58908",
-"2026-12-30"
-],
-"q/para-let-be-differential-equation-what-is-the-solution-of-the-differential-4b9689": [
-"8fa94394f9d8",
-"2026-12-30"
-],
 "q/para-let-be-random-variable-following-binomial-distribution-what-is-the-value-of-ca7acc": [
 "f4713ce853f0",
-"2026-12-30"
-],
-"q/para-let-be-the-function-defined-by-and-let-by-the-value-of-is-ac2728": [
-"1bf585e4e1d1",
-"2026-12-30"
-],
-"q/para-let-be-the-function-defined-by-and-let-by-the-value-of-is-fd22c6": [
-"057d9a47a9c3",
 "2026-12-30"
 ],
 "q/para-let-column-contains-information-about-zeros-of-the-only-correct-combination-7459bb": [
@@ -10057,10 +10141,6 @@
 ],
 "q/para-let-what-is-equal-to-4aab26": [
 "04c7745ef173",
-"2026-12-30"
-],
-"q/para-let-what-is-the-derivative-of-at-bba131": [
-"e25ddabd6b35",
 "2026-12-30"
 ],
 "q/para-let-where-are-positive-integers-if-then-what-is-equal-to-e49492": [
@@ -10119,10 +10199,6 @@
 "c3f45b63cf29",
 "2026-12-30"
 ],
-"q/para-triangle-is-inscribed-in-the-circle-and-have-respectively-what-is-equal-to-1f8df8": [
-"f55f2e83acd4",
-"2026-12-30"
-],
 "q/particle-is-moving-along-the-curve-the-point-on-fast-as-the-coordinate-is-88843c": [
 "f6382e155279",
 "2026-12-30"
@@ -10170,6 +10246,10 @@
 "q/pipes-and-can-fill-tank-in-hours-and-hours-to-make-the-tank-full-7e9d29": [
 "e0c7aa6df3a1",
 "2026-12-30"
+],
+"q/process-is-used-to-separate-substances-in-chemical-is-this-process-known-as-e8cd76": [
+"6a24cf172f19",
+"2027-01-02"
 ],
 "q/product-costs-the-manufacturer-per-unit-the-demand-quantity-for-maximum-profit-is-c1de4e": [
 "a2f7b5b1d989",
@@ -10263,6 +10343,10 @@
 "f58251672692",
 "2026-12-30"
 ],
+"q/read-the-following-information-to-answer-the-question-means-that-is-the-niece-of-7abb4b": [
+"61dadffb9d25",
+"2027-01-02"
+],
 "q/recent-studies-suggest-that-of-the-world-population-handed-what-is-the-probability-736f8a": [
 "59b72ff511c8",
 "2026-12-30"
@@ -10330,6 +10414,10 @@
 "q/school-runs-two-training-modules-for-sports-competition-average-training-hours-are-e20be3": [
 "4b9a9cc0a138",
 "2026-12-30"
+],
+"q/select-figure-from-amongst-the-four-alternatives-which-would-complete-the-pattern-1cf069": [
+"bdfe6b025950",
+"2027-01-02"
 ],
 "q/set-has-elements-and-set-has-elements-the-number-be-defined-from-to-is-26ce04": [
 "c54df7ce2758",
@@ -10419,10 +10507,6 @@
 "61bdb7d555a9",
 "2026-12-30"
 ],
-"q/straight-line-drawn-from-the-point-parallel-to-following-statements-is-are-true-f9f9ba": [
-"c444e060609f",
-"2026-12-30"
-],
 "q/straight-line-through-the-point-is-such-that-its-bisected-at-its-equation-is-8c286e": [
 "8c423baa5b62",
 "2026-12-30"
@@ -10450,6 +10534,10 @@
 "q/suppose-is-any-non-singular-matrix-and-where-and-if-then-is-equal-to-c252eb": [
 "c73c5900d88a",
 "2026-12-30"
+],
+"q/suppose-is-the-extremal-for-the-variational-problem-statements-is-are-true-037214": [
+"035f533c9464",
+"2027-01-02"
 ],
 "q/suppose-person-invested-in-mutual-fund-and-the-value-amount-was-invested-is-use-b34e5c": [
 "25d681012e43",
@@ -10479,9 +10567,17 @@
 "0dceda7cf3bf",
 "2026-12-30"
 ],
+"q/suppose-there-are-identical-gold-coins-out-of-and-identify-the-counterfeit-coin-86b90b": [
+"1c4f27eec704",
+"2027-01-02"
+],
 "q/suppose-there-are-two-boxes-and-each-having-red-drawn-from-was-also-red-a4c6ac": [
 "47361f61c980",
 "2026-12-30"
+],
+"q/suresh-said-did-it-yesterday-which-one-of-the-this-sentence-in-indirect-speech-7d8b66": [
+"d4b36412f94e",
+"2027-01-02"
 ],
 "q/suresh-takes-loan-of-at-annual-interest-rate-for-from-the-options-given-below-1d39e5": [
 "9f17f8a2f1bb",
@@ -10687,10 +10783,6 @@
 "5daaa8cdf63a",
 "2026-12-30"
 ],
-"q/the-area-in-sq-units-of-the-region-described-by-is-c3ec1b": [
-"7e1c6e953d81",
-"2026-12-30"
-],
 "q/the-area-in-sq-units-of-the-triangle-having-and-as-its-vertices-is-c2c1d3": [
 "700a283a8458",
 "2027-01-01"
@@ -10863,10 +10955,6 @@
 "da48433205e4",
 "2026-12-30"
 ],
-"q/the-axis-of-parabola-is-the-line-and-its-then-possible-value-of-is-1f6adf": [
-"452a022ac1ec",
-"2026-12-30"
-],
 "q/the-cartesian-equation-of-the-plane-passing-through-line-with-direction-ratios-is-277555": [
 "226d28e65efe",
 "2026-12-30"
@@ -10977,10 +11065,6 @@
 ],
 "q/the-corner-points-of-the-feasible-region-for-linear-minimum-value-of-occurs-at-2b923c": [
 "42f531e367b1",
-"2026-12-30"
-],
-"q/the-corner-points-of-the-feasible-region-of-an-minimum-value-of-occurs-at-b69d1f": [
-"fb95469317c1",
 "2026-12-30"
 ],
 "q/the-cost-of-manufacturing-units-of-commodity-is-where-average-cost-is-increasing-cbe972": [
@@ -11103,10 +11187,6 @@
 "0e07957e2f02",
 "2026-12-30"
 ],
-"q/the-domain-of-f-x-log-x-1-x-x-3-x-r-is-d71793": [
-"d5688155fba3",
-"2026-12-30"
-],
 "q/the-domain-of-the-function-is-0f4b0a": [
 "4a19e1ddbfd8",
 "2026-12-30"
@@ -11141,10 +11221,6 @@
 ],
 "q/the-domain-of-the-function-is-where-denotes-the-less-than-or-equal-to-c0fe08": [
 "9e69b255e1e4",
-"2026-12-30"
-],
-"q/the-domain-of-the-function-where-is-the-greatest-integer-function-is-369d32": [
-"b8aef2182063",
 "2026-12-30"
 ],
 "q/the-double-integral-of-over-the-triangular-region-with-off-to-one-decimal-place-7d1f3c": [
@@ -11197,10 +11273,6 @@
 ],
 "q/the-equation-of-the-line-passing-through-which-is-parallel-to-the-line-is-6fce01": [
 "085c48792db4",
-"2026-12-30"
-],
-"q/the-equation-of-the-locus-of-point-equidistant-from-what-is-the-value-of-74c301": [
-"db09065a96c7",
 "2026-12-30"
 ],
 "q/the-equation-of-the-normal-to-the-curve-at-is-0a0c14": [
@@ -11291,6 +11363,10 @@
 "baa1d6a7451d",
 "2026-12-30"
 ],
+"q/the-following-chart-shows-the-sector-wise-percentage-lowest-contribution-to-gdp-967d88": [
+"85b369b089cf",
+"2027-01-02"
+],
 "q/the-following-data-are-available-for-two-independent-value-of-the-statistic-is-362e65": [
 "fd9efc5239e6",
 "2026-12-30"
@@ -11325,10 +11401,6 @@
 ],
 "q/the-function-f-x-tan-x-x-for-x-0-pi-2-is-a20e7c": [
 "cd1e14e7e822",
-"2026-12-30"
-],
-"q/the-function-f-x-x-2-2-x-15-x-9-x-r-is-39ba2d": [
-"d0117f41f07a",
 "2026-12-30"
 ],
 "q/the-function-f-x-x-2-2-x-3-1-2-x-1-is-f04ff0": [
@@ -11373,10 +11445,6 @@
 ],
 "q/the-function-is-not-differentiable-at-exactly-e3ce1e": [
 "61c7e1c48f35",
-"2026-12-30"
-],
-"q/the-function-is-strictly-increasing-for-71b352": [
-"ff998830e80e",
 "2026-12-30"
 ],
 "q/the-function-is-strictly-increasing-in-the-interval-38c7ad": [
@@ -11455,12 +11523,12 @@
 "704f4532768f",
 "2026-12-30"
 ],
+"q/the-graph-represents-investment-on-raw-material-and-as-compared-the-previous-year-be0adc": [
+"8502230ae393",
+"2027-01-02"
+],
 "q/the-greatest-integer-function-is-discontinuous-at-d10757": [
 "4a815eb19bc1",
-"2026-12-30"
-],
-"q/the-greatest-integer-less-than-or-equal-to-is-8de97f": [
-"63e524ff1955",
 "2026-12-30"
 ],
 "q/the-greatest-value-of-for-which-the-system-of-has-non-trivial-solution-is-e8cb22": [
@@ -11587,10 +11655,6 @@
 "8bda5dfbb9b6",
 "2026-12-30"
 ],
-"q/the-interval-in-which-the-function-is-strictly-increasing-is-4581aa": [
-"55588e2eaf1f",
-"2026-12-30"
-],
 "q/the-intervals-for-which-is-increasing-are-7fa6e4": [
 "c009169d6024",
 "2026-12-30"
@@ -11614,6 +11678,10 @@
 "q/the-largest-for-which-divides-is-af9708": [
 "24b108625b8a",
 "2026-12-30"
+],
+"q/the-largest-possible-triangle-is-inscribed-in-semi-not-occupied-by-the-triangle-57f8c7": [
+"296b0451456b",
+"2027-01-02"
 ],
 "q/the-largest-value-of-for-which-divides-is-ca005f": [
 "133c6fb857d7",
@@ -11642,6 +11710,10 @@
 "q/the-least-value-of-the-positive-integer-for-which-is-not-true-is-78b5b2": [
 "e6f8d63761a3",
 "2026-12-30"
+],
+"q/the-lebesgue-outer-measure-of-the-set-where-is-0c0e3c": [
+"b3fea9657417",
+"2027-01-02"
 ],
 "q/the-length-of-perpendicular-drawn-from-point-on-line-is-9afafc": [
 "8a32a54a0c7f",
@@ -11831,6 +11903,10 @@
 "9dec9b776607",
 "2026-12-30"
 ],
+"q/the-minimum-number-of-subsets-of-the-set-to-will-become-field-on-is-b938b9": [
+"a21d6f0640ed",
+"2027-01-02"
+],
 "q/the-minimum-value-of-f-x-2-x-1-is-20212e": [
 "36b86f1d1fcc",
 "2026-12-30"
@@ -11854,6 +11930,10 @@
 "q/the-monthly-salaries-of-workers-in-garment-factory-are-workers-in-the-factory-is-5eef72": [
 "5931274a1162",
 "2026-12-30"
+],
+"q/the-nd-of-june-is-thursday-in-certain-year-of-july-in-that-year-784131": [
+"eed3640ea2dd",
+"2027-01-02"
 ],
 "q/the-normal-to-the-curve-at-the-point-where-axis-passes-through-the-point-adbe10": [
 "70110705e3eb",
@@ -11895,6 +11975,10 @@
 "13e7f0add4f1",
 "2026-12-30"
 ],
+"q/the-number-of-distinct-topologies-on-the-set-consisting-equal-to-answer-in-integer-2b8ae4": [
+"527370a06062",
+"2027-01-02"
+],
 "q/the-number-of-elements-in-the-relation-is-44e761": [
 "2677f04c2c5a",
 "2026-12-30"
@@ -11931,10 +12015,6 @@
 "127bcfd95852",
 "2026-12-30"
 ],
-"q/the-number-of-letter-words-with-or-without-word-universe-without-repetition-is-687db4": [
-"efc2bb142a55",
-"2026-12-30"
-],
 "q/the-number-of-matrices-which-can-be-formed-using-diagonal-elements-of-is-is-701e56": [
 "c4c2749e64d6",
 "2026-12-30"
@@ -11963,10 +12043,6 @@
 "878699491cdf",
 "2026-12-30"
 ],
-"q/the-number-of-points-where-the-curve-crosses-the-axis-is-5fbf23": [
-"f1ed1ad5512a",
-"2026-12-30"
-],
 "q/the-number-of-points-where-the-function-is-not-differentiable-is-5e5764": [
 "88303e5d738a",
 "2026-12-30"
@@ -11977,10 +12053,6 @@
 ],
 "q/the-number-of-real-solution-of-the-equation-is-99995e": [
 "d4154b1cb5cc",
-"2026-12-30"
-],
-"q/the-number-of-real-solutions-of-is-equal-to-4d8bf1": [
-"4b6f1a51eead",
 "2026-12-30"
 ],
 "q/the-number-of-real-solutions-of-the-equation-is-a447eb": [
@@ -11999,10 +12071,6 @@
 "bb3ab66d51c4",
 "2026-12-30"
 ],
-"q/the-number-of-relations-on-the-set-containing-and-transitive-but-not-symmetric-is-883ac4": [
-"718dc1bfcc62",
-"2026-12-30"
-],
 "q/the-number-of-seven-digit-numbers-that-can-be-used-at-least-once-is-da7262": [
 "dd4a72e8c1b0",
 "2026-12-30"
@@ -12018,6 +12086,10 @@
 "q/the-number-of-solutions-of-the-equation-with-is-d2e4b4": [
 "8a8bcaea5f02",
 "2026-12-30"
+],
+"q/the-number-of-solutions-of-where-and-is-a85719": [
+"7d77674a07b9",
+"2027-01-02"
 ],
 "q/the-number-of-solutions-of-where-is-equal-to-5ec568": [
 "e0f3f7a5753d",
@@ -12047,10 +12119,6 @@
 "6e797af0397a",
 "2026-12-30"
 ],
-"q/the-number-of-ways-boys-and-girls-can-sit-two-boys-sit-together-is-a4c18a": [
-"9f4873bd16ab",
-"2026-12-30"
-],
 "q/the-number-of-ways-in-which-oranges-can-be-at-least-one-orange-is-601da7": [
 "da0e30b8728a",
 "2026-12-30"
@@ -12062,6 +12130,10 @@
 "q/the-number-of-ways-to-distribute-identical-red-pens-each-person-gets-pens-is-897ae5": [
 "bb5a9f79db41",
 "2026-12-30"
+],
+"q/the-number-of-zeros-of-the-complex-polynomial-in-equal-to-answer-in-integer-58e042": [
+"6a53995ddb1c",
+"2027-01-02"
 ],
 "q/the-number-that-satisfies-the-inequality-is-d85b17": [
 "bff96911bd1f",
@@ -12139,9 +12211,9 @@
 "8530b913160e",
 "2026-12-30"
 ],
-"q/the-plane-containing-the-point-and-the-line-is-7f560d": [
-"a21b9e3bbde2",
-"2026-12-30"
+"q/the-pie-chart-shows-the-percentage-of-employees-admin-and-non-teaching-departments-88bdf0": [
+"51c5238cfea2",
+"2027-01-02"
 ],
 "q/the-point-at-which-the-function-given-by-is-continuous-is-are-2c382c": [
 "a9eab6737eda",
@@ -12202,6 +12274,10 @@
 "q/the-possible-value-of-such-that-is-are-choose-from-the-options-given-below-f44e30": [
 "ed0938862ee0",
 "2026-12-30"
+],
+"q/the-present-population-of-city-is-if-the-number-of-females-in-the-city-f8dc1b": [
+"7cd74f9f7154",
+"2027-01-02"
 ],
 "q/the-present-value-of-an-immediate-perpetuity-of-payable-per-rupee-is-given-by-dd42b2": [
 "0855b388bff6",
@@ -12435,10 +12511,6 @@
 "b34c9b38e767",
 "2026-12-30"
 ],
-"q/the-remainder-when-is-divided-by-is-49aad5": [
-"ee3c47429a12",
-"2026-12-30"
-],
 "q/the-remainder-when-is-divided-by-is-7066c4": [
 "d092bfc2602d",
 "2026-12-30"
@@ -12491,20 +12563,8 @@
 "09ac84636c13",
 "2026-12-30"
 ],
-"q/the-set-of-all-values-of-for-which-is-the-interval-4d069f": [
-"854c23bf732e",
-"2026-12-30"
-],
 "q/the-set-of-all-values-of-for-which-the-equation-has-real-solution-is-687f1c": [
 "d13b89acac49",
-"2026-12-30"
-],
-"q/the-set-of-all-values-of-for-which-the-matrix-is-invertible-is-9de34d": [
-"fc1d6a9d8175",
-"2026-12-30"
-],
-"q/the-set-of-all-values-of-for-which-where-equal-to-is-equal-to-47dbac": [
-"bd6d0b790e2c",
 "2026-12-30"
 ],
 "q/the-set-of-positive-integers-less-than-forming-the-of-modulo-is-given-by-d367fc": [
@@ -12573,10 +12633,6 @@
 ],
 "q/the-simplest-form-of-where-is-79efc2": [
 "be56bf7eca22",
-"2026-12-30"
-],
-"q/the-sine-of-the-angle-between-the-straight-line-and-the-plane-is-e22666": [
-"229e3c08fdb6",
 "2026-12-30"
 ],
 "q/the-slope-of-the-function-is-maximum-at-7345f0": [
@@ -12679,6 +12735,10 @@
 "7e43b0b492f0",
 "2026-12-30"
 ],
+"q/the-solution-of-the-initial-value-problem-is-equal-to-aca877": [
+"0c23346e255d",
+"2027-01-02"
+],
 "q/the-solution-set-of-the-inequalities-and-is-271379": [
 "6d09183ef582",
 "2026-12-30"
@@ -12767,6 +12827,10 @@
 "5fb944aaa41a",
 "2026-12-30"
 ],
+"q/the-sum-of-all-the-incongruent-solutions-of-which-than-or-equal-to-is-eabea0": [
+"7d30f57dbba7",
+"2027-01-02"
+],
 "q/the-sum-of-all-the-integral-values-of-such-at-least-one-solution-is-1684c6": [
 "6b3dd447a579",
 "2026-12-30"
@@ -12793,10 +12857,6 @@
 ],
 "q/the-sum-of-squares-of-all-the-real-solutions-the-equation-is-equal-to-82d560": [
 "2e770857ea5b",
-"2026-12-30"
-],
-"q/the-sum-of-the-absolute-maximum-and-absolute-minimum-function-in-the-interval-is-6ca41f": [
-"5d2ed0a3be25",
 "2026-12-30"
 ],
 "q/the-sum-of-the-absolute-maximum-and-minimum-values-the-interval-is-equal-to-0ae5d4": [
@@ -12921,10 +12981,6 @@
 ],
 "q/the-total-cost-of-producing-generators-is-given-by-cost-mc-when-units-is-9464b5": [
 "e6b6ead2332f",
-"2026-12-30"
-],
-"q/the-total-number-of-functions-such-that-is-equal-to-f65272": [
-"875100556d66",
 "2026-12-30"
 ],
 "q/the-total-number-of-matrices-for-which-is-f448a3": [
@@ -13115,10 +13171,6 @@
 "81e73c98598c",
 "2026-12-30"
 ],
-"q/the-value-of-int-pi-pi-2-y-1-cos-2-y-dy-is-cc220c": [
-"55c577177cf6",
-"2026-12-30"
-],
 "q/the-value-of-int-pi-pi-cos-2-x-x-dx-a-0-is-32046e": [
 "bed2836029f5",
 "2026-12-30"
@@ -13247,6 +13299,10 @@
 "8fa5fdd1cd5d",
 "2026-12-30"
 ],
+"q/the-value-of-the-contour-integral-where-oriented-clockwise-direction-is-equal-to-ccd14b": [
+"799681c0beeb",
+"2027-01-02"
+],
 "q/the-value-of-the-definite-integral-is-1b993b": [
 "113f5ea7ae12",
 "2026-12-30"
@@ -13350,10 +13406,6 @@
 "q/the-value-of-where-denotes-the-greatest-integer-less-off-to-one-decimal-place-2b7f85": [
 "c2361fa7516d",
 "2027-01-02"
-],
-"q/the-value-of-where-denotes-the-greatest-integer-less-than-or-equal-to-is-c92e1a": [
-"db42fbcb7997",
-"2026-12-30"
 ],
 "q/the-value-of-where-is-the-greatest-integer-function-is-442f0d": [
 "7703812dfa88",
@@ -13459,6 +13511,14 @@
 "d28b82173e61",
 "2026-12-30"
 ],
+"q/there-are-four-positive-integers-say-and-such-that-value-of-the-largest-number-fc33e8": [
+"4b0b05bae4ff",
+"2027-01-02"
+],
+"q/there-are-four-towns-and-is-to-the-south-which-direction-of-is-located-7d7322": [
+"7431367bf790",
+"2027-01-02"
+],
 "q/there-are-telephone-lines-in-an-exchange-if-the-the-lines-are-busy-is-6bc3e7": [
 "30693d8bc596",
 "2026-12-30"
@@ -13471,9 +13531,17 @@
 "ebe0ea8727f2",
 "2026-12-30"
 ],
+"q/there-are-two-numbers-such-that-the-difference-product-of-these-two-numbers-e09c0c": [
+"579f2fa1e637",
+"2027-01-02"
+],
 "q/there-are-two-unit-vectors-and-such-that-and-from-the-options-given-below-0223a9": [
 "ace4845bf6cc",
 "2027-01-01"
+],
+"q/three-alarm-bells-ring-at-intervals-and-respectively-they-all-ring-simultaneously-7fca63": [
+"fdca61e8906e",
+"2027-01-02"
 ],
 "q/three-balls-are-drawn-one-by-one-without-replacement-from-the-options-given-below-15b60e": [
 "49fe02211b74",
@@ -13493,10 +13561,6 @@
 ],
 "q/three-partners-ramesh-suresh-and-mahesh-shared-the-ratio-of-their-investments-is-e4ab2a": [
 "63c30bc03d4c",
-"2026-12-30"
-],
-"q/three-perfect-dice-are-rolled-under-the-condition-that-shown-is-an-ace-one-6880df": [
-"9b14528b1368",
 "2026-12-30"
 ],
 "q/three-persons-enter-in-lift-at-the-ground-floor-third-floors-is-equal-to-3ad452": [
@@ -13522,6 +13586,10 @@
 "q/three-taps-and-can-fill-tank-in-minutes-minutes-to-fill-the-tank-is-01fe1c": [
 "610dd7d7ca7b",
 "2026-12-30"
+],
+"q/to-continue-the-sequence-of-tiles-shown-the-tile-the-question-mark-should-be-e58978": [
+"6f256c14c1d0",
+"2027-01-02"
 ],
 "q/triangle-has-vertex-at-and-the-mid-points-of-centroid-of-this-triangle-is-650ab8": [
 "6a96dcf9b8cb",
@@ -13553,10 +13621,6 @@
 ],
 "q/two-distinct-numbers-and-are-selected-at-random-from-product-is-divisible-by-is-1f0af8": [
 "72d1eebefe97",
-"2026-12-30"
-],
-"q/two-finite-sets-have-and-elements-respectively-the-values-of-and-respectively-are-cb1516": [
-"8960f18fd2ec",
 "2026-12-30"
 ],
 "q/two-linear-programming-problems-lpps-have-the-same-from-the-options-given-below-82f4ff": [
@@ -13643,20 +13707,12 @@
 "91bc3bfb62e3",
 "2026-12-30"
 ],
-"q/water-is-being-filled-at-the-rate-of-in-of-the-vessel-increases-is-a32a98": [
-"f1cd0558f3aa",
-"2026-12-30"
-],
 "q/water-is-leaking-from-the-bottom-of-conical-funnel-cm-from-the-top-is-d476b1": [
 "14c2a9b914d2",
 "2026-12-30"
 ],
 "q/water-is-running-into-conical-vessel-cm-deep-and-rising-at-the-rate-of-2cf410": [
 "f702c98febfb",
-"2026-12-30"
-],
-"q/water-tank-has-the-shape-of-right-circular-cone-the-tank-is-meters-is-308d58": [
-"99aed84fd178",
 "2026-12-30"
 ],
 "q/water-treatment-plant-uses-large-cylindrical-storage-that-the-engineer-recorded-b9a54a": [
@@ -13677,10 +13733,6 @@
 ],
 "q/what-is-int-0-1-dx-ax-bx-c-2-equal-to-17a06d": [
 "e192191b8def",
-"2026-12-30"
-],
-"q/what-is-int-0-1-ln-1-x-1-dx-equal-to-c33f12": [
-"29a9146c158f",
 "2026-12-30"
 ],
 "q/what-is-int-1-2-x-x-1-ln-x-dx-equal-to-8e05ae": [
@@ -13719,10 +13771,6 @@
 "b9ac20259132",
 "2026-12-30"
 ],
-"q/what-is-the-area-between-the-curve-and-axis-for-d91fc4": [
-"02c08e1ffa55",
-"2026-12-30"
-],
 "q/what-is-the-area-bounded-by-and-the-lines-and-eadbf3": [
 "f0bcb97ed5c8",
 "2026-12-30"
@@ -13757,10 +13805,6 @@
 ],
 "q/what-is-the-lcm-of-and-006c7c": [
 "9c78152108bc",
-"2026-12-30"
-],
-"q/what-is-the-maximum-number-of-points-of-intersection-of-circles-8c5613": [
-"39a58495977e",
 "2026-12-30"
 ],
 "q/what-is-the-number-of-solutions-of-b6105b": [
@@ -13991,6 +14035,18 @@
 "a6bb28ad2868",
 "2026-12-30"
 ],
+"q/which-of-the-following-statements-is-are-true-2383f6": [
+"e1444b22f1f5",
+"2027-01-02"
+],
+"q/which-of-the-following-statements-is-are-true-33fe32": [
+"e4f8ffd57e17",
+"2027-01-02"
+],
+"q/which-of-the-following-statements-is-are-true-7b9570": [
+"5e8fe0862898",
+"2027-01-02"
+],
 "q/which-of-the-following-statements-is-are-true-e3a403": [
 "5ebe42dda39b",
 "2027-01-02"
@@ -14021,6 +14077,10 @@
 ],
 "q/which-one-of-the-following-statements-is-false-f48a97": [
 "777ddf313ca4",
+"2027-01-02"
+],
+"q/which-one-of-the-following-statements-is-true-bd4826": [
+"58a9a66ebf45",
 "2027-01-02"
 ],
 "q/while-solving-an-lpp-the-corner-points-of-bounded-objective-function-is-maximum-at-3e853c": [
@@ -14055,6 +14115,10 @@
 "0e2bc2a30559",
 "2026-12-30"
 ],
+"q/xur-tqn-pmj-heb-which-of-the-following-options-by-replacing-the-question-mark-fa6e11": [
+"b6460dd8dd9e",
+"2027-01-02"
+],
 "q/youtube-short-video-is-getting-viral-according-to-at-of-shares-is-in-hours-225369": [
 "1aa8dde36adf",
 "2026-12-30"
@@ -14068,8 +14132,8 @@
 "2026-12-30"
 ],
 "syllabus": [
-"07bec95caeb6",
-"2026-12-30"
+"fc41eeca88ff",
+"2027-01-02"
 ],
 "terms": [
 "cbd1e5a6a806",

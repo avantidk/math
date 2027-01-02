@@ -7727,6 +7727,1009 @@
   "papers": 51,
   "questions": 2300
  },
+ "CSIR-NET": {
+  "by_chapter": {
+   "PG1": 3,
+   "PG10": 4,
+   "PG11": 1,
+   "PG12": 2,
+   "PG13": 2,
+   "PG14": 7,
+   "PG15": 19,
+   "PG16": 4,
+   "PG2": 10,
+   "PG3": 3,
+   "PG4": 12,
+   "PG5": 7,
+   "PG6": 9,
+   "PG7": 5,
+   "PG8": 5,
+   "PG9": 7,
+   "PGA": 20
+  },
+  "by_level": {
+   "L1": 20,
+   "L2": 76,
+   "L3": 24
+  },
+  "by_year": {
+   "2026": 120
+  },
+  "by_year_lv": {
+   "2026": {
+    "L1": 20,
+    "L2": 76,
+    "L3": 24,
+    "n": 120
+   }
+  },
+  "chapters": {
+   "PG1": {
+    "by_level": {
+     "L1": 0,
+     "L2": 1,
+     "L3": 2
+    },
+    "by_topic": {
+     "Directional Derivatives and Differentiability": 3
+    },
+    "by_year": {
+     "2026": 3
+    },
+    "by_year_lv": {
+     "2026": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 2,
+      "n": 3
+     }
+    },
+    "questions": 3,
+    "topics_lv": {
+     "Directional Derivatives and Differentiability": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 2,
+      "n": 3
+     }
+    }
+   },
+   "PG10": {
+    "by_level": {
+     "L1": 0,
+     "L2": 2,
+     "L3": 2
+    },
+    "by_topic": {
+     "Initial Value Problems: Euler and Runge-Kutta Methods": 1,
+     "Linear Systems: Elimination, Jacobi and Gauss-Seidel": 1,
+     "Numerical Differentiation and Integration": 1,
+     "Roots of Equations: Newton-Raphson and Fixed Point Iteration": 1
+    },
+    "by_year": {
+     "2026": 4
+    },
+    "by_year_lv": {
+     "2026": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 2,
+      "n": 4
+     }
+    },
+    "questions": 4,
+    "topics_lv": {
+     "Initial Value Problems: Euler and Runge-Kutta Methods": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Linear Systems: Elimination, Jacobi and Gauss-Seidel": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Numerical Differentiation and Integration": {
+      "L1": 0,
+      "L2": 0,
+      "L3": 1,
+      "n": 1
+     },
+     "Roots of Equations: Newton-Raphson and Fixed Point Iteration": {
+      "L1": 0,
+      "L2": 0,
+      "L3": 1,
+      "n": 1
+     }
+    }
+   },
+   "PG11": {
+    "by_level": {
+     "L1": 0,
+     "L2": 1,
+     "L3": 0
+    },
+    "by_topic": {
+     "Euler-Lagrange Equation": 1
+    },
+    "by_year": {
+     "2026": 1
+    },
+    "by_year_lv": {
+     "2026": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     }
+    },
+    "questions": 1,
+    "topics_lv": {
+     "Euler-Lagrange Equation": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     }
+    }
+   },
+   "PG12": {
+    "by_level": {
+     "L1": 0,
+     "L2": 2,
+     "L3": 0
+    },
+    "by_topic": {
+     "Fredholm Equations with Separable Kernels": 1,
+     "Volterra Equations and Initial Value Problems": 1
+    },
+    "by_year": {
+     "2026": 2
+    },
+    "by_year_lv": {
+     "2026": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
+     }
+    },
+    "questions": 2,
+    "topics_lv": {
+     "Fredholm Equations with Separable Kernels": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Volterra Equations and Initial Value Problems": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     }
+    }
+   },
+   "PG13": {
+    "by_level": {
+     "L1": 1,
+     "L2": 1,
+     "L3": 0
+    },
+    "by_topic": {
+     "Generalised Coordinates and Constraints": 1,
+     "Lagrange's and Hamilton's Equations": 1
+    },
+    "by_year": {
+     "2026": 2
+    },
+    "by_year_lv": {
+     "2026": {
+      "L1": 1,
+      "L2": 1,
+      "L3": 0,
+      "n": 2
+     }
+    },
+    "questions": 2,
+    "topics_lv": {
+     "Generalised Coordinates and Constraints": {
+      "L1": 1,
+      "L2": 0,
+      "L3": 0,
+      "n": 1
+     },
+     "Lagrange's and Hamilton's Equations": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     }
+    }
+   },
+   "PG14": {
+    "by_level": {
+     "L1": 2,
+     "L2": 5,
+     "L3": 0
+    },
+    "by_topic": {
+     "Joint and Conditional Distributions, Expectation": 2,
+     "Markov Chains": 2,
+     "Modes of Convergence and Limit Theorems": 1,
+     "Probability Spaces, Fields and Independence": 1,
+     "Random Variables and Distributions": 1
+    },
+    "by_year": {
+     "2026": 7
+    },
+    "by_year_lv": {
+     "2026": {
+      "L1": 2,
+      "L2": 5,
+      "L3": 0,
+      "n": 7
+     }
+    },
+    "questions": 7,
+    "topics_lv": {
+     "Joint and Conditional Distributions, Expectation": {
+      "L1": 1,
+      "L2": 1,
+      "L3": 0,
+      "n": 2
+     },
+     "Markov Chains": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
+     },
+     "Modes of Convergence and Limit Theorems": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Probability Spaces, Fields and Independence": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Random Variables and Distributions": {
+      "L1": 1,
+      "L2": 0,
+      "L3": 0,
+      "n": 1
+     }
+    }
+   },
+   "PG15": {
+    "by_level": {
+     "L1": 2,
+     "L2": 16,
+     "L3": 1
+    },
+    "by_topic": {
+     "Analysis of Variance and Design of Experiments": 2,
+     "Hazard Functions and Reliability": 1,
+     "Linear Models and Regression": 2,
+     "Logistic Regression": 1,
+     "Method of Moments and Maximum Likelihood": 2,
+     "Multivariate Normal and Wishart Distributions": 3,
+     "Non-Parametric Tests and Order Statistics": 1,
+     "Principal Components, Classification and Correlation": 3,
+     "Sampling Methods": 1,
+     "Sufficiency and Unbiased Estimation": 2,
+     "Tests of Hypotheses": 1
+    },
+    "by_year": {
+     "2026": 19
+    },
+    "by_year_lv": {
+     "2026": {
+      "L1": 2,
+      "L2": 16,
+      "L3": 1,
+      "n": 19
+     }
+    },
+    "questions": 19,
+    "topics_lv": {
+     "Analysis of Variance and Design of Experiments": {
+      "L1": 2,
+      "L2": 0,
+      "L3": 0,
+      "n": 2
+     },
+     "Hazard Functions and Reliability": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Linear Models and Regression": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 1,
+      "n": 2
+     },
+     "Logistic Regression": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Method of Moments and Maximum Likelihood": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
+     },
+     "Multivariate Normal and Wishart Distributions": {
+      "L1": 0,
+      "L2": 3,
+      "L3": 0,
+      "n": 3
+     },
+     "Non-Parametric Tests and Order Statistics": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Principal Components, Classification and Correlation": {
+      "L1": 0,
+      "L2": 3,
+      "L3": 0,
+      "n": 3
+     },
+     "Sampling Methods": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Sufficiency and Unbiased Estimation": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
+     },
+     "Tests of Hypotheses": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     }
+    }
+   },
+   "PG16": {
+    "by_level": {
+     "L1": 1,
+     "L2": 3,
+     "L3": 0
+    },
+    "by_topic": {
+     "Duality": 1,
+     "Feasible Region, Vertices and Graphical Method": 1,
+     "Queueing Models: M/M/1 and M/M/c": 2
+    },
+    "by_year": {
+     "2026": 4
+    },
+    "by_year_lv": {
+     "2026": {
+      "L1": 1,
+      "L2": 3,
+      "L3": 0,
+      "n": 4
+     }
+    },
+    "questions": 4,
+    "topics_lv": {
+     "Duality": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Feasible Region, Vertices and Graphical Method": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Queueing Models: M/M/1 and M/M/c": {
+      "L1": 1,
+      "L2": 1,
+      "L3": 0,
+      "n": 2
+     }
+    }
+   },
+   "PG2": {
+    "by_level": {
+     "L1": 1,
+     "L2": 6,
+     "L3": 3
+    },
+    "by_topic": {
+     "Differentiation and Mean Value Theorems": 1,
+     "Limits, Continuity and Uniform Continuity": 1,
+     "Metric Spaces: Completeness, Compactness and Connectedness": 2,
+     "Monotone Functions and Bounded Variation": 1,
+     "Power Series": 1,
+     "Riemann and Improper Integrals": 2,
+     "Sequences and Series of Functions, Uniform Convergence": 1,
+     "Series of Real Numbers": 1
+    },
+    "by_year": {
+     "2026": 10
+    },
+    "by_year_lv": {
+     "2026": {
+      "L1": 1,
+      "L2": 6,
+      "L3": 3,
+      "n": 10
+     }
+    },
+    "questions": 10,
+    "topics_lv": {
+     "Differentiation and Mean Value Theorems": {
+      "L1": 0,
+      "L2": 0,
+      "L3": 1,
+      "n": 1
+     },
+     "Limits, Continuity and Uniform Continuity": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Metric Spaces: Completeness, Compactness and Connectedness": {
+      "L1": 1,
+      "L2": 1,
+      "L3": 0,
+      "n": 2
+     },
+     "Monotone Functions and Bounded Variation": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Power Series": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Riemann and Improper Integrals": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 1,
+      "n": 2
+     },
+     "Sequences and Series of Functions, Uniform Convergence": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Series of Real Numbers": {
+      "L1": 0,
+      "L2": 0,
+      "L3": 1,
+      "n": 1
+     }
+    }
+   },
+   "PG3": {
+    "by_level": {
+     "L1": 0,
+     "L2": 3,
+     "L3": 0
+    },
+    "by_topic": {
+     "Lebesgue Integral and Convergence Theorems": 1,
+     "Lebesgue Measure and Measurable Functions": 2
+    },
+    "by_year": {
+     "2026": 3
+    },
+    "by_year_lv": {
+     "2026": {
+      "L1": 0,
+      "L2": 3,
+      "L3": 0,
+      "n": 3
+     }
+    },
+    "questions": 3,
+    "topics_lv": {
+     "Lebesgue Integral and Convergence Theorems": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Lebesgue Measure and Measurable Functions": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
+     }
+    }
+   },
+   "PG4": {
+    "by_level": {
+     "L1": 0,
+     "L2": 9,
+     "L3": 3
+    },
+    "by_topic": {
+     "Eigenvalues, Eigenvectors and Cayley-Hamilton Theorem": 1,
+     "Hermitian, Unitary and Normal Matrices": 1,
+     "Jordan and Triangular Forms": 1,
+     "Linear Transformations, Rank and Nullity": 2,
+     "Matrix Representation and Change of Basis": 1,
+     "Minimal Polynomial and Diagonalisation": 3,
+     "Quadratic and Bilinear Forms": 1,
+     "Vector Spaces, Subspaces and Dimension": 2
+    },
+    "by_year": {
+     "2026": 12
+    },
+    "by_year_lv": {
+     "2026": {
+      "L1": 0,
+      "L2": 9,
+      "L3": 3,
+      "n": 12
+     }
+    },
+    "questions": 12,
+    "topics_lv": {
+     "Eigenvalues, Eigenvectors and Cayley-Hamilton Theorem": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Hermitian, Unitary and Normal Matrices": {
+      "L1": 0,
+      "L2": 0,
+      "L3": 1,
+      "n": 1
+     },
+     "Jordan and Triangular Forms": {
+      "L1": 0,
+      "L2": 0,
+      "L3": 1,
+      "n": 1
+     },
+     "Linear Transformations, Rank and Nullity": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 1,
+      "n": 2
+     },
+     "Matrix Representation and Change of Basis": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Minimal Polynomial and Diagonalisation": {
+      "L1": 0,
+      "L2": 3,
+      "L3": 0,
+      "n": 3
+     },
+     "Quadratic and Bilinear Forms": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Vector Spaces, Subspaces and Dimension": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
+     }
+    }
+   },
+   "PG5": {
+    "by_level": {
+     "L1": 0,
+     "L2": 3,
+     "L3": 4
+    },
+    "by_topic": {
+     "Argument Principle and Rouche's Theorem": 1,
+     "Liouville, Maximum Modulus and Schwarz Lemma": 2,
+     "Power Series, Taylor and Laurent Series": 4
+    },
+    "by_year": {
+     "2026": 7
+    },
+    "by_year_lv": {
+     "2026": {
+      "L1": 0,
+      "L2": 3,
+      "L3": 4,
+      "n": 7
+     }
+    },
+    "questions": 7,
+    "topics_lv": {
+     "Argument Principle and Rouche's Theorem": {
+      "L1": 0,
+      "L2": 0,
+      "L3": 1,
+      "n": 1
+     },
+     "Liouville, Maximum Modulus and Schwarz Lemma": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
+     },
+     "Power Series, Taylor and Laurent Series": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 3,
+      "n": 4
+     }
+    }
+   },
+   "PG6": {
+    "by_level": {
+     "L1": 0,
+     "L2": 7,
+     "L3": 2
+    },
+    "by_topic": {
+     "Combinatorics": 1,
+     "Fields, Finite Fields and Extensions": 2,
+     "Normal Subgroups, Homomorphisms and Automorphisms": 1,
+     "Number Theory: Congruences, Euler and Chinese Remainder Theorem": 1,
+     "Polynomial Rings and Irreducibility": 1,
+     "Rings, Ideals and Homomorphisms": 1,
+     "Sylow Theorems": 1,
+     "UFD, PID and Euclidean Domains": 1
+    },
+    "by_year": {
+     "2026": 9
+    },
+    "by_year_lv": {
+     "2026": {
+      "L1": 0,
+      "L2": 7,
+      "L3": 2,
+      "n": 9
+     }
+    },
+    "questions": 9,
+    "topics_lv": {
+     "Combinatorics": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Fields, Finite Fields and Extensions": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
+     },
+     "Normal Subgroups, Homomorphisms and Automorphisms": {
+      "L1": 0,
+      "L2": 0,
+      "L3": 1,
+      "n": 1
+     },
+     "Number Theory: Congruences, Euler and Chinese Remainder Theorem": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Polynomial Rings and Irreducibility": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Rings, Ideals and Homomorphisms": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Sylow Theorems": {
+      "L1": 0,
+      "L2": 0,
+      "L3": 1,
+      "n": 1
+     },
+     "UFD, PID and Euclidean Domains": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     }
+    }
+   },
+   "PG7": {
+    "by_level": {
+     "L1": 1,
+     "L2": 2,
+     "L3": 2
+    },
+    "by_topic": {
+     "Closed Sets, Closure and Dense Sets": 2,
+     "Continuous, Open and Closed Maps": 1,
+     "Countability and Separation Axioms": 1,
+     "Topologies, Bases and Subspaces": 1
+    },
+    "by_year": {
+     "2026": 5
+    },
+    "by_year_lv": {
+     "2026": {
+      "L1": 1,
+      "L2": 2,
+      "L3": 2,
+      "n": 5
+     }
+    },
+    "questions": 5,
+    "topics_lv": {
+     "Closed Sets, Closure and Dense Sets": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 1,
+      "n": 2
+     },
+     "Continuous, Open and Closed Maps": {
+      "L1": 1,
+      "L2": 0,
+      "L3": 0,
+      "n": 1
+     },
+     "Countability and Separation Axioms": {
+      "L1": 0,
+      "L2": 0,
+      "L3": 1,
+      "n": 1
+     },
+     "Topologies, Bases and Subspaces": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     }
+    }
+   },
+   "PG8": {
+    "by_level": {
+     "L1": 0,
+     "L2": 4,
+     "L3": 1
+    },
+    "by_topic": {
+     "First Order Equations, Existence and Uniqueness": 1,
+     "Higher Order Linear Equations": 1,
+     "Sturm-Liouville Problems and Green's Function": 1,
+     "Systems of Linear Equations and Stability": 1,
+     "Variation of Parameters": 1
+    },
+    "by_year": {
+     "2026": 5
+    },
+    "by_year_lv": {
+     "2026": {
+      "L1": 0,
+      "L2": 4,
+      "L3": 1,
+      "n": 5
+     }
+    },
+    "questions": 5,
+    "topics_lv": {
+     "First Order Equations, Existence and Uniqueness": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Higher Order Linear Equations": {
+      "L1": 0,
+      "L2": 0,
+      "L3": 1,
+      "n": 1
+     },
+     "Sturm-Liouville Problems and Green's Function": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Systems of Linear Equations and Stability": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Variation of Parameters": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     }
+    }
+   },
+   "PG9": {
+    "by_level": {
+     "L1": 0,
+     "L2": 3,
+     "L3": 4
+    },
+    "by_topic": {
+     "Cauchy Problem and Characteristics": 1,
+     "Classification of Second Order Equations": 1,
+     "First Order Equations: Lagrange and Charpit Methods": 2,
+     "Higher Order Equations with Constant Coefficients": 2,
+     "Wave Equation": 1
+    },
+    "by_year": {
+     "2026": 7
+    },
+    "by_year_lv": {
+     "2026": {
+      "L1": 0,
+      "L2": 3,
+      "L3": 4,
+      "n": 7
+     }
+    },
+    "questions": 7,
+    "topics_lv": {
+     "Cauchy Problem and Characteristics": {
+      "L1": 0,
+      "L2": 0,
+      "L3": 1,
+      "n": 1
+     },
+     "Classification of Second Order Equations": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "First Order Equations: Lagrange and Charpit Methods": {
+      "L1": 0,
+      "L2": 0,
+      "L3": 2,
+      "n": 2
+     },
+     "Higher Order Equations with Constant Coefficients": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
+     },
+     "Wave Equation": {
+      "L1": 0,
+      "L2": 0,
+      "L3": 1,
+      "n": 1
+     }
+    }
+   },
+   "PGA": {
+    "by_level": {
+     "L1": 12,
+     "L2": 8,
+     "L3": 0
+    },
+    "by_topic": {
+     "Arithmetic and Algebra": 7,
+     "Data Interpretation": 3,
+     "General Science": 3,
+     "Geometry and Spatial Reasoning": 1,
+     "Reasoning and Series": 6
+    },
+    "by_year": {
+     "2026": 20
+    },
+    "by_year_lv": {
+     "2026": {
+      "L1": 12,
+      "L2": 8,
+      "L3": 0,
+      "n": 20
+     }
+    },
+    "questions": 20,
+    "topics_lv": {
+     "Arithmetic and Algebra": {
+      "L1": 3,
+      "L2": 4,
+      "L3": 0,
+      "n": 7
+     },
+     "Data Interpretation": {
+      "L1": 2,
+      "L2": 1,
+      "L3": 0,
+      "n": 3
+     },
+     "General Science": {
+      "L1": 3,
+      "L2": 0,
+      "L3": 0,
+      "n": 3
+     },
+     "Geometry and Spatial Reasoning": {
+      "L1": 1,
+      "L2": 0,
+      "L3": 0,
+      "n": 1
+     },
+     "Reasoning and Series": {
+      "L1": 3,
+      "L2": 3,
+      "L3": 0,
+      "n": 6
+     }
+    }
+   }
+  },
+  "first": 2026,
+  "last": 2026,
+  "paper_list": [
+   {
+    "L1": 20,
+    "L2": 76,
+    "L3": 24,
+    "chapters": 17,
+    "date": "2026-120",
+    "n": 120,
+    "paper": "17 Jul 2026 Shift 2",
+    "top": [
+     [
+      "PGA",
+      20
+     ],
+     [
+      "PG15",
+      19
+     ],
+     [
+      "PG4",
+      12
+     ]
+    ],
+    "types": {
+     "MCQ": 60,
+     "MSQ": 60
+    },
+    "year": 2026
+   }
+  ],
+  "papers": 1,
+  "questions": 120
+ },
  "CUET-UG": {
   "book": {
    "by_chapter": {
@@ -11459,6 +12462,680 @@
   ],
   "papers": 17,
   "questions": 1445
+ },
+ "GATE": {
+  "by_chapter": {
+   "PG1": 5,
+   "PG10": 2,
+   "PG16": 4,
+   "PG2": 1,
+   "PG3": 8,
+   "PG4": 8,
+   "PG5": 7,
+   "PG6": 6,
+   "PG7": 5,
+   "PG8": 4,
+   "PG9": 5,
+   "PGA": 10
+  },
+  "by_level": {
+   "L1": 15,
+   "L2": 42,
+   "L3": 8
+  },
+  "by_year": {
+   "2026": 65
+  },
+  "by_year_lv": {
+   "2026": {
+    "L1": 15,
+    "L2": 42,
+    "L3": 8,
+    "n": 65
+   }
+  },
+  "chapters": {
+   "PG1": {
+    "by_level": {
+     "L1": 0,
+     "L2": 4,
+     "L3": 1
+    },
+    "by_topic": {
+     "Directional Derivatives and Differentiability": 1,
+     "Double and Triple Integrals": 2,
+     "Inverse and Implicit Function Theorems": 1,
+     "Line and Surface Integrals: Green, Stokes and Gauss": 1
+    },
+    "by_year": {
+     "2026": 5
+    },
+    "by_year_lv": {
+     "2026": {
+      "L1": 0,
+      "L2": 4,
+      "L3": 1,
+      "n": 5
+     }
+    },
+    "questions": 5,
+    "topics_lv": {
+     "Directional Derivatives and Differentiability": {
+      "L1": 0,
+      "L2": 0,
+      "L3": 1,
+      "n": 1
+     },
+     "Double and Triple Integrals": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
+     },
+     "Inverse and Implicit Function Theorems": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Line and Surface Integrals: Green, Stokes and Gauss": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     }
+    }
+   },
+   "PG10": {
+    "by_level": {
+     "L1": 0,
+     "L2": 2,
+     "L3": 0
+    },
+    "by_topic": {
+     "Initial Value Problems: Euler and Runge-Kutta Methods": 1,
+     "Linear Systems: Elimination, Jacobi and Gauss-Seidel": 1
+    },
+    "by_year": {
+     "2026": 2
+    },
+    "by_year_lv": {
+     "2026": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
+     }
+    },
+    "questions": 2,
+    "topics_lv": {
+     "Initial Value Problems: Euler and Runge-Kutta Methods": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Linear Systems: Elimination, Jacobi and Gauss-Seidel": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     }
+    }
+   },
+   "PG16": {
+    "by_level": {
+     "L1": 1,
+     "L2": 2,
+     "L3": 1
+    },
+    "by_topic": {
+     "Duality": 1,
+     "Feasible Region, Vertices and Graphical Method": 1,
+     "Transportation and Assignment Problems": 2
+    },
+    "by_year": {
+     "2026": 4
+    },
+    "by_year_lv": {
+     "2026": {
+      "L1": 1,
+      "L2": 2,
+      "L3": 1,
+      "n": 4
+     }
+    },
+    "questions": 4,
+    "topics_lv": {
+     "Duality": {
+      "L1": 0,
+      "L2": 0,
+      "L3": 1,
+      "n": 1
+     },
+     "Feasible Region, Vertices and Graphical Method": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Transportation and Assignment Problems": {
+      "L1": 1,
+      "L2": 1,
+      "L3": 0,
+      "n": 2
+     }
+    }
+   },
+   "PG2": {
+    "by_level": {
+     "L1": 0,
+     "L2": 1,
+     "L3": 0
+    },
+    "by_topic": {
+     "Metric Spaces: Completeness, Compactness and Connectedness": 1
+    },
+    "by_year": {
+     "2026": 1
+    },
+    "by_year_lv": {
+     "2026": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     }
+    },
+    "questions": 1,
+    "topics_lv": {
+     "Metric Spaces: Completeness, Compactness and Connectedness": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     }
+    }
+   },
+   "PG3": {
+    "by_level": {
+     "L1": 1,
+     "L2": 4,
+     "L3": 3
+    },
+    "by_topic": {
+     "Bounded Linear Operators": 3,
+     "Hahn-Banach, Open Mapping and Closed Graph Theorems": 1,
+     "Lebesgue Integral and Convergence Theorems": 2,
+     "Normed Linear Spaces and Banach Spaces": 2
+    },
+    "by_year": {
+     "2026": 8
+    },
+    "by_year_lv": {
+     "2026": {
+      "L1": 1,
+      "L2": 4,
+      "L3": 3,
+      "n": 8
+     }
+    },
+    "questions": 8,
+    "topics_lv": {
+     "Bounded Linear Operators": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 1,
+      "n": 3
+     },
+     "Hahn-Banach, Open Mapping and Closed Graph Theorems": {
+      "L1": 0,
+      "L2": 0,
+      "L3": 1,
+      "n": 1
+     },
+     "Lebesgue Integral and Convergence Theorems": {
+      "L1": 1,
+      "L2": 1,
+      "L3": 0,
+      "n": 2
+     },
+     "Normed Linear Spaces and Banach Spaces": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 1,
+      "n": 2
+     }
+    }
+   },
+   "PG4": {
+    "by_level": {
+     "L1": 2,
+     "L2": 5,
+     "L3": 1
+    },
+    "by_topic": {
+     "Eigenvalues, Eigenvectors and Cayley-Hamilton Theorem": 1,
+     "Inner Product Spaces and Orthonormal Bases": 1,
+     "Jordan and Triangular Forms": 2,
+     "Linear Transformations, Rank and Nullity": 1,
+     "Quadratic and Bilinear Forms": 2,
+     "Vector Spaces, Subspaces and Dimension": 1
+    },
+    "by_year": {
+     "2026": 8
+    },
+    "by_year_lv": {
+     "2026": {
+      "L1": 2,
+      "L2": 5,
+      "L3": 1,
+      "n": 8
+     }
+    },
+    "questions": 8,
+    "topics_lv": {
+     "Eigenvalues, Eigenvectors and Cayley-Hamilton Theorem": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Inner Product Spaces and Orthonormal Bases": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Jordan and Triangular Forms": {
+      "L1": 1,
+      "L2": 0,
+      "L3": 1,
+      "n": 2
+     },
+     "Linear Transformations, Rank and Nullity": {
+      "L1": 1,
+      "L2": 0,
+      "L3": 0,
+      "n": 1
+     },
+     "Quadratic and Bilinear Forms": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
+     },
+     "Vector Spaces, Subspaces and Dimension": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     }
+    }
+   },
+   "PG5": {
+    "by_level": {
+     "L1": 2,
+     "L2": 4,
+     "L3": 1
+    },
+    "by_topic": {
+     "Argument Principle and Rouche's Theorem": 1,
+     "Complex Numbers, Analytic Functions and Cauchy-Riemann Equations": 1,
+     "Conformal Maps and Mobius Transformations": 1,
+     "Contour Integrals, Cauchy's Theorem and Integral Formula": 1,
+     "Liouville, Maximum Modulus and Schwarz Lemma": 1,
+     "Power Series, Taylor and Laurent Series": 2
+    },
+    "by_year": {
+     "2026": 7
+    },
+    "by_year_lv": {
+     "2026": {
+      "L1": 2,
+      "L2": 4,
+      "L3": 1,
+      "n": 7
+     }
+    },
+    "questions": 7,
+    "topics_lv": {
+     "Argument Principle and Rouche's Theorem": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Complex Numbers, Analytic Functions and Cauchy-Riemann Equations": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Conformal Maps and Mobius Transformations": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Contour Integrals, Cauchy's Theorem and Integral Formula": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Liouville, Maximum Modulus and Schwarz Lemma": {
+      "L1": 1,
+      "L2": 0,
+      "L3": 0,
+      "n": 1
+     },
+     "Power Series, Taylor and Laurent Series": {
+      "L1": 1,
+      "L2": 0,
+      "L3": 1,
+      "n": 2
+     }
+    }
+   },
+   "PG6": {
+    "by_level": {
+     "L1": 0,
+     "L2": 6,
+     "L3": 0
+    },
+    "by_topic": {
+     "Fields, Finite Fields and Extensions": 1,
+     "Groups, Subgroups and Cyclic Groups": 1,
+     "Polynomial Rings and Irreducibility": 1,
+     "Rings, Ideals and Homomorphisms": 1,
+     "Sylow Theorems": 1,
+     "UFD, PID and Euclidean Domains": 1
+    },
+    "by_year": {
+     "2026": 6
+    },
+    "by_year_lv": {
+     "2026": {
+      "L1": 0,
+      "L2": 6,
+      "L3": 0,
+      "n": 6
+     }
+    },
+    "questions": 6,
+    "topics_lv": {
+     "Fields, Finite Fields and Extensions": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Groups, Subgroups and Cyclic Groups": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Polynomial Rings and Irreducibility": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Rings, Ideals and Homomorphisms": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Sylow Theorems": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "UFD, PID and Euclidean Domains": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     }
+    }
+   },
+   "PG7": {
+    "by_level": {
+     "L1": 1,
+     "L2": 4,
+     "L3": 0
+    },
+    "by_topic": {
+     "Connectedness and Compactness": 1,
+     "Continuous, Open and Closed Maps": 1,
+     "Countability and Separation Axioms": 1,
+     "Topologies, Bases and Subspaces": 2
+    },
+    "by_year": {
+     "2026": 5
+    },
+    "by_year_lv": {
+     "2026": {
+      "L1": 1,
+      "L2": 4,
+      "L3": 0,
+      "n": 5
+     }
+    },
+    "questions": 5,
+    "topics_lv": {
+     "Connectedness and Compactness": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Continuous, Open and Closed Maps": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Countability and Separation Axioms": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Topologies, Bases and Subspaces": {
+      "L1": 1,
+      "L2": 1,
+      "L3": 0,
+      "n": 2
+     }
+    }
+   },
+   "PG8": {
+    "by_level": {
+     "L1": 0,
+     "L2": 4,
+     "L3": 0
+    },
+    "by_topic": {
+     "Laplace Transforms": 1,
+     "Power Series Solutions, Legendre and Bessel Functions": 2,
+     "Systems of Linear Equations and Stability": 1
+    },
+    "by_year": {
+     "2026": 4
+    },
+    "by_year_lv": {
+     "2026": {
+      "L1": 0,
+      "L2": 4,
+      "L3": 0,
+      "n": 4
+     }
+    },
+    "questions": 4,
+    "topics_lv": {
+     "Laplace Transforms": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Power Series Solutions, Legendre and Bessel Functions": {
+      "L1": 0,
+      "L2": 2,
+      "L3": 0,
+      "n": 2
+     },
+     "Systems of Linear Equations and Stability": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     }
+    }
+   },
+   "PG9": {
+    "by_level": {
+     "L1": 3,
+     "L2": 2,
+     "L3": 0
+    },
+    "by_topic": {
+     "Higher Order Equations with Constant Coefficients": 1,
+     "Laplace Equation": 2,
+     "Laplace and Fourier Transform Methods": 1,
+     "Wave Equation": 1
+    },
+    "by_year": {
+     "2026": 5
+    },
+    "by_year_lv": {
+     "2026": {
+      "L1": 3,
+      "L2": 2,
+      "L3": 0,
+      "n": 5
+     }
+    },
+    "questions": 5,
+    "topics_lv": {
+     "Higher Order Equations with Constant Coefficients": {
+      "L1": 1,
+      "L2": 0,
+      "L3": 0,
+      "n": 1
+     },
+     "Laplace Equation": {
+      "L1": 2,
+      "L2": 0,
+      "L3": 0,
+      "n": 2
+     },
+     "Laplace and Fourier Transform Methods": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     },
+     "Wave Equation": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 0,
+      "n": 1
+     }
+    }
+   },
+   "PGA": {
+    "by_level": {
+     "L1": 5,
+     "L2": 4,
+     "L3": 1
+    },
+    "by_topic": {
+     "Arithmetic and Algebra": 2,
+     "Geometry and Spatial Reasoning": 2,
+     "Reasoning and Series": 4,
+     "Verbal Ability": 2
+    },
+    "by_year": {
+     "2026": 10
+    },
+    "by_year_lv": {
+     "2026": {
+      "L1": 5,
+      "L2": 4,
+      "L3": 1,
+      "n": 10
+     }
+    },
+    "questions": 10,
+    "topics_lv": {
+     "Arithmetic and Algebra": {
+      "L1": 1,
+      "L2": 1,
+      "L3": 0,
+      "n": 2
+     },
+     "Geometry and Spatial Reasoning": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 1,
+      "n": 2
+     },
+     "Reasoning and Series": {
+      "L1": 2,
+      "L2": 2,
+      "L3": 0,
+      "n": 4
+     },
+     "Verbal Ability": {
+      "L1": 2,
+      "L2": 0,
+      "L3": 0,
+      "n": 2
+     }
+    }
+   }
+  },
+  "first": 2026,
+  "last": 2026,
+  "paper_list": [
+   {
+    "L1": 15,
+    "L2": 42,
+    "L3": 8,
+    "chapters": 12,
+    "date": "2026-065",
+    "n": 65,
+    "paper": "7 Feb 2026",
+    "top": [
+     [
+      "PGA",
+      10
+     ],
+     [
+      "PG4",
+      8
+     ],
+     [
+      "PG3",
+      8
+     ]
+    ],
+    "types": {
+     "MCQ": 32,
+     "MSQ": 14,
+     "Numerical": 19
+    },
+    "year": 2026
+   }
+  ],
+  "papers": 1,
+  "questions": 65
  },
  "IAT": {
   "book": {

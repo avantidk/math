@@ -23,7 +23,10 @@ const EXAMS = [
   { slug: 'isc-12', name: 'ISC Class 12 Boards', label: 'ISC Class 12', short: 'ISC', tone: '#1e3a8a', banks: ['ISC'], logo: 'img/exams/isc.webp', note: 'Code 860' },
   { slug: 'cuet', name: 'CUET-UG', short: 'CUET-UG', tone: '#0891b2', banks: ['CUET', 'CUET-UG', 'CUET UG'], logo: 'img/exams/cuet-ug.webp' },
   /* IIT JAM Mathematics (MA): a masters-level exam with its OWN syllabus (chapters JAM1 to JAM9, qb/data/jam/), kept apart from every other exam */
-  { slug: 'iit-jam', name: 'IIT JAM', label: 'IIT JAM (Mathematics)', short: 'JAM', tone: '#3b2f8f', banks: ['IIT JAM', 'JAM'], logo: 'img/exams/iit-jam.webp', note: 'Mathematics (MA)', own: true }
+  { slug: 'iit-jam', name: 'IIT JAM', label: 'IIT JAM (Mathematics)', short: 'JAM', tone: '#3b2f8f', banks: ['IIT JAM', 'JAM'], logo: 'img/exams/iit-jam.webp', note: 'Mathematics (MA)', own: true },
+  /* CSIR-NET and GATE share one chapter list of their own (PG1 to PG16 and PGA, qb/data/pg/) */
+  { slug: 'csir-net', name: 'CSIR-NET', label: 'CSIR-NET Mathematical Sciences', short: 'NET', tone: '#0f766e', banks: ['CSIR-NET', 'NET'], logo: 'img/exams/csir-net.webp', note: 'Mathematical Sciences (704)', own: true },
+  { slug: 'gate', name: 'GATE', label: 'GATE Mathematics (MA)', short: 'GATE', tone: '#9a3412', banks: ['GATE'], logo: 'img/exams/gate.webp', note: 'Mathematics (MA)', own: true }
 ];
 const OWN = new Set(EXAMS.filter(e => e.own).map(e => e.slug));   /* exams with their own syllabus: never in the lists of all exams */
 const EX = Object.fromEntries(EXAMS.map(e => [e.slug, e]));
@@ -95,9 +98,9 @@ function load() {
   if (D.ready) return D.ready;
   const C = window.AvantiContent;
   D.ready = Promise.all([C.index(), C.get('qb/data/chapters.json'), C.get('qb/data/topics.json').catch(() => []), C.get('must.json').catch(() => []),
-    C.get('qb/data/jam/chapters.json').catch(() => []), C.get('qb/data/jam/topics.json').catch(() => [])]).then(([ix, chs, tops, must, jch, jtp]) => {
+    C.get('qb/data/jam/chapters.json').catch(() => []), C.get('qb/data/jam/topics.json').catch(() => []), C.get('qb/data/pg/chapters.json').catch(() => []), C.get('qb/data/pg/topics.json').catch(() => [])]).then(([ix, chs, tops, must, jch, jtp, pch, ptp]) => {
     /* the IIT JAM chapters come after the 28 JEE chapters and are shown only inside IIT JAM (scope) */
-    chs = (chs || []).concat((jch || []).map(c => Object.assign({}, c, { order: 1000 + (+c.order || 0) }))); tops = (tops || []).concat(jtp || []);
+    chs = (chs || []).concat((jch || []).map(c => Object.assign({}, c, { order: 1000 + (+c.order || 0) }))).concat((pch || []).map(c => Object.assign({}, c, { order: 1100 + (+c.order || 0) }))); tops = (tops || []).concat(jtp || [], ptp || []);
     D.chapters = (chs || []).slice();
     /* CBSE, KCET, IAT, NDA, CUET-UG: the chapters and subtopics of the NCERT books; ISC: the chapters of its own book (owner, 27 Dec 2026). The storage chapter of a question stays in r.cc */
     (ix.board || []).forEach(b => { D.chapters.push({ chapter_code: b.c, chapter: b.n, class: b.cl, no: b.no, board: b.b, order: (b.b === 'ISC' ? 12.5 : b.cl === 11 ? 0 : 12) + b.no / 100 }); D.topics[b.c] = b.t.map((t, k) => ({ topic_code: b.c + '.' + (k + 1), topic: t, chapter_code: b.c })); });
@@ -835,7 +838,7 @@ async function route() {
 }
 /* The Tests pages (portal.js) ask the Question Bank engine for the questions. On the dashboard that engine is not loaded, so the same list is built here from
    the dashboard's own data. Downloads (PDF of a paper or an answer sheet) are made by the Question Bank, so those open there. */
-const QB_EXAM = { 'JEE Main': 'Main', 'AIEEE': 'Main', 'JEE Advanced': 'Adv', 'IIT': 'Adv', 'KCET': 'KCET', 'IAT': 'IAT', 'NDA': 'NDA', 'CBSE': 'CBSE', 'CBSE 12': 'CBSE', 'ISC': 'ISC', 'CUET-UG': 'CUET', 'CUET UG': 'CUET', 'CUET': 'CUET', 'IIT JAM': 'JAM', 'JAM': 'JAM' };
+const QB_EXAM = { 'JEE Main': 'Main', 'AIEEE': 'Main', 'JEE Advanced': 'Adv', 'IIT': 'Adv', 'KCET': 'KCET', 'IAT': 'IAT', 'NDA': 'NDA', 'CBSE': 'CBSE', 'CBSE 12': 'CBSE', 'ISC': 'ISC', 'CUET-UG': 'CUET', 'CUET UG': 'CUET', 'CUET': 'CUET', 'IIT JAM': 'JAM', 'JAM': 'JAM', 'CSIR-NET': 'NET', 'GATE': 'GATE' };
 const TE_EXAMS = { Main: 1, Adv: 1, KCET: 1, IAT: 1, NDA: 1 };   /* the exams of the Question Bank engine (teacher.b870.js) */
 /* one question of the test pages, from its index entry: no text yet (q, o, a, f are filled in by AvantiContent.fill when needed) */
 function qbLight(x) {
@@ -855,14 +858,14 @@ const dashBank = () => BANKP || (BANKP = (async () => {
   D.rows.forEach(r => { if (lk && !r.P) return; const x = D.ix.byId.get(r.id), q = x && qbLight(x); if (q) { qs.push(q); byId.set(q.i, q); } });
   /* the IIT JAM chapters (own syllabus) are added for the tests and the downloads; JAM is not one of TE_EXAMS, so they never appear in the DPP maker */
   const known = new Set((meta.chapters || []).map(c => c.c)), more = D.chapters.filter(c => !known.has(c.chapter_code));   /* also CUET-UG's Applied Mathematics chapters (12M29 to 12M32), which bank-meta.json does not have */
-  meta.chapters = (meta.chapters || []).concat(more.map(c => ({ c: c.chapter_code, n: c.chapter, t: c.board ? (D.topics[c.chapter_code] || []).map(t => t.topic) : null, cl: /^JAM\d/.test(c.chapter_code) ? 'JAM' : c.class, o: c.order })));
+  meta.chapters = (meta.chapters || []).concat(more.map(c => ({ c: c.chapter_code, n: c.chapter, t: c.board ? (D.topics[c.chapter_code] || []).map(t => t.topic) : null, cl: /^(JAM|PG)/.test(c.chapter_code) ? 'JAM' : c.class, o: c.order })));
   meta.syl = Object.assign({}, meta.syl); more.forEach(c => { if (!meta.syl[c.chapter_code]) meta.syl[c.chapter_code] = (D.topics[c.chapter_code] || []).map((t, k) => [k + 1, t.topic, t.topic_code]); });
   meta.chapters.forEach(c => chapters.set(c.c, c));
   if (C.mode() === 'full') await C.fill(qs);   /* the admin has the whole bank already: everything is filled in at once, as before */
   BANKQ = qs;
   /* the Question Bank engine (Own DPP Maker, PDF / Word / PowerPoint) uses the same light questions */
   window.__BANK = { chapters: meta.chapters, syl: meta.syl, qs: qs.filter(q => TE_EXAMS[q.e]) };
-  window.__BANK.extra = qs.filter(q => q.e === 'CBSE' || q.e === 'ISC' || q.e === 'CUET' || q.e === 'JAM');   /* board-paper questions: not in the engine's own lists, but exports (PDF, Word, PowerPoint) must find them */
+  window.__BANK.extra = qs.filter(q => q.e === 'CBSE' || q.e === 'ISC' || q.e === 'CUET' || q.e === 'JAM' || q.e === 'NET' || q.e === 'GATE');   /* board-paper questions: not in the engine's own lists, but exports (PDF, Word, PowerPoint) must find them */
   return { qs, byId, chapters };
 })().catch(e => { BANKP = null; throw e; }));
 /* PDF / Word / PowerPoint exports are made by the Question Bank engine: it is loaded here, in the background, the first time a download is asked for */

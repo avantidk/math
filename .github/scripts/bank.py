@@ -11,7 +11,7 @@ A work folder has the names the other scripts use; in bank/ the same files are:
     qb/data/fig/<chapter>.json      -> fig/<chapter>.json
     index/pyq.json                  -> index.json
     must.json, bank-meta.json       -> meta/must-solve.json, meta/bank-meta.json
-    qb/data/<chapters|topics|examdates>.json, qb/data/jam/<...>.json -> meta/<...>.json, meta/jam-<...>.json
+    qb/data/<chapters|topics|examdates>.json, qb/data/jam/<...>.json, qb/data/pg/<...>.json -> meta/<...>.json, meta/jam-<...>.json, meta/pg-<...>.json
 The whole files qb/data/pyq.json and qb/data/figures.json are not kept (they would be a second copy of everything): pull puts them together again.
 boot.js (OPEN, openPath) uses the same table: change both together.
 
@@ -20,7 +20,7 @@ import glob, json, os, re, sys
 
 BANK = 'bank'
 META = {'must.json': 'must-solve', 'bank-meta.json': 'bank-meta', 'qb/data/chapters.json': 'chapters', 'qb/data/topics.json': 'topics', 'qb/data/examdates.json': 'examdates',
-        'qb/data/jam/chapters.json': 'jam-chapters', 'qb/data/jam/topics.json': 'jam-topics'}
+        'qb/data/jam/chapters.json': 'jam-chapters', 'qb/data/jam/topics.json': 'jam-topics', 'qb/data/pg/chapters.json': 'pg-chapters', 'qb/data/pg/topics.json': 'pg-topics'}
 DROP = ('source_url', 'attention')   # working notes, not part of a question
 
 

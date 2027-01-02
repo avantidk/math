@@ -270,5 +270,526 @@
     "subs": []
    }
   ]
+ },
+ "csir-net": {
+  "kicker": "JRF, LECTURESHIP AND PH.D.",
+  "title": "CSIR-NET Mathematical Sciences (704)",
+  "intro": "CSIR-NET Mathematical Sciences at a glance. One paper of 120 questions in three hours, of which you answer 60 for 200 marks. It decides JRF, Assistant Professor and Ph.D. admission.",
+  "sections": [
+   {
+    "h": "Exam Overview & Basic Facts",
+    "blocks": [
+     {
+      "table": [
+       [
+        "Particular",
+        "Details"
+       ],
+       [
+        "Full name",
+        "Joint CSIR-UGC National Eligibility Test"
+       ],
+       [
+        "Conducted by",
+        "National Testing Agency (NTA)"
+       ],
+       [
+        "Good for",
+        "Junior Research Fellowship (JRF), Assistant Professor, admission to Ph.D."
+       ],
+       [
+        "Subjects",
+        "Five: Mathematical Sciences (704), Physical, Chemical, Life and Earth Sciences"
+       ],
+       [
+        "Mode and language",
+        "Computer-based, in English and Hindi"
+       ],
+       [
+        "Time and marks",
+        "3 hours, 120 questions, answer 60, 200 marks"
+       ],
+       [
+        "How often",
+        "Twice a year: the June and the December cycle"
+       ],
+       [
+        "Calculator",
+        "Not allowed"
+       ],
+       [
+        "Official website",
+        "csirnet.nta.nic.in"
+       ]
+      ]
+     }
+    ],
+    "subs": []
+   },
+   {
+    "h": "Who Can Appear & Application Fee",
+    "blocks": [
+     {
+      "table": [
+       [
+        "Point",
+        "Rule"
+       ],
+       [
+        "Degree",
+        "Master’s or equivalent, finished or in its final year. A four-year bachelor’s degree with 75% marks also counts, but only for JRF and Ph.D."
+       ],
+       [
+        "Marks in the degree",
+        "55% for General and EWS; 50% for OBC-NCL, SC, ST, PwD and third gender"
+       ],
+       [
+        "Age limit for JRF",
+        "30 years on the first day of the month of the exam; up to 5 years more for OBC-NCL, SC, ST, PwD, women and third gender"
+       ],
+       [
+        "Age limit for Assistant Professor and Ph.D.",
+        "None"
+       ]
+      ]
+     }
+    ],
+    "subs": [
+     {
+      "h": "Application fee of December 2026",
+      "blocks": [
+       {
+        "table": [
+         [
+          "Category",
+          "Fee"
+         ],
+         [
+          "General",
+          "Rs. 1,150"
+         ],
+         [
+          "EWS, OBC-NCL",
+          "Rs. 600"
+         ],
+         [
+          "SC, ST, PwD, third gender",
+          "Rs. 325"
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "h": "Paper Pattern & Marking",
+    "blocks": [
+     {
+      "table": [
+       [
+        "Part",
+        "Questions",
+        "Answer",
+        "Type",
+        "Correct",
+        "Wrong"
+       ],
+       [
+        "A, Q.1 to Q.20: General Aptitude",
+        "20",
+        "any 15",
+        "One correct option",
+        "+2",
+        "−0.5"
+       ],
+       [
+        "B, Q.21 to Q.60: Mathematics",
+        "40",
+        "any 25",
+        "One correct option",
+        "+3",
+        "−0.75"
+       ],
+       [
+        "C, Q.61 to Q.120: Mathematics",
+        "60",
+        "any 20",
+        "One or more correct",
+        "+4.75",
+        "0, no partial marks"
+       ]
+      ]
+     },
+     {
+      "p": "In Part C you get the marks only when you mark every correct option and no wrong one. Part C has 95 of the 200 marks."
+     }
+    ],
+    "subs": []
+   },
+   {
+    "h": "Cutoffs (Mathematical Sciences, percent)",
+    "blocks": [
+     {
+      "table": [
+       [
+        "JRF",
+        "General",
+        "EWS",
+        "OBC-NCL",
+        "SC",
+        "ST"
+       ],
+       [
+        "June 2026",
+        "43.000",
+        "37.625",
+        "37.500",
+        "30.250",
+        "27.375"
+       ],
+       [
+        "December 2025",
+        "42.000",
+        "36.500",
+        "36.250",
+        "29.500",
+        "26.375"
+       ]
+      ]
+     },
+     {
+      "table": [
+       [
+        "June 2026",
+        "General",
+        "EWS",
+        "OBC-NCL",
+        "SC",
+        "ST"
+       ],
+       [
+        "Assistant Professor",
+        "38.700",
+        "33.863",
+        "33.750",
+        "27.225",
+        "25.000"
+       ]
+      ]
+     },
+     {
+      "p": "43% means 86 of 200 marks. These figures are as reported after each result: check them on the official website."
+     }
+    ],
+    "subs": []
+   },
+   {
+    "h": "What the Result Is Good For",
+    "blocks": [
+     {
+      "table": [
+       [
+        "You qualify for",
+        "What you can do"
+       ],
+       [
+        "JRF",
+        "Fellowship for a Ph.D., Assistant Professor, and admission to a Ph.D."
+       ],
+       [
+        "Assistant Professor",
+        "Apply for these posts (the certificate has no end date) and for a Ph.D."
+       ],
+       [
+        "Ph.D. only",
+        "Apply for a Ph.D. within one year; no fellowship, no Assistant Professor"
+       ]
+      ]
+     }
+    ],
+    "subs": []
+   },
+   {
+    "h": "How to Prepare",
+    "blocks": [
+     {
+      "table": [
+       [
+        "Step",
+        "What to do"
+       ],
+       [
+        "First",
+        "Linear algebra and real analysis: they are asked most in Parts B and C"
+       ],
+       [
+        "Next",
+        "Complex analysis, algebra, topology, ordinary and partial differential equations"
+       ],
+       [
+        "Then choose",
+        "Either the applied chapters (numerical analysis, integral equations, calculus of variations, mechanics) or statistics: you do not need both"
+       ],
+       [
+        "General Aptitude",
+        "Twenty minutes a day: 30 easy marks"
+       ],
+       [
+        "Last six weeks",
+        "One full past paper every three days, in three hours"
+       ]
+      ]
+     }
+    ],
+    "subs": []
+   }
+  ]
+ },
+ "gate": {
+  "kicker": "M.TECH., PH.D. AND PSU JOBS",
+  "title": "GATE Mathematics (MA)",
+  "intro": "GATE Mathematics (MA) at a glance. One paper of 65 questions and 100 marks in three hours: 15 marks of General Aptitude and 85 marks of Mathematics.",
+  "sections": [
+   {
+    "h": "Exam Overview & Basic Facts",
+    "blocks": [
+     {
+      "table": [
+       [
+        "Particular",
+        "Details"
+       ],
+       [
+        "Full name",
+        "Graduate Aptitude Test in Engineering"
+       ],
+       [
+        "Conducted by",
+        "One of seven IITs or IISc each year: IIT Madras for GATE 2027"
+       ],
+       [
+        "Good for",
+        "M.Tech. and Ph.D. admission, some fellowships, jobs in public companies"
+       ],
+       [
+        "Mode and language",
+        "Computer-based, in English"
+       ],
+       [
+        "Time and marks",
+        "3 hours, 65 questions, 100 marks"
+       ],
+       [
+        "How often",
+        "Once a year, in February"
+       ],
+       [
+        "Score is valid for",
+        "Three years"
+       ],
+       [
+        "Calculator",
+        "On the screen; none of your own"
+       ],
+       [
+        "Official website",
+        "gate2027.iitm.ac.in"
+       ]
+      ]
+     }
+    ],
+    "subs": []
+   },
+   {
+    "h": "Who Can Appear & Application Fee",
+    "blocks": [
+     {
+      "table": [
+       [
+        "Point",
+        "Rule"
+       ],
+       [
+        "Degree",
+        "In the third or a higher year of a bachelor’s degree, or already graduated"
+       ],
+       [
+        "Age limit",
+        "None"
+       ],
+       [
+        "Number of attempts",
+        "No limit"
+       ]
+      ]
+     }
+    ],
+    "subs": [
+     {
+      "h": "Application fee of GATE 2027, for each paper",
+      "blocks": [
+       {
+        "table": [
+         [
+          "Category",
+          "In time",
+          "Late"
+         ],
+         [
+          "Women, SC, ST, PwD",
+          "Rs. 1,000",
+          "Rs. 1,500"
+         ],
+         [
+          "All others",
+          "Rs. 2,000",
+          "Rs. 2,500"
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "h": "Paper Pattern & Marking",
+    "blocks": [
+     {
+      "table": [
+       [
+        "Part",
+        "Questions",
+        "Marks each",
+        "Wrong answer in an MCQ"
+       ],
+       [
+        "General Aptitude, Q.1 to Q.5",
+        "5",
+        "1",
+        "−1/3"
+       ],
+       [
+        "General Aptitude, Q.6 to Q.10",
+        "5",
+        "2",
+        "−2/3"
+       ],
+       [
+        "Mathematics, Q.11 to Q.35",
+        "25",
+        "1",
+        "−1/3"
+       ],
+       [
+        "Mathematics, Q.36 to Q.65",
+        "30",
+        "2",
+        "−2/3"
+       ]
+      ]
+     },
+     {
+      "p": "Questions with one or more correct options (MSQ) and numerical answers (NAT) have no negative marks and no partial marks. Never leave them empty."
+     }
+    ],
+    "subs": []
+   },
+   {
+    "h": "Qualifying Marks (Mathematics, out of 100)",
+    "blocks": [
+     {
+      "table": [
+       [
+        "Year",
+        "General",
+        "OBC-NCL / EWS",
+        "SC / ST / PwD"
+       ],
+       [
+        "2026",
+        "34.7",
+        "31.2",
+        "23.1"
+       ],
+       [
+        "2025",
+        "25.0",
+        "22.5",
+        "16.6"
+       ]
+      ]
+     },
+     {
+      "p": "These are the marks needed to qualify, as reported after each result. Good institutes ask for much more."
+     }
+    ],
+    "subs": []
+   },
+   {
+    "h": "What the Score Is Good For",
+    "blocks": [
+     {
+      "table": [
+       [
+        "Where",
+        "How it is used"
+       ],
+       [
+        "IITs, IISc and NITs",
+        "M.Tech. in fields open to mathematics graduates, such as computing and data science, and Ph.D. admission"
+       ],
+       [
+        "Ph.D. in Mathematics",
+        "Many institutes call candidates with a valid GATE score to an interview"
+       ],
+       [
+        "Public companies and research bodies",
+        "Some call candidates by GATE score: read each advertisement, because few posts are for Mathematics"
+       ]
+      ]
+     }
+    ],
+    "subs": []
+   },
+   {
+    "h": "Step-by-Step Timeline & Study Plan",
+    "blocks": [
+     {
+      "table": [
+       [
+        "When",
+        "What to do"
+       ],
+       [
+        "Until mid January",
+        "Finish linear algebra, real and complex analysis, algebra, functional analysis and differential equations"
+       ],
+       [
+        "From mid January",
+        "One full paper every two or three days, in three hours; then learn from each mistake"
+       ],
+       [
+        "General Aptitude",
+        "15 marks: practise a little every day"
+       ],
+       [
+        "21 February 2027",
+        "Exam, forenoon: carry the admit card and the original photo ID"
+       ],
+       [
+        "19 March 2027",
+        "Result"
+       ],
+       [
+        "March onwards",
+        "Apply to each institute; M.Tech. offers come through the common portal COAP"
+       ]
+      ]
+     }
+    ],
+    "subs": []
+   }
+  ]
  }
 }

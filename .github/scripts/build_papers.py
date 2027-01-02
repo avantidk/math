@@ -30,6 +30,8 @@ EXAMS = {
     'AIEEE': ('aieee', 'AIEEE', 'AIEEE', 'aieee', 'aieee', 75, True),
     'IIT': ('iit-jee', 'IIT-JEE', 'IIT', 'iit-jee', 'iit-jee', 65, True),
     'IIT JAM': ('iit-jam', 'IIT JAM', 'IIT JAM', 'iit-jam', 'iit-jam', 180, False),
+    'CSIR-NET': ('csir-net', 'CSIR-NET', 'CSIR-NET', 'csir-net', 'csir-net', 180, False),
+    'GATE': ('gate', 'GATE', 'GATE', 'gate', 'gate', 180, False),
 }
 
 
@@ -51,8 +53,9 @@ def label_of(r, alone):
         return f'{k} {y}', f'{k} {y} ({d[1]} {MON[d[2]]} {y})', f'{y}-nda-' + k.replace(' & ', '-and-')
     if e == 'JEE Advanced' or (e == 'IIT' and re.search(r'Paper|Screening|Mains', rest)):
         return f'{y} {rest}', f'{y} {rest}' + (f' ({d[1]} {MON[d[2]]} {y})' if d else ''), f'{y}-' + re.sub(r'\W+', '-', rest).lower()
+    if e == 'CSIR-NET': c = r['session']; return c, f'{c} ({d[1]} {MON[d[2]]} {y}{", " + rest if rest else ""})', c.lower().replace(' ', '-')   # named by its cycle: "June 2026"
     if e == 'ISC': return p, p, p.lower().replace(' ', '-')   # "2025", "2025 Improvement"
-    if alone and e in ('IIT', 'AIEEE', 'KCET', 'IAT', 'IIT JAM'):
+    if alone and e in ('IIT', 'AIEEE', 'KCET', 'IAT', 'IIT JAM', 'GATE'):
         return y, y + (f' ({d[1]} {MON[d[2]]} {y})' if d else ''), y
     return f'{d[1]} {d[2]} {y}' + (f' {rest}' if rest else ''), f'{d[1]} {MON[d[2]]} {y}' + (f' {rest}' if rest else ''), re.sub(r'\W+', '-', f'{y}-{d[1]}-{MON[d[2]]} {rest}'.strip()).lower()
 
@@ -67,7 +70,7 @@ def paper_order(rs):
 
 def rule_of(r, sch):
     s = (sch.get('sections') or {}).get(str(r.get('section') or '')); t = sch.get('types') or {}
-    return s or t.get(r['type']) or t.get('MCQ') or next(iter(t.values()))
+    return (sch.get('sections') or {}).get(f"{r.get('section')}:{r['type']}") or s or t.get(r['type']) or t.get('MCQ') or next(iter(t.values()))
 
 
 def max_marks(rs, sch):
@@ -248,7 +251,7 @@ def sheet(p, slug_of):
     t = time_text(p); note = str(rs[0].get('paper_note') or '')
     if not note and p['sch'] and not (heads and all(notes.get(s) for s in secs)): note = marking_line(rs, p['sch'])
     if ex == 'CBSE': note = '38 questions in five sections. All questions are compulsory; where a question has an OR, answer only one of the two. There is no negative marking.'
-    facts = [('Time', t + (' (Maths part)' if part and t else '')), ('Maximum marks', num(p['max']) if p['max'] else ''), ('Questions', str(p['n']) + (f" (answer {50 if p['y'] >= 2025 else 40})" if ex == 'CUET-UG' else ' (answer 18)' if ex == 'ISC' else ' (answer 25)' if ex == 'JEE Main' and p['n'] == 30 and 2021 <= p['y'] <= 2024 else ''))]
+    facts = [('Time', t + (' (Maths part)' if part and t else '')), ('Maximum marks', num(p['max']) if p['max'] else ''), ('Questions', str(p['n']) + (f" (answer {50 if p['y'] >= 2025 else 40})" if ex == 'CUET-UG' else ' (answer 60)' if ex == 'CSIR-NET' else ' (answer 18)' if ex == 'ISC' else ' (answer 25)' if ex == 'JEE Main' and p['n'] == 30 and 2021 <= p['y'] <= 2024 else ''))]
     # the same head as the dashboard's exported papers (owner's order, 26 Dec 2026, v1221): logos, "JEE Main 2026" over "6 April 2026 · Shift 1", Mathematics
     small = re.sub(r'^\((.*)\)$', r'\1', re.sub(rf'^{p["y"]}\b,?\s*', '', p['long']).strip()); small = re.sub(r'(\d{4}) (Shift|\()', r'\1 · \2', small)
     small = re.sub(r'^(\d(?: & \d)?) \d{4} · \((.*)\)$', r'NDA \1 · \2', small) if ex == 'NDA' else small
@@ -262,7 +265,7 @@ def sheet(p, slug_of):
 
 
 def paper_page(p, allp, slug_of, free):
-    ex = p['exam']; d, name, stat, sl, logo, mins, part = EXAMS[ex]; same = [x for x in allp if x['exam'] == ex]; i = same.index(p); jam = ex == 'IIT JAM'
+    ex = p['exam']; d, name, stat, sl, logo, mins, part = EXAMS[ex]; same = [x for x in allp if x['exam'] == ex]; i = same.index(p); jam = ex in B.PGS.EXAMS
     M = 'Mathematics' if jam else 'Maths'; nq = p['n']
     title = B.pick_title(f'{p["head"]} {M} Question Paper & Answer Key', f'{p["head"]} {M} Paper with Answer Key', f'{p["head"]} {M} Paper & Answers', f'{p["head"]} {M} Question Paper', f'{p["head"]} {M} Paper')
     mk = f'{num(p["max"])} marks' if p['max'] else ''
@@ -321,7 +324,7 @@ def side(name, hub, say, rows, tops, latest, k):
 
 
 def exam_hub(ex, allp):
-    d, name, stat, sl, logo, mins, part = EXAMS[ex]; ps = [p for p in allp if p['exam'] == ex]; jam = ex == 'IIT JAM'; M = 'Mathematics' if jam else 'Maths'
+    d, name, stat, sl, logo, mins, part = EXAMS[ex]; ps = [p for p in allp if p['exam'] == ex]; jam = ex in B.PGS.EXAMS; M = 'Mathematics' if jam else 'Maths'
     y1, y0 = ps[0]['y'], ps[-1]['y']; yr = str(y1) if y0 == y1 else f'{y0}–{y1}'; tot = sum(len(p['rs']) for p in ps)
     title = B.pick_title(f'{name} {M} Question Papers {yr} with Answer Key', f'{name} {M} Question Papers {yr}', f'{name} {M} Question Papers')
     desc = B.compose(f'{name} {M} question papers of {yr.replace("–", " to ")}: {f"{len(ps)} papers, {tot:,} questions, each" if len(ps) > 1 else f"the whole paper, {tot:,} questions and parts,"} on one page with its answer key.', 'Read online, download the PDF or take a timed test.', 'Free, no login needed.')

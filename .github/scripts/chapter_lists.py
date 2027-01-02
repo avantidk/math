@@ -19,7 +19,7 @@ def newest_first(rs):   # newest paper first, a paper in its own order
 
 
 def exam_lists(man, grp):
-    rs = [r for f in sorted(os.listdir('bank/pyq')) if re.fullmatch(r'(\d+M|JAM)\d+\.json', f) for r in json.load(open('bank/pyq/' + f, encoding='utf-8'))]
+    rs = [r for f in sorted(os.listdir('bank/pyq')) if re.fullmatch(r'(\d+M\d+|JAM\d+|PG\d+|PGA)\.json', f) for r in json.load(open('bank/pyq/' + f, encoding='utf-8'))]
     os.makedirs('exams/list', exist_ok=True); total = 0
     for e in B.Q_EXAMS:
         mine = [r for r in rs if EX[r['exam']] == B.rslug(e)]; newest_first(mine); book = B.book(e[0])['chapters']; tops, rows, rp = [], [], {}

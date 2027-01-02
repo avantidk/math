@@ -16,6 +16,22 @@
 "key": "NDA-2026-13-Sep-2026-NDA-II-2bb2e5"
 },
 {
+"ex": "CSIR-NET",
+"e": "CSIR-NET",
+"dir": "csir-net",
+"p": "17 Jul 2026 Shift 2",
+"y": 2026,
+"path": "exams/csir-net/maths-pyps/csir-net-june-2026",
+"old": "june-2026",
+"head": "CSIR-NET June 2026",
+"n": 120,
+"q": 120,
+"L1": 20,
+"L2": 76,
+"L3": 24,
+"key": "NET-2026-17-Jul-2026-Shift-2-78cac7"
+},
+{
 "ex": "ISC",
 "e": "ISC",
 "dir": "isc",
@@ -670,6 +686,22 @@
 "L2": 26,
 "L3": 14,
 "key": "JAM-2026-15-Feb-2026-Forenoon-2333dd"
+},
+{
+"ex": "GATE",
+"e": "GATE",
+"dir": "gate",
+"p": "7 Feb 2026",
+"y": 2026,
+"path": "exams/gate/maths-pyps/gate-2026",
+"old": "2026",
+"head": "GATE 2026",
+"n": 65,
+"q": 65,
+"L1": 15,
+"L2": 42,
+"L3": 8,
+"key": "GATE-2026-7-Feb-2026-39aae5"
 },
 {
 "ex": "JEE Main",

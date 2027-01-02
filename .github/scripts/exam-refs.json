@@ -4011,6 +4011,733 @@
 ]
 ]
 }
+],
+"net": [
+{
+"c": "PG1",
+"n": "Calculus of Several Variables and Vector Calculus",
+"t": [
+[
+"Limits, Continuity and Partial Derivatives"
+],
+[
+"Directional Derivatives and Differentiability"
+],
+[
+"Maxima, Minima and Lagrange Multipliers"
+],
+[
+"Inverse and Implicit Function Theorems"
+]
+]
+},
+{
+"c": "PG2",
+"n": "Real Analysis",
+"t": [
+[
+"Sets, Countability and the Real Line"
+],
+[
+"Sequences, limsup and liminf"
+],
+[
+"Series of Real Numbers"
+],
+[
+"Limits, Continuity and Uniform Continuity"
+],
+[
+"Differentiation and Mean Value Theorems"
+],
+[
+"Riemann and Improper Integrals"
+],
+[
+"Monotone Functions and Bounded Variation"
+],
+[
+"Sequences and Series of Functions, Uniform Convergence"
+],
+[
+"Power Series"
+],
+[
+"Metric Spaces: Completeness, Compactness and Connectedness"
+]
+]
+},
+{
+"c": "PG3",
+"n": "Measure Theory and Functional Analysis",
+"t": [
+[
+"Lebesgue Measure and Measurable Functions"
+],
+[
+"Lebesgue Integral and Convergence Theorems"
+],
+[
+"Normed Linear Spaces and Banach Spaces"
+]
+]
+},
+{
+"c": "PG4",
+"n": "Linear Algebra",
+"t": [
+[
+"Vector Spaces, Subspaces and Dimension"
+],
+[
+"Linear Transformations, Rank and Nullity"
+],
+[
+"Matrix Representation and Change of Basis"
+],
+[
+"Systems of Linear Equations, Rank and Determinant"
+],
+[
+"Eigenvalues, Eigenvectors and Cayley-Hamilton Theorem"
+],
+[
+"Minimal Polynomial and Diagonalisation"
+],
+[
+"Jordan and Triangular Forms"
+],
+[
+"Inner Product Spaces and Orthonormal Bases"
+],
+[
+"Hermitian, Unitary and Normal Matrices"
+],
+[
+"Quadratic and Bilinear Forms"
+]
+]
+},
+{
+"c": "PG5",
+"n": "Complex Analysis",
+"t": [
+[
+"Complex Numbers, Analytic Functions and Cauchy-Riemann Equations"
+],
+[
+"Contour Integrals, Cauchy's Theorem and Integral Formula"
+],
+[
+"Liouville, Maximum Modulus and Schwarz Lemma"
+],
+[
+"Power Series, Taylor and Laurent Series"
+],
+[
+"Zeros, Singularities and Residues"
+],
+[
+"Argument Principle and Rouche's Theorem"
+],
+[
+"Conformal Maps and Mobius Transformations"
+]
+]
+},
+{
+"c": "PG6",
+"n": "Algebra",
+"t": [
+[
+"Combinatorics"
+],
+[
+"Number Theory: Congruences, Euler and Chinese Remainder Theorem"
+],
+[
+"Groups, Subgroups and Cyclic Groups"
+],
+[
+"Normal Subgroups, Homomorphisms and Automorphisms"
+],
+[
+"Permutation Groups and Group Actions"
+],
+[
+"Sylow Theorems"
+],
+[
+"Rings, Ideals and Homomorphisms"
+],
+[
+"UFD, PID and Euclidean Domains"
+],
+[
+"Polynomial Rings and Irreducibility"
+],
+[
+"Fields, Finite Fields and Extensions"
+],
+[
+"Galois Theory"
+]
+]
+},
+{
+"c": "PG7",
+"n": "Topology",
+"t": [
+[
+"Topologies, Bases and Subspaces"
+],
+[
+"Closed Sets, Closure and Dense Sets"
+],
+[
+"Product, Quotient and Metric Topology"
+],
+[
+"Connectedness and Compactness"
+],
+[
+"Countability and Separation Axioms"
+],
+[
+"Continuous, Open and Closed Maps"
+]
+]
+},
+{
+"c": "PG8",
+"n": "Ordinary Differential Equations",
+"t": [
+[
+"First Order Equations, Existence and Uniqueness"
+],
+[
+"Higher Order Linear Equations"
+],
+[
+"Variation of Parameters"
+],
+[
+"Systems of Linear Equations and Stability"
+],
+[
+"Sturm-Liouville Problems and Green's Function"
+]
+]
+},
+{
+"c": "PG9",
+"n": "Partial Differential Equations",
+"t": [
+[
+"First Order Equations: Lagrange and Charpit Methods"
+],
+[
+"Cauchy Problem and Characteristics"
+],
+[
+"Classification of Second Order Equations"
+],
+[
+"Higher Order Equations with Constant Coefficients"
+],
+[
+"Laplace Equation"
+],
+[
+"Heat Equation"
+],
+[
+"Wave Equation"
+]
+]
+},
+{
+"c": "PG10",
+"n": "Numerical Analysis",
+"t": [
+[
+"Roots of Equations: Newton-Raphson and Fixed Point Iteration"
+],
+[
+"Linear Systems: Elimination, Jacobi and Gauss-Seidel"
+],
+[
+"Interpolation and Finite Differences"
+],
+[
+"Numerical Differentiation and Integration"
+],
+[
+"Initial Value Problems: Euler and Runge-Kutta Methods"
+]
+]
+},
+{
+"c": "PG11",
+"n": "Calculus of Variations",
+"t": [
+[
+"Euler-Lagrange Equation"
+],
+[
+"Isoperimetric and Boundary Value Problems"
+]
+]
+},
+{
+"c": "PG12",
+"n": "Linear Integral Equations",
+"t": [
+[
+"Volterra Equations and Initial Value Problems"
+],
+[
+"Fredholm Equations with Separable Kernels"
+],
+[
+"Eigenvalues and Resolvent Kernel"
+]
+]
+},
+{
+"c": "PG13",
+"n": "Classical Mechanics",
+"t": [
+[
+"Generalised Coordinates and Constraints"
+],
+[
+"Lagrange's and Hamilton's Equations"
+],
+[
+"Rigid Body Motion and Small Oscillations"
+]
+]
+},
+{
+"c": "PG14",
+"n": "Probability and Stochastic Processes",
+"t": [
+[
+"Probability Spaces, Fields and Independence"
+],
+[
+"Random Variables and Distributions"
+],
+[
+"Joint and Conditional Distributions, Expectation"
+],
+[
+"Modes of Convergence and Limit Theorems"
+],
+[
+"Markov Chains"
+],
+[
+"Poisson and Birth-Death Processes"
+]
+]
+},
+{
+"c": "PG15",
+"n": "Statistics",
+"t": [
+[
+"Sufficiency and Unbiased Estimation"
+],
+[
+"Method of Moments and Maximum Likelihood"
+],
+[
+"Tests of Hypotheses"
+],
+[
+"Non-Parametric Tests and Order Statistics"
+],
+[
+"Linear Models and Regression"
+],
+[
+"Analysis of Variance and Design of Experiments"
+],
+[
+"Multivariate Normal and Wishart Distributions"
+],
+[
+"Principal Components, Classification and Correlation"
+],
+[
+"Sampling Methods"
+],
+[
+"Hazard Functions and Reliability"
+],
+[
+"Logistic Regression"
+]
+]
+},
+{
+"c": "PG16",
+"n": "Linear Programming and Queueing",
+"t": [
+[
+"Feasible Region, Vertices and Graphical Method"
+],
+[
+"Simplex Method"
+],
+[
+"Duality"
+],
+[
+"Queueing Models: M/M/1 and M/M/c"
+]
+]
+},
+{
+"c": "PGA",
+"n": "General Aptitude",
+"t": [
+[
+"Arithmetic and Algebra"
+],
+[
+"Data Interpretation"
+],
+[
+"Reasoning and Series"
+],
+[
+"Geometry and Spatial Reasoning"
+],
+[
+"General Science"
+],
+[
+"Verbal Ability"
+]
+]
+}
+],
+"gate": [
+{
+"c": "PG1",
+"n": "Calculus of Several Variables and Vector Calculus",
+"t": [
+[
+"Limits, Continuity and Partial Derivatives"
+],
+[
+"Directional Derivatives and Differentiability"
+],
+[
+"Maxima, Minima and Lagrange Multipliers"
+],
+[
+"Double and Triple Integrals"
+],
+[
+"Gradient, Divergence and Curl"
+],
+[
+"Line and Surface Integrals: Green, Stokes and Gauss"
+],
+[
+"Inverse and Implicit Function Theorems"
+]
+]
+},
+{
+"c": "PG2",
+"n": "Real Analysis",
+"t": [
+[
+"Sequences and Series of Functions, Uniform Convergence"
+],
+[
+"Power Series"
+],
+[
+"Metric Spaces: Completeness, Compactness and Connectedness"
+],
+[
+"Arzela-Ascoli and Weierstrass Theorems"
+],
+[
+"Contraction Mapping Principle"
+]
+]
+},
+{
+"c": "PG3",
+"n": "Measure Theory and Functional Analysis",
+"t": [
+[
+"Lebesgue Measure and Measurable Functions"
+],
+[
+"Lebesgue Integral and Convergence Theorems"
+],
+[
+"Normed Linear Spaces and Banach Spaces"
+],
+[
+"Bounded Linear Operators"
+],
+[
+"Hahn-Banach, Open Mapping and Closed Graph Theorems"
+],
+[
+"Inner Product Spaces and Hilbert Spaces"
+],
+[
+"Riesz Representation and Compact Self-Adjoint Operators"
+]
+]
+},
+{
+"c": "PG4",
+"n": "Linear Algebra",
+"t": [
+[
+"Vector Spaces, Subspaces and Dimension"
+],
+[
+"Linear Transformations, Rank and Nullity"
+],
+[
+"Matrix Representation and Change of Basis"
+],
+[
+"Systems of Linear Equations, Rank and Determinant"
+],
+[
+"Eigenvalues, Eigenvectors and Cayley-Hamilton Theorem"
+],
+[
+"Minimal Polynomial and Diagonalisation"
+],
+[
+"Jordan and Triangular Forms"
+],
+[
+"Inner Product Spaces and Orthonormal Bases"
+],
+[
+"Hermitian, Unitary and Normal Matrices"
+],
+[
+"Quadratic and Bilinear Forms"
+]
+]
+},
+{
+"c": "PG5",
+"n": "Complex Analysis",
+"t": [
+[
+"Complex Numbers, Analytic Functions and Cauchy-Riemann Equations"
+],
+[
+"Contour Integrals, Cauchy's Theorem and Integral Formula"
+],
+[
+"Liouville, Maximum Modulus and Schwarz Lemma"
+],
+[
+"Power Series, Taylor and Laurent Series"
+],
+[
+"Zeros, Singularities and Residues"
+],
+[
+"Argument Principle and Rouche's Theorem"
+],
+[
+"Conformal Maps and Mobius Transformations"
+]
+]
+},
+{
+"c": "PG6",
+"n": "Algebra",
+"t": [
+[
+"Groups, Subgroups and Cyclic Groups"
+],
+[
+"Normal Subgroups, Homomorphisms and Automorphisms"
+],
+[
+"Permutation Groups and Group Actions"
+],
+[
+"Sylow Theorems"
+],
+[
+"Rings, Ideals and Homomorphisms"
+],
+[
+"UFD, PID and Euclidean Domains"
+],
+[
+"Polynomial Rings and Irreducibility"
+],
+[
+"Fields, Finite Fields and Extensions"
+]
+]
+},
+{
+"c": "PG7",
+"n": "Topology",
+"t": [
+[
+"Topologies, Bases and Subspaces"
+],
+[
+"Closed Sets, Closure and Dense Sets"
+],
+[
+"Product, Quotient and Metric Topology"
+],
+[
+"Connectedness and Compactness"
+],
+[
+"Countability and Separation Axioms"
+],
+[
+"Continuous, Open and Closed Maps"
+]
+]
+},
+{
+"c": "PG8",
+"n": "Ordinary Differential Equations",
+"t": [
+[
+"First Order Equations, Existence and Uniqueness"
+],
+[
+"Higher Order Linear Equations"
+],
+[
+"Variation of Parameters"
+],
+[
+"Systems of Linear Equations and Stability"
+],
+[
+"Sturm-Liouville Problems and Green's Function"
+],
+[
+"Laplace Transforms"
+],
+[
+"Power Series Solutions, Legendre and Bessel Functions"
+]
+]
+},
+{
+"c": "PG9",
+"n": "Partial Differential Equations",
+"t": [
+[
+"First Order Equations: Lagrange and Charpit Methods"
+],
+[
+"Cauchy Problem and Characteristics"
+],
+[
+"Classification of Second Order Equations"
+],
+[
+"Higher Order Equations with Constant Coefficients"
+],
+[
+"Laplace Equation"
+],
+[
+"Heat Equation"
+],
+[
+"Wave Equation"
+],
+[
+"Laplace and Fourier Transform Methods"
+]
+]
+},
+{
+"c": "PG10",
+"n": "Numerical Analysis",
+"t": [
+[
+"Roots of Equations: Newton-Raphson and Fixed Point Iteration"
+],
+[
+"Linear Systems: Elimination, Jacobi and Gauss-Seidel"
+],
+[
+"Interpolation and Finite Differences"
+],
+[
+"Numerical Differentiation and Integration"
+],
+[
+"Initial Value Problems: Euler and Runge-Kutta Methods"
+]
+]
+},
+{
+"c": "PG16",
+"n": "Linear Programming and Queueing",
+"t": [
+[
+"Feasible Region, Vertices and Graphical Method"
+],
+[
+"Simplex Method"
+],
+[
+"Duality"
+],
+[
+"Transportation and Assignment Problems"
+]
+]
+},
+{
+"c": "PGA",
+"n": "General Aptitude",
+"t": [
+[
+"Arithmetic and Algebra"
+],
+[
+"Data Interpretation"
+],
+[
+"Reasoning and Series"
+],
+[
+"Geometry and Spatial Reasoning"
+],
+[
+"General Science"
+],
+[
+"Verbal Ability"
+]
+]
+}
 ]
 },
 "marking": {
@@ -4103,6 +4830,24 @@
 "100",
 "3 hours",
 "+1 or +2 by section",
+"−1/3 or −2/3 in MCQs only",
+"No, same as 2026"
+],
+[
+"CSIR-NET (704)",
+"120, answer 60",
+"200",
+"3 hours",
+"By part, see below",
+"By part, see below",
+"No, same as 2026"
+],
+[
+"GATE (MA)",
+"65, all to be answered",
+"100",
+"3 hours",
+"+1 or +2 by question",
 "−1/3 or −2/3 in MCQs only",
 "No, same as 2026"
 ]
@@ -6749,6 +7494,91 @@
 [
 "IIT-JEE 2012",
 "408 marks (Paper 1: 210, Paper 2: 198)"
+]
+]
+],
+"net": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"A, Q.1 to Q.20: General Aptitude",
+"20, answer any 15",
+"MCQ",
+"+2",
+"−0.5"
+],
+[
+"B, Q.21 to Q.60: Mathematics",
+"40, answer any 25",
+"MCQ",
+"+3",
+"−0.75"
+],
+[
+"C, Q.61 to Q.120: Mathematics",
+"60, answer any 20",
+"one or more correct",
+"+4.75",
+"0, no partial marks"
+]
+]
+],
+"gate": [
+[
+"Section",
+"Questions",
+"Type",
+"Correct",
+"Wrong"
+],
+[
+[
+"General Aptitude, Q.1 to Q.5",
+"5",
+"MCQ",
+"+1",
+"−1/3"
+],
+[
+"General Aptitude, Q.6 to Q.10",
+"5",
+"MCQ",
+"+2",
+"−2/3"
+],
+[
+"Mathematics, Q.11 to Q.35",
+"25",
+"MCQ",
+"+1",
+"−1/3"
+],
+[
+"Mathematics, Q.11 to Q.35",
+"",
+"one or more correct, numerical",
+"+1",
+"0, no partial marks"
+],
+[
+"Mathematics, Q.36 to Q.65",
+"30",
+"MCQ",
+"+2",
+"−2/3"
+],
+[
+"Mathematics, Q.36 to Q.65",
+"",
+"one or more correct, numerical",
+"+2",
+"0, no partial marks"
 ]
 ]
 ]

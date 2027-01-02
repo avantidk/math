@@ -25,6 +25,8 @@ PAPERS = [
     ('isc', 'ISC Class 12', 'ISC-2026-2026-Improvement-908496', '2026 Improvement', 24),
     ('cuet-ug', 'CUET-UG', 'CUET-2026-14-May-2026-Shift-2-Slot-2-62ea55', '14 May 2026, Shift 2', 60),
     ('iit-jam', 'IIT JAM', 'JAM-2026-15-Feb-2026-Forenoon-2333dd', '15 Feb 2026, Forenoon', 180),
+    ('csir-net', 'CSIR-NET', 'NET-2026-17-Jul-2026-Shift-2-78cac7', 'June 2026', 180),
+    ('gate', 'GATE', 'GATE-2026-7-Feb-2026-39aae5', '7 Feb 2026', 180),
 ]
 SEC = {
     'jee-main': {'A': 'Section A · Multiple choice', 'B': 'Section B · Numerical value'},
@@ -34,6 +36,8 @@ SEC = {
     'isc': {'A': 'Section A · Compulsory', 'B': 'Section B · Vectors, 3D geometry, areas', 'C': 'Section C · Commerce mathematics'},
     'cuet-ug': {'A': 'Section A · Compulsory', 'B1': 'Section B1 · Mathematics', 'B2': 'Section B2 · Applied Mathematics'},
     'iit-jam': {'A1': 'Section A · MCQ, 1 mark each', 'A2': 'Section A · MCQ, 2 marks each', 'B': 'Section B · MSQ, 2 marks each', 'C1': 'Section C · Numerical, 1 mark each', 'C2': 'Section C · Numerical, 2 marks each'},
+    'csir-net': {'A': 'Part A · General Aptitude', 'B': 'Part B · One correct option', 'C': 'Part C · One or more correct'},
+    'gate': {'GA1': 'General Aptitude · 1 mark each', 'GA2': 'General Aptitude · 2 marks each', 'MA1': 'Mathematics · 1 mark each', 'MA2': 'Mathematics · 2 marks each'},
 }
 CHOICE = {'cuet-ug': ['B1', 'B2']}   # the student takes one of these sections
 
@@ -72,13 +76,13 @@ def main(work):
             m = re.match(r'(CBSE\d+(?:S\d+)?-Q\d+)B$', r['id'])
             if m and m.group(1) in by: by[m.group(1)]['alt'] = half(r); ss[-1]['alt'] = sol(r); assert qs[-1] is by[m.group(1)]; continue   # the OR half of a CBSE question
             o = half(r); s = str(r.get('section') or '') if names else ''
-            rule = (sch.get('sections') or {}).get(s) or sch['types'][o['t']]
+            rule = (sch.get('sections') or {}).get(f"{s}:{o['t']}") or (sch.get('sections') or {}).get(s) or sch['types'][o['t']]
             o['c'], o['w'] = rule['c'], 0 if slug == 'cbse' else rule.get('w', 0)
             for k in ('p', 'pp'):
                 if rule.get(k): o[k] = 1
             if s:
                 o['s'] = s
-                if s not in [x['k'] for x in secs]: secs.append({'k': s, 'name': names[s], 'note': '' if slug == 'isc' else r.get('section_note') or ''})   # the ISC notes speak of the written questions
+                if s not in [x['k'] for x in secs]: secs.append({'k': s, 'name': names[s], 'note': '' if slug == 'isc' else r.get('section_note') or '', **({'mx': rule['max']} if rule.get('max') else {})})   # mx: "answer any n" (CSIR-NET)   # the ISC notes speak of the written questions
             by[re.sub(r'A$', '', r['id'])] = o; qs.append(o); ss.append(sol(r))
         ch = CHOICE.get(slug, []); taken = [q for q in qs if q.get('s') not in ch[1:]]
         d = {'slug': slug, 'exam': exam, 'when': when, 'mins': mins, 'secs': secs, 'qs': qs}
@@ -88,7 +92,8 @@ def main(work):
         cnt = {}
         for r in rs: cc = SY.shown(r)[0]; cnt.setdefault(cc, [cc, SY.label(cc) if cc in SY.NAME else r['chapter'], 0])[2] += 1
         lv = [sum(1 for r in rs if r.get('difficulty') == k) for k in ('L1', 'L2', 'L3')]; assert sum(lv) == len(rs), slug
-        light.append({'slug': slug, 'exam': exam, 'when': when, 'mins': mins, 'n': len(taken), 'max': round(sum(q['c'] for q in taken), 2), 'lv': lv, 'ch': sorted(cnt.values(), key=lambda x: (-x[2], x[0]))})
+        mxs = {x['k']: x['mx'] for x in secs if x.get('mx')}; most = sum(q['c'] for q in taken if q.get('s') not in mxs) + sum(n * next(q['c'] for q in taken if q.get('s') == k) for k, n in mxs.items())
+        light.append({'slug': slug, 'exam': exam, 'when': when, 'mins': mins, 'n': len(taken), 'max': round(most, 2), 'lv': lv, 'ch': sorted(cnt.values(), key=lambda x: (-x[2], x[0]))})
         print(light[-1], os.path.getsize(f'free/{slug}.json'), os.path.getsize(f'free/{slug}-sol.json'))
     json.dump(light, open('.github/scripts/free-papers.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 

@@ -2,10 +2,29 @@
 """The facts of the public pages /syllabus and /marking-scheme (owner's order, 28 Dec 2026, v1274).
 
     python3 .github/scripts/exam_refs.py <syllabus.md> <marking-schemes.md>
+    python3 .github/scripts/exam_refs.py pg        (only CSIR-NET and GATE: their chapters are in pg_syllabus.py, their marking in PG_MK below)
 
 The two files are the owner's own skills "math-syllabus" (references/syllabus.md) and "math-marking-scheme" (references/marking-schemes.md): THEY are the master.
 When a syllabus or a pattern changes, change the skill, run this script and then build_seo.py. It writes .github/scripts/exam-refs.json (names only: no codes, no working remarks)."""
-import json, re, sys
+import json, os, re, sys
+
+HEAD = ['Section', 'Questions', 'Type', 'Correct', 'Wrong']
+PG_MK = {   # CSIR-NET: official information bulletin of December 2026; GATE: the GATE 2026 paper
+ 'net': (['CSIR-NET (704)', '120, answer 60', '200', '3 hours', 'By part, see below', 'By part, see below', 'No, same as 2026'],
+         [HEAD, [['A, Q.1 to Q.20: General Aptitude', '20, answer any 15', 'MCQ', '+2', '−0.5'], ['B, Q.21 to Q.60: Mathematics', '40, answer any 25', 'MCQ', '+3', '−0.75'],
+                 ['C, Q.61 to Q.120: Mathematics', '60, answer any 20', 'one or more correct', '+4.75', '0, no partial marks']]]),
+ 'gate': (['GATE (MA)', '65, all to be answered', '100', '3 hours', '+1 or +2 by question', '−1/3 or −2/3 in MCQs only', 'No, same as 2026'],
+          [HEAD, [['General Aptitude, Q.1 to Q.5', '5', 'MCQ', '+1', '−1/3'], ['General Aptitude, Q.6 to Q.10', '5', 'MCQ', '+2', '−2/3'],
+                  ['Mathematics, Q.11 to Q.35', '25', 'MCQ', '+1', '−1/3'], ['Mathematics, Q.11 to Q.35', '', 'one or more correct, numerical', '+1', '0, no partial marks'],
+                  ['Mathematics, Q.36 to Q.65', '30', 'MCQ', '+2', '−2/3'], ['Mathematics, Q.36 to Q.65', '', 'one or more correct, numerical', '+2', '0, no partial marks']]])}
+
+
+def pg(d):
+    import pg_syllabus as P
+    for k, e in (('net', 'CSIR-NET'), ('gate', 'GATE')):
+        d['syllabus'][k] = [{'c': c, 'n': v['name'], 't': [[t] for t in P.topics_of(e, c)]} for c, v in P.CH.items() if e in v['in']]
+        row, t = PG_MK[k]; d['marking'][k] = t; cur = d['marking']['current'][1]; cur[:] = [r for r in cur if r[0] != row[0]] + [row]
+    return d
 
 
 def cells(line): return [c.strip().replace('\\|', '|') for c in re.split(r'(?<!\\)\|', line.strip())[1:-1]]
@@ -65,6 +84,7 @@ def marking(path):
 
 
 if __name__ == '__main__':
-    d = {'syllabus': syllabus(sys.argv[1]), 'marking': marking(sys.argv[2])}
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    d = pg(json.load(open('.github/scripts/exam-refs.json', encoding='utf-8')) if sys.argv[1] == 'pg' else {'syllabus': syllabus(sys.argv[1]), 'marking': marking(sys.argv[2])})
     json.dump(d, open('.github/scripts/exam-refs.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     print({k: (len(v), sum(len(c['t']) for c in v)) for k, v in d['syllabus'].items()}); print({k: len(v) for k, v in d['marking']['years'].items()})

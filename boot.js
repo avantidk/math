@@ -33,7 +33,7 @@ function h(tag, props, ...kids) {
 }
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 window.AvantiUtil = Object.freeze({ h, esc });
-const BUILD = '1313';
+const BUILD = '1314';
 const RELEASED = '2 Jan 2027';   /* date of this release, shown in the footer */
 const SB_URL = 'https://usehxhvzhdbcmnmqaxoo.supabase.co';
 const SB_KEY = 'sb_publishable_QQ_N_B6kl416kbGMF0DQtw_9Jg58PoN';
@@ -90,9 +90,9 @@ async function clearCaches() {
 }
 /* The past papers: public files in bank/ (names as in .github/scripts/bank.py: change both together). The two whole files are put together
    from the chapter files; only the admin's Question Bank asks for them. */
-const OPEN = /^(pyq\/|sol\/|papers\/|index\/pyq\.json$|must\.json$|bank-meta\.json$|qb\/data\/(chapters|topics|examdates|pyq|figures)\.json$|qb\/data\/(jam|fig)\/)/;
+const OPEN = /^(pyq\/|sol\/|papers\/|index\/pyq\.json$|must\.json$|bank-meta\.json$|qb\/data\/(chapters|topics|examdates|pyq|figures)\.json$|qb\/data\/(jam|pg|fig)\/)/;
 const openPath = p => '/bank/' + (p === 'index/pyq.json' ? 'index.json' : p === 'must.json' ? 'meta/must-solve.json' : p === 'bank-meta.json' ? 'meta/bank-meta.json'
-  : p.replace(/^qb\/data\/fig\//, 'fig/').replace(/^qb\/data\/jam\//, 'meta/jam-').replace(/^qb\/data\//, 'meta/'));
+  : p.replace(/^qb\/data\/fig\//, 'fig/').replace(/^qb\/data\/(jam|pg)\//, 'meta/$1-').replace(/^qb\/data\//, 'meta/'));
 async function open1(p) {
   if (p !== 'qb/data/pyq.json' && p !== 'qb/data/figures.json') return origFetch(openPath(p), { cache: 'no-cache' });
   const get = q => origFetch(openPath(q), { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(q + ' (' + r.status + ')'); return r.json(); });

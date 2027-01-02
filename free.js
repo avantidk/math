@@ -69,18 +69,21 @@
   function tile(n, t) { return el('div', '', [el('b', '', n), el('span', '', t)]); }
   function top(P) { var i = el('img'); attr(i, { src: '/img/exams/' + P.slug + '.webp', alt: '', width: 52, height: 52 }); return el('div', 'fp-hd', [i, el('div', '', [el('h2', '', P.exam), el('p', '', P.when)])]); }
   function pickQs(P, sec) { return P.qs.filter(function (q) { return !P.choose || P.choose.indexOf(q.s) < 0 || q.s === sec; }); }
-  function sum(qs) { return qs.reduce(function (a, q) { return a + q.c; }, 0); }
+  function sum(qs, P) {   /* "answer any n" of a section (secs[].mx): only n questions count */
+    var n = {}; return qs.reduce(function (a, q) { var s = P.secs.find(function (x) { return x.k === q.s; }); n[q.s] = (n[q.s] || 0) + 1; return s && s.mx && n[q.s] > s.mx ? a : a + q.c; }, 0);
+  }
   function intro(P) {
     var sec = P.choose && P.choose[0], qs = pickQs(P, sec), rows = [];
     qs.forEach(function (q) {
       var s = P.secs.find(function (x) { return x.k === q.s; }), k = s ? s.k : q.t, r = rows.find(function (x) { return x.k === k; });
       if (!r) rows.push(r = { k: k, name: s ? s.name : 'Multiple choice', n: 0, q: q }); r.n++;
     });
+    function s_(k) { var s = P.secs.find(function (x) { return x.k === k; }); return s && s.mx; }
     var neg = rows.some(function (r) { return r.q.w; }), tb = el('tbody'), pick = null;
     rows.forEach(function (r) {
       var name = el('th', '', r.name); name.scope = 'row';
       if (P.choose && P.choose.indexOf(r.k) >= 0) name.textContent = 'Section B1 or B2 \u00b7 your choice';
-      tb.append(el('tr', '', [name, el('td', '', String(r.n)), el('td', '', '+' + num(r.q.c) + (r.q.p || r.q.pp ? ' (partial marks possible)' : '')), neg ? el('td', '', r.q.w ? num(-r.q.w) : '0') : null]));
+      tb.append(el('tr', '', [name, el('td', '', String(r.n) + (s_(r.k) ? ' (any ' + s_(r.k) + ')' : '')), el('td', '', '+' + num(r.q.c) + (r.q.p || r.q.pp ? ' (partial marks possible)' : '')), neg ? el('td', '', r.q.w ? num(-r.q.w) + (P.slug === 'gate' ? ' (MCQ only)' : '') : '0') : null]));
     });
     if (P.choose) {
       pick = el('fieldset', 'fp-pick', el('legend', '', 'Choose your second section'));
@@ -88,7 +91,7 @@
     }
     var th = ['Section', 'Questions', 'Correct'].concat(neg ? ['Wrong'] : []).map(function (t) { return attr(el('th', '', t), { scope: 'col' }); });
     show(el('div', 'fp-card', [back(), top(P),
-      el('div', 'fp-tiles', [tile(String(qs.length), 'Questions'), tile(P.mins + ' min', 'Time'), tile(num(sum(qs)), 'Maximum marks')]),
+      el('div', 'fp-tiles', [tile(String(qs.length), 'Questions'), tile(P.mins + ' min', 'Time'), tile(num(sum(qs, P)), 'Maximum marks')]),
       el('div', 'fp-tw', el('table', 'fp-t', [el('thead', '', el('tr', '', th)), tb])), pick,
       el('ul', 'fp-li', ['The clock starts when you press Start. The test is submitted by itself when the time is over.', 'The test opens in full screen, as in the real exam. Do not switch to another tab or app, leave full screen or press Back: each time counts as a warning, and at ' + MAX_WARN + ' warnings the test is submitted by itself. The clock keeps running.', 'You can submit at any time: you do not have to answer every question.',
         P.slug === 'cbse' ? 'These are the 20 multiple choice questions (Section A) of the paper. Sections B to E have written answers: read or download the whole paper.' : P.slug === 'isc' ? 'These are the 16 multiple choice questions of the paper. In the real exam you answer Section A and then Section B or C; here you can try both. The other questions have written answers: read or download the whole paper.' : null,
@@ -114,6 +117,10 @@
     function paint(i) { var s = state(ans[i]); cells[i].className = 'fp-p ' + s + (i === cur ? ' cur' : ''); cells[i].setAttribute('aria-label', 'Question ' + (i + 1) + ': ' + SAY[s]); }
     function spent() { var n = Math.min(Date.now(), end); ans[cur].s += Math.max(0, n - seen); seen = n; }   /* time on the open question */
     function go(i) { spent(); var o = cur; cur = Math.max(0, Math.min(qs.length - 1, i)); paint(o); draw(); }
+    function full_(q) {   /* "answer any n": the other questions of the section are locked until an answer is cleared */
+      var s = P.secs.find(function (x) { return x.k === q.s; }); if (!s || !s.mx || ans[qs.indexOf(q)].r.length) return 0;
+      return qs.filter(function (x, i) { return x.s === q.s && ans[i].r.length; }).length >= s.mx ? s.mx : 0;
+    }
     function input(h, half) {
       var a = ans[cur], i = cur, mine = !half || a.alt === half;
       function claim() { if (half && a.alt !== half) { a.alt = half; a.r = h.t === 'MSQ' ? [] : ''; return true; } return false; }
@@ -145,6 +152,7 @@
       main.append(el('div', 'fp-qh', [el('strong', '', 'Question ' + (cur + 1) + ' of ' + qs.length), el('span', 'fp-kind', kind), el('span', 'fp-mk', '+' + num(q.c) + (q.w ? ' / ' + num(-q.w) : '') + (q.p || q.pp ? ' \u00b7 partial marks' : ''))]));
       if (q.alt) main.append(el('div', '', [el('b', 'fp-half', 'Question (A)'), stem(q), input(q, 'A')]), el('div', 'fp-or', [el('b', '', 'OR'), ' Answer only one of the two. Answering one clears the other.']), el('div', '', [el('b', 'fp-half', 'Question (B)'), stem(q.alt), input(q.alt, 'B')]));
       else main.append(stem(q), input(q, ''));
+      var lock = full_(q); if (lock) { main.querySelectorAll('.fp-opts input, .fp-num input').forEach(function (x) { x.disabled = true; }); main.append(el('p', 'fp-hint', 'You have answered ' + lock + ' questions of this part, and no more are counted. To answer this one, first clear another answer.')); }
       var last = cur === qs.length - 1, prev = btn('sb sb-line', '\u2039 Previous', function () { go(cur - 1); }); prev.disabled = !cur;
       main.append(el('div', 'fp-nav', [prev, btn('sb sb-line', 'Clear', function () { a.r = (a.alt === 'B' ? q.alt : q).t === 'MSQ' ? [] : ''; draw(); }), btn('sb sb-line fp-rev', a.m ? 'Unmark review' : 'Mark for review', function () { a.m = !a.m; if (a.m && !last) go(cur + 1); else draw(); }),
         btn('sb sb-pri', last ? 'Finish' : 'Next \u203a', function () { if (last) submit(); else go(cur + 1); })]));
@@ -195,7 +203,7 @@
     if (secs.length > 1) {
       tab = el('tbody'); secs.forEach(function (s) {
         var idx = qs.map(function (q, i) { return i; }).filter(function (i) { return qs[i].s === s.k; }), rr = idx.map(function (i) { return R[i]; }), nm = attr(el('th', '', s.name), { scope: 'row' });
-        tab.append(el('tr', '', [nm, el('td', '', String(cnt(['ok', 'part'], rr))), el('td', '', String(cnt(['bad'], rr))), el('td', '', String(cnt(['skip'], rr))), el('td', '', num(rr.reduce(function (a, r) { return a + r[1]; }, 0)) + ' / ' + num(sum(idx.map(function (i) { return qs[i]; }))))]));
+        tab.append(el('tr', '', [nm, el('td', '', String(cnt(['ok', 'part'], rr))), el('td', '', String(cnt(['bad'], rr))), el('td', '', String(cnt(['skip'], rr))), el('td', '', num(rr.reduce(function (a, r) { return a + r[1]; }, 0)) + ' / ' + num(sum(idx.map(function (i) { return qs[i]; }), P)))]));
       });
       tab = el('div', 'fp-tw', el('table', 'fp-t', [el('thead', '', el('tr', '', ['Section', 'Correct', 'Wrong', 'Left', 'Marks'].map(function (t) { return attr(el('th', '', t), { scope: 'col' }); }))), tab]));
     }
@@ -234,7 +242,7 @@
       list.append(row);
       var c = attr(btn('fp-p r-' + r[0], String(i + 1), function () { row.open = true; row.scrollIntoView({ block: 'start' }); row.firstChild.focus({ preventScroll: true }); }), { 'aria-label': 'Question ' + (i + 1) + ': ' + SAY[r[0]] + '. Open its solution' }); grid.append(c);
     });
-    var gain = R.reduce(function (a, r) { return a + Math.max(0, r[1]); }, 0), loss = gain - score, max = sum(qs);
+    var gain = R.reduce(function (a, r) { return a + Math.max(0, r[1]); }, 0), loss = gain - score, max = sum(qs, P);
     show(el('div', 'fp-card', [back(), top(P), why ? el('p', 'fp-note', why) : null,
       el('div', 'fp-score', [el('b', '', num(score)), el('span', '', 'out of ' + num(max) + ' (' + num(Math.round(1000 * score / max) / 10) + '%)')]),
       el('div', 'fp-tiles fp-t4', [tile(String(ok), 'Correct' + (part ? ' (' + part + ' partly)' : '')), tile(String(bad), 'Wrong'), tile(String(cnt(['skip'])), 'Not answered'), tile((ok + bad ? Math.round(100 * ok / (ok + bad)) : 0) + '%', 'Accuracy')]),
